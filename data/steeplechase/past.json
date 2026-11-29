@@ -1,0 +1,167 @@
+{
+ "note": "SAMPLE DATA for building the UI. Replace with checked stations before release.",
+ "systems": [
+  {
+   "id": "gi",
+   "title": "GI tract",
+   "emo": "🍔"
+  },
+  {
+   "id": "urinary",
+   "title": "Urinary system",
+   "emo": "🫘"
+  }
+ ],
+ "sets": [
+  {
+   "id": "set-1",
+   "title": "Past Set 1",
+   "sub": "Full set, in exam order"
+  }
+ ],
+ "stations": [
+  {
+   "id": "sample-1",
+   "system": "gi",
+   "set": "set-1",
+   "order": 1,
+   "title": "Sample station 1",
+   "image": {
+    "src": "img/sc/sample-1.webp",
+    "w": 800,
+    "h": 600,
+    "src2x": "img/sc/sample-1@2x.webp",
+    "w2x": 1400,
+    "alt": "Sample image"
+   },
+   "pointers": [
+    {
+     "l": "A",
+     "x": 0.35,
+     "y": 0.42,
+     "lx": 0.15,
+     "ly": 0.2
+    },
+    {
+     "l": "B",
+     "x": 0.62,
+     "y": 0.58,
+     "lx": 0.85,
+     "ly": 0.75
+    }
+   ],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the organ.",
+     "type": "short",
+     "answer": "Oesophagus",
+     "accept": [
+      "esophagus",
+      "upper oesophagus"
+     ],
+     "explain": "Sample explanation: stratified squamous epithelium with submucosal glands.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the structure labelled A.",
+     "type": "short",
+     "answer": "Submucosal (oesophageal) glands",
+     "accept": [
+      "oesophageal glands",
+      "submucosal glands",
+      "esophageal glands proper"
+     ],
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Give three identifying features.",
+     "type": "points",
+     "points": [
+      "Non-keratinised stratified squamous epithelium",
+      "Submucosal mucous glands",
+      "Thick muscularis externa",
+      "No villi or crypts"
+     ],
+     "need": 3,
+     "marks": 3
+    }
+   ],
+   "mcq": [
+    {
+     "stem": "Which epithelium lines the structure shown?",
+     "options": [
+      {
+       "k": "A",
+       "t": "Simple columnar with goblet cells"
+      },
+      {
+       "k": "B",
+       "t": "Non-keratinised stratified squamous"
+      },
+      {
+       "k": "C",
+       "t": "Transitional epithelium"
+      },
+      {
+       "k": "D",
+       "t": "Pseudostratified ciliated columnar"
+      }
+     ],
+     "answer": "B",
+     "why": "The oesophagus is lined by non-keratinised stratified squamous epithelium to resist abrasion.",
+     "notes": {
+      "A": "Simple columnar with goblet cells lines the intestines."
+     }
+    }
+   ]
+  },
+  {
+   "id": "sample-2",
+   "system": "urinary",
+   "set": "set-1",
+   "order": 2,
+   "title": "Sample station 2",
+   "image": {
+    "src": "img/sc/sample-2.webp",
+    "w": 800,
+    "h": 600,
+    "src2x": "img/sc/sample-2@2x.webp",
+    "w2x": 1400,
+    "alt": "Sample image"
+   },
+   "pointers": [
+    {
+     "l": "A",
+     "x": 0.5,
+     "y": 0.5
+    }
+   ],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the tissue.",
+     "type": "short",
+     "answer": "Renal cortex",
+     "accept": [
+      "kidney cortex",
+      "cortex of kidney"
+     ],
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the structure labelled A and give its function.",
+     "type": "points",
+     "points": [
+      "Renal corpuscle (glomerulus in Bowman's capsule)",
+      "Filters plasma to form the glomerular filtrate"
+     ],
+     "marks": 2
+    }
+   ]
+  }
+ ]
+}
