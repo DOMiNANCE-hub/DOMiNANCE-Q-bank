@@ -210,6 +210,9 @@
       (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, s.count) + '</div>' : '') +
       '</div><button class="btn primary big" data-a="scstart" data-scope="' + scope + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start</button>');
   }
+  const lead = s => s.lead ? '<p class="sclead">' + esc(s.lead) + '</p>' : '';
+  // stations without a micrograph (recalled questions, definitions) use a single text column
+  const body = (s, right) => s.image ? '<div class="scgrid"><div class="scleft">' + figure(s) + (s.caption ? '<p class="cap">' + esc(s.caption) + '</p>' : '') + '</div>' + right + '</div>' : '<div class="sctext">' + right + '</div>';
   function vRun() {
     const R = SC.run, s = st(), exam = R.settings.mode === 'exam', last = R.idx === R.ids.length - 1;
     const head = '<div class="schead"><button class="iconbtn" data-a="scexit" aria-label="Exit">' + I.x + '</button><span class="pos">Station ' + (R.idx + 1) + ' <small>of ' + R.ids.length + '</small></span>' +
@@ -217,8 +220,7 @@
       '<div class="progress"><div style="width:' + Math.round((R.idx + 1) / R.ids.length * 100) + '%"></div></div>';
     const nav = '<div class="scnav">' + (!exam && R.idx > 0 ? '<button class="btn" data-a="scprev">' + I.arrowL + 'Previous</button>' : '<span></span>') +
       '<button class="btn primary" data-a="' + (last ? 'scfinish' : 'scnext') + '">' + (last ? 'Finish' : 'Next station') + I.arrowR + '</button></div>';
-    return '<div class="wrap scwrap" id="main">' + head + '<div class="scgrid"><div class="scleft">' + figure(s) + (s.caption ? '<p class="cap">' + esc(s.caption) + '</p>' : '') + '</div>' +
-      '<div class="scright">' + s.questions.map(q => qBlock(s, q, false)).join('') + (exam ? '' : mcqBlock(s)) + '</div></div>' + nav + '</div>';
+    return '<div class="wrap scwrap" id="main">' + head + body(s, '<div class="scright">' + lead(s) + s.questions.map(q => qBlock(s, q, false)).join('') + (exam ? '' : mcqBlock(s)) + '</div>') + nav + '</div>';
   }
   function vResults() {
     const R = SC.last, d = SC.data[R.coll], t = total(R);
@@ -236,7 +238,7 @@
     const nav = '<div class="scnav">' + (i > 0 ? '<a class="btn" href="#/sc/review/' + (i - 1) + '">' + I.arrowL + 'Previous</a>' : '<a class="btn" href="#/sc/results">Results</a>') +
       (i < R.ids.length - 1 ? '<a class="btn primary" href="#/sc/review/' + (i + 1) + '">Next' + I.arrowR + '</a>' : '<a class="btn primary" href="#/sc/results">Results</a>') + '</div>';
     return '<div class="wrap scwrap" id="main"><div class="schead"><a class="iconbtn" href="#/sc/results" aria-label="Back to results">' + I.back + '</a><span class="pos">Review · Station ' + (i + 1) + ' <small>of ' + R.ids.length + '</small></span><span></span></div>' +
-      '<div class="scgrid"><div class="scleft">' + figure(s) + (s.caption ? '<p class="cap">' + esc(s.caption) + '</p>' : '') + '</div><div class="scright">' + s.questions.map(q => qBlock(s, q, true)).join('') + '</div></div>' + nav + '</div>';
+      body(s, '<div class="scright">' + lead(s) + s.questions.map(q => qBlock(s, q, true)).join('') + '</div>') + nav + '</div>';
   }
 
   /* ---------- zoom viewer ---------- */
