@@ -534,3 +534,34 @@ textarea.scin{resize:vertical}
 @media (prefers-reduced-motion:reduce){.sczoom .zin{transition:none}}
 .sclead{font-weight:700;font-size:16px;margin:8px 0 4px;padding:10px 14px;border-left:3px solid var(--gold);background:var(--panel2);border-radius:0 10px 10px 0}
 .sctext{max-width:720px;margin:0 auto}
+/* steeplechase v2: stage, flashcards, rating, learn-more sheet */
+.scstage{position:relative;aspect-ratio:4/3;background:#11151f;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-in;margin:6px 0 10px;border:1px solid var(--edge)}
+.scpic{position:relative}.scpic img{display:block;width:100%;height:100%}.scpic svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scstage .zhint{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;align-items:center;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}.scstage .zhint svg{width:14px;height:14px}
+.scfig.big .scpic{width:100%}
+.scqs{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:10px}
+.scqs li{display:grid;grid-template-columns:22px 1fr;gap:6px}.scqs .qk{font-weight:800;color:var(--gold)}.scqs p{margin:0 0 6px;font-size:16px}
+.center{text-align:center}
+.acard{padding:12px 14px;border-radius:12px;border:1px solid var(--edge);background:var(--panel);margin:10px 0;border-left:3px solid var(--gold)}
+.acard .aq{margin:0 0 4px;font-size:13px;color:var(--muted)}.acard .ans{margin:0;font-size:18px;font-weight:750}
+.acard .pts{margin:4px 0 0;padding-left:18px;display:grid;gap:3px;font-size:15px}.acard .any{color:var(--muted);font-size:12px}
+.mine{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 6px;font-size:14px}.mine svg{width:18px;height:18px;flex:none}
+.mine.good{color:var(--good)}.mine.bad{color:var(--bad)}.mine small{color:var(--muted);flex-basis:100%}
+.morebtn{width:100%;margin:2px 0 6px}.morebtn svg{width:16px;height:16px}
+.rate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+@media (min-width:640px){.rate{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rb{min-height:48px;border-radius:12px;border:1px solid var(--edge);font-weight:700;font-size:15px;background:var(--panel)}
+.rb.bad{color:var(--bad)}.rb.warn{color:#d39a1c}.rb.good{color:var(--good)}.rb.great{color:#2bb3a0}
+.rb.sug{box-shadow:0 0 0 2px var(--gold) inset}.rb.on{background:var(--panel2);box-shadow:0 0 0 2px currentColor inset}
+.again{font-size:12px;color:var(--muted);padding:4px 8px;border-radius:999px;background:var(--panel2)}
+.ratebar{display:flex;height:10px;border-radius:99px;overflow:hidden;width:100%;max-width:340px;margin:14px 0 8px;background:var(--panel2)}
+.ratebar .bad{background:var(--bad)}.ratebar .warn{background:#d39a1c}.ratebar .good{background:var(--good)}.ratebar .great{background:#2bb3a0}
+.ratekey{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px}.ratekey .bad{color:var(--bad)}.ratekey .warn{color:#d39a1c}.ratekey .good{color:var(--good)}.ratekey .great{color:#2bb3a0}
+.sclearn{position:fixed;inset:0;z-index:999;background:rgba(5,10,25,.6);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:700px){.sclearn{align-items:center}}
+.sheetcard{width:100%;max-width:680px;max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--edge);border-radius:18px 18px 0 0;padding:16px 18px 24px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+@media (min-width:700px){.sheetcard{border-radius:18px}}
+.sheethead{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-16px;background:var(--panel);padding:4px 0 8px;font-size:18px}
+.sheetcard h3{font-size:15px;margin:16px 0 6px;color:var(--gold)}.sheetcard p,.sheetcard li{font-size:15px;line-height:1.55}.sheetcard ul{padding-left:18px;margin:4px 0}
+.sheetcard .sum{font-size:16px;padding:10px 12px;border-radius:10px;background:var(--panel2);margin:4px 0}
+.cmpwrap{overflow-x:auto}.cmp{border-collapse:collapse;font-size:13.5px;min-width:100%}.cmp th,.cmp td{border:1px solid var(--edge);padding:6px 8px;text-align:left;vertical-align:top}.cmp th{background:var(--panel2)}

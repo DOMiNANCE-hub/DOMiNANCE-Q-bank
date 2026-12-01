@@ -1,37 +1,45 @@
-/* DOMiNANCE Q Bank: Steeplechase (photomicrograph stations).
+/* DOMiNANCE Q Bank: Steeplechase (photomicrograph stations), flashcard style.
    Loaded on demand by app.js. Data: data/steeplechase/{past,originals}.json.
-   Routes: #/<year>/<course>/sc                       collections
+   Routes: #/<year>/<course>/sc                       home (collections + review deck)
            #/<year>/<course>/sc/<coll>                systems + past sets
-           #/<year>/<course>/sc/<coll>/<sys|set>/<id> setup
-           #/sc/run · #/sc/results · #/sc/review/<i>
-   Marking: typed answers checked against accepted answers (no AI); key-point
-   questions are revealed and ticked by the student. */
+           #/<year>/<course>/sc/<coll>/<sys|set>/<id> setup   (coll "deck" = review deck)
+           #/sc/run · #/sc/results
+   Flow per station: question side -> Show answer (Flashcard) or Check (Type: one-word
+   answers auto-checked) -> answer side -> rate Didn't know / Partly / Got it / Mastered.
+   Weak stations come back once at the end and go to the Review deck. No AI marking. */
 (function () {
   'use strict';
   const D = window.DQ, esc = D.esc, store = D.store, I = D.I;
-  const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals' };
+  const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals', deck: 'Review deck' };
   const COLL_SUB = { past: 'Stations from past steeplechases, as set', originals: 'Our own stations from the micrograph pool' };
-  const SC = { data: {}, run: null, timer: 0, zoom: 1 };
-  const SAVE = 'dq.sc.run', SETUP = 'dq.sc.setup';
-  const defSetup = { mode: 'practice', timer: 'off', timerMin: 3, answer: 'type', count: 'all' };
+  const RATE = [['dk', "Didn't know", 'bad'], ['partly', 'Partly', 'warn'], ['got', 'Got it', 'good'], ['mastered', 'Mastered', 'great']];
+  const DUE_DAYS = { dk: 0, partly: 1, got: 3 }; // mastered leaves the deck
+  const SC = { data: {}, run: null, last: null, timer: 0, zoom: 1 };
+  const SAVE = 'dq.sc.run', SETUP = 'dq.sc.setup', DECK = 'dq.sc.deck';
+  const defSetup = { mode: 'practice', timer: 'off', timerMin: 3, answer: 'reveal', count: 'all' };
   const getSetup = () => Object.assign({}, defSetup, store.get(SETUP, {}));
+  const deck = () => store.get(DECK, {});
+  const dueIds = () => { const d = deck(), now = Date.now(); return Object.keys(d).filter(k => d[k].due <= now); };
 
   /* ---------- data ---------- */
   function load(coll) {
     if (SC.data[coll]) return Promise.resolve(SC.data[coll]);
     return D.getJSON('data/steeplechase/' + coll + '.json').then(d => {
       d.stations = (d.stations || []).filter(s => !s.hidden);
-      d.byId = {}; d.stations.forEach(s => { d.byId[s.id] = s; });
+      d.byId = {}; d.stations.forEach(s => { s.coll = coll; d.byId[s.id] = s; });
       SC.data[coll] = d; return d;
     });
   }
+  const loadAll = () => Promise.all([load('past'), load('originals')]);
+  const byKey = key => { const [c, id] = String(key).split('|'); return SC.data[c] && SC.data[c].byId[id]; };
+  const keyOf = s => s.coll + '|' + s.id;
 
-  /* ---------- answer checking ---------- */
-  const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+  /* ---------- answer checking (typed one-word answers only) ---------- */
+  const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
     .replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').replace(/\b(the|a|an|of|its|is|are)\b/g, ' ')
     .replace(/(\w{4,})s\b/g, '$1').replace(/ae/g, 'e').replace(/oe/g, 'e').replace(/(\w{3,})re\b/g, '$1er')
     .replace(/\s+/g, ' ').trim();
-  function lev1(a, b) { // true if a and b differ by at most one edit
+  function lev1(a, b) {
     if (Math.abs(a.length - b.length) > 1) return false;
     let i = 0, j = 0, e = 0;
     while (i < a.length && j < b.length) {
@@ -41,216 +49,224 @@
     }
     return e + (a.length - i) + (b.length - j) <= 1;
   }
-  function isRight(q, input) {
+  // 'exact' | 'close' (one slip in a long word, still counts) | false
+  function check(q, input) {
     const v = norm(input); if (!v) return false;
     const ok = [q.answer].concat(q.accept || []).map(norm).filter(Boolean);
-    // one slip is forgiven only in long answers, so short look-alikes (ileum/ilium) still count as wrong
-    return ok.some(a => a === v || (a.length >= 8 && lev1(a, v)));
+    if (ok.includes(v)) return 'exact';
+    return ok.some(a => a.length >= 8 && lev1(a, v)) ? 'close' : false;
   }
+  const typable = q => q.type === 'short';
 
   /* ---------- run state ---------- */
-  function newRun(r, d, scope, id, st) {
-    let list = d.stations.filter(s => scope === 'set' ? s.set === id : s.system === id);
-    if (scope === 'sys') list = D.shuffle(list); else list.sort((a, b) => (a.order || 0) - (b.order || 0));
+  function newRun(r, scope, id, st) {
+    let list;
+    if (r.sc[0] === 'deck') list = D.shuffle(dueIds().map(byKey).filter(Boolean));
+    else {
+      const d = SC.data[r.sc[0]];
+      list = d.stations.filter(s => scope === 'set' ? s.set === id : s.system === id);
+      list = scope === 'sys' ? D.shuffle(list) : list.sort((a, b) => (a.order || 0) - (b.order || 0));
+    }
     if (st.count !== 'all') list = list.slice(0, +st.count);
-    const title = scope === 'set' ? ((d.sets || []).find(x => x.id === id) || {}).title : ((d.systems || []).find(x => x.id === id) || {}).title;
-    return { v: 1, route: { year: r.year, sem: r.sem, course: r.course }, coll: r.sc[0], label: title || id, settings: st,
-      ids: list.map(s => s.id), idx: 0, ans: {}, left: null, started: Date.now(), finished: false };
+    const d = SC.data[r.sc[0]] || {};
+    const title = r.sc[0] === 'deck' ? 'Review deck' : scope === 'set' ? ((d.sets || []).find(x => x.id === id) || {}).title : ((d.systems || []).find(x => x.id === id) || {}).title;
+    return { v: 2, route: { year: r.year, sem: r.sem, course: r.course }, coll: r.sc[0], label: title || id, settings: st,
+      keys: list.map(keyOf), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, left: null, started: Date.now() };
   }
-  const save = () => { const R = SC.run; if (R && !R.finished) store.set(SAVE, R); else store.del(SAVE); };
-  const st = () => SC.data[SC.run.coll].byId[SC.run.ids[SC.run.idx]];
-  const A = (sid, k) => { const R = SC.run; R.ans[sid] = R.ans[sid] || {}; return R.ans[sid][k] = R.ans[sid][k] || {}; };
-  const timed = R => R.settings.mode === 'exam' || R.settings.timer !== 'off';
+  const save = () => { const R = SC.run; if (R) store.set(SAVE, R); else store.del(SAVE); };
+  const cur = () => byKey(SC.run.keys[SC.run.idx]);
+  const exam = R => R.settings.mode === 'exam';
+  const timed = R => exam(R) || R.settings.timer !== 'off';
   const secs = R => Math.round(60 * (R.settings.timer === 'custom' ? +R.settings.timerMin || 3 : R.settings.timer === 'off' ? 3 : +R.settings.timer));
-
-  function marks(s, k) { // [got, max, decided]
-    const q = s.questions.find(x => x.k === k), a = (SC.run.ans[s.id] || {})[k] || {}, max = q.marks || (q.type === 'points' ? (q.need || q.points.length) : 1);
-    if (q.type === 'points') { const n = Object.keys(a.tick || {}).filter(x => a.tick[x]).length, need = q.need || q.points.length; return [Math.min(n, need) / need * max, max, !!a.shown]; }
-    if (a.self != null) return [a.self ? max : 0, max, true];
-    if (a.checked) return [a.right ? max : 0, max, true];
-    return [0, max, false];
+  function suggest(s, R) { // pre-selected rating in Type mode, from the auto-checked answers
+    const qs = s.questions.filter(typable); if (!qs.length || R.settings.answer !== 'type') return null;
+    const right = qs.filter(q => (R.typed[keyOf(s) + ':' + q.k] || {}).res).length;
+    return right === qs.length ? 'got' : right ? 'partly' : 'dk';
   }
-  function total(R) {
-    let got = 0, max = 0, open = 0; const d = SC.data[R.coll];
-    R.ids.forEach(id => { const s = d.byId[id]; s.questions.forEach(q => { const m = marks(s, q.k); got += m[0]; max += m[1]; if (!m[2]) open++; }); });
-    return { got: Math.round(got * 10) / 10, max, open, pct: max ? Math.round(got / max * 100) : 0 };
+  function rate(key, val) {
+    const R = SC.run; R.rating[key] = val;
+    // weak stations come back once at the end of this session
+    if ((val === 'dk' || val === 'partly') && !R.requeued[key] && !exam(R)) { R.requeued[key] = 1; R.keys.push(key); }
+    const dk = deck();
+    if (val === 'mastered') delete dk[key];
+    else dk[key] = { r: val, due: Date.now() + DUE_DAYS[val] * 864e5, n: ((dk[key] || {}).n || 0) + 1 };
+    store.set(DECK, dk);
   }
 
   /* ---------- timer ---------- */
   function stopTimer() { clearInterval(SC.timer); SC.timer = 0; }
   function startTimer() {
-    stopTimer(); const R = SC.run; if (!R || R.finished || !timed(R)) return;
+    stopTimer(); const R = SC.run; if (!R || !timed(R) || R.shown[R.idx]) return;
     if (R.left == null) R.left = secs(R);
     SC.timer = setInterval(() => {
       R.left--; const el = document.getElementById('sctime');
-      if (el) { el.textContent = D.fmtTime(R.left); el.classList.toggle('low', R.left <= 15); }
+      if (el) { el.textContent = D.fmtTime(Math.max(0, R.left)); el.classList.toggle('low', R.left <= 15); }
       if (R.left % 5 === 0) save();
-      if (R.left <= 0) { stopTimer(); D.toast(R.idx < R.ids.length - 1 ? 'Time! Next station' : 'Time! Steeplechase finished'); next(true); }
+      if (R.left <= 0) { stopTimer(); commitTyped(); if (exam(R)) { D.toast(R.idx < R.keys.length - 1 ? 'Time! Next station' : 'Time! Finished'); go(1); } else reveal(); }
     }, 1000);
   }
-  function next(auto) {
-    const R = SC.run;
-    if (R.settings.mode === 'exam') commitTyped();
-    if (R.idx >= R.ids.length - 1) return finish();
-    R.idx++; R.left = null; save(); D.go('#/sc/run'); if (auto) window.scrollTo(0, 0);
+  function go(step) {
+    const R = SC.run; commitTyped();
+    if (R.idx + step >= R.keys.length) return finish();
+    R.idx = Math.max(0, R.idx + step); R.left = null; save(); D.render(); window.scrollTo(0, 0);
+  }
+  function markTyped(k, s) { s.questions.filter(typable).forEach(q => { const t = SC.run.typed[k + ':' + q.k]; if (t && t.text && t.res !== 'self') t.res = check(q, t.text); }); }
+  function reveal() {
+    const R = SC.run, s = cur(); commitTyped(); stopTimer();
+    markTyped(keyOf(s), s); R.shown[R.idx] = true; save(); D.render();
   }
   function finish() {
     const R = SC.run; stopTimer(); commitTyped();
-    // typed answers are auto-marked now; key points wait for the student's ticks in the review
-    const d = SC.data[R.coll];
-    R.ids.forEach(id => d.byId[id].questions.forEach(q => { const a = A(id, q.k); if (q.type !== 'points' && R.settings.answer === 'type' && !a.checked && a.text) { a.checked = true; a.right = isRight(q, a.text); } }));
-    R.finished = true; store.del(SAVE); SC.last = R;
-    const t = total(R), ck = R.route.year + '/' + R.route.course;
-    const hist = store.get('dq.sc.hist.' + ck, []); hist.unshift({ pct: t.pct, got: t.got, max: t.max, label: R.label, coll: R.coll, at: Date.now() }); store.set('dq.sc.hist.' + ck, hist.slice(0, 20));
-    D.go('#/sc/results');
+    if (exam(R) && !R.reviewing) { // exam: go back through every station to see answers and rate
+      R.reviewing = true; R.idx = 0; R.keys.forEach((k, i) => { markTyped(k, byKey(k)); R.shown[i] = true; });
+      save(); D.render(); window.scrollTo(0, 0); return;
+    }
+    SC.last = R; SC.run = null; store.del(SAVE);
+    const c = { dk: 0, partly: 0, got: 0, mastered: 0 }; Object.values(R.rating).forEach(v => c[v]++);
+    const n = Object.keys(R.rating).length, pct = n ? Math.round((c.got + c.mastered) / n * 100) : 0, ck = R.route.year + '/' + R.route.course;
+    const hist = store.get('dq.sc.hist.' + ck, []); hist.unshift({ pct, label: R.label, coll: R.coll, n, at: Date.now() }); store.set('dq.sc.hist.' + ck, hist.slice(0, 20));
+    R.counts = c; R.pct = pct; D.go('#/sc/results');
   }
   function commitTyped() {
-    document.querySelectorAll('.scin').forEach(inp => { const a = A(inp.dataset.s, inp.dataset.k); a.text = inp.value; });
+    const R = SC.run; if (!R) return;
+    document.querySelectorAll('.scin').forEach(inp => { const k = inp.dataset.key; R.typed[k] = Object.assign(R.typed[k] || {}, { text: inp.value }); });
   }
 
-  /* ---------- figure with pointers ---------- */
+  /* ---------- image stage ---------- */
   function figure(s, big) {
-    const im = s.image; if (!im) return '<div class="scnoimg">No image for this station</div>';
+    const im = s.image; if (!im) return '';
     const w = im.w, h = im.h, r = Math.max(w, h) / 60;
     const pts = (s.pointers || []).map(p => {
       const x = p.x * w, y = p.y * h, lx = (p.lx != null ? p.lx : Math.min(.95, p.x + .08)) * w, ly = (p.ly != null ? p.ly : Math.max(.05, p.y - .08)) * h;
-      return '<g class="scp" data-l="' + esc(p.l) + '"><line x1="' + lx + '" y1="' + ly + '" x2="' + x + '" y2="' + y + '" stroke-width="' + r / 4 + '"/><circle cx="' + x + '" cy="' + y + '" r="' + r / 3.2 + '"/>' +
+      return '<g class="scp"><line x1="' + lx + '" y1="' + ly + '" x2="' + x + '" y2="' + y + '" stroke-width="' + r / 4 + '"/><circle cx="' + x + '" cy="' + y + '" r="' + r / 3.2 + '"/>' +
         '<circle class="lab" cx="' + lx + '" cy="' + ly + '" r="' + r + '" stroke-width="' + r / 6 + '"/><text x="' + lx + '" y="' + ly + '" font-size="' + r * 1.15 + '">' + esc(p.l) + '</text></g>';
     }).join('');
     const srcset = im.src2x ? ' srcset="' + esc(im.src) + ' ' + w + 'w, ' + esc(im.src2x) + ' ' + (im.w2x || w * 2) + 'w" sizes="(min-width: 900px) 58vw, 100vw"' : '';
-    return '<div class="scfig' + (big ? ' big' : '') + '"' + (big ? '' : ' data-a="sczoom" role="button" tabindex="0" aria-label="Enlarge image"') + ' style="aspect-ratio:' + w + '/' + h + '">' +
-      '<img src="' + esc(im.src) + '"' + srcset + ' width="' + w + '" height="' + h + '" alt="' + esc(im.alt || 'Photomicrograph') + '" decoding="async">' +
-      '<svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + pts + '</svg>' + (big ? '' : '<span class="zhint">Tap to enlarge</span>') + '</div>';
+    const pic = '<div class="scpic" style="aspect-ratio:' + w + '/' + h + (big ? '' : ';width:min(100%,calc(75% * ' + (w / h).toFixed(4) + '))') + '"><img src="' + esc(im.src) + '"' + srcset + ' width="' + w + '" height="' + h + '" alt="' + esc(im.alt || 'Photomicrograph') + '" decoding="async"><svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + pts + '</svg></div>';
+    if (big) return '<div class="scfig big">' + pic + '</div>';
+    // fixed-shape stage: every image, whatever its shape, sits centred on the same dark stage
+    return '<div class="scstage" data-a="sczoom" role="button" tabindex="0" aria-label="Enlarge image">' + pic + '<span class="zhint">' + I.search + 'Zoom</span></div>';
   }
-  function prefetch() { const R = SC.run, d = SC.data[R.coll], n = d.byId[R.ids[R.idx + 1]]; if (n && n.image) { const i = new Image(); i.decoding = 'async'; if (n.image.src2x && window.innerWidth * (window.devicePixelRatio || 1) > n.image.w) i.src = n.image.src2x; else i.src = n.image.src; } }
+  function prefetch() { const R = SC.run, n = byKey(R.keys[R.idx + 1] || ''); if (n && n.image) { const i = new Image(); i.decoding = 'async'; i.src = (n.image.src2x && innerWidth * (devicePixelRatio || 1) > n.image.w) ? n.image.src2x : n.image.src; } }
 
-  /* ---------- question blocks ---------- */
-  function qBlock(s, q, review) {
-    const R = SC.run || SC.last, a = (R.ans[s.id] || {})[q.k] || {}, exam = R.settings.mode === 'exam' && !review, typeMode = R.settings.answer === 'type';
-    const m = q.marks ? '<span class="mk">' + q.marks + ' mark' + (q.marks === 1 ? '' : 's') + '</span>' : '';
-    let body = '';
-    const answerBox = () => '<div class="scans"><b>Answer:</b> ' + esc(q.answer || '') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '') + '</div>';
-    const pointsBox = (tickable) => '<div class="scans"><b>Key points</b>' + (q.need && q.need < q.points.length ? ' <small>(any ' + q.need + ')</small>' : '') + '<ul class="ticks">' +
-      q.points.map((p, i) => '<li><label><input type="checkbox" data-a="sctick" data-s="' + esc(s.id) + '" data-k="' + esc(q.k) + '" data-i="' + i + '"' + ((a.tick || {})[i] ? ' checked' : '') + (tickable ? '' : ' disabled') + '><span>' + esc(p) + '</span></label></li>').join('') + '</ul>' +
-      (q.explain ? '<p>' + esc(q.explain) + '</p>' : '') + (tickable ? '<p class="hint">Tick the points you got.</p>' : '') + '</div>';
-    if (q.type === 'points') {
-      if (exam) body = '<textarea class="scin" rows="3" data-s="' + esc(s.id) + '" data-k="' + esc(q.k) + '" placeholder="Your answer (optional notes)">' + esc(a.text || '') + '</textarea>';
-      else if (a.shown || review) { body = (a.text ? '<p class="yours">You wrote: ' + esc(a.text) + '</p>' : '') + pointsBox(true); if (review && !a.shown) a.shown = true; }
-      else body = '<button class="btn small" data-a="scshow" data-s="' + esc(s.id) + '" data-k="' + esc(q.k) + '">Show key points</button>';
-    } else if (typeMode) {
-      if (exam || !a.checked) {
-        body = '<div class="scrow"><input class="scin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-s="' + esc(s.id) + '" data-k="' + esc(q.k) + '" value="' + esc(a.text || '') + '" placeholder="Type your answer">' +
-          (exam ? '' : '<button class="btn small primary" data-a="sccheck" data-s="' + esc(s.id) + '" data-k="' + esc(q.k) + '">Check</button>') + '</div>';
-        if (review) body += '<p class="yours none">Not answered</p>' + answerBox() + selfBtns(s, q);
-      } else {
-        const ok = a.self != null ? a.self : a.right;
-        body = '<p class="verdict ' + (ok ? 'good' : 'bad') + '">' + (ok ? I.check : I.x) + '<span>' + esc(a.text || '(blank)') + '</span></p>' + answerBox() +
-          (!a.right && a.self == null ? '<button class="linkbtn" data-a="scself" data-v="1" data-s="' + esc(s.id) + '" data-k="' + esc(q.k) + '">My answer means the same, count it</button>' : '');
+  /* ---------- station views ---------- */
+  const lead = s => s.lead ? '<p class="sclead">' + esc(s.lead) + '</p>' : '';
+  const layout = (s, side) => s.image ? '<div class="scgrid"><div class="scleft">' + figure(s) + '</div><div class="scright">' + side + '</div></div>' : '<div class="sctext">' + side + '</div>';
+  function qSide(s, R) {
+    const k = keyOf(s), typeMode = R.settings.answer === 'type';
+    return lead(s) + '<ol class="scqs">' + s.questions.map(q => '<li><span class="qk">' + esc(q.k) + '.</span><div><p>' + esc(q.text) + '</p>' +
+      (typeMode && typable(q) ? '<input class="scin" data-key="' + esc(k + ':' + q.k) + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Type your answer" value="' + esc((R.typed[k + ':' + q.k] || {}).text || '') + '">' : '') +
+      '</div></li>').join('') + '</ol>' +
+      (exam(R) ? '' : '<p class="hint center">' + (typeMode && s.questions.some(typable) ? 'Type the one-word answers and think through the rest.' : 'Answer in your head or on paper first.') + '</p>' +
+        '<button class="btn primary big" data-a="screveal">' + (typeMode && s.questions.some(typable) ? 'Check answers' : 'Show answer') + '</button>');
+  }
+  function aSide(s, R) {
+    const k = keyOf(s);
+    const cards = s.questions.map(q => {
+      const t = R.typed[k + ':' + q.k];
+      let mine = '';
+      if (R.settings.answer === 'type' && typable(q)) {
+        const res = t && t.res, txt = t && t.text;
+        mine = '<p class="mine ' + (res ? 'good' : 'bad') + '">' + (res ? I.check : I.x) + '<span>' + (txt ? esc(txt) : '<i>No answer</i>') + '</span>' + (res === 'close' ? '<small>Almost: check the spelling</small>' : '') +
+          (!res && txt ? '<button class="linkbtn" data-a="sccount" data-key="' + esc(k + ':' + q.k) + '">Means the same? Count it</button>' : '') + '</p>';
       }
-    } else { // reveal and self-mark
-      if (exam) body = '<p class="hint">Say or write your answer, then mark it after the steeplechase.</p>';
-      else if (a.shown || review) body = answerBox() + selfBtns(s, q);
-      else body = '<button class="btn small" data-a="scshow" data-s="' + esc(s.id) + '" data-k="' + esc(q.k) + '">Show answer</button>';
-    }
-    return '<div class="scq"><p class="qt"><b>' + esc(q.k) + '.</b> ' + esc(q.text) + m + '</p>' + body + '</div>';
+      const body = q.type === 'points' && q.points && q.points.length ? '<ul class="pts">' + q.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' + (q.need && q.need < q.points.length ? '<small class="any">Any ' + q.need + ' of these</small>' : '')
+        : '<p class="ans">' + esc(q.answer || '') + '</p>';
+      return '<div class="acard"><p class="aq"><b>' + esc(q.k) + '.</b> ' + esc(q.text) + '</p>' + mine + body + '</div>';
+    }).join('');
+    const more = s.learn || s.questions.some(q => q.explain) ? '<button class="btn ghost small morebtn" data-a="sclearn">' + I.book + 'Learn more</button>' : '';
+    const sug = suggest(s, R), curR = R.rating[k];
+    const rateRow = '<p class="hint center">How did you do?</p><div class="rate">' + RATE.map(([v, t, c]) => '<button class="rb ' + c + (curR === v ? ' on' : !curR && sug === v ? ' sug' : '') + '" data-a="scrate" data-v="' + v + '">' + t + '</button>').join('') + '</div>';
+    return lead(s) + cards + more + (s.mcq && s.mcq.length && !exam(R) ? mcqBlock(s, R) : '') + rateRow;
   }
-  function selfBtns(s, q) {
-    const a = (SC.run || SC.last).ans[s.id] || {}, v = (a[q.k] || {}).self;
-    return '<div class="selfmark"><button class="btn small' + (v === true ? ' on good' : '') + '" data-a="scself" data-v="1" data-s="' + esc(s.id) + '" data-k="' + esc(q.k) + '">' + I.check + 'Got it</button>' +
-      '<button class="btn small' + (v === false ? ' on bad' : '') + '" data-a="scself" data-v="0" data-s="' + esc(s.id) + '" data-k="' + esc(q.k) + '">' + I.x + 'Missed it</button></div>';
-  }
-  function mcqBlock(s) {
-    if (!s.mcq || !s.mcq.length) return '';
-    const R = SC.run, open = R.mcqOpen === s.id;
-    if (!open) return '<button class="btn small ghost scmcqbtn" data-a="scmcq" data-s="' + esc(s.id) + '">' + I.spark + 'Practise this slide (' + s.mcq.length + ' MCQ' + (s.mcq.length === 1 ? '' : 's') + ')</button>';
+  function mcqBlock(s, R) {
+    if (R.mcqOpen !== keyOf(s)) return '<button class="btn small ghost" data-a="scmcq">' + I.spark + 'Practise this slide (' + s.mcq.length + ' MCQ' + (s.mcq.length === 1 ? '' : 's') + ')</button>';
     return '<div class="scmcq">' + s.mcq.map((q, qi) => {
-      const pick = (R.mcqAns || {})[s.id + ':' + qi];
-      return '<div class="mq"><p class="qt">' + esc(q.stem) + '</p>' + q.options.map(o => {
-        const cls = pick ? (o.k === q.answer ? ' right' : o.k === pick ? ' wrong' : '') : '';
-        return '<button class="opt' + cls + '" data-a="scmcqpick" data-s="' + esc(s.id) + '" data-q="' + qi + '" data-k="' + esc(o.k) + '"' + (pick ? ' disabled' : '') + '><b>' + esc(o.k) + '</b><span>' + esc(o.t) + '</span></button>';
-      }).join('') + (pick ? '<div class="scans">' + (pick !== q.answer && q.notes && q.notes[pick] ? '<p><b>Your pick:</b> ' + esc(q.notes[pick]) + '</p>' : '') + '<p><b>Answer ' + esc(q.answer) + ':</b> ' + esc(q.why || '') + '</p></div>' : '') + '</div>';
+      const pick = (R.mcqAns || {})[keyOf(s) + ':' + qi];
+      return '<div class="mq"><p class="qt">' + esc(q.stem) + '</p>' + q.options.map(o => '<button class="opt' + (pick ? (o.k === q.answer ? ' right' : o.k === pick ? ' wrong' : '') : '') + '" data-a="scmcqpick" data-q="' + qi + '" data-k="' + esc(o.k) + '"' + (pick ? ' disabled' : '') + '><b>' + esc(o.k) + '</b><span>' + esc(o.t) + '</span></button>').join('') +
+        (pick ? '<div class="acard">' + (pick !== q.answer && q.notes && q.notes[pick] ? '<p><b>Your pick:</b> ' + esc(q.notes[pick]) + '</p>' : '') + '<p><b>Answer ' + esc(q.answer) + ':</b> ' + esc(q.why || '') + '</p></div>' : '') + '</div>';
     }).join('') + '</div>';
   }
+  function vRun() {
+    const R = SC.run, s = cur(), shown = !!R.shown[R.idx], last = R.idx === R.keys.length - 1;
+    const extra = R.keys.length - R.keys.filter((k, i) => R.keys.indexOf(k) === i).length;
+    const head = '<div class="schead"><button class="iconbtn" data-a="scexit" aria-label="Exit">' + I.x + '</button><span class="pos">' + (R.reviewing ? 'Review · ' : '') + 'Station ' + (R.idx + 1) + ' <small>of ' + R.keys.length + '</small></span>' +
+      (timed(R) && !shown ? '<span class="sctime" id="sctime">' + D.fmtTime(R.left != null ? R.left : secs(R)) + '</span>' : extra ? '<span class="again">' + extra + ' to repeat</span>' : '<span></span>') + '</div>' +
+      '<div class="progress"><div style="width:' + Math.round((R.idx + 1) / R.keys.length * 100) + '%"></div></div>';
+    const nav = exam(R) && !R.reviewing ? '<div class="scnav"><span></span><button class="btn primary" data-a="scnext">' + (last ? 'Finish' : 'Next station') + I.arrowR + '</button></div>'
+      : !shown && R.idx > 0 && !exam(R) ? '<div class="scnav"><button class="btn ghost small" data-a="scprev">' + I.arrowL + 'Previous</button><span></span></div>' : '';
+    return '<div class="wrap scwrap" id="main">' + head + layout(s, shown ? aSide(s, R) : qSide(s, R)) + nav + '</div>';
+  }
+  function vResults() {
+    const R = SC.last, c = R.counts, back = D.baseHash(R.route, 'course') + '/sc';
+    const bar = RATE.map(([v, t, cl]) => c[v] ? '<span class="' + cl + '" style="flex:' + c[v] + '"></span>' : '').join('');
+    return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">STEEPLECHASE</span><b>' + R.pct + '%</b><span>Got it or mastered · ' + esc(R.label) + '</span>' +
+      '<div class="ratebar">' + bar + '</div><div class="ratekey">' + RATE.map(([v, t, cl]) => '<span class="' + cl + '">' + t + ' <b>' + c[v] + '</b></span>').join('') + '</div>' +
+      (c.dk + c.partly + c.got ? '<p class="hint">Stations you didn\'t master are in your Review deck.</p>' : '') + '</section>' +
+      '<div class="scnav"><a class="btn" href="' + back + '">Done</a><button class="btn primary" data-a="scretry">Go again</button></div>');
+  }
 
-  /* ---------- views ---------- */
-  function crumbsTo(r, extra) { return D.crumbs(D.trail(r, 'course').concat(extra || [])); }
+  /* ---------- home, collection, setup ---------- */
   const base = r => D.baseHash(r, 'course') + '/sc';
+  const crumbsTo = (r, extra) => D.crumbs(D.trail(r, 'course').concat(extra || []));
+  const row = (href, ico, t, sub, cls) => '<a class="row' + (cls || '') + '" href="' + href + '"><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + esc(t) + '</span><span class="s">' + sub + '</span></span><span class="chev">' + I.chev + '</span></a>';
   function vHome(r) {
-    const saved = store.get(SAVE, null);
-    const resume = saved ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(COLL[saved.coll]) + ' · ' + esc(saved.label) + '</span><span class="s">Station ' + (saved.idx + 1) + ' of ' + saved.ids.length + '</span></div><button class="btn small" data-a="scdiscard">Discard</button><button class="btn primary small" data-a="scresume">' + I.play + 'Resume</button></div>' : '';
+    const saved = store.get(SAVE, null), due = dueIds().filter(byKey).length, total = Object.keys(deck()).length;
+    const resume = saved && saved.v === 2 ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(saved.label) + '</span><span class="s">Station ' + (saved.idx + 1) + ' of ' + saved.keys.length + '</span></div><button class="btn small" data-a="scdiscard">Discard</button><button class="btn primary small" data-a="scresume">' + I.play + 'Resume</button></div>' : '';
+    const deckRow = total ? (due ? row(base(r) + '/deck/all/due', I.refresh, 'Review deck', due + ' station' + (due === 1 ? '' : 's') + ' due now') : '<div class="row soon"><span class="ico">' + I.refresh + '</span><span class="txt"><span class="t">Review deck</span><span class="s">' + total + ' saved · nothing due right now</span></span></div>') : '';
     const hist = store.get('dq.sc.hist.' + r.year + '/' + r.course, []).slice(0, 5);
-    return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }]) + '<h1>Steeplechase</h1><p class="lead">Photomicrograph stations, as in the practical exam. Identify, label and explain.</p>' + resume +
-      '<div class="list">' + ['past', 'originals'].map(k => '<a class="row" href="' + base(r) + '/' + k + '"><span class="ico">' + (k === 'past' ? I.archive : I.spark) + '</span><span class="txt"><span class="t">' + COLL[k] + '</span><span class="s">' + COLL_SUB[k] + '</span></span><span class="chev">' + I.chev + '</span></a>').join('') + '</div>' +
-      (hist.length ? '<h2>Your recent scores</h2><div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(COLL[h.coll]) + ' · ' + esc(h.label) + '<br><small>' + h.got + '/' + h.max + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : ''));
+    return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }]) + '<h1>Steeplechase</h1><p class="lead">Photomicrograph stations, as in the practical exam.</p>' + resume +
+      '<div class="list">' + deckRow + ['past', 'originals'].map(k => row(base(r) + '/' + k, k === 'past' ? I.archive : I.spark, COLL[k], COLL_SUB[k])).join('') + '</div>' +
+      (hist.length ? '<h2>Recent sessions</h2><div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(h.label) + '<br><small>' + h.n + ' stations · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : ''));
   }
   function vColl(r, d) {
     const coll = r.sc[0], count = {}, setCount = {};
     d.stations.forEach(s => { count[s.system] = (count[s.system] || 0) + 1; if (s.set) setCount[s.set] = (setCount[s.set] || 0) + 1; });
-    const sys = (d.systems || []).filter(x => count[x.id]).map(x => '<a class="row" href="' + base(r) + '/' + coll + '/sys/' + x.id + '"><span class="ico">' + D.emo(x.emo || '🔬') + '</span><span class="txt"><span class="t">' + esc(x.title) + '</span><span class="s n">' + count[x.id] + ' station' + (count[x.id] === 1 ? '' : 's') + '</span></span><span class="chev">' + I.chev + '</span></a>').join('');
-    const sets = (d.sets || []).filter(x => setCount[x.id]).map(x => '<a class="row" href="' + base(r) + '/' + coll + '/set/' + x.id + '"><span class="ico">' + I.folders + '</span><span class="txt"><span class="t">' + esc(x.title) + '</span><span class="s">' + esc(x.sub || 'Full set, in exam order') + '</span><span class="s n">' + setCount[x.id] + ' stations</span></span><span class="chev">' + I.chev + '</span></a>').join('');
+    const sets = (d.sets || []).filter(x => setCount[x.id]).map(x => row(base(r) + '/' + coll + '/set/' + x.id, I.folders, x.title, setCount[x.id] + ' stations')).join('');
+    const sys = (d.systems || []).filter(x => count[x.id]).map(x => row(base(r) + '/' + coll + '/sys/' + x.id, D.emo(x.emo || '🔬'), x.title, count[x.id] + ' station' + (count[x.id] === 1 ? '' : 's'))).join('');
     return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: COLL[coll], href: base(r) + '/' + coll }]) + '<h1>' + COLL[coll] + '</h1>' +
       (d.stations.length ? '' : '<p class="empty">Stations are being checked and will appear here soon.</p>') +
       (sets ? '<h2>Full sets</h2><div class="list">' + sets + '</div>' : '') + (sys ? '<h2>By system</h2><div class="list">' + sys + '</div>' : ''));
   }
-  function seg(name, opts, cur) { return '<div class="seg" role="radiogroup">' + opts.map(([v, t]) => '<button role="radio" aria-checked="' + (String(cur) === String(v)) + '" class="' + (String(cur) === String(v) ? 'on' : '') + '" data-a="scset" data-f="' + name + '" data-v="' + v + '">' + t + '</button>').join('') + '</div>'; }
-  function vSetup(r, d) {
-    const coll = r.sc[0], scope = r.sc[1], id = r.sc[2], s = getSetup();
-    const n = d.stations.filter(x => scope === 'set' ? x.set === id : x.system === id).length;
-    const title = scope === 'set' ? ((d.sets || []).find(x => x.id === id) || {}).title : ((d.systems || []).find(x => x.id === id) || {}).title;
-    const timerOpts = [['off', 'Off'], ['1', '1 min'], ['2', '2 min'], ['3', '3 min'], ['5', '5 min'], ['custom', 'Custom']].filter(o => !(s.mode === 'exam' && o[0] === 'off'));
+  const seg = (name, opts, curv) => '<div class="seg" role="radiogroup">' + opts.map(([v, t]) => '<button role="radio" aria-checked="' + (String(curv) === String(v)) + '" class="' + (String(curv) === String(v) ? 'on' : '') + '" data-a="scset" data-f="' + name + '" data-v="' + v + '">' + t + '</button>').join('') + '</div>';
+  function vSetup(r) {
+    const coll = r.sc[0], scope = r.sc[1], id = r.sc[2], s = getSetup(), isDeck = coll === 'deck', d = SC.data[coll] || {};
+    const n = isDeck ? dueIds().filter(byKey).length : d.stations.filter(x => scope === 'set' ? x.set === id : x.system === id).length;
+    const title = isDeck ? 'Review deck' : scope === 'set' ? ((d.sets || []).find(x => x.id === id) || {}).title : ((d.systems || []).find(x => x.id === id) || {}).title;
+    const ex = s.mode === 'exam' && !isDeck;
+    const timerOpts = [['off', 'Off'], ['1', '1 min'], ['2', '2 min'], ['3', '3 min'], ['5', '5 min'], ['custom', 'Custom']].filter(o => !(ex && o[0] === 'off'));
     const counts = [['all', 'All ' + n]].concat([5, 10, 20].filter(c => c < n).map(c => [String(c), String(c)]));
-    return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: COLL[coll], href: base(r) + '/' + coll }, { label: title || id, href: location.hash }]) +
-      '<h1>' + esc(title || id) + '</h1><p class="lead">' + n + ' station' + (n === 1 ? '' : 's') + (scope === 'set' ? ' · in exam order' : ' · shuffled') + '</p>' +
-      '<div class="setup">' +
-      '<div class="field"><span class="lbl">Mode</span>' + seg('mode', [['practice', 'Practice'], ['exam', 'Exam']], s.mode) +
-      '<p class="hint">' + (s.mode === 'exam' ? 'Timed, moves on by itself, no going back. Marked at the end.' : 'Check each station as you go. Move freely.') + '</p></div>' +
-      '<div class="field"><span class="lbl">Time per station</span>' + seg('timer', timerOpts, s.mode === 'exam' && s.timer === 'off' ? '3' : s.timer) +
+    return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }].concat(isDeck ? [] : [{ label: COLL[coll], href: base(r) + '/' + coll }]).concat([{ label: title || id, href: location.hash }])) +
+      '<h1>' + esc(title || id) + '</h1><p class="lead">' + n + ' station' + (n === 1 ? '' : 's') + (scope === 'set' ? ' · in exam order' : ' · shuffled') + '</p><div class="setup">' +
+      (isDeck ? '' : '<div class="field"><span class="lbl">Mode</span>' + seg('mode', [['practice', 'Practice'], ['exam', 'Exam']], s.mode) + '<p class="hint">' + (ex ? 'Timed, moves on by itself, no going back. See answers and rate yourself at the end.' : 'See the answer after each station and rate yourself.') + '</p></div>') +
+      '<div class="field"><span class="lbl">Answering</span>' + seg('answer', [['reveal', 'Flashcard'], ['type', 'Type one-word answers']], s.answer) + '</div>' +
+      '<div class="field"><span class="lbl">Time per station</span>' + seg('timer', timerOpts, ex && s.timer === 'off' ? '3' : s.timer) +
       (s.timer === 'custom' ? '<div class="scrow"><input type="number" class="sccustom" min="0.5" max="30" step="0.5" value="' + esc(s.timerMin) + '" aria-label="Minutes per station"><span>minutes</span></div>' : '') + '</div>' +
-      '<div class="field"><span class="lbl">Identify questions</span>' + seg('answer', [['type', 'Type my answer'], ['reveal', 'Reveal & self-mark']], s.answer) + '</div>' +
       (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, s.count) + '</div>' : '') +
-      '</div><button class="btn primary big" data-a="scstart" data-scope="' + scope + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start</button>');
-  }
-  const lead = s => s.lead ? '<p class="sclead">' + esc(s.lead) + '</p>' : '';
-  // stations without a micrograph (recalled questions, definitions) use a single text column
-  const body = (s, right) => s.image ? '<div class="scgrid"><div class="scleft">' + figure(s) + (s.caption ? '<p class="cap">' + esc(s.caption) + '</p>' : '') + '</div>' + right + '</div>' : '<div class="sctext">' + right + '</div>';
-  function vRun() {
-    const R = SC.run, s = st(), exam = R.settings.mode === 'exam', last = R.idx === R.ids.length - 1;
-    const head = '<div class="schead"><button class="iconbtn" data-a="scexit" aria-label="Exit">' + I.x + '</button><span class="pos">Station ' + (R.idx + 1) + ' <small>of ' + R.ids.length + '</small></span>' +
-      (timed(R) ? '<span class="sctime" id="sctime">' + D.fmtTime(R.left != null ? R.left : secs(R)) + '</span>' : '<span></span>') + '</div>' +
-      '<div class="progress"><div style="width:' + Math.round((R.idx + 1) / R.ids.length * 100) + '%"></div></div>';
-    const nav = '<div class="scnav">' + (!exam && R.idx > 0 ? '<button class="btn" data-a="scprev">' + I.arrowL + 'Previous</button>' : '<span></span>') +
-      '<button class="btn primary" data-a="' + (last ? 'scfinish' : 'scnext') + '">' + (last ? 'Finish' : 'Next station') + I.arrowR + '</button></div>';
-    return '<div class="wrap scwrap" id="main">' + head + body(s, '<div class="scright">' + lead(s) + s.questions.map(q => qBlock(s, q, false)).join('') + (exam ? '' : mcqBlock(s)) + '</div>') + nav + '</div>';
-  }
-  function vResults() {
-    const R = SC.last, d = SC.data[R.coll], t = total(R);
-    const rows = R.ids.map((id, i) => {
-      const s = d.byId[id]; let got = 0, max = 0, open = 0; s.questions.forEach(q => { const m = marks(s, q.k); got += m[0]; max += m[1]; if (!m[2]) open++; });
-      return '<a class="row" href="#/sc/review/' + i + '"><span class="ico scnum">' + (i + 1) + '</span><span class="txt"><span class="t">' + esc(s.title || 'Station ' + (i + 1)) + '</span><span class="s">' + Math.round(got * 10) / 10 + '/' + max + ' marks' + (open ? ' · ' + open + ' to mark' : '') + '</span></span><span class="chev">' + I.chev + '</span></a>';
-    }).join('');
-    const back = D.baseHash(R.route, 'course') + '/sc/' + R.coll;
-    return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">STEEPLECHASE</span><b>' + t.pct + '%</b><span>' + t.got + ' / ' + t.max + ' marks · ' + esc(R.label) + '</span>' +
-      (t.open ? '<p class="hint">' + t.open + ' answer' + (t.open === 1 ? '' : 's') + ' still to self-mark. Open a station to tick your key points; your score updates as you go.</p>' : '') + '</section>' +
-      '<h2>Stations</h2><div class="list">' + rows + '</div><div class="scnav"><a class="btn" href="' + back + '">Done</a><button class="btn primary" data-a="scretry">Try again</button></div>');
-  }
-  function vReview(i) {
-    const R = SC.last, d = SC.data[R.coll], s = d.byId[R.ids[i]];
-    const nav = '<div class="scnav">' + (i > 0 ? '<a class="btn" href="#/sc/review/' + (i - 1) + '">' + I.arrowL + 'Previous</a>' : '<a class="btn" href="#/sc/results">Results</a>') +
-      (i < R.ids.length - 1 ? '<a class="btn primary" href="#/sc/review/' + (i + 1) + '">Next' + I.arrowR + '</a>' : '<a class="btn primary" href="#/sc/results">Results</a>') + '</div>';
-    return '<div class="wrap scwrap" id="main"><div class="schead"><a class="iconbtn" href="#/sc/results" aria-label="Back to results">' + I.back + '</a><span class="pos">Review · Station ' + (i + 1) + ' <small>of ' + R.ids.length + '</small></span><span></span></div>' +
-      body(s, '<div class="scright">' + lead(s) + s.questions.map(q => qBlock(s, q, true)).join('') + '</div>') + nav + '</div>';
+      '</div><button class="btn primary big" data-a="scstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start</button>');
   }
 
-  /* ---------- zoom viewer ---------- */
+  /* ---------- pop-ups: zoom and learn more ---------- */
+  function sheet(cls, label, inner) {
+    const z = document.createElement('div'); z.className = cls; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', label); z.innerHTML = inner;
+    const close = () => { z.remove(); document.removeEventListener('keydown', onKey); }, onKey = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKey); z.addEventListener('click', e => { if (e.target === z || e.target.closest('[data-close]')) close(); });
+    document.body.appendChild(z); const f = z.querySelector('[data-close]'); if (f) f.focus(); return z;
+  }
   function openZoom() {
-    const R = SC.run || SC.last, s = location.hash.indexOf('#/sc/review/') === 0 ? SC.data[R.coll].byId[R.ids[+location.hash.split('/').pop()]] : st();
-    SC.zoom = 1; const z = document.createElement('div'); z.className = 'sczoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', 'Enlarged image');
-    z.innerHTML = '<div class="zbar"><button class="iconbtn" data-z="-" aria-label="Zoom out">−</button><button class="iconbtn" data-z="+" aria-label="Zoom in">+</button><button class="iconbtn" data-z="x" aria-label="Close">' + I.x + '</button></div><div class="zpane"><div class="zin">' + figure(s, true) + '</div></div>';
+    SC.zoom = 1;
+    const z = sheet('sczoom', 'Enlarged image', '<div class="zbar"><button class="iconbtn" data-z="-" aria-label="Zoom out">−</button><button class="iconbtn" data-z="+" aria-label="Zoom in">+</button><button class="iconbtn" data-close aria-label="Close">' + I.x + '</button></div><div class="zpane"><div class="zin">' + figure(cur(), true) + '</div></div>');
     const zin = z.querySelector('.zin'), set = v => { SC.zoom = Math.max(1, Math.min(4, v)); zin.style.width = SC.zoom * 100 + '%'; };
-    z.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; if (b.dataset.z === 'x') z.remove(); else set(SC.zoom + (b.dataset.z === '+' ? .75 : -.75)); });
+    z.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) set(SC.zoom + (b.dataset.z === '+' ? .75 : -.75)); });
     let lastTap = 0; z.querySelector('.zpane').addEventListener('pointerup', () => { const t = Date.now(); if (t - lastTap < 300) set(SC.zoom > 1 ? 1 : 2.5); lastTap = t; });
-    document.addEventListener('keydown', function esc_(e) { if (e.key === 'Escape') { z.remove(); document.removeEventListener('keydown', esc_); } });
-    document.body.appendChild(z); z.querySelector('[data-z="x"]').focus();
+  }
+  function openLearn() {
+    const s = cur(), L = s.learn || {};
+    const lines = body => { let out = '', inList = false; body.split('\n').forEach(line => { const t = line.trim(); if (t.startsWith('- ')) { if (!inList) { out += '<ul>'; inList = true; } out += '<li>' + esc(t.slice(2)) + '</li>'; } else { if (inList) { out += '</ul>'; inList = false; } if (t) out += '<p>' + esc(t) + '</p>'; } }); return out + (inList ? '</ul>' : ''); };
+    const sec = (L.sections || []).map(x => '<h3>' + esc(x.h) + '</h3>' + lines(x.body)).join('');
+    const cmp = L.compare ? '<h3>' + esc(L.compare.title || 'Telling it apart') + '</h3><div class="cmpwrap"><table class="cmp"><thead><tr>' + L.compare.cols.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + L.compare.rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' : '';
+    const fall = sec || cmp ? '' : s.questions.filter(q => q.explain).map(q => '<h3>' + esc(q.k) + '. ' + esc(q.text) + '</h3><p>' + esc(q.explain) + '</p>').join('');
+    sheet('sclearn', 'Learn more', '<div class="sheetcard"><div class="sheethead"><b>' + esc(L.title || s.title || 'Learn more') + '</b><button class="iconbtn" data-close aria-label="Close">' + I.x + '</button></div>' + (L.summary ? '<p class="sum">' + esc(L.summary) + '</p>' : '') + sec + cmp + fall + '</div>');
   }
 
   /* ---------- public API used by app.js ---------- */
@@ -258,49 +274,47 @@
     async view(r) {
       stopTimer();
       const sub = r.sc || [];
-      if (r.scTop === 'run') { if (!SC.run) return null; await load(SC.run.coll); return vRun(); }
-      if (r.scTop === 'results') { if (!SC.last) return null; return vResults(); }
-      if (r.scTop === 'review') { if (!SC.last) return null; const i = Math.max(0, Math.min(SC.last.ids.length - 1, +sub[0] || 0)); return vReview(i); }
+      await loadAll();
+      if (r.scTop === 'run') return SC.run ? vRun() : null;
+      if (r.scTop === 'results') return SC.last ? vResults() : null;
       if (!sub[0]) return vHome(r);
-      const d = await load(sub[0] === 'originals' ? 'originals' : 'past');
-      if (sub[1] === 'sys' || sub[1] === 'set') return vSetup(r, d);
-      return vColl(r, d);
+      if (sub[0] === 'deck' || sub[1] === 'sys' || sub[1] === 'set') return vSetup(r);
+      return vColl(r, SC.data[sub[0] === 'originals' ? 'originals' : 'past']);
     },
-    after(r) {
-      if (r.scTop === 'run') { startTimer(); prefetch(); const R = SC.run; if (R.settings.mode === 'exam') { const f = document.querySelector('.scin'); if (f && window.innerWidth > 900) f.focus(); } }
-    },
+    after(r) { if (r.scTop === 'run' && SC.run) { startTimer(); prefetch(); } },
     click(act, el) {
       const R = SC.run;
       switch (act) {
         case 'scset': { const s = getSetup(); s[el.dataset.f] = el.dataset.v; if (el.dataset.f === 'mode') s.timer = s.mode === 'exam' ? (s.timer === 'off' ? '3' : s.timer) : 'off'; store.set(SETUP, s); D.render(); break; }
         case 'scstart': {
-          const r = D.route(), s = getSetup(); const c = document.querySelector('.sccustom'); if (c) s.timerMin = +c.value || 3;
-          if (s.mode === 'exam' && s.timer === 'off') s.timer = '3'; store.set(SETUP, s);
-          SC.run = newRun(r, SC.data[r.sc[0] === 'originals' ? 'originals' : 'past'], el.dataset.scope, el.dataset.id, s); save(); D.go('#/sc/run'); break;
+          const r = D.route(), s = getSetup(), c = document.querySelector('.sccustom'); if (c) s.timerMin = +c.value || 3;
+          if (r.sc[0] === 'deck') s.mode = 'practice';
+          if (s.mode === 'exam' && s.timer === 'off') s.timer = '3';
+          store.set(SETUP, Object.assign(getSetup(), { timerMin: s.timerMin }));
+          SC.run = newRun(r, el.dataset.scope, el.dataset.id, s); save(); D.go('#/sc/run'); break;
         }
-        case 'scresume': { SC.run = store.get(SAVE, null); if (!SC.run) return D.render(); load(SC.run.coll).then(() => D.go('#/sc/run')); break; }
-        case 'scdiscard': store.del(SAVE); D.toast('Saved steeplechase discarded'); D.render(); break;
-        case 'scnext': commitTyped(); next(); break;
-        case 'scprev': commitTyped(); R.idx--; R.left = null; save(); D.go('#/sc/run'); break;
-        case 'scfinish': commitTyped(); if (R.settings.mode === 'exam' || confirm('Finish and see your score?')) finish(); break;
+        case 'scresume': SC.run = store.get(SAVE, null); if (SC.run && SC.run.v === 2) D.go('#/sc/run'); else { SC.run = null; store.del(SAVE); D.render(); } break;
+        case 'scdiscard': store.del(SAVE); D.toast('Saved session discarded'); D.render(); break;
+        case 'screveal': reveal(); break;
+        case 'scrate': rate(R.keys[R.idx], el.dataset.v); go(1); break;
+        case 'scnext': go(1); break;
+        case 'scprev': go(-1); break;
+        case 'sccount': { const t = R.typed[el.dataset.key]; if (t) t.res = 'self'; save(); D.render(); break; }
         case 'scexit': commitTyped(); save(); stopTimer(); D.go(D.baseHash(R.route, 'course') + '/sc'); D.toast('Progress saved'); break;
-        case 'sccheck': { const inp = el.parentNode.querySelector('.scin'), a = A(el.dataset.s, el.dataset.k), q = SC.data[R.coll].byId[el.dataset.s].questions.find(x => x.k === el.dataset.k);
-          a.text = inp.value; a.checked = true; a.right = isRight(q, a.text); save(); D.render(); break; }
-        case 'scshow': { commitTyped(); A(el.dataset.s, el.dataset.k).shown = true; save(); D.render(); break; }
-        case 'scself': { const Rx = SC.run || SC.last; Rx.ans[el.dataset.s] = Rx.ans[el.dataset.s] || {}; const a = Rx.ans[el.dataset.s][el.dataset.k] = Rx.ans[el.dataset.s][el.dataset.k] || {}; a.self = el.dataset.v === '1'; if (SC.run) save(); D.render(); break; }
-        case 'sctick': { const Rx = SC.run || SC.last; Rx.ans[el.dataset.s] = Rx.ans[el.dataset.s] || {}; const a = Rx.ans[el.dataset.s][el.dataset.k] = Rx.ans[el.dataset.s][el.dataset.k] || {}; a.tick = a.tick || {}; a.tick[el.dataset.i] = el.checked; a.shown = true; if (SC.run) save(); break; }
-        case 'scmcq': R.mcqOpen = el.dataset.s; D.render(); break;
-        case 'scmcqpick': R.mcqAns = R.mcqAns || {}; R.mcqAns[el.dataset.s + ':' + el.dataset.q] = el.dataset.k; D.render(); break;
+        case 'scmcq': R.mcqOpen = R.keys[R.idx]; D.render(); break;
+        case 'scmcqpick': R.mcqAns = R.mcqAns || {}; R.mcqAns[R.keys[R.idx] + ':' + el.dataset.q] = el.dataset.k; D.render(); break;
         case 'sczoom': openZoom(); break;
-        case 'scretry': { const L = SC.last; SC.run = Object.assign({}, L, { ids: L.ids.slice(), idx: 0, ans: {}, left: null, finished: false, started: Date.now(), mcqAns: {}, mcqOpen: null }); save(); D.go('#/sc/run'); break; }
+        case 'sclearn': openLearn(); break;
+        case 'scretry': { const L = SC.last, uniq = L.keys.filter((k, i) => L.keys.indexOf(k) === i);
+          SC.run = Object.assign({}, L, { keys: L.settings.mode === 'exam' ? uniq : D.shuffle(uniq), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, left: null, reviewing: false, mcqAns: {}, mcqOpen: null, started: Date.now() }); save(); D.go('#/sc/run'); break; }
       }
     },
     keydown(e) {
-      if (e.key === 'Enter' && e.target.classList.contains('scin') && e.target.tagName === 'INPUT') {
-        e.preventDefault(); const b = e.target.parentNode.querySelector('[data-a="sccheck"]'); if (b) b.click(); else { const n = document.querySelector('[data-a="scnext"],[data-a="scfinish"]'); const ins = [...document.querySelectorAll('input.scin')], i = ins.indexOf(e.target); if (ins[i + 1]) ins[i + 1].focus(); else if (n) n.click(); }
-      }
+      if (e.key !== 'Enter' || !e.target.classList || !e.target.classList.contains('scin')) return;
+      e.preventDefault(); const ins = [...document.querySelectorAll('input.scin')], i = ins.indexOf(e.target);
+      if (ins[i + 1]) ins[i + 1].focus(); else { const b = document.querySelector('[data-a="screveal"],[data-a="scnext"]'); if (b) b.click(); }
     },
     stop: stopTimer,
-    _isRight: isRight, _norm: norm
+    _check: check, _norm: norm
   };
 })();
