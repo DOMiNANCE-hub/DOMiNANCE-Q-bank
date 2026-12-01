@@ -30,7 +30,8 @@
       SC.data[coll] = d; return d;
     });
   }
-  const loadAll = () => Promise.all([load('past'), load('originals')]);
+  const loadAll = () => Promise.all([load('past'), load('originals'), SC.learn ? 0 : D.getJSON('data/steeplechase/learn.json').then(l => { SC.learn = l; }, () => { SC.learn = {}; })]);
+  const learnOf = s => (typeof s.learn === 'string' ? (SC.learn || {})[s.learn] : s.learn) || null;
   const byKey = key => { const [c, id] = String(key).split('|'); return SC.data[c] && SC.data[c].byId[id]; };
   const keyOf = s => s.coll + '|' + s.id;
 
@@ -174,7 +175,7 @@
         : '<p class="ans">' + esc(q.answer || '') + '</p>';
       return '<div class="acard"><p class="aq"><b>' + esc(q.k) + '.</b> ' + esc(q.text) + '</p>' + mine + body + '</div>';
     }).join('');
-    const more = s.learn || s.questions.some(q => q.explain) ? '<button class="btn ghost small morebtn" data-a="sclearn">' + I.book + 'Learn more</button>' : '';
+    const more = learnOf(s) || s.questions.some(q => q.explain) ? '<button class="btn ghost small morebtn" data-a="sclearn">' + I.book + 'Learn more</button>' : '';
     const sug = suggest(s, R), curR = R.rating[k];
     const rateRow = '<p class="hint center">How did you do?</p><div class="rate">' + RATE.map(([v, t, c]) => '<button class="rb ' + c + (curR === v ? ' on' : !curR && sug === v ? ' sug' : '') + '" data-a="scrate" data-v="' + v + '">' + t + '</button>').join('') + '</div>';
     return lead(s) + cards + more + (s.mcq && s.mcq.length && !exam(R) ? mcqBlock(s, R) : '') + rateRow;
@@ -261,7 +262,7 @@
     let lastTap = 0; z.querySelector('.zpane').addEventListener('pointerup', () => { const t = Date.now(); if (t - lastTap < 300) set(SC.zoom > 1 ? 1 : 2.5); lastTap = t; });
   }
   function openLearn() {
-    const s = cur(), L = s.learn || {};
+    const s = cur(), L = learnOf(s) || {};
     const lines = body => { let out = '', inList = false; body.split('\n').forEach(line => { const t = line.trim(); if (t.startsWith('- ')) { if (!inList) { out += '<ul>'; inList = true; } out += '<li>' + esc(t.slice(2)) + '</li>'; } else { if (inList) { out += '</ul>'; inList = false; } if (t) out += '<p>' + esc(t) + '</p>'; } }); return out + (inList ? '</ul>' : ''); };
     const sec = (L.sections || []).map(x => '<h3>' + esc(x.h) + '</h3>' + lines(x.body)).join('');
     const cmp = L.compare ? '<h3>' + esc(L.compare.title || 'Telling it apart') + '</h3><div class="cmpwrap"><table class="cmp"><thead><tr>' + L.compare.cols.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + L.compare.rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' : '';
