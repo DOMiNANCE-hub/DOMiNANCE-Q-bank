@@ -48,6 +48,7 @@ for s in d['stations']:
     sysname=so.get('system') or s.get('system') or 'Other'; sy=SYS.get(sysname,SYS['Other']); systems[sy[0]]={'id':sy[0],'title':sy[1],'emo':sy[2]}
     qs=[]; allready=True
     for i,q in enumerate(s['questions']):
+        if so.get('q',{}).get(q['question_id'],{}).get('drop'): continue
         qq,ok=qconv(q, so.get('q',{}).get(q['question_id'],{}))
         if not re.fullmatch(r'[a-z]{1,2}|[ivx]{1,4}|\d{1,2}',qq['k'] or ''): qq['k']='abcdefghij'[i]
         qs.append(qq); allready&=ok

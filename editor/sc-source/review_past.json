@@ -803,7 +803,23 @@
   }
  },
  "PQ-GYASI-2-P51": {
-  "image": "exam/PQ-GYASI-2-P51"
+  "image": "exam/PQ-GYASI-2-P51",
+  "q": {
+   "PQ-GYASI-2-P51-Q01": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-GYASI-2-P51-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-2-P51-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-2-P51-Q04": {
+    "approved": true
+   }
+  },
+  "lead": "One part of this station asked you to name labelled structures. The letters cannot be read on the surviving exam photo, so that part is left out."
  },
  "PQ-GYASI-2": {
   "image": "exam/PQ-GYASI-2"
@@ -812,10 +828,92 @@
   "image": "exam/PQ-GYASI-21"
  },
  "PQ-GYASI-22-P45": {
-  "image": "exam/PQ-GYASI-22-P45"
+  "image": "exam/PQ-GYASI-22-P45",
+  "q": {
+   "PQ-GYASI-22-P45-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-22-P45-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-22-P45-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-22-P45-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Parietal (oxyntic) cells",
+     "explanation": "D points to the large pale-pink cells in the upper and middle parts of the gastric glands: parietal cells. The blue cells deeper down are chief cells.",
+     "type": "short",
+     "key_points": [],
+     "accepted_answers": [
+      "Parietal cells",
+      "Parietal cell",
+      "Oxyntic cells",
+      "Oxyntic cell"
+     ]
+    }
+   },
+   "PQ-GYASI-22-P45-Q05": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Secrete hydrochloric acid and intrinsic factor (needed to absorb vitamin B12)",
+     "explanation": "Parietal cells make the acid of gastric juice and intrinsic factor.",
+     "type": "list",
+     "key_points": [
+      "Secrete hydrochloric acid",
+      "Secrete intrinsic factor for vitamin B12 absorption"
+     ]
+    }
+   }
+  }
  },
  "PQ-GYASI-22": {
-  "image": "exam/PQ-GYASI-22"
+  "image": "exam/PQ-GYASI-22",
+  "q": {
+   "PQ-GYASI-22-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-22-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-22-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-22-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Brunner (duodenal) glands",
+     "explanation": "The arrows point to the mucous glands in the submucosa, below the muscularis mucosae: Brunner glands, found only in the duodenum.",
+     "type": "short",
+     "key_points": [],
+     "accepted_answers": [
+      "Brunner glands",
+      "Brunner's glands",
+      "Duodenal glands",
+      "Submucosal glands",
+      "Submucosal Brunner glands"
+     ]
+    }
+   },
+   "PQ-GYASI-22-Q05": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Secrete alkaline (bicarbonate-rich) mucus that neutralises acid chyme from the stomach and protects the duodenal lining",
+     "explanation": "Brunner glands protect the duodenum from stomach acid.",
+     "type": "list",
+     "key_points": [
+      "Secrete alkaline, bicarbonate-rich mucus",
+      "Neutralise acid chyme from the stomach",
+      "Protect the duodenal mucosa"
+     ]
+    }
+   }
+  }
  },
  "PQ-GYASI-24": {
   "image": "exam/PQ-GYASI-24"
@@ -889,7 +987,38 @@
   "image": "exam/PQ-GYASI-32"
  },
  "PQ-GYASI-36": {
-  "image": "exam/PQ-GYASI-36"
+  "image": "exam/PQ-GYASI-36",
+  "q": {
+   "PQ-GYASI-36-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-36-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-36-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Brunner (duodenal) glands",
+     "explanation": "The arrows point to the mucous glands in the submucosa, below the muscularis mucosae: Brunner glands, found only in the duodenum.",
+     "type": "short",
+     "key_points": [],
+     "accepted_answers": [
+      "Brunner glands",
+      "Brunner's glands",
+      "Duodenal glands",
+      "Submucosal glands",
+      "Submucosal Brunner glands"
+     ]
+    }
+   },
+   "PQ-GYASI-36-Q04": {
+    "approved": true
+   },
+   "PQ-GYASI-36-Q05": {
+    "approved": true
+   }
+  }
  },
  "PQ-GYASI-37": {
   "image": "exam/PQ-GYASI-37"
@@ -998,7 +1127,24 @@
   }
  },
  "PQ-GYASI-52": {
-  "image": "exam/PQ-GYASI-52"
+  "image": "exam/PQ-GYASI-52",
+  "q": {
+   "PQ-GYASI-52-Q01": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-GYASI-52-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-52-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-52-Q04": {
+    "approved": true,
+    "drop": true
+   }
+  },
+  "lead": "Two parts of this station asked about labelled structures. The letters cannot be read on the surviving exam photo, so those parts are left out."
  },
  "PQ-GYASI-53": {
   "image": "exam/PQ-GYASI-53"
@@ -1027,7 +1173,26 @@
   }
  },
  "PQ-GYASI-54": {
-  "image": "exam/PQ-GYASI-54"
+  "image": "exam/PQ-GYASI-54",
+  "q": {
+   "PQ-GYASI-54-Q01": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-GYASI-54-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-54-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-54-Q04": {
+    "approved": true
+   },
+   "PQ-GYASI-54-Q05": {
+    "approved": true
+   }
+  },
+  "lead": "One part of this station asked you to name labelled structures. The letters cannot be read on the surviving exam photo, so that part is left out."
  },
  "PQ-GYASI-55": {
   "image": "exam/PQ-GYASI-55"
@@ -1218,7 +1383,31 @@
   }
  },
  "PQ-OBENG-15": {
-  "image": "exam/PQ-OBENG-15"
+  "image": "exam/PQ-OBENG-15",
+  "q": {
+   "PQ-OBENG-15-Q01": {
+    "approved": true
+   },
+   "PQ-OBENG-15-Q02": {
+    "approved": true
+   },
+   "PQ-OBENG-15-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Corpus amylaceum (prostatic concretion)",
+     "explanation": "A points to a rounded, pink, layered mass inside a gland lumen: a corpus amylaceum, typical of the prostate and commoner with age.",
+     "type": "short",
+     "key_points": [],
+     "accepted_answers": [
+      "Corpora amylacea",
+      "Corpus amylaceum",
+      "Prostatic concretion",
+      "Prostatic concretions"
+     ]
+    }
+   }
+  }
  },
  "PQ-OBENG-18": {
   "image": "exam/PQ-OBENG-18",
