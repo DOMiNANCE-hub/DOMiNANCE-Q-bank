@@ -2660,5 +2660,105 @@
     "approved": true
    }
   }
+ },
+ "PQ-RECALL-09": {
+  "q": {
+   "PQ-RECALL-09-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Inactive: mostly fat and connective tissue, a few ducts with small buds, almost no alveoli; Early pregnancy: ducts branch and alveolar buds multiply; connective tissue starts to shrink; Late pregnancy: lobules full of alveoli with some secretion; little stroma left; Lactating: large alveoli with wide lumens full of milk and fat droplets; very little stroma",
+     "key_points": [
+      "Inactive: mostly fat and connective tissue, a few ducts with small buds, almost no alveoli",
+      "Early pregnancy: ducts branch and alveolar buds multiply; connective tissue starts to shrink",
+      "Late pregnancy: lobules full of alveoli with some secretion; little stroma left",
+      "Lactating: large alveoli with wide lumens full of milk and fat droplets; very little stroma"
+     ],
+     "explanation": "Rank the four by how much of the field is gland versus fat and connective tissue, and by whether the alveoli contain secretion.",
+     "marks_hint": 4
+    }
+   }
+  },
+  "lead": "The four specimens are not in the recalled paper. Use the answer to learn how to tell the stages apart.",
+  "learn": "mammary"
+ },
+ "PQ-RECALL-10": {
+  "q": {
+   "PQ-RECALL-10-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Chief (principal) cells; Oxyphil cells",
+     "key_points": [
+      "Chief (principal) cells",
+      "Oxyphil cells"
+     ],
+     "explanation": "The two cell types of the parathyroid. Chief cells are small and numerous; oxyphil cells are larger and pink. The recalled paper does not show which letter is which.",
+     "marks_hint": 2
+    }
+   },
+   "PQ-RECALL-10-Q02": {
+    "approved": true
+   },
+   "PQ-RECALL-10-Q03": {
+    "approved": true
+   }
+  },
+  "learn": "parathyroid"
+ },
+ "PQ-RECALL-22": {
+  "q": {
+   "PQ-RECALL-22-Q01": {
+    "approved": true
+   }
+  },
+  "lead": "The tooth diagram is not in the recalled paper, so only the functions are given.",
+  "learn": "tooth"
+ },
+ "PQ-RECALL-25": {
+  "q": {
+   "PQ-RECALL-25-Q01": {
+    "approved": true
+   }
+  },
+  "learn": "smooth-muscle"
+ },
+ "PQ-RECALL-26": {
+  "q": {
+   "PQ-RECALL-26-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Walls of the atria; Walls of the ventricles; Interatrial and interventricular septa; Myocardial sleeves extending into the roots of the pulmonary veins and venae cavae",
+     "key_points": [
+      "Walls of the atria",
+      "Walls of the ventricles",
+      "Interatrial and interventricular septa",
+      "Myocardial sleeves extending into the roots of the pulmonary veins and venae cavae"
+     ],
+     "explanation": "Cardiac muscle is found only in the heart and the first part of the great veins entering it.",
+     "marks_hint": 4
+    }
+   }
+  },
+  "learn": "cardiac-muscle"
+ },
+ "PQ-RECALL-21": {
+  "hide": true
+ },
+ "PQ-RECALL-23": {
+  "hide": true
+ },
+ "PQ-GYASI-10": {
+  "hide": true
+ },
+ "PQ-GYASI-12": {
+  "hide": true
+ },
+ "PQ-GYASI-14": {
+  "hide": true
  }
 }
