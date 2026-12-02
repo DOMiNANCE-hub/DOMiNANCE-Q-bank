@@ -407,11 +407,251 @@
      "type": "list",
      "marks_hint": 6
     }
+   },
+   "PQ-GYASI-20-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-20-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-20-Q04": {
+    "approved": true
    }
   }
  },
  "PQ-GYASI-12-P81": {
   "hide": true,
   "note": "Conflict: question names the stomach; image match says ileum with Peyer patches. Check the photo."
+ },
+ "PQ-GYASI-P1": {
+  "q": {
+   "PQ-GYASI-P1-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-P1-Q02": {
+    "approved": true
+   }
+  }
+ },
+ "PQ-GYASI-P24": {
+  "q": {
+   "PQ-GYASI-P24-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-P24-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-P24-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-P24-Q04": {
+    "approved": true
+   }
+  }
+ },
+ "PQ-GYASI-P11": {
+  "q": {
+   "PQ-GYASI-P11-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-P11-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-P11-Q03": {
+    "approved": true
+   }
+  }
+ },
+ "PQ-GYASI-P13": {
+  "q": {
+   "PQ-GYASI-P13-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-P13-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-P13-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-P13-Q04": {
+    "approved": true
+   },
+   "PQ-GYASI-P13-Q05": {
+    "approved": true
+   }
+  }
+ },
+ "PQ-GYASI-33": {
+  "q": {
+   "PQ-GYASI-33-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-33-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-33-Q03": {
+    "approved": true
+   }
+  }
+ },
+ "PQ-GYASI-23": {
+  "q": {
+   "PQ-GYASI-23-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-23-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-23-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-23-Q04": {
+    "approved": true
+   },
+   "PQ-GYASI-23-Q05": {
+    "approved": true
+   }
+  }
+ },
+ "PQ-GYASI-P76": {
+  "q": {
+   "PQ-GYASI-P76-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-P76-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-P76-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-P76-Q04": {
+    "approved": true
+   },
+   "PQ-GYASI-P76-Q05": {
+    "approved": true
+   }
+  }
+ },
+ "PQ-GYASI-11": {
+  "q": {
+   "PQ-GYASI-11-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Anorectal junction",
+     "explanation": "The photo shows rectal mucosa with straight crypts on one side changing to stratified squamous epithelium of the anal canal on the other, over a thick internal anal sphincter.",
+     "type": "short",
+     "key_points": [],
+     "accepted_answers": [
+      "Anorectal junction",
+      "Recto-anal junction",
+      "Rectoanal junction",
+      "Anal canal"
+     ]
+    }
+   },
+   "PQ-GYASI-11-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Rectal side: simple columnar epithelium; Straight crypts packed with goblet cells; Abrupt change to stratified squamous epithelium of the anal canal; Thick circular smooth muscle forming the internal anal sphincter; Submucosa with large veins (haemorrhoidal plexus); No villi",
+     "explanation": "These landmarks show where the rectum meets the anal canal.",
+     "type": "list",
+     "key_points": [
+      "Simple columnar epithelium on the rectal side",
+      "Straight crypts full of goblet cells",
+      "Abrupt change to stratified squamous epithelium",
+      "Thick internal anal sphincter (circular smooth muscle)",
+      "Submucosa with large veins",
+      "No villi"
+     ],
+     "accepted_answers": 6
+    }
+   }
+  }
+ },
+ "PQ-GYASI-34": {
+  "q": {
+   "PQ-GYASI-34-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Duodenum (small intestine)",
+     "explanation": "Villi and crypts make it small intestine; mucous glands in the submucosa (Brunner glands) make it the duodenum.",
+     "type": "short",
+     "key_points": [],
+     "accepted_answers": [
+      "Duodenum",
+      "Small intestine",
+      "Duodenum (small intestine)"
+     ]
+    }
+   },
+   "PQ-GYASI-34-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Mucosal villi; Crypts of Lieberkühn; Simple columnar epithelium with goblet cells; Brunner glands in the submucosa; Lymphoid nodules in the mucosa; Muscularis mucosae; Inner circular and outer longitudinal muscularis externa",
+     "explanation": "Brunner glands are the giveaway for the duodenum.",
+     "type": "list",
+     "key_points": [
+      "Mucosal villi",
+      "Crypts of Lieberkühn",
+      "Simple columnar epithelium with goblet cells",
+      "Brunner glands in the submucosa",
+      "Lymphoid nodules",
+      "Muscularis mucosae",
+      "Inner circular and outer longitudinal muscle"
+     ],
+     "accepted_answers": 6
+    }
+   },
+   "PQ-GYASI-34-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-34-Q04": {
+    "approved": true
+   },
+   "PQ-GYASI-34-Q05": {
+    "approved": true
+   }
+  }
+ },
+ "PQ-GYASI-7": {
+  "q": {
+   "PQ-GYASI-7-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Upper third of the oesophagus",
+     "explanation": "Stratified squamous lining and submucosal mucous glands make it oesophagus; the muscularis externa here is skeletal muscle (large polygonal fibres with peripheral nuclei), which is found in the upper third.",
+     "type": "short",
+     "key_points": [],
+     "accepted_answers": [
+      "Upper third",
+      "Upper oesophagus",
+      "Upper third of oesophagus",
+      "Upper part of oesophagus",
+      "Proximal oesophagus"
+     ]
+    }
+   },
+   "PQ-GYASI-7-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-7-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-7-Q04": {
+    "approved": true
+   },
+   "PQ-GYASI-7-Q05": {
+    "approved": true
+   }
+  }
+ },
+ "PQ-GYASI-5": {
+  "hide": true,
+  "note": "Asks which part of the oesophagus; atlas drawing does not settle the muscle type."
  }
 }
