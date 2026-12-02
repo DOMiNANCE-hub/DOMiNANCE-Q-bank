@@ -2,7 +2,7 @@
    Shell + questions: network first when online (so a fresh launch shows the latest),
    cached copy when offline. The whole bank is precached on install, so it works fully
    offline after the first visit. Images: cache first (file names never change). */
-const CACHE = 'dq-v87';
+const CACHE = 'dq-v89';
 const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './manifest.webmanifest',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
@@ -55,9 +55,7 @@ function netFirst(req, c) {
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.endsWith('reports.html')) return;
-  if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) {
-    e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }))));
-    return;
-  }
+  // Photos go straight to the network (browser HTTP cache handles repeats); intercepting them broke loading on protected previews.
+  if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) return;
   e.respondWith(caches.open(CACHE).then(c => netFirst(req, c)));
 });
