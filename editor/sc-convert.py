@@ -49,7 +49,7 @@ for s in d['stations']:
     qs=[]; allready=True
     for i,q in enumerate(s['questions']):
         qq,ok=qconv(q, so.get('q',{}).get(q['question_id'],{}))
-        if not qq['k']: qq['k']='abcdefgh'[i]
+        if not re.fullmatch(r'[a-z]{1,2}|[ivx]{1,4}|\d{1,2}',qq['k'] or ''): qq['k']='abcdefghij'[i]
         qs.append(qq); allready&=ok
     key=so.get('image') or (r.get('matched_image_key') if r.get('match_status','').startswith('Confirmed') and 'DISPUTED' not in r.get('final_consensus_identification','') else None)
     img=imgman.get(key) if key else None
