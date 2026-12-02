@@ -315,6 +315,7 @@
     async view(r) {
       stopTimer();
       const sub = r.sc || [];
+      if (r.scTop === 'run' && !SC.run) { const s = store.get(SAVE, null); if (s && s.v === 2) SC.run = s; } // reopened after a reload: carry on where they were
       await Promise.all(collsFor(r).map(load));
       if (r.scTop === 'run') return SC.run ? vRun() : null;
       if (r.scTop === 'results') return SC.last ? vResults() : null;
