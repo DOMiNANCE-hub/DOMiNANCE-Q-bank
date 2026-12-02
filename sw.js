@@ -2,7 +2,7 @@
    Shell + questions: network first when online (so a fresh launch shows the latest),
    cached copy when offline. The whole bank is precached on install, so it works fully
    offline after the first visit. Images: cache first (file names never change). */
-const CACHE = 'dq-v89';
+const CACHE = 'dq-v90';
 const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './manifest.webmanifest',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
@@ -48,9 +48,15 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
 
+// Network first, but never make the student wait on a slow connection: if the network has not
+// answered within 1.2 s and a saved copy exists, show the saved copy now; the network reply still
+// refreshes the cache for next time.
 function netFirst(req, c) {
-  return fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; })
-    .catch(() => c.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html')));
+  const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
+  const saved = c.match(req, { ignoreSearch: true });
+  const slow = new Promise(res => setTimeout(res, 1200)).then(() => saved).then(hit => hit || net);
+  return Promise.race([net, slow]).catch(() => saved.then(hit => hit || net))
+    .catch(() => caches.match('./index.html'));
 }
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);

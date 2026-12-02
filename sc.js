@@ -30,7 +30,14 @@
       SC.data[coll] = d; return d;
     });
   }
-  const loadAll = () => Promise.all([load('past'), load('originals'), SC.learn ? 0 : D.getJSON('data/steeplechase/learn.json').then(l => { SC.learn = l; }, () => { SC.learn = {}; })]);
+  const loadLearn = () => SC.learn ? Promise.resolve(SC.learn) : (SC.learnP = SC.learnP || D.getJSON('data/steeplechase/learn.json').then(l => (SC.learn = l), () => (SC.learn = {})));
+  // load only the collections a screen needs; the rest arrive in the background
+  const collsFor = (r) => { const sub = r.sc || [];
+    if (r.scTop === 'run' || r.scTop === 'results') { const R = r.scTop === 'run' ? SC.run || store.get(SAVE, null) : SC.last; return [...new Set(((R && R.keys) || []).map(k => String(k).split('|')[0]))]; }
+    if (sub[0] === 'deck') return ['past', 'originals'];
+    if (sub[0] === 'past' || sub[0] === 'originals') return [sub[0]];
+    return []; };
+  const loadAll = () => Promise.all([load('past'), load('originals')]);
   const learnOf = s => (typeof s.learn === 'string' ? (SC.learn || {})[s.learn] : s.learn) || null;
   const byKey = key => { const [c, id] = String(key).split('|'); return SC.data[c] && SC.data[c].byId[id]; };
   const keyOf = s => s.coll + '|' + s.id;
@@ -176,7 +183,7 @@
         : '<p class="ans">' + esc(q.answer || '') + '</p>';
       return '<div class="acard"><p class="aq"><b>' + esc(q.k) + '.</b> ' + esc(q.text) + '</p>' + mine + body + '</div>';
     }).join('');
-    const more = learnOf(s) || s.questions.some(q => q.explain) ? '<button class="btn ghost small morebtn" data-a="sclearn">' + I.book + 'Learn more</button>' : '';
+    const more = s.learn || s.questions.some(q => q.explain) ? '<button class="btn ghost small morebtn" data-a="sclearn">' + I.book + 'Learn more</button>' : '';
     const sug = suggest(s, R), curR = R.rating[k];
     const rateRow = '<p class="hint center">How did you do?</p><div class="rate">' + RATE.map(([v, t, c], i) => '<button class="rb ' + c + (curR === v ? ' on' : !curR && sug === v ? ' sug' : '') + '" data-a="scrate" data-v="' + v + '"><kbd class="kn">' + (i + 1) + '</kbd>' + t + '</button>').join('') + '</div>';
     return lead(s) + spec + cards + more + (s.mcq && s.mcq.length && !exam(R) ? mcqBlock(s, R) : '') + rateRow;
@@ -216,7 +223,7 @@
   const crumbsTo = (r, extra) => D.crumbs(D.trail(r, 'course').concat(extra || []));
   const row = (href, ico, t, sub, cls) => '<a class="row' + (cls || '') + '" href="' + href + '"><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + esc(t) + '</span><span class="s">' + sub + '</span></span><span class="chev">' + I.chev + '</span></a>';
   function vHome(r) {
-    const saved = store.get(SAVE, null), due = dueIds().filter(byKey).length, total = Object.keys(deck()).length;
+    const saved = store.get(SAVE, null), due = dueIds().filter(k => !SC.data[String(k).split('|')[0]] || byKey(k)).length, total = Object.keys(deck()).length;
     const resume = saved && saved.v === 2 ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(saved.label) + '</span><span class="s">Station ' + (saved.idx + 1) + ' of ' + saved.keys.length + '</span></div><button class="btn small" data-a="scdiscard">Discard</button><button class="btn primary small" data-a="scresume">' + I.play + 'Resume</button></div>' : '';
     const deckRow = total ? (due ? row(base(r) + '/deck/all/due', I.refresh, 'Review deck', due + ' station' + (due === 1 ? '' : 's') + ' due now') : '<div class="row soon"><span class="ico">' + I.refresh + '</span><span class="txt"><span class="t">Review deck</span><span class="s">' + total + ' saved · nothing due right now</span></span></div>') : '';
     const hist = store.get('dq.sc.hist.' + r.year + '/' + r.course, []).slice(0, 5);
@@ -231,7 +238,7 @@
     const sys = (d.systems || []).filter(x => count[x.id]).map(x => row(base(r) + '/' + coll + '/sys/' + x.id, D.emo(x.emo || '🔬'), x.title, count[x.id] + ' station' + (count[x.id] === 1 ? '' : 's'))).join('');
     return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: COLL[coll], href: base(r) + '/' + coll }]) + '<h1>' + COLL[coll] + '</h1>' +
       (d.stations.length ? '' : '<p class="empty">Stations are being checked and will appear here soon.</p>') +
-      (sets ? '<h2>Full sets</h2><div class="list">' + sets + '</div>' : '') + (sys ? '<h2>By system</h2><div class="list">' + sys + '</div>' : ''));
+      (sets ? '<h2>Full sets</h2><div class="list cols">' + sets + '</div>' : '') + (sys ? '<h2>By system</h2><div class="list cols">' + sys + '</div>' : ''));
   }
   const seg = (name, opts, curv) => '<div class="seg" role="radiogroup">' + opts.map(([v, t]) => '<button role="radio" aria-checked="' + (String(curv) === String(v)) + '" class="' + (String(curv) === String(v) ? 'on' : '') + '" data-a="scset" data-f="' + name + '" data-v="' + v + '">' + t + '</button>').join('') + '</div>';
   function vSetup(r) {
@@ -303,14 +310,15 @@
     async view(r) {
       stopTimer();
       const sub = r.sc || [];
-      await loadAll();
+      await Promise.all(collsFor(r).map(load));
       if (r.scTop === 'run') return SC.run ? vRun() : null;
       if (r.scTop === 'results') return SC.last ? vResults() : null;
       if (!sub[0]) return vHome(r);
       if (sub[0] === 'deck' || sub[1] === 'sys' || sub[1] === 'set') return vSetup(r);
       return vColl(r, SC.data[sub[0] === 'originals' ? 'originals' : 'past']);
     },
-    after(r) { if (r.scTop === 'run' && SC.run) { startTimer(); prefetch(); } },
+    after(r) { if (r.scTop === 'run' && SC.run) { startTimer(); prefetch(); }
+      const idle = window.requestIdleCallback || (f => setTimeout(f, 400)); idle(() => { loadAll().catch(() => {}); loadLearn().catch(() => {}); }); },
     click(act, el) {
       const R = SC.run;
       switch (act) {
@@ -337,7 +345,7 @@
         case 'scmcqpick': R.mcqAns = R.mcqAns || {}; R.mcqAns[R.keys[R.idx] + ':' + el.dataset.q] = el.dataset.k; D.render(); break;
         case 'sczoom': openZoom(); break;
         case 'scimgretry': { const pic = el.closest('.scpic'), img = pic && pic.querySelector('img'); if (img) { pic.classList.remove('err'); const u = img.src; img.removeAttribute('srcset'); img.src = ''; img.src = u + (u.includes('?') ? '&' : '?') + 'r=' + Date.now(); } break; }
-        case 'sclearn': openLearn(); break;
+        case 'sclearn': loadLearn().then(openLearn); break;
         case 'scretry': { const L = SC.last, uniq = L.keys.filter((k, i) => L.keys.indexOf(k) === i);
           SC.run = Object.assign({}, L, { keys: L.settings.mode === 'exam' ? uniq : D.shuffle(uniq), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, left: null, reviewing: false, mcqAns: {}, mcqOpen: null, started: Date.now() }); save(); D.go('#/sc/run'); break; }
       }
