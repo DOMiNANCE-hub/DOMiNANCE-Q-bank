@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pointer editor · Steeplechase</title><meta name="robots" content="noindex">
+<style>
+body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1f4d;color:#eef3ff}
+.top{position:sticky;top:0;z-index:2;background:#0f1f4d;padding:10px 12px;border-bottom:1px solid #2a3f7a;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,button{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid #3a5299;background:#1a2f6b;color:#eef3ff}
+button.on{background:#f6c453;color:#3a2a00;border-color:#f6c453}button.gold{background:#f6c453;color:#3a2a00}
+.main{max-width:1100px;margin:0 auto;padding:12px}
+.fig{position:relative;background:#000;border-radius:10px;overflow:hidden;touch-action:manipulation;cursor:crosshair}
+.fig img{display:block;width:100%}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+line{stroke:#ffd34d;stroke-linecap:round}circle.tip{fill:#ffd34d}circle.lab{fill:rgba(12,24,60,.88);stroke:#ffd34d}
+text{fill:#fff;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.hint{color:#b9c8f0;font-size:14px;margin:8px 0}.q{color:#d7e2ff;font-size:14px;margin:4px 0}
+.list{font-size:13px;color:#b9c8f0}.done{color:#4ade80}
+</style></head><body>
+<div class="top">
+  <select id="coll"><option value="past">Past stations</option><option value="originals">Originals</option></select>
+  <select id="st"></select>
+  <span id="letters"></span>
+  <button id="undo">Undo letter</button>
+  <button id="prev">◀</button><button id="next">▶</button>
+  <button class="gold" id="dl">Download pointers.json</button>
+</div>
+<div class="main">
+  <p class="hint" id="hint"></p>
+  <div class="fig" id="fig"><img id="img" alt=""><svg id="svg"></svg></div>
+  <div id="qs"></div>
+  <p class="list" id="prog"></p>
+</div>
+<script>
+/* How to use: choose a station, pick a letter, tap the TIP (what it points at), then tap where
+   the LETTER should sit. Work is saved in this browser. When done, press Download and send the
+   file to whoever updates the site; it holds positions as fractions of the image, so they fit any screen. */
+const KEY = 'dq.sc.pointers', saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+let data = null, coll = 'past', idx = 0, letter = 'A', stage = 'tip', tip = null;
+const $ = id => document.getElementById(id), L = 'ABCDEFGH';
+const keep = () => localStorage.setItem(KEY, JSON.stringify(saved));
+const cur = () => data.stations[idx];
+const pts = s => saved[coll + ':' + s.id] || s.pointers || [];
+async function load() {
+  data = await (await fetch('../data/steeplechase/' + coll + '.json', { cache: 'no-cache' })).json();
+  data.stations = data.stations.filter(s => s.image);
+  $('st').innerHTML = data.stations.map((s, i) => '<option value="' + i + '">' + (s.title || s.id) + (saved[coll + ':' + s.id] ? ' ✓' : '') + '</option>').join('');
+  idx = 0; show();
+}
+function show() {
+  const s = cur(); if (!s) { $('hint').textContent = 'No stations with images yet.'; return; }
+  $('st').value = idx; $('img').src = '../' + s.image.src; tip = null; stage = 'tip';
+  $('letters').innerHTML = [...L].map(l => '<button data-l="' + l + '" class="' + (l === letter ? 'on' : '') + '">' + l + '</button>').join(' ');
+  $('qs').innerHTML = s.questions.map(q => '<p class="q"><b>' + q.k + '.</b> ' + q.text + '</p>').join('');
+  draw();
+  const n = data.stations.filter(x => saved[coll + ':' + x.id]).length;
+  $('prog').innerHTML = '<span class="done">' + n + '</span> of ' + data.stations.length + ' stations have pointers saved in this browser.';
+}
+function draw() {
+  const s = cur(), w = s.image.w, h = s.image.h, r = Math.max(w, h) / 60;
+  $('svg').setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+  $('svg').innerHTML = pts(s).map(p => '<line x1="' + p.lx * w + '" y1="' + p.ly * h + '" x2="' + p.x * w + '" y2="' + p.y * h + '" stroke-width="' + r / 4 + '"/><circle class="tip" cx="' + p.x * w + '" cy="' + p.y * h + '" r="' + r / 3.2 + '"/><circle class="lab" cx="' + p.lx * w + '" cy="' + p.ly * h + '" r="' + r + '" stroke-width="' + r / 6 + '"/><text x="' + p.lx * w + '" y="' + p.ly * h + '" font-size="' + r * 1.15 + '">' + p.l + '</text>').join('') +
+    (tip ? '<circle class="tip" cx="' + tip.x * w + '" cy="' + tip.y * h + '" r="' + r / 2 + '"/>' : '');
+  $('hint').textContent = stage === 'tip' ? 'Letter ' + letter + ': tap exactly what it points at.' : 'Letter ' + letter + ': now tap where the letter label should sit.';
+}
+$('fig').addEventListener('click', e => {
+  const b = $('img').getBoundingClientRect(), x = +((e.clientX - b.left) / b.width).toFixed(4), y = +((e.clientY - b.top) / b.height).toFixed(4);
+  if (stage === 'tip') { tip = { x, y }; stage = 'label'; draw(); return; }
+  const s = cur(), list = pts(s).filter(p => p.l !== letter);
+  list.push({ l: letter, x: tip.x, y: tip.y, lx: x, ly: y }); list.sort((a, b) => a.l.localeCompare(b.l));
+  saved[coll + ':' + s.id] = list; keep(); tip = null; stage = 'tip';
+  const nextL = L[L.indexOf(letter) + 1]; if (nextL) letter = nextL; show();
+});
+$('letters').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) { letter = b.dataset.l; tip = null; stage = 'tip'; show(); } });
+$('undo').onclick = () => { const s = cur(), list = pts(s).filter(p => p.l !== letter); saved[coll + ':' + s.id] = list; keep(); show(); };
+$('prev').onclick = () => { if (idx > 0) { idx--; letter = 'A'; show(); } };
+$('next').onclick = () => { if (idx < data.stations.length - 1) { idx++; letter = 'A'; show(); } };
+$('st').onchange = e => { idx = +e.target.value; letter = 'A'; show(); };
+$('coll').onchange = e => { coll = e.target.value; load(); };
+$('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(saved, null, 1)], { type: 'application/json' })); a.download = 'pointers.json'; a.click(); };
+load();
+</script></body></html>

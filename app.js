@@ -52,6 +52,8 @@
     archive: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>',
     spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>',
+    refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"/></svg>',
     cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
   };
 
@@ -94,6 +96,7 @@
     if (seg[0] === 'quiz') return { view: 'quiz' };
     if (seg[0] === 'results') return { view: 'results' };
     if (seg[0] === 'review') return { view: 'review' };
+    if (seg[0] === 'sc') return { view: 'sc', scTop: seg[1] || 'run', sc: seg.slice(2) };
     const year = yearById(seg[0]); if (!year) return { view: 'home' };
     const r = { year: year.id, view: 'year' };
     let i = 1;
@@ -108,6 +111,7 @@
         r.courseSem = courseSem.id; i++;
       }
     }
+    if (seg[i] === 'sc') { r.view = 'sc'; r.sc = seg.slice(i + 1); return r; }
     if (seg[i]) { r.coll = seg[i] === 'curated' ? 'curated' : 'past'; r.view = 'topics'; }
     if (seg[i + 1] === 'setup') r.view = 'setup';
     else if (seg[i + 1]) r.sys = seg[i + 1];
@@ -139,7 +143,7 @@
   function clearBubbles() { clearTimeout(S.bubbleT); document.querySelectorAll('.bubble,.floaty').forEach(b => b.remove()); }
   async function route() {
     if (!S.catalog) return; // still loading; boot calls route() when ready
-    stopTimer(); clearBubbles();
+    stopTimer(); clearBubbles(); if (window.DQSC) window.DQSC.stop();
     S.sheet = null; S.inlineErr = '';
     const r = parseHash();
     if (r.view === 'init') {
@@ -153,13 +157,14 @@
       const year = yearById(r.year), sem = r.sem ? (year.semesters || []).find(s => s.id === r.sem) : null;
       const course = coursesFor(year, sem).find(c => c.id === r.course);
       if (!course || course.status !== 'live') { go(baseHash(r, 'year')); return; }
-      if (r.view !== 'courseSemesters') {
+      if (r.view !== 'courseSemesters' && r.view !== 'sc') {
         if (!S.cache[courseKeyOf(r)] && !S_loading[courseKeyOf(r)] && S.prefetchTok) { S.prefetchTok.abort(); S.prefetchTok = null; } // your tap beats background preloading
         if (!S.cache[courseKeyOf(r)]) $app.innerHTML = wrap(topbar() + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading ' + esc(course.title) + ' questions…</div>');
         const selectedCourse = r.courseSem ? courseObj(r) : course;
         try { await loadCourseOnce(courseKeyOf(r), selectedCourse); } catch (e) { $app.innerHTML = '<div class="wrap"><p class="banner">Questions could not load. Check your connection and refresh.</p></div>'; return; }
       }
     }
+    if (r.view === 'sc') { if (!(await scRefresh(true))) return; window.scrollTo(0, 0); return; }
     if (r.view === 'quiz' && !S.attempt) { go('#/home'); return; }
     if ((r.view === 'results' || r.view === 'review') && !S.last) { go('#/home'); return; }
     render();
@@ -397,7 +402,7 @@
     const coll = k => '<a class="row" href="' + baseHash(Object.assign({}, r, { coll: k }), 'topics') + '"><span class="ico">' + (k === 'past' ? I.archive : I.spark) + '</span><span class="txt"><span class="t">' + COLL[k] + '</span><span class="s">' + COLL_SUB[k] + '</span><span class="s n">' + d[k].length + ' questions</span></span><span class="chev">' + I.chev + '</span></a>';
     return wrap(topbar() + crumbs(trail(r, 'course')) + '<h1>' + esc(c.title) + '</h1><p class="lead">' + (d.past.length && d.curated.length ? 'Choose a collection. Both are sorted by topic.' : 'Questions are sorted by topic.') + '</p>' + resumeCards(ck) +
       '<div class="list">' + ['past', 'curated'].filter(k => d[k].length).map(coll).join('') +
-      (c.steeplechase ? '<div class="row soon" aria-disabled="true"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Spot diagnosis · photomicrograph stations</span><span class="s n">Coming soon</span></span></div>' : '') + '</div>' +
+      (c.steeplechase === 'live' ? '<a class="row" href="' + baseHash(r, 'course') + '/sc"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Spot diagnosis · photomicrograph stations</span></span><span class="chev">' + I.chev + '</span></a>' : c.steeplechase ? '<div class="row soon" aria-disabled="true"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Spot diagnosis · photomicrograph stations</span><span class="s n">Coming soon</span></span></div>' : '') + '</div>' +
       '<h2>Your recent scores</h2>' + (hist.length ? '<div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(COLL[h.coll]) + ' · ' + esc(h.label) + '<br><small>' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : '<p class="empty">Finish a quiz and your scores will show here.</p>'));
   }
 
@@ -917,6 +922,7 @@
       case 'quiz': html = viewQuiz(); break;
       case 'results': html = viewResults(); break;
       case 'review': html = viewReview(); break;
+      case 'sc': html = S.scHtml || ''; break;
       default: html = viewHome();
     }
     document.body.dataset.view = r.view;
@@ -933,6 +939,7 @@
       S.lastVk = vk;
     }
     if (S.sheet) clearBubbles();
+    if (r.view === 'sc' && window.DQSC) window.DQSC.after(r);
     if (r.view === 'quiz') { runFx(); prefetchFigs(S.attempt); }
     if (r.view === 'results' && S.last && S.last.celebrate) {
       S.last.celebrate = false; if (S.last.pct >= 50) SND.play('finish');
@@ -1015,6 +1022,7 @@
       case 'review': go('#/review'); break;
       case 'rfilter': S.reviewFilter = el.dataset.v; render(); break;
       case 'retrywrong': retryWrong(); break;
+      default: if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el);
     }
   });
   document.addEventListener('change', e => {
@@ -1027,6 +1035,7 @@
     if (t.id === 'tmin') { st.timerMin = t.value; putSetup(st); }
   });
   document.addEventListener('keydown', e => {
+    if (S.route && S.route.view === 'sc' && window.DQSC) { window.DQSC.keydown(e); return; }
     if (e.key === 'Escape' && S.sheet) { S.sheet = null; render(); return; }
     if (!S.route || S.route.view !== 'quiz' || S.sheet || !S.attempt) return;
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
@@ -1047,6 +1056,18 @@
   window.addEventListener('scroll', () => { if (!S.autoScrolling) S.userScrolled = true; }, { passive: true });
   ['touchstart', 'wheel', 'keydown'].forEach(ev => window.addEventListener(ev, () => { if (!S.autoScrolling) S.userScrolled = true; }, { passive: true }));
   document.addEventListener('pointerdown', () => SND.unlock(), { once: true });
+  /* ---------- steeplechase module (sc.js, loaded on first use) ---------- */
+  let scLoading = null;
+  function loadSC() { return window.DQSC ? Promise.resolve() : scLoading || (scLoading = new Promise((ok, no) => { const t = document.createElement('script'); t.src = './sc.js'; t.onload = ok; t.onerror = () => { scLoading = null; no(); }; document.head.appendChild(t); })); }
+  async function scRefresh(first) {
+    const r = S.route;
+    if (first && !window.DQSC) $app.innerHTML = wrap(topbar() + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading steeplechase…</div>');
+    try { await loadSC(); S.scHtml = await window.DQSC.view(r); } catch (e) { $app.innerHTML = '<div class="wrap"><p class="banner">Steeplechase could not load. Check your connection and refresh.</p></div>'; return false; }
+    if (S.scHtml == null) { go('#/home'); return false; }
+    if (S.route === r) render(); return true;
+  }
+  window.DQ = { esc, nl, wrap, topbar, crumbs, trail, baseHash, go, toast, store, I, emo, fmtTime, shuffle, getJSON: u => getJSON(u),
+    route: () => S.route, render: () => (S.route && S.route.view === 'sc' ? scRefresh(false) : render()) };
   window.addEventListener('hashchange', route);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').then(reg => {

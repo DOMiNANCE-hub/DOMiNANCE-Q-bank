@@ -2,18 +2,18 @@
    Shell + questions: network first when online (so a fresh launch shows the latest),
    cached copy when offline. The whole bank is precached on install, so it works fully
    offline after the first visit. Images: cache first (file names never change). */
-const CACHE = 'dq-v77';
-const CORE = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest',
+const CACHE = 'dq-v87';
+const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './manifest.webmanifest',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 const DATA = [
-  './data/catalog.json', './data/comments.json', './data/topic-groups.json', './data/topics.json',
+  './data/catalog.json', './data/steeplechase/past.json', './data/steeplechase/learn.json', './data/steeplechase/originals.json', './data/comments.json', './data/topic-groups.json', './data/topics.json',
   './data/past-questions.json',
   './data/physiology/cvs-curated.json',
   './data/anatomy/embryo-past.json', './data/anatomy/embryo-topics.json',
   './data/anatomy/embryo-curated.json',
   './data/anatomy/gross-curated.json', './data/anatomy/gross-past.json', './data/anatomy/gross-topics.json',
-  './data/anatomy/micro-curated.json', './data/anatomy/micro-past.json', './data/anatomy/micro-topics.json',
+  './data/anatomy/micro-curated.json', './data/anatomy/micro-histology-mcqs.json', './data/anatomy/micro-past.json', './data/anatomy/micro-topics.json',
   './data/biochem/biochem-curated.json', './data/biochem/past-questions.json', './data/biochem/topics.json',
   './data/biochem/sem1-topics.json', './data/biochem/sem1-past.json', './data/biochem/sem1-curated.json',
   './data/biochem/sem2-topics.json', './data/biochem/sem2-past.json', './data/biochem/sem2-curated.json',
