@@ -58,7 +58,13 @@ for s in d['stations']:
     st={'id':sid,'system':sy[0],'set':SETS.get(s['source_file'],('set-x','Other'))[0],'order':len(stations),'title':so.get('title') or ('Station '+str(s.get('original_number') or '').replace('[unclear]','').strip()).strip(),
         'lead':so.get('lead') or s.get('station_heading') or '','image':img,'pointers':so.get('pointers',[]),'questions':qs}
     ident=r.get('final_consensus_identification','') if 'DISPUTED' not in r.get('final_consensus_identification','') else ''
-    lk=so.get('learn') or learn_key(ident or r.get('prior_specimen') or (s.get('provisional_specimen') or {}).get('identification') or s.get('station_heading') or '')
+    idq=[q for q in s.get('questions',[]) if re.match(r'(identify|which part|what part|comment|just comment)',(q.get('question_text') or q.get('text') or '').strip().lower())]
+    ida=''
+    for q in idq:
+        a=q.get('answer') or {}
+        ida=(a.get('model_answer') if isinstance(a,dict) else str(a)) or ''
+        if ida: ida=re.split(r'[;:(]',ida)[0]; break
+    lk=so.get('learn') or learn_key(ida) or learn_key(ident or r.get('prior_specimen') or (s.get('provisional_specimen') or {}).get('identification') or s.get('station_heading') or '')
     if lk: st['learn']=lk
     if hidden: st['hidden']=True; stats['hidden']+=1
     else: stats['shown']+=1
