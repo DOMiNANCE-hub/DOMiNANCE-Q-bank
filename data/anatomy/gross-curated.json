@@ -29174,6 +29174,2780 @@
         "C": "Cholesteatoma is a keratinising lesion of the middle ear that can erode ossicles and interfere with conduction.",
         "E": "Otosclerosis commonly fixes the stapes and has a conductive component, unlike typical age-related cochlear loss."
       }
+    },
+    {
+      "id": "dq-g-nrv-001",
+      "type": "single-best",
+      "stem": "Which cranial nerve has the longest intracranial course?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Trochlear nerve (IV)"
+        },
+        {
+          "label": "B",
+          "text": "Abducent nerve (VI)"
+        },
+        {
+          "label": "C",
+          "text": "Oculomotor nerve (III)"
+        },
+        {
+          "label": "D",
+          "text": "Facial nerve (VII)"
+        },
+        {
+          "label": "E",
+          "text": "Vagus nerve (X)"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "The trochlear nerve is the thinnest cranial nerve and has the longest intracranial course: it leaves the back of the midbrain and winds all the way round the brainstem before entering the cavernous sinus. Don't confuse this with the abducent nerve, which has the longest course in the subarachnoid space.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerves",
+      "difficulty": "medium",
+      "notes": {
+        "B": "The abducent nerve has the longest subarachnoid course, not the longest intracranial course. This is a classic mix-up.",
+        "C": "The oculomotor nerve leaves the front of the midbrain and passes fairly directly forward to the cavernous sinus.",
+        "D": "The facial nerve's long course is mostly inside the temporal bone (facial canal), not inside the cranial cavity.",
+        "E": "The vagus has the longest course overall, but most of it is outside the skull, in the neck, thorax and abdomen."
+      }
+    },
+    {
+      "id": "dq-g-nrv-002",
+      "type": "single-best",
+      "stem": "Which cranial nerve is the only one to emerge from the dorsal (posterior) surface of the brainstem?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Oculomotor nerve"
+        },
+        {
+          "label": "B",
+          "text": "Abducent nerve"
+        },
+        {
+          "label": "C",
+          "text": "Trigeminal nerve"
+        },
+        {
+          "label": "D",
+          "text": "Trochlear nerve"
+        },
+        {
+          "label": "E",
+          "text": "Hypoglossal nerve"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "The trochlear nerve emerges from the dorsal midbrain just below the inferior colliculus, then curves forward around the brainstem. Its fibres also cross (decussate) before leaving, so each trochlear nucleus supplies the opposite superior oblique.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerves",
+      "difficulty": "easy",
+      "notes": {
+        "A": "The oculomotor nerve emerges ventrally, in the interpeduncular fossa between the cerebral peduncles.",
+        "B": "The abducent nerve emerges ventrally at the junction of the pons and medulla.",
+        "C": "The trigeminal nerve emerges from the lateral (anterolateral) surface of the pons.",
+        "E": "The hypoglossal nerve emerges ventrally, between the pyramid and the olive of the medulla."
+      }
+    },
+    {
+      "id": "dq-g-nrv-003",
+      "type": "single-best",
+      "stem": "In raised intracranial pressure, a lateral rectus palsy may appear without any lesion at the nerve's nucleus. This 'false localising sign' affects the abducent nerve mainly because it:",
+      "options": [
+        {
+          "label": "A",
+          "text": "lies free within the cavernous sinus next to the ICA"
+        },
+        {
+          "label": "B",
+          "text": "has a long subarachnoid course over the petrous apex"
+        },
+        {
+          "label": "C",
+          "text": "is the thinnest of all the cranial nerves"
+        },
+        {
+          "label": "D",
+          "text": "crosses to the opposite side before it emerges"
+        },
+        {
+          "label": "E",
+          "text": "passes through the tendinous ring with nerve III"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "The abducent nerve runs a long way in the subarachnoid space and bends sharply over the petrous temporal bone. When intracranial pressure rises and the brainstem is pushed down, the nerve is stretched over this ridge, so a sixth-nerve palsy appears even though the lesion is elsewhere.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Its position in the cavernous sinus explains early involvement in cavernous sinus disease, not in raised ICP.",
+        "C": "The trochlear nerve, not the abducent, is the thinnest cranial nerve.",
+        "D": "It is the trochlear nerve whose fibres cross before emerging.",
+        "E": "Passing through the tendinous ring is true, but it does not explain stretching when ICP rises."
+      }
+    },
+    {
+      "id": "dq-g-nrv-004",
+      "type": "single-best",
+      "stem": "A diabetic patient has ptosis and the eye is 'down and out', but the pupil is normal size and reacts to light. The best explanation is that:",
+      "options": [
+        {
+          "label": "A",
+          "text": "the trochlear nerve has been damaged as well"
+        },
+        {
+          "label": "B",
+          "text": "a posterior communicating artery aneurysm is pressing on the nerve"
+        },
+        {
+          "label": "C",
+          "text": "only the sympathetic supply to the eye has been lost"
+        },
+        {
+          "label": "D",
+          "text": "the lesion lies in the Edinger–Westphal nucleus"
+        },
+        {
+          "label": "E",
+          "text": "ischaemia damages central fibres, sparing the outer pupillary fibres"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "The parasympathetic (pupillary) fibres run on the outside of the oculomotor nerve. Diabetic (microvascular) palsy damages the centre of the nerve, so the pupil is usually spared. A compressive lesion such as an aneurysm presses on the outside first, so it typically affects the pupil early.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "hard",
+      "notes": {
+        "A": "Trochlear damage would add vertical double vision; it does not explain sparing of the pupil.",
+        "B": "An aneurysm compresses the nerve from outside, so the pupil is usually dilated early. That is the opposite of this picture.",
+        "C": "Sympathetic loss (Horner syndrome) gives a small pupil and partial ptosis, not a 'down and out' eye.",
+        "D": "An Edinger–Westphal lesion would affect the pupil itself, not spare it."
+      }
+    },
+    {
+      "id": "dq-g-nrv-005",
+      "type": "single-best",
+      "stem": "An aneurysm of which artery most commonly compresses the oculomotor nerve, producing a painful third-nerve palsy with a dilated pupil?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Anterior communicating artery"
+        },
+        {
+          "label": "B",
+          "text": "Middle cerebral artery"
+        },
+        {
+          "label": "C",
+          "text": "Posterior communicating artery"
+        },
+        {
+          "label": "D",
+          "text": "Basilar artery tip"
+        },
+        {
+          "label": "E",
+          "text": "Ophthalmic artery"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The oculomotor nerve passes forward between the posterior cerebral and superior cerebellar arteries, running right beside the posterior communicating artery. An aneurysm here presses on the outer (pupillary) fibres, so the pupil dilates early.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Anterior communicating aneurysms are the commonest overall, but they lie in front of the chiasm and usually cause visual field defects, not III palsy.",
+        "B": "The middle cerebral artery runs laterally in the lateral sulcus, away from nerve III.",
+        "D": "A basilar tip aneurysm can occasionally affect III, but the posterior communicating artery is the classic and commonest cause.",
+        "E": "The ophthalmic artery enters the orbit with the optic nerve, below and away from the oculomotor nerve's course."
+      }
+    },
+    {
+      "id": "dq-g-nrv-006",
+      "type": "single-best",
+      "stem": "Gradenigo syndrome (from petrous apicitis after middle ear infection) classically combines pain in the face with a squint. The two cranial nerves involved are:",
+      "options": [
+        {
+          "label": "A",
+          "text": "trigeminal and abducent"
+        },
+        {
+          "label": "B",
+          "text": "facial and vestibulocochlear"
+        },
+        {
+          "label": "C",
+          "text": "oculomotor and trochlear"
+        },
+        {
+          "label": "D",
+          "text": "glossopharyngeal and vagus"
+        },
+        {
+          "label": "E",
+          "text": "trigeminal and facial"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "At the petrous apex, the trigeminal ganglion and the abducent nerve lie close together. Infection here irritates the trigeminal nerve (deep facial/retro-orbital pain) and the abducent nerve (lateral rectus palsy, so the eye turns in), with ear discharge from otitis media.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "hard",
+      "notes": {
+        "B": "Facial and vestibulocochlear nerves lie in the internal acoustic meatus, not at the petrous apex.",
+        "C": "Oculomotor and trochlear nerves lie further forward, in the lateral wall of the cavernous sinus.",
+        "D": "Glossopharyngeal and vagus nerves leave through the jugular foramen, lower down.",
+        "E": "The facial nerve is not part of the classic triad; the squint comes from the abducent nerve."
+      }
+    },
+    {
+      "id": "dq-g-nrv-007",
+      "type": "single-best",
+      "stem": "In Horner syndrome the ptosis is only partial. This is because the drooping lid results from paralysis of the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "levator palpebrae superioris"
+        },
+        {
+          "label": "B",
+          "text": "orbicularis oculi (palpebral part)"
+        },
+        {
+          "label": "C",
+          "text": "superior rectus muscle"
+        },
+        {
+          "label": "D",
+          "text": "superior tarsal (Müller's) muscle"
+        },
+        {
+          "label": "E",
+          "text": "frontalis muscle"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Horner syndrome is loss of sympathetic supply to the eye. The superior tarsal muscle is smooth muscle supplied by sympathetic fibres and gives only a few millimetres of lid lift, so its loss causes mild ptosis. Complete ptosis means the levator (oculomotor nerve) is paralysed.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Levator palpebrae is supplied by the oculomotor nerve; its paralysis causes complete ptosis, as in III palsy.",
+        "B": "Orbicularis oculi closes the eye (facial nerve); its paralysis widens the eye rather than causing ptosis.",
+        "C": "Superior rectus elevates the eyeball, not the lid, and is supplied by nerve III.",
+        "E": "Frontalis raises the eyebrows (facial nerve); it is not paralysed in Horner syndrome."
+      }
+    },
+    {
+      "id": "dq-g-nrv-008",
+      "type": "single-best",
+      "stem": "After a stroke, a patient cannot smile on the right side but can still wrinkle the forehead on both sides. The lesion is most likely in the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "right facial nerve at the stylomastoid foramen"
+        },
+        {
+          "label": "B",
+          "text": "left motor cortex or corticobulbar fibres"
+        },
+        {
+          "label": "C",
+          "text": "right facial nucleus in the pons"
+        },
+        {
+          "label": "D",
+          "text": "right geniculate ganglion"
+        },
+        {
+          "label": "E",
+          "text": "left facial nerve in the parotid gland"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "The part of the facial nucleus that supplies the forehead receives fibres from both cerebral hemispheres, but the part supplying the lower face receives mainly crossed fibres. So an upper motor neuron lesion (stroke) on the left weakens only the lower right face and spares the forehead.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "medium",
+      "notes": {
+        "A": "A lesion at the stylomastoid foramen is lower motor neuron and paralyses the whole right half of the face, forehead included.",
+        "C": "A facial nucleus lesion is also lower motor neuron and paralyses the whole of one side of the face.",
+        "D": "A geniculate ganglion lesion would paralyse the whole side and also affect taste and lacrimation.",
+        "E": "A left facial nerve lesion would paralyse the left face, not the right."
+      }
+    },
+    {
+      "id": "dq-g-nrv-009",
+      "type": "single-best",
+      "stem": "A lesion of the facial nerve just after it leaves the stylomastoid foramen would cause facial muscle paralysis but would spare:",
+      "options": [
+        {
+          "label": "A",
+          "text": "closure of the eyelids by the orbicularis oculi"
+        },
+        {
+          "label": "B",
+          "text": "blowing out the cheeks with buccinator"
+        },
+        {
+          "label": "C",
+          "text": "the posterior belly of the digastric muscle"
+        },
+        {
+          "label": "D",
+          "text": "tensing the neck skin with the platysma"
+        },
+        {
+          "label": "E",
+          "text": "taste from the anterior two-thirds of the tongue"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "By the stylomastoid foramen, the facial nerve has already given off the greater petrosal nerve (lacrimation), the nerve to stapedius and the chorda tympani (taste and salivation) inside the temporal bone. A lesion here affects only the muscles of facial expression and the muscles supplied just outside.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Orbicularis oculi is supplied by the zygomatic and temporal branches in the parotid, so it is paralysed.",
+        "B": "Buccinator is supplied by the buccal branch beyond the foramen, so it is paralysed.",
+        "C": "The nerve to the posterior digastric arises just after the foramen, so a lesion here can affect it.",
+        "D": "Platysma is supplied by the cervical branch beyond the foramen, so it is paralysed."
+      }
+    },
+    {
+      "id": "dq-g-nrv-010",
+      "type": "single-best",
+      "stem": "A patient with Bell's palsy complains that ordinary sounds are painfully loud. This hyperacusis is due to paralysis of the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "tensor tympani muscle"
+        },
+        {
+          "label": "B",
+          "text": "tensor veli palatini muscle"
+        },
+        {
+          "label": "C",
+          "text": "stapedius muscle"
+        },
+        {
+          "label": "D",
+          "text": "posterior auricular muscle"
+        },
+        {
+          "label": "E",
+          "text": "levator veli palatini muscle"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Stapedius is supplied by the facial nerve. It normally damps the movement of the stapes in response to loud sound. When it is paralysed, sounds seem abnormally loud on that side.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "easy",
+      "notes": {
+        "A": "Tensor tympani also damps sound but is supplied by the mandibular nerve (V3), so it is spared in Bell's palsy.",
+        "B": "Tensor veli palatini tenses the soft palate and is supplied by V3; it has no role in hearing loudness.",
+        "D": "The posterior auricular muscle moves the ear and has no effect on sound transmission.",
+        "E": "Levator veli palatini raises the soft palate and is supplied by the vagus through the pharyngeal plexus."
+      }
+    },
+    {
+      "id": "dq-g-nrv-011",
+      "type": "single-best",
+      "stem": "Ramsay Hunt syndrome (facial palsy with painful vesicles in the ear) results from reactivation of varicella-zoster virus in the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "geniculate ganglion"
+        },
+        {
+          "label": "B",
+          "text": "trigeminal ganglion"
+        },
+        {
+          "label": "C",
+          "text": "pterygopalatine ganglion"
+        },
+        {
+          "label": "D",
+          "text": "superior cervical ganglion"
+        },
+        {
+          "label": "E",
+          "text": "otic ganglion"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Ramsay Hunt syndrome is herpes zoster of the geniculate ganglion, the sensory ganglion of the facial nerve. It causes lower motor neuron facial palsy plus a vesicular rash in the external ear, where the facial nerve carries a small area of skin sensation.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "medium",
+      "notes": {
+        "B": "Zoster of the trigeminal ganglion causes herpes zoster ophthalmicus or rash on the face, not facial palsy with an ear rash.",
+        "C": "The pterygopalatine ganglion is parasympathetic; it has no sensory cell bodies for the virus to lie dormant in.",
+        "D": "The superior cervical ganglion is sympathetic; it is not where the varicella virus lies dormant.",
+        "E": "The otic ganglion is parasympathetic (to the parotid) and is not the site of Ramsay Hunt syndrome."
+      }
+    },
+    {
+      "id": "dq-g-nrv-012",
+      "type": "single-best",
+      "stem": "After recovering from a facial nerve injury proximal to the geniculate ganglion, a patient's eye waters whenever he eats ('crocodile tears'). This happens because:",
+      "options": [
+        {
+          "label": "A",
+          "text": "sympathetic fibres regrow into the lacrimal gland"
+        },
+        {
+          "label": "B",
+          "text": "auriculotemporal fibres regrow into sweat glands"
+        },
+        {
+          "label": "C",
+          "text": "glossopharyngeal fibres regrow into the lacrimal nerve"
+        },
+        {
+          "label": "D",
+          "text": "salivary fibres regrow into the greater petrosal nerve"
+        },
+        {
+          "label": "E",
+          "text": "taste fibres are joined to the nasociliary nerve"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Parasympathetic fibres meant for the salivary glands (via the chorda tympani) grow back along the wrong path, into the greater petrosal nerve, which goes to the lacrimal gland. So the stimulus to salivate now also makes the eye water.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "hard",
+      "notes": {
+        "A": "Sympathetic fibres do not drive tear secretion; the lacrimal gland is mainly under parasympathetic control.",
+        "B": "Auriculotemporal misdirection into sweat glands causes Frey syndrome (gustatory sweating), not tears.",
+        "C": "Glossopharyngeal secretomotor fibres go to the parotid through the otic ganglion, not to the lacrimal nerve.",
+        "E": "Taste fibres are sensory; joining them to the nasociliary nerve would not cause tear secretion."
+      }
+    },
+    {
+      "id": "dq-g-nrv-013",
+      "type": "single-best",
+      "stem": "After parotidectomy, a patient sweats and flushes over the cheek whenever he eats (Frey syndrome). The misdirected regenerating fibres originally travelled with the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "great auricular nerve"
+        },
+        {
+          "label": "B",
+          "text": "auriculotemporal nerve"
+        },
+        {
+          "label": "C",
+          "text": "buccal branch of the facial nerve"
+        },
+        {
+          "label": "D",
+          "text": "lesser petrosal nerve to the parotid"
+        },
+        {
+          "label": "E",
+          "text": "chorda tympani nerve"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Postganglionic parasympathetic fibres from the otic ganglion reach the parotid by running with the auriculotemporal nerve. If they are cut during surgery they can regrow into the sympathetic nerves of the sweat glands in the overlying skin, so eating triggers sweating instead of salivation.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The great auricular nerve is sensory to the skin over the parotid and ear; it is often numb after surgery but is not the cause of Frey syndrome.",
+        "C": "The buccal branch of the facial nerve is motor to muscles; it carries no secretomotor fibres to the parotid.",
+        "D": "The lesser petrosal nerve carries preganglionic fibres to the otic ganglion, deep in the skull, far from the surgical field.",
+        "E": "The chorda tympani carries secretomotor fibres to the submandibular and sublingual glands, not the parotid."
+      }
+    },
+    {
+      "id": "dq-g-nrv-014",
+      "type": "single-best",
+      "stem": "In the corneal reflex, touching the cornea makes both eyes blink. The efferent (motor) limb of this reflex is carried by the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "ophthalmic nerve"
+        },
+        {
+          "label": "B",
+          "text": "oculomotor nerve"
+        },
+        {
+          "label": "C",
+          "text": "trochlear nerve"
+        },
+        {
+          "label": "D",
+          "text": "maxillary nerve"
+        },
+        {
+          "label": "E",
+          "text": "facial nerve"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "The afferent limb is the ophthalmic division of the trigeminal (via the nasociliary nerve). The efferent limb is the facial nerve, which supplies orbicularis oculi to close the eyelids. Testing both eyes helps tell a sensory (V) lesion from a motor (VII) lesion.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerves",
+      "difficulty": "easy",
+      "notes": {
+        "A": "The ophthalmic nerve is the afferent (sensory) limb, not the efferent limb.",
+        "B": "The oculomotor nerve opens the eye (levator palpebrae); it does not close it.",
+        "C": "The trochlear nerve supplies superior oblique only and plays no part in blinking.",
+        "D": "The maxillary nerve supplies the lower lid skin and cheek, not the cornea or the blink muscles."
+      }
+    },
+    {
+      "id": "dq-g-nrv-015",
+      "type": "single-best",
+      "stem": "The jaw jerk reflex is unusual because both its afferent and efferent limbs travel in the same nerve, which is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "facial nerve"
+        },
+        {
+          "label": "B",
+          "text": "maxillary nerve"
+        },
+        {
+          "label": "C",
+          "text": "mandibular nerve"
+        },
+        {
+          "label": "D",
+          "text": "hypoglossal nerve"
+        },
+        {
+          "label": "E",
+          "text": "glossopharyngeal nerve"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Tapping the chin stretches the masseter. The stretch is sensed by fibres in the mandibular nerve (with cell bodies in the mesencephalic nucleus of V), and the motor response to masseter also runs in the mandibular nerve. An exaggerated jaw jerk suggests an upper motor neuron lesion above the pons.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerves",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The facial nerve supplies the muscles of expression, not the muscles of chewing.",
+        "B": "The maxillary nerve is purely sensory and does not supply masseter.",
+        "D": "The hypoglossal nerve supplies tongue muscles, not the jaw-closing muscles.",
+        "E": "The glossopharyngeal nerve is the afferent limb of the gag reflex, not the jaw jerk."
+      }
+    },
+    {
+      "id": "dq-g-nrv-016",
+      "type": "single-best",
+      "stem": "A patient with a right mandibular nerve lesion is asked to open his mouth widely. The jaw deviates:",
+      "options": [
+        {
+          "label": "A",
+          "text": "to the right, from unopposed left lateral pterygoid"
+        },
+        {
+          "label": "B",
+          "text": "to the left, from unopposed right lateral pterygoid"
+        },
+        {
+          "label": "C",
+          "text": "to the right, from paralysed right temporalis"
+        },
+        {
+          "label": "D",
+          "text": "to the left, from paralysed left masseter"
+        },
+        {
+          "label": "E",
+          "text": "does not deviate, as the muscles act bilaterally"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Each lateral pterygoid pulls the condyle of its own side forward, pushing the chin toward the opposite side. If the right lateral pterygoid is paralysed, the healthy left one pushes the chin to the right, so the jaw deviates toward the side of the lesion.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "medium",
+      "notes": {
+        "B": "The right lateral pterygoid is the paralysed one here, so it cannot be unopposed.",
+        "C": "Temporalis mainly closes and retracts the jaw; its weakness does not explain deviation on opening.",
+        "D": "The left masseter is healthy, and masseter closes the jaw rather than opening it.",
+        "E": "The muscles act in pairs, so one-sided paralysis does cause deviation."
+      }
+    },
+    {
+      "id": "dq-g-nrv-017",
+      "type": "single-best",
+      "stem": "In the gag reflex, the afferent and efferent limbs are carried respectively by the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "vagus and glossopharyngeal nerves"
+        },
+        {
+          "label": "B",
+          "text": "trigeminal and facial nerves"
+        },
+        {
+          "label": "C",
+          "text": "facial and hypoglossal nerves"
+        },
+        {
+          "label": "D",
+          "text": "glossopharyngeal and vagus nerves"
+        },
+        {
+          "label": "E",
+          "text": "glossopharyngeal and hypoglossal nerves"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Touching the back of the tongue or the oropharynx stimulates sensory fibres of the glossopharyngeal nerve. The response, contraction of the pharyngeal muscles and lifting of the soft palate, is carried by the vagus through the pharyngeal plexus.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerves",
+      "difficulty": "easy",
+      "notes": {
+        "A": "This reverses the two limbs: IX is sensory here and X is motor.",
+        "B": "Trigeminal and facial nerves form the corneal reflex, not the gag reflex.",
+        "C": "The facial nerve does not supply the pharynx, and the hypoglossal nerve moves the tongue, not the pharynx.",
+        "E": "The hypoglossal nerve does not supply the pharyngeal constrictors or the palate."
+      }
+    },
+    {
+      "id": "dq-g-nrv-018",
+      "type": "single-best",
+      "stem": "A patient with a right hypoglossal nerve lesion is asked to stick out his tongue. The tongue deviates:",
+      "options": [
+        {
+          "label": "A",
+          "text": "to the left, away from the side of the lesion"
+        },
+        {
+          "label": "B",
+          "text": "to the right, toward the side of the lesion"
+        },
+        {
+          "label": "C",
+          "text": "upward toward the hard palate"
+        },
+        {
+          "label": "D",
+          "text": "downward, with no sideways deviation"
+        },
+        {
+          "label": "E",
+          "text": "to the right only when he swallows"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Each genioglossus pulls the tongue forward and toward the opposite side. If the right genioglossus is paralysed, the healthy left one pushes the tongue tip over to the right. With a lower motor neuron lesion, the right half of the tongue also wastes and shows fasciculations.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "easy",
+      "notes": {
+        "A": "This would be the result of a left hypoglossal lesion.",
+        "C": "Upward movement of the tongue is not the sign of hypoglossal palsy.",
+        "D": "One-sided paralysis does cause sideways deviation on protrusion.",
+        "E": "The deviation is seen on protrusion, not specifically on swallowing."
+      }
+    },
+    {
+      "id": "dq-g-nrv-019",
+      "type": "single-best",
+      "stem": "A patient with a lesion of the left vagus nerve is asked to say 'Ah'. The uvula will deviate:",
+      "options": [
+        {
+          "label": "A",
+          "text": "to the left, toward the side of the lesion"
+        },
+        {
+          "label": "B",
+          "text": "forward, toward the back of the tongue"
+        },
+        {
+          "label": "C",
+          "text": "upward, with no sideways deviation"
+        },
+        {
+          "label": "D",
+          "text": "to the left, but only on swallowing"
+        },
+        {
+          "label": "E",
+          "text": "to the right, toward the normal side"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "The levator veli palatini (vagus) lifts the soft palate. If the left side is paralysed, the healthy right side lifts and pulls the uvula toward itself. So in a vagal lesion the uvula deviates away from the lesion, the opposite of the tongue in hypoglossal palsy.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The uvula moves toward the healthy side, not toward the lesion.",
+        "B": "Forward movement is not the sign of a vagal lesion.",
+        "C": "One-sided palatal paralysis does cause deviation.",
+        "D": "The deviation is seen when the patient says 'Ah', not specifically on swallowing."
+      }
+    },
+    {
+      "id": "dq-g-nrv-020",
+      "type": "single-best",
+      "stem": "After a lymph node biopsy in the posterior triangle of the neck, a patient cannot shrug the shoulder on that side but turns his head normally. This is because:",
+      "options": [
+        {
+          "label": "A",
+          "text": "sternocleidomastoid is supplied by the ansa cervicalis"
+        },
+        {
+          "label": "B",
+          "text": "the accessory nerve does not supply trapezius"
+        },
+        {
+          "label": "C",
+          "text": "its branch to sternocleidomastoid arises above the triangle"
+        },
+        {
+          "label": "D",
+          "text": "sternocleidomastoid receives the C2–C3 motor supply alone"
+        },
+        {
+          "label": "E",
+          "text": "trapezius is also supplied by the dorsal scapular nerve"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The spinal accessory nerve supplies sternocleidomastoid first, then crosses the posterior triangle superficially to reach trapezius. A cut in the triangle therefore paralyses trapezius only (drooping shoulder, weak shrug) and spares sternocleidomastoid.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "hard",
+      "notes": {
+        "A": "Ansa cervicalis supplies the infrahyoid (strap) muscles, not sternocleidomastoid.",
+        "B": "The accessory nerve is the main motor nerve to trapezius.",
+        "D": "C2–C3 fibres are mainly sensory (proprioceptive) to sternocleidomastoid; its motor supply is the accessory nerve.",
+        "E": "The dorsal scapular nerve supplies the rhomboids and levator scapulae, not trapezius."
+      }
+    },
+    {
+      "id": "dq-g-nrv-021",
+      "type": "single-best",
+      "stem": "Ortner (cardiovocal) syndrome is hoarseness caused by a greatly enlarged left atrium, as in mitral stenosis. The structure compressed is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "left recurrent laryngeal nerve"
+        },
+        {
+          "label": "B",
+          "text": "right recurrent laryngeal nerve"
+        },
+        {
+          "label": "C",
+          "text": "left phrenic nerve"
+        },
+        {
+          "label": "D",
+          "text": "external laryngeal nerve"
+        },
+        {
+          "label": "E",
+          "text": "left vagus in the neck"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "The left recurrent laryngeal nerve hooks under the arch of the aorta beside the ligamentum arteriosum. An enlarged left atrium (or pulmonary artery) can squeeze it between the aorta and pulmonary artery, paralysing the left vocal fold.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "hard",
+      "notes": {
+        "B": "The right recurrent laryngeal nerve hooks under the right subclavian artery, well away from the heart.",
+        "C": "Phrenic nerve compression would paralyse the diaphragm, not cause hoarseness.",
+        "D": "The external laryngeal nerve is in the neck near the superior thyroid artery, not in the thorax.",
+        "E": "The left vagus in the neck lies far from the heart and is not compressed by the atrium."
+      }
+    },
+    {
+      "id": "dq-g-nrv-022",
+      "type": "single-best",
+      "stem": "During thyroidectomy, the superior thyroid artery is ligated too far from the gland. Afterwards the patient's voice is weak and she cannot reach high notes. The injured nerve is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "internal laryngeal nerve"
+        },
+        {
+          "label": "B",
+          "text": "recurrent laryngeal nerve"
+        },
+        {
+          "label": "C",
+          "text": "hypoglossal nerve"
+        },
+        {
+          "label": "D",
+          "text": "external laryngeal nerve"
+        },
+        {
+          "label": "E",
+          "text": "ansa cervicalis"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "The external laryngeal nerve runs with the superior thyroid artery to supply cricothyroid, the muscle that tenses the vocal folds to raise pitch. Ligating the artery close to the gland avoids it.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The internal laryngeal nerve is sensory above the vocal folds; injury affects the cough reflex, not pitch.",
+        "B": "Recurrent laryngeal nerve injury causes hoarseness from vocal fold paralysis and lies near the inferior thyroid artery.",
+        "C": "The hypoglossal nerve supplies the tongue and lies above the thyroid field.",
+        "E": "Ansa cervicalis supplies the strap muscles; injury does not change pitch."
+      }
+    },
+    {
+      "id": "dq-g-nrv-023",
+      "type": "single-best",
+      "stem": "A fracture of the cribriform plate of the ethmoid with CSF leaking from the nose is most likely to be accompanied by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "loss of taste from the anterior tongue"
+        },
+        {
+          "label": "B",
+          "text": "anosmia"
+        },
+        {
+          "label": "C",
+          "text": "bitemporal hemianopia"
+        },
+        {
+          "label": "D",
+          "text": "loss of the corneal reflex"
+        },
+        {
+          "label": "E",
+          "text": "hyperacusis"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "The olfactory nerve fibres pass through the cribriform plate to reach the olfactory bulb. A fracture here tears them, causing loss of smell, and also tears the meninges, so CSF leaks into the nose (CSF rhinorrhoea).",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerves",
+      "difficulty": "easy",
+      "notes": {
+        "A": "Taste from the anterior tongue is carried by the chorda tympani (facial nerve), not affected by a cribriform fracture.",
+        "C": "Bitemporal hemianopia comes from compression of the optic chiasm, typically by a pituitary tumour.",
+        "D": "The corneal reflex needs the ophthalmic and facial nerves, which are not torn at the cribriform plate.",
+        "E": "Hyperacusis comes from stapedius paralysis (facial nerve)."
+      }
+    },
+    {
+      "id": "dq-g-nrv-024",
+      "type": "single-best",
+      "stem": "In cavernous sinus thrombosis, the first eye movement usually lost is abduction. This is because the abducent nerve:",
+      "options": [
+        {
+          "label": "A",
+          "text": "lies in the lateral wall with nerves III and IV"
+        },
+        {
+          "label": "B",
+          "text": "is the thickest nerve passing through the sinus"
+        },
+        {
+          "label": "C",
+          "text": "enters the sinus before any other cranial nerve"
+        },
+        {
+          "label": "D",
+          "text": "is protected less by its dural sleeve in the orbit"
+        },
+        {
+          "label": "E",
+          "text": "runs through the sinus itself, beside the ICA"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Nerves III, IV, V1 and V2 lie in the lateral wall of the cavernous sinus, protected by dura. The abducent nerve runs through the middle of the sinus next to the internal carotid artery, so it is exposed first to thrombosis or an aneurysm there.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerve lesions",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Nerves III and IV are in the lateral wall; the abducent nerve is not.",
+        "B": "Being thick or thin is not the reason it is affected first.",
+        "C": "The order of entry is not what makes it vulnerable; its position inside the sinus is.",
+        "D": "The problem is in the sinus, not in the orbit."
+      }
+    },
+    {
+      "id": "dq-g-nrv-025",
+      "type": "single-best",
+      "stem": "The 'ear-cough reflex' (coughing when the external ear canal is cleaned) is explained by the auricular branch of the vagus, also called:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Jacobson's nerve"
+        },
+        {
+          "label": "B",
+          "text": "Wrisberg's nerve"
+        },
+        {
+          "label": "C",
+          "text": "Arnold's nerve"
+        },
+        {
+          "label": "D",
+          "text": "Vidian nerve"
+        },
+        {
+          "label": "E",
+          "text": "Hering's nerve"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Arnold's nerve, the auricular branch of the vagus, supplies part of the external acoustic meatus and the tympanic membrane. Stimulating it triggers a vagal reflex, such as coughing, and occasionally fainting or vomiting.",
+      "topicId": "g-nerves",
+      "subtopic": "Cranial nerves",
+      "difficulty": "hard",
+      "notes": {
+        "A": "Jacobson's nerve is the tympanic branch of the glossopharyngeal nerve, supplying the middle ear.",
+        "B": "Wrisberg's nerve is the nervus intermedius, the sensory and parasympathetic root of the facial nerve.",
+        "D": "The Vidian nerve is the nerve of the pterygoid canal (greater and deep petrosal nerves).",
+        "E": "Hering's nerve is the carotid sinus branch of the glossopharyngeal nerve."
+      }
+    },
+    {
+      "id": "dq-g-nrv-026",
+      "type": "single-best",
+      "stem": "A baby delivered with traction on the abducted arm has a 'claw hand' and a drooping eyelid with a small pupil on the same side. This is Klumpke's palsy, affecting the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "C8 and T1 roots (lower trunk)"
+        },
+        {
+          "label": "B",
+          "text": "C5 and C6 roots (upper trunk)"
+        },
+        {
+          "label": "C",
+          "text": "C7 root (middle trunk)"
+        },
+        {
+          "label": "D",
+          "text": "posterior cord of the plexus"
+        },
+        {
+          "label": "E",
+          "text": "lateral cord of the plexus"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Pulling the arm upward stretches the lower roots, C8 and T1. These supply the intrinsic muscles of the hand, causing a claw hand. T1 also carries the sympathetic outflow to the head, so a T1 root injury can add Horner syndrome (ptosis and a small pupil).",
+      "topicId": "g-nerves",
+      "subtopic": "Upper limb nerves",
+      "difficulty": "medium",
+      "notes": {
+        "B": "C5 and C6 injury (Erb–Duchenne) gives the 'waiter's tip' arm, not a claw hand.",
+        "C": "C7 injury mainly weakens triceps and wrist extensors and does not cause Horner syndrome.",
+        "D": "Posterior cord injury affects the axillary and radial nerves (shoulder abduction, extensors), not the hand intrinsics.",
+        "E": "Lateral cord injury affects the musculocutaneous nerve and part of the median nerve, not the ulnar intrinsics."
+      }
+    },
+    {
+      "id": "dq-g-nrv-027",
+      "type": "single-best",
+      "stem": "After a radical mastectomy with axillary clearance, the medial border of the patient's scapula sticks out when she pushes against a wall. The injured nerve runs on the surface of serratus anterior and is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "thoracodorsal nerve (of latissimus)"
+        },
+        {
+          "label": "B",
+          "text": "dorsal scapular nerve"
+        },
+        {
+          "label": "C",
+          "text": "suprascapular nerve"
+        },
+        {
+          "label": "D",
+          "text": "long thoracic nerve (of Bell)"
+        },
+        {
+          "label": "E",
+          "text": "medial pectoral nerve"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "The long thoracic nerve (C5, C6, C7) runs down the outer surface of serratus anterior on the medial wall of the axilla, where it is exposed during axillary surgery. Serratus anterior holds the scapula against the chest wall, so its paralysis causes a 'winged' scapula.",
+      "topicId": "g-nerves",
+      "subtopic": "Upper limb nerves",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The thoracodorsal nerve supplies latissimus dorsi; injury weakens extension and adduction, not scapular winging.",
+        "B": "The dorsal scapular nerve supplies the rhomboids and levator scapulae and is not in the axillary clearance field.",
+        "C": "The suprascapular nerve supplies supraspinatus and infraspinatus; it lies above the scapula, not in the axilla.",
+        "E": "The medial pectoral nerve supplies the pectoral muscles and does not hold the scapula to the chest wall."
+      }
+    },
+    {
+      "id": "dq-g-nrv-028",
+      "type": "single-best",
+      "stem": "A man wakes after sleeping with his arm hung over a chair back ('Saturday night palsy') and has wrist drop. Elbow extension is normal because:",
+      "options": [
+        {
+          "label": "A",
+          "text": "triceps is supplied by the axillary nerve"
+        },
+        {
+          "label": "B",
+          "text": "branches to triceps arise above the spiral groove"
+        },
+        {
+          "label": "C",
+          "text": "triceps is supplied by the musculocutaneous nerve"
+        },
+        {
+          "label": "D",
+          "text": "the radial nerve does not supply triceps at all"
+        },
+        {
+          "label": "E",
+          "text": "triceps is supplied by the ulnar collateral nerve only"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Compression of the radial nerve in the spiral groove of the humerus paralyses the wrist and finger extensors. Most branches to triceps leave the nerve in the axilla or before it enters the groove, so elbow extension is largely spared.",
+      "topicId": "g-nerves",
+      "subtopic": "Upper limb nerves",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The axillary nerve supplies deltoid and teres minor, not triceps.",
+        "C": "The musculocutaneous nerve supplies the anterior (flexor) muscles of the arm.",
+        "D": "The radial nerve is the nerve of triceps; the point is where its branches arise.",
+        "E": "The 'ulnar collateral nerve' is a radial branch to the medial head of triceps, but it is only one of several branches, all mostly arising above the groove."
+      }
+    },
+    {
+      "id": "dq-g-nrv-029",
+      "type": "single-best",
+      "stem": "In carpal tunnel syndrome, a patient has numb fingers and a wasted thenar eminence, but the skin over the thenar eminence feels normal. The explanation is that the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "thenar skin is supplied by the superficial radial nerve"
+        },
+        {
+          "label": "B",
+          "text": "thenar skin is supplied by the ulnar nerve"
+        },
+        {
+          "label": "C",
+          "text": "recurrent branch carries the thenar skin sensation"
+        },
+        {
+          "label": "D",
+          "text": "palmar cutaneous branch arises within the carpal tunnel"
+        },
+        {
+          "label": "E",
+          "text": "palmar cutaneous branch passes over the retinaculum"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "The palmar cutaneous branch of the median nerve leaves the nerve above the wrist and passes over (superficial to) the flexor retinaculum. So it escapes compression inside the carpal tunnel, and the skin over the thenar eminence keeps its sensation.",
+      "topicId": "g-nerves",
+      "subtopic": "Upper limb nerves",
+      "difficulty": "hard",
+      "notes": {
+        "A": "The superficial radial nerve supplies the back of the hand, not the thenar skin of the palm.",
+        "B": "The ulnar nerve supplies the medial palm and hypothenar skin, not the thenar eminence.",
+        "C": "The recurrent (motor) branch supplies the thenar muscles; it carries no skin sensation.",
+        "D": "If it arose in the tunnel it would be compressed, and the thenar skin would be numb."
+      }
+    },
+    {
+      "id": "dq-g-nrv-030",
+      "type": "single-best",
+      "stem": "An ulnar nerve lesion at the elbow causes LESS clawing of the ring and little fingers than a lesion at the wrist (the 'ulnar paradox'). This is because a lesion at the elbow also paralyses the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "flexor carpi radialis"
+        },
+        {
+          "label": "B",
+          "text": "lateral half of flexor digitorum profundus"
+        },
+        {
+          "label": "C",
+          "text": "medial half of flexor digitorum profundus"
+        },
+        {
+          "label": "D",
+          "text": "flexor digitorum superficialis"
+        },
+        {
+          "label": "E",
+          "text": "extensor digitorum"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Clawing is caused by the long flexors pulling the fingers while the lumbricals and interossei are paralysed. A high (elbow) lesion also paralyses the ulnar half of FDP, so the distal joints of the ring and little fingers are pulled less and clawing is milder. A low (wrist) lesion spares FDP, so clawing is worse.",
+      "topicId": "g-nerves",
+      "subtopic": "Upper limb nerves",
+      "difficulty": "hard",
+      "notes": {
+        "A": "Flexor carpi radialis is supplied by the median nerve and does not flex the fingers.",
+        "B": "The lateral half of FDP is supplied by the median (anterior interosseous) nerve and is spared.",
+        "D": "Flexor digitorum superficialis is supplied by the median nerve.",
+        "E": "Extensor digitorum is supplied by the radial nerve and is not affected."
+      }
+    },
+    {
+      "id": "dq-g-nrv-031",
+      "type": "single-best",
+      "stem": "To test for Froment's sign, a patient holds a sheet of paper between thumb and index finger. Flexion of the thumb's interphalangeal joint as he grips shows weakness of:",
+      "options": [
+        {
+          "label": "A",
+          "text": "adductor pollicis"
+        },
+        {
+          "label": "B",
+          "text": "abductor pollicis brevis"
+        },
+        {
+          "label": "C",
+          "text": "flexor pollicis longus"
+        },
+        {
+          "label": "D",
+          "text": "opponens pollicis"
+        },
+        {
+          "label": "E",
+          "text": "first lumbrical"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Adductor pollicis (ulnar nerve) normally holds the paper. When it is weak, the patient substitutes flexor pollicis longus (median nerve, anterior interosseous branch), which bends the thumb tip. This is a test for ulnar nerve palsy.",
+      "topicId": "g-nerves",
+      "subtopic": "Upper limb nerves",
+      "difficulty": "medium",
+      "notes": {
+        "B": "Abductor pollicis brevis moves the thumb away from the palm and is supplied by the median nerve.",
+        "C": "Flexor pollicis longus is the muscle the patient substitutes, so it is working, not weak.",
+        "D": "Opponens pollicis (median nerve) rotates the thumb across the palm and does not hold paper by adduction.",
+        "E": "The first lumbrical (median nerve) acts on the index finger, not the thumb."
+      }
+    },
+    {
+      "id": "dq-g-nrv-032",
+      "type": "single-best",
+      "stem": "An ulnar nerve lesion in Guyon's canal at the wrist leaves sensation on the back of the little and ring fingers intact. This is because the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "dorsal skin is supplied by the median nerve"
+        },
+        {
+          "label": "B",
+          "text": "radial nerve supplies the back of all fingers"
+        },
+        {
+          "label": "C",
+          "text": "palmar branch supplies the dorsum of the hand"
+        },
+        {
+          "label": "D",
+          "text": "dorsal branch arises about 5 cm above the wrist"
+        },
+        {
+          "label": "E",
+          "text": "dorsal branch passes through the carpal tunnel"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "The dorsal cutaneous branch of the ulnar nerve leaves the main nerve in the forearm and winds round the ulna to the back of the hand. A lesion in Guyon's canal is below this point, so only palmar sensation of the medial one-and-a-half fingers is lost.",
+      "topicId": "g-nerves",
+      "subtopic": "Upper limb nerves",
+      "difficulty": "hard",
+      "notes": {
+        "A": "The median nerve supplies the palm and the dorsal tips of the lateral three-and-a-half fingers, not the medial dorsum.",
+        "B": "The radial nerve supplies the lateral dorsum, not the little and ring fingers.",
+        "C": "The palmar branch supplies the skin of the palm, not the back of the hand.",
+        "E": "The ulnar nerve does not pass through the carpal tunnel; that is the median nerve."
+      }
+    },
+    {
+      "id": "dq-g-nrv-033",
+      "type": "single-best",
+      "stem": "A patient cannot make the 'OK' sign: the thumb and index finger meet as a flat pinch instead of a circle. There is no sensory loss. The nerve most likely injured is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "posterior interosseous nerve"
+        },
+        {
+          "label": "B",
+          "text": "anterior interosseous nerve"
+        },
+        {
+          "label": "C",
+          "text": "recurrent branch of the median nerve"
+        },
+        {
+          "label": "D",
+          "text": "deep branch of the ulnar nerve"
+        },
+        {
+          "label": "E",
+          "text": "superficial branch of the radial nerve"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "The anterior interosseous branch of the median nerve supplies flexor pollicis longus and the lateral half of FDP. Without them, the thumb and index finger tips cannot bend to form a circle. It is purely motor, so there is no sensory loss.",
+      "topicId": "g-nerves",
+      "subtopic": "Upper limb nerves",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The posterior interosseous nerve supplies the finger extensors and does not flex the tips.",
+        "C": "The recurrent branch supplies the thenar muscles and does not bend the fingertip joints.",
+        "D": "The deep ulnar branch supplies the interossei and adductor pollicis, not the long flexors of the thumb and index.",
+        "E": "The superficial radial branch is purely sensory to the back of the hand."
+      }
+    },
+    {
+      "id": "dq-g-nrv-034",
+      "type": "single-best",
+      "stem": "Compression of the posterior interosseous nerve at the arcade of Frohse (supinator) causes finger drop but no wrist drop. The wrist can still extend because:",
+      "options": [
+        {
+          "label": "A",
+          "text": "the wrist extensors are supplied by the ulnar nerve"
+        },
+        {
+          "label": "B",
+          "text": "the median nerve supplies extensor carpi radialis brevis"
+        },
+        {
+          "label": "C",
+          "text": "extensor carpi ulnaris is spared at this level"
+        },
+        {
+          "label": "D",
+          "text": "brachioradialis extends the wrist on its own"
+        },
+        {
+          "label": "E",
+          "text": "ECRL is supplied by the radial nerve above the arcade"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "The radial nerve supplies brachioradialis and extensor carpi radialis longus before it divides at the elbow. The posterior interosseous nerve is compressed after this, so ECRL still extends the wrist (with some radial deviation), while the finger extensors are paralysed.",
+      "topicId": "g-nerves",
+      "subtopic": "Upper limb nerves",
+      "difficulty": "hard",
+      "notes": {
+        "A": "The ulnar nerve supplies flexor carpi ulnaris, a wrist flexor, not the wrist extensors.",
+        "B": "The median nerve supplies flexors; ECRB is supplied by the radial nerve or its deep branch.",
+        "C": "Extensor carpi ulnaris is supplied by the posterior interosseous nerve, so it is paralysed.",
+        "D": "Brachioradialis flexes the elbow; it does not extend the wrist."
+      }
+    },
+    {
+      "id": "dq-g-nrv-035",
+      "type": "single-best",
+      "stem": "The musculocutaneous nerve is related to which muscle, which it pierces as it leaves the axilla?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Biceps brachii"
+        },
+        {
+          "label": "B",
+          "text": "Brachialis"
+        },
+        {
+          "label": "C",
+          "text": "Coracobrachialis"
+        },
+        {
+          "label": "D",
+          "text": "Pectoralis minor"
+        },
+        {
+          "label": "E",
+          "text": "Teres major"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The musculocutaneous nerve pierces coracobrachialis, then runs between biceps and brachialis, supplying all three. It ends as the lateral cutaneous nerve of the forearm.",
+      "topicId": "g-nerves",
+      "subtopic": "Upper limb nerves",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The nerve runs deep to biceps and supplies it, but does not pierce it.",
+        "B": "The nerve lies on the surface of brachialis and supplies it, but does not pierce it.",
+        "D": "Pectoralis minor is supplied by the medial pectoral nerve; the musculocutaneous nerve does not pierce it.",
+        "E": "Teres major is supplied by the lower subscapular nerve and is not pierced by the musculocutaneous nerve."
+      }
+    },
+    {
+      "id": "dq-g-nrv-036",
+      "type": "single-best",
+      "stem": "After an ulnar nerve injury at the elbow, some patients keep near-normal intrinsic hand function. A common anatomical variant explaining this, present in about 15–20% of people, is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Martin–Gruber anastomosis"
+        },
+        {
+          "label": "B",
+          "text": "arcade of Struthers"
+        },
+        {
+          "label": "C",
+          "text": "ligament of Struthers"
+        },
+        {
+          "label": "D",
+          "text": "Riche–Cannieu anastomosis"
+        },
+        {
+          "label": "E",
+          "text": "arcade of Frohse"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "In the Martin–Gruber anastomosis, fibres pass from the median (often the anterior interosseous) nerve to the ulnar nerve in the forearm. These fibres reach intrinsic hand muscles by the ulnar route but start in the median nerve, so they survive an ulnar lesion at the elbow.",
+      "topicId": "g-nerves",
+      "subtopic": "Upper limb nerves",
+      "difficulty": "hard",
+      "notes": {
+        "B": "The arcade of Struthers is a fibrous band in the arm that can compress the ulnar nerve; it does not provide extra fibres.",
+        "C": "The ligament of Struthers (above the medial epicondyle) can compress the median nerve; it is not a nerve connection.",
+        "D": "The Riche–Cannieu anastomosis is a connection in the palm between the deep ulnar and recurrent median branches, not in the forearm.",
+        "E": "The arcade of Frohse is where the posterior interosseous nerve enters supinator."
+      }
+    },
+    {
+      "id": "dq-g-nrv-037",
+      "type": "single-best",
+      "stem": "A plaster cast presses on the lateral side of the knee just below the joint. Afterwards the patient has foot drop and cannot evert the foot. The nerve compressed is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "tibial nerve in the popliteal fossa"
+        },
+        {
+          "label": "B",
+          "text": "deep fibular nerve in the anterior leg"
+        },
+        {
+          "label": "C",
+          "text": "sural nerve behind the lateral malleolus"
+        },
+        {
+          "label": "D",
+          "text": "common fibular nerve at the fibular neck"
+        },
+        {
+          "label": "E",
+          "text": "saphenous nerve on the medial knee"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "The common fibular (peroneal) nerve winds superficially around the neck of the fibula, where a cast, a tight bandage or a fracture can damage it. Both its branches are lost: deep fibular (dorsiflexion, so foot drop) and superficial fibular (eversion), with numbness of the dorsum of the foot.",
+      "topicId": "g-nerves",
+      "subtopic": "Lower limb nerves",
+      "difficulty": "easy",
+      "notes": {
+        "A": "The tibial nerve lies deep in the popliteal fossa and supplies the plantarflexors, not the dorsiflexors.",
+        "B": "A deep fibular lesion causes foot drop but spares eversion, which is supplied by the superficial fibular nerve.",
+        "C": "The sural nerve is sensory only and lies at the ankle.",
+        "E": "The saphenous nerve is sensory only and lies on the medial side."
+      }
+    },
+    {
+      "id": "dq-g-nrv-038",
+      "type": "single-best",
+      "stem": "A patient has loss of sensation confined to the skin between the first and second toes. The nerve affected is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "superficial fibular nerve"
+        },
+        {
+          "label": "B",
+          "text": "deep fibular nerve"
+        },
+        {
+          "label": "C",
+          "text": "sural nerve"
+        },
+        {
+          "label": "D",
+          "text": "saphenous nerve"
+        },
+        {
+          "label": "E",
+          "text": "medial plantar nerve"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "The deep fibular nerve is mainly motor to the anterior compartment, but it ends by supplying a small patch of skin in the first web space on the dorsum of the foot. This patch is a useful test of the deep fibular nerve.",
+      "topicId": "g-nerves",
+      "subtopic": "Lower limb nerves",
+      "difficulty": "easy",
+      "notes": {
+        "A": "The superficial fibular nerve supplies most of the dorsum of the foot but not the first web space.",
+        "C": "The sural nerve supplies the lateral side of the foot and little toe.",
+        "D": "The saphenous nerve supplies the medial side of the leg and foot.",
+        "E": "The medial plantar nerve supplies the sole, not the dorsal web space."
+      }
+    },
+    {
+      "id": "dq-g-nrv-039",
+      "type": "single-best",
+      "stem": "Tarsal tunnel syndrome causes burning pain in the sole of the foot. The nerve compressed passes behind the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "lateral malleolus under the fibular retinaculum"
+        },
+        {
+          "label": "B",
+          "text": "neck of the fibula"
+        },
+        {
+          "label": "C",
+          "text": "front of the ankle under the extensor retinaculum"
+        },
+        {
+          "label": "D",
+          "text": "head of the fibula in the popliteal fossa"
+        },
+        {
+          "label": "E",
+          "text": "medial malleolus under the flexor retinaculum"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "The tibial nerve passes behind the medial malleolus beneath the flexor retinaculum (the tarsal tunnel), with the tendons of tibialis posterior, flexor digitorum longus and flexor hallucis longus and the posterior tibial vessels. Compression here causes pain and numbness in the sole.",
+      "topicId": "g-nerves",
+      "subtopic": "Lower limb nerves",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The fibular tendons pass behind the lateral malleolus; the tibial nerve does not.",
+        "B": "The common fibular nerve, not the tibial nerve, winds round the fibular neck.",
+        "C": "The deep fibular nerve passes under the extensor retinaculum ('anterior tarsal tunnel').",
+        "D": "The common fibular nerve, not the tibial nerve, is related to the fibular head."
+      }
+    },
+    {
+      "id": "dq-g-nrv-040",
+      "type": "single-best",
+      "stem": "A slim patient who wears a tight belt develops burning pain and numbness over the outer thigh (meralgia paraesthetica). The nerve compressed passes:",
+      "options": [
+        {
+          "label": "A",
+          "text": "through the obturator canal"
+        },
+        {
+          "label": "B",
+          "text": "through the greater sciatic foramen"
+        },
+        {
+          "label": "C",
+          "text": "under the inguinal ligament near the ASIS"
+        },
+        {
+          "label": "D",
+          "text": "through the adductor (subsartorial) canal"
+        },
+        {
+          "label": "E",
+          "text": "behind the neck of the fibula"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The lateral femoral cutaneous nerve (L2–L3) enters the thigh under or through the inguinal ligament just medial to the anterior superior iliac spine. Tight clothing, obesity or pregnancy can compress it there, causing purely sensory symptoms over the lateral thigh.",
+      "topicId": "g-nerves",
+      "subtopic": "Lower limb nerves",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The obturator nerve passes through the obturator canal and supplies the medial thigh.",
+        "B": "The sciatic and gluteal nerves leave through the greater sciatic foramen to the buttock.",
+        "D": "The saphenous nerve and femoral vessels pass through the adductor canal.",
+        "E": "The common fibular nerve winds round the fibular neck."
+      }
+    },
+    {
+      "id": "dq-g-nrv-041",
+      "type": "single-best",
+      "stem": "To avoid the sciatic nerve, an intramuscular injection into the buttock should be given in the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "upper outer quadrant"
+        },
+        {
+          "label": "B",
+          "text": "lower outer quadrant"
+        },
+        {
+          "label": "C",
+          "text": "upper inner quadrant"
+        },
+        {
+          "label": "D",
+          "text": "lower inner quadrant"
+        },
+        {
+          "label": "E",
+          "text": "centre of the buttock"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "The sciatic nerve leaves the pelvis below piriformis and runs down through the lower and medial part of the buttock. The upper outer quadrant (gluteus medius area) is the safest site, well away from the nerve.",
+      "topicId": "g-nerves",
+      "subtopic": "Lower limb nerves",
+      "difficulty": "easy",
+      "notes": {
+        "B": "The lower outer quadrant lies closer to the course of the sciatic nerve as it descends.",
+        "C": "The upper inner quadrant lies near the superior and inferior gluteal vessels and nerves.",
+        "D": "The lower inner quadrant lies directly over the sciatic nerve's path.",
+        "E": "The centre of the buttock can overlie the sciatic nerve."
+      }
+    },
+    {
+      "id": "dq-g-nrv-042",
+      "type": "single-best",
+      "stem": "In about 10–15% of people, part of the sciatic nerve passes THROUGH piriformis rather than below it. The part that usually does this is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "tibial division"
+        },
+        {
+          "label": "B",
+          "text": "posterior femoral cutaneous nerve"
+        },
+        {
+          "label": "C",
+          "text": "superior gluteal nerve"
+        },
+        {
+          "label": "D",
+          "text": "common fibular division"
+        },
+        {
+          "label": "E",
+          "text": "nerve to quadratus femoris"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "The sciatic nerve is two nerves in one sheath, tibial and common fibular. When it divides high in the pelvis, the common fibular part often pierces piriformis while the tibial part passes below. This variant can cause 'piriformis syndrome' (sciatica from muscle compression).",
+      "topicId": "g-nerves",
+      "subtopic": "Lower limb nerves",
+      "difficulty": "hard",
+      "notes": {
+        "A": "The tibial division usually still passes below piriformis in this variant.",
+        "B": "The posterior femoral cutaneous nerve passes below piriformis and is not part of this variant.",
+        "C": "The superior gluteal nerve passes above piriformis.",
+        "E": "The nerve to quadratus femoris passes below piriformis and is not part of the sciatic nerve."
+      }
+    },
+    {
+      "id": "dq-g-nrv-043",
+      "type": "single-best",
+      "stem": "A man has difficulty climbing stairs and rising from a chair, but walks on level ground with a normal gait. The nerve most likely injured is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "superior gluteal nerve"
+        },
+        {
+          "label": "B",
+          "text": "inferior gluteal nerve"
+        },
+        {
+          "label": "C",
+          "text": "femoral nerve"
+        },
+        {
+          "label": "D",
+          "text": "obturator nerve"
+        },
+        {
+          "label": "E",
+          "text": "common fibular nerve"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "The inferior gluteal nerve supplies gluteus maximus, the powerful hip extensor used to climb stairs, stand up from sitting and run. It is not needed much for walking on level ground.",
+      "topicId": "g-nerves",
+      "subtopic": "Lower limb nerves",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Superior gluteal nerve injury causes a Trendelenburg (pelvic drop) gait on level ground.",
+        "C": "Femoral nerve injury weakens knee extension and causes the knee to buckle.",
+        "D": "Obturator nerve injury weakens adduction of the thigh.",
+        "E": "Common fibular injury causes foot drop and a high-stepping gait."
+      }
+    },
+    {
+      "id": "dq-g-nrv-044",
+      "type": "single-best",
+      "stem": "Pain from a diseased ovary is sometimes felt on the medial side of the thigh. This is because the ovary lies close to the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "femoral nerve within the psoas major"
+        },
+        {
+          "label": "B",
+          "text": "genitofemoral nerve on the psoas major"
+        },
+        {
+          "label": "C",
+          "text": "pudendal nerve near the tip of the ischial spine"
+        },
+        {
+          "label": "D",
+          "text": "sciatic nerve at the lower piriformis"
+        },
+        {
+          "label": "E",
+          "text": "obturator nerve on the lateral pelvic wall"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "The ovary sits in the ovarian fossa on the lateral pelvic wall, just in front of the obturator nerve. Irritation of the nerve here causes pain referred to its skin area on the medial thigh.",
+      "topicId": "g-nerves",
+      "subtopic": "Lower limb nerves",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The femoral nerve runs in the iliac fossa, not next to the ovary, and supplies the anterior thigh.",
+        "B": "The genitofemoral nerve lies on psoas and supplies the upper anterior thigh and genitalia.",
+        "C": "The pudendal nerve supplies the perineum, not the medial thigh.",
+        "D": "The sciatic nerve supplies the back of the thigh and leg, not the medial thigh."
+      }
+    },
+    {
+      "id": "dq-g-nrv-045",
+      "type": "single-best",
+      "stem": "During stripping of the great saphenous vein below the knee, a patient later has numbness of the medial leg and foot. The nerve injured is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "sural nerve"
+        },
+        {
+          "label": "B",
+          "text": "superficial fibular nerve"
+        },
+        {
+          "label": "C",
+          "text": "saphenous nerve"
+        },
+        {
+          "label": "D",
+          "text": "obturator nerve"
+        },
+        {
+          "label": "E",
+          "text": "medial plantar nerve"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The saphenous nerve, the longest branch of the femoral nerve, runs with the great saphenous vein below the knee. It supplies the skin of the medial leg and foot and is easily damaged when the vein is stripped.",
+      "topicId": "g-nerves",
+      "subtopic": "Lower limb nerves",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The sural nerve runs with the small saphenous vein on the back and lateral side.",
+        "B": "The superficial fibular nerve supplies the dorsum of the foot, not the medial leg.",
+        "D": "The obturator nerve supplies the medial thigh, not the leg below the knee.",
+        "E": "The medial plantar nerve supplies the sole of the foot."
+      }
+    },
+    {
+      "id": "dq-g-nrv-046",
+      "type": "single-best",
+      "stem": "A surgeon needs a piece of sensory nerve for a nerve graft. The nerve often taken, which runs with the small saphenous vein behind the lateral malleolus, is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "sural nerve"
+        },
+        {
+          "label": "B",
+          "text": "saphenous nerve"
+        },
+        {
+          "label": "C",
+          "text": "superficial fibular nerve"
+        },
+        {
+          "label": "D",
+          "text": "deep fibular nerve"
+        },
+        {
+          "label": "E",
+          "text": "lateral plantar nerve"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "The sural nerve is purely sensory, long and easy to reach behind the lateral malleolus. Removing it leaves only a small area of numbness on the lateral side of the foot, so it is the commonest donor nerve.",
+      "topicId": "g-nerves",
+      "subtopic": "Lower limb nerves",
+      "difficulty": "easy",
+      "notes": {
+        "B": "The saphenous nerve runs with the great saphenous vein on the medial side.",
+        "C": "The superficial fibular nerve lies on the front and lateral leg, not behind the malleolus.",
+        "D": "The deep fibular nerve is mainly motor, so it is not used as a graft.",
+        "E": "The lateral plantar nerve is in the sole and has motor fibres."
+      }
+    },
+    {
+      "id": "dq-g-nrv-047",
+      "type": "single-best",
+      "stem": "There are 7 cervical vertebrae but 8 cervical spinal nerves. The spinal nerve that emerges between the C7 and T1 vertebrae is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "C7"
+        },
+        {
+          "label": "B",
+          "text": "T1"
+        },
+        {
+          "label": "C",
+          "text": "C6"
+        },
+        {
+          "label": "D",
+          "text": "C8"
+        },
+        {
+          "label": "E",
+          "text": "T2"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Nerves C1–C7 emerge ABOVE the vertebra of the same number (C1 between the skull and the atlas). C8 has no vertebra of its own and emerges below C7. From T1 downward, each nerve emerges BELOW its own vertebra.",
+      "topicId": "g-nerves",
+      "subtopic": "Spinal nerves",
+      "difficulty": "medium",
+      "notes": {
+        "A": "C7 emerges between C6 and C7.",
+        "B": "T1 emerges between T1 and T2.",
+        "C": "C6 emerges between C5 and C6.",
+        "E": "T2 emerges between T2 and T3."
+      }
+    },
+    {
+      "id": "dq-g-nrv-048",
+      "type": "single-best",
+      "stem": "A posterolateral disc herniation between the L4 and L5 vertebrae most commonly compresses the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "L4 nerve root"
+        },
+        {
+          "label": "B",
+          "text": "L5 nerve root"
+        },
+        {
+          "label": "C",
+          "text": "S1 nerve root"
+        },
+        {
+          "label": "D",
+          "text": "L3 nerve root"
+        },
+        {
+          "label": "E",
+          "text": "cauda equina as a whole"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "In the lumbar spine, each nerve root leaves the canal through the foramen BELOW its own vertebra, above the disc. The root passing behind the L4/L5 disc on its way to the next foramen is L5, so a posterolateral L4/L5 herniation compresses L5 (weak great-toe extension, numb dorsum of foot).",
+      "topicId": "g-nerves",
+      "subtopic": "Spinal nerves",
+      "difficulty": "hard",
+      "notes": {
+        "A": "The L4 root has already left through the L4/L5 foramen above the disc, so it is usually spared by a posterolateral herniation.",
+        "C": "S1 is compressed by an L5/S1 disc herniation.",
+        "D": "L3 leaves well above this level.",
+        "E": "A large central herniation can compress the whole cauda equina, but the usual posterolateral herniation affects one root."
+      }
+    },
+    {
+      "id": "dq-g-nrv-049",
+      "type": "single-best",
+      "stem": "Inflammation of the diaphragmatic pleura or a ruptured spleen irritating the diaphragm causes pain referred to the tip of the shoulder. This is because:",
+      "options": [
+        {
+          "label": "A",
+          "text": "the diaphragm is supplied by intercostal nerves"
+        },
+        {
+          "label": "B",
+          "text": "the vagus supplies the diaphragm and shoulder"
+        },
+        {
+          "label": "C",
+          "text": "the axillary nerve supplies the diaphragm"
+        },
+        {
+          "label": "D",
+          "text": "shoulder skin is supplied by T1"
+        },
+        {
+          "label": "E",
+          "text": "phrenic and supraclavicular nerves share C3–C5"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "The phrenic nerve (C3, C4, C5) carries sensation from the central diaphragm. The supraclavicular nerves (C3, C4) supply the skin over the shoulder. The brain interprets pain arriving along these shared segments as coming from the shoulder.",
+      "topicId": "g-nerves",
+      "subtopic": "Spinal nerves",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The lower intercostal nerves supply only the peripheral diaphragm, and their pain is referred to the abdominal wall.",
+        "B": "The vagus does not supply the diaphragm muscle or the skin of the shoulder.",
+        "C": "The axillary nerve supplies deltoid and the 'regimental badge' skin, not the diaphragm.",
+        "D": "The shoulder tip skin is C4, not T1."
+      }
+    },
+    {
+      "id": "dq-g-nrv-050",
+      "type": "single-best",
+      "stem": "An accessory phrenic nerve, present in about one-third of people, usually arises from the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "vagus nerve in the thorax"
+        },
+        {
+          "label": "B",
+          "text": "ansa cervicalis"
+        },
+        {
+          "label": "C",
+          "text": "nerve to subclavius (C5)"
+        },
+        {
+          "label": "D",
+          "text": "long thoracic nerve"
+        },
+        {
+          "label": "E",
+          "text": "sympathetic trunk"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The accessory phrenic nerve usually comes from the nerve to subclavius (C5) and joins the phrenic nerve near the first rib. It explains why cutting the phrenic nerve in the neck does not always fully paralyse the diaphragm.",
+      "topicId": "g-nerves",
+      "subtopic": "Spinal nerves",
+      "difficulty": "hard",
+      "notes": {
+        "A": "The vagus carries no motor fibres to the diaphragm.",
+        "B": "The ansa cervicalis supplies the infrahyoid muscles; it is not the usual source.",
+        "D": "The long thoracic nerve (C5–C7) supplies serratus anterior.",
+        "E": "The sympathetic trunk carries no motor fibres to skeletal muscle."
+      }
+    },
+    {
+      "id": "dq-g-ans-001",
+      "type": "single-best",
+      "stem": "The cell bodies of preganglionic sympathetic neurons lie in the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "anterior horn of segments C1–C8"
+        },
+        {
+          "label": "B",
+          "text": "dorsal root ganglia of T1–L2"
+        },
+        {
+          "label": "C",
+          "text": "lateral horn of segments T1–L2"
+        },
+        {
+          "label": "D",
+          "text": "lateral horn of segments S2–S4"
+        },
+        {
+          "label": "E",
+          "text": "Edinger–Westphal nucleus"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The sympathetic outflow is thoracolumbar: preganglionic cell bodies sit in the lateral (intermediolateral) grey horn of spinal segments T1 to L2. Their axons leave in the anterior roots and pass to the sympathetic trunk through white rami communicantes.",
+      "topicId": "g-ans",
+      "subtopic": "Sympathetic system",
+      "difficulty": "easy",
+      "notes": {
+        "A": "The anterior horn contains somatic motor neurons to skeletal muscle.",
+        "B": "Dorsal root ganglia contain sensory cell bodies, not autonomic motor neurons.",
+        "D": "S2–S4 lateral horn cells are parasympathetic (pelvic splanchnic) neurons.",
+        "E": "The Edinger–Westphal nucleus is a parasympathetic nucleus of the oculomotor nerve."
+      }
+    },
+    {
+      "id": "dq-g-ans-002",
+      "type": "single-best",
+      "stem": "White rami communicantes are found only at spinal levels T1–L2, whereas grey rami communicantes are found at:",
+      "options": [
+        {
+          "label": "A",
+          "text": "every spinal nerve"
+        },
+        {
+          "label": "B",
+          "text": "only cervical and sacral spinal nerves"
+        },
+        {
+          "label": "C",
+          "text": "only T1–L2, the same as white rami"
+        },
+        {
+          "label": "D",
+          "text": "only the lumbar spinal nerves"
+        },
+        {
+          "label": "E",
+          "text": "only spinal nerves with a plexus"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "White rami carry preganglionic (myelinated) fibres into the trunk, so they exist only where the sympathetic outflow arises, T1–L2. Grey rami carry postganglionic (unmyelinated) fibres back to every spinal nerve, so sweat glands, blood vessels and hair muscles everywhere get a sympathetic supply.",
+      "topicId": "g-ans",
+      "subtopic": "Sympathetic system",
+      "difficulty": "medium",
+      "notes": {
+        "B": "Grey rami are not limited to cervical and sacral nerves; every spinal nerve has one.",
+        "C": "White rami are limited to T1–L2; grey rami are not.",
+        "D": "Grey rami are not confined to lumbar nerves.",
+        "E": "Grey rami join all spinal nerves, whether or not they form a plexus."
+      }
+    },
+    {
+      "id": "dq-g-ans-003",
+      "type": "single-best",
+      "stem": "The adrenal medulla is unusual because it receives sympathetic fibres that are:",
+      "options": [
+        {
+          "label": "A",
+          "text": "postganglionic from the coeliac ganglion"
+        },
+        {
+          "label": "B",
+          "text": "postganglionic from the sympathetic trunk"
+        },
+        {
+          "label": "C",
+          "text": "parasympathetic from the vagus"
+        },
+        {
+          "label": "D",
+          "text": "preganglionic, with no synapse beforehand"
+        },
+        {
+          "label": "E",
+          "text": "somatic motor from the phrenic nerve"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Preganglionic fibres from the splanchnic nerves pass straight to the adrenal medulla without synapsing. The chromaffin cells act like modified postganglionic neurons: when stimulated they release adrenaline and noradrenaline into the blood.",
+      "topicId": "g-ans",
+      "subtopic": "Sympathetic system",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Fibres pass through the coeliac plexus but do not synapse there on the way to the medulla.",
+        "B": "The fibres do not synapse in the sympathetic trunk.",
+        "C": "The adrenal medulla is controlled by the sympathetic system, not the vagus.",
+        "E": "The phrenic nerve supplies the diaphragm, not the adrenal gland."
+      }
+    },
+    {
+      "id": "dq-g-ans-004",
+      "type": "single-best",
+      "stem": "Sympathetic postganglionic fibres usually release noradrenaline. The main exception, whose fibres release acetylcholine, is the supply to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "arrector pili muscles"
+        },
+        {
+          "label": "B",
+          "text": "eccrine sweat glands"
+        },
+        {
+          "label": "C",
+          "text": "the SA node of the heart"
+        },
+        {
+          "label": "D",
+          "text": "the dilator pupillae"
+        },
+        {
+          "label": "E",
+          "text": "arterioles of the gut"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Sweat glands are supplied by sympathetic nerves, but their postganglionic fibres are cholinergic (release acetylcholine onto muscarinic receptors). This is why anticholinergic drugs reduce sweating.",
+      "topicId": "g-ans",
+      "subtopic": "Sympathetic system",
+      "difficulty": "hard",
+      "notes": {
+        "A": "Arrector pili are supplied by ordinary noradrenergic sympathetic fibres.",
+        "C": "Sympathetic fibres to the SA node release noradrenaline to speed up the heart.",
+        "D": "Dilator pupillae responds to noradrenaline.",
+        "E": "Gut arterioles constrict in response to noradrenaline."
+      }
+    },
+    {
+      "id": "dq-g-ans-005",
+      "type": "single-best",
+      "stem": "A stellate ganglion block for pain relief in the arm causes a temporary Horner syndrome. The stellate ganglion is formed by fusion of the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "superior and middle cervical ganglia"
+        },
+        {
+          "label": "B",
+          "text": "middle and inferior cervical ganglia"
+        },
+        {
+          "label": "C",
+          "text": "first and second thoracic ganglia"
+        },
+        {
+          "label": "D",
+          "text": "superior cervical and the ciliary ganglia"
+        },
+        {
+          "label": "E",
+          "text": "inferior cervical and first thoracic ganglia"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "In most people the inferior cervical ganglion fuses with the first thoracic ganglion to form the star-shaped stellate (cervicothoracic) ganglion, in front of the neck of the first rib. Sympathetic fibres to the head pass through it, so blocking it causes ptosis, miosis and anhidrosis.",
+      "topicId": "g-ans",
+      "subtopic": "Sympathetic system",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The superior and middle cervical ganglia stay separate.",
+        "B": "The middle and inferior cervical ganglia do not usually fuse.",
+        "C": "The first thoracic ganglion fuses with the inferior cervical, not the second thoracic.",
+        "D": "The ciliary ganglion is a parasympathetic ganglion in the orbit."
+      }
+    },
+    {
+      "id": "dq-g-ans-006",
+      "type": "single-best",
+      "stem": "In a sympathectomy for excessive sweating of the hands (palmar hyperhidrosis), the surgeon divides the sympathetic trunk at the level of the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "superior cervical ganglion"
+        },
+        {
+          "label": "B",
+          "text": "L1–L2 ganglia"
+        },
+        {
+          "label": "C",
+          "text": "T2–T3 ganglia"
+        },
+        {
+          "label": "D",
+          "text": "coeliac ganglion"
+        },
+        {
+          "label": "E",
+          "text": "S2–S4 segments"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Sympathetic fibres to the upper limb come mainly from T2–T3 (sometimes T4) and pass up the trunk to the stellate ganglion. Dividing the trunk at T2–T3 stops sweating in the hand. The stellate ganglion itself is avoided to prevent Horner syndrome.",
+      "topicId": "g-ans",
+      "subtopic": "Sympathetic system",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Removing the superior cervical ganglion would affect the head and cause Horner syndrome, not dry the hands.",
+        "B": "L1–L2 sympathectomy is used for the lower limb, not the hand.",
+        "D": "The coeliac ganglion supplies the abdominal viscera.",
+        "E": "S2–S4 is parasympathetic outflow, not sympathetic."
+      }
+    },
+    {
+      "id": "dq-g-ans-007",
+      "type": "single-best",
+      "stem": "The lesser splanchnic nerve, formed from the T10–T11 sympathetic ganglia, synapses mainly in the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "aorticorenal ganglion"
+        },
+        {
+          "label": "B",
+          "text": "coeliac ganglion"
+        },
+        {
+          "label": "C",
+          "text": "inferior mesenteric ganglion"
+        },
+        {
+          "label": "D",
+          "text": "superior cervical ganglion"
+        },
+        {
+          "label": "E",
+          "text": "ciliary ganglion"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "The thoracic splanchnic nerves are preganglionic. The greater (T5–T9) mainly synapses in the coeliac ganglion, the lesser (T10–T11) in the aorticorenal and superior mesenteric ganglia, and the least (T12) in the renal plexus.",
+      "topicId": "g-ans",
+      "subtopic": "Sympathetic system",
+      "difficulty": "medium",
+      "notes": {
+        "B": "The coeliac ganglion is the main target of the greater splanchnic nerve.",
+        "C": "The inferior mesenteric ganglion mainly receives lumbar splanchnic nerves.",
+        "D": "The superior cervical ganglion is in the neck and supplies the head.",
+        "E": "The ciliary ganglion is parasympathetic, in the orbit."
+      }
+    },
+    {
+      "id": "dq-g-ans-008",
+      "type": "single-best",
+      "stem": "Which cranial nerve does NOT carry any preganglionic parasympathetic fibres from the brainstem?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Oculomotor nerve"
+        },
+        {
+          "label": "B",
+          "text": "Facial nerve"
+        },
+        {
+          "label": "C",
+          "text": "Glossopharyngeal nerve"
+        },
+        {
+          "label": "D",
+          "text": "Trigeminal nerve"
+        },
+        {
+          "label": "E",
+          "text": "Vagus nerve"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Cranial parasympathetic outflow leaves the brainstem in nerves III, VII, IX and X (remembered as '1973'). The trigeminal nerve has no parasympathetic nucleus, but its branches carry postganglionic fibres to their targets, such as the auriculotemporal nerve to the parotid.",
+      "topicId": "g-ans",
+      "subtopic": "Parasympathetic system",
+      "difficulty": "easy",
+      "notes": {
+        "A": "The oculomotor nerve carries preganglionic fibres from the Edinger–Westphal nucleus to the ciliary ganglion.",
+        "B": "The facial nerve carries preganglionic fibres from the superior salivatory nucleus.",
+        "C": "The glossopharyngeal nerve carries preganglionic fibres from the inferior salivatory nucleus.",
+        "E": "The vagus carries preganglionic fibres from its dorsal motor nucleus."
+      }
+    },
+    {
+      "id": "dq-g-ans-009",
+      "type": "single-best",
+      "stem": "Postganglionic parasympathetic fibres from the ciliary ganglion supply the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "dilator pupillae and ciliary muscle"
+        },
+        {
+          "label": "B",
+          "text": "sphincter pupillae and ciliary muscle"
+        },
+        {
+          "label": "C",
+          "text": "lacrimal gland and nasal glands"
+        },
+        {
+          "label": "D",
+          "text": "superior tarsal muscle only"
+        },
+        {
+          "label": "E",
+          "text": "sphincter pupillae and lacrimal gland"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Preganglionic fibres from the Edinger–Westphal nucleus travel in the oculomotor nerve to the ciliary ganglion. The postganglionic fibres run in the short ciliary nerves to constrict the pupil (sphincter pupillae) and to contract the ciliary muscle for near vision (accommodation).",
+      "topicId": "g-ans",
+      "subtopic": "Parasympathetic system",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Dilator pupillae is supplied by sympathetic fibres, not by the ciliary ganglion.",
+        "C": "The lacrimal and nasal glands are supplied through the pterygopalatine ganglion.",
+        "D": "The superior tarsal muscle is supplied by sympathetic fibres.",
+        "E": "The lacrimal gland is supplied through the pterygopalatine ganglion, not the ciliary ganglion."
+      }
+    },
+    {
+      "id": "dq-g-ans-010",
+      "type": "single-best",
+      "stem": "Secretomotor fibres to the submandibular gland reach the submandibular ganglion by which route?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Glossopharyngeal nerve → lesser petrosal → otic ganglion"
+        },
+        {
+          "label": "B",
+          "text": "Facial nerve → greater petrosal → pterygoid canal"
+        },
+        {
+          "label": "C",
+          "text": "Vagus nerve → pharyngeal plexus → lingual nerve"
+        },
+        {
+          "label": "D",
+          "text": "Hypoglossal nerve → ansa cervicalis → ganglion"
+        },
+        {
+          "label": "E",
+          "text": "Facial nerve → chorda tympani → lingual nerve"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Preganglionic fibres leave the superior salivatory nucleus in the facial nerve, branch off as the chorda tympani, and join the lingual nerve in the infratemporal fossa. They synapse in the submandibular ganglion, which hangs from the lingual nerve, and supply the submandibular and sublingual glands.",
+      "topicId": "g-ans",
+      "subtopic": "Parasympathetic system",
+      "difficulty": "medium",
+      "notes": {
+        "A": "This is the pathway to the parotid gland.",
+        "B": "This is the pathway to the lacrimal and nasal glands via the pterygopalatine ganglion.",
+        "C": "The vagus does not supply the salivary glands.",
+        "D": "The hypoglossal nerve and ansa cervicalis are motor nerves to muscles, not secretomotor."
+      }
+    },
+    {
+      "id": "dq-g-ans-011",
+      "type": "single-best",
+      "stem": "Postganglionic parasympathetic fibres from the otic ganglion reach the parotid gland by travelling with a branch of the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "facial nerve (buccal branch)"
+        },
+        {
+          "label": "B",
+          "text": "glossopharyngeal nerve (tympanic)"
+        },
+        {
+          "label": "C",
+          "text": "mandibular nerve (auriculotemporal)"
+        },
+        {
+          "label": "D",
+          "text": "maxillary nerve (zygomatic)"
+        },
+        {
+          "label": "E",
+          "text": "cervical plexus (great auricular)"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The otic ganglion lies just below the foramen ovale, beside the mandibular nerve. Its postganglionic fibres join the auriculotemporal nerve, which runs into the parotid gland. So although the parotid's secretomotor supply begins in the glossopharyngeal nerve, it is delivered by a trigeminal branch.",
+      "topicId": "g-ans",
+      "subtopic": "Parasympathetic system",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The facial nerve passes through the parotid but does not supply it with secretomotor fibres.",
+        "B": "The tympanic nerve carries the preganglionic fibres, before the otic ganglion.",
+        "D": "The zygomatic nerve carries secretomotor fibres to the lacrimal gland, not the parotid.",
+        "E": "The great auricular nerve is sensory to the skin over the parotid."
+      }
+    },
+    {
+      "id": "dq-g-ans-012",
+      "type": "single-best",
+      "stem": "In the male, erection and ejaculation are controlled by different parts of the autonomic system ('point and shoot'). Which statement is correct?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Erection: pelvic splanchnics; ejaculation: sympathetic"
+        },
+        {
+          "label": "B",
+          "text": "Erection: sympathetic; ejaculation: pelvic splanchnics"
+        },
+        {
+          "label": "C",
+          "text": "Both are controlled by the pudendal nerve alone"
+        },
+        {
+          "label": "D",
+          "text": "Both are controlled only by the vagus nerve"
+        },
+        {
+          "label": "E",
+          "text": "Erection: lumbar splanchnics; ejaculation: vagus"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Parasympathetic pelvic splanchnic nerves (S2–S4, nervi erigentes) dilate the arteries of the erectile tissue, causing erection ('point'). Sympathetic fibres (L1–L2) contract the vas deferens, seminal vesicles and prostate to move semen, and close the bladder neck during emission ('shoot').",
+      "topicId": "g-ans",
+      "subtopic": "Parasympathetic system",
+      "difficulty": "medium",
+      "notes": {
+        "B": "This reverses the two systems.",
+        "C": "The pudendal nerve is somatic: it supplies sensation and the muscles that expel semen, but not the vascular changes of erection.",
+        "D": "The vagus does not reach the pelvic organs.",
+        "E": "Lumbar splanchnics are sympathetic and do not cause erection; the vagus does not supply the pelvis."
+      }
+    },
+    {
+      "id": "dq-g-ans-013",
+      "type": "single-best",
+      "stem": "Parasympathetic stimulation of the urinary bladder causes:",
+      "options": [
+        {
+          "label": "A",
+          "text": "detrusor relaxation and urine storage"
+        },
+        {
+          "label": "B",
+          "text": "internal sphincter contraction"
+        },
+        {
+          "label": "C",
+          "text": "external sphincter contraction"
+        },
+        {
+          "label": "D",
+          "text": "detrusor contraction and urination"
+        },
+        {
+          "label": "E",
+          "text": "reduced urine production by the kidney"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Pelvic splanchnic nerves (S2–S4) contract the detrusor muscle and relax the bladder neck, emptying the bladder. Sympathetic fibres do the opposite, relaxing the detrusor and tightening the internal sphincter so urine is stored.",
+      "topicId": "g-ans",
+      "subtopic": "Parasympathetic system",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Detrusor relaxation and storage are sympathetic effects.",
+        "B": "Contraction of the internal sphincter is a sympathetic effect.",
+        "C": "The external sphincter is skeletal muscle supplied by the pudendal nerve.",
+        "E": "The bladder's autonomic nerves do not control how much urine the kidney makes."
+      }
+    },
+    {
+      "id": "dq-g-ans-014",
+      "type": "single-best",
+      "stem": "At the oesophageal hiatus, the anterior vagal trunk is formed mainly from the LEFT vagus. This is explained by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "the left vagus being larger than the right"
+        },
+        {
+          "label": "B",
+          "text": "rotation of the stomach during development"
+        },
+        {
+          "label": "C",
+          "text": "the heart pushing the vagus forward"
+        },
+        {
+          "label": "D",
+          "text": "the aorta dividing the two vagi"
+        },
+        {
+          "label": "E",
+          "text": "the phrenic nerves joining the vagi"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "As the stomach rotates 90° clockwise (viewed from above) during development, its original left side turns to face forward. The left vagus, which supplied that side, ends up on the front of the oesophagus and stomach as the anterior vagal trunk; the right vagus becomes posterior.",
+      "topicId": "g-ans",
+      "subtopic": "Parasympathetic system",
+      "difficulty": "hard",
+      "notes": {
+        "A": "The size of the nerves does not determine their position.",
+        "C": "The heart lies in front of the oesophagus but does not move the vagi to the front.",
+        "D": "The aorta lies to the left and behind the oesophagus; it does not explain which trunk is anterior.",
+        "E": "The phrenic nerves do not join the vagal trunks."
+      }
+    },
+    {
+      "id": "dq-g-ans-015",
+      "type": "single-best",
+      "stem": "In Hirschsprung disease, a segment of the distal colon is narrowed and does not pass contents along. The basic defect is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "absence of the muscularis externa layers"
+        },
+        {
+          "label": "B",
+          "text": "excess sympathetic supply to the colon wall"
+        },
+        {
+          "label": "C",
+          "text": "loss of the pelvic splanchnic nerves"
+        },
+        {
+          "label": "D",
+          "text": "absence of the colonic mucosal glands"
+        },
+        {
+          "label": "E",
+          "text": "absent ganglion cells in the enteric plexuses"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Neural crest cells fail to migrate all the way to the end of the colon, so the myenteric (Auerbach) and submucosal (Meissner) plexuses have no ganglion cells there. Without them, the segment cannot relax for peristalsis, so it stays contracted and the bowel above becomes greatly dilated.",
+      "topicId": "g-ans",
+      "subtopic": "Enteric and visceral",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The muscle layers are present; it is the nerve cells controlling them that are missing.",
+        "B": "There is no excess sympathetic supply; the problem is missing enteric neurons.",
+        "C": "The pelvic splanchnic nerves are present; the ganglion cells they would synapse with are absent.",
+        "D": "The mucosa and its glands are normal."
+      }
+    },
+    {
+      "id": "dq-g-ans-016",
+      "type": "single-best",
+      "stem": "Which enteric plexus lies between the circular and longitudinal muscle layers and mainly controls gut movement (motility)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Submucosal (Meissner's) plexus"
+        },
+        {
+          "label": "B",
+          "text": "Coeliac plexus"
+        },
+        {
+          "label": "C",
+          "text": "Myenteric (Auerbach's) plexus"
+        },
+        {
+          "label": "D",
+          "text": "Inferior hypogastric plexus"
+        },
+        {
+          "label": "E",
+          "text": "Superior mesenteric plexus"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Auerbach's (myenteric) plexus lies between the two muscle layers of the muscularis externa and controls peristalsis. Meissner's (submucosal) plexus lies in the submucosa and mainly controls secretion and local blood flow. A simple way to remember: Auerbach is 'Outer' (motility), Meissner is 'inner' (secretion).",
+      "topicId": "g-ans",
+      "subtopic": "Enteric and visceral",
+      "difficulty": "easy",
+      "notes": {
+        "A": "Meissner's plexus is in the submucosa and mainly controls secretion and blood flow.",
+        "B": "The coeliac plexus lies around the coeliac trunk and is part of the extrinsic supply.",
+        "D": "The inferior hypogastric plexus is in the pelvis and supplies pelvic organs.",
+        "E": "The superior mesenteric plexus surrounds the artery and is part of the extrinsic supply."
+      }
+    },
+    {
+      "id": "dq-g-ans-017",
+      "type": "single-best",
+      "stem": "The Cannon–Böhm point marks where the parasympathetic supply of the colon changes from the vagus to the pelvic splanchnic nerves. It is located:",
+      "options": [
+        {
+          "label": "A",
+          "text": "about two-thirds along the transverse colon"
+        },
+        {
+          "label": "B",
+          "text": "at the junction of the ileum and caecum"
+        },
+        {
+          "label": "C",
+          "text": "exactly at the left colic (splenic) flexure"
+        },
+        {
+          "label": "D",
+          "text": "at the junction of sigmoid colon and rectum"
+        },
+        {
+          "label": "E",
+          "text": "at the duodenojejunal flexure of the gut"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "The vagus supplies the gut up to about the junction of the right two-thirds and left one-third of the transverse colon, the end of the midgut. Beyond this, the hindgut receives parasympathetic fibres from the pelvic splanchnic nerves (S2–S4).",
+      "topicId": "g-ans",
+      "subtopic": "Enteric and visceral",
+      "difficulty": "hard",
+      "notes": {
+        "B": "The ileocaecal junction is still within the vagal territory.",
+        "C": "The splenic flexure is close, but the point lies just before it, on the transverse colon.",
+        "D": "The rectosigmoid junction is well within the pelvic splanchnic territory.",
+        "E": "The duodenojejunal flexure is well within the vagal territory."
+      }
+    },
+    {
+      "id": "dq-g-ans-018",
+      "type": "single-best",
+      "stem": "Pain from myocardial ischaemia (angina) is commonly felt in the chest and down the medial side of the left arm. This is because cardiac pain fibres enter the spinal cord at:",
+      "options": [
+        {
+          "label": "A",
+          "text": "C3–C5 segments"
+        },
+        {
+          "label": "B",
+          "text": "T10–T12 segments"
+        },
+        {
+          "label": "C",
+          "text": "L1–L2 segments"
+        },
+        {
+          "label": "D",
+          "text": "T1–T4 segments"
+        },
+        {
+          "label": "E",
+          "text": "S2–S4 segments"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Pain fibres from the heart travel with the sympathetic cardiac nerves back to spinal segments T1–T4. The medial arm skin is supplied by T1 and T2 (intercostobrachial nerve and medial cutaneous nerve of the arm), so the pain is felt there.",
+      "topicId": "g-ans",
+      "subtopic": "Enteric and visceral",
+      "difficulty": "easy",
+      "notes": {
+        "A": "C3–C5 is the phrenic nerve level, giving shoulder tip pain from the diaphragm.",
+        "B": "T10–T12 receives pain from the midgut and kidney.",
+        "C": "L1–L2 receives pain from structures such as the ureter and testis.",
+        "E": "S2–S4 receives pain from pelvic organs such as the bladder neck and cervix."
+      }
+    },
+    {
+      "id": "dq-g-ans-019",
+      "type": "single-best",
+      "stem": "A truncal vagotomy for peptic ulcer reduces acid secretion but often causes the stomach to empty poorly. This is because the vagus also:",
+      "options": [
+        {
+          "label": "A",
+          "text": "stimulates the pyloric sphincter to close"
+        },
+        {
+          "label": "B",
+          "text": "stimulates gastric motility and relaxes the pylorus"
+        },
+        {
+          "label": "C",
+          "text": "supplies the gastric arteries with sympathetic fibres"
+        },
+        {
+          "label": "D",
+          "text": "supplies the muscles of the diaphragm"
+        },
+        {
+          "label": "E",
+          "text": "inhibits the gastric glands"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "The vagus increases gastric motility and relaxes the pylorus so food can leave the stomach. Cutting both vagal trunks weakens emptying, so surgeons add a drainage procedure (such as pyloroplasty) or cut only the branches to the acid-secreting body (highly selective vagotomy).",
+      "topicId": "g-ans",
+      "subtopic": "Parasympathetic system",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The vagus relaxes the pylorus; it does not close it.",
+        "C": "Sympathetic fibres reach the arteries along the coeliac plexus, not in the vagus.",
+        "D": "The diaphragm is supplied by the phrenic nerves.",
+        "E": "The vagus stimulates the gastric glands; that is why cutting it reduces acid."
+      }
+    },
+    {
+      "id": "dq-g-ans-020",
+      "type": "single-best",
+      "stem": "In the Papez circuit of the limbic system, the mammillary bodies project through the mammillothalamic tract to the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "pulvinar of the thalamus"
+        },
+        {
+          "label": "B",
+          "text": "ventral posterior nucleus of thalamus"
+        },
+        {
+          "label": "C",
+          "text": "medial geniculate body"
+        },
+        {
+          "label": "D",
+          "text": "lateral geniculate body of thalamus"
+        },
+        {
+          "label": "E",
+          "text": "anterior nucleus of the thalamus"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "The Papez circuit runs: hippocampus → fornix → mammillary bodies → mammillothalamic tract → anterior thalamic nucleus → cingulate gyrus → back to the hippocampus. It is involved in emotion and memory.",
+      "topicId": "g-ans",
+      "subtopic": "Limbic system",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The pulvinar is involved in visual attention, not the Papez circuit.",
+        "B": "The ventral posterior nucleus relays body and face sensation.",
+        "C": "The medial geniculate body is the thalamic relay for hearing.",
+        "D": "The lateral geniculate body is the thalamic relay for vision."
+      }
+    },
+    {
+      "id": "dq-g-ans-021",
+      "type": "single-best",
+      "stem": "A chronic alcoholic with thiamine deficiency develops severe memory loss and makes up stories to fill the gaps (confabulation). The structure most characteristically damaged is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "amygdala"
+        },
+        {
+          "label": "B",
+          "text": "cerebellar vermis"
+        },
+        {
+          "label": "C",
+          "text": "mammillary bodies"
+        },
+        {
+          "label": "D",
+          "text": "substantia nigra"
+        },
+        {
+          "label": "E",
+          "text": "caudate nucleus"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Wernicke–Korsakoff syndrome from thiamine deficiency damages the mammillary bodies (and the medial thalamus). Because they are part of the Papez memory circuit, damage causes Korsakoff amnesia with confabulation.",
+      "topicId": "g-ans",
+      "subtopic": "Limbic system",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Amygdala damage affects fear and emotional responses, not this kind of amnesia.",
+        "B": "The cerebellar vermis is affected by alcohol, causing unsteady gait, but not memory loss.",
+        "D": "Substantia nigra damage causes Parkinson disease.",
+        "E": "Caudate damage occurs in Huntington disease."
+      }
+    },
+    {
+      "id": "dq-g-ans-022",
+      "type": "single-best",
+      "stem": "After bilateral damage to the anterior temporal lobes including the amygdalae, a patient becomes placid, puts objects in his mouth and shows inappropriate sexual behaviour. This is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Klüver–Bucy syndrome"
+        },
+        {
+          "label": "B",
+          "text": "Korsakoff syndrome"
+        },
+        {
+          "label": "C",
+          "text": "Gerstmann syndrome"
+        },
+        {
+          "label": "D",
+          "text": "Brown-Séquard syndrome"
+        },
+        {
+          "label": "E",
+          "text": "Wallenberg syndrome"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Klüver–Bucy syndrome comes from bilateral damage to the amygdalae (anterior temporal lobes). It causes loss of fear (placidity), hyperorality, hypersexuality and visual agnosia.",
+      "topicId": "g-ans",
+      "subtopic": "Limbic system",
+      "difficulty": "hard",
+      "notes": {
+        "B": "Korsakoff syndrome is amnesia with confabulation from mammillary body damage.",
+        "C": "Gerstmann syndrome (dominant angular gyrus) causes problems with writing, calculating, finger naming and left–right orientation.",
+        "D": "Brown-Séquard syndrome is a hemisection of the spinal cord.",
+        "E": "Wallenberg syndrome is a lateral medullary infarct, usually from vertebral or PICA occlusion."
+      }
+    },
+    {
+      "id": "dq-g-ans-023",
+      "type": "single-best",
+      "stem": "Bilateral removal of the hippocampi most characteristically causes:",
+      "options": [
+        {
+          "label": "A",
+          "text": "loss of all old memories from childhood"
+        },
+        {
+          "label": "B",
+          "text": "inability to recognise familiar faces only"
+        },
+        {
+          "label": "C",
+          "text": "loss of the sense of smell"
+        },
+        {
+          "label": "D",
+          "text": "inability to form new long-term memories"
+        },
+        {
+          "label": "E",
+          "text": "inability to understand spoken language"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "The hippocampus is needed to lay down new declarative (fact and event) memories. Without it, a patient cannot form new memories (anterograde amnesia), although older memories and new motor skills are largely kept.",
+      "topicId": "g-ans",
+      "subtopic": "Limbic system",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Old, well-established memories are largely preserved after hippocampal loss.",
+        "B": "Inability to recognise faces (prosopagnosia) comes from fusiform gyrus damage.",
+        "C": "Smell is processed by the olfactory pathway and cortex, not mainly the hippocampus.",
+        "E": "Understanding speech depends on Wernicke's area in the superior temporal gyrus."
+      }
     }
   ]
 }
