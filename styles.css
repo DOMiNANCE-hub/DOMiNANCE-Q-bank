@@ -586,3 +586,16 @@ textarea.scin{resize:vertical}
 .rb .kn{display:none;font:inherit;font-size:11px;opacity:.7;margin-right:6px;border:1px solid currentColor;border-radius:4px;padding:0 4px}
 @media (hover:hover) and (pointer:fine){.rb .kn{display:inline-block}}
 .sckbd{display:none;text-align:center;margin-top:14px}@media (hover:hover) and (pointer:fine){.sckbd{display:block}}
+
+/* ---- performance + wide-screen layout (Dec audit) ---- */
+/* frosted-glass blur on every tile is costly to scroll on phones; the page behind is a smooth gradient, so it looks the same without */
+@media (hover:none),(max-width:700px){.row,.year,.folder,.qcard,.opt,.btn{backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* desktop: use the width instead of one narrow column with empty sides */
+@media (min-width:1000px){
+  body:not([data-view="quiz"]):not([data-view="review"]) .wrap:not(.scwrap){max-width:920px}
+  .dock .in{max-width:920px}
+  .list.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .folders{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .metrics{gap:14px}
+}
+@media (min-width:1400px){.list.cols{grid-template-columns:repeat(3,minmax(0,1fr))}body:not([data-view="quiz"]):not([data-view="review"]) .wrap:not(.scwrap){max-width:1040px}.dock .in{max-width:1040px}}
