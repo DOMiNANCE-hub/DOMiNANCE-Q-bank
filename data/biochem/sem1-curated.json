@@ -26605,6 +26605,1268 @@
       "topicId": "lipids",
       "subtopic": "Lipoproteins",
       "difficulty": "hard"
+    },
+    {
+      "id": "dq-bio-gap-001",
+      "type": "single-best",
+      "stem": "A woman fasting for a day mobilises fat from adipose tissue. The enzyme that is switched on by glucagon and adrenaline (via PKA) and switched off by insulin to release fatty acids is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "lipoprotein lipase"
+        },
+        {
+          "label": "B",
+          "text": "pancreatic lipase"
+        },
+        {
+          "label": "C",
+          "text": "hormone-sensitive lipase"
+        },
+        {
+          "label": "D",
+          "text": "acetyl-CoA carboxylase"
+        },
+        {
+          "label": "E",
+          "text": "HMG-CoA reductase"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Step by step: fasting → glucagon and adrenaline rise → cAMP rises in fat cells → PKA phosphorylates and activates hormone-sensitive lipase → stored triacylglycerol is broken into fatty acids and glycerol for other tissues to use. Insulin does the opposite: it lowers cAMP and switches the lipase off.",
+      "topicId": "lipids",
+      "subtopic": "Lipolysis and ketone bodies",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Lipoprotein lipase works on the capillary walls to take fat IN from chylomicrons and VLDL; insulin increases it.",
+        "B": "Pancreatic lipase digests dietary fat in the gut, not stored fat.",
+        "D": "Acetyl-CoA carboxylase makes malonyl-CoA for fatty acid SYNTHESIS; glucagon switches it off.",
+        "E": "HMG-CoA reductase controls cholesterol synthesis."
+      }
+    },
+    {
+      "id": "dq-bio-gap-002",
+      "type": "single-best",
+      "stem": "Assertion: During fasting, the liver is the main organ that oxidises ketone bodies for energy.\nReason: The liver lacks succinyl-CoA:acetoacetate CoA transferase (thiophorase), needed to reactivate acetoacetate.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true; Reason correctly explains Assertion"
+        },
+        {
+          "label": "B",
+          "text": "Both true; Reason does NOT explain Assertion"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true; Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false; Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "The assertion is false and the reason is true. CATCH: the liver MAKES ketone bodies but cannot USE them. The liver MAKES ketone bodies (acetoacetate and β-hydroxybutyrate) from acetyl-CoA during fasting. To USE acetoacetate, a tissue must convert it to acetoacetyl-CoA with the enzyme thiophorase. Muscle, heart and brain have it; the liver does not. So the liver exports ketone bodies instead of burning them.",
+      "topicId": "lipids",
+      "subtopic": "Lipolysis and ketone bodies",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-003",
+      "type": "single-best",
+      "stem": "A 16-year-old with type 1 diabetes stops her insulin, becomes drowsy and breathes deeply; her breath smells fruity. The fruity smell comes from:",
+      "options": [
+        {
+          "label": "A",
+          "text": "acetone made from acetoacetate"
+        },
+        {
+          "label": "B",
+          "text": "β-hydroxybutyrate in the breath"
+        },
+        {
+          "label": "C",
+          "text": "lactic acid from muscle"
+        },
+        {
+          "label": "D",
+          "text": "ammonia from amino acids"
+        },
+        {
+          "label": "E",
+          "text": "glucose excreted in the urine"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Without insulin, fat breakdown is unchecked and the liver turns the flood of fatty acids into ketone bodies. Some acetoacetate breaks down on its own (spontaneously) into acetone, which is volatile and breathed out, giving the fruity smell. The acids (acetoacetate, β-hydroxybutyrate) cause acidosis, and deep 'Kussmaul' breathing blows off CO2 to compensate.",
+      "topicId": "lipids",
+      "subtopic": "Lipolysis and ketone bodies",
+      "difficulty": "medium",
+      "notes": {
+        "B": "β-hydroxybutyrate is the main ketone in the blood, but it is not volatile and does not give the smell.",
+        "C": "Lactic acid is not volatile and is not the cause of the smell.",
+        "D": "Ammonia gives a different smell (as in liver failure).",
+        "E": "Glucose in the urine has no smell on the breath."
+      }
+    },
+    {
+      "id": "dq-bio-gap-004",
+      "type": "single-best",
+      "stem": "During prolonged fasting, which can use ketone bodies for energy?\nI. Brain\nII. Red blood cells\nIII. Liver",
+      "options": [
+        {
+          "label": "A",
+          "text": "I, II and III"
+        },
+        {
+          "label": "B",
+          "text": "I and II only"
+        },
+        {
+          "label": "C",
+          "text": "II and III only"
+        },
+        {
+          "label": "D",
+          "text": "I and III only"
+        },
+        {
+          "label": "E",
+          "text": "I only"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "I is true: after a few days of fasting, the brain gets a large part of its energy from ketone bodies, sparing protein. II is false: red blood cells have no mitochondria, so they cannot oxidise ketone bodies and depend entirely on glucose. III is false (a common catch): the liver MAKES ketone bodies but cannot use them, because it lacks thiophorase. So only I is correct.",
+      "topicId": "lipids",
+      "subtopic": "Lipolysis and ketone bodies",
+      "difficulty": "medium",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-005",
+      "type": "single-best",
+      "stem": "Assertion: After a carbohydrate meal, newly made fatty acids are not immediately broken down again in the liver.\nReason: Malonyl-CoA, the product of acetyl-CoA carboxylase, inhibits carnitine palmitoyltransferase-I.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true; Reason correctly explains Assertion"
+        },
+        {
+          "label": "B",
+          "text": "Both true; Reason does NOT explain Assertion"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true; Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false; Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Both are true and the reason explains it. When insulin is high, acetyl-CoA carboxylase makes malonyl-CoA for fatty acid synthesis. Malonyl-CoA also blocks CPT-I, the enzyme that lets fatty acids into the mitochondria for β-oxidation. This stops the cell from building and burning fat at the same time (a 'futile cycle').",
+      "topicId": "lipids",
+      "subtopic": "β-oxidation and its control",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-006",
+      "type": "single-best",
+      "stem": "A child has muscle weakness and cramps after exercise, with low blood carnitine. The process most directly impaired is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "activation of fatty acids to acyl-CoA in the cytosol"
+        },
+        {
+          "label": "B",
+          "text": "transport of fatty acids in the blood on albumin"
+        },
+        {
+          "label": "C",
+          "text": "synthesis of malonyl-CoA from acetyl-CoA"
+        },
+        {
+          "label": "D",
+          "text": "entry of long-chain fatty acids into mitochondria"
+        },
+        {
+          "label": "E",
+          "text": "export of citrate from the mitochondria"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Long-chain fatty acids cannot cross the inner mitochondrial membrane as acyl-CoA. They are passed to carnitine by CPT-I, carried across by a translocase, and handed back to CoA by CPT-II. Without carnitine, long-chain fatty acids cannot be oxidised, so muscle runs short of energy during exercise or fasting.",
+      "topicId": "lipids",
+      "subtopic": "β-oxidation and its control",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Activation to acyl-CoA happens in the cytosol (outer membrane) and does not need carnitine.",
+        "B": "Albumin transport in the blood does not depend on carnitine.",
+        "C": "Malonyl-CoA synthesis by acetyl-CoA carboxylase does not need carnitine.",
+        "E": "Citrate export uses the citrate shuttle, not carnitine."
+      }
+    },
+    {
+      "id": "dq-bio-gap-007",
+      "type": "single-best",
+      "stem": "Concerning the synthesis of triacylglycerol (TAG):\nI. In the liver, glycerol-3-phosphate can come from free glycerol by glycerol kinase\nII. Adipose tissue makes most of its glycerol-3-phosphate from free glycerol by glycerol kinase\nIII. The liver packages the TAG it makes into VLDL",
+      "options": [
+        {
+          "label": "A",
+          "text": "I, II and III"
+        },
+        {
+          "label": "B",
+          "text": "I and II only"
+        },
+        {
+          "label": "C",
+          "text": "II and III only"
+        },
+        {
+          "label": "D",
+          "text": "I and III only"
+        },
+        {
+          "label": "E",
+          "text": "I only"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "I is true: liver has glycerol kinase and can phosphorylate free glycerol. II is false (the catch): fat cells have very little glycerol kinase, so they make glycerol-3-phosphate from glucose (via DHAP); this is why fat storage depends on insulin-driven glucose uptake. III is true: the liver exports its TAG as VLDL (chylomicrons are made by the intestine).",
+      "topicId": "lipids",
+      "subtopic": "Triacylglycerol synthesis",
+      "difficulty": "medium",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-008",
+      "type": "single-best",
+      "stem": "A patient with high LDL is given a drug that blocks cholesterol absorption by the NPC1L1 transporter in the small intestine. The drug is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "ezetimibe"
+        },
+        {
+          "label": "B",
+          "text": "atorvastatin"
+        },
+        {
+          "label": "C",
+          "text": "fenofibrate"
+        },
+        {
+          "label": "D",
+          "text": "cholestyramine"
+        },
+        {
+          "label": "E",
+          "text": "nicotinic acid"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Ezetimibe blocks the NPC1L1 transporter on the gut lining, so less dietary and biliary cholesterol is absorbed. The liver then makes more LDL receptors and takes more LDL out of the blood. It is often combined with a statin.",
+      "topicId": "lipids",
+      "subtopic": "Lipid-lowering drugs",
+      "difficulty": "medium",
+      "notes": {
+        "B": "Statins (e.g. atorvastatin) inhibit HMG-CoA reductase in the liver.",
+        "C": "Fibrates activate PPAR-α and mainly lower triglycerides.",
+        "D": "Cholestyramine binds bile acids in the gut, so the liver uses cholesterol to make more.",
+        "E": "Nicotinic acid reduces VLDL release from the liver."
+      }
+    },
+    {
+      "id": "dq-bio-gap-009",
+      "type": "single-best",
+      "stem": "Assertion: Bile acid–binding resins such as cholestyramine lower plasma LDL cholesterol.\nReason: Bile acid resins directly inhibit HMG-CoA reductase in the liver.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true; Reason correctly explains Assertion"
+        },
+        {
+          "label": "B",
+          "text": "Both true; Reason does NOT explain Assertion"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true; Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false; Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The assertion is true but the reason is false. CATCH: resins do not inhibit HMG-CoA reductase (that is what statins do); in fact, cholesterol synthesis rises as a response. The resin traps bile acids in the gut so they are lost in the faeces instead of returning to the liver. The liver makes new bile acids from cholesterol (via 7α-hydroxylase), lowers its own cholesterol, and responds by making more LDL receptors, which pull LDL out of the blood.",
+      "topicId": "lipids",
+      "subtopic": "Lipid-lowering drugs",
+      "difficulty": "medium",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-010",
+      "type": "single-best",
+      "stem": "Fibrates are used mainly to lower very high plasma triglycerides. They act by activating:",
+      "options": [
+        {
+          "label": "A",
+          "text": "HMG-CoA reductase in the liver cells"
+        },
+        {
+          "label": "B",
+          "text": "the LDL receptor gene directly"
+        },
+        {
+          "label": "C",
+          "text": "NPC1L1 transporters in the gut wall"
+        },
+        {
+          "label": "D",
+          "text": "cholesteryl ester transfer protein"
+        },
+        {
+          "label": "E",
+          "text": "PPAR-α, raising lipoprotein lipase"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Fibrates are agonists of the nuclear receptor PPAR-α. This increases fatty acid oxidation in the liver and raises lipoprotein lipase activity while lowering apo C-III, so VLDL and chylomicron triglycerides are cleared faster. Triglycerides fall and HDL rises a little.",
+      "topicId": "lipids",
+      "subtopic": "Lipid-lowering drugs",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Statins INHIBIT HMG-CoA reductase; fibrates do not act on it.",
+        "B": "Fibrates do not act directly on the LDL receptor gene.",
+        "C": "Ezetimibe acts on NPC1L1; fibrates do not.",
+        "D": "CETP inhibitors are a different, experimental group."
+      }
+    },
+    {
+      "id": "dq-bio-gap-011",
+      "type": "single-best",
+      "stem": "A child has fat malabsorption, acanthocytes (spiky red cells) on the blood film and almost no chylomicrons, VLDL or LDL in the blood. The defect is in:",
+      "options": [
+        {
+          "label": "A",
+          "text": "the hepatic LDL receptor protein"
+        },
+        {
+          "label": "B",
+          "text": "microsomal triglyceride transfer protein"
+        },
+        {
+          "label": "C",
+          "text": "lipoprotein lipase on capillaries"
+        },
+        {
+          "label": "D",
+          "text": "the ABCA1 cholesterol efflux transporter"
+        },
+        {
+          "label": "E",
+          "text": "apolipoprotein C-II on chylomicrons"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Abetalipoproteinaemia is a defect of MTTP, which loads lipid onto apo B. Without it, the gut cannot make chylomicrons and the liver cannot make VLDL, so LDL is absent too. Fat and fat-soluble vitamins (especially vitamin E) are poorly absorbed, causing neurological problems and acanthocytes.",
+      "topicId": "lipids",
+      "subtopic": "Lipoprotein disorders",
+      "difficulty": "hard",
+      "notes": {
+        "A": "An LDL receptor defect causes familial hypercholesterolaemia with HIGH LDL.",
+        "C": "Lipoprotein lipase deficiency causes very HIGH chylomicrons and triglycerides.",
+        "D": "ABCA1 defects cause Tangier disease with very low HDL.",
+        "E": "Apo C-II deficiency also raises chylomicrons, because lipoprotein lipase is not activated."
+      }
+    },
+    {
+      "id": "dq-bio-gap-012",
+      "type": "single-best",
+      "stem": "A young man has large orange-yellow tonsils, enlarged liver and spleen, and almost no HDL in his blood (Tangier disease). The defective protein normally:",
+      "options": [
+        {
+          "label": "A",
+          "text": "transfers cholesteryl esters from HDL to VLDL"
+        },
+        {
+          "label": "B",
+          "text": "esterifies cholesterol on the HDL particle"
+        },
+        {
+          "label": "C",
+          "text": "exports cholesterol from cells onto apo A-I"
+        },
+        {
+          "label": "D",
+          "text": "takes up LDL into cells by endocytosis"
+        },
+        {
+          "label": "E",
+          "text": "activates lipoprotein lipase on capillaries"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Tangier disease is a defect of ABCA1, the transporter that moves cholesterol out of cells onto lipid-poor apo A-I to start forming HDL. Without it, HDL hardly forms and cholesterol esters pile up in tissues such as the tonsils, liver and spleen.",
+      "topicId": "lipids",
+      "subtopic": "Lipoprotein disorders",
+      "difficulty": "hard",
+      "notes": {
+        "A": "Transfer of cholesteryl esters from HDL to VLDL/LDL is done by CETP.",
+        "B": "Esterification of cholesterol on HDL is done by LCAT.",
+        "D": "LDL uptake by endocytosis uses the LDL receptor.",
+        "E": "Activation of lipoprotein lipase is the job of apo C-II."
+      }
+    },
+    {
+      "id": "dq-bio-gap-013",
+      "type": "single-best",
+      "stem": "Concerning apolipoproteins:\nI. Apo B-48 is the structural protein of chylomicrons\nII. Apo C-II inhibits lipoprotein lipase\nIII. Apo E is the main ligand by which LDL binds its receptor",
+      "options": [
+        {
+          "label": "A",
+          "text": "I, II and III"
+        },
+        {
+          "label": "B",
+          "text": "I and II only"
+        },
+        {
+          "label": "C",
+          "text": "II and III only"
+        },
+        {
+          "label": "D",
+          "text": "I and III only"
+        },
+        {
+          "label": "E",
+          "text": "I only"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "I is true: apo B-48, made by RNA editing in the gut, is the structural protein of chylomicrons. II is false (catch): apo C-II ACTIVATES lipoprotein lipase; apo C-III is the one that inhibits it. III is false (catch): LDL binds its receptor through apo B-100; apo E is the ligand that clears chylomicron remnants and IDL. So only I is correct.",
+      "topicId": "lipids",
+      "subtopic": "Lipoproteins",
+      "difficulty": "medium",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-014",
+      "type": "single-best",
+      "stem": "A teenager takes a large overdose of paracetamol. Liver damage occurs because a toxic metabolite (NAPQI) builds up once the liver runs out of:",
+      "options": [
+        {
+          "label": "A",
+          "text": "catalase"
+        },
+        {
+          "label": "B",
+          "text": "vitamin E"
+        },
+        {
+          "label": "C",
+          "text": "superoxide dismutase"
+        },
+        {
+          "label": "D",
+          "text": "glutathione"
+        },
+        {
+          "label": "E",
+          "text": "NADPH oxidase"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Normally a small amount of paracetamol is turned by cytochrome P450 into NAPQI, a reactive compound that is made safe by binding to glutathione. In overdose, glutathione is used up, NAPQI attacks liver proteins and the cells die. The antidote, N-acetylcysteine, refills glutathione.",
+      "topicId": "ros",
+      "subtopic": "ROS in disease",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Catalase breaks down hydrogen peroxide; it does not bind NAPQI.",
+        "B": "Vitamin E protects membranes from lipid peroxidation, not from NAPQI.",
+        "C": "Superoxide dismutase converts superoxide; it does not detoxify NAPQI.",
+        "E": "NADPH oxidase MAKES superoxide in white cells; it is not used up."
+      }
+    },
+    {
+      "id": "dq-bio-gap-015",
+      "type": "single-best",
+      "stem": "Assertion: N-acetylcysteine is the antidote for paracetamol poisoning.\nReason: N-acetylcysteine works by inhibiting the cytochrome P450 enzyme that makes NAPQI.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true; Reason correctly explains Assertion"
+        },
+        {
+          "label": "B",
+          "text": "Both true; Reason does NOT explain Assertion"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true; Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false; Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The assertion is true but the reason is false. CATCH: N-acetylcysteine does not block P450; it supplies cysteine to rebuild glutathione. Glutathione is a tripeptide of glutamate, cysteine and glycine, and cysteine is the limiting part. N-acetylcysteine supplies cysteine, so the liver can make glutathione again and neutralise NAPQI.",
+      "topicId": "ros",
+      "subtopic": "ROS in disease",
+      "difficulty": "medium",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-016",
+      "type": "single-best",
+      "stem": "A premature baby given high concentrations of oxygen develops abnormal blood vessel growth in the retina, which can cause blindness. This complication of oxygen toxicity is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "chronic granulomatous disease"
+        },
+        {
+          "label": "B",
+          "text": "diabetic retinopathy"
+        },
+        {
+          "label": "C",
+          "text": "bronchopulmonary dysplasia"
+        },
+        {
+          "label": "D",
+          "text": "kernicterus"
+        },
+        {
+          "label": "E",
+          "text": "retinopathy of prematurity"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Premature babies have immature antioxidant defences. High oxygen generates excess reactive oxygen species that damage the developing retinal vessels, followed by uncontrolled new vessel growth (retinopathy of prematurity). Oxygen therapy in neonates is therefore carefully limited.",
+      "topicId": "ros",
+      "subtopic": "ROS in disease",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Chronic granulomatous disease is a defect of NADPH oxidase in phagocytes.",
+        "B": "Diabetic retinopathy is caused by long-standing high blood glucose, not oxygen therapy.",
+        "C": "Bronchopulmonary dysplasia is lung (not eye) damage, also linked to oxygen and ventilation in premature babies.",
+        "D": "Kernicterus is brain damage from high unconjugated bilirubin."
+      }
+    },
+    {
+      "id": "dq-bio-gap-017",
+      "type": "single-best",
+      "stem": "Which are lipid-soluble (membrane) antioxidants?\nI. Vitamin E (α-tocopherol)\nII. β-carotene\nIII. Vitamin C (ascorbate)",
+      "options": [
+        {
+          "label": "A",
+          "text": "I, II and III"
+        },
+        {
+          "label": "B",
+          "text": "I and II only"
+        },
+        {
+          "label": "C",
+          "text": "II and III only"
+        },
+        {
+          "label": "D",
+          "text": "I and III only"
+        },
+        {
+          "label": "E",
+          "text": "I only"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "I is true: vitamin E sits in cell membranes and breaks the chain of lipid peroxidation. II is true: β-carotene is fat-soluble and quenches singlet oxygen in membranes. III is false: vitamin C is water-soluble and works in the cytosol and plasma, though it helps by regenerating vitamin E.",
+      "topicId": "ros",
+      "subtopic": "Antioxidant systems",
+      "difficulty": "medium",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-018",
+      "type": "single-best",
+      "stem": "Assertion: Free iron (Fe2+) in cells increases oxidative damage.\nReason: Ceruloplasmin is a copper-containing plasma protein.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true; Reason correctly explains Assertion"
+        },
+        {
+          "label": "B",
+          "text": "Both true; Reason does NOT explain Assertion"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true; Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false; Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Both statements are true, but the reason does not explain the assertion. Free Fe2+ is dangerous because it reacts with hydrogen peroxide (Fenton reaction: Fe2+ + H2O2 → Fe3+ + OH• + OH−) to form the hydroxyl radical, the most reactive oxygen radical. Ceruloplasmin is indeed a copper protein (it oxidises Fe2+ to Fe3+ so iron can bind transferrin), but simply being a copper protein does not explain why free iron causes damage.",
+      "topicId": "ros",
+      "subtopic": "Mechanisms and sources",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-019",
+      "type": "single-best",
+      "stem": "A 2-year-old weaned onto a starchy diet with little protein has oedema, a large fatty liver and flaky skin, but still has some body fat. The condition is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "marasmus"
+        },
+        {
+          "label": "B",
+          "text": "kwashiorkor"
+        },
+        {
+          "label": "C",
+          "text": "scurvy"
+        },
+        {
+          "label": "D",
+          "text": "rickets"
+        },
+        {
+          "label": "E",
+          "text": "pellagra"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Kwashiorkor is mainly a lack of protein with some carbohydrate intake. Low protein means low albumin (so fluid leaks into tissues, causing oedema) and too little apolipoprotein to export fat from the liver (fatty liver). Marasmus is a lack of total energy, with severe wasting but no oedema.",
+      "topicId": "nitrogen",
+      "subtopic": "Protein-energy malnutrition",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Marasmus causes severe wasting with loss of fat and muscle, but no oedema.",
+        "C": "Scurvy is vitamin C deficiency, with bleeding gums and poor wound healing.",
+        "D": "Rickets is vitamin D deficiency, affecting bones.",
+        "E": "Pellagra is niacin deficiency: dermatitis, diarrhoea and dementia."
+      }
+    },
+    {
+      "id": "dq-bio-gap-020",
+      "type": "single-best",
+      "stem": "Assertion: Children with kwashiorkor develop a fatty liver.\nReason: Protein deficiency reduces apolipoprotein B synthesis, so the liver cannot export triacylglycerol as VLDL.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true; Reason correctly explains Assertion"
+        },
+        {
+          "label": "B",
+          "text": "Both true; Reason does NOT explain Assertion"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true; Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false; Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Both are true and linked. The liver keeps making triacylglycerol from dietary carbohydrate, but without enough protein it cannot make apo B to package it into VLDL. The fat stays in the liver cells, causing a fatty liver.",
+      "topicId": "nitrogen",
+      "subtopic": "Protein-energy malnutrition",
+      "difficulty": "medium",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-021",
+      "type": "single-best",
+      "stem": "Which are states of POSITIVE nitrogen balance (intake greater than loss)?\nI. A growing child\nII. A pregnant woman\nIII. An adult in the recovery (anabolic) phase after illness",
+      "options": [
+        {
+          "label": "A",
+          "text": "I, II and III"
+        },
+        {
+          "label": "B",
+          "text": "I and II only"
+        },
+        {
+          "label": "C",
+          "text": "II and III only"
+        },
+        {
+          "label": "D",
+          "text": "I and III only"
+        },
+        {
+          "label": "E",
+          "text": "I only"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Positive balance means the body is building more protein than it breaks down. I is true: growing children lay down new tissue. II is true: pregnancy builds the fetus, placenta and maternal tissues. III is true: once recovery begins after illness, tissue is rebuilt. (Catch to remember: in the FIRST days after major burns, trauma or sepsis the balance is negative, because protein is broken down fast.)",
+      "topicId": "nitrogen",
+      "subtopic": "Nitrogen balance",
+      "difficulty": "medium",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-022",
+      "type": "single-best",
+      "stem": "Creatinine in the blood is used to estimate kidney function because it is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "made by the kidney from urea"
+        },
+        {
+          "label": "B",
+          "text": "reabsorbed completely by the tubules"
+        },
+        {
+          "label": "C",
+          "text": "made at a steady rate from muscle"
+        },
+        {
+          "label": "D",
+          "text": "produced in the liver from ammonia"
+        },
+        {
+          "label": "E",
+          "text": "an end product of purine breakdown"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Creatine phosphate in muscle breaks down non-enzymatically to creatinine at a fairly constant rate, depending on muscle mass. Creatinine is filtered freely and hardly reabsorbed, so a rise in blood creatinine reflects a fall in glomerular filtration.",
+      "topicId": "nitrogen",
+      "subtopic": "Specialised products of amino acids",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Urea is made in the liver; the kidney does not make creatinine from urea.",
+        "B": "Creatinine is NOT reabsorbed; that is why it reflects filtration.",
+        "D": "Ammonia is converted to urea in the liver, not to creatinine.",
+        "E": "Uric acid is the end product of purine breakdown."
+      }
+    },
+    {
+      "id": "dq-bio-gap-023",
+      "type": "single-best",
+      "stem": "Assertion: In advanced liver failure, blood urea is usually raised.\nReason: The failing liver converts more ammonia into urea.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true; Reason correctly explains Assertion"
+        },
+        {
+          "label": "B",
+          "text": "Both true; Reason does NOT explain Assertion"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true; Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false; Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Both statements are false. CATCH: in liver failure, the urea cycle fails, so urea is usually LOW and ammonia is HIGH (the opposite of kidney failure, where urea rises). The high ammonia causes hepatic encephalopathy: the brain detoxifies ammonia by making glutamate (from α-ketoglutarate) and then glutamine. This uses up α-ketoglutarate, slowing the TCA cycle and ATP production, and glutamine builds up in astrocytes, causing swelling. The result is confusion, flapping tremor and coma.",
+      "topicId": "nitrogen",
+      "subtopic": "Ammonia transport and the urea cycle",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-024",
+      "type": "single-best",
+      "stem": "During fasting, muscle sends nitrogen to the liver mainly as alanine. In the liver the alanine is used to make glucose, which returns to muscle. This is the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Cori cycle"
+        },
+        {
+          "label": "B",
+          "text": "urea cycle"
+        },
+        {
+          "label": "C",
+          "text": "γ-glutamyl cycle"
+        },
+        {
+          "label": "D",
+          "text": "citrate–pyruvate cycle"
+        },
+        {
+          "label": "E",
+          "text": "glucose–alanine cycle"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Muscle transfers amino groups to pyruvate to form alanine, which travels to the liver. There the amino group goes into urea, and the carbon skeleton (pyruvate) becomes glucose, which goes back to the muscle. It carries nitrogen safely and recycles carbon.",
+      "topicId": "nitrogen",
+      "subtopic": "Ammonia transport and the urea cycle",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The Cori cycle carries LACTATE (not alanine) from muscle to liver.",
+        "B": "The urea cycle disposes of nitrogen in the liver; it does not carry it from muscle.",
+        "C": "The γ-glutamyl cycle transports amino acids into cells using glutathione.",
+        "D": "The citrate–pyruvate cycle moves acetyl units and NADPH for fatty acid synthesis."
+      }
+    },
+    {
+      "id": "dq-bio-gap-025",
+      "type": "single-best",
+      "stem": "The P50 of haemoglobin is the partial pressure of oxygen at which it is 50% saturated (normally about 3.5 kPa). An increase in P50 means:",
+      "options": [
+        {
+          "label": "A",
+          "text": "lower O2 affinity, so more O2 is unloaded"
+        },
+        {
+          "label": "B",
+          "text": "higher O2 affinity, so less O2 is unloaded"
+        },
+        {
+          "label": "C",
+          "text": "same affinity but a higher O2 capacity"
+        },
+        {
+          "label": "D",
+          "text": "a shift of the whole curve to the left"
+        },
+        {
+          "label": "E",
+          "text": "more O2 is bound in the lung capillaries"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "A higher P50 means a higher pressure is needed to half-fill haemoglobin, so it holds oxygen less tightly. The curve shifts to the right, as with raised 2,3-BPG, CO2, H+ or temperature, so more oxygen is unloaded in the tissues.",
+      "topicId": "haemoglobin",
+      "subtopic": "Oxygen carriers",
+      "difficulty": "medium",
+      "notes": {
+        "B": "Higher affinity would LOWER the P50 (curve to the left).",
+        "C": "P50 measures affinity, not oxygen-carrying capacity.",
+        "D": "A left shift lowers the P50.",
+        "E": "A right shift slightly reduces, rather than increases, the oxygen bound at a given pressure."
+      }
+    },
+    {
+      "id": "dq-bio-gap-026",
+      "type": "single-best",
+      "stem": "A fire victim is confused with a high lactate, yet her blood oxygen saturation is normal and the venous blood looks bright red. Smoke contained a poison that blocks cytochrome oxidase. The poison is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "carbon dioxide"
+        },
+        {
+          "label": "B",
+          "text": "cyanide"
+        },
+        {
+          "label": "C",
+          "text": "nitrous oxide"
+        },
+        {
+          "label": "D",
+          "text": "lead"
+        },
+        {
+          "label": "E",
+          "text": "methanol"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Cyanide binds the Fe3+ of cytochrome c oxidase (complex IV) and stops cells using oxygen. Oxygen stays in the blood (so venous blood is bright red), cells switch to anaerobic metabolism and lactate rises. Burning plastics release cyanide, often together with carbon monoxide.",
+      "topicId": "haemoglobin",
+      "subtopic": "Carboxyhaemoglobin and other poisons",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Carbon dioxide does not block cytochrome oxidase.",
+        "C": "Nitrous oxide is an anaesthetic gas, not this poison.",
+        "D": "Lead blocks enzymes of haem synthesis, not cytochrome oxidase acutely.",
+        "E": "Methanol is toxic through formic acid, mainly to the eyes."
+      }
+    },
+    {
+      "id": "dq-bio-gap-027",
+      "type": "single-best",
+      "stem": "Assertion: HbH has a very low affinity for oxygen.\nReason: HbH is a tetramer of four β chains that shows no cooperativity.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true; Reason correctly explains Assertion"
+        },
+        {
+          "label": "B",
+          "text": "Both true; Reason does NOT explain Assertion"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true; Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false; Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "The assertion is false and the reason is true. CATCH: HbH has a very HIGH oxygen affinity (it holds oxygen too tightly), which is why it is a poor oxygen carrier. HbH disease is α-thalassaemia with three of the four α genes deleted. The excess β chains form β4 tetramers (HbH). These bind oxygen very tightly and do not show the S-shaped cooperative curve, so they release little oxygen to tissues. They are also unstable and form inclusions.",
+      "topicId": "haemoglobin",
+      "subtopic": "Thalassaemias",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-028",
+      "type": "single-best",
+      "stem": "Concerning α-thalassaemia:\nI. It is usually caused by point mutations rather than gene deletions\nII. Deletion of all four α genes gives Hb Barts (γ4) and hydrops fetalis\nIII. Deletion of one α gene usually causes no symptoms (silent carrier)",
+      "options": [
+        {
+          "label": "A",
+          "text": "I, II and III"
+        },
+        {
+          "label": "B",
+          "text": "I and II only"
+        },
+        {
+          "label": "C",
+          "text": "II and III only"
+        },
+        {
+          "label": "D",
+          "text": "I and III only"
+        },
+        {
+          "label": "E",
+          "text": "I only"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "I is false (catch): α-thalassaemia is usually caused by gene DELETIONS, whereas β-thalassaemia is usually caused by point mutations. II is true: with no α genes, the fetus makes γ4 (Hb Barts), which cannot deliver oxygen, causing hydrops fetalis. III is true: losing one of four α genes is usually silent. So II and III only.",
+      "topicId": "haemoglobin",
+      "subtopic": "Thalassaemias",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-029",
+      "type": "single-best",
+      "stem": "A young woman on the contraceptive pill develops a deep vein thrombosis. Her factor V does not respond normally to activated protein C. The most likely inherited cause is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "haemophilia A"
+        },
+        {
+          "label": "B",
+          "text": "von Willebrand disease"
+        },
+        {
+          "label": "C",
+          "text": "factor V Leiden"
+        },
+        {
+          "label": "D",
+          "text": "antithrombin excess"
+        },
+        {
+          "label": "E",
+          "text": "vitamin K deficiency"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Factor V Leiden is a point mutation (Arg506Gln) that makes factor Va resistant to being cut and switched off by activated protein C. Clotting is therefore not shut down properly, raising the risk of venous thrombosis, especially with the pill or pregnancy. It is the commonest inherited thrombophilia in white populations.",
+      "topicId": "coagulation",
+      "subtopic": "Thrombophilia",
+      "difficulty": "medium",
+      "notes": {
+        "A": "Haemophilia A is factor VIII deficiency, which causes BLEEDING, not clots.",
+        "B": "Von Willebrand disease causes bleeding.",
+        "D": "Antithrombin EXCESS would reduce clotting; antithrombin deficiency causes clots.",
+        "E": "Vitamin K deficiency causes bleeding."
+      }
+    },
+    {
+      "id": "dq-bio-gap-030",
+      "type": "single-best",
+      "stem": "A patient on warfarin is monitored with the INR. The INR is based on the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "activated partial thromboplastin time"
+        },
+        {
+          "label": "B",
+          "text": "bleeding time"
+        },
+        {
+          "label": "C",
+          "text": "platelet count"
+        },
+        {
+          "label": "D",
+          "text": "prothrombin time"
+        },
+        {
+          "label": "E",
+          "text": "thrombin time"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Warfarin blocks vitamin K epoxide reductase, so factors II, VII, IX and X are made without their γ-carboxyglutamate residues. Factor VII has the shortest half-life, so the prothrombin time (extrinsic pathway) rises first. The INR standardises the PT between laboratories.",
+      "topicId": "coagulation",
+      "subtopic": "Anticoagulant drugs",
+      "difficulty": "medium",
+      "notes": {
+        "A": "The APTT is mainly used to monitor unfractionated heparin.",
+        "B": "Bleeding time tests platelet function.",
+        "C": "The platelet count is not affected by warfarin.",
+        "E": "The thrombin time tests fibrinogen conversion and is prolonged by heparin."
+      }
+    },
+    {
+      "id": "dq-bio-gap-031",
+      "type": "single-best",
+      "stem": "Concerning drugs acting on haemostasis:\nI. Clopidogrel blocks the platelet ADP (P2Y12) receptor\nII. Aspirin irreversibly inhibits platelet cyclooxygenase\nIII. Heparin works by blocking vitamin K epoxide reductase",
+      "options": [
+        {
+          "label": "A",
+          "text": "I, II and III"
+        },
+        {
+          "label": "B",
+          "text": "I and II only"
+        },
+        {
+          "label": "C",
+          "text": "II and III only"
+        },
+        {
+          "label": "D",
+          "text": "I and III only"
+        },
+        {
+          "label": "E",
+          "text": "I only"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "I is true: clopidogrel blocks the P2Y12 ADP receptor, so platelets do not aggregate in response to ADP. II is true: aspirin acetylates COX-1, stopping thromboxane A2 for the platelet's whole life. III is false: heparin works by activating antithrombin; it is warfarin that blocks vitamin K epoxide reductase.",
+      "topicId": "coagulation",
+      "subtopic": "Anticoagulant drugs",
+      "difficulty": "medium",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-032",
+      "type": "single-best",
+      "stem": "Assertion: The effect of a single dose of aspirin on platelets lasts about 7–10 days.\nReason: Platelets have no nucleus, so they cannot make new cyclooxygenase.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true; Reason correctly explains Assertion"
+        },
+        {
+          "label": "B",
+          "text": "Both true; Reason does NOT explain Assertion"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true; Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false; Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Both are true and linked. Aspirin permanently acetylates platelet COX-1. Because platelets have no nucleus, they cannot make new enzyme, so the effect lasts for the rest of the platelet's life (about 7–10 days), until new platelets are made.",
+      "topicId": "coagulation",
+      "subtopic": "Anticoagulant drugs",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-033",
+      "type": "single-best",
+      "stem": "A 4-month-old becomes irritable and stiff and loses milestones. Nerve biopsy shows globoid cells and loss of myelin due to galactocerebrosidase deficiency. This is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Tay–Sachs disease"
+        },
+        {
+          "label": "B",
+          "text": "Gaucher disease"
+        },
+        {
+          "label": "C",
+          "text": "Niemann–Pick disease"
+        },
+        {
+          "label": "D",
+          "text": "Fabry disease"
+        },
+        {
+          "label": "E",
+          "text": "Krabbe disease"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Krabbe disease (globoid cell leukodystrophy) is a lysosomal storage disease caused by galactocerebrosidase (β-galactosidase) deficiency. A toxic product (psychosine) destroys myelin-forming cells, causing rapid neurological decline in infancy.",
+      "topicId": "iem",
+      "subtopic": "Lysosomal storage",
+      "difficulty": "hard",
+      "notes": {
+        "A": "Tay–Sachs is hexosaminidase A deficiency, with a cherry-red spot and no organ enlargement.",
+        "B": "Gaucher is glucocerebrosidase deficiency, with enlarged spleen and bone problems.",
+        "C": "Niemann–Pick is sphingomyelinase deficiency, with an enlarged liver and spleen and cherry-red spot.",
+        "D": "Fabry is α-galactosidase A deficiency, with painful hands and feet, kidney and heart disease."
+      }
+    },
+    {
+      "id": "dq-bio-gap-034",
+      "type": "single-best",
+      "stem": "Assertion: Phenylketonuria is screened for by a heel-prick blood test a few days after birth, not on the first day.\nReason: Phenylketonuria is inherited in an autosomal recessive pattern.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true; Reason correctly explains Assertion"
+        },
+        {
+          "label": "B",
+          "text": "Both true; Reason does NOT explain Assertion"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true; Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false; Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Both statements are true, but the reason does not explain the timing of the test. The timing is about feeding: before birth, the mother's liver clears the baby's phenylalanine. After birth, the level rises only once the baby takes milk protein. Testing after a few days of feeding avoids missing affected babies. Autosomal recessive inheritance is true but explains who is affected, not when to test.",
+      "topicId": "iem",
+      "subtopic": "Newborn screening",
+      "difficulty": "medium",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-gap-035",
+      "type": "single-best",
+      "stem": "Free haem released into plasma (e.g. during haemolysis) is bound and carried to the liver by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "haemopexin"
+        },
+        {
+          "label": "B",
+          "text": "haptoglobin"
+        },
+        {
+          "label": "C",
+          "text": "transferrin"
+        },
+        {
+          "label": "D",
+          "text": "albumin only"
+        },
+        {
+          "label": "E",
+          "text": "ceruloplasmin"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Haptoglobin binds free HAEMOGLOBIN, while haemopexin binds free HAEM. Both complexes are taken up by the liver (or macrophages), preserving iron and preventing oxidative damage. Both fall during severe haemolysis.",
+      "topicId": "haem",
+      "subtopic": "Haem catabolism",
+      "difficulty": "medium",
+      "notes": {
+        "B": "Haptoglobin binds haemoglobin, not free haem.",
+        "C": "Transferrin carries iron (Fe3+), not haem.",
+        "D": "Albumin can carry some haem (as methaemalbumin), but haemopexin is the specific carrier.",
+        "E": "Ceruloplasmin carries copper and oxidises iron."
+      }
     }
   ]
 }
