@@ -63,5 +63,355 @@
  },
  "PQ-RECALL-29": {
   "learn": "lymph-node"
+ },
+ "PQ-RECALL-24": {
+  "learn": "glans-penis",
+  "q": {
+   "PQ-RECALL-24-Q02": {
+    "approved": true,
+    "text": "Two morphological adaptations of the glans penis (the recalled paper says \"spleen\", almost certainly a slip)",
+    "answer": {
+     "type": "list",
+     "needs_review": false,
+     "marks_hint": 2,
+     "model_answer": "Erectile tissue of the corpus spongiosum (vascular spaces) engorges but stays compressible, so the urethra stays open for ejaculation; Dense sensory nerve endings (genital corpuscles) under a thin epithelium for sexual sensation; Thin, lightly keratinised epithelium protected by the prepuce",
+     "key_points": [
+      "Corpus spongiosum erectile tissue engorges but stays compressible, keeping the urethra open",
+      "Dense sensory nerve endings under thin epithelium for sensation",
+      "Thin lightly keratinised epithelium protected by the prepuce"
+     ],
+     "explanation": "The station is about the glans penis, so the question is answered for the glans. The glans is the expanded end of the corpus spongiosum: its erectile tissue fills with blood in erection but, unlike the corpora cavernosa, does not become rigid, so semen can pass through the urethra."
+    }
+   },
+   "PQ-RECALL-24-Q03": {
+    "approved": true,
+    "answer": {
+     "model_answer": "Glans penis (expanded distal end of the corpus spongiosum)",
+     "accepted_answers": [
+      "Glans penis",
+      "Glans",
+      "Glans of penis"
+     ]
+    }
+   }
+  }
+ },
+ "PQ-OBENG-3": {
+  "learn": "testis",
+  "hide": true,
+  "note": "Lower panel verified testis; upper panel unverified. Answers rewritten for testis; check upper panel before showing.",
+  "q": {
+   "PQ-OBENG-3-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Seminiferous tubules lined by stratified germinal epithelium produce sperm continuously; Sertoli cell tight junctions form the blood-testis barrier; Leydig cells sit next to capillaries in the interstitium to release testosterone into the blood; Tough tunica albuginea protects and encloses the tubules",
+     "key_points": [
+      "Seminiferous tubules with stratified germinal epithelium for continuous sperm production",
+      "Sertoli cell tight junctions form the blood-testis barrier",
+      "Leydig cells beside capillaries release testosterone into the blood",
+      "Tunica albuginea protects and encloses the tubules"
+     ],
+     "marks_hint": 2,
+     "explanation": "Testis (seminiferous tubules), confirmed by matching the lower photo. Each feature is linked to the job it does."
+    }
+   },
+   "PQ-OBENG-3-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Spermatozoa; Testosterone (Leydig cells); Inhibin B (Sertoli cells); Androgen-binding protein (Sertoli cells)",
+     "key_points": [
+      "Spermatozoa",
+      "Testosterone (Leydig cells)",
+      "Inhibin B (Sertoli cells)",
+      "Androgen-binding protein (Sertoli cells)"
+     ],
+     "marks_hint": 2,
+     "explanation": "Testis: sperm from the seminiferous tubules, testosterone from Leydig cells (under LH), inhibin B and androgen-binding protein from Sertoli cells (under FSH)."
+    }
+   },
+   "PQ-OBENG-3-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Spermatogenesis (production of sperm); Secretion of testosterone",
+     "key_points": [
+      "Spermatogenesis (production of sperm)",
+      "Secretion of testosterone"
+     ],
+     "marks_hint": 2,
+     "explanation": "The testis has two jobs: making sperm in the seminiferous tubules (exocrine) and making testosterone in the Leydig cells (endocrine)."
+    }
+   }
+  }
+ },
+ "PQ-GYASI-19": {
+  "hide": true,
+  "note": "Labels A-C cropped in the source and organ provisional (jejunum). Needs the original photo to answer."
+ },
+ "PQ-GYASI-41": {
+  "learn": "tongue",
+  "note": "Verified circumvallate papilla; A-D pointers need the photo.",
+  "q": {
+   "PQ-GYASI-41-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Tongue (circumvallate papilla)",
+     "explanation": "The verified match shows a circumvallate papilla with taste buds, which is on the tongue.",
+     "type": "short",
+     "key_points": [],
+     "accepted_answers": [
+      "Tongue",
+      "Circumvallate papilla",
+      "Tongue, circumvallate papilla"
+     ]
+    }
+   },
+   "PQ-GYASI-41-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Large papilla sunk in a deep circular trench; Taste buds on the side walls of the papilla; Serous glands of von Ebner opening into the trench; Stratified squamous epithelium; Skeletal muscle in the core of the tongue",
+     "explanation": "The trench, the taste buds on its walls and the von Ebner glands below are what make this a circumvallate papilla.",
+     "key_points": [
+      "Large papilla in a deep circular trench",
+      "Taste buds on the side walls",
+      "Serous von Ebner glands opening into the trench",
+      "Stratified squamous epithelium",
+      "Skeletal muscle core"
+     ],
+     "type": "list",
+     "marks_hint": 4
+    }
+   }
+  }
+ },
+ "PQ-GYASI-49": {
+  "learn": "stomach-fundus",
+  "q": {
+   "PQ-GYASI-49-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Fundus/body of the stomach",
+     "explanation": "The verified atlas image shows gastric pits above and long straight gland bases below, packed with parietal and chief cells: oxyntic (fundic) mucosa.",
+     "type": "short",
+     "key_points": [],
+     "accepted_answers": [
+      "Fundus",
+      "Body",
+      "Fundus of stomach",
+      "Body of stomach",
+      "Fundic stomach",
+      "Oxyntic mucosa"
+     ]
+    }
+   },
+   "PQ-GYASI-49-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Short gastric pits; Long straight gastric glands filling the mucosa; Many pale pink parietal cells in the upper glands; Many basophilic chief cells at the gland bases; Simple columnar surface mucous cells with no goblet cells; No villi",
+     "explanation": "Short pits over long glands full of parietal and chief cells is the pattern of the fundus and body; the pylorus has deep pits over short mucous glands.",
+     "key_points": [
+      "Short gastric pits",
+      "Long straight gastric glands",
+      "Many parietal cells",
+      "Chief cells at the gland bases",
+      "Surface mucous cells, no goblet cells",
+      "No villi"
+     ],
+     "type": "list",
+     "marks_hint": 4
+    }
+   },
+   "PQ-GYASI-49-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Stores food; Mixes food with gastric juice to form chyme; Secretes hydrochloric acid; Starts protein digestion (pepsin); Secretes intrinsic factor; Controls emptying into the duodenum",
+     "explanation": "Functions of the stomach, which this specimen is.",
+     "key_points": [
+      "Stores food",
+      "Mixes food into chyme",
+      "Secretes hydrochloric acid",
+      "Starts protein digestion (pepsin)",
+      "Secretes intrinsic factor",
+      "Controls emptying into the duodenum"
+     ],
+     "type": "list"
+    }
+   },
+   "PQ-GYASI-49-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Long, densely packed glands give a large secretory capacity; Parietal cells rich in mitochondria and canaliculi pump out acid; Surface mucous cells make thick mucus and bicarbonate that protect the lining from acid; Rugae let the stomach expand; Three-layered muscularis externa churns food",
+     "explanation": "Each structure matches a job of the fundus and body.",
+     "key_points": [
+      "Long densely packed glands for high secretion",
+      "Parietal cells with many mitochondria and canaliculi to secrete acid",
+      "Surface mucus and bicarbonate protect against acid",
+      "Rugae allow expansion",
+      "Three-layered muscle churns food"
+     ],
+     "type": "list"
+    }
+   }
+  }
+ },
+ "PQ-GYASI-47": {
+  "learn": "jejunum",
+  "q": {
+   "PQ-GYASI-47-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Jejunum",
+     "explanation": "The verified match shows a plica circularis covered with villi: small intestine, jejunum. The gallbladder has folds but no villi.",
+     "type": "short",
+     "key_points": [],
+     "accepted_answers": [
+      "Jejunum",
+      "Small intestine"
+     ]
+    }
+   },
+   "PQ-GYASI-47-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Prominent plicae circulares (folds of mucosa and submucosa); Tall finger-like villi; Crypts of Lieberkühn; Simple columnar epithelium with goblet cells; No Brunner glands in the submucosa; No Peyer patches; Inner circular and outer longitudinal muscle",
+     "explanation": "Villi on large plicae without Brunner glands or Peyer patches = jejunum.",
+     "key_points": [
+      "Prominent plicae circulares",
+      "Tall finger-like villi",
+      "Crypts of Lieberkühn",
+      "Simple columnar epithelium with goblet cells",
+      "No Brunner glands",
+      "No Peyer patches",
+      "Inner circular and outer longitudinal muscle"
+     ],
+     "type": "list",
+     "marks_hint": 6
+    }
+   },
+   "PQ-GYASI-47-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Digestion of nutrients; Absorption of nutrients (main site); Absorption of water and electrolytes; Secretion of mucus and intestinal hormones; Immune defence",
+     "explanation": "The jejunum is the main site of nutrient absorption.",
+     "key_points": [
+      "Digestion of nutrients",
+      "Absorption of nutrients (main site)",
+      "Absorption of water and electrolytes",
+      "Secretion of mucus and hormones",
+      "Immune defence"
+     ],
+     "type": "list"
+    }
+   }
+  }
+ },
+ "PQ-GYASI-P67": {
+  "learn": "lip",
+  "note": "Lower panel verified lip mucosal aspect; upper cutaneous panel unmatched.",
+  "q": {
+   "PQ-GYASI-P67-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Outer skin with hair follicles and sebaceous glands; Red vermilion border with tall dermal papillae; Inner non-keratinised stratified squamous mucosa; Labial (minor salivary) glands in the submucosa; Core of skeletal muscle (orbicularis oris); Connective tissue with vessels",
+     "explanation": "The lower panel is the inner (mucosal) side of the lip with labial glands and orbicularis oris; the upper panel is its skin side.",
+     "key_points": [
+      "Outer skin with hair follicles and sebaceous glands",
+      "Vermilion border",
+      "Inner non-keratinised stratified squamous mucosa",
+      "Labial salivary glands",
+      "Orbicularis oris skeletal muscle core",
+      "Vascular connective tissue"
+     ],
+     "type": "list",
+     "marks_hint": 6
+    }
+   },
+   "PQ-GYASI-P67-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Keeps the mouth closed (oral competence); Holds and moves food; Speech; Sensation",
+     "explanation": "Functions of the lip.",
+     "key_points": [
+      "Oral competence",
+      "Food manipulation",
+      "Speech articulation",
+      "Sensation"
+     ],
+     "type": "list"
+    }
+   },
+   "PQ-GYASI-P67-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Skeletal muscle (orbicularis oris) allows voluntary closing and shaping of the mouth; Thick non-keratinised mucosa resists friction while staying moist; Labial glands keep the mucosa moist; Rich sensory nerve supply for fine touch",
+     "explanation": "Each structure matches a job of the lip.",
+     "key_points": [
+      "Orbicularis oris for closing and shaping the mouth",
+      "Non-keratinised mucosa resists friction and stays moist",
+      "Labial glands moisten the mucosa",
+      "Rich sensory innervation"
+     ],
+     "type": "list",
+     "marks_hint": 3
+    }
+   },
+   "PQ-GYASI-P67-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Lip",
+     "explanation": "Skin on one side, oral mucosa with labial glands on the other, and skeletal muscle in between = lip.",
+     "type": "short",
+     "key_points": [],
+     "accepted_answers": [
+      "Lip",
+      "Lips"
+     ]
+    }
+   }
+  }
+ },
+ "PQ-GYASI-20": {
+  "learn": "skin-thick",
+  "note": "Only the epidermal detail is verified thick skin; other panels unmatched.",
+  "q": {
+   "PQ-GYASI-20-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "model_answer": "Keratinised stratified squamous epidermis; Very thick stratum corneum; Stratum lucidum; Deep epidermal ridges and dermal papillae; Papillary and reticular dermis; Many eccrine sweat glands; No hair follicles or sebaceous glands",
+     "explanation": "The verified detail is thick skin, so its landmarks are the thick-skin ones.",
+     "key_points": [
+      "Keratinised stratified squamous epidermis",
+      "Very thick stratum corneum",
+      "Stratum lucidum",
+      "Deep epidermal ridges and dermal papillae",
+      "Papillary and reticular dermis",
+      "Many eccrine sweat glands",
+      "No hair follicles or sebaceous glands"
+     ],
+     "type": "list",
+     "marks_hint": 6
+    }
+   }
+  }
+ },
+ "PQ-GYASI-12-P81": {
+  "hide": true,
+  "note": "Conflict: question names the stomach; image match says ileum with Peyer patches. Check the photo."
  }
 }
