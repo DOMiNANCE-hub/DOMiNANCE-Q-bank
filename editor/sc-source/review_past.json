@@ -1978,7 +1978,30 @@
   "image": "exam/PQ-BINDER-32"
  },
  "PQ-GYASI-1": {
-  "image": "exam/PQ-GYASI-1"
+  "image": "exam/PQ-GYASI-1",
+  "q": {
+   "PQ-GYASI-1-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-1-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-1-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "key_points": [
+      "Intercalated ducts",
+      "Striated ducts",
+      "Interlobular (excretory) ducts",
+      "Main parotid (Stensen) duct"
+     ],
+     "model_answer": "Intercalated ducts → striated ducts → interlobular (excretory) ducts → main parotid (Stensen) duct",
+     "explanation": "Saliva leaves the serous acini through intercalated ducts, then striated ducts (which modify the saliva), then interlobular ducts in the septa, and finally the parotid (Stensen) duct opening opposite the upper 2nd molar."
+    }
+   }
+  }
  },
  "PQ-GYASI-14-P86": {
   "image": "exam/PQ-GYASI-14-P86"
@@ -2328,7 +2351,26 @@
   }
  },
  "PQ-GYASI-44": {
-  "image": "exam/PQ-GYASI-44"
+  "image": "exam/PQ-GYASI-44",
+  "q": {
+   "PQ-GYASI-44-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-44-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-44-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-44-Q04": {
+    "approved": true
+   },
+   "PQ-GYASI-44-Q05": {
+    "approved": true,
+    "drop": true
+   }
+  },
+  "lead": "Part (e) of the original asked which part of the oesophagus is shown. The muscle type can't be seen at this magnification, so it is left out."
  },
  "PQ-GYASI-45": {
   "image": "exam/PQ-GYASI-45"
