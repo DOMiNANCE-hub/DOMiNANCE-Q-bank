@@ -100,7 +100,6 @@
  },
  "PQ-OBENG-3": {
   "learn": "testis",
-  "hide": true,
   "note": "Lower panel verified testis; upper panel unverified. Answers rewritten for testis; check upper panel before showing.",
   "q": {
    "PQ-OBENG-3-Q01": {
@@ -146,7 +145,8 @@
      "explanation": "The testis has two jobs: making sperm in the seminiferous tubules (exocrine) and making testosterone in the Leydig cells (endocrine)."
     }
    }
-  }
+  },
+  "lead": "The exam photo for this station isn't clear enough to show, so a clearer section of the same organ is used."
  },
  "PQ-GYASI-19": {
   "hide": true,
@@ -170,7 +170,8 @@
       "Circumvallate papilla",
       "Tongue, circumvallate papilla"
      ]
-    }
+    },
+    "k": "b"
    },
    "PQ-GYASI-41-Q03": {
     "approved": true,
@@ -187,9 +188,16 @@
      ],
      "type": "list",
      "marks_hint": 4
-    }
+    },
+    "k": "c"
+   },
+   "PQ-GYASI-41-Q01": {
+    "approved": true,
+    "drop": true,
+    "k": "a"
    }
-  }
+  },
+  "lead": "Part (a) of the original asked you to name the structures labelled on the exam photo. Those labels aren't readable, so that part is left out."
  },
  "PQ-GYASI-49": {
   "learn": "stomach-fundus",
@@ -665,8 +673,27 @@
   }
  },
  "PQ-GYASI-5": {
-  "hide": true,
-  "note": "Asks which part of the oesophagus; atlas drawing does not settle the muscle type."
+  "note": "Asks which part of the oesophagus; atlas drawing does not settle the muscle type.",
+  "q": {
+   "PQ-GYASI-5-Q01": {
+    "approved": true
+   },
+   "PQ-GYASI-5-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-5-Q03": {
+    "approved": true
+   },
+   "PQ-GYASI-5-Q04": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-GYASI-5-Q05": {
+    "approved": true,
+    "drop": true
+   }
+  },
+  "lead": "Parts (d) and (e) of the original asked which part of the oesophagus is shown and why. That can't be settled from this picture, so they are left out."
  },
  "PQ-BINDER-01": {
   "image": "exam/PQ-BINDER-01",
@@ -2373,7 +2400,20 @@
   "lead": "Part (e) of the original asked which part of the oesophagus is shown. The muscle type can't be seen at this magnification, so it is left out."
  },
  "PQ-GYASI-45": {
-  "image": "exam/PQ-GYASI-45"
+  "image": "exam/PQ-GYASI-45",
+  "q": {
+   "PQ-GYASI-45-Q01": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-GYASI-45-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-45-Q03": {
+    "approved": true
+   }
+  },
+  "lead": "Part (a) of the original asked you to name the structures labelled on the exam photo. Those labels aren't readable, so that part is left out."
  },
  "PQ-GYASI-46": {
   "image": "exam/PQ-GYASI-46"
@@ -2868,5 +2908,46 @@
  },
  "PQ-RECALL-30": {
   "name": "Testis"
+ },
+ "PQ-GYASI-48": {
+  "q": {
+   "PQ-GYASI-48-Q01": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-GYASI-48-Q02": {
+    "approved": true
+   },
+   "PQ-GYASI-48-Q03": {
+    "approved": true
+   }
+  },
+  "lead": "Part (a) of the original asked you to name the structures labelled on the exam photo. Those labels aren't readable, so that part is left out."
+ },
+ "PQ-GYASI-8-P90": {
+  "q": {
+   "PQ-GYASI-8-P90-Q01": {
+    "approved": true,
+    "drop": true,
+    "k": "a"
+   },
+   "PQ-GYASI-8-P90-Q02": {
+    "approved": true,
+    "k": "b"
+   },
+   "PQ-GYASI-8-P90-Q03": {
+    "approved": true,
+    "k": "c"
+   },
+   "PQ-GYASI-8-P90-Q04": {
+    "approved": true,
+    "k": "d"
+   },
+   "PQ-GYASI-8-P90-Q05": {
+    "approved": true,
+    "k": "e"
+   }
+  },
+  "lead": "Part (a) of the original asked you to name the structures labelled on the exam photo. Those labels aren't readable, so that part is left out."
  }
 }
