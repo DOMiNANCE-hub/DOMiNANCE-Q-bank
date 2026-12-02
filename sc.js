@@ -10,8 +10,8 @@
 (function () {
   'use strict';
   const D = window.DQ, esc = D.esc, store = D.store, I = D.I;
-  const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals', deck: 'Review deck' };
-  const COLL_SUB = { past: 'Stations from past steeplechases, as set', originals: 'Our own stations from the micrograph pool' };
+  const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals', gross: 'Gross past stations', deck: 'Review deck' };
+  const COLL_SUB = { past: 'Stations from past steeplechases, as set', originals: 'Our own stations from the micrograph pool', gross: 'Bones, models and cadaveric specimens from past practicals' };
   const RATE = [['dk', "Didn't know", 'bad'], ['partly', 'Partly', 'warn'], ['got', 'Got it', 'good'], ['mastered', 'Mastered', 'great']];
   const DUE_DAYS = { dk: 0, partly: 1, got: 3 }; // mastered leaves the deck
   const SC = { data: {}, run: null, last: null, timer: 0, zoom: 1 };
@@ -34,10 +34,10 @@
   // load only the collections a screen needs; the rest arrive in the background
   const collsFor = (r) => { const sub = r.sc || [];
     if (r.scTop === 'run' || r.scTop === 'results') { const R = r.scTop === 'run' ? SC.run || store.get(SAVE, null) : SC.last; return [...new Set(((R && R.keys) || []).map(k => String(k).split('|')[0]))]; }
-    if (sub[0] === 'deck') return ['past', 'originals'];
-    if (sub[0] === 'past' || sub[0] === 'originals') return [sub[0]];
+    if (sub[0] === 'deck') return ['past', 'originals', 'gross'];
+    if (COLL_SUB[sub[0]]) return [sub[0]];
     return []; };
-  const loadAll = () => Promise.all([load('past'), load('originals')]);
+  const loadAll = () => Promise.all([load('past'), load('originals'), load('gross')]);
   const learnOf = s => (typeof s.learn === 'string' ? (SC.learn || {})[s.learn] : s.learn) || null;
   const byKey = key => { const [c, id] = String(key).split('|'); return SC.data[c] && SC.data[c].byId[id]; };
   const keyOf = s => s.coll + '|' + s.id;
@@ -230,8 +230,9 @@
     const tab = store.get(TAB, 'micro');
     const tabs = '<div class="seg sctabs" role="tablist" aria-label="Steeplechase type">' + [['micro', 'Microanatomy'], ['gross', 'Gross anatomy']].map(([k, l]) => '<button role="tab" data-a="sctab" data-v="' + k + '" aria-pressed="' + (tab === k) + '" aria-selected="' + (tab === k) + '">' + l + '</button>').join('') + '</div>';
     const head = D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }]) + '<h1>Steeplechase</h1>' + tabs;
-    if (tab === 'gross') return D.wrap(head + '<p class="lead">Spot stations on models, prosections, cadaveric and atlas images, as in the gross anatomy practical.</p>' +
-      '<div class="list"><div class="row soon"><span class="ico">' + I.spark + '</span><span class="txt"><span class="t">Gross anatomy stations</span><span class="s">Coming soon</span></span></div></div>');
+    if (tab === 'gross') return D.wrap(head + '<p class="lead">Spot stations on bones, models and cadaveric specimens, as in the gross anatomy practical.</p>' + resume +
+      '<div class="list">' + deckRow + row(base(r) + '/gross', I.archive, 'Past stations', COLL_SUB.gross) +
+      '<div class="row soon"><span class="ico">' + I.spark + '</span><span class="txt"><span class="t">DOMiNANCE Originals</span><span class="s">Coming soon</span></span></div></div>');
     return D.wrap(head + '<p class="lead">Photomicrograph stations, as in the practical exam.</p>' + resume +
       '<div class="list">' + deckRow + ['past', 'originals'].map(k => row(base(r) + '/' + k, k === 'past' ? I.archive : I.spark, COLL[k], COLL_SUB[k])).join('') + '</div>' +
       (hist.length ? '<h2>Recent sessions</h2><div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(h.label) + '<br><small>' + h.n + ' stations · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : ''));
@@ -321,7 +322,7 @@
       if (r.scTop === 'results') return SC.last ? vResults() : null;
       if (!sub[0]) return vHome(r);
       if (sub[0] === 'deck' || sub[1] === 'sys' || sub[1] === 'set') return vSetup(r);
-      return vColl(r, SC.data[sub[0] === 'originals' ? 'originals' : 'past']);
+      return vColl(r, SC.data[COLL_SUB[sub[0]] ? sub[0] : 'past']);
     },
     after(r) { if (r.scTop === 'run' && SC.run) { startTimer(); prefetch(); }
       const idle = window.requestIdleCallback || (f => setTimeout(f, 400)); idle(() => { loadAll().catch(() => {}); loadLearn().catch(() => {}); }); },
