@@ -656,67 +656,1050 @@
   "note": "Asks which part of the oesophagus; atlas drawing does not settle the muscle type."
  },
  "PQ-BINDER-01": {
-  "image": "exam/PQ-BINDER-01"
+  "image": "exam/PQ-BINDER-01",
+  "q": {
+   "PQ-BINDER-01-Q01": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-01-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Spermatogenic (germ) cells; Sertoli (sustentacular) cells",
+     "key_points": [
+      "Spermatogenic (germ) cells",
+      "Sertoli (sustentacular) cells"
+     ],
+     "explanation": "C marks a seminiferous tubule, whose wall is made of developing germ cells supported by Sertoli cells."
+    }
+   },
+   "PQ-BINDER-01-Q03": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-01-Q04": {
+    "approved": true,
+    "drop": true
+   }
+  },
+  "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
+  "learn": "testis"
  },
  "PQ-BINDER-02": {
-  "image": "exam/PQ-BINDER-02"
+  "image": "exam/PQ-BINDER-02",
+  "q": {
+   "PQ-BINDER-02-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Testis",
+     "key_points": [],
+     "accepted_answers": [
+      "Testis",
+      "Testes"
+     ],
+     "explanation": "Seminiferous tubules lined by layers of developing germ cells, with interstitial cells between them, make this the testis."
+    }
+   },
+   "PQ-BINDER-02-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Seminiferous tubules in cross-section; Stratified spermatogenic (germinal) epithelium with cells at different stages; Sertoli cells resting on the basement membrane; Interstitial (Leydig) cells between tubules; Spermatozoa near the tubule lumen",
+     "key_points": [
+      "Seminiferous tubules in cross-section",
+      "Stratified spermatogenic (germinal) epithelium with cells at different stages",
+      "Sertoli cells resting on the basement membrane",
+      "Interstitial (Leydig) cells between tubules",
+      "Spermatozoa near the tubule lumen"
+     ],
+     "explanation": "These features are only found together in the testis.",
+     "marks_hint": 3
+    }
+   },
+   "PQ-BINDER-02-Q03": {
+    "approved": true
+   },
+   "PQ-BINDER-02-Q04": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-02-Q05": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-02-Q06": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-02-Q07": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-02-Q08": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-02-Q09": {
+    "approved": true,
+    "drop": true
+   }
+  },
+  "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
+  "learn": "testis"
  },
  "PQ-BINDER-03": {
   "image": "exam/PQ-BINDER-03"
  },
  "PQ-BINDER-04": {
-  "image": "exam/PQ-BINDER-04"
+  "image": "exam/PQ-BINDER-04",
+  "q": {
+   "PQ-BINDER-04-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "104A: ductus epididymis; 104A: tall pseudostratified columnar epithelium with stereocilia, smooth luminal border, spermatozoa in the lumen; 104B: efferent ductules; 104B: scalloped (saw-tooth) lumen from alternating tall ciliated and short cuboidal cells",
+     "key_points": [
+      "104A: ductus epididymis",
+      "104A: tall pseudostratified columnar epithelium with stereocilia, smooth luminal border, spermatozoa in the lumen",
+      "104B: efferent ductules",
+      "104B: scalloped (saw-tooth) lumen from alternating tall ciliated and short cuboidal cells"
+     ],
+     "explanation": "The smooth-lumened duct with stereocilia is the epididymis; the uneven, scalloped lumen of the efferent ductules comes from alternating tall and short cells.",
+     "marks_hint": 4
+    }
+   },
+   "PQ-BINDER-04-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Pseudostratified columnar epithelium with stereocilia",
+     "key_points": [],
+     "accepted_answers": [
+      "Pseudostratified columnar epithelium with stereocilia",
+      "Pseudostratified columnar",
+      "Pseudostratified columnar epithelium",
+      "Pseudostratified columnar with stereocilia"
+     ],
+     "explanation": "The ductus epididymis is lined by tall principal cells with stereocilia and short basal cells."
+    }
+   },
+   "PQ-BINDER-04-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Absorbs most of the fluid leaving the testis (stereocilia increase surface area); Secretes substances (e.g. glycerophosphocholine, sialic acid, glycoproteins) that help sperm mature; Phagocytoses damaged sperm and residual bodies; Basal cells act as stem cells for the lining",
+     "key_points": [
+      "Absorbs most of the fluid leaving the testis (stereocilia increase surface area)",
+      "Secretes substances (e.g. glycerophosphocholine, sialic acid, glycoproteins) that help sperm mature",
+      "Phagocytoses damaged sperm and residual bodies",
+      "Basal cells act as stem cells for the lining"
+     ],
+     "explanation": "The epididymal epithelium concentrates sperm and creates the environment in which they mature."
+    }
+   }
+  },
+  "learn": "testis"
  },
  "PQ-BINDER-05": {
-  "image": "exam/PQ-BINDER-05"
+  "image": "exam/PQ-BINDER-05",
+  "q": {
+   "PQ-BINDER-05-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Tall pseudostratified columnar epithelium with long stereocilia; Smooth, regular luminal border; Lumen packed with spermatozoa; Thin layer of circular smooth muscle around each duct; Duct cut many times because it is a single long coiled tube; Loose connective tissue between duct profiles",
+     "key_points": [
+      "Tall pseudostratified columnar epithelium with long stereocilia",
+      "Smooth, regular luminal border",
+      "Lumen packed with spermatozoa",
+      "Thin layer of circular smooth muscle around each duct",
+      "Duct cut many times because it is a single long coiled tube",
+      "Loose connective tissue between duct profiles"
+     ],
+     "explanation": "The epididymis is one long coiled duct with stereocilia-bearing pseudostratified epithelium.",
+     "marks_hint": 5
+    }
+   },
+   "PQ-BINDER-05-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Absorption of testicular fluid (stereocilia increase surface area); Secretion of substances that support sperm maturation; Phagocytosis of damaged sperm",
+     "key_points": [
+      "Absorption of testicular fluid (stereocilia increase surface area)",
+      "Secretion of substances that support sperm maturation",
+      "Phagocytosis of damaged sperm"
+     ],
+     "explanation": "The principal cells of the epididymis absorb and secrete."
+    }
+   },
+   "PQ-BINDER-05-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Store spermatozoa; Site where spermatozoa mature and gain the ability to move; Absorbs testicular fluid to concentrate sperm; Smooth muscle moves sperm towards the vas deferens",
+     "key_points": [
+      "Store spermatozoa",
+      "Site where spermatozoa mature and gain the ability to move",
+      "Absorbs testicular fluid to concentrate sperm",
+      "Smooth muscle moves sperm towards the vas deferens"
+     ],
+     "explanation": "The epididymis stores sperm and is where they mature."
+    }
+   },
+   "PQ-BINDER-05-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Epididymis (ductus epididymis)",
+     "key_points": [],
+     "accepted_answers": [
+      "Epididymis",
+      "Ductus epididymis",
+      "Duct of epididymis",
+      "Duct of the epididymis"
+     ],
+     "explanation": "A single coiled duct with stereocilia and sperm in the lumen is the epididymis."
+    }
+   }
+  },
+  "learn": "testis"
  },
  "PQ-BINDER-06": {
-  "image": "exam/PQ-BINDER-06"
+  "image": "exam/PQ-BINDER-06",
+  "q": {
+   "PQ-BINDER-06-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Small, irregular (star-shaped) lumen; Longitudinal mucosal folds; Pseudostratified columnar epithelium with stereocilia; Very thick smooth muscle wall in three layers; Adventitia with blood vessels and nerves outside",
+     "key_points": [
+      "Small, irregular (star-shaped) lumen",
+      "Longitudinal mucosal folds",
+      "Pseudostratified columnar epithelium with stereocilia",
+      "Very thick smooth muscle wall in three layers",
+      "Adventitia with blood vessels and nerves outside"
+     ],
+     "explanation": "The thick three-layered muscle around a small star-shaped lumen is typical of the vas deferens.",
+     "marks_hint": 5
+    }
+   },
+   "PQ-BINDER-06-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Inner longitudinal, middle circular and outer longitudinal smooth muscle",
+     "key_points": [],
+     "accepted_answers": [
+      "Inner longitudinal, middle circular, outer longitudinal",
+      "Inner longitudinal middle circular outer longitudinal"
+     ],
+     "explanation": "The vas deferens has three smooth muscle layers."
+    }
+   },
+   "PQ-BINDER-06-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Carries spermatozoa from the epididymis to the ejaculatory duct; Its strong muscle contracts to propel sperm during ejaculation; The ampulla stores sperm before ejaculation",
+     "key_points": [
+      "Carries spermatozoa from the epididymis to the ejaculatory duct",
+      "Its strong muscle contracts to propel sperm during ejaculation",
+      "The ampulla stores sperm before ejaculation"
+     ],
+     "explanation": "The vas deferens is a muscular transport duct."
+    }
+   },
+   "PQ-BINDER-06-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Ductus (vas) deferens",
+     "key_points": [],
+     "accepted_answers": [
+      "Vas deferens",
+      "Ductus deferens",
+      "Ductus (vas) deferens",
+      "Vas deferens and its ampulla"
+     ],
+     "explanation": "Thick three-layered muscle around a small star-shaped lumen. The lower panel shows the wider, more folded ampulla."
+    }
+   }
+  },
+  "learn": "vas-deferens"
  },
  "PQ-BINDER-07": {
-  "image": "exam/PQ-BINDER-07"
+  "image": "exam/PQ-BINDER-07",
+  "q": {
+   "PQ-BINDER-07-Q01": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-07-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Pseudostratified columnar epithelium (sometimes simple columnar)",
+     "key_points": [],
+     "accepted_answers": [
+      "Pseudostratified columnar",
+      "Simple columnar",
+      "Pseudostratified columnar epithelium",
+      "Columnar epithelium"
+     ],
+     "explanation": "The seminal vesicle mucosa is lined by low pseudostratified or simple columnar secretory cells."
+    }
+   },
+   "PQ-BINDER-07-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Inner circular and outer longitudinal smooth muscle",
+     "key_points": [],
+     "accepted_answers": [
+      "Inner circular, outer longitudinal",
+      "Inner circular and outer longitudinal"
+     ],
+     "explanation": "The seminal vesicle has a two-layered smooth muscle coat."
+    }
+   },
+   "PQ-BINDER-07-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Yes",
+     "key_points": [],
+     "accepted_answers": [
+      "Yes"
+     ],
+     "explanation": "This is the seminal vesicle, an accessory gland of the male reproductive system."
+    }
+   },
+   "PQ-BINDER-07-Q05": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "It is the seminal vesicle, an accessory sex gland; Highly folded secretory mucosa producing seminal fluid; Smooth muscle wall that expels secretion during ejaculation",
+     "key_points": [
+      "It is the seminal vesicle, an accessory sex gland",
+      "Highly folded secretory mucosa producing seminal fluid",
+      "Smooth muscle wall that expels secretion during ejaculation"
+     ],
+     "explanation": "These features identify the seminal vesicle."
+    }
+   }
+  },
+  "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
+  "learn": "seminal-vesicle"
  },
  "PQ-BINDER-08": {
   "image": "exam/PQ-BINDER-08"
  },
  "PQ-BINDER-09": {
-  "image": "exam/PQ-BINDER-09"
+  "image": "exam/PQ-BINDER-09",
+  "q": {
+   "PQ-BINDER-09-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Prostate gland; Tubuloalveolar glands with folded epithelium; Corpus amylaceum (pink concretion) in a gland lumen; Fibromuscular stroma between glands",
+     "key_points": [
+      "Prostate gland",
+      "Tubuloalveolar glands with folded epithelium",
+      "Corpus amylaceum (pink concretion) in a gland lumen",
+      "Fibromuscular stroma between glands"
+     ],
+     "explanation": "Corpora amylacea in glands set in fibromuscular stroma identify the prostate.",
+     "marks_hint": 3
+    }
+   },
+   "PQ-BINDER-09-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Simple to pseudostratified columnar epithelium",
+     "key_points": [],
+     "accepted_answers": [
+      "Pseudostratified columnar",
+      "Simple columnar",
+      "Simple to pseudostratified columnar",
+      "Columnar epithelium"
+     ],
+     "explanation": "The prostatic glands are lined by columnar cells, simple or pseudostratified."
+    }
+   },
+   "PQ-BINDER-09-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Smooth muscle",
+     "key_points": [],
+     "accepted_answers": [
+      "Smooth muscle",
+      "Smooth"
+     ],
+     "explanation": "The prostate stroma contains smooth muscle that squeezes out the secretion during ejaculation."
+    }
+   },
+   "PQ-BINDER-09-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Yes",
+     "key_points": [],
+     "accepted_answers": [
+      "Yes"
+     ],
+     "explanation": "The prostate is a compound tubuloalveolar gland, so its secretory units are alveoli."
+    }
+   },
+   "PQ-BINDER-09-Q05": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Dense fibromuscular connective tissue (fibroelastic with smooth muscle)",
+     "key_points": [],
+     "accepted_answers": [
+      "Fibromuscular",
+      "Fibromuscular stroma",
+      "Dense connective tissue",
+      "Fibroelastic connective tissue",
+      "Fibromuscular connective tissue"
+     ],
+     "explanation": "The stroma mixes collagen, elastic fibres and smooth muscle."
+    }
+   },
+   "PQ-BINDER-09-Q06": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Yes",
+     "key_points": [],
+     "accepted_answers": [
+      "Yes"
+     ],
+     "explanation": "The prostate is an accessory gland of the male reproductive system."
+    }
+   },
+   "PQ-BINDER-09-Q07": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "It is the prostate, a male accessory sex gland; Corpora amylacea in the glands; Fibromuscular stroma around tubuloalveolar glands; Its secretion forms part of semen",
+     "key_points": [
+      "It is the prostate, a male accessory sex gland",
+      "Corpora amylacea in the glands",
+      "Fibromuscular stroma around tubuloalveolar glands",
+      "Its secretion forms part of semen"
+     ],
+     "explanation": "These features identify the prostate."
+    }
+   },
+   "PQ-BINDER-09-Q08": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Prostate-specific antigen (PSA); Prostatic acid phosphatase; Citric acid (citrate); Zinc; Fibrinolysin and other enzymes that liquefy semen",
+     "key_points": [
+      "Prostate-specific antigen (PSA)",
+      "Prostatic acid phosphatase",
+      "Citric acid (citrate)",
+      "Zinc",
+      "Fibrinolysin and other enzymes that liquefy semen"
+     ],
+     "explanation": "Prostatic fluid is thin, slightly acidic and rich in these substances."
+    }
+   },
+   "PQ-BINDER-09-Q09": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Corpora amylacea in gland lumens; Fibromuscular stroma; Glands of irregular size and shape with folded epithelium",
+     "key_points": [
+      "Corpora amylacea in gland lumens",
+      "Fibromuscular stroma",
+      "Glands of irregular size and shape with folded epithelium"
+     ],
+     "explanation": "These three are the classic prostate identifiers.",
+     "marks_hint": 3
+    }
+   }
+  },
+  "learn": "prostate"
  },
  "PQ-BINDER-10": {
-  "image": "exam/PQ-BINDER-10"
+  "image": "exam/PQ-BINDER-10",
+  "q": {
+   "PQ-BINDER-10-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Prostate gland; 110A: prostatic urethra region with surrounding glands and fibromuscular stroma; 110B: tubuloalveolar glands with folded epithelium and a corpus amylaceum",
+     "key_points": [
+      "Prostate gland",
+      "110A: prostatic urethra region with surrounding glands and fibromuscular stroma",
+      "110B: tubuloalveolar glands with folded epithelium and a corpus amylaceum"
+     ],
+     "explanation": "Both photos show prostate."
+    }
+   },
+   "PQ-BINDER-10-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Prostate gland",
+     "key_points": [],
+     "accepted_answers": [
+      "Prostate",
+      "Prostate gland"
+     ],
+     "explanation": "Glands with corpora amylacea in fibromuscular stroma."
+    }
+   },
+   "PQ-BINDER-10-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Many tubuloalveolar glands of varying size and shape; Folded (papillary) glandular epithelium, simple to pseudostratified columnar; Corpora amylacea (pink concretions) in gland lumens; Fibromuscular stroma: smooth muscle mixed with connective tissue",
+     "key_points": [
+      "Many tubuloalveolar glands of varying size and shape",
+      "Folded (papillary) glandular epithelium, simple to pseudostratified columnar",
+      "Corpora amylacea (pink concretions) in gland lumens",
+      "Fibromuscular stroma: smooth muscle mixed with connective tissue"
+     ],
+     "explanation": "These features identify the prostate.",
+     "marks_hint": 3
+    }
+   },
+   "PQ-BINDER-10-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Secretes prostatic fluid, about a third of semen volume; PSA and enzymes liquefy the semen clot; Citrate and zinc support sperm; Smooth muscle expels the secretion during ejaculation",
+     "key_points": [
+      "Secretes prostatic fluid, about a third of semen volume",
+      "PSA and enzymes liquefy the semen clot",
+      "Citrate and zinc support sperm",
+      "Smooth muscle expels the secretion during ejaculation"
+     ],
+     "explanation": "The prostate adds a thin, enzyme-rich fluid to semen."
+    }
+   }
+  },
+  "learn": "prostate"
  },
  "PQ-BINDER-11": {
-  "image": "exam/PQ-BINDER-11"
+  "image": "exam/PQ-BINDER-11",
+  "q": {
+   "PQ-BINDER-11-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Yes",
+     "key_points": [],
+     "accepted_answers": [
+      "Yes"
+     ],
+     "explanation": "This is the penis, the male copulatory organ."
+    }
+   },
+   "PQ-BINDER-11-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "It is the penis; Two corpora cavernosa and one corpus spongiosum of erectile tissue; The urethra runs through the corpus spongiosum",
+     "key_points": [
+      "It is the penis",
+      "Two corpora cavernosa and one corpus spongiosum of erectile tissue",
+      "The urethra runs through the corpus spongiosum"
+     ],
+     "explanation": "These features identify the penis."
+    }
+   },
+   "PQ-BINDER-11-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Three cylinders of erectile tissue: two corpora cavernosa and one corpus spongiosum; Thick fibrous tunica albuginea around the corpora cavernosa; Penile (spongy) urethra running through the corpus spongiosum; Erectile tissue made of vascular spaces separated by trabeculae of connective tissue and smooth muscle; Thin skin covering the shaft",
+     "key_points": [
+      "Three cylinders of erectile tissue: two corpora cavernosa and one corpus spongiosum",
+      "Thick fibrous tunica albuginea around the corpora cavernosa",
+      "Penile (spongy) urethra running through the corpus spongiosum",
+      "Erectile tissue made of vascular spaces separated by trabeculae of connective tissue and smooth muscle",
+      "Thin skin covering the shaft"
+     ],
+     "explanation": "These are the landmarks of the penis in cross-section.",
+     "marks_hint": 4
+    }
+   },
+   "PQ-BINDER-11-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Lining of the penile urethra: pseudostratified (or stratified) columnar epithelium; Endothelium lining the vascular spaces of erectile tissue; Stratified squamous epithelium of the skin",
+     "key_points": [
+      "Lining of the penile urethra: pseudostratified (or stratified) columnar epithelium",
+      "Endothelium lining the vascular spaces of erectile tissue",
+      "Stratified squamous epithelium of the skin"
+     ],
+     "explanation": "The penis has several epithelia."
+    }
+   },
+   "PQ-BINDER-11-Q05": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Penis",
+     "key_points": [],
+     "accepted_answers": [
+      "Penis",
+      "Penis (cross-section)"
+     ],
+     "explanation": "Three cylinders of erectile tissue with the urethra in the corpus spongiosum."
+    }
+   },
+   "PQ-BINDER-11-Q06": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Passage for urine and semen (urethra); Copulatory organ: erectile tissue fills with blood for erection; Deposits semen in the female tract",
+     "key_points": [
+      "Passage for urine and semen (urethra)",
+      "Copulatory organ: erectile tissue fills with blood for erection",
+      "Deposits semen in the female tract"
+     ],
+     "explanation": "Functions of the penis."
+    }
+   }
+  },
+  "learn": "glans-penis"
  },
  "PQ-BINDER-12": {
-  "image": "exam/PQ-BINDER-12"
+  "image": "exam/PQ-BINDER-12",
+  "q": {
+   "PQ-BINDER-12-Q01": {
+    "approved": true
+   },
+   "PQ-BINDER-12-Q02": {
+    "approved": true
+   },
+   "PQ-BINDER-12-Q03": {
+    "approved": true
+   },
+   "PQ-BINDER-12-Q04": {
+    "approved": true
+   },
+   "PQ-BINDER-12-Q05": {
+    "approved": true
+   },
+   "PQ-BINDER-12-Q06": {
+    "approved": true
+   }
+  }
  },
  "PQ-BINDER-13": {
-  "image": "exam/PQ-BINDER-13"
+  "image": "exam/PQ-BINDER-13",
+  "q": {
+   "PQ-BINDER-13-Q01": {
+    "approved": true
+   },
+   "PQ-BINDER-13-Q02": {
+    "approved": true
+   },
+   "PQ-BINDER-13-Q03": {
+    "approved": true
+   },
+   "PQ-BINDER-13-Q04": {
+    "approved": true
+   },
+   "PQ-BINDER-13-Q05": {
+    "approved": true
+   },
+   "PQ-BINDER-13-Q06": {
+    "approved": true
+   }
+  }
  },
  "PQ-BINDER-14": {
-  "image": "exam/PQ-BINDER-14"
+  "image": "exam/PQ-BINDER-14",
+  "q": {
+   "PQ-BINDER-14-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "A: seminiferous tubules (convoluted); B: tubuli recti (straight tubules); C: rete testis; D: efferent ductules (ductuli efferentes)",
+     "key_points": [
+      "A: seminiferous tubules (convoluted)",
+      "B: tubuli recti (straight tubules)",
+      "C: rete testis",
+      "D: efferent ductules (ductuli efferentes)"
+     ],
+     "explanation": "From left to right the photo follows the path sperm take out of the testis.",
+     "marks_hint": 4
+    }
+   },
+   "PQ-BINDER-14-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "A: stratified germinal (spermatogenic) epithelium with Sertoli cells; B: simple cuboidal to columnar (Sertoli-like cells); C: simple cuboidal to squamous; D: alternating tall ciliated columnar and short cuboidal cells",
+     "key_points": [
+      "A: stratified germinal (spermatogenic) epithelium with Sertoli cells",
+      "B: simple cuboidal to columnar (Sertoli-like cells)",
+      "C: simple cuboidal to squamous",
+      "D: alternating tall ciliated columnar and short cuboidal cells"
+     ],
+     "explanation": "Each segment has its own lining.",
+     "marks_hint": 4
+    }
+   },
+   "PQ-BINDER-14-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "A: produce spermatozoa (spermatogenesis); B: carry sperm and fluid from seminiferous tubules to the rete testis; C: network that collects sperm and fluid in the mediastinum; D: carry sperm to the epididymis; absorb fluid; cilia help move sperm",
+     "key_points": [
+      "A: produce spermatozoa (spermatogenesis)",
+      "B: carry sperm and fluid from seminiferous tubules to the rete testis",
+      "C: network that collects sperm and fluid in the mediastinum",
+      "D: carry sperm to the epididymis; absorb fluid; cilia help move sperm"
+     ],
+     "explanation": "They form the first part of the excurrent duct system.",
+     "marks_hint": 4
+    }
+   },
+   "PQ-BINDER-14-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "A: layers of germ cells at different stages; B: short straight tubes lined only by Sertoli-like cells; C: irregular anastomosing channels in dense connective tissue of the mediastinum; D: scalloped, saw-tooth lumen from alternating tall and short cells",
+     "key_points": [
+      "A: layers of germ cells at different stages",
+      "B: short straight tubes lined only by Sertoli-like cells",
+      "C: irregular anastomosing channels in dense connective tissue of the mediastinum",
+      "D: scalloped, saw-tooth lumen from alternating tall and short cells"
+     ],
+     "explanation": "Diagnostic features of each segment.",
+     "marks_hint": 4
+    }
+   }
+  },
+  "learn": "testis"
  },
  "PQ-BINDER-15": {
-  "image": "exam/PQ-BINDER-15"
+  "image": "exam/PQ-BINDER-15",
+  "q": {
+   "PQ-BINDER-15-Q01": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-15-Q02": {
+    "approved": true
+   }
+  },
+  "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
+  "learn": "testis"
  },
  "PQ-BINDER-16": {
-  "image": "exam/PQ-BINDER-16"
+  "image": "exam/PQ-BINDER-16",
+  "q": {
+   "PQ-BINDER-16-Q01": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-16-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Epididymis (ductus epididymis)",
+     "key_points": [],
+     "accepted_answers": [
+      "Epididymis",
+      "Ductus epididymis",
+      "Duct of epididymis"
+     ],
+     "explanation": "A coiled duct with stereocilia-bearing pseudostratified epithelium and sperm in the lumen."
+    }
+   },
+   "PQ-BINDER-16-Q03": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-16-Q04": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-16-Q05": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Glycerophosphocholine; Sialic acid; Glycoproteins that coat the sperm surface; Carnitine",
+     "key_points": [
+      "Glycerophosphocholine",
+      "Sialic acid",
+      "Glycoproteins that coat the sperm surface",
+      "Carnitine"
+     ],
+     "explanation": "The epididymal epithelium secretes substances that help sperm mature."
+    }
+   }
+  },
+  "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
+  "learn": "testis"
  },
  "PQ-BINDER-17": {
-  "image": "exam/PQ-BINDER-17"
+  "image": "exam/PQ-BINDER-17",
+  "q": {
+   "PQ-BINDER-17-Q01": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-17-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Very thick three-layered smooth muscle produces strong peristalsis to propel sperm during ejaculation; Narrow star-shaped lumen with folds allows stretching; Stereocilia on the lining absorb fluid",
+     "key_points": [
+      "Very thick three-layered smooth muscle produces strong peristalsis to propel sperm during ejaculation",
+      "Narrow star-shaped lumen with folds allows stretching",
+      "Stereocilia on the lining absorb fluid"
+     ],
+     "explanation": "Structure suits a muscular transport duct."
+    }
+   }
+  },
+  "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
+  "learn": "vas-deferens"
  },
  "PQ-BINDER-18": {
-  "image": "exam/PQ-BINDER-18"
+  "image": "exam/PQ-BINDER-18",
+  "q": {
+   "PQ-BINDER-18-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Produces most (about 60–70%) of the volume of semen; Supplies fructose as an energy source for sperm; Secretes prostaglandins and clotting proteins; Smooth muscle expels secretion during ejaculation",
+     "key_points": [
+      "Produces most (about 60–70%) of the volume of semen",
+      "Supplies fructose as an energy source for sperm",
+      "Secretes prostaglandins and clotting proteins",
+      "Smooth muscle expels secretion during ejaculation"
+     ],
+     "explanation": "The seminal vesicle is the main source of seminal fluid."
+    }
+   },
+   "PQ-BINDER-18-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Seminal vesicle",
+     "key_points": [],
+     "accepted_answers": [
+      "Seminal vesicle",
+      "Seminal vesicles",
+      "Seminal gland"
+     ],
+     "explanation": "Highly folded, branching mucosa with a smooth muscle wall."
+    }
+   },
+   "PQ-BINDER-18-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Highly folded, branching mucosa gives a large secretory surface; Smooth muscle wall contracts to empty the gland at ejaculation; Lumen can store secretion",
+     "key_points": [
+      "Highly folded, branching mucosa gives a large secretory surface",
+      "Smooth muscle wall contracts to empty the gland at ejaculation",
+      "Lumen can store secretion"
+     ],
+     "explanation": "Structure matches a secretory, emptying gland."
+    }
+   },
+   "PQ-BINDER-18-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Pseudostratified columnar epithelium (sometimes simple columnar)",
+     "key_points": [],
+     "accepted_answers": [
+      "Pseudostratified columnar",
+      "Simple columnar",
+      "Pseudostratified columnar epithelium",
+      "Columnar epithelium"
+     ],
+     "explanation": "Low pseudostratified or simple columnar secretory cells line the folds."
+    }
+   },
+   "PQ-BINDER-18-Q05": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Inner circular and outer longitudinal smooth muscle",
+     "key_points": [],
+     "accepted_answers": [
+      "Inner circular, outer longitudinal",
+      "Inner circular and outer longitudinal"
+     ],
+     "explanation": "Two smooth muscle layers."
+    }
+   },
+   "PQ-BINDER-18-Q06": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Fructose (energy for sperm); Prostaglandins; Semenogelin (clotting protein); Ascorbic acid and flavins; Alkaline fluid",
+     "key_points": [
+      "Fructose (energy for sperm)",
+      "Prostaglandins",
+      "Semenogelin (clotting protein)",
+      "Ascorbic acid and flavins",
+      "Alkaline fluid"
+     ],
+     "explanation": "Seminal vesicle secretion is alkaline and fructose-rich."
+    }
+   }
+  },
+  "learn": "seminal-vesicle"
  },
  "PQ-BINDER-19": {
-  "image": "exam/PQ-BINDER-19"
+  "image": "exam/PQ-BINDER-19",
+  "q": {
+   "PQ-BINDER-19-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "A: seminal vesicle; B: bulbourethral (Cowper) gland",
+     "key_points": [
+      "A: seminal vesicle",
+      "B: bulbourethral (Cowper) gland"
+     ],
+     "explanation": "A has highly folded mucosa with a muscle wall; B is a compact gland of pale mucous tubuloalveolar units.",
+     "marks_hint": 2
+    }
+   },
+   "PQ-BINDER-19-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "A (seminal vesicle): fructose, prostaglandins, semenogelin, alkaline fluid; B (bulbourethral gland): clear mucus-like pre-ejaculate rich in galactose and sialic acid that lubricates and neutralises the urethra",
+     "key_points": [
+      "A (seminal vesicle): fructose, prostaglandins, semenogelin, alkaline fluid",
+      "B (bulbourethral gland): clear mucus-like pre-ejaculate rich in galactose and sialic acid that lubricates and neutralises the urethra"
+     ],
+     "explanation": "Each gland adds its own part of the ejaculate."
+    }
+   }
+  },
+  "learn": "seminal-vesicle"
  },
  "PQ-BINDER-20": {
-  "image": "exam/PQ-BINDER-20"
+  "image": "exam/PQ-BINDER-20",
+  "q": {
+   "PQ-BINDER-20-Q01": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-20-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Glands of many sizes with folded epithelium give a large secretory surface; Smooth muscle in the fibromuscular stroma squeezes out secretion at ejaculation; Lumens store secretion (with corpora amylacea)",
+     "key_points": [
+      "Glands of many sizes with folded epithelium give a large secretory surface",
+      "Smooth muscle in the fibromuscular stroma squeezes out secretion at ejaculation",
+      "Lumens store secretion (with corpora amylacea)"
+     ],
+     "explanation": "Structure suits a secretory gland that empties on demand."
+    }
+   },
+   "PQ-BINDER-20-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Prostate-specific antigen (PSA); Prostatic acid phosphatase; Citric acid (citrate); Zinc; Fibrinolysin and other enzymes that liquefy semen",
+     "key_points": [
+      "Prostate-specific antigen (PSA)",
+      "Prostatic acid phosphatase",
+      "Citric acid (citrate)",
+      "Zinc",
+      "Fibrinolysin and other enzymes that liquefy semen"
+     ],
+     "explanation": "Products of the prostate."
+    }
+   }
+  },
+  "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
+  "learn": "prostate"
  },
  "PQ-BINDER-21": {
-  "image": "exam/PQ-BINDER-21"
+  "image": "exam/PQ-BINDER-21",
+  "q": {
+   "PQ-BINDER-21-Q01": {
+    "approved": true,
+    "drop": true
+   },
+   "PQ-BINDER-21-Q02": {
+    "approved": true
+   }
+  },
+  "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
+  "learn": "prostate"
  },
  "PQ-BINDER-22": {
   "image": "exam/PQ-BINDER-22"
@@ -728,7 +1711,79 @@
   "image": "exam/PQ-BINDER-24"
  },
  "PQ-BINDER-25": {
-  "image": "exam/PQ-BINDER-25"
+  "image": "exam/PQ-BINDER-25",
+  "q": {
+   "PQ-BINDER-25-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "125: testis, with tunica albuginea and seminiferous tubules lined by germinal epithelium; 126: ovary, with follicles at different stages in a cellular stroma; Both are gonads that make gametes and sex hormones",
+     "key_points": [
+      "125: testis, with tunica albuginea and seminiferous tubules lined by germinal epithelium",
+      "126: ovary, with follicles at different stages in a cellular stroma",
+      "Both are gonads that make gametes and sex hormones"
+     ],
+     "explanation": "Seminiferous tubules mean testis; follicles mean ovary.",
+     "marks_hint": 3
+    }
+   },
+   "PQ-BINDER-25-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "Primordial follicles",
+     "key_points": [],
+     "accepted_answers": [
+      "Primordial follicles",
+      "Primordial follicle"
+     ],
+     "explanation": "B points to the small follicles just under the surface: a primary oocyte surrounded by a single layer of flat follicular cells."
+    }
+   },
+   "PQ-BINDER-25-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Store the oocytes (the ovarian reserve); Each can be recruited to grow into a primary, then secondary follicle",
+     "key_points": [
+      "Store the oocytes (the ovarian reserve)",
+      "Each can be recruited to grow into a primary, then secondary follicle"
+     ],
+     "explanation": "Primordial follicles are the resting pool of oocytes."
+    }
+   },
+   "PQ-BINDER-25-Q04": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "No",
+     "key_points": [],
+     "accepted_answers": [
+      "No"
+     ],
+     "explanation": "126 is the ovary, a female organ."
+    }
+   },
+   "PQ-BINDER-25-Q05": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "It is the ovary; It contains follicles with oocytes (including a growing follicle with zona pellucida); There are no seminiferous tubules",
+     "key_points": [
+      "It is the ovary",
+      "It contains follicles with oocytes (including a growing follicle with zona pellucida)",
+      "There are no seminiferous tubules"
+     ],
+     "explanation": "Follicles and oocytes are female features."
+    }
+   }
+  },
+  "learn": "ovary"
  },
  "PQ-BINDER-26": {
   "image": "exam/PQ-BINDER-26"
@@ -737,13 +1792,148 @@
   "image": "exam/PQ-BINDER-27"
  },
  "PQ-BINDER-28": {
-  "image": "exam/PQ-BINDER-28"
+  "image": "exam/PQ-BINDER-28",
+  "q": {
+   "PQ-BINDER-28-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "131: penis, with corpora cavernosa, corpus spongiosum and urethra; 132: umbilical cord, with two arteries and one vein in Wharton's jelly, covered by amnion; Both contain large blood channels, but only 131 has erectile tissue and a urethra",
+     "key_points": [
+      "131: penis, with corpora cavernosa, corpus spongiosum and urethra",
+      "132: umbilical cord, with two arteries and one vein in Wharton's jelly, covered by amnion",
+      "Both contain large blood channels, but only 131 has erectile tissue and a urethra"
+     ],
+     "explanation": "131 is the penis; 132 is the umbilical cord.",
+     "marks_hint": 3
+    }
+   },
+   "PQ-BINDER-28-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "No",
+     "key_points": [],
+     "accepted_answers": [
+      "No"
+     ],
+     "explanation": "132 is the umbilical cord."
+    }
+   },
+   "PQ-BINDER-28-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "It shows two umbilical arteries and one umbilical vein; The vessels sit in mucoid connective tissue (Wharton's jelly); No erectile tissue, no urethra and no glands",
+     "key_points": [
+      "It shows two umbilical arteries and one umbilical vein",
+      "The vessels sit in mucoid connective tissue (Wharton's jelly)",
+      "No erectile tissue, no urethra and no glands"
+     ],
+     "explanation": "These features identify the umbilical cord."
+    }
+   }
+  },
+  "learn": "glans-penis"
  },
  "PQ-BINDER-29": {
-  "image": "exam/PQ-BINDER-29"
+  "image": "exam/PQ-BINDER-29",
+  "q": {
+   "PQ-BINDER-29-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "133: vas deferens, with a small star-shaped lumen inside a very thick three-layered smooth muscle wall; 134: ureter, with a star-shaped lumen lined by transitional epithelium and a thinner muscle coat; Both are muscular tubes with folded mucosa and star-shaped lumens",
+     "key_points": [
+      "133: vas deferens, with a small star-shaped lumen inside a very thick three-layered smooth muscle wall",
+      "134: ureter, with a star-shaped lumen lined by transitional epithelium and a thinner muscle coat",
+      "Both are muscular tubes with folded mucosa and star-shaped lumens"
+     ],
+     "explanation": "The thickness of the muscle and the type of epithelium tell them apart.",
+     "marks_hint": 3
+    }
+   },
+   "PQ-BINDER-29-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "No",
+     "key_points": [],
+     "accepted_answers": [
+      "No"
+     ],
+     "explanation": "134 is the ureter, part of the urinary system."
+    }
+   },
+   "PQ-BINDER-29-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Lined by transitional epithelium (urothelium); Thinner muscle coat (inner longitudinal, outer circular); Surrounded by adventitia with fat; no stereocilia",
+     "key_points": [
+      "Lined by transitional epithelium (urothelium)",
+      "Thinner muscle coat (inner longitudinal, outer circular)",
+      "Surrounded by adventitia with fat; no stereocilia"
+     ],
+     "explanation": "These are features of the ureter."
+    }
+   }
+  },
+  "learn": "vas-deferens"
  },
  "PQ-BINDER-30": {
-  "image": "exam/PQ-BINDER-30"
+  "image": "exam/PQ-BINDER-30",
+  "q": {
+   "PQ-BINDER-30-Q01": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "135: ampulla of the vas deferens, with folded mucosa inside a thick smooth muscle wall; 136: uterine (Fallopian) tube, ampulla, with very highly branched mucosal folds and a thinner muscle coat; The inset of 136 shows ciliated and peg (secretory) cells",
+     "key_points": [
+      "135: ampulla of the vas deferens, with folded mucosa inside a thick smooth muscle wall",
+      "136: uterine (Fallopian) tube, ampulla, with very highly branched mucosal folds and a thinner muscle coat",
+      "The inset of 136 shows ciliated and peg (secretory) cells"
+     ],
+     "explanation": "Very branched folds with ciliated cells mean uterine tube.",
+     "marks_hint": 3
+    }
+   },
+   "PQ-BINDER-30-Q02": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "short",
+     "model_answer": "No",
+     "key_points": [],
+     "accepted_answers": [
+      "No"
+     ],
+     "explanation": "136 is the uterine tube, a female organ."
+    }
+   },
+   "PQ-BINDER-30-Q03": {
+    "approved": true,
+    "answer": {
+     "needs_review": false,
+     "type": "list",
+     "model_answer": "Highly branched mucosal folds filling the lumen; Lined by simple columnar epithelium of ciliated cells and peg cells; Relatively thin smooth muscle wall",
+     "key_points": [
+      "Highly branched mucosal folds filling the lumen",
+      "Lined by simple columnar epithelium of ciliated cells and peg cells",
+      "Relatively thin smooth muscle wall"
+     ],
+     "explanation": "These identify the uterine tube."
+    }
+   }
+  },
+  "learn": "vas-deferens"
  },
  "PQ-BINDER-31": {
   "image": "exam/PQ-BINDER-31"
