@@ -19,7 +19,7 @@ SETS={'Obeng Steeplechase .pdf':('set-1','Past Set 1'),'HB2 steeplechase likely 
 def qconv(q, ov):
     a=q['answer']; a=dict(a, **ov.get('answer',{}))
     t=a.get('type'); pts=a.get('key_points') or []
-    out={'k':re.sub(r'[^\w]','',q.get('letter') or '') .lower() or '', 'text':ov.get('text') or q['text'],'explain':a.get('explanation') or ''}
+    out={'k':ov.get('k') or re.sub(r'[^\w]','',q.get('letter') or '') .lower() or '', 'text':ov.get('text') or q['text'],'explain':a.get('explanation') or ''}
     if t=='short' or (not pts and a.get('model_answer')):
         out.update(type='short',answer=a.get('model_answer',''),accept=a.get('accepted_answers') or [],marks=a.get('marks_hint') or 1)
     else:

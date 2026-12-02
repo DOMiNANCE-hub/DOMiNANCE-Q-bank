@@ -15,7 +15,7 @@
   const RATE = [['dk', "Didn't know", 'bad'], ['partly', 'Partly', 'warn'], ['got', 'Got it', 'good'], ['mastered', 'Mastered', 'great']];
   const DUE_DAYS = { dk: 0, partly: 1, got: 3 }; // mastered leaves the deck
   const SC = { data: {}, run: null, last: null, timer: 0, zoom: 1 };
-  const SAVE = 'dq.sc.run', SETUP = 'dq.sc.setup', DECK = 'dq.sc.deck';
+  const TAB = 'dq.sc.tab', SAVE = 'dq.sc.run', SETUP = 'dq.sc.setup', DECK = 'dq.sc.deck';
   const defSetup = { mode: 'practice', timer: 'off', timerMin: 3, answer: 'reveal', count: 'all' };
   const getSetup = () => Object.assign({}, defSetup, store.get(SETUP, {}));
   const deck = () => store.get(DECK, {});
@@ -227,7 +227,12 @@
     const resume = saved && saved.v === 2 ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(saved.label) + '</span><span class="s">Station ' + (saved.idx + 1) + ' of ' + saved.keys.length + '</span></div><button class="btn small" data-a="scdiscard">Discard</button><button class="btn primary small" data-a="scresume">' + I.play + 'Resume</button></div>' : '';
     const deckRow = total ? (due ? row(base(r) + '/deck/all/due', I.refresh, 'Review deck', due + ' station' + (due === 1 ? '' : 's') + ' due now') : '<div class="row soon"><span class="ico">' + I.refresh + '</span><span class="txt"><span class="t">Review deck</span><span class="s">' + total + ' saved · nothing due right now</span></span></div>') : '';
     const hist = store.get('dq.sc.hist.' + r.year + '/' + r.course, []).slice(0, 5);
-    return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }]) + '<h1>Steeplechase</h1><p class="lead">Photomicrograph stations, as in the practical exam.</p>' + resume +
+    const tab = store.get(TAB, 'micro');
+    const tabs = '<div class="seg sctabs" role="tablist" aria-label="Steeplechase type">' + [['micro', 'Microanatomy'], ['gross', 'Gross anatomy']].map(([k, l]) => '<button role="tab" data-a="sctab" data-v="' + k + '" aria-pressed="' + (tab === k) + '" aria-selected="' + (tab === k) + '">' + l + '</button>').join('') + '</div>';
+    const head = D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }]) + '<h1>Steeplechase</h1>' + tabs;
+    if (tab === 'gross') return D.wrap(head + '<p class="lead">Spot stations on models, prosections, cadaveric and atlas images, as in the gross anatomy practical.</p>' +
+      '<div class="list"><div class="row soon"><span class="ico">' + I.spark + '</span><span class="txt"><span class="t">Gross anatomy stations</span><span class="s">Coming soon</span></span></div></div>');
+    return D.wrap(head + '<p class="lead">Photomicrograph stations, as in the practical exam.</p>' + resume +
       '<div class="list">' + deckRow + ['past', 'originals'].map(k => row(base(r) + '/' + k, k === 'past' ? I.archive : I.spark, COLL[k], COLL_SUB[k])).join('') + '</div>' +
       (hist.length ? '<h2>Recent sessions</h2><div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(h.label) + '<br><small>' + h.n + ' stations · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : ''));
   }
@@ -331,6 +336,7 @@
           SC.run = newRun(r, el.dataset.scope, el.dataset.id, s); save(); D.go('#/sc/run'); break;
         }
         case 'scresume': SC.run = store.get(SAVE, null); if (SC.run && SC.run.v === 2) D.go('#/sc/run'); else { SC.run = null; store.del(SAVE); D.render(); } break;
+        case 'sctab': store.set(TAB, el.dataset.v); D.render(); break;
         case 'scdiscard': store.del(SAVE); D.toast('Saved session discarded'); D.render(); break;
         case 'screveal': reveal(); break;
         case 'scrate': rate(R.keys[R.idx], el.dataset.v); go(1); break;
