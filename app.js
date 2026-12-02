@@ -165,7 +165,12 @@
       }
     }
     if (r.view === 'sc') { if (!(await scRefresh(true))) return; window.scrollTo(0, 0); return; }
-    if (r.view === 'quiz' && !S.attempt) { go('#/home'); return; }
+    if (r.view === 'quiz' && !S.attempt) {
+      // page was reloaded mid-quiz (phone dropped the tab): reopen the latest saved quiz instead of dumping the student on Home
+      const last = savedAttempts().sort((x, y) => (y.savedAt || 0) - (x.savedAt || 0))[0];
+      if (last && last.courseKey && !S.autoResumed) { S.autoResumed = true; const b = document.createElement('button'); b.dataset.a = 'resume'; b.dataset.k = last.courseKey; b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); return; }
+      go('#/home'); return;
+    }
     if ((r.view === 'results' || r.view === 'review') && !S.last) { go('#/home'); return; }
     render();
     window.scrollTo(0, 0);
@@ -313,7 +318,7 @@
 
   /* ---------- saved quizzes (one per course) ---------- */
   const saveKey = ck => 'dq.save.' + ck;
-  function persistAttempt() { const a = S.attempt; if (a && !a.finished) store.set(saveKey(a.courseKey), a); }
+  function persistAttempt() { const a = S.attempt; if (a && !a.finished) { a.savedAt = Date.now(); store.set(saveKey(a.courseKey), a); } }
   function savedAttempts() { return store.keys('dq.save.').map(k => store.get(k, null)).filter(a => a && a.qids && !a.finished); }
   function resumeCards(filterKey) {
     const list = savedAttempts().filter(a => !filterKey || a.courseKey === filterKey);
@@ -791,7 +796,7 @@
     b.innerHTML = '<span class="bav" aria-hidden="true">🕶️</span><span class="bb"><b class="bn">Agent DMC</b><span class="bx">' + esc(text) + '</span></span>';
     document.body.appendChild(b); SND.play('pop');
     const still = reduceMotion();
-    b.animate([
+    if (b.animate) b.animate([
       { opacity: 0, transform: still ? 'none' : 'translateY(26px)' },
       { opacity: 1, transform: 'translateY(0)', offset: .08 },
       { opacity: 1, transform: 'translateY(0)', offset: .88 },
@@ -804,6 +809,7 @@
   function confetti(count, anchor) {
     // Respect reduced motion with a gentle burst (fewer pieces, small pop, no spin, quick fade)
     // rather than nothing at all, so the celebration still lands.
+    if (!document.body.animate) return; // very old browsers: skip confetti rather than leave dots on screen
     const calm = reduceMotion();
     const colors = ['#ffc745', '#2fbf71', '#7fa6ff', '#ef5b6e', '#ffffff'];
     let x = window.innerWidth / 2, y = window.innerHeight / 3;
@@ -817,7 +823,7 @@
       const dist = calm ? 18 + Math.random() * 34 : 60 + Math.random() * (count > 30 ? 260 : 120);
       const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - (calm ? 8 : 40);
       const fall = calm ? 18 : 120, rot = calm ? 0 : Math.random() * 540;
-      p.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + (dy + fall) + 'px)) rotate(' + rot + 'deg)', opacity: 0 }], { duration: calm ? 650 : 900 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.3,1)' });
+      if (p.animate) p.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + (dy + fall) + 'px)) rotate(' + rot + 'deg)', opacity: 0 }], { duration: calm ? 650 : 900 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.3,1)' });
       setTimeout(() => p.remove(), calm ? 800 : 1600);
     }
   }
