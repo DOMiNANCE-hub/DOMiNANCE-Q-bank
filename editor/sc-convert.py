@@ -50,8 +50,10 @@ for s in d['stations']:
     for i,q in enumerate(s['questions']):
         if so.get('q',{}).get(q['question_id'],{}).get('drop'): continue
         qq,ok=qconv(q, so.get('q',{}).get(q['question_id'],{}))
-        if not re.fullmatch(r'[a-z]{1,2}|[ivx]{1,4}|\d{1,2}',qq['k'] or ''): qq['k']='abcdefghij'[i]
+        if not re.fullmatch(r'[a-z]|[ivx]{1,4}|\d{1,2}',qq['k'] or ''): qq['k']='abcdefghij'[len(qs)]
         qs.append(qq); allready&=ok
+    if len({q['k'] for q in qs})<len(qs):
+        for j,q in enumerate(qs): q['k']='abcdefghijklmnop'[j]
     key=so.get('image') or (r.get('matched_image_key') if r.get('match_status','').startswith('Confirmed') and 'DISPUTED' not in r.get('final_consensus_identification','') else None)
     img=imgman.get(key) if key else None
     needs_img=s.get('has_image') and r.get('match_status')!='No image recorded'
@@ -67,6 +69,10 @@ for s in d['stations']:
         if ida: ida=re.split(r'[;:(]',ida)[0]; break
     lk=so.get('learn') or learn_key(ida) or learn_key(ident or r.get('prior_specimen') or (s.get('provisional_specimen') or {}).get('identification') or s.get('station_heading') or '')
     if lk: st['learn']=lk
+    nm=so.get('name') or (re.split(r'[;(]',ident)[0].strip() if ident else '') or (ida.strip() if ida and not re.match(r'^[A-H]\s*:',ida) else '') or ((s.get('provisional_specimen') or {}).get('identification') or '')
+    if not nm and lk: nm=LIB[lk]['title']
+    nm=re.sub(r'\s*\((atlas[^)]*|higher magnification)\)','',nm).strip(' .')
+    if nm and not re.search(r'DISPUTED|unclear',nm,re.I): st['name']=nm[:1].upper()+nm[1:]
     if hidden: st['hidden']=True; stats['hidden']+=1
     else: stats['shown']+=1
     stations.append(st)

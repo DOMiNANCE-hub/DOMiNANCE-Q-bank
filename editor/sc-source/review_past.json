@@ -29,10 +29,12 @@
   "learn": "ovary"
  },
  "PQ-RECALL-04": {
-  "learn": "vas-deferens"
+  "learn": "vas-deferens",
+  "name": "Vas deferens"
  },
  "PQ-RECALL-12": {
-  "learn": "testis"
+  "learn": "testis",
+  "name": "Testis"
  },
  "PQ-RECALL-13": {
   "learn": "skin-thick"
@@ -261,7 +263,8 @@
      "type": "list"
     }
    }
-  }
+  },
+  "name": "Stomach: fundus/body"
  },
  "PQ-GYASI-47": {
   "learn": "jejunum",
@@ -315,7 +318,8 @@
      "type": "list"
     }
    }
-  }
+  },
+  "name": "Jejunum"
  },
  "PQ-GYASI-P67": {
   "learn": "lip",
@@ -384,7 +388,8 @@
      ]
     }
    }
-  }
+  },
+  "name": "Lip"
  },
  "PQ-GYASI-20": {
   "learn": "skin-thick",
@@ -418,7 +423,8 @@
    "PQ-GYASI-20-Q04": {
     "approved": true
    }
-  }
+  },
+  "name": "Thick skin"
  },
  "PQ-GYASI-12-P81": {
   "hide": true,
@@ -432,7 +438,8 @@
    "PQ-GYASI-P1-Q02": {
     "approved": true
    }
-  }
+  },
+  "name": "Sublingual gland"
  },
  "PQ-GYASI-P24": {
   "q": {
@@ -448,7 +455,8 @@
    "PQ-GYASI-P24-Q04": {
     "approved": true
    }
-  }
+  },
+  "name": "Sublingual gland"
  },
  "PQ-GYASI-P11": {
   "q": {
@@ -461,7 +469,8 @@
    "PQ-GYASI-P11-Q03": {
     "approved": true
    }
-  }
+  },
+  "name": "Submandibular gland"
  },
  "PQ-GYASI-P13": {
   "q": {
@@ -493,7 +502,8 @@
    "PQ-GYASI-33-Q03": {
     "approved": true
    }
-  }
+  },
+  "name": "Submandibular gland"
  },
  "PQ-GYASI-23": {
   "q": {
@@ -512,7 +522,8 @@
    "PQ-GYASI-23-Q05": {
     "approved": true
    }
-  }
+  },
+  "name": "Tongue"
  },
  "PQ-GYASI-P76": {
   "q": {
@@ -569,7 +580,8 @@
      "accepted_answers": 6
     }
    }
-  }
+  },
+  "learn": "anorectal-junction"
  },
  "PQ-GYASI-34": {
   "q": {
@@ -616,7 +628,8 @@
    "PQ-GYASI-34-Q05": {
     "approved": true
    }
-  }
+  },
+  "name": "Duodenum"
  },
  "PQ-GYASI-7": {
   "q": {
@@ -685,7 +698,8 @@
    }
   },
   "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
-  "learn": "testis"
+  "learn": "testis",
+  "name": "Testis and mediastinum testis"
  },
  "PQ-BINDER-02": {
   "image": "exam/PQ-BINDER-02",
@@ -750,7 +764,8 @@
    }
   },
   "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
-  "learn": "testis"
+  "learn": "testis",
+  "name": "Testis"
  },
  "PQ-BINDER-03": {
   "image": "exam/PQ-BINDER-03"
@@ -806,7 +821,8 @@
     }
    }
   },
-  "learn": "testis"
+  "learn": "testis",
+  "name": "104A epididymis · 104B efferent ductules"
  },
  "PQ-BINDER-05": {
   "image": "exam/PQ-BINDER-05",
@@ -827,7 +843,8 @@
      ],
      "explanation": "The epididymis is one long coiled duct with stereocilia-bearing pseudostratified epithelium.",
      "marks_hint": 5
-    }
+    },
+    "text": "Give 5 identifying characteristics of the organ shown in this photomicrograph"
    },
    "PQ-BINDER-05-Q02": {
     "approved": true,
@@ -841,7 +858,8 @@
       "Phagocytosis of damaged sperm"
      ],
      "explanation": "The principal cells of the epididymis absorb and secrete."
-    }
+    },
+    "text": "What is the function(s) of the epithelium lining shown in this photomicrograph?"
    },
    "PQ-BINDER-05-Q03": {
     "approved": true,
@@ -875,7 +893,8 @@
     }
    }
   },
-  "learn": "testis"
+  "learn": "testis",
+  "name": "Epididymis"
  },
  "PQ-BINDER-06": {
   "image": "exam/PQ-BINDER-06",
@@ -942,7 +961,8 @@
     }
    }
   },
-  "learn": "vas-deferens"
+  "learn": "vas-deferens",
+  "name": "Vas deferens (with its ampulla below)"
  },
  "PQ-BINDER-07": {
   "image": "exam/PQ-BINDER-07",
@@ -965,7 +985,8 @@
       "Columnar epithelium"
      ],
      "explanation": "The seminal vesicle mucosa is lined by low pseudostratified or simple columnar secretory cells."
-    }
+    },
+    "text": "What type of epithelium normally lines the organ shown in this photomicrograph?"
    },
    "PQ-BINDER-07-Q03": {
     "approved": true,
@@ -979,7 +1000,8 @@
       "Inner circular and outer longitudinal"
      ],
      "explanation": "The seminal vesicle has a two-layered smooth muscle coat."
-    }
+    },
+    "text": "What is the disposition/orientation/arrangement of the muscle in this organ?"
    },
    "PQ-BINDER-07-Q04": {
     "approved": true,
@@ -992,7 +1014,8 @@
       "Yes"
      ],
      "explanation": "This is the seminal vesicle, an accessory gland of the male reproductive system."
-    }
+    },
+    "text": "Does this structure belong to the reproductive system?"
    },
    "PQ-BINDER-07-Q05": {
     "approved": true,
@@ -1006,7 +1029,8 @@
       "Smooth muscle wall that expels secretion during ejaculation"
      ],
      "explanation": "These features identify the seminal vesicle."
-    }
+    },
+    "text": "Give reasons for your answer in (i) above"
    }
   },
   "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
@@ -1311,7 +1335,8 @@
     }
    }
   },
-  "learn": "glans-penis"
+  "learn": "glans-penis",
+  "name": "Penis"
  },
  "PQ-BINDER-12": {
   "image": "exam/PQ-BINDER-12",
@@ -1334,7 +1359,8 @@
    "PQ-BINDER-12-Q06": {
     "approved": true
    }
-  }
+  },
+  "name": "Testis"
  },
  "PQ-BINDER-13": {
   "image": "exam/PQ-BINDER-13",
@@ -1357,7 +1383,8 @@
    "PQ-BINDER-13-Q06": {
     "approved": true
    }
-  }
+  },
+  "name": "Testis"
  },
  "PQ-BINDER-14": {
   "image": "exam/PQ-BINDER-14",
@@ -1427,7 +1454,8 @@
     }
    }
   },
-  "learn": "testis"
+  "learn": "testis",
+  "name": "Testis to efferent ductules (excurrent ducts)"
  },
  "PQ-BINDER-15": {
   "image": "exam/PQ-BINDER-15",
@@ -1441,7 +1469,8 @@
    }
   },
   "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
-  "learn": "testis"
+  "learn": "testis",
+  "name": "Epididymis and efferent ductules"
  },
  "PQ-BINDER-16": {
   "image": "exam/PQ-BINDER-16",
@@ -1490,7 +1519,8 @@
    }
   },
   "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
-  "learn": "testis"
+  "learn": "testis",
+  "name": "Epididymis"
  },
  "PQ-BINDER-17": {
   "image": "exam/PQ-BINDER-17",
@@ -1515,7 +1545,8 @@
    }
   },
   "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
-  "learn": "vas-deferens"
+  "learn": "vas-deferens",
+  "name": "Vas deferens"
  },
  "PQ-BINDER-18": {
   "image": "exam/PQ-BINDER-18",
@@ -1644,7 +1675,8 @@
     }
    }
   },
-  "learn": "seminal-vesicle"
+  "learn": "seminal-vesicle",
+  "name": "A seminal vesicle · B bulbourethral gland"
  },
  "PQ-BINDER-20": {
   "image": "exam/PQ-BINDER-20",
@@ -1783,7 +1815,8 @@
     }
    }
   },
-  "learn": "ovary"
+  "learn": "ovary",
+  "name": "125 testis · 126 ovary"
  },
  "PQ-BINDER-26": {
   "image": "exam/PQ-BINDER-26"
@@ -1837,7 +1870,8 @@
     }
    }
   },
-  "learn": "glans-penis"
+  "learn": "glans-penis",
+  "name": "131 penis · 132 umbilical cord"
  },
  "PQ-BINDER-29": {
   "image": "exam/PQ-BINDER-29",
@@ -1885,7 +1919,8 @@
     }
    }
   },
-  "learn": "vas-deferens"
+  "learn": "vas-deferens",
+  "name": "133 vas deferens · 134 ureter"
  },
  "PQ-BINDER-30": {
   "image": "exam/PQ-BINDER-30",
@@ -1933,7 +1968,8 @@
     }
    }
   },
-  "learn": "vas-deferens"
+  "learn": "vas-deferens",
+  "name": "135 ampulla of vas deferens · 136 uterine tube"
  },
  "PQ-BINDER-31": {
   "image": "exam/PQ-BINDER-31"
@@ -1990,7 +2026,9 @@
    "PQ-GYASI-18-Q03": {
     "approved": true
    }
-  }
+  },
+  "name": "A parotid · B sublingual · C submandibular gland",
+  "learn": "parotid"
  },
  "PQ-GYASI-2-P51": {
   "image": "exam/PQ-GYASI-2-P51",
@@ -2058,7 +2096,8 @@
      ]
     }
    }
-  }
+  },
+  "name": "Stomach: fundus/body"
  },
  "PQ-GYASI-22": {
   "image": "exam/PQ-GYASI-22",
@@ -2248,7 +2287,9 @@
   }
  },
  "PQ-GYASI-42": {
-  "image": "exam/PQ-GYASI-42"
+  "image": "exam/PQ-GYASI-42",
+  "name": "Salivary gland duct system (drawing)",
+  "learn": "parotid"
  },
  "PQ-GYASI-43-P64": {
   "image": "exam/PQ-GYASI-43-P64",
@@ -2277,10 +2318,12 @@
     "approved": true
    },
    "PQ-GYASI-43-Q02": {
-    "approved": true
+    "approved": true,
+    "text": "Give 6 “microscopic Landmarks” of the structure shown in th[is] photomicrograph"
    },
    "PQ-GYASI-43-Q03": {
-    "approved": true
+    "approved": true,
+    "text": "What is/are the f[unction(s)] of this organ?"
    }
   }
  },
@@ -2510,7 +2553,9 @@
    "PQ-GYASI-P19-Q03": {
     "approved": true
    }
-  }
+  },
+  "name": "A parotid · B sublingual · C submandibular gland",
+  "learn": "parotid"
  },
  "PQ-GYASI-P23": {
   "image": "exam/PQ-GYASI-P23"
@@ -2542,19 +2587,24 @@
   "image": "exam/PQ-GYASI-P27",
   "q": {
    "PQ-GYASI-P27-Q01": {
-    "approved": true
+    "approved": true,
+    "text": "Identify the organ shown in this photomicrog[raph]."
    },
    "PQ-GYASI-P27-Q02": {
-    "approved": true
+    "approved": true,
+    "text": "Give three reasons for your answer in (a) ab[ove]."
    },
    "PQ-GYASI-P27-Q03": {
-    "approved": true
+    "approved": true,
+    "text": "How would you explain the absence of thi[s organ] during a post-mortem examination?"
    },
    "PQ-GYASI-P27-Q04": {
-    "approved": true
+    "approved": true,
+    "text": "How would you term inflammation of this [organ]?"
    },
    "PQ-GYASI-P27-Q05": {
-    "approved": true
+    "approved": true,
+    "text": "What is surgical removal of this organ call[ed]?"
    }
   }
  },
@@ -2681,7 +2731,8 @@
    }
   },
   "lead": "The four specimens are not in the recalled paper. Use the answer to learn how to tell the stages apart.",
-  "learn": "mammary"
+  "learn": "mammary",
+  "name": "Mammary gland (four stages)"
  },
  "PQ-RECALL-10": {
   "q": {
@@ -2760,5 +2811,20 @@
  },
  "PQ-GYASI-14": {
   "hide": true
+ },
+ "PQ-GYASI-38": {
+  "name": "Stomach: fundus/body"
+ },
+ "PQ-GYASI-P71": {
+  "name": "Ileum (with a Peyer's patch)"
+ },
+ "PQ-GYASI-13": {
+  "name": "Skeletal muscle"
+ },
+ "PQ-GYASI-11-P80": {
+  "name": "Skeletal muscle"
+ },
+ "PQ-RECALL-30": {
+  "name": "Testis"
  }
 }

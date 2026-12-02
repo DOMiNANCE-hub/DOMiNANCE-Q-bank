@@ -143,7 +143,7 @@
         '<circle class="lab" cx="' + lx + '" cy="' + ly + '" r="' + r + '" stroke-width="' + r / 6 + '"/><text x="' + lx + '" y="' + ly + '" font-size="' + r * 1.15 + '">' + esc(p.l) + '</text></g>';
     }).join('');
     const srcset = im.src2x ? ' srcset="' + esc(im.src) + ' ' + w + 'w, ' + esc(im.src2x) + ' ' + (im.w2x || w * 2) + 'w" sizes="(min-width: 900px) 58vw, 100vw"' : '';
-    const pic = '<div class="scpic" style="aspect-ratio:' + w + '/' + h + (big ? '' : ';width:min(100%,calc(75% * ' + (w / h).toFixed(4) + '))') + '"><img src="' + esc(im.src) + '"' + srcset + ' width="' + w + '" height="' + h + '" alt="' + esc(im.alt || 'Photomicrograph') + '" decoding="async"><svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + pts + '</svg></div>';
+    const pic = '<div class="scpic" style="aspect-ratio:' + w + '/' + h + (big ? '' : ';width:min(100%,calc(75% * ' + (w / h).toFixed(4) + '))') + '"><img src="' + esc(im.src) + '"' + srcset + ' width="' + w + '" height="' + h + '" alt="' + esc(im.alt || 'Photomicrograph') + '" decoding="async" onload="this.parentNode.classList.add(\'ok\')" onerror="this.parentNode.classList.add(\'err\')"><span class="imgload" aria-hidden="true"><span class="spin"></span></span><button class="imgerr" data-a="scimgretry">Image didn\'t load. Tap to retry</button><svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + pts + '</svg></div>';
     if (big) return '<div class="scfig big">' + pic + '</div>';
     // fixed-shape stage: every image, whatever its shape, sits centred on the same dark stage
     return '<div class="scstage" data-a="sczoom" role="button" tabindex="0" aria-label="Enlarge image">' + pic + '<span class="zhint">' + I.search + 'Zoom</span></div>';
@@ -163,6 +163,7 @@
   }
   function aSide(s, R) {
     const k = keyOf(s);
+    const spec = s.name ? '<div class="specimen"><span>Specimen</span><b>' + esc(s.name) + '</b></div>' : '';
     const cards = s.questions.map(q => {
       const t = R.typed[k + ':' + q.k];
       let mine = '';
@@ -177,8 +178,8 @@
     }).join('');
     const more = learnOf(s) || s.questions.some(q => q.explain) ? '<button class="btn ghost small morebtn" data-a="sclearn">' + I.book + 'Learn more</button>' : '';
     const sug = suggest(s, R), curR = R.rating[k];
-    const rateRow = '<p class="hint center">How did you do?</p><div class="rate">' + RATE.map(([v, t, c]) => '<button class="rb ' + c + (curR === v ? ' on' : !curR && sug === v ? ' sug' : '') + '" data-a="scrate" data-v="' + v + '">' + t + '</button>').join('') + '</div>';
-    return lead(s) + cards + more + (s.mcq && s.mcq.length && !exam(R) ? mcqBlock(s, R) : '') + rateRow;
+    const rateRow = '<p class="hint center">How did you do?</p><div class="rate">' + RATE.map(([v, t, c], i) => '<button class="rb ' + c + (curR === v ? ' on' : !curR && sug === v ? ' sug' : '') + '" data-a="scrate" data-v="' + v + '"><kbd class="kn">' + (i + 1) + '</kbd>' + t + '</button>').join('') + '</div>';
+    return lead(s) + spec + cards + more + (s.mcq && s.mcq.length && !exam(R) ? mcqBlock(s, R) : '') + rateRow;
   }
   function mcqBlock(s, R) {
     if (R.mcqOpen !== keyOf(s)) return '<button class="btn small ghost" data-a="scmcq">' + I.spark + 'Practise this slide (' + s.mcq.length + ' MCQ' + (s.mcq.length === 1 ? '' : 's') + ')</button>';
@@ -191,12 +192,15 @@
   function vRun() {
     const R = SC.run, s = cur(), shown = !!R.shown[R.idx], last = R.idx === R.keys.length - 1;
     const extra = R.keys.length - R.keys.filter((k, i) => R.keys.indexOf(k) === i).length;
-    const head = '<div class="schead"><button class="iconbtn" data-a="scexit" aria-label="Exit">' + I.x + '</button><span class="pos">' + (R.reviewing ? 'Review · ' : '') + 'Station ' + (R.idx + 1) + ' <small>of ' + R.keys.length + '</small></span>' +
+    const head = '<div class="schead"><button class="iconbtn" data-a="scexit" aria-label="Exit">' + I.x + '</button>' + (!exam(R) || R.reviewing ? '<button class="pos posbtn" data-a="scjumpto" aria-expanded="' + !!R.jumpOpen + '">' : '<span class="pos">') + (R.reviewing ? 'Review · ' : '') + 'Station ' + (R.idx + 1) + ' <small>of ' + R.keys.length + '</small>' + (!exam(R) || R.reviewing ? I.chev + '</button>' : '</span>') +
       (timed(R) && !shown ? '<span class="sctime" id="sctime">' + D.fmtTime(R.left != null ? R.left : secs(R)) + '</span>' : extra ? '<span class="again">' + extra + ' to repeat</span>' : '<span></span>') + '</div>' +
       '<div class="progress"><div style="width:' + Math.round((R.idx + 1) / R.keys.length * 100) + '%"></div></div>';
+    const free = !exam(R) || R.reviewing;
     const nav = exam(R) && !R.reviewing ? '<div class="scnav"><span></span><button class="btn primary" data-a="scnext">' + (last ? 'Finish' : 'Next station') + I.arrowR + '</button></div>'
-      : !shown && R.idx > 0 && !exam(R) ? '<div class="scnav"><button class="btn ghost small" data-a="scprev">' + I.arrowL + 'Previous</button><span></span></div>' : '';
-    return '<div class="wrap scwrap" id="main">' + head + layout(s, shown ? aSide(s, R) : qSide(s, R)) + nav + '</div>';
+      : '<div class="scnav">' + (R.idx > 0 ? '<button class="btn ghost small" data-a="scprev">' + I.arrowL + 'Previous</button>' : '<span></span>') + (!last ? '<button class="btn ghost small" data-a="scskip">Skip' + I.arrowR + '</button>' : '<span></span>') + '</div>';
+    const jump = free && R.jumpOpen ? '<div class="scjump" role="group" aria-label="Go to station">' + R.keys.map((k, i) => '<button class="' + (i === R.idx ? 'on ' : '') + (R.rating[k] ? 'r-' + R.rating[k] : R.shown[i] ? 'seen' : '') + '" data-a="scjump" data-i="' + i + '" aria-label="Station ' + (i + 1) + '">' + (i + 1) + '</button>').join('') + '</div>' : '';
+    const kbd = '<p class="kbd sckbd" aria-hidden="true"><kbd>Space</kbd> ' + (shown ? 'next' : 'show answer') + (shown ? ' · <kbd>1</kbd>–<kbd>4</kbd> rate' : '') + (free ? ' · <kbd>←</kbd><kbd>→</kbd> move' : '') + (s.image ? ' · <kbd>Z</kbd> zoom' : '') + (shown ? ' · <kbd>L</kbd> learn more' : '') + '</p>';
+    return '<div class="wrap scwrap" id="main">' + head + jump + layout(s, shown ? aSide(s, R) : qSide(s, R)) + nav + kbd + '</div>';
   }
   function vResults() {
     const R = SC.last, c = R.counts, back = D.baseHash(R.route, 'course') + '/sc';
@@ -255,11 +259,35 @@
     document.body.appendChild(z); const f = z.querySelector('[data-close]'); if (f) f.focus(); return z;
   }
   function openZoom() {
-    SC.zoom = 1;
-    const z = sheet('sczoom', 'Enlarged image', '<div class="zbar"><button class="iconbtn" data-z="-" aria-label="Zoom out">−</button><button class="iconbtn" data-z="+" aria-label="Zoom in">+</button><button class="iconbtn" data-close aria-label="Close">' + I.x + '</button></div><div class="zpane"><div class="zin">' + figure(cur(), true) + '</div></div>');
-    const zin = z.querySelector('.zin'), set = v => { SC.zoom = Math.max(1, Math.min(4, v)); zin.style.width = SC.zoom * 100 + '%'; };
-    z.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) set(SC.zoom + (b.dataset.z === '+' ? .75 : -.75)); });
-    let lastTap = 0; z.querySelector('.zpane').addEventListener('pointerup', () => { const t = Date.now(); if (t - lastTap < 300) set(SC.zoom > 1 ? 1 : 2.5); lastTap = t; });
+    const st = cur(), im = st.image; if (!im) return;
+    const z = sheet('sczoom', 'Enlarged image', '<div class="zbar"><span class="zt">' + esc(st.title || '') + '</span><span class="zlv" aria-live="polite">100%</span><button class="iconbtn" data-z="-" aria-label="Zoom out">−</button><button class="iconbtn" data-z="0" aria-label="Fit to screen">Fit</button><button class="iconbtn" data-z="+" aria-label="Zoom in">+</button><button class="iconbtn" data-close aria-label="Close">' + I.x + '</button></div><div class="zpane"><div class="zin">' + figure(st, true) + '</div></div><p class="zhelp">Pinch or use + and − to zoom · drag to move · double-tap to zoom in</p>');
+    const pane = z.querySelector('.zpane'), zin = z.querySelector('.zin'), lv = z.querySelector('.zlv');
+    const ratio = im.w / im.h, fit = () => Math.min(pane.clientWidth, pane.clientHeight * ratio);
+    let level = 1;
+    const set = (v, cx, cy) => {
+      const old = zin.offsetWidth || fit(); level = Math.max(1, Math.min(6, v));
+      const W = fit() * level, H = W / ratio;
+      const px = cx == null ? pane.clientWidth / 2 : cx, py = cy == null ? pane.clientHeight / 2 : cy;
+      const fx = (pane.scrollLeft + px - zin.offsetLeft) / old, fy = (pane.scrollTop + py - zin.offsetTop) / (old / ratio);
+      zin.style.width = W + 'px'; zin.style.height = H + 'px';
+      zin.style.marginLeft = Math.max(0, (pane.clientWidth - W) / 2) + 'px'; zin.style.marginTop = Math.max(0, (pane.clientHeight - H) / 2) + 'px';
+      pane.scrollLeft = fx * W + zin.offsetLeft - px; pane.scrollTop = fy * H + zin.offsetTop - py;
+      lv.textContent = Math.round(level * 100) + '%';
+    };
+    set(1);
+    z.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; const d = b.dataset.z; set(d === '0' ? 1 : level * (d === '+' ? 1.5 : 1 / 1.5)); });
+    pane.addEventListener('wheel', e => { e.preventDefault(); const r = pane.getBoundingClientRect(); set(level * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    // drag to pan (mouse), pinch to zoom (touch)
+    const pts = new Map(); let pinch0 = 0, lvl0 = 1, drag = null, lastTap = 0;
+    pane.addEventListener('pointerdown', e => { pane.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); lvl0 = level; drag = null; } else drag = { x: e.clientX, y: e.clientY, sl: pane.scrollLeft, st: pane.scrollTop }; });
+    pane.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e);
+      if (pts.size === 2 && pinch0) { const [a, b] = [...pts.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), r = pane.getBoundingClientRect(); set(lvl0 * d / pinch0, (a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top); }
+      else if (drag) { pane.scrollLeft = drag.sl - (e.clientX - drag.x); pane.scrollTop = drag.st - (e.clientY - drag.y); } });
+    const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; if (!pts.size) { if (drag && Math.abs(e.clientX - drag.x) < 6 && Math.abs(e.clientY - drag.y) < 6) { const t = Date.now(); if (t - lastTap < 320) { const r = pane.getBoundingClientRect(); set(level > 1.2 ? 1 : 2.5, e.clientX - r.left, e.clientY - r.top); } lastTap = t; } drag = null; } };
+    pane.addEventListener('pointerup', up); pane.addEventListener('pointercancel', up);
+    const onKey = e => { if (!document.body.contains(z)) return document.removeEventListener('keydown', onKey); if (e.key === '+' || e.key === '=') set(level * 1.5); else if (e.key === '-') set(level / 1.5); else if (e.key === '0') set(1); };
+    document.addEventListener('keydown', onKey);
+    const onResize = () => { if (!document.body.contains(z)) return removeEventListener('resize', onResize); set(level); }; addEventListener('resize', onResize);
   }
   function openLearn() {
     const s = cur(), L = learnOf(s) || {};
@@ -300,17 +328,33 @@
         case 'scrate': rate(R.keys[R.idx], el.dataset.v); go(1); break;
         case 'scnext': go(1); break;
         case 'scprev': go(-1); break;
+        case 'scskip': go(1); break;
+        case 'scjumpto': R.jumpOpen = !R.jumpOpen; D.render(); break;
+        case 'scjump': commitTyped(); R.idx = +el.dataset.i; R.jumpOpen = false; save(); D.render(); scrollTo(0, 0); break;
         case 'sccount': { const t = R.typed[el.dataset.key]; if (t) t.res = 'self'; save(); D.render(); break; }
         case 'scexit': commitTyped(); save(); stopTimer(); D.go(D.baseHash(R.route, 'course') + '/sc'); D.toast('Progress saved'); break;
         case 'scmcq': R.mcqOpen = R.keys[R.idx]; D.render(); break;
         case 'scmcqpick': R.mcqAns = R.mcqAns || {}; R.mcqAns[R.keys[R.idx] + ':' + el.dataset.q] = el.dataset.k; D.render(); break;
         case 'sczoom': openZoom(); break;
+        case 'scimgretry': { const pic = el.closest('.scpic'), img = pic && pic.querySelector('img'); if (img) { pic.classList.remove('err'); const u = img.src; img.removeAttribute('srcset'); img.src = ''; img.src = u + (u.includes('?') ? '&' : '?') + 'r=' + Date.now(); } break; }
         case 'sclearn': openLearn(); break;
         case 'scretry': { const L = SC.last, uniq = L.keys.filter((k, i) => L.keys.indexOf(k) === i);
           SC.run = Object.assign({}, L, { keys: L.settings.mode === 'exam' ? uniq : D.shuffle(uniq), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, left: null, reviewing: false, mcqAns: {}, mcqOpen: null, started: Date.now() }); save(); D.go('#/sc/run'); break; }
       }
     },
     keydown(e) {
+      const inField = e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+      if (!inField && SC.run && document.getElementById('main') && document.querySelector('.scwrap') && !document.querySelector('.sczoom,.sclearn') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const q = sel => { const b = document.querySelector(sel); if (b) { e.preventDefault(); b.click(); return true; } return false; };
+        const k = e.key;
+        if (k === ' ' || k === 'Enter') { if (q('[data-a="screveal"]') || q('.rate .rb.on,.rate .rb.sug') || q('[data-a="scnext"]') || q('[data-a="scskip"]')) return; }
+        if (k >= '1' && k <= '4') { if (q('.rate .rb:nth-child(' + k + ')')) return; }
+        if (k === 'ArrowRight') { if (q('[data-a="scnext"]') || q('[data-a="scskip"]')) return; }
+        if (k === 'ArrowLeft') { if (q('[data-a="scprev"]')) return; }
+        if (k === 'z' || k === 'Z') { if (q('[data-a="sczoom"]')) return; }
+        if (k === 'l' || k === 'L') { if (q('[data-a="sclearn"]')) return; }
+        if (k === 'Escape' && SC.run.jumpOpen) { SC.run.jumpOpen = false; D.render(); return; }
+      }
       if (e.key !== 'Enter' || !e.target.classList || !e.target.classList.contains('scin')) return;
       e.preventDefault(); const ins = [...document.querySelectorAll('input.scin')], i = ins.indexOf(e.target);
       if (ins[i + 1]) ins[i + 1].focus(); else { const b = document.querySelector('[data-a="screveal"],[data-a="scnext"]'); if (b) b.click(); }
