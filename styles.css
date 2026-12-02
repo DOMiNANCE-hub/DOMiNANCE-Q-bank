@@ -601,3 +601,6 @@ textarea.scin{resize:vertical}
 @media (min-width:1400px){.list.cols{grid-template-columns:repeat(3,minmax(0,1fr))}body:not([data-view="quiz"]):not([data-view="review"]) .wrap:not(.scwrap){max-width:1040px}.dock .in{max-width:1040px}}
 
 .sctabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 14px;max-width:460px}.sctabs button{min-height:44px;font-size:15px}
+
+.sccredit{font-size:.72rem;opacity:.65;margin:.35rem 0 0;text-align:center;line-height:1.3}
+.sccredit a{color:inherit}

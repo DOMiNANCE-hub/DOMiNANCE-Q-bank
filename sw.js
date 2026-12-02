@@ -2,12 +2,12 @@
    Shell + questions: network first when online (so a fresh launch shows the latest),
    cached copy when offline. The whole bank is precached on install, so it works fully
    offline after the first visit. Images: cache first (file names never change). */
-const CACHE = 'dq-v101';
+const CACHE = 'dq-v102';
 const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './manifest.webmanifest',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 const DATA = [
-  './data/catalog.json', './data/steeplechase/past.json', './data/steeplechase/learn.json', './data/steeplechase/gross.json', './data/steeplechase/originals.json', './data/comments.json', './data/topic-groups.json', './data/topics.json',
+  './data/catalog.json', './data/steeplechase/past.json', './data/steeplechase/learn.json', './data/steeplechase/gross.json', './data/steeplechase/grossorig.json', './data/steeplechase/originals.json', './data/comments.json', './data/topic-groups.json', './data/topics.json',
   './data/past-questions.json',
   './data/physiology/cvs-curated.json',
   './data/anatomy/embryo-past.json', './data/anatomy/embryo-topics.json',
