@@ -5,6 +5,31 @@
    "id": "cvs",
    "title": "Cardiovascular: mediastinum, heart and great vessels",
    "emo": "🫀"
+  },
+  {
+   "id": "resp",
+   "title": "Respiratory: nose, larynx, trachea, bronchi and lungs",
+   "emo": "🫁"
+  },
+  {
+   "id": "oral",
+   "title": "Oral cavity and anterior neck",
+   "emo": "👅"
+  },
+  {
+   "id": "walls",
+   "title": "Thoracic and abdominal walls",
+   "emo": "🧍"
+  },
+  {
+   "id": "abd",
+   "title": "Abdominal organs and peritoneum",
+   "emo": "🫃"
+  },
+  {
+   "id": "osteo",
+   "title": "Osteology",
+   "emo": "🦴"
   }
  ],
  "sets": [
@@ -950,6 +975,3931 @@
     }
    ],
    "name": "Interatrial septum before and after birth"
+  },
+  {
+   "id": "TH-resp-01",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 0,
+   "title": "Station 1",
+   "lead": "Imagine the nose split in the midline with the septum removed, so you look at the lateral wall of one nasal cavity. Three curled shelves of bone hang into the cavity, each roofing a passage beneath it.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the three shelves",
+     "type": "points",
+     "points": [
+      "Superior concha",
+      "Middle concha",
+      "Inferior concha"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Superior concha; Middle concha; Inferior concha",
+     "explain": "The superior and middle conchae are parts of the ethmoid bone. Catch: the inferior concha is a separate bone of its own. The conchae warm and moisten the air by increasing the surface area."
+    },
+    {
+     "k": "b",
+     "text": "What opens into the passage under the lowest shelf (inferior meatus)?",
+     "type": "short",
+     "answer": "Nasolacrimal duct",
+     "accept": [
+      "nasolacrimal duct",
+      "nasolacrimal"
+     ],
+     "explain": "The nasolacrimal duct drains tears into the inferior meatus, which is why your nose runs when you cry.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name two sinuses that drain into the curved groove (hiatus semilunaris) under the middle shelf",
+     "type": "points",
+     "points": [
+      "Maxillary sinus",
+      "Frontal sinus",
+      "Anterior ethmoidal air cells"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Maxillary sinus; Frontal sinus; Anterior ethmoidal air cells",
+     "explain": "The frontal sinus drains through the frontonasal duct into the front of the hiatus; the maxillary sinus opens at the back of it. The middle ethmoidal cells open on the ethmoidal bulla, just above."
+    },
+    {
+     "k": "d",
+     "text": "Where does the sphenoidal sinus open?",
+     "type": "short",
+     "answer": "Sphenoethmoidal recess",
+     "accept": [
+      "sphenoethmoidal recess"
+     ],
+     "explain": "The sphenoethmoidal recess lies above and behind the superior concha. The posterior ethmoidal cells open into the superior meatus.",
+     "marks": 1
+    }
+   ],
+   "name": "Lateral wall of the nasal cavity"
+  },
+  {
+   "id": "TH-resp-02",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 1,
+   "title": "Station 2",
+   "lead": "A 10-year-old boy has a nosebleed after picking his nose. The bleeding comes from a small area at the front of the lower nasal septum.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name this area",
+     "type": "short",
+     "answer": "Little's area (Kiesselbach's area)",
+     "accept": [
+      "little area",
+      "littles area",
+      "kiesselbach area",
+      "kiesselbachs area",
+      "kiesselbach plexus",
+      "little's area",
+      "kiesselbach's plexus"
+     ],
+     "explain": "Little's area lies on the front of the septum, within reach of a finger, where several arteries meet. About 90% of nosebleeds start here, and pinching the soft part of the nose usually stops them.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name three arteries that meet there",
+     "type": "points",
+     "points": [
+      "Anterior ethmoidal artery (from the ophthalmic)",
+      "Sphenopalatine artery (from the maxillary)",
+      "Greater palatine artery (through the incisive canal)",
+      "Septal branch of the superior labial artery (from the facial)"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Anterior ethmoidal artery (from the ophthalmic); Sphenopalatine artery (from the maxillary); Greater palatine artery (through the incisive canal); Septal branch of the superior labial artery (from the facial)",
+     "explain": "Branches of both the internal carotid (anterior ethmoidal) and external carotid (the rest) meet here."
+    },
+    {
+     "k": "c",
+     "text": "A 70-year-old with high blood pressure bleeds from the back of the nose. Which artery is the usual source?",
+     "type": "short",
+     "answer": "Sphenopalatine artery",
+     "accept": [
+      "sphenopalatine artery",
+      "sphenopalatine"
+     ],
+     "explain": "Posterior nosebleeds come from the sphenopalatine artery, which enters through the sphenopalatine foramen at the back of the cavity. They are harder to reach and may need packing at the back of the nose or tying the artery.",
+     "marks": 1
+    }
+   ],
+   "name": "Nosebleed from the septum"
+  },
+  {
+   "id": "TH-resp-03",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 2,
+   "title": "Station 3",
+   "lead": "Picture the largest of the paranasal sinuses, filling the body of the maxilla beneath the orbit and lateral to the nasal cavity.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Explain why it drains poorly when you are upright",
+     "type": "points",
+     "points": [
+      "Its opening lies high on its medial wall, well above its floor",
+      "So mucus must be moved upward by cilia against gravity"
+     ],
+     "need": 1,
+     "marks": 1,
+     "answer": "Its opening lies high on its medial wall, well above its floor; So mucus must be moved upward by cilia against gravity",
+     "explain": "This is why it is the sinus most often infected. Lying on the opposite side helps it drain."
+    },
+    {
+     "k": "b",
+     "text": "The roots of which teeth may project into its floor?",
+     "type": "short",
+     "answer": "Upper molar (and premolar) teeth",
+     "accept": [
+      "upper molars",
+      "maxillary molars",
+      "upper molar teeth",
+      "molars",
+      "upper molars and premolars",
+      "maxillary molar teeth"
+     ],
+     "explain": "The roots of the upper molars and 2nd premolar lie just under its floor. So sinusitis can feel like toothache, and pulling one of these teeth can open a hole between mouth and sinus (oroantral fistula).",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which nerve supplies it?",
+     "type": "short",
+     "answer": "Maxillary nerve (V2)",
+     "accept": [
+      "maxillary nerve",
+      "maxillary",
+      "v2",
+      "maxillary division of trigeminal"
+     ],
+     "explain": "Through its superior alveolar and infraorbital branches. The infraorbital nerve runs in its roof (the floor of the orbit).",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "In which bone does a sinus lie just below the pituitary gland, used as a route to reach it in surgery?",
+     "type": "short",
+     "answer": "Sphenoid bone (sphenoidal sinus)",
+     "accept": [
+      "sphenoid",
+      "sphenoid bone",
+      "sphenoidal sinus",
+      "sphenoid sinus"
+     ],
+     "explain": "Surgeons reach the pituitary through the nose and the sphenoidal sinus (transsphenoidal surgery), because the sella turcica sits directly above the sinus.",
+     "marks": 1
+    }
+   ],
+   "name": "Maxillary sinus"
+  },
+  {
+   "id": "TH-resp-04",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 3,
+   "title": "Station 4",
+   "lead": "Run your finger down the front of the neck from the chin. You feel a V-shaped notch above a prominence, then a soft gap, then a firm ring, then the rings of the windpipe.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the cartilage forming the prominence",
+     "type": "short",
+     "answer": "Thyroid cartilage",
+     "accept": [
+      "thyroid cartilage",
+      "thyroid"
+     ],
+     "explain": "Its two laminae meet in front at the laryngeal prominence (Adam's apple), more marked in men because the angle is sharper (about 90° vs 120°).",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the soft gap below it, used to make an emergency airway",
+     "type": "short",
+     "answer": "Cricothyroid membrane (ligament)",
+     "accept": [
+      "cricothyroid membrane",
+      "cricothyroid ligament",
+      "median cricothyroid ligament",
+      "cricothyroid"
+     ],
+     "explain": "Cutting through the cricothyroid membrane (cricothyroidotomy) gives the fastest emergency airway, since it lies just under the skin, below the vocal folds and above the thyroid isthmus.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the firm ring, the only complete ring of cartilage in the airway",
+     "type": "short",
+     "answer": "Cricoid cartilage",
+     "accept": [
+      "cricoid cartilage",
+      "cricoid"
+     ],
+     "explain": "The cricoid is shaped like a signet ring, wide at the back. It lies at C6, where the larynx becomes the trachea and the pharynx becomes the oesophagus. Pressing it backwards (cricoid pressure) squeezes the oesophagus shut.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the three paired cartilages of the larynx",
+     "type": "points",
+     "points": [
+      "Arytenoid",
+      "Corniculate",
+      "Cuneiform"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Arytenoid; Corniculate; Cuneiform",
+     "explain": "The unpaired ones are the thyroid, cricoid and epiglottis. The arytenoids sit on the back of the cricoid and the vocal ligaments attach to their vocal processes."
+    }
+   ],
+   "name": "Larynx: cartilages by touch"
+  },
+  {
+   "id": "TH-resp-05",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 4,
+   "title": "Station 5",
+   "lead": "Imagine looking down the larynx with a mirror while the patient takes a deep breath, then says 'eee'.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which muscle is the only one that opens (abducts) the vocal folds?",
+     "type": "short",
+     "answer": "Posterior cricoarytenoid",
+     "accept": [
+      "posterior cricoarytenoid",
+      "posterior crico arytenoid",
+      "posterior cricoarytenoid muscle"
+     ],
+     "explain": "It rotates the arytenoids so the vocal processes swing apart. If both are paralysed, the folds cannot open and the patient may suffocate.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which intrinsic muscle is supplied by the external laryngeal nerve?",
+     "type": "short",
+     "answer": "Cricothyroid",
+     "accept": [
+      "cricothyroid",
+      "cricothyroid muscle"
+     ],
+     "explain": "Cricothyroid tilts the thyroid cartilage forward, tensing the vocal folds to raise the pitch. All the other intrinsic muscles are supplied by the recurrent laryngeal nerve. The external laryngeal nerve runs with the superior thyroid artery, so it can be cut when that artery is tied: the voice loses its high notes.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "After a thyroid operation a patient's voice is hoarse. Which nerve was most likely injured?",
+     "type": "short",
+     "answer": "Recurrent laryngeal nerve",
+     "accept": [
+      "recurrent laryngeal nerve",
+      "recurrent laryngeal"
+     ],
+     "explain": "The recurrent laryngeal nerve runs up near the inferior thyroid artery behind the gland. One side cut: hoarseness. Both sides: the folds lie near the midline, giving stridor and breathing trouble.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which nerve carries sensation from the larynx above the vocal folds?",
+     "type": "short",
+     "answer": "Internal laryngeal nerve",
+     "accept": [
+      "internal laryngeal nerve",
+      "internal laryngeal"
+     ],
+     "explain": "The internal laryngeal nerve (from the superior laryngeal branch of the vagus) pierces the thyrohyoid membrane. It drives the cough reflex when food touches the laryngeal inlet. Below the vocal folds, sensation is carried by the recurrent laryngeal nerve.",
+     "marks": 1
+    }
+   ],
+   "name": "Larynx: muscles and nerves"
+  },
+  {
+   "id": "TH-resp-06",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 5,
+   "title": "Station 6",
+   "lead": "Through a laryngoscope you see two pearly-white folds meeting in a V at the front, with two thicker pink folds above and lateral to them.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the upper pink folds",
+     "type": "short",
+     "answer": "Vestibular (false vocal) folds",
+     "accept": [
+      "vestibular folds",
+      "false vocal folds",
+      "false vocal cords",
+      "vestibular fold",
+      "ventricular folds"
+     ],
+     "explain": "The vestibular folds protect the airway but play little part in making sound.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the gap between the white folds",
+     "type": "short",
+     "answer": "Rima glottidis",
+     "accept": [
+      "rima glottidis",
+      "glottis"
+     ],
+     "explain": "In adults the rima glottidis is the narrowest part of the larynx. Catch: in infants the narrowest part is below the folds, at the level of the cricoid cartilage, which matters when choosing tube sizes.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the recess between the pink and white folds on each side",
+     "type": "short",
+     "answer": "Laryngeal ventricle (sinus)",
+     "accept": [
+      "laryngeal ventricle",
+      "ventricle",
+      "sinus of larynx",
+      "laryngeal sinus",
+      "ventricle of larynx"
+     ],
+     "explain": "The ventricle runs forward into a pouch, the saccule, whose glands lubricate the vocal folds.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Explain why the true folds look white",
+     "type": "points",
+     "points": [
+      "The vocal ligament has almost no blood vessels",
+      "They are covered by stratified squamous epithelium, not respiratory epithelium"
+     ],
+     "need": 1,
+     "marks": 1,
+     "answer": "The vocal ligament has almost no blood vessels; They are covered by stratified squamous epithelium, not respiratory epithelium",
+     "explain": "The lack of blood vessels and lymphatics also means that fluid collecting under their mucosa (oedema) does not clear quickly."
+    }
+   ],
+   "name": "Larynx: the folds"
+  },
+  {
+   "id": "TH-resp-07",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 6,
+   "title": "Station 7",
+   "lead": "Follow the trachea from its start below the larynx, down the neck and into the chest to where it divides.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "At what vertebral level does it begin?",
+     "type": "short",
+     "answer": "C6 (lower border of the cricoid cartilage)",
+     "accept": [
+      "c6",
+      "sixth cervical vertebra",
+      "6th cervical vertebra",
+      "lower border of cricoid"
+     ],
+     "explain": "It begins at the lower border of the cricoid at C6 and is about 10–12 cm long.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "At what level does it divide?",
+     "type": "short",
+     "answer": "T4/T5 (sternal angle)",
+     "accept": [
+      "t4 t5",
+      "t4/t5",
+      "sternal angle",
+      "t4",
+      "t5",
+      "t4-t5"
+     ],
+     "explain": "It divides at the level of the sternal angle (T4/T5) in a body lying down; in a deep breath while standing it may drop to T6.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the ridge inside the trachea where it divides",
+     "type": "short",
+     "answer": "Carina",
+     "accept": [
+      "carina"
+     ],
+     "explain": "The carina is very sensitive and sets off the cough reflex. If it looks flattened and widened on bronchoscopy, nodes beneath it may be enlarged (for example by cancer).",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Its rings are C-shaped. What fills the gap at the back, and why is the gap useful?",
+     "type": "points",
+     "points": [
+      "The gap is closed by trachealis (smooth muscle)",
+      "It lets the oesophagus behind it expand when food is swallowed"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "The gap is closed by trachealis (smooth muscle); It lets the oesophagus behind it expand when food is swallowed",
+     "explain": "The rings keep the airway open. Trachealis can narrow the tube to make coughing more forceful."
+    }
+   ],
+   "name": "Trachea"
+  },
+  {
+   "id": "TH-resp-08",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 7,
+   "title": "Station 8",
+   "lead": "A child inhales a peanut. It drops down the trachea and lodges in one of the main bronchi.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which main bronchus is it most likely in?",
+     "type": "short",
+     "answer": "Right main bronchus",
+     "accept": [
+      "right main bronchus",
+      "right",
+      "right bronchus",
+      "right principal bronchus"
+     ],
+     "explain": "Most inhaled objects go to the right.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Give the reasons",
+     "type": "points",
+     "points": [
+      "It is wider",
+      "It is shorter",
+      "It is more vertical, in line with the trachea"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "It is wider; It is shorter; It is more vertical, in line with the trachea",
+     "explain": "The left main bronchus is narrower, longer (about 5 cm against 2.5 cm) and more horizontal, because it must pass under the arch of the aorta, in front of the oesophagus."
+    },
+    {
+     "k": "c",
+     "text": "In a patient lying on their back, which segment of the lung does inhaled material most often enter?",
+     "type": "short",
+     "answer": "Superior (apical) segment of the lower lobe",
+     "accept": [
+      "superior segment of lower lobe",
+      "apical segment of lower lobe",
+      "superior segment of right lower lobe",
+      "apical segment of right lower lobe"
+     ],
+     "explain": "Its bronchus is the first branch off the back of the lower lobe bronchus and points straight backwards, so material falls into it when the patient lies supine. When upright, the basal segments of the right lower lobe are usual.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which large vessel arches over the left main bronchus?",
+     "type": "short",
+     "answer": "Arch of the aorta",
+     "accept": [
+      "arch of aorta",
+      "aortic arch",
+      "arch of the aorta"
+     ],
+     "explain": "The arch of the aorta hooks over the left main bronchus; on the right, the azygos vein arches over the right main bronchus.",
+     "marks": 1
+    }
+   ],
+   "name": "Inhaled peanut"
+  },
+  {
+   "id": "TH-resp-09",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 8,
+   "title": "Station 9",
+   "lead": "Picture the medial surfaces of both lungs laid side by side, looking at the hilum of each.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "In which lung does a bronchus lie above the pulmonary artery in the hilum?",
+     "type": "short",
+     "answer": "Right lung",
+     "accept": [
+      "right lung",
+      "right"
+     ],
+     "explain": "The right upper lobe bronchus branches off before the main bronchus enters the hilum, so it lies above the pulmonary artery (the 'eparterial' bronchus). This helps you side a lung.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "In the left hilum, which structure lies highest?",
+     "type": "short",
+     "answer": "Pulmonary artery",
+     "accept": [
+      "pulmonary artery",
+      "left pulmonary artery"
+     ],
+     "explain": "In the left hilum, the pulmonary artery is highest, the bronchus is behind and below it, and the pulmonary veins are lowest and in front.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which structures lie lowest in both hila?",
+     "type": "short",
+     "answer": "Inferior pulmonary veins",
+     "accept": [
+      "inferior pulmonary veins",
+      "pulmonary veins",
+      "inferior pulmonary vein"
+     ],
+     "explain": "The pulmonary veins lie in front and below in both hila; the inferior pulmonary vein is the lowest structure, sitting at the top of the pulmonary ligament.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name three impressions on the medial surface of the left lung",
+     "type": "points",
+     "points": [
+      "Cardiac impression (deep)",
+      "Arch of the aorta",
+      "Descending aorta",
+      "Left subclavian artery",
+      "Oesophagus (near the lower end)"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Cardiac impression (deep); Arch of the aorta; Descending aorta; Left subclavian artery; Oesophagus (near the lower end)",
+     "explain": "On the right lung the impressions are of the SVC, azygos vein, right atrium, oesophagus and IVC. The deeper cardiac impression on the left is because two-thirds of the heart lies left of the midline."
+    }
+   ],
+   "name": "Roots of the lungs"
+  },
+  {
+   "id": "TH-resp-10",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 9,
+   "title": "Station 10",
+   "lead": "Picture the right lung from its lateral side, with two fissures dividing it into three lobes.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Trace the oblique fissure on the chest wall",
+     "type": "points",
+     "points": [
+      "Behind: about the level of the T3/T4 spinous processes",
+      "In front: the 6th costal cartilage"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Behind: about the level of the T3/T4 spinous processes; In front: the 6th costal cartilage",
+     "explain": "The oblique fissure follows roughly the line of the 6th rib. Raising the arm above the head brings the medial border of the scapula roughly along it."
+    },
+    {
+     "k": "b",
+     "text": "Which costal cartilage does the horizontal fissure follow?",
+     "type": "short",
+     "answer": "4th costal cartilage",
+     "accept": [
+      "4th costal cartilage",
+      "fourth costal cartilage",
+      "4th rib",
+      "fourth rib"
+     ],
+     "explain": "From the sternum it runs along the 4th costal cartilage and rib to meet the oblique fissure in the midaxillary line.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which lobe of the right lung do you mainly hear at the front of the chest below the 4th costal cartilage?",
+     "type": "short",
+     "answer": "Middle lobe",
+     "accept": [
+      "middle lobe",
+      "right middle lobe",
+      "middle"
+     ],
+     "explain": "The middle lobe faces the front of the chest; the lower lobe faces mainly backwards. So listen at the back for lower lobe pneumonia, and at the front for middle lobe disease.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "What part of the left lung matches the right middle lobe?",
+     "type": "short",
+     "answer": "Lingula",
+     "accept": [
+      "lingula"
+     ],
+     "explain": "The lingula is the tongue-like lower part of the left upper lobe, below the cardiac notch. The left lung has no horizontal fissure.",
+     "marks": 1
+    }
+   ],
+   "name": "Lobes and fissures"
+  },
+  {
+   "id": "TH-resp-11",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 10,
+   "title": "Station 11",
+   "lead": "A surgeon plans to remove just one diseased part of a lung lobe, leaving the rest of the lobe working.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the unit that can be removed on its own",
+     "type": "short",
+     "answer": "Bronchopulmonary segment",
+     "accept": [
+      "bronchopulmonary segment",
+      "segment",
+      "bronchopulmonary segments"
+     ],
+     "explain": "Each bronchopulmonary segment is a wedge of lung with its apex at the hilum and its base at the surface.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "State two features that make it removable on its own",
+     "type": "points",
+     "points": [
+      "Its own segmental (tertiary) bronchus",
+      "Its own segmental branch of the pulmonary artery",
+      "It is separated from neighbours by connective tissue",
+      "Veins run between segments, marking the boundaries"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Its own segmental (tertiary) bronchus; Its own segmental branch of the pulmonary artery; It is separated from neighbours by connective tissue; Veins run between segments, marking the boundaries",
+     "explain": "Catch: the pulmonary veins are intersegmental, not segmental; they drain neighbouring segments and run in the planes between them, guiding the surgeon."
+    },
+    {
+     "k": "c",
+     "text": "How many segments does the right lung have?",
+     "type": "short",
+     "answer": "10",
+     "accept": [
+      "10",
+      "ten"
+     ],
+     "explain": "Upper lobe 3 (apical, posterior, anterior), middle lobe 2 (lateral, medial), lower lobe 5 (superior and four basal). The left lung has 8–10, because some segments share a bronchus.",
+     "marks": 1
+    }
+   ],
+   "name": "Bronchopulmonary segments"
+  },
+  {
+   "id": "TH-resp-12",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 11,
+   "title": "Station 12",
+   "lead": "Imagine the pleural cavity at the bottom of the chest, extending lower than the edge of the lung during quiet breathing.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the slit-like space where the costal pleura meets the diaphragmatic pleura",
+     "type": "short",
+     "answer": "Costodiaphragmatic recess",
+     "accept": [
+      "costodiaphragmatic recess",
+      "costophrenic recess",
+      "costophrenic angle",
+      "costodiaphragmatic"
+     ],
+     "explain": "The lung only fills this recess in deep breathing. Fluid in the pleural cavity collects here first, blunting the angle on an upright chest X-ray.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "State the lower limit of the pleura in these lines",
+     "type": "points",
+     "points": [
+      "Midclavicular line: 8th rib",
+      "Midaxillary line: 10th rib",
+      "Beside the vertebral column: 12th rib"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Midclavicular line: 8th rib; Midaxillary line: 10th rib; Beside the vertebral column: 12th rib",
+     "explain": "The lower edge of the lung lies two ribs higher in each line: 6th, 8th and 10th ribs. Catch: since the pleura goes below the 12th rib beside the spine, it can be cut during a kidney operation from behind."
+    },
+    {
+     "k": "c",
+     "text": "Where is a chest drain usually put in?",
+     "type": "short",
+     "answer": "5th intercostal space, midaxillary line",
+     "accept": [
+      "5th intercostal space midaxillary line",
+      "fifth intercostal space midaxillary line",
+      "5th intercostal space",
+      "safe triangle",
+      "4th or 5th intercostal space midaxillary line"
+     ],
+     "explain": "In the 'safe triangle': below the armpit, in front of latissimus dorsi, behind pectoralis major and above the level of the nipple (5th space).",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Explain why the drain goes in just above the upper edge of a rib",
+     "type": "points",
+     "points": [
+      "The intercostal vein, artery and nerve run along the lower edge of each rib, in the costal groove",
+      "Keeping to the upper edge of the rib below avoids them"
+     ],
+     "need": 1,
+     "marks": 1,
+     "answer": "The intercostal vein, artery and nerve run along the lower edge of each rib, in the costal groove; Keeping to the upper edge of the rib below avoids them",
+     "explain": "Order from top to bottom in the groove: vein, artery, nerve (VAN)."
+    }
+   ],
+   "name": "Pleura: lower limits and chest drain"
+  },
+  {
+   "id": "TH-resp-13",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 12,
+   "title": "Station 13",
+   "lead": "Picture the dome of the pleura and the apex of the lung rising out of the chest into the root of the neck, behind the medial third of the clavicle.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "About how far above the clavicle does it rise?",
+     "type": "short",
+     "answer": "About 2.5 cm",
+     "accept": [
+      "2.5 cm",
+      "2.5cm",
+      "1 inch",
+      "one inch",
+      "2-3 cm",
+      "25 mm"
+     ],
+     "explain": "The dome rises about 2.5 cm above the medial third of the clavicle, so a needle in the root of the neck (for example a subclavian line) can puncture it and cause a pneumothorax.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which fascia covers and strengthens the dome?",
+     "type": "short",
+     "answer": "Suprapleural membrane (Sibson's fascia)",
+     "accept": [
+      "suprapleural membrane",
+      "sibsons fascia",
+      "sibson fascia",
+      "sibson's fascia"
+     ],
+     "explain": "It stretches from the transverse process of C7 to the inner edge of the 1st rib, and stops the dome being sucked up or blown out with breathing.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "A smoker with a tumour at the apex of the lung has a drooping eyelid, a small pupil and a dry face on one side. Name this group of signs",
+     "type": "short",
+     "answer": "Horner's syndrome",
+     "accept": [
+      "horner syndrome",
+      "horners syndrome",
+      "horner's syndrome",
+      "horner"
+     ],
+     "explain": "The tumour (Pancoast tumour) presses on the sympathetic trunk and stellate ganglion on the neck of the 1st rib.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "The same tumour causes wasting of the small muscles of the hand. Which nerve root is affected?",
+     "type": "short",
+     "answer": "T1",
+     "accept": [
+      "t1",
+      "first thoracic",
+      "lower trunk",
+      "c8 t1",
+      "c8 and t1"
+     ],
+     "explain": "The T1 ventral ramus crosses the neck of the 1st rib to join the lower trunk of the brachial plexus. T1 supplies the intrinsic hand muscles.",
+     "marks": 1
+    }
+   ],
+   "name": "Apex of the lung and pleura"
+  },
+  {
+   "id": "TH-resp-14",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 13,
+   "title": "Station 14",
+   "lead": "Picture the two separate blood supplies of the lung: one that carries blood through the lungs to be oxygenated, and one that feeds the lung's own tissues.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which arteries feed the lung's own tissues (the bronchial tree)?",
+     "type": "short",
+     "answer": "Bronchial arteries",
+     "accept": [
+      "bronchial arteries",
+      "bronchial artery",
+      "bronchial"
+     ],
+     "explain": "The left bronchial arteries come from the thoracic aorta; the right usually comes from the 3rd posterior intercostal artery or an upper left bronchial artery. They supply the bronchi as far as the respiratory bronchioles and the visceral pleura.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "How many pulmonary veins enter the left atrium?",
+     "type": "short",
+     "answer": "Four",
+     "accept": [
+      "four",
+      "4"
+     ],
+     "explain": "Two from each lung, superior and inferior. They carry oxygenated blood, and have no valves.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Into which nodes does lymph from the lung first drain at the hilum?",
+     "type": "short",
+     "answer": "Bronchopulmonary (hilar) nodes",
+     "accept": [
+      "bronchopulmonary nodes",
+      "hilar nodes",
+      "bronchopulmonary lymph nodes",
+      "hilar lymph nodes",
+      "pulmonary nodes"
+     ],
+     "explain": "Then to the tracheobronchial nodes at the bifurcation, then the bronchomediastinal trunks. Enlarged hilar nodes show on X-ray in tuberculosis, sarcoidosis and cancer.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which nerve supplies the costal pleura, so that pain from it is felt in the chest wall?",
+     "type": "short",
+     "answer": "Intercostal nerves",
+     "accept": [
+      "intercostal nerves",
+      "intercostal nerve",
+      "intercostal"
+     ],
+     "explain": "The costal pleura is supplied by the intercostal nerves (sharp, localised pain on breathing). The central diaphragmatic and mediastinal pleura are supplied by the phrenic nerve (pain felt at the shoulder). The visceral pleura has no pain fibres.",
+     "marks": 1
+    }
+   ],
+   "name": "Blood supply of the lungs"
+  },
+  {
+   "id": "TH-oral-01",
+   "system": "oral",
+   "set": "tset-all",
+   "order": 0,
+   "title": "Station 1",
+   "lead": "You ask a patient to stick out his tongue. It goes out, but points to the left. On the left side it looks wasted and wrinkled.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which nerve is damaged?",
+     "type": "short",
+     "answer": "Left hypoglossal nerve (CN XII)",
+     "accept": [
+      "left hypoglossal nerve",
+      "hypoglossal nerve",
+      "left hypoglossal",
+      "hypoglossal",
+      "cn xii",
+      "left cn xii"
+     ],
+     "explain": "The tongue points towards the side of a hypoglossal nerve injury. Wasting and fasciculation show it is a lower motor neuron lesion.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which muscle sticks the tongue out?",
+     "type": "short",
+     "answer": "Genioglossus",
+     "accept": [
+      "genioglossus"
+     ],
+     "explain": "Each genioglossus pulls the back of the tongue forward and pushes the tip towards the opposite side. When the left one is weak, the healthy right muscle pushes the tongue over to the left.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which muscle of the tongue is NOT supplied by this nerve?",
+     "type": "short",
+     "answer": "Palatoglossus",
+     "accept": [
+      "palatoglossus"
+     ],
+     "explain": "Palatoglossus is supplied by the vagus through the pharyngeal plexus, like the other palate muscles (except tensor veli palatini). All the other tongue muscles, intrinsic and extrinsic, are supplied by the hypoglossal nerve.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the extrinsic muscles of the tongue",
+     "type": "points",
+     "points": [
+      "Genioglossus",
+      "Hyoglossus",
+      "Styloglossus",
+      "Palatoglossus"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Genioglossus; Hyoglossus; Styloglossus; Palatoglossus",
+     "explain": "Their names give their attachments: chin (genio-), hyoid, styloid process and palate. Styloglossus pulls the tongue up and back; hyoglossus pushes it down."
+    }
+   ],
+   "name": "Tongue: motor supply"
+  },
+  {
+   "id": "TH-oral-02",
+   "system": "oral",
+   "set": "tset-all",
+   "order": 1,
+   "title": "Station 2",
+   "lead": "Picture the upper surface of the tongue. A V-shaped groove points backwards, dividing the front two-thirds from the back third. A small pit sits at the point of the V, and a row of large round bumps lies just in front of the groove.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the large round bumps in front of the groove",
+     "type": "short",
+     "answer": "Vallate (circumvallate) papillae",
+     "accept": [
+      "vallate papillae",
+      "circumvallate papillae",
+      "vallate",
+      "circumvallate"
+     ],
+     "explain": "There are about 8–12 vallate papillae, each surrounded by a trench whose walls carry taste buds. They are supplied by the glossopharyngeal nerve, even though they lie just in front of the groove.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which nerves supply the front two-thirds?",
+     "type": "points",
+     "points": [
+      "General sensation: lingual nerve (V3)",
+      "Taste: chorda tympani (facial nerve, VII), carried by the lingual nerve"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "General sensation: lingual nerve (V3); Taste: chorda tympani (facial nerve, VII), carried by the lingual nerve",
+     "explain": "Catch: the lingual nerve carries the chorda tympani fibres, so cutting the lingual nerve loses both touch and taste in the front two-thirds."
+    },
+    {
+     "k": "c",
+     "text": "Which nerve carries both general sensation and taste from the back third?",
+     "type": "short",
+     "answer": "Glossopharyngeal nerve (CN IX)",
+     "accept": [
+      "glossopharyngeal nerve",
+      "glossopharyngeal",
+      "cn ix",
+      "ix"
+     ],
+     "explain": "The glossopharyngeal nerve. The small area near the epiglottis is supplied by the internal laryngeal branch of the vagus.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the small pit at the point of the V",
+     "type": "short",
+     "answer": "Foramen caecum",
+     "accept": [
+      "foramen caecum",
+      "foramen cecum"
+     ],
+     "explain": "The foramen caecum marks where the thyroid gland began to grow down in the embryo (the thyroglossal duct). Thyroid tissue left here forms a lingual thyroid.",
+     "marks": 1
+    }
+   ],
+   "name": "Tongue: sensation and taste"
+  },
+  {
+   "id": "TH-oral-03",
+   "system": "oral",
+   "set": "tset-all",
+   "order": 2,
+   "title": "Station 3",
+   "lead": "A man who smokes and chews tobacco has a small ulcerated cancer on his tongue. The surgeon examines the neck for spread.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "If the cancer is on the tip of the tongue, which nodes are first affected?",
+     "type": "short",
+     "answer": "Submental nodes",
+     "accept": [
+      "submental nodes",
+      "submental",
+      "submental lymph nodes"
+     ],
+     "explain": "The tip drains to the submental nodes, under the chin, and from there to the deep cervical nodes.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "If it is on the side of the front two-thirds?",
+     "type": "short",
+     "answer": "Submandibular nodes",
+     "accept": [
+      "submandibular nodes",
+      "submandibular",
+      "submandibular lymph nodes"
+     ],
+     "explain": "The sides of the front two-thirds drain to the submandibular nodes on the same side. The back third drains straight to the deep cervical (jugulodigastric) nodes.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Explain why a cancer near the midline of the tongue is especially dangerous",
+     "type": "points",
+     "points": [
+      "Lymph from the middle of the tongue can drain to nodes on both sides",
+      "So both sides of the neck must be checked and treated"
+     ],
+     "need": 1,
+     "marks": 1,
+     "answer": "Lymph from the middle of the tongue can drain to nodes on both sides; So both sides of the neck must be checked and treated",
+     "explain": "The lymph vessels of the two halves meet across the midline, especially at the back. The lateral parts drain to their own side only."
+    },
+    {
+     "k": "d",
+     "text": "Which deep cervical node, below the angle of the mandible, is the main node for the tonsil and back of the tongue?",
+     "type": "short",
+     "answer": "Jugulodigastric node",
+     "accept": [
+      "jugulodigastric",
+      "jugulodigastric node",
+      "tonsillar node"
+     ],
+     "explain": "The jugulodigastric node lies where the posterior belly of the digastric crosses the internal jugular vein. It is the node that swells with tonsillitis.",
+     "marks": 1
+    }
+   ],
+   "name": "Tongue: lymph drainage"
+  },
+  {
+   "id": "TH-oral-04",
+   "system": "oral",
+   "set": "tset-all",
+   "order": 3,
+   "title": "Station 4",
+   "lead": "Picture the roof of the mouth: a hard bony front part and a soft, moving back part that ends in the uvula. You ask the patient to say 'aah'.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which bones form the hard palate?",
+     "type": "points",
+     "points": [
+      "Palatine processes of the two maxillae (front three-quarters)",
+      "Horizontal plates of the two palatine bones (back quarter)"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Palatine processes of the two maxillae (front three-quarters); Horizontal plates of the two palatine bones (back quarter)",
+     "explain": "The incisive foramen lies at the front in the midline; the greater palatine foramina lie at the back corners, near the third molars."
+    },
+    {
+     "k": "b",
+     "text": "Which muscle of the soft palate is NOT supplied by the vagus?",
+     "type": "short",
+     "answer": "Tensor veli palatini",
+     "accept": [
+      "tensor veli palatini",
+      "tensor palati"
+     ],
+     "explain": "Tensor veli palatini is supplied by the mandibular nerve (V3). It also opens the auditory tube when you swallow or yawn. All other palate muscles are supplied by the vagus through the pharyngeal plexus.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "On saying 'aah', the uvula moves to the right. Which vagus nerve is damaged?",
+     "type": "short",
+     "answer": "Left vagus nerve",
+     "accept": [
+      "left vagus",
+      "left vagus nerve",
+      "left cn x",
+      "left x",
+      "left"
+     ],
+     "explain": "The healthy right side lifts and pulls the uvula towards itself, so the uvula moves away from the damaged left side. Catch: compare the tongue, which points towards the damaged side.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which artery runs forward on the hard palate after coming out of the greater palatine foramen?",
+     "type": "short",
+     "answer": "Greater palatine artery",
+     "accept": [
+      "greater palatine artery",
+      "greater palatine"
+     ],
+     "explain": "The greater palatine artery (from the maxillary artery) runs forward along the palate, then up through the incisive canal to the nasal septum. It must be protected when cutting palate flaps for cleft repair.",
+     "marks": 1
+    }
+   ],
+   "name": "Palate"
+  },
+  {
+   "id": "TH-oral-05",
+   "system": "oral",
+   "set": "tset-all",
+   "order": 4,
+   "title": "Station 5",
+   "lead": "Imagine the floor of the mouth seen from below: a sheet of muscle slung between the two halves of the mandible, joining in a midline seam to the hyoid bone.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name this sheet of muscle",
+     "type": "short",
+     "answer": "Mylohyoid",
+     "accept": [
+      "mylohyoid",
+      "mylohyoid muscle"
+     ],
+     "explain": "The two mylohyoid muscles form the muscular floor of the mouth (oral diaphragm). They raise the floor and the hyoid when you swallow.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which nerve supplies it?",
+     "type": "short",
+     "answer": "Nerve to mylohyoid (from the inferior alveolar nerve, V3)",
+     "accept": [
+      "nerve to mylohyoid",
+      "mylohyoid nerve",
+      "inferior alveolar nerve",
+      "v3",
+      "mandibular nerve"
+     ],
+     "explain": "The nerve to mylohyoid branches off the inferior alveolar nerve just before it enters the mandibular foramen. It also supplies the anterior belly of the digastric.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which salivary gland wraps around the free back border of this muscle?",
+     "type": "short",
+     "answer": "Submandibular gland",
+     "accept": [
+      "submandibular gland",
+      "submandibular"
+     ],
+     "explain": "Its large superficial part lies below mylohyoid; its small deep part lies above it, in the floor of the mouth. Its duct runs forward from the deep part.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which nerve loops under the duct of this gland, from lateral to medial, and is at risk when the gland is removed?",
+     "type": "short",
+     "answer": "Lingual nerve",
+     "accept": [
+      "lingual nerve",
+      "lingual"
+     ],
+     "explain": "The lingual nerve first lies lateral to the submandibular (Wharton's) duct, then passes beneath it and comes up on its medial side. The hypoglossal nerve runs lower down on hyoglossus.",
+     "marks": 1
+    }
+   ],
+   "name": "Floor of the mouth"
+  },
+  {
+   "id": "TH-oral-06",
+   "system": "oral",
+   "set": "tset-all",
+   "order": 5,
+   "title": "Station 6",
+   "lead": "A man complains of a painful swelling under his jaw that comes on every time he eats and goes away slowly afterwards.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Stones most often form in the duct of which salivary gland?",
+     "type": "short",
+     "answer": "Submandibular gland",
+     "accept": [
+      "submandibular gland",
+      "submandibular",
+      "submandibular duct",
+      "wharton duct"
+     ],
+     "explain": "About 80% of salivary stones form in the submandibular gland or its duct.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Give two reasons why",
+     "type": "points",
+     "points": [
+      "Its saliva is thicker (more mucus) and rich in calcium",
+      "Its duct runs upwards against gravity",
+      "Its duct is long"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Its saliva is thicker (more mucus) and rich in calcium; Its duct runs upwards against gravity; Its duct is long",
+     "explain": "The parotid's saliva is watery (serous), so stones there are less common."
+    },
+    {
+     "k": "c",
+     "text": "Where does this duct open into the mouth?",
+     "type": "short",
+     "answer": "Sublingual papilla, beside the frenulum of the tongue",
+     "accept": [
+      "sublingual papilla",
+      "sublingual caruncle",
+      "beside frenulum",
+      "floor of mouth beside frenulum",
+      "sublingual papillae"
+     ],
+     "explain": "The submandibular (Wharton's) duct opens on the sublingual papilla, at the base of the frenulum. A stone can sometimes be felt there. Catch: the parotid (Stensen's) duct opens opposite the upper 2nd molar.",
+     "marks": 1
+    }
+   ],
+   "name": "Salivary stone"
+  },
+  {
+   "id": "TH-oral-07",
+   "system": "oral",
+   "set": "tset-all",
+   "order": 6,
+   "title": "Station 7",
+   "lead": "Imagine the side of the neck split by sternocleidomastoid running from the mastoid process down to the sternum and clavicle. Look at the area in front of the muscle.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "State the boundaries of this triangle",
+     "type": "points",
+     "points": [
+      "In front: the midline of the neck",
+      "Behind: the anterior border of sternocleidomastoid",
+      "Above: the lower border of the mandible"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "In front: the midline of the neck; Behind: the anterior border of sternocleidomastoid; Above: the lower border of the mandible",
+     "explain": "Its apex is at the jugular notch of the sternum. The posterior triangle lies behind sternocleidomastoid."
+    },
+    {
+     "k": "b",
+     "text": "Name its four smaller triangles",
+     "type": "points",
+     "points": [
+      "Submental",
+      "Submandibular (digastric)",
+      "Carotid",
+      "Muscular"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Submental; Submandibular (digastric); Carotid; Muscular",
+     "explain": "The digastric and the superior belly of omohyoid divide the anterior triangle into these four. The submental triangle is single and crosses the midline."
+    },
+    {
+     "k": "c",
+     "text": "In which of these is the carotid pulse best felt?",
+     "type": "short",
+     "answer": "Carotid triangle",
+     "accept": [
+      "carotid triangle",
+      "carotid"
+     ],
+     "explain": "The carotid triangle is bounded by sternocleidomastoid, the posterior belly of digastric and the superior belly of omohyoid. The common carotid divides here, at the upper border of the thyroid cartilage (C4).",
+     "marks": 1
+    }
+   ],
+   "name": "Anterior triangle of the neck"
+  },
+  {
+   "id": "TH-oral-08",
+   "system": "oral",
+   "set": "tset-all",
+   "order": 7,
+   "title": "Station 8",
+   "lead": "Imagine opening the tube of fascia that runs down each side of the neck, beside the trachea and pharynx.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the three main structures inside it",
+     "type": "points",
+     "points": [
+      "Common carotid artery (internal carotid higher up)",
+      "Internal jugular vein",
+      "Vagus nerve"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Common carotid artery (internal carotid higher up); Internal jugular vein; Vagus nerve",
+     "explain": "The artery lies medially, the vein laterally, and the vagus behind, between them. The deep cervical nodes lie along the vein."
+    },
+    {
+     "k": "b",
+     "text": "Which nerve loop lies in or on the front of the sheath and supplies the strap muscles?",
+     "type": "short",
+     "answer": "Ansa cervicalis",
+     "accept": [
+      "ansa cervicalis",
+      "ansa hypoglossi"
+     ],
+     "explain": "The ansa cervicalis (C1–C3) supplies the infrahyoid muscles, except thyrohyoid. Its upper root travels with the hypoglossal nerve.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "A dilation at the start of the internal carotid senses blood pressure. Which cranial nerve carries its signals?",
+     "type": "short",
+     "answer": "Glossopharyngeal nerve (CN IX)",
+     "accept": [
+      "glossopharyngeal nerve",
+      "glossopharyngeal",
+      "cn ix",
+      "ix",
+      "carotid sinus nerve"
+     ],
+     "explain": "The carotid sinus is supplied by the carotid sinus branch of the glossopharyngeal nerve. Pressing on it (carotid sinus massage) slows the heart. Catch: the carotid body, which senses oxygen, lies at the bifurcation and is also supplied by IX.",
+     "marks": 1
+    }
+   ],
+   "name": "Carotid sheath"
+  },
+  {
+   "id": "TH-oral-09",
+   "system": "oral",
+   "set": "tset-all",
+   "order": 8,
+   "title": "Station 9",
+   "lead": "A woman has a smooth swelling in the front of her neck. When she swallows, the swelling moves up.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Explain why thyroid swellings move up when the patient swallows",
+     "type": "points",
+     "points": [
+      "The gland is enclosed in the pretracheal fascia",
+      "This fascia is attached to the larynx (thyroid and cricoid cartilages), which rises during swallowing"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "The gland is enclosed in the pretracheal fascia; This fascia is attached to the larynx (thyroid and cricoid cartilages), which rises during swallowing",
+     "explain": "This helps tell a thyroid swelling from most other neck lumps."
+    },
+    {
+     "k": "b",
+     "text": "The isthmus of the gland lies in front of which tracheal rings?",
+     "type": "short",
+     "answer": "2nd to 4th",
+     "accept": [
+      "2nd to 4th",
+      "2nd 3rd 4th",
+      "second to fourth",
+      "2-4",
+      "2 to 4",
+      "2nd-4th"
+     ],
+     "explain": "The isthmus crosses the 2nd to 4th tracheal rings. It may have to be divided during a tracheostomy.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Another midline swelling moves up when the tongue is stuck out. What is it most likely?",
+     "type": "short",
+     "answer": "Thyroglossal cyst",
+     "accept": [
+      "thyroglossal cyst",
+      "thyroglossal duct cyst"
+     ],
+     "explain": "A thyroglossal cyst forms in a remnant of the thyroglossal duct, which joins the back of the tongue (foramen caecum) to the thyroid. Being tied to the tongue, it moves up when the tongue is stuck out.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the arteries of the thyroid and where each comes from",
+     "type": "points",
+     "points": [
+      "Superior thyroid artery: from the external carotid",
+      "Inferior thyroid artery: from the thyrocervical trunk (subclavian)",
+      "Thyroidea ima (sometimes): from the brachiocephalic trunk or arch"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Superior thyroid artery: from the external carotid; Inferior thyroid artery: from the thyrocervical trunk (subclavian); Thyroidea ima (sometimes): from the brachiocephalic trunk or arch",
+     "explain": "Catch: the superior thyroid artery runs with the external laryngeal nerve, while the inferior thyroid artery is closely related to the recurrent laryngeal nerve. Both nerves are at risk in thyroid surgery."
+    }
+   ],
+   "name": "Thyroid gland"
+  },
+  {
+   "id": "TH-oral-10",
+   "system": "oral",
+   "set": "tset-all",
+   "order": 9,
+   "title": "Station 10",
+   "lead": "Run your finger down the midline of the neck from the chin to the sternum, feeling the landmarks one by one.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "At what vertebral level is the body of the hyoid bone?",
+     "type": "short",
+     "answer": "C3",
+     "accept": [
+      "c3",
+      "third cervical vertebra",
+      "3rd cervical vertebra"
+     ],
+     "explain": "The hyoid lies at C3, in the angle between the floor of the mouth and the front of the neck.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "At the level of the upper border of the thyroid cartilage (C4), which artery divides?",
+     "type": "short",
+     "answer": "Common carotid artery",
+     "accept": [
+      "common carotid artery",
+      "common carotid",
+      "carotid"
+     ],
+     "explain": "The common carotid divides into the internal and external carotids at the upper border of the thyroid cartilage (C4).",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name three things that happen at the level of the cricoid cartilage (C6)",
+     "type": "points",
+     "points": [
+      "The larynx becomes the trachea",
+      "The pharynx becomes the oesophagus",
+      "The inferior thyroid artery enters the gland",
+      "The middle cervical ganglion lies here",
+      "The vertebral artery enters the foramen transversarium of C6",
+      "Carotid tubercle of C6 (pressure point for the common carotid)"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "The larynx becomes the trachea; The pharynx becomes the oesophagus; The inferior thyroid artery enters the gland; The middle cervical ganglion lies here; The vertebral artery enters the foramen transversarium of C6; Carotid tubercle of C6 (pressure point for the common carotid)",
+     "explain": "C6 is one of the most useful levels in the neck."
+    },
+    {
+     "k": "d",
+     "text": "Name the hollow felt at the top of the sternum, between the two clavicles",
+     "type": "short",
+     "answer": "Jugular (suprasternal) notch",
+     "accept": [
+      "jugular notch",
+      "suprasternal notch",
+      "sternal notch"
+     ],
+     "explain": "The jugular notch lies at about the level of T2/T3. The trachea can be felt in the midline just above it; a shift to one side suggests something pushing or pulling the mediastinum.",
+     "marks": 1
+    }
+   ],
+   "name": "Neck landmarks and levels"
+  },
+  {
+   "id": "TH-oral-11",
+   "system": "oral",
+   "set": "tset-all",
+   "order": 10,
+   "title": "Station 11",
+   "lead": "Picture the thin ribbon-like muscles lying in front of the thyroid gland and larynx, below the hyoid.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the four infrahyoid muscles",
+     "type": "points",
+     "points": [
+      "Sternohyoid",
+      "Sternothyroid",
+      "Thyrohyoid",
+      "Omohyoid"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Sternohyoid; Sternothyroid; Thyrohyoid; Omohyoid",
+     "explain": "Sternohyoid and omohyoid lie superficially; sternothyroid and thyrohyoid lie deeper. Together they pull down the hyoid and larynx after swallowing."
+    },
+    {
+     "k": "b",
+     "text": "Which nerve loop supplies most of them?",
+     "type": "short",
+     "answer": "Ansa cervicalis (C1–C3)",
+     "accept": [
+      "ansa cervicalis",
+      "ansa hypoglossi",
+      "c1 c3",
+      "c1-c3"
+     ],
+     "explain": "Ansa cervicalis supplies sternohyoid, sternothyroid and omohyoid. Catch: thyrohyoid is supplied by C1 fibres that travel with the hypoglossal nerve.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "A surgeon needs to cut these muscles to reach a large goitre. Explain why they are cut near their upper end",
+     "type": "points",
+     "points": [
+      "Their nerves enter them from below",
+      "So cutting high spares the nerve supply"
+     ],
+     "need": 1,
+     "marks": 1,
+     "answer": "Their nerves enter them from below; So cutting high spares the nerve supply",
+     "explain": "This keeps the muscles working after the operation."
+    }
+   ],
+   "name": "Strap (infrahyoid) muscles"
+  },
+  {
+   "id": "TH-oral-12",
+   "system": "oral",
+   "set": "tset-all",
+   "order": 11,
+   "title": "Station 12",
+   "lead": "Imagine a muscle with two bellies joined by a round tendon. The tendon is held to the hyoid bone by a sling of fascia, and passes through a split in another small muscle.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name this muscle",
+     "type": "short",
+     "answer": "Digastric",
+     "accept": [
+      "digastric"
+     ],
+     "explain": "The posterior belly arises from the mastoid notch of the temporal bone; the anterior belly attaches to the digastric fossa on the inside of the chin. It pulls the hyoid up or helps open the mouth.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which nerve supplies each belly?",
+     "type": "points",
+     "points": [
+      "Anterior belly: nerve to mylohyoid (V3)",
+      "Posterior belly: facial nerve (VII)"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Anterior belly: nerve to mylohyoid (V3); Posterior belly: facial nerve (VII)",
+     "explain": "The two bellies come from different pharyngeal arches: the anterior from the 1st (trigeminal) and the posterior from the 2nd (facial)."
+    },
+    {
+     "k": "c",
+     "text": "Which muscle is split by its tendon?",
+     "type": "short",
+     "answer": "Stylohyoid",
+     "accept": [
+      "stylohyoid"
+     ],
+     "explain": "Stylohyoid runs from the styloid process to the hyoid, and its lower end splits around the digastric tendon. It is also supplied by the facial nerve.",
+     "marks": 1
+    }
+   ],
+   "name": "Digastric"
+  },
+  {
+   "id": "TH-walls-01",
+   "system": "walls",
+   "set": "tset-all",
+   "order": 0,
+   "title": "Station 1",
+   "lead": "Imagine cutting through the chest wall between two ribs at the side of the chest, from the skin inwards to the lung.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "List the layers you cut, from outside in, after the skin, fascia and chest-wall muscles",
+     "type": "points",
+     "points": [
+      "External intercostal muscle",
+      "Internal intercostal muscle",
+      "Innermost intercostal muscle",
+      "Endothoracic fascia",
+      "Parietal pleura"
+     ],
+     "need": 5,
+     "marks": 5,
+     "answer": "External intercostal muscle; Internal intercostal muscle; Innermost intercostal muscle; Endothoracic fascia; Parietal pleura",
+     "explain": "The three intercostal muscles are like the three flat muscles of the abdominal wall. The external intercostal is replaced in front by the external intercostal membrane; the internal intercostal is replaced at the back by the internal intercostal membrane."
+    },
+    {
+     "k": "b",
+     "text": "Between which two muscle layers do the intercostal vessels and nerve run?",
+     "type": "short",
+     "answer": "Internal and innermost intercostals",
+     "accept": [
+      "internal and innermost intercostal",
+      "internal and innermost intercostals",
+      "innermost and internal intercostal",
+      "between internal and innermost"
+     ],
+     "explain": "The neurovascular bundle runs in the costal groove on the lower edge of the rib above, between the internal and innermost intercostal muscles, in the order vein, artery, nerve (VAN) from above down.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which way do the fibres of the external intercostal run?",
+     "type": "short",
+     "answer": "Downwards and forwards",
+     "accept": [
+      "downwards and forwards",
+      "down and forward",
+      "downward and forward",
+      "inferomedially",
+      "downwards and medially"
+     ],
+     "explain": "Like hands in your front pockets, the same as external oblique. The internal intercostal fibres run at right angles to them: downwards and backwards.",
+     "marks": 1
+    }
+   ],
+   "name": "Layers of an intercostal space"
+  },
+  {
+   "id": "TH-walls-02",
+   "system": "walls",
+   "set": "tset-all",
+   "order": 1,
+   "title": "Station 2",
+   "lead": "Follow a band of skin round the trunk from the back to the front, as an intercostal nerve does. Think of which spinal segment supplies which level.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which dermatome includes the nipple?",
+     "type": "short",
+     "answer": "T4",
+     "accept": [
+      "t4",
+      "fourth thoracic"
+     ],
+     "explain": "T4 supplies the band at the level of the nipple (in men). T2 is near the sternal angle and T7 near the xiphoid.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which dermatome includes the umbilicus?",
+     "type": "short",
+     "answer": "T10",
+     "accept": [
+      "t10",
+      "tenth thoracic"
+     ],
+     "explain": "T10 supplies the umbilicus; L1 supplies the groin, above the inguinal ligament. Pain from the midgut (e.g. early appendicitis) is felt around the umbilicus because it enters the cord at T10.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which intercostal nerves leave the chest to supply the abdominal wall?",
+     "type": "short",
+     "answer": "T7 to T11 (with the subcostal nerve, T12)",
+     "accept": [
+      "t7 to t11",
+      "t7-t11",
+      "lower five intercostal nerves",
+      "t7 t11",
+      "t7 to t12",
+      "lower intercostal nerves"
+     ],
+     "explain": "The lower intercostal nerves run on between internal oblique and transversus abdominis to supply the muscles and skin of the abdominal wall.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "A child with pneumonia of the lower lobe complains mainly of abdominal pain. Explain why",
+     "type": "points",
+     "points": [
+      "The lower intercostal nerves supply both the costal pleura at the base of the chest and the skin and muscles of the abdominal wall",
+      "So pain from the inflamed pleura is felt in the abdomen"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "The lower intercostal nerves supply both the costal pleura at the base of the chest and the skin and muscles of the abdominal wall; So pain from the inflamed pleura is felt in the abdomen",
+     "explain": "Inflamed lower pleura can even cause guarding of the abdominal muscles and be mistaken for appendicitis."
+    }
+   ],
+   "name": "Intercostal nerves and dermatomes"
+  },
+  {
+   "id": "TH-walls-03",
+   "system": "walls",
+   "set": "tset-all",
+   "order": 2,
+   "title": "Station 3",
+   "lead": "Imagine the inside of the front chest wall. An artery runs straight down behind the costal cartilages, about 1 cm from the edge of the sternum.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name this artery",
+     "type": "short",
+     "answer": "Internal thoracic artery",
+     "accept": [
+      "internal thoracic artery",
+      "internal mammary artery",
+      "internal thoracic",
+      "internal mammary"
+     ],
+     "explain": "It arises from the first part of the subclavian artery and gives anterior intercostal branches to the upper six spaces and perforating branches to the breast and skin.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name its two terminal branches",
+     "type": "points",
+     "points": [
+      "Musculophrenic artery",
+      "Superior epigastric artery"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Musculophrenic artery; Superior epigastric artery",
+     "explain": "They separate at the 6th intercostal space. The superior epigastric enters the rectus sheath and meets the inferior epigastric artery, linking the subclavian to the external iliac."
+    },
+    {
+     "k": "c",
+     "text": "For which operation do heart surgeons use this artery?",
+     "type": "short",
+     "answer": "Coronary artery bypass graft",
+     "accept": [
+      "coronary artery bypass graft",
+      "cabg",
+      "coronary bypass",
+      "bypass graft",
+      "coronary artery bypass"
+     ],
+     "explain": "The left internal thoracic artery is joined to the anterior interventricular (LAD) artery beyond a block. It rarely gets atherosclerosis, so these grafts last.",
+     "marks": 1
+    }
+   ],
+   "name": "Internal thoracic artery"
+  },
+  {
+   "id": "TH-walls-04",
+   "system": "walls",
+   "set": "tset-all",
+   "order": 3,
+   "title": "Station 4",
+   "lead": "Picture the diaphragm as a dome seen from above, with three large openings for the structures passing between chest and abdomen.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the three main openings with their vertebral levels",
+     "type": "points",
+     "points": [
+      "Caval opening (IVC): T8, in the central tendon",
+      "Oesophageal opening: T10, in the right crus",
+      "Aortic hiatus: T12, behind the median arcuate ligament"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Caval opening (IVC): T8, in the central tendon; Oesophageal opening: T10, in the right crus; Aortic hiatus: T12, behind the median arcuate ligament",
+     "explain": "'I 8 10 eggs at 12'. The caval opening is in the tendon, so it is pulled open in deep breathing; the oesophageal opening in muscle is squeezed shut, helping prevent reflux."
+    },
+    {
+     "k": "b",
+     "text": "Name a structure passing with the IVC and one passing with the oesophagus",
+     "type": "points",
+     "points": [
+      "With the IVC: right phrenic nerve",
+      "With the oesophagus: anterior and posterior vagal trunks (and oesophageal branches of the left gastric vessels)"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "With the IVC: right phrenic nerve; With the oesophagus: anterior and posterior vagal trunks (and oesophageal branches of the left gastric vessels)",
+     "explain": "The thoracic duct and azygos vein pass through the aortic hiatus with the aorta."
+    },
+    {
+     "k": "c",
+     "text": "Which nerve is the only motor supply of the diaphragm?",
+     "type": "short",
+     "answer": "Phrenic nerve (C3–C5)",
+     "accept": [
+      "phrenic nerve",
+      "phrenic",
+      "c3 c4 c5",
+      "c3-c5"
+     ],
+     "explain": "'C3, 4, 5 keeps the diaphragm alive.' A high neck injury above C3 stops breathing. The lower intercostal nerves carry only sensation from the edges of the diaphragm.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Blood under the right dome irritates the diaphragm. Where is the pain felt?",
+     "type": "short",
+     "answer": "Tip of the right shoulder",
+     "accept": [
+      "right shoulder tip",
+      "shoulder tip",
+      "right shoulder",
+      "tip of right shoulder",
+      "shoulder"
+     ],
+     "explain": "Pain from the central diaphragm travels in the phrenic nerve (C3–C5) and is felt in the C4 dermatome over the shoulder. Ruptured spleen gives the same at the left shoulder (Kehr's sign).",
+     "marks": 1
+    }
+   ],
+   "name": "Diaphragm: openings and nerves"
+  },
+  {
+   "id": "TH-walls-05",
+   "system": "walls",
+   "set": "tset-all",
+   "order": 4,
+   "title": "Station 5",
+   "lead": "Imagine cutting through the abdominal wall at the flank, from the skin down to the peritoneum.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "List the layers in order from outside in",
+     "type": "points",
+     "points": [
+      "Skin",
+      "Superficial fascia: fatty (Camper's) then membranous (Scarpa's)",
+      "External oblique",
+      "Internal oblique",
+      "Transversus abdominis",
+      "Transversalis fascia",
+      "Extraperitoneal fat",
+      "Parietal peritoneum"
+     ],
+     "need": 6,
+     "marks": 6,
+     "answer": "Skin; Superficial fascia: fatty (Camper's) then membranous (Scarpa's); External oblique; Internal oblique; Transversus abdominis; Transversalis fascia; Extraperitoneal fat; Parietal peritoneum",
+     "explain": "A useful set for any abdominal incision. In the midline there is no muscle: just the linea alba between the skin layers and the transversalis fascia."
+    },
+    {
+     "k": "b",
+     "text": "Which way do the external oblique fibres run?",
+     "type": "short",
+     "answer": "Downwards and medially",
+     "accept": [
+      "downwards and medially",
+      "down and medially",
+      "inferomedially",
+      "downwards and forwards",
+      "downward and medial"
+     ],
+     "explain": "Like hands in your front pockets. Internal oblique runs at right angles to it (upwards and medially) and transversus runs across.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Between which two layers do the main nerves and vessels of the wall run?",
+     "type": "short",
+     "answer": "Internal oblique and transversus abdominis",
+     "accept": [
+      "internal oblique and transversus abdominis",
+      "transversus abdominis and internal oblique",
+      "internal oblique and transversus",
+      "between internal oblique and transversus abdominis"
+     ],
+     "explain": "This is the neurovascular plane, matching the intercostal space. It is the target for a TAP (transversus abdominis plane) block to numb the wall.",
+     "marks": 1
+    }
+   ],
+   "name": "Layers of the anterolateral abdominal wall"
+  },
+  {
+   "id": "TH-walls-06",
+   "system": "walls",
+   "set": "tset-all",
+   "order": 5,
+   "title": "Station 6",
+   "lead": "Picture two cross-sections through rectus abdominis: one above the umbilicus and one well below it, near the pubis.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Above the arcuate line, what forms the back wall of the sheath?",
+     "type": "points",
+     "points": [
+      "The posterior layer of the internal oblique aponeurosis",
+      "The aponeurosis of transversus abdominis"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "The posterior layer of the internal oblique aponeurosis; The aponeurosis of transversus abdominis",
+     "explain": "Above the arcuate line, internal oblique's aponeurosis splits: the front layer joins external oblique in front of rectus, the back layer joins transversus behind it."
+    },
+    {
+     "k": "b",
+     "text": "Below the arcuate line, what lies directly behind rectus abdominis?",
+     "type": "short",
+     "answer": "Transversalis fascia",
+     "accept": [
+      "transversalis fascia"
+     ],
+     "explain": "Below the arcuate line (about midway between umbilicus and pubis), all three aponeuroses pass in front of rectus, so only transversalis fascia lies behind it.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which artery enters the sheath at the arcuate line?",
+     "type": "short",
+     "answer": "Inferior epigastric artery",
+     "accept": [
+      "inferior epigastric artery",
+      "inferior epigastric"
+     ],
+     "explain": "The inferior epigastric artery (from the external iliac) runs up behind rectus and meets the superior epigastric. It is the landmark between direct and indirect inguinal hernias.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "To which wall of the sheath are the tendinous intersections ('six-pack') attached?",
+     "type": "short",
+     "answer": "Front (anterior) wall",
+     "accept": [
+      "anterior wall",
+      "anterior",
+      "front wall",
+      "anterior layer"
+     ],
+     "explain": "The three tendinous intersections are fixed to the anterior wall but not the posterior wall, so the space behind rectus is continuous and vessels can run up it freely.",
+     "marks": 1
+    }
+   ],
+   "name": "Rectus sheath"
+  },
+  {
+   "id": "TH-walls-07",
+   "system": "walls",
+   "set": "tset-all",
+   "order": 6,
+   "title": "Station 7",
+   "lead": "A man falls astride a metal bar and tears his spongy urethra. Urine leaks into the scrotum, penis and lower abdominal wall, but not into the thighs.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which layer of the abdominal wall holds the urine in?",
+     "type": "short",
+     "answer": "Membranous layer of superficial fascia (Scarpa's fascia)",
+     "accept": [
+      "scarpas fascia",
+      "scarpa fascia",
+      "scarpa's fascia",
+      "membranous layer of superficial fascia",
+      "membranous layer",
+      "colles fascia"
+     ],
+     "explain": "Scarpa's fascia continues into the perineum as Colles' fascia (superficial perineal fascia) and around the penis and scrotum, forming a closed space.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Explain why the urine does not spread into the thighs",
+     "type": "points",
+     "points": [
+      "The membranous fascia is fused to the fascia lata of the thigh just below the inguinal ligament"
+     ],
+     "need": 1,
+     "marks": 1,
+     "answer": "The membranous fascia is fused to the fascia lata of the thigh just below the inguinal ligament",
+     "explain": "Behind, Colles' fascia is fused to the edge of the perineal membrane, so urine cannot pass back into the anal region either."
+    },
+    {
+     "k": "c",
+     "text": "In the perineum, this layer continues as which named fascia?",
+     "type": "short",
+     "answer": "Colles' fascia (superficial perineal fascia)",
+     "accept": [
+      "colles fascia",
+      "colles' fascia",
+      "superficial perineal fascia"
+     ],
+     "explain": "Colles' fascia attaches to the ischiopubic rami and the back of the perineal membrane, enclosing the superficial perineal pouch.",
+     "marks": 1
+    }
+   ],
+   "name": "Membranous fascia and leaking urine"
+  },
+  {
+   "id": "TH-walls-08",
+   "system": "walls",
+   "set": "tset-all",
+   "order": 7,
+   "title": "Station 8",
+   "lead": "Imagine the inguinal canal: an oblique passage about 4 cm long running down and medially above the medial half of the inguinal ligament.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name its walls",
+     "type": "points",
+     "points": [
+      "Front: external oblique aponeurosis (reinforced laterally by internal oblique)",
+      "Back: transversalis fascia (reinforced medially by the conjoint tendon)",
+      "Roof: arching fibres of internal oblique and transversus abdominis",
+      "Floor: inguinal ligament (with the lacunar ligament medially)"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Front: external oblique aponeurosis (reinforced laterally by internal oblique); Back: transversalis fascia (reinforced medially by the conjoint tendon); Roof: arching fibres of internal oblique and transversus abdominis; Floor: inguinal ligament (with the lacunar ligament medially)",
+     "explain": "Each wall is strengthened opposite the weak point in the other: the front at the deep ring, the back at the superficial ring."
+    },
+    {
+     "k": "b",
+     "text": "The deep ring is an opening in which layer?",
+     "type": "short",
+     "answer": "Transversalis fascia",
+     "accept": [
+      "transversalis fascia"
+     ],
+     "explain": "The deep ring lies just above the midpoint of the inguinal ligament, lateral to the inferior epigastric vessels. The superficial ring is a split in the external oblique aponeurosis, above the pubic tubercle.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the contents of the canal in a man",
+     "type": "points",
+     "points": [
+      "Spermatic cord",
+      "Ilioinguinal nerve"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Spermatic cord; Ilioinguinal nerve",
+     "explain": "In a woman: the round ligament of the uterus and the ilioinguinal nerve. Catch: the ilioinguinal nerve does not pass through the deep ring; it enters the canal from the side."
+    }
+   ],
+   "name": "Inguinal canal"
+  },
+  {
+   "id": "TH-walls-09",
+   "system": "walls",
+   "set": "tset-all",
+   "order": 8,
+   "title": "Station 9",
+   "lead": "Two men have groin hernias. In one, the sac comes through the deep ring and down the canal. In the other, it pushes straight forward through the back wall of the canal.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which type lies lateral to the inferior epigastric vessels at its neck?",
+     "type": "short",
+     "answer": "Indirect inguinal hernia",
+     "accept": [
+      "indirect",
+      "indirect inguinal hernia",
+      "indirect hernia"
+     ],
+     "explain": "Indirect hernias enter the deep ring, lateral to the inferior epigastric vessels. Direct hernias come through the back wall medial to them.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the boundaries of the triangle through which the other type passes",
+     "type": "points",
+     "points": [
+      "Lateral: inferior epigastric vessels",
+      "Medial: lateral border of rectus abdominis",
+      "Below: inguinal ligament"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Lateral: inferior epigastric vessels; Medial: lateral border of rectus abdominis; Below: inguinal ligament",
+     "explain": "This is the inguinal (Hesselbach's) triangle."
+    },
+    {
+     "k": "c",
+     "text": "Explain why indirect hernias are common in young men and boys",
+     "type": "points",
+     "points": [
+      "The processus vaginalis may stay open after the testis descends",
+      "This leaves a ready-made sac through the deep ring"
+     ],
+     "need": 1,
+     "marks": 1,
+     "answer": "The processus vaginalis may stay open after the testis descends; This leaves a ready-made sac through the deep ring",
+     "explain": "Direct hernias are mostly in older men, from weakness of the back wall."
+    },
+    {
+     "k": "d",
+     "text": "A woman has a lump below and lateral to the pubic tubercle that is hard to push back. What type of hernia is it?",
+     "type": "short",
+     "answer": "Femoral hernia",
+     "accept": [
+      "femoral hernia",
+      "femoral"
+     ],
+     "explain": "A femoral hernia passes through the femoral ring into the femoral canal, below the inguinal ligament, so its neck lies below and lateral to the pubic tubercle. The ring is narrow and stiff, so these strangulate easily. Catch: an inguinal hernia's neck lies above and medial to the tubercle.",
+     "marks": 1
+    }
+   ],
+   "name": "Inguinal and femoral hernias"
+  },
+  {
+   "id": "TH-walls-10",
+   "system": "walls",
+   "set": "tset-all",
+   "order": 9,
+   "title": "Station 10",
+   "lead": "Picture the posterior abdominal wall after all the organs have been removed, with the lumbar vertebrae in the midline.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name three muscles forming this wall",
+     "type": "points",
+     "points": [
+      "Psoas major",
+      "Quadratus lumborum",
+      "Iliacus",
+      "Transversus abdominis (laterally)",
+      "Crura of the diaphragm (above)"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Psoas major; Quadratus lumborum; Iliacus; Transversus abdominis (laterally); Crura of the diaphragm (above)",
+     "explain": "Psoas major lies beside the vertebral bodies; quadratus lumborum lies lateral to it, from the 12th rib to the iliac crest; iliacus fills the iliac fossa."
+    },
+    {
+     "k": "b",
+     "text": "An abscess from tuberculosis of the lumbar spine tracks down inside the sheath of psoas. Where may it appear?",
+     "type": "short",
+     "answer": "In the upper thigh (femoral triangle), below the inguinal ligament",
+     "accept": [
+      "upper thigh",
+      "groin",
+      "femoral triangle",
+      "thigh",
+      "below inguinal ligament"
+     ],
+     "explain": "The psoas sheath runs down with the muscle under the inguinal ligament to the lesser trochanter, so a psoas abscess can appear as a lump in the groin or upper thigh.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which nerve comes out at the medial border of psoas?",
+     "type": "short",
+     "answer": "Obturator nerve",
+     "accept": [
+      "obturator nerve",
+      "obturator"
+     ],
+     "explain": "The obturator nerve (and the lumbosacral trunk) appear at the medial border. The femoral, lateral femoral cutaneous, ilioinguinal and iliohypogastric appear at the lateral border, and the genitofemoral pierces the front of the muscle.",
+     "marks": 1
+    }
+   ],
+   "name": "Posterior abdominal wall"
+  },
+  {
+   "id": "TH-abd-01",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 0,
+   "title": "Station 1",
+   "lead": "Imagine opening the front of the abdomen. A fatty apron hangs down from the stomach over the coils of intestine. Lifting the liver shows a thinner sheet running from the liver to the stomach.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the fatty apron",
+     "type": "short",
+     "answer": "Greater omentum",
+     "accept": [
+      "greater omentum"
+     ],
+     "explain": "The greater omentum hangs from the greater curvature of the stomach, folds back on itself, and is attached to the transverse colon. It is four layers of peritoneum, usually fused.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Explain why it is called the 'policeman of the abdomen'",
+     "type": "points",
+     "points": [
+      "It moves to an inflamed organ and wraps around it, walling off infection",
+      "It contains immune cells (milky spots) that fight infection"
+     ],
+     "need": 1,
+     "marks": 1,
+     "answer": "It moves to an inflamed organ and wraps around it, walling off infection; It contains immune cells (milky spots) that fight infection",
+     "explain": "This is why an inflamed appendix is often found wrapped in omentum."
+    },
+    {
+     "k": "c",
+     "text": "The thinner sheet runs from the liver to which parts of the gut?",
+     "type": "short",
+     "answer": "Lesser curvature of the stomach and first part of the duodenum",
+     "accept": [
+      "lesser curvature of stomach and first part of duodenum",
+      "stomach and duodenum",
+      "lesser curvature of stomach",
+      "lesser curvature"
+     ],
+     "explain": "The lesser omentum has two parts: hepatogastric (to the stomach) and hepatoduodenal (to the duodenum). The left and right gastric vessels run between its layers along the lesser curvature.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the three structures in its free right edge",
+     "type": "points",
+     "points": [
+      "Portal vein (behind)",
+      "Hepatic artery proper (in front, on the left)",
+      "Common bile duct (in front, on the right)"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Portal vein (behind); Hepatic artery proper (in front, on the left); Common bile duct (in front, on the right)",
+     "explain": "These form the portal triad in the hepatoduodenal ligament. Remember 'DAVe' from right to left at the front: Duct, Artery, with the Vein behind."
+    }
+   ],
+   "name": "Greater and lesser omentum"
+  },
+  {
+   "id": "TH-abd-02",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 1,
+   "title": "Station 2",
+   "lead": "Slip your index finger behind the free right edge of the lesser omentum. It passes through an opening into a space behind the stomach.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the opening",
+     "type": "short",
+     "answer": "Omental (epiploic) foramen, of Winslow",
+     "accept": [
+      "omental foramen",
+      "epiploic foramen",
+      "foramen of winslow",
+      "winslow"
+     ],
+     "explain": "It is the only natural link between the greater and lesser sacs.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name its boundaries",
+     "type": "points",
+     "points": [
+      "Front: free edge of the lesser omentum, with the portal triad",
+      "Back: inferior vena cava",
+      "Above: caudate process of the liver",
+      "Below: first part of the duodenum"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Front: free edge of the lesser omentum, with the portal triad; Back: inferior vena cava; Above: caudate process of the liver; Below: first part of the duodenum",
+     "explain": "So the portal vein (in front) and the IVC (behind) are separated only by this opening."
+    },
+    {
+     "k": "c",
+     "text": "During liver surgery, the surgeon pinches this free edge between finger and thumb to stop bleeding. Which vessels are being pressed shut?",
+     "type": "short",
+     "answer": "Hepatic artery and portal vein",
+     "accept": [
+      "hepatic artery and portal vein",
+      "portal vein and hepatic artery",
+      "hepatic artery proper and portal vein",
+      "portal triad"
+     ],
+     "explain": "This is the Pringle manoeuvre. It stops inflow to the liver. If bleeding continues, it is coming from the hepatic veins or IVC instead.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Into which space does it lead?",
+     "type": "short",
+     "answer": "Lesser sac (omental bursa)",
+     "accept": [
+      "lesser sac",
+      "omental bursa"
+     ],
+     "explain": "The lesser sac lies behind the stomach and lesser omentum.",
+     "marks": 1
+    }
+   ],
+   "name": "Omental (epiploic) foramen"
+  },
+  {
+   "id": "TH-abd-03",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 2,
+   "title": "Station 3",
+   "lead": "Imagine the closed space behind the stomach, and the organs lying behind it on which the stomach rests.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name three structures in the 'stomach bed'",
+     "type": "points",
+     "points": [
+      "Pancreas",
+      "Left kidney and suprarenal gland",
+      "Spleen and splenic artery",
+      "Transverse mesocolon",
+      "Left crus and dome of the diaphragm"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Pancreas; Left kidney and suprarenal gland; Spleen and splenic artery; Transverse mesocolon; Left crus and dome of the diaphragm",
+     "explain": "These lie behind the lesser sac. A gastric ulcer on the back wall can erode into them."
+    },
+    {
+     "k": "b",
+     "text": "An ulcer on the back wall of the stomach perforates. Where does the stomach contents first collect?",
+     "type": "short",
+     "answer": "Lesser sac",
+     "accept": [
+      "lesser sac",
+      "omental bursa"
+     ],
+     "explain": "It collects in the lesser sac and may then pass out into the greater sac through the omental foramen. A pancreatic pseudocyst collects here too.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "An ulcer in the back wall of the first part of the duodenum bleeds heavily. Which artery is eroded?",
+     "type": "short",
+     "answer": "Gastroduodenal artery",
+     "accept": [
+      "gastroduodenal artery",
+      "gastroduodenal"
+     ],
+     "explain": "The gastroduodenal artery (from the common hepatic) runs down behind the first part of the duodenum. Catch: an ulcer on the back wall of the stomach is more likely to erode the splenic artery.",
+     "marks": 1
+    }
+   ],
+   "name": "Lesser sac and stomach bed"
+  },
+  {
+   "id": "TH-abd-04",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 3,
+   "title": "Station 4",
+   "lead": "Picture the J-shaped stomach from the front, from where the oesophagus enters to where it joins the duodenum.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name its parts",
+     "type": "points",
+     "points": [
+      "Cardia",
+      "Fundus",
+      "Body",
+      "Pyloric antrum",
+      "Pyloric canal and pylorus"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Cardia; Fundus; Body; Pyloric antrum; Pyloric canal and pylorus",
+     "explain": "The fundus lies above the level of the cardiac opening. The pylorus is the thick sphincter at the end, at about L1 (transpyloric plane)."
+    },
+    {
+     "k": "b",
+     "text": "Name the arteries along the lesser curvature and where each comes from",
+     "type": "points",
+     "points": [
+      "Left gastric artery: from the coeliac trunk",
+      "Right gastric artery: usually from the hepatic artery proper"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Left gastric artery: from the coeliac trunk; Right gastric artery: usually from the hepatic artery proper",
+     "explain": "Along the greater curvature: the right gastro-omental (from the gastroduodenal) and left gastro-omental (from the splenic). The fundus gets the short gastric arteries from the splenic."
+    },
+    {
+     "k": "c",
+     "text": "Which part lies under the left dome of the diaphragm and shows a gas bubble on an upright X-ray?",
+     "type": "short",
+     "answer": "Fundus",
+     "accept": [
+      "fundus"
+     ],
+     "explain": "Gas rises into the fundus, the highest part, when the patient stands.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which nerve stimulates acid secretion?",
+     "type": "short",
+     "answer": "Vagus nerve",
+     "accept": [
+      "vagus",
+      "vagus nerve",
+      "vagal trunks",
+      "cn x"
+     ],
+     "explain": "The vagus (anterior and posterior trunks) drives acid and gastrin release. Cutting it (vagotomy) was once used to treat ulcers. The pain fibres travel with the sympathetic nerves (T6–T9) to the epigastrium.",
+     "marks": 1
+    }
+   ],
+   "name": "Stomach"
+  },
+  {
+   "id": "TH-abd-05",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 4,
+   "title": "Station 5",
+   "lead": "Trace the C-shaped duodenum as it curves around the head of the pancreas, from the pylorus to where it joins the jejunum.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name its four parts with their vertebral levels",
+     "type": "points",
+     "points": [
+      "1st (superior): L1",
+      "2nd (descending): L1 to L3",
+      "3rd (horizontal): L3",
+      "4th (ascending): up to L2"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "1st (superior): L1; 2nd (descending): L1 to L3; 3rd (horizontal): L3; 4th (ascending): up to L2",
+     "explain": "It is about 25 cm long. Most of it is retroperitoneal."
+    },
+    {
+     "k": "b",
+     "text": "In which part do the bile duct and main pancreatic duct open?",
+     "type": "short",
+     "answer": "2nd (descending) part",
+     "accept": [
+      "2nd part",
+      "second part",
+      "descending part",
+      "2nd",
+      "second"
+     ],
+     "explain": "They join in the hepatopancreatic ampulla (of Vater), which opens on the major duodenal papilla on the back-medial wall of the 2nd part, controlled by the sphincter of Oddi.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which part is the usual site of a duodenal ulcer?",
+     "type": "short",
+     "answer": "First part (duodenal cap)",
+     "accept": [
+      "first part",
+      "1st part",
+      "duodenal cap",
+      "cap",
+      "superior part",
+      "1st"
+     ],
+     "explain": "The first 2–3 cm of the 1st part (the cap) are movable and intraperitoneal, and receive the acid straight from the stomach.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which vessels cross in front of the 3rd part?",
+     "type": "short",
+     "answer": "Superior mesenteric artery and vein",
+     "accept": [
+      "superior mesenteric artery and vein",
+      "superior mesenteric vessels",
+      "sma and smv",
+      "superior mesenteric artery"
+     ],
+     "explain": "The 3rd part lies between the SMA in front and the aorta behind. If the angle between them is narrow (e.g. after great weight loss), the duodenum can be squeezed (SMA syndrome).",
+     "marks": 1
+    }
+   ],
+   "name": "Duodenum"
+  },
+  {
+   "id": "TH-abd-06",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 5,
+   "title": "Station 6",
+   "lead": "At an operation you hold two loops of small bowel: one taken from the upper left of the abdomen, the other from the lower right.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "State three features that tell you the first loop is jejunum",
+     "type": "points",
+     "points": [
+      "Thicker wall and wider lumen",
+      "Taller, more crowded circular folds (plicae circulares)",
+      "Long vasa recta with few arcades",
+      "Less fat in its mesentery, so 'windows' are seen",
+      "Redder colour (richer blood supply)"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Thicker wall and wider lumen; Taller, more crowded circular folds (plicae circulares); Long vasa recta with few arcades; Less fat in its mesentery, so 'windows' are seen; Redder colour (richer blood supply)",
+     "explain": "The ileum has the opposite: thinner wall, fewer folds, many arcades with short vasa recta, and fatty mesentery."
+    },
+    {
+     "k": "b",
+     "text": "Name the large lymphoid patches found mainly in the ileum",
+     "type": "short",
+     "answer": "Peyer's patches",
+     "accept": [
+      "peyers patches",
+      "peyer patches",
+      "peyer's patches",
+      "aggregated lymphoid follicles"
+     ],
+     "explain": "Peyer's patches lie on the side opposite the mesentery. In typhoid fever they can ulcerate and perforate.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "In about 2% of people a blind pouch arises from the ileum about 60 cm from the ileocaecal junction. Name it",
+     "type": "short",
+     "answer": "Meckel's diverticulum",
+     "accept": [
+      "meckels diverticulum",
+      "meckel diverticulum",
+      "meckel's diverticulum"
+     ],
+     "explain": "It is a remnant of the vitellointestinal (yolk) duct, on the side opposite the mesentery. It may contain stomach or pancreatic tissue and bleed. 'Rule of 2s': 2% of people, 2 feet from the ileocaecal valve, about 2 inches long.",
+     "marks": 1
+    }
+   ],
+   "name": "Jejunum or ileum?"
+  },
+  {
+   "id": "TH-abd-07",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 6,
+   "title": "Station 7",
+   "lead": "At an operation you must tell large bowel from small bowel at a glance.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "State three features of the large bowel",
+     "type": "points",
+     "points": [
+      "Taeniae coli (three bands of longitudinal muscle)",
+      "Haustra (sacculations)",
+      "Omental appendices (fat tags)",
+      "Wider calibre"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Taeniae coli (three bands of longitudinal muscle); Haustra (sacculations); Omental appendices (fat tags); Wider calibre",
+     "explain": "The taeniae are shorter than the bowel wall, which bunches it up into haustra. The rectum and appendix have no taeniae."
+    },
+    {
+     "k": "b",
+     "text": "Where do the three taeniae meet?",
+     "type": "short",
+     "answer": "At the base of the appendix",
+     "accept": [
+      "base of appendix",
+      "base of the appendix",
+      "appendix"
+     ],
+     "explain": "Following the taeniae on the caecum leads the surgeon to the base of the appendix, wherever its tip lies.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which parts of the colon are retroperitoneal?",
+     "type": "short",
+     "answer": "Ascending and descending colon",
+     "accept": [
+      "ascending and descending colon",
+      "ascending and descending",
+      "descending and ascending colon"
+     ],
+     "explain": "The transverse and sigmoid colon have mesenteries (mesocolon) and can move. The caecum is mostly covered by peritoneum but has no proper mesentery.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the arterial channel running along the inner margin of the colon",
+     "type": "short",
+     "answer": "Marginal artery (of Drummond)",
+     "accept": [
+      "marginal artery",
+      "marginal artery of drummond",
+      "artery of drummond",
+      "drummond"
+     ],
+     "explain": "It is formed by branches of the colic arteries of the SMA and IMA joining up, so one part of the colon can be fed from another.",
+     "marks": 1
+    }
+   ],
+   "name": "Large bowel"
+  },
+  {
+   "id": "TH-abd-08",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 7,
+   "title": "Station 8",
+   "lead": "A 19-year-old man has pain that started around his navel and, hours later, moved to the right iliac fossa.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the surface marking of the base of the appendix",
+     "type": "short",
+     "answer": "McBurney's point",
+     "accept": [
+      "mcburneys point",
+      "mcburney point",
+      "mcburney's point"
+     ],
+     "explain": "One-third of the way from the right anterior superior iliac spine to the umbilicus.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Explain why the pain first starts around the navel",
+     "type": "points",
+     "points": [
+      "The appendix is part of the midgut, whose visceral pain fibres enter the cord at T10",
+      "So early pain is felt vaguely in the T10 dermatome, around the umbilicus"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "The appendix is part of the midgut, whose visceral pain fibres enter the cord at T10; So early pain is felt vaguely in the T10 dermatome, around the umbilicus",
+     "explain": "When the inflamed appendix touches the parietal peritoneum (supplied by somatic nerves of the wall), the pain becomes sharp and fixed in the right iliac fossa."
+    },
+    {
+     "k": "c",
+     "text": "What is its commonest position?",
+     "type": "short",
+     "answer": "Retrocaecal",
+     "accept": [
+      "retrocaecal",
+      "retrocecal",
+      "behind the caecum"
+     ],
+     "explain": "About two-thirds lie behind the caecum. Next most common is pelvic, which can irritate the bladder or rectum.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which artery supplies it, and why does a blocked one cause gangrene?",
+     "type": "short",
+     "answer": "Appendicular artery (from the ileocolic), an end artery",
+     "accept": [
+      "appendicular artery",
+      "appendicular",
+      "appendicular artery end artery"
+     ],
+     "explain": "The appendicular artery is an end artery running in the mesoappendix, with no other supply, so blockage by swelling or a clot leads to gangrene and perforation.",
+     "marks": 1
+    }
+   ],
+   "name": "Appendicitis"
+  },
+  {
+   "id": "TH-abd-09",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 8,
+   "title": "Station 9",
+   "lead": "Picture the liver from below and behind (its visceral surface). The fissures and fossae on it form a letter H.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the four anatomical lobes",
+     "type": "points",
+     "points": [
+      "Right lobe",
+      "Left lobe",
+      "Quadrate lobe",
+      "Caudate lobe"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Right lobe; Left lobe; Quadrate lobe; Caudate lobe",
+     "explain": "Anatomically, the falciform ligament and fissures divide right from left. The quadrate and caudate lobes lie between the arms of the H."
+    },
+    {
+     "k": "b",
+     "text": "Which lobe lies between the gallbladder and the fissure for the ligamentum teres?",
+     "type": "short",
+     "answer": "Quadrate lobe",
+     "accept": [
+      "quadrate lobe",
+      "quadrate"
+     ],
+     "explain": "The quadrate lobe lies in front of the porta hepatis; the caudate lobe lies behind it, between the IVC and the fissure for the ligamentum venosum.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the fetal vessels whose remnants lie in the left limb of the H",
+     "type": "points",
+     "points": [
+      "Ligamentum teres: left umbilical vein",
+      "Ligamentum venosum: ductus venosus"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Ligamentum teres: left umbilical vein; Ligamentum venosum: ductus venosus",
+     "explain": "The ligamentum teres runs in the free edge of the falciform ligament to the umbilicus. In portal hypertension, small veins alongside it open up (caput medusae)."
+    },
+    {
+     "k": "d",
+     "text": "The bare area of the liver touches which structure directly, with no peritoneum between?",
+     "type": "short",
+     "answer": "Diaphragm",
+     "accept": [
+      "diaphragm"
+     ],
+     "explain": "The bare area lies between the layers of the coronary ligament, in direct contact with the diaphragm (and the IVC in its groove). Infection can spread from here to the chest.",
+     "marks": 1
+    }
+   ],
+   "name": "Liver: lobes and ligaments"
+  },
+  {
+   "id": "TH-abd-10",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 9,
+   "title": "Station 10",
+   "lead": "Imagine the porta hepatis, the 'doorway' on the visceral surface where structures enter and leave the liver.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name three structures at the porta hepatis",
+     "type": "points",
+     "points": [
+      "Portal vein",
+      "Right and left branches of the hepatic artery",
+      "Right and left hepatic ducts",
+      "Lymph vessels and nerves"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Portal vein; Right and left branches of the hepatic artery; Right and left hepatic ducts; Lymph vessels and nerves",
+     "explain": "Catch: the hepatic veins do NOT pass through the porta; they leave from the back of the liver straight into the IVC."
+    },
+    {
+     "k": "b",
+     "text": "About what share of the liver's blood comes from the portal vein?",
+     "type": "short",
+     "answer": "About 75%",
+     "accept": [
+      "75%",
+      "75",
+      "three quarters",
+      "about 75%",
+      "70-80%",
+      "75 percent"
+     ],
+     "explain": "About 75% of the blood comes from the portal vein and 25% from the hepatic artery. But the artery supplies about half the oxygen.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the line dividing the functional right and left liver",
+     "type": "short",
+     "answer": "Cantlie's line",
+     "accept": [
+      "cantlies line",
+      "cantlie line",
+      "cantlie's line"
+     ],
+     "explain": "Cantlie's line runs from the gallbladder fossa to the IVC. It follows the middle hepatic vein, not the falciform ligament, so the functional left liver is smaller than the anatomical one suggests.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "How many functional (Couinaud) segments does the liver have?",
+     "type": "short",
+     "answer": "Eight",
+     "accept": [
+      "eight",
+      "8"
+     ],
+     "explain": "Each segment has its own branch of portal vein, hepatic artery and bile duct, so a surgeon can remove one segment alone. The caudate lobe is segment I.",
+     "marks": 1
+    }
+   ],
+   "name": "Liver: blood supply and segments"
+  },
+  {
+   "id": "TH-abd-11",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 10,
+   "title": "Station 11",
+   "lead": "A man with cirrhosis vomits blood. He has a swollen abdomen and swollen veins spreading out from his navel.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which two veins join to form the portal vein, and behind what?",
+     "type": "short",
+     "answer": "Superior mesenteric and splenic veins, behind the neck of the pancreas",
+     "accept": [
+      "superior mesenteric and splenic veins",
+      "splenic and superior mesenteric veins",
+      "superior mesenteric vein and splenic vein",
+      "smv and splenic vein"
+     ],
+     "explain": "The portal vein forms behind the neck of the pancreas at about L1/L2 and runs up in the free edge of the lesser omentum.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name three sites where portal and systemic veins meet",
+     "type": "points",
+     "points": [
+      "Lower oesophagus: left gastric to oesophageal (azygos) veins",
+      "Umbilicus: paraumbilical to superficial epigastric veins",
+      "Anal canal: superior rectal to middle and inferior rectal veins",
+      "Bare area of liver and retroperitoneum: colic and splenic veins to lumbar and renal veins"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Lower oesophagus: left gastric to oesophageal (azygos) veins; Umbilicus: paraumbilical to superficial epigastric veins; Anal canal: superior rectal to middle and inferior rectal veins; Bare area of liver and retroperitoneum: colic and splenic veins to lumbar and renal veins",
+     "explain": "When portal pressure is high, blood is pushed through these links, and the veins dilate."
+    },
+    {
+     "k": "c",
+     "text": "Which of these is the cause of his vomiting blood?",
+     "type": "short",
+     "answer": "Oesophageal varices",
+     "accept": [
+      "oesophageal varices",
+      "esophageal varices",
+      "varices"
+     ],
+     "explain": "Dilated veins in the lower oesophagus (varices) can burst and bleed massively.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the sign of swollen veins around the navel",
+     "type": "short",
+     "answer": "Caput medusae",
+     "accept": [
+      "caput medusae"
+     ],
+     "explain": "The paraumbilical veins along the ligamentum teres join the superficial veins of the abdominal wall, which swell out from the umbilicus.",
+     "marks": 1
+    }
+   ],
+   "name": "Portal hypertension"
+  },
+  {
+   "id": "TH-abd-12",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 11,
+   "title": "Station 12",
+   "lead": "A 40-year-old woman has pain under her right ribs after fatty meals. A surgeon plans to remove her gallbladder.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the surface marking of the fundus of the gallbladder",
+     "type": "short",
+     "answer": "Tip of the right 9th costal cartilage",
+     "accept": [
+      "tip of right 9th costal cartilage",
+      "right 9th costal cartilage",
+      "9th costal cartilage",
+      "ninth costal cartilage"
+     ],
+     "explain": "Where the lateral edge of rectus (linea semilunaris) meets the right costal margin. Pressing here while the patient breathes in, causing pain that stops the breath, is Murphy's sign.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the boundaries of the triangle the surgeon dissects to find the cystic artery",
+     "type": "points",
+     "points": [
+      "Cystic duct",
+      "Common hepatic duct",
+      "Inferior surface of the liver"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Cystic duct; Common hepatic duct; Inferior surface of the liver",
+     "explain": "This is the cystohepatic triangle (Calot's triangle)."
+    },
+    {
+     "k": "c",
+     "text": "From which artery does the cystic artery usually arise?",
+     "type": "short",
+     "answer": "Right hepatic artery",
+     "accept": [
+      "right hepatic artery",
+      "right hepatic"
+     ],
+     "explain": "The cystic artery usually comes from the right hepatic artery inside the triangle, but it varies a lot, which is why the triangle is dissected carefully before anything is cut.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the pouch at the neck of the gallbladder where stones often lodge",
+     "type": "short",
+     "answer": "Hartmann's pouch",
+     "accept": [
+      "hartmanns pouch",
+      "hartmann pouch",
+      "hartmann's pouch"
+     ],
+     "explain": "A stone stuck here blocks the cystic duct, causing biliary colic or cholecystitis.",
+     "marks": 1
+    }
+   ],
+   "name": "Gallbladder and bile ducts"
+  },
+  {
+   "id": "TH-abd-13",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 12,
+   "title": "Station 13",
+   "lead": "Picture the pancreas lying across the posterior abdominal wall behind the stomach, its head in the curve of the duodenum and its tail reaching towards the spleen.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name its parts",
+     "type": "points",
+     "points": [
+      "Head",
+      "Uncinate process",
+      "Neck",
+      "Body",
+      "Tail"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Head; Uncinate process; Neck; Body; Tail",
+     "explain": "It is retroperitoneal except for the tail, which runs in the splenorenal ligament to the hilum of the spleen."
+    },
+    {
+     "k": "b",
+     "text": "Which vessels pass between the uncinate process and the neck?",
+     "type": "short",
+     "answer": "Superior mesenteric artery and vein",
+     "accept": [
+      "superior mesenteric vessels",
+      "superior mesenteric artery and vein",
+      "sma and smv",
+      "superior mesenteric vein and artery"
+     ],
+     "explain": "The uncinate process hooks behind the SMV and SMA; the neck lies in front of them, with the portal vein forming behind it.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "A man has painless, worsening jaundice from cancer of the head of the pancreas. Explain why",
+     "type": "points",
+     "points": [
+      "The lower part of the common bile duct runs through (or behind) the head of the pancreas",
+      "The tumour squeezes it shut, so bile backs up into the blood"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "The lower part of the common bile duct runs through (or behind) the head of the pancreas; The tumour squeezes it shut, so bile backs up into the blood",
+     "explain": "The gallbladder may become large and easily felt (Courvoisier's law), unlike in stone disease, where it is scarred and shrunken."
+    },
+    {
+     "k": "d",
+     "text": "Which part is at risk when the spleen is removed?",
+     "type": "short",
+     "answer": "Tail",
+     "accept": [
+      "tail",
+      "tail of pancreas"
+     ],
+     "explain": "The tail lies in the splenorenal ligament with the splenic vessels, close to the hilum of the spleen, so it can be injured when they are tied.",
+     "marks": 1
+    }
+   ],
+   "name": "Pancreas"
+  },
+  {
+   "id": "TH-abd-14",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 13,
+   "title": "Station 14",
+   "lead": "Picture the spleen tucked under the left ribs at the back, against the diaphragm, behind the stomach.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Against which ribs does it lie?",
+     "type": "short",
+     "answer": "9th to 11th ribs",
+     "accept": [
+      "9th to 11th",
+      "9th 10th 11th",
+      "9th to 11th ribs",
+      "ribs 9 to 11",
+      "9-11",
+      "9 to 11"
+     ],
+     "explain": "Its long axis runs along the 10th rib. 'Odd numbers': 1 × 3 × 5 inches, weighs about 7 oz, lies under ribs 9 to 11.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Explain why a normal spleen cannot be felt",
+     "type": "points",
+     "points": [
+      "It lies under the ribs, high in the left upper abdomen",
+      "It must enlarge about 3 times before its edge reaches below the costal margin"
+     ],
+     "need": 1,
+     "marks": 1,
+     "answer": "It lies under the ribs, high in the left upper abdomen; It must enlarge about 3 times before its edge reaches below the costal margin",
+     "explain": "An enlarged spleen grows down and towards the right iliac fossa. Its notched front edge helps tell it from a kidney."
+    },
+    {
+     "k": "c",
+     "text": "Name the two peritoneal ligaments attached to its hilum, and what each carries",
+     "type": "points",
+     "points": [
+      "Gastrosplenic: short gastric and left gastro-omental vessels",
+      "Splenorenal: splenic vessels and tail of the pancreas"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Gastrosplenic: short gastric and left gastro-omental vessels; Splenorenal: splenic vessels and tail of the pancreas",
+     "explain": "These ligaments are the boundaries of the left side of the lesser sac."
+    },
+    {
+     "k": "d",
+     "text": "Its artery comes from which trunk?",
+     "type": "short",
+     "answer": "Coeliac trunk",
+     "accept": [
+      "coeliac trunk",
+      "celiac trunk",
+      "coeliac",
+      "celiac"
+     ],
+     "explain": "The splenic artery is the largest branch of the coeliac trunk. It runs a wavy course along the top of the pancreas, giving short gastric, pancreatic and left gastro-omental branches.",
+     "marks": 1
+    }
+   ],
+   "name": "Spleen"
+  },
+  {
+   "id": "TH-abd-15",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 14,
+   "title": "Station 15",
+   "lead": "A patient is in bed on his back after a perforated appendix. Over the next week pus spreads up the right side of his abdomen.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the gutter that leads from the right iliac fossa up the right side",
+     "type": "short",
+     "answer": "Right paracolic gutter",
+     "accept": [
+      "right paracolic gutter",
+      "paracolic gutter",
+      "right paracolic"
+     ],
+     "explain": "The right paracolic gutter, lateral to the ascending colon, opens freely upward. On the left, the phrenicocolic ligament partly blocks the gutter at the spleen.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Where does it collect in the upper abdomen, the lowest point when lying on the back?",
+     "type": "short",
+     "answer": "Hepatorenal pouch (Morison's pouch)",
+     "accept": [
+      "hepatorenal pouch",
+      "morisons pouch",
+      "morison pouch",
+      "hepatorenal recess",
+      "morison's pouch"
+     ],
+     "explain": "The hepatorenal pouch lies between the liver and the right kidney. It is the lowest part of the upper abdomen in a patient lying supine, and the first place free fluid shows on a scan.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "In a woman who is standing, where is the lowest part of the peritoneal cavity?",
+     "type": "short",
+     "answer": "Rectouterine pouch (of Douglas)",
+     "accept": [
+      "rectouterine pouch",
+      "pouch of douglas",
+      "douglas",
+      "rectouterine"
+     ],
+     "explain": "In a man it is the rectovesical pouch. Pus or blood here can be felt on vaginal or rectal examination.",
+     "marks": 1
+    }
+   ],
+   "name": "Peritoneal spaces and spread of pus"
+  },
+  {
+   "id": "TH-abd-16",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 15,
+   "title": "Station 16",
+   "lead": "Follow the superior and inferior mesenteric arteries out to the bowel they supply.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name four branches of the superior mesenteric artery",
+     "type": "points",
+     "points": [
+      "Inferior pancreaticoduodenal",
+      "Jejunal and ileal arteries",
+      "Ileocolic",
+      "Right colic",
+      "Middle colic"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Inferior pancreaticoduodenal; Jejunal and ileal arteries; Ileocolic; Right colic; Middle colic",
+     "explain": "The SMA supplies the midgut: from the 2nd part of the duodenum to two-thirds of the way along the transverse colon."
+    },
+    {
+     "k": "b",
+     "text": "Name the branches of the inferior mesenteric artery",
+     "type": "points",
+     "points": [
+      "Left colic",
+      "Sigmoid arteries",
+      "Superior rectal"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Left colic; Sigmoid arteries; Superior rectal",
+     "explain": "The IMA supplies the hindgut: the last third of the transverse colon to the upper anal canal. The superior rectal is its continuation."
+    },
+    {
+     "k": "c",
+     "text": "Where along the colon is the 'watershed' area at most risk when blood flow is low?",
+     "type": "short",
+     "answer": "Splenic flexure",
+     "accept": [
+      "splenic flexure",
+      "left colic flexure",
+      "griffiths point"
+     ],
+     "explain": "The splenic flexure lies at the meeting point of the SMA (middle colic) and IMA (left colic) territories, where the marginal artery may be weak (Griffiths' point).",
+     "marks": 1
+    }
+   ],
+   "name": "Mesenteric arteries"
+  },
+  {
+   "id": "TH-osteo-01",
+   "system": "osteo",
+   "set": "tset-all",
+   "order": 0,
+   "title": "Station 1",
+   "lead": "Imagine the femur of a 10-year-old sawn in half lengthwise, showing a long shaft, two wide ends, and a thin line of cartilage near each end.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the parts",
+     "type": "points",
+     "points": [
+      "Diaphysis (shaft)",
+      "Epiphysis (end)",
+      "Metaphysis (flared part of the shaft next to the plate)",
+      "Epiphyseal (growth) plate"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Diaphysis (shaft); Epiphysis (end); Metaphysis (flared part of the shaft next to the plate); Epiphyseal (growth) plate",
+     "explain": "The epiphyseal plate is the line of cartilage. When growth stops it turns to bone, leaving an epiphyseal line."
+    },
+    {
+     "k": "b",
+     "text": "Which part makes the bone grow in length?",
+     "type": "short",
+     "answer": "Epiphyseal (growth) plate",
+     "accept": [
+      "epiphyseal plate",
+      "growth plate",
+      "epiphyseal growth plate",
+      "physis",
+      "epiphyseal cartilage"
+     ],
+     "explain": "Cartilage cells multiply on the epiphysis side of the plate and are replaced by bone on the metaphysis side. A fracture through the plate in a child can stunt growth.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which part is the commonest site of bone infection (osteomyelitis) in children?",
+     "type": "short",
+     "answer": "Metaphysis",
+     "accept": [
+      "metaphysis"
+     ],
+     "explain": "The metaphysis has many hairpin loops of blood vessels where blood flows slowly, so bacteria in the blood settle there easily.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the artery that enters the shaft through a hole leading to the marrow",
+     "type": "short",
+     "answer": "Nutrient artery",
+     "accept": [
+      "nutrient artery",
+      "nutrient"
+     ],
+     "explain": "The nutrient foramen points away from the end that grows more ('to the elbow I go, from the knee I flee'), so in the arm it points towards the elbow and in the leg away from the knee.",
+     "marks": 1
+    }
+   ],
+   "name": "Parts of a growing long bone"
+  },
+  {
+   "id": "TH-osteo-02",
+   "system": "osteo",
+   "set": "tset-all",
+   "order": 1,
+   "title": "Station 2",
+   "lead": "On a tray you have a femur, a carpal bone, a parietal bone, a vertebra and a patella.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Classify each by shape",
+     "type": "points",
+     "points": [
+      "Femur: long bone",
+      "Carpal: short bone",
+      "Parietal: flat bone",
+      "Vertebra: irregular bone",
+      "Patella: sesamoid bone"
+     ],
+     "need": 5,
+     "marks": 5,
+     "answer": "Femur: long bone; Carpal: short bone; Parietal: flat bone; Vertebra: irregular bone; Patella: sesamoid bone",
+     "explain": "A long bone has a shaft and two ends. Short bones are cube-shaped. Flat bones are two plates of compact bone with spongy bone (diploë) between. Sesamoid bones develop in tendons."
+    },
+    {
+     "k": "b",
+     "text": "What type of bone, such as the maxilla, contains air spaces?",
+     "type": "short",
+     "answer": "Pneumatic bone",
+     "accept": [
+      "pneumatic",
+      "pneumatic bone",
+      "pneumatised bone"
+     ],
+     "explain": "Pneumatic bones (maxilla, frontal, sphenoid, ethmoid, mastoid part of the temporal) contain air-filled sinuses, which lighten the skull and give resonance to the voice.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which long bone lies horizontally and has no medullary (marrow) cavity?",
+     "type": "short",
+     "answer": "Clavicle",
+     "accept": [
+      "clavicle",
+      "collar bone",
+      "collarbone"
+     ],
+     "explain": "The clavicle is an unusual long bone: it lies horizontally, has no medullary cavity, and is formed mostly in membrane.",
+     "marks": 1
+    }
+   ],
+   "name": "Classifying bones by shape"
+  },
+  {
+   "id": "TH-osteo-03",
+   "system": "osteo",
+   "set": "tset-all",
+   "order": 2,
+   "title": "Station 3",
+   "lead": "Think about how bones are formed before birth and during growth.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the two ways bone forms, with an example of each",
+     "type": "points",
+     "points": [
+      "Intramembranous: directly in mesenchyme, e.g. flat bones of the skull vault, clavicle",
+      "Endochondral: by replacing a cartilage model, e.g. long bones, vertebrae, base of the skull"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Intramembranous: directly in mesenchyme, e.g. flat bones of the skull vault, clavicle; Endochondral: by replacing a cartilage model, e.g. long bones, vertebrae, base of the skull",
+     "explain": "The skull vault forms in membrane, which is why the newborn skull has fontanelles; the skull base forms in cartilage."
+    },
+    {
+     "k": "b",
+     "text": "Which bone is the first in the body to start ossifying?",
+     "type": "short",
+     "answer": "Clavicle",
+     "accept": [
+      "clavicle",
+      "collar bone",
+      "collarbone"
+     ],
+     "explain": "The clavicle begins ossifying in the 5th–6th week of development, from two primary centres in the shaft. Its sternal end has the last secondary centre to fuse (in the mid-20s).",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Where does the primary ossification centre of a long bone appear?",
+     "type": "short",
+     "answer": "In the shaft (diaphysis)",
+     "accept": [
+      "diaphysis",
+      "shaft",
+      "in the shaft",
+      "middle of the shaft"
+     ],
+     "explain": "Primary centres appear in the diaphysis before birth; secondary centres appear in the epiphyses, mostly after birth.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which secondary centre is usually present at birth, so that it is used to judge whether a baby is full-term?",
+     "type": "short",
+     "answer": "Lower end of the femur",
+     "accept": [
+      "lower end of femur",
+      "distal femur",
+      "distal end of femur",
+      "lower end of the femur",
+      "distal femoral epiphysis"
+     ],
+     "explain": "The secondary centre at the lower end of the femur appears just before birth. Its presence on X-ray suggests the baby is mature.",
+     "marks": 1
+    }
+   ],
+   "name": "Ossification"
+  },
+  {
+   "id": "TH-osteo-04",
+   "system": "osteo",
+   "set": "tset-all",
+   "order": 3,
+   "title": "Station 4",
+   "lead": "Pick up a typical rib, such as the 6th, and turn it in your hand from its back end to its front end.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name its parts from back to front",
+     "type": "points",
+     "points": [
+      "Head (with two facets)",
+      "Neck",
+      "Tubercle",
+      "Angle",
+      "Shaft (body) with the costal groove"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Head (with two facets); Neck; Tubercle; Angle; Shaft (body) with the costal groove",
+     "explain": "The head joins the bodies of two vertebrae; the tubercle joins the transverse process of its own vertebra. The front end joins its costal cartilage."
+    },
+    {
+     "k": "b",
+     "text": "On which edge of the inner surface is the costal groove?",
+     "type": "short",
+     "answer": "Lower (inferior) edge",
+     "accept": [
+      "lower edge",
+      "inferior border",
+      "lower border",
+      "inferior edge",
+      "inferior"
+     ],
+     "explain": "The costal groove runs along the lower edge of the inner surface and protects the intercostal vein, artery and nerve. That is why needles enter just above a rib.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the atypical ribs",
+     "type": "points",
+     "points": [
+      "1st",
+      "2nd",
+      "10th",
+      "11th",
+      "12th"
+     ],
+     "need": 5,
+     "marks": 5,
+     "answer": "1st; 2nd; 10th; 11th; 12th",
+     "explain": "The 1st is short, broad and flat; the 2nd has a rough tuberosity for serratus anterior; the 10th–12th have one facet on the head; the 11th and 12th have no neck or tubercle."
+    },
+    {
+     "k": "d",
+     "text": "Which ribs are true, false and floating?",
+     "type": "points",
+     "points": [
+      "True: 1–7 (each joins the sternum by its own cartilage)",
+      "False: 8–10 (join the cartilage above)",
+      "Floating: 11–12 (free front ends)"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "True: 1–7 (each joins the sternum by its own cartilage); False: 8–10 (join the cartilage above); Floating: 11–12 (free front ends)",
+     "explain": "Strictly, the floating ribs are also false ribs, because they do not reach the sternum."
+    }
+   ],
+   "name": "A typical rib"
+  },
+  {
+   "id": "TH-osteo-05",
+   "system": "osteo",
+   "set": "tset-all",
+   "order": 4,
+   "title": "Station 5",
+   "lead": "You are handed a short, broad, flat rib, very strongly curved, with a small sharp bump on its inner border.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which rib is it?",
+     "type": "short",
+     "answer": "First rib",
+     "accept": [
+      "first rib",
+      "1st rib",
+      "first",
+      "1st"
+     ],
+     "explain": "The first rib is the shortest, broadest and most curved. Its surfaces face up and down, not in and out.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the bump and the muscle attached to it",
+     "type": "short",
+     "answer": "Scalene tubercle, for scalenus anterior",
+     "accept": [
+      "scalene tubercle",
+      "scalene tubercle scalenus anterior",
+      "scalenus anterior",
+      "tubercle for scalenus anterior"
+     ],
+     "explain": "Scalenus anterior inserts on the scalene tubercle. It is the key landmark: the subclavian vein passes in front of it, the subclavian artery behind.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "What crosses the upper surface in front of and behind this bump?",
+     "type": "points",
+     "points": [
+      "In front: subclavian vein",
+      "Behind: subclavian artery and the lower trunk of the brachial plexus"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "In front: subclavian vein; Behind: subclavian artery and the lower trunk of the brachial plexus",
+     "explain": "They leave grooves on the upper surface of the rib."
+    },
+    {
+     "k": "d",
+     "text": "An extra rib arising from C7 compresses these structures, causing a cold, numb hand. What is this condition called?",
+     "type": "short",
+     "answer": "Thoracic outlet syndrome (cervical rib)",
+     "accept": [
+      "thoracic outlet syndrome",
+      "cervical rib syndrome",
+      "cervical rib"
+     ],
+     "explain": "A cervical rib raises the floor of the passage the artery and lower trunk cross, squeezing them. The T1 root is most often affected, causing weakness of the small hand muscles.",
+     "marks": 1
+    }
+   ],
+   "name": "The first rib"
+  },
+  {
+   "id": "TH-osteo-06",
+   "system": "osteo",
+   "set": "tset-all",
+   "order": 5,
+   "title": "Station 6",
+   "lead": "Picture the sternum from the front, from the notch at its top to the small tip at its bottom.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name its three parts",
+     "type": "points",
+     "points": [
+      "Manubrium",
+      "Body",
+      "Xiphoid process"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Manubrium; Body; Xiphoid process",
+     "explain": "The manubrium lies at T3–T4, the body at T5–T9 and the xiphoid at T9 to T10."
+    },
+    {
+     "k": "b",
+     "text": "Which costal cartilage joins at the manubriosternal joint?",
+     "type": "short",
+     "answer": "2nd costal cartilage",
+     "accept": [
+      "2nd costal cartilage",
+      "second costal cartilage",
+      "2nd",
+      "second",
+      "2nd rib"
+     ],
+     "explain": "So the sternal angle is the starting point for counting ribs. The 1st cartilage joins the manubrium alone and is hard to feel under the clavicle.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which bone joins the notch at each side of the top of the manubrium?",
+     "type": "short",
+     "answer": "Clavicle",
+     "accept": [
+      "clavicle",
+      "collar bone"
+     ],
+     "explain": "The clavicular notches form the sternoclavicular joints, the only bony joint between the upper limb and the trunk.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "At what vertebral level is the xiphisternal joint?",
+     "type": "short",
+     "answer": "T9",
+     "accept": [
+      "t9",
+      "ninth thoracic",
+      "9th thoracic"
+     ],
+     "explain": "The xiphisternal joint lies at T9, at the level of the lower border of the heart and the upper surface of the liver.",
+     "marks": 1
+    }
+   ],
+   "name": "Sternum"
+  },
+  {
+   "id": "TH-osteo-07",
+   "system": "osteo",
+   "set": "tset-all",
+   "order": 6,
+   "title": "Station 7",
+   "lead": "Three vertebrae lie on the table. The first has a hole in each transverse process. The second has small round facets on the sides of its body. The third has a large kidney-shaped body and a short, square spine.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the region of each",
+     "type": "points",
+     "points": [
+      "Hole in each transverse process: cervical",
+      "Facets on the body: thoracic",
+      "Large kidney-shaped body: lumbar"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Hole in each transverse process: cervical; Facets on the body: thoracic; Large kidney-shaped body: lumbar",
+     "explain": "The sacrum and coccyx are fused vertebrae."
+    },
+    {
+     "k": "b",
+     "text": "Which cervical vertebra has the longest spine, not forked, felt at the base of the neck?",
+     "type": "short",
+     "answer": "C7 (vertebra prominens)",
+     "accept": [
+      "c7",
+      "vertebra prominens",
+      "seventh cervical vertebra",
+      "7th cervical"
+     ],
+     "explain": "C7 has a long, non-bifid spine that is the first easily felt at the back of the neck. Catch: T1 is often just as prominent.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Between which lumbar spines is a lumbar puncture done in adults?",
+     "type": "short",
+     "answer": "L3/L4 or L4/L5",
+     "accept": [
+      "l3 l4",
+      "l3/l4",
+      "l4 l5",
+      "l4/l5",
+      "l3-l4",
+      "l4-l5",
+      "l3 l4 or l4 l5"
+     ],
+     "explain": "In adults the spinal cord ends at about L1/L2, so a needle below L3 enters the CSF without hitting the cord. In newborns the cord ends lower (about L3).",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "A line joining the highest points of the iliac crests crosses which vertebra?",
+     "type": "short",
+     "answer": "L4",
+     "accept": [
+      "l4",
+      "fourth lumbar",
+      "4th lumbar",
+      "l4 spine"
+     ],
+     "explain": "The supracristal plane, through the L4 spine, guides lumbar puncture.",
+     "marks": 1
+    }
+   ],
+   "name": "Vertebrae by region"
+  },
+  {
+   "id": "TH-osteo-08",
+   "system": "osteo",
+   "set": "tset-all",
+   "order": 7,
+   "title": "Station 8",
+   "lead": "Two pelves lie side by side. One has a wide, round inlet and a wide angle beneath the pubic symphysis. The other has a heart-shaped inlet and a narrow angle.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which is the female pelvis?",
+     "type": "short",
+     "answer": "The one with the round inlet and wide subpubic angle",
+     "accept": [
+      "first",
+      "the first",
+      "round inlet",
+      "wide subpubic angle",
+      "the first one",
+      "round inlet and wide subpubic angle",
+      "round"
+     ],
+     "explain": "The female pelvis is built for childbirth: a wide, roomy canal with a round inlet.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "State three features of the female pelvis",
+     "type": "points",
+     "points": [
+      "Round or oval inlet",
+      "Wide subpubic angle (about 80–90° or more, vs about 50–60° in men)",
+      "Wide greater sciatic notch",
+      "Shallower, wider pelvis with lighter bones",
+      "Smaller acetabulum",
+      "Oval or triangular obturator foramen"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Round or oval inlet; Wide subpubic angle (about 80–90° or more, vs about 50–60° in men); Wide greater sciatic notch; Shallower, wider pelvis with lighter bones; Smaller acetabulum; Oval or triangular obturator foramen",
+     "explain": "The subpubic angle can be judged with your hand: the angle between thumb and index finger is about female; between index and middle finger, about male."
+    },
+    {
+     "k": "c",
+     "text": "Where do the three bones of the hip bone meet?",
+     "type": "short",
+     "answer": "Acetabulum",
+     "accept": [
+      "acetabulum"
+     ],
+     "explain": "The ilium, ischium and pubis meet at a Y-shaped cartilage in the acetabulum and fuse by about 15–17 years.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the bony point at the front end of the iliac crest, felt easily under the skin",
+     "type": "short",
+     "answer": "Anterior superior iliac spine",
+     "accept": [
+      "anterior superior iliac spine",
+      "asis"
+     ],
+     "explain": "The ASIS gives attachment to the inguinal ligament and sartorius. It is used to measure leg length (ASIS to medial malleolus).",
+     "marks": 1
+    }
+   ],
+   "name": "Male and female pelvis"
+  },
+  {
+   "id": "TH-osteo-09",
+   "system": "osteo",
+   "set": "tset-all",
+   "order": 8,
+   "title": "Station 9",
+   "lead": "Think of places where a nerve lies directly against a bone of the upper limb, so that it is at risk when that bone breaks.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Match each site with the nerve at risk",
+     "type": "points",
+     "points": [
+      "Surgical neck of the humerus: axillary nerve",
+      "Radial groove of the shaft: radial nerve",
+      "Back of the medial epicondyle: ulnar nerve",
+      "Supracondylar region of the humerus: median nerve (and brachial artery)"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Surgical neck of the humerus: axillary nerve; Radial groove of the shaft: radial nerve; Back of the medial epicondyle: ulnar nerve; Supracondylar region of the humerus: median nerve (and brachial artery)",
+     "explain": "Supracondylar fractures are common in children; damage to the brachial artery here can cause Volkmann's ischaemic contracture of the forearm flexors."
+    },
+    {
+     "k": "b",
+     "text": "A young man falls on his outstretched hand and is tender in the anatomical snuffbox. Which bone has he most likely broken?",
+     "type": "short",
+     "answer": "Scaphoid",
+     "accept": [
+      "scaphoid"
+     ],
+     "explain": "The scaphoid lies in the floor of the anatomical snuffbox and is the most commonly fractured carpal bone. The fracture may not show on the first X-ray.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "What is the main risk of this fracture, and to which fragment?",
+     "type": "short",
+     "answer": "Avascular necrosis of the proximal fragment",
+     "accept": [
+      "avascular necrosis of proximal fragment",
+      "avascular necrosis",
+      "avn of proximal fragment",
+      "proximal fragment avascular necrosis",
+      "avascular necrosis proximal"
+     ],
+     "explain": "Blood enters the scaphoid mostly from its distal end, so a fracture across the waist can cut off the supply to the proximal part, which may die.",
+     "marks": 1
+    }
+   ],
+   "name": "Upper limb: bones and the nerves at risk"
+  },
+  {
+   "id": "TH-osteo-10",
+   "system": "osteo",
+   "set": "tset-all",
+   "order": 9,
+   "title": "Station 10",
+   "lead": "Think of the bones of the lower limb that have nerves or vessels close against them, and the injuries that put those structures at risk.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Match each injury with the structure at risk",
+     "type": "points",
+     "points": [
+      "Fracture of the neck of the fibula: common fibular nerve",
+      "Posterior dislocation of the hip: sciatic nerve",
+      "Supracondylar fracture of the femur: popliteal artery",
+      "Intracapsular fracture of the femoral neck: retinacular branches of the medial circumflex femoral artery"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Fracture of the neck of the fibula: common fibular nerve; Posterior dislocation of the hip: sciatic nerve; Supracondylar fracture of the femur: popliteal artery; Intracapsular fracture of the femoral neck: retinacular branches of the medial circumflex femoral artery",
+     "explain": "In a supracondylar femur fracture, the lower fragment is tipped backwards by gastrocnemius and can tear the popliteal artery."
+    },
+    {
+     "k": "b",
+     "text": "Which bone of the leg lies just under the skin along its whole medial surface, so its fractures are often open?",
+     "type": "short",
+     "answer": "Tibia",
+     "accept": [
+      "tibia",
+      "shin bone",
+      "shinbone"
+     ],
+     "explain": "The medial surface of the tibia has no muscle over it, so a fracture easily breaks the skin. Its blood supply is also poor in its lower third, so fractures there heal slowly.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "A twisting ankle injury (foot turned inwards) most often breaks which part of a leg bone?",
+     "type": "short",
+     "answer": "Lateral malleolus (of the fibula)",
+     "accept": [
+      "lateral malleolus",
+      "lateral malleolus of fibula",
+      "fibula",
+      "distal fibula"
+     ],
+     "explain": "With inversion, the lateral ligament is stretched and may tear, or the lateral malleolus is pulled off. With eversion, the strong deltoid ligament usually holds and the medial malleolus breaks instead.",
+     "marks": 1
+    }
+   ],
+   "name": "Lower limb: bones and structures at risk"
+  },
+  {
+   "id": "TH-osteo-11",
+   "system": "osteo",
+   "set": "tset-all",
+   "order": 10,
+   "title": "Station 11",
+   "lead": "Imagine looking down on the floor of the middle cranial fossa, at the openings in and around the greater wing of the sphenoid.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name what passes through each of these: foramen rotundum, foramen ovale, foramen spinosum",
+     "type": "points",
+     "points": [
+      "Foramen rotundum: maxillary nerve (V2)",
+      "Foramen ovale: mandibular nerve (V3)",
+      "Foramen spinosum: middle meningeal artery"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Foramen rotundum: maxillary nerve (V2); Foramen ovale: mandibular nerve (V3); Foramen spinosum: middle meningeal artery",
+     "explain": "They lie in a curve from front to back: rotundum, ovale, spinosum. The lesser petrosal nerve and accessory meningeal artery also pass through the foramen ovale."
+    },
+    {
+     "k": "b",
+     "text": "Name three structures that pass through the superior orbital fissure",
+     "type": "points",
+     "points": [
+      "Oculomotor nerve (III)",
+      "Trochlear nerve (IV)",
+      "Abducent nerve (VI)",
+      "Ophthalmic nerve branches: lacrimal, frontal and nasociliary",
+      "Superior ophthalmic vein"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Oculomotor nerve (III); Trochlear nerve (IV); Abducent nerve (VI); Ophthalmic nerve branches: lacrimal, frontal and nasociliary; Superior ophthalmic vein",
+     "explain": "A lesion here paralyses all the eye muscles and numbs the forehead (superior orbital fissure syndrome)."
+    },
+    {
+     "k": "c",
+     "text": "What passes through the optic canal?",
+     "type": "points",
+     "points": [
+      "Optic nerve (II)",
+      "Ophthalmic artery"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Optic nerve (II); Ophthalmic artery",
+     "explain": "Catch: the ophthalmic artery is the only artery in the optic canal; the ophthalmic veins pass through the superior orbital fissure."
+    },
+    {
+     "k": "d",
+     "text": "Name three structures passing through the jugular foramen",
+     "type": "points",
+     "points": [
+      "Glossopharyngeal nerve (IX)",
+      "Vagus nerve (X)",
+      "Accessory nerve (XI)",
+      "Internal jugular vein (from the sigmoid sinus)",
+      "Inferior petrosal sinus"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Glossopharyngeal nerve (IX); Vagus nerve (X); Accessory nerve (XI); Internal jugular vein (from the sigmoid sinus); Inferior petrosal sinus",
+     "explain": "A tumour here can paralyse IX, X and XI together (jugular foramen syndrome). Catch: the hypoglossal nerve (XII) leaves through its own canal."
+    }
+   ],
+   "name": "Skull: foramina of the middle cranial fossa"
   }
  ]
 }
