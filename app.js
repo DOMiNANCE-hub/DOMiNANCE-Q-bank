@@ -67,8 +67,8 @@
   const putSetup = s => store.set('dq.setup', s);
 
   /* ---------- theme ---------- */
-  function applyTheme() { document.documentElement.dataset.theme = store.get('dq.theme', 'dark'); }
-  function toggleTheme() { store.set('dq.theme', store.get('dq.theme', 'dark') === 'dark' ? 'light' : 'dark'); applyTheme(); render(); }
+  function applyTheme() { const t = store.get('dq.theme', 'light'); document.documentElement.dataset.theme = t; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#1b3678' : '#e9f0ff'; }
+  function toggleTheme() { store.set('dq.theme', store.get('dq.theme', 'light') === 'dark' ? 'light' : 'dark'); applyTheme(); render(); }
 
   /* ---------- catalog lookups ---------- */
   function yearById(id) { return S.catalog.years.find(y => y.id === id); }
@@ -279,7 +279,7 @@
 
   /* ---------- shared chrome ---------- */
   function topbar() {
-    const dark = store.get('dq.theme', 'dark') === 'dark';
+    const dark = store.get('dq.theme', 'light') === 'dark';
     return '<header class="topbar"><a class="brand" href="#/home" aria-label="DOMiNANCE Q Bank home"><span class="word">DOM<i>i</i>NANCE</span><span class="qb">Q BANK</span></a>' +
       '<button class="iconbtn" data-a="theme" aria-label="Switch to ' + (dark ? 'light' : 'dark') + ' theme">' + (dark ? I.sun : I.moon) + '</button></header>';
   }
@@ -640,7 +640,7 @@
     if (sh.kind === 'exit') {
       return '<div class="overlay" data-a="closesheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><h3 id="sh-t">Leave this quiz?</h3><p>You\'re on question ' + (a.idx + 1) + ' of ' + a.qids.length + '.</p>' +
         '<label class="check"><input type="checkbox" id="keep" checked> Save my progress so I can continue later</label>' +
-        '<div class="acts"><button class="btn" data-a="closesheet">Keep going</button><button class="btn primary" data-a="leave">Leave</button></div></div></div>';
+        '<div class="acts-col"><button class="btn primary" data-a="closesheet">Keep going</button><button class="btn" data-a="finishnow">Finish now and see results</button><button class="btn" data-a="leave">Leave</button></div></div></div>';
     }
     if (sh.kind === 'nav') {
       const go_ = a.settings.marking === 'go';
@@ -807,6 +807,7 @@
     ], { duration: 4000, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' });
     setTimeout(() => b.remove(), 4100);
   }
+  function clearBubble() { clearTimeout(S.bubbleT); document.querySelectorAll('.bubble').forEach(b => b.remove()); }
   window.DQ_bubble = bubble; // handy for testing the comment animation
   function toast(text) { document.querySelectorAll('.toast').forEach(b => b.remove()); const b = document.createElement('div'); b.className = 'toast'; b.setAttribute('role', 'status'); b.textContent = text; document.body.appendChild(b); setTimeout(() => b.remove(), 2500); }
   function confetti(count, anchor) {
@@ -1011,13 +1012,17 @@
       case 'pick': onPick(el.dataset.k); break;
       case 'tf': onTF(el.dataset.k, el.dataset.v); break;
       case 'check': onCheck(); break;
-      case 'next': move(1); break;
-      case 'prev': move(-1); break;
+      case 'next': clearBubble(); move(1); break;
+      case 'prev': clearBubble(); move(-1); break;
       case 'finish': tryFinish(); break;
+      case 'finishnow': { // stop here: score only the questions you answered
+        const a = S.attempt, done = a.qids.filter(id => isAnswered(id, a));
+        if (!done.length) { S.sheet = null; render(); toast('Answer at least one question first'); break; }
+        a.qids = done; S.sheet = null; finish(); break; }
       case 'submitnow': S.sheet = null; finish(); break;
       case 'flag': { const a = S.attempt, id = a.qids[a.idx]; a.flags[id] = !a.flags[id]; persistAttempt(); render(); break; }
       case 'navigator': S.sheet = { kind: 'nav' }; render(); break;
-      case 'jump': { const a = S.attempt; a.idx = parseInt(el.dataset.i, 10) || 0; S.sheet = null; S.inlineErr = ''; persistAttempt(); render(); window.scrollTo(0, 0); break; }
+      case 'jump': { clearBubble(); const a = S.attempt; a.idx = parseInt(el.dataset.i, 10) || 0; S.sheet = null; S.inlineErr = ''; persistAttempt(); render(); window.scrollTo(0, 0); break; }
       case 'exit': S.sheet = { kind: 'exit' }; render(); break;
       case 'clearhist': if (confirm('Clear your recent scores for this course?')) { store.del('dq.hist.' + el.dataset.k); toast('Recent scores cleared'); render(); } break;
       case 'closesheet': S.sheet = null; render(); break;

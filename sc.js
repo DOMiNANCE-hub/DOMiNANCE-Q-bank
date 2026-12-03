@@ -329,7 +329,7 @@
     if (R.reviewOne) return '<div class="qnav three scnav2"><button class="btn icon" data-a="scprev"' + (R.idx === 0 ? ' aria-disabled="true"' : '') + ' aria-label="Previous station">' + I.arrowL + '</button><button class="btn primary" data-a="scbackres">Back to results</button><button class="btn icon" data-a="scnext"' + (last ? ' aria-disabled="true"' : '') + ' aria-label="Next station">' + I.arrowR + '</button></div>';
     let main;
     if (exam(R) && !R.reviewing) main = '<button class="btn primary" data-a="scnext">' + (last ? 'Finish' : 'Next station <span class="bi">' + I.arrowR + '</span>') + '</button>';
-    else if (!shown) main = '<button class="btn primary" data-a="screveal">' + (R.settings.answer === 'type' && s.questions.some(typable) ? 'Check answers' : s.questions.length > 1 ? 'Show all answers' : 'Show answer') + '</button>';
+    else if (!shown) main = '<button class="btn primary" data-a="screveal">' + (R.settings.answer === 'type' && s.questions.some(typable) ? 'Check answers' : s.questions.length > 1 ? 'Show answers' : 'Show answer') + '</button>';
     else main = '<button class="btn' + (R.rating[R.keys[R.idx]] ? ' primary' : '') + '" data-a="scnext">' + (last ? 'Finish' : 'Next station <span class="bi">' + I.arrowR + '</span>') + '</button>';
     return '<div class="qnav scnav2">' + prev + main + '</div>';
   }
@@ -401,7 +401,10 @@
     R.streak = ok ? (R.streak || 0) + 1 : 0;
     snd(ok ? ([3, 5, 10, 15, 20].indexOf(R.streak) >= 0 ? 'streak' : 'ok') : 'no');
     mqShow();
+    // on small screens the right answer (and its explanation) can sit under the bottom bar: bring it into view
+    requestAnimationFrame(() => { const el = document.querySelector('.mqrun .opt.right, .mqrun .opt.ok, .mqrun .mqexp, .mqrun .explain'); if (el && el.getBoundingClientRect().bottom > innerHeight - 90) el.scrollIntoView({ block: 'center', behavior: reduceMo() ? 'auto' : 'smooth' }); });
   }
+  const reduceMo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mqGo(step) {
     const R = SC.run, n = mqFlat(R).length;
     if (step > 0 && R.pos === n - 1) return mqFinishAsk();
@@ -689,7 +692,7 @@
         case 'scresume': SC.run = store.get(SAVE, null); if (SC.run && SC.run.v === 2) D.go('#/sc/run'); else { SC.run = null; store.del(SAVE); D.render(); } break;
         case 'sctab': store.set(TAB, el.dataset.v); D.go(D.baseHash(D.route(), 'course') + '/sc' + (el.dataset.v === 'mcq' ? '/mcq' : '')); break;
         case 'scdiscard': store.del(SAVE); D.toast('Saved session discarded'); D.render(); break;
-        case 'screveal': reveal(); break;
+        case 'screveal': reveal(); requestAnimationFrame(() => { const b = document.querySelector('.ratebox'); if (b && b.getBoundingClientRect().bottom > innerHeight - 80) b.scrollIntoView({ block: 'end', behavior: reduceMo() ? 'auto' : 'smooth' }); }); break;
         case 'scrate': rate(R.keys[R.idx], el.dataset.v); if (R.reviewing && R.reviewOne) { save(); keepScroll(D.render); break; } go(1); break;
         case 'scnext': go(1); break;
         case 'scprev': if (R.idx > 0) go(-1); break;

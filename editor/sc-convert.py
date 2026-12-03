@@ -31,7 +31,7 @@ def qconv(q, ov):
     return out, ready
 import glob as _g
 LIB={}
-for f in sorted(_g.glob(R+'data/steeplechase/learn-src/*.json')): LIB.update(json.load(open(f)))
+for f in sorted(_g.glob(R+'editor/sc-source/learn-src/*.json')): LIB.update(json.load(open(f)))
 json.dump(LIB,open(R+'data/steeplechase/learn.json','w'),ensure_ascii=False,separators=(',',':'))
 LEARN_RULES=[('gastro-?oesophageal|gastroesophageal','gastro-oesophageal-junction'),('anorectal','anorectal-junction'),('oesophag|esophag','oesophagus'),
  ('pylor','stomach-pylorus'),('fundus|fundic|oxyntic|stomach','stomach-fundus'),('duoden','duodenum'),('jejun','jejunum'),(r'\bile|ileum','ileum'),
