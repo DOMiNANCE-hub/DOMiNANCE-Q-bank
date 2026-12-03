@@ -5914,6 +5914,2214 @@
      ]
     }
    ]
+  },
+  {
+   "id": "MC-10",
+   "spec": "cadaver",
+   "system": "hn",
+   "set": "mset-1",
+   "order": 16,
+   "title": "Neck: dissection",
+   "view": "Seen from the front. The body's right is on your left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Larynx and upper trachea: dissection",
+   "image": {
+    "src": "img/sc/mast-d10-900.webp",
+    "w": 630,
+    "h": 720,
+    "src2x": "img/sc/mast-d10-1400.webp",
+    "w2x": 630,
+    "alt": "Dissection of the front of the larynx and upper trachea between the strap muscles, with the thyroid lobes",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Larynx_detailed.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Thyroid cartilage",
+     "opts": [
+      "Thyroid cartilage",
+      "Cricothyroid ligament",
+      "Cricoid cartilage",
+      "Sternohyoid",
+      "Hyoid bone"
+     ],
+     "explain": "The thyroid cartilage is the largest laryngeal cartilage. Its two plates meet in front at the laryngeal prominence.",
+     "pins": [
+      {
+       "x": 0.3571,
+       "y": 0.1458,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which nerve supplies the muscle that runs from the cricoid up to this cartilage, the cricothyroid?",
+     "answer": "External laryngeal nerve",
+     "opts": [
+      "External laryngeal nerve",
+      "Recurrent laryngeal nerve",
+      "Internal laryngeal nerve",
+      "Hypoglossal nerve",
+      "Ansa cervicalis"
+     ],
+     "explain": "Cricothyroid is the only intrinsic laryngeal muscle supplied by the external laryngeal nerve (from the superior laryngeal branch of the vagus). It runs close to the superior thyroid artery, so it can be hurt in thyroid surgery and the voice loses its high notes.",
+     "pins": [
+      {
+       "x": 0.3571,
+       "y": 0.1458,
+       "c": "red"
+      }
+     ],
+     "about": "Thyroid cartilage"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Cricoid cartilage",
+     "opts": [
+      "Cricoid cartilage",
+      "Cricotracheal ligament",
+      "Cricothyroid ligament",
+      "Trachea",
+      "Thyroid cartilage"
+     ],
+     "explain": "The arch of the cricoid cartilage is the firm ring you feel just below the thyroid cartilage.",
+     "pins": [
+      {
+       "x": 0.3968,
+       "y": 0.5347,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Pressing on this cartilage (cricoid pressure) squeezes which tube against the C6 vertebra?",
+     "answer": "Oesophagus",
+     "opts": [
+      "Oesophagus",
+      "Trachea",
+      "Common carotid artery",
+      "Internal jugular vein",
+      "Thoracic duct"
+     ],
+     "explain": "The cricoid is a complete ring, so pressing it backwards squeezes the oesophagus against the body of C6 and helps stop stomach contents coming up during emergency anaesthesia.",
+     "pins": [
+      {
+       "x": 0.3968,
+       "y": 0.5347,
+       "c": "red"
+      }
+     ],
+     "about": "Cricoid cartilage"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Thyroid gland",
+     "opts": [
+      "Thyroid gland",
+      "Cricotracheal ligament",
+      "Trachea",
+      "Cricoid cartilage",
+      "Sternothyroid"
+     ],
+     "explain": "The lobes of the thyroid gland lie on the sides of the larynx and trachea.",
+     "pins": [
+      {
+       "x": 0.6667,
+       "y": 0.7333,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which artery, the first branch of the external carotid, supplies its upper pole?",
+     "answer": "Superior thyroid artery",
+     "opts": [
+      "Superior thyroid artery",
+      "Inferior thyroid artery",
+      "Lingual artery",
+      "Thyroidea ima artery",
+      "Facial artery"
+     ],
+     "explain": "The superior thyroid artery comes off the external carotid and runs down to the upper pole. The inferior thyroid artery comes from the thyrocervical trunk of the subclavian.",
+     "pins": [
+      {
+       "x": 0.6667,
+       "y": 0.7333,
+       "c": "red"
+      }
+     ],
+     "about": "Thyroid gland"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Cricothyroid ligament | Cricotracheal ligament | Trachea | Sternohyoid",
+     "opts": [
+      "Cricothyroid ligament | Cricotracheal ligament | Trachea | Sternohyoid",
+      "Trachea | Cricotracheal ligament | Cricothyroid ligament | Sternohyoid",
+      "Cricothyroid ligament | Cricotracheal ligament | Sternohyoid | Trachea",
+      "Cricothyroid ligament | Thyroid gland | Trachea | Sternohyoid",
+      "Cricoid cartilage | Cricotracheal ligament | Trachea | Sternohyoid"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The cricothyroid ligament (membrane) fills the gap between the thyroid cartilage above and the cricoid below.. Green: The cricotracheal ligament joins the lower edge of the cricoid to the first tracheal ring.. Yellow: The trachea begins below the cricoid, with C-shaped rings of cartilage.. Blue: Sternohyoid has been turned aside to show the larynx..",
+     "pins": [
+      {
+       "x": 0.3571,
+       "y": 0.4,
+       "c": "red"
+      },
+      {
+       "x": 0.4206,
+       "y": 0.6667,
+       "c": "green"
+      },
+      {
+       "x": 0.381,
+       "y": 0.7708,
+       "c": "yellow"
+      },
+      {
+       "x": 0.7698,
+       "y": 0.3194,
+       "c": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-11",
+   "spec": "cadaver",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 17,
+   "title": "Abdomen: dissection",
+   "view": "Seen from the front, stomach lifted. The body's right is on your left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Pancreas in place: dissection",
+   "image": {
+    "src": "img/sc/mast-d11-900.webp",
+    "w": 900,
+    "h": 656,
+    "src2x": "img/sc/mast-d11-1400.webp",
+    "w2x": 960,
+    "alt": "Dissection of the upper abdomen with the stomach lifted, showing the pancreas, superior mesenteric vein, duodenum, jejunum, left kidney and spleen",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Pancreas_in_situ.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Superior mesenteric vein",
+     "opts": [
+      "Superior mesenteric vein",
+      "Pancreas",
+      "Jejunum",
+      "Duodenum",
+      "Superior mesenteric artery"
+     ],
+     "explain": "The superior mesenteric vein runs up in front of the third part of the duodenum to pass behind the neck of the pancreas.",
+     "pins": [
+      {
+       "x": 0.5208,
+       "y": 0.4243,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which artery runs beside it, on its left?",
+     "answer": "Superior mesenteric artery",
+     "opts": [
+      "Superior mesenteric artery",
+      "Inferior mesenteric artery",
+      "Coeliac trunk",
+      "Splenic artery",
+      "Gastroduodenal artery"
+     ],
+     "explain": "The superior mesenteric artery lies to the left of the vein. Both cross in front of the third part of the duodenum.",
+     "pins": [
+      {
+       "x": 0.5208,
+       "y": 0.4243,
+       "c": "red"
+      }
+     ],
+     "about": "Superior mesenteric vein"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Jejunum",
+     "opts": [
+      "Jejunum",
+      "Left kidney",
+      "Superior mesenteric vein",
+      "Duodenum",
+      "Ileum"
+     ],
+     "explain": "The jejunum is the first part of the small intestine after the duodenojejunal flexure, mostly in the upper left abdomen.",
+     "pins": [
+      {
+       "x": 0.6094,
+       "y": 0.6571,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Compared with the ileum, what does its mesentery show?",
+     "answer": "Fewer arcades and longer vasa recta",
+     "opts": [
+      "Fewer arcades and longer vasa recta",
+      "More arcades and shorter vasa recta",
+      "More lymph nodules in the wall",
+      "More fat reaching the gut wall",
+      "A thinner wall and narrower lumen"
+     ],
+     "explain": "The jejunum has one or two rows of arterial arcades with long vasa recta, a thick wall, and little fat in its mesentery. The ileum has many arcades, short vasa recta, more fat and Peyer’s patches.",
+     "pins": [
+      {
+       "x": 0.6094,
+       "y": 0.6571,
+       "c": "red"
+      }
+     ],
+     "about": "Jejunum"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Spleen",
+     "opts": [
+      "Spleen",
+      "Left kidney",
+      "Jejunum",
+      "Pancreas",
+      "Stomach"
+     ],
+     "explain": "The spleen lies high in the left upper abdomen, behind the stomach.",
+     "pins": [
+      {
+       "x": 0.9302,
+       "y": 0.6714,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which fold of peritoneum joins it to the left kidney and carries the splenic vessels?",
+     "answer": "Splenorenal ligament",
+     "opts": [
+      "Splenorenal ligament",
+      "Gastrosplenic ligament",
+      "Phrenicocolic ligament",
+      "Coronary ligament",
+      "Falciform ligament"
+     ],
+     "explain": "The splenorenal (lienorenal) ligament carries the splenic artery and vein and the tail of the pancreas. The gastrosplenic ligament carries the short gastric vessels to the stomach.",
+     "pins": [
+      {
+       "x": 0.9302,
+       "y": 0.6714,
+       "c": "red"
+      }
+     ],
+     "about": "Spleen"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Stomach | Pancreas | Duodenum | Left kidney",
+     "opts": [
+      "Stomach | Pancreas | Duodenum | Left kidney",
+      "Stomach | Duodenum | Pancreas | Left kidney",
+      "Stomach | Pancreas | Left kidney | Duodenum",
+      "Stomach | Pancreas | Spleen | Duodenum",
+      "Stomach | Pancreas | Duodenum | Spleen"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The stomach has been lifted up to show the structures behind it.. Green: The pancreas lies across the back of the abdomen, behind the stomach.. Yellow: The duodenum curves around the head of the pancreas.. Blue: The left kidney lies on the posterior abdominal wall below the spleen..",
+     "pins": [
+      {
+       "x": 0.4167,
+       "y": 0.0786,
+       "c": "red"
+      },
+      {
+       "x": 0.5833,
+       "y": 0.3571,
+       "c": "green"
+      },
+      {
+       "x": 0.3229,
+       "y": 0.6143,
+       "c": "yellow"
+      },
+      {
+       "x": 0.7448,
+       "y": 0.7071,
+       "c": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-12",
+   "spec": "cadaver",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 18,
+   "title": "Trunk wall: dissection",
+   "view": "The left side of the trunk. The front is on the left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Side of the chest and abdomen: dissection",
+   "image": {
+    "src": "img/sc/mast-d12-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-d12-1400.webp",
+    "w2x": 960,
+    "alt": "Dissection of the side of the chest wall and upper abdomen showing muscle slips interlocking",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "External_abdominal_oblique_muscle.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Serratus anterior",
+     "opts": [
+      "Serratus anterior",
+      "External oblique",
+      "Pectoralis major",
+      "Latissimus dorsi",
+      "Pectoralis minor"
+     ],
+     "explain": "Serratus anterior arises by finger-like slips from the upper eight ribs and wraps round to the medial border of the scapula.",
+     "pins": [
+      {
+       "x": 0.7188,
+       "y": 0.4792,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Damage to its nerve gives a winged scapula. Which nerve?",
+     "answer": "Long thoracic nerve",
+     "opts": [
+      "Long thoracic nerve",
+      "Thoracodorsal nerve",
+      "Dorsal scapular nerve",
+      "Accessory nerve",
+      "Suprascapular nerve"
+     ],
+     "explain": "The long thoracic nerve (C5 to C7) runs down on the outer surface of serratus anterior, where it can be cut in breast or axillary surgery. The scapula then sticks out when pushing against a wall.",
+     "pins": [
+      {
+       "x": 0.7188,
+       "y": 0.4792,
+       "c": "red"
+      }
+     ],
+     "about": "Serratus anterior"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "External oblique",
+     "opts": [
+      "External oblique",
+      "Serratus anterior",
+      "Pectoralis major",
+      "Internal oblique",
+      "Latissimus dorsi"
+     ],
+     "explain": "The lower slips of serratus anterior interlock with the upper slips of the external oblique.",
+     "pins": [
+      {
+       "x": 0.4062,
+       "y": 0.7222,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which way do its fibres run?",
+     "answer": "Down and forward (towards the midline)",
+     "opts": [
+      "Down and forward (towards the midline)",
+      "Up and forward (towards the midline)",
+      "Straight across horizontally",
+      "Straight up and down",
+      "Down and backward"
+     ],
+     "explain": "External oblique fibres run down and forward, like hands in your front pockets. Internal oblique fibres run at right angles to them, up and forward.",
+     "pins": [
+      {
+       "x": 0.4062,
+       "y": 0.7222,
+       "c": "red"
+      }
+     ],
+     "about": "External oblique"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Pectoralis major",
+     "opts": [
+      "Pectoralis major",
+      "External oblique",
+      "Serratus anterior",
+      "Pectoralis minor",
+      "Latissimus dorsi"
+     ],
+     "explain": "Pectoralis major covers the front of the chest wall.",
+     "pins": [
+      {
+       "x": 0.2083,
+       "y": 0.3611,
+       "c": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-13",
+   "spec": "cadaver",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 19,
+   "title": "Abdominal wall: dissection",
+   "view": "Seen from the front. The body's right is on your left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Front of the abdominal wall: dissection",
+   "image": {
+    "src": "img/sc/mast-d13-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-d13-1400.webp",
+    "w2x": 960,
+    "alt": "Dissection of the front of the abdominal wall with the outer muscle turned back on one side, showing the midline and a deeper muscle",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Internal_abdominal_oblique_muscle_2.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Internal oblique",
+     "opts": [
+      "Internal oblique",
+      "Linea alba",
+      "External oblique",
+      "Transversus abdominis",
+      "Rectus abdominis"
+     ],
+     "explain": "The internal oblique lies under the external oblique, with fibres running at right angles to it.",
+     "pins": [
+      {
+       "x": 0.5833,
+       "y": 0.4167,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Its lowest fibres join those of transversus abdominis to form what, behind the superficial ring?",
+     "answer": "Conjoint tendon",
+     "opts": [
+      "Conjoint tendon",
+      "Inguinal ligament",
+      "Lacunar ligament",
+      "Linea semilunaris",
+      "Arcuate line"
+     ],
+     "explain": "The lowest fibres of internal oblique and transversus abdominis arch over the spermatic cord and fuse as the conjoint tendon, which strengthens the back of the inguinal canal behind the superficial ring.",
+     "pins": [
+      {
+       "x": 0.5833,
+       "y": 0.4167,
+       "c": "red"
+      }
+     ],
+     "about": "Internal oblique"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Linea alba",
+     "opts": [
+      "Linea alba",
+      "Internal oblique",
+      "External oblique",
+      "Linea semilunaris",
+      "Rectus sheath"
+     ],
+     "explain": "The linea alba is the white fibrous band in the midline from the xiphoid process to the pubic symphysis.",
+     "pins": [
+      {
+       "x": 0.474,
+       "y": 0.625,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "What forms it?",
+     "answer": "Aponeuroses of the three flat muscles",
+     "opts": [
+      "Aponeuroses of the three flat muscles",
+      "Fibres of both rectus abdominis muscles",
+      "Thickened transversalis fascia only",
+      "Superficial (Scarpa) fascia of the abdomen",
+      "Fibres of the two inguinal ligaments"
+     ],
+     "explain": "The aponeuroses of external oblique, internal oblique and transversus abdominis from both sides meet and interlace in the midline as the linea alba. It has few vessels, so midline incisions bleed little.",
+     "pins": [
+      {
+       "x": 0.474,
+       "y": 0.625,
+       "c": "red"
+      }
+     ],
+     "about": "Linea alba"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "External oblique",
+     "opts": [
+      "External oblique",
+      "Linea alba",
+      "Internal oblique",
+      "Transversus abdominis",
+      "Rectus abdominis"
+     ],
+     "explain": "The external oblique is the outermost flat muscle; here it has been cut and turned back.",
+     "pins": [
+      {
+       "x": 0.7188,
+       "y": 0.7361,
+       "c": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-14",
+   "spec": "cadaver",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 20,
+   "title": "Abdominal wall: dissection",
+   "view": "Lower front abdominal wall, seen from the front.",
+   "replaces": [],
+   "lead": "",
+   "name": "Rectus abdominis lifted: dissection",
+   "image": {
+    "src": "img/sc/mast-d14-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-d14-1400.webp",
+    "w2x": 960,
+    "alt": "Dissection of the lower front abdominal wall with a strap muscle cut and lifted by forceps, showing the layer behind it",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Rectus_abdominis_muscle.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Rectus abdominis",
+     "opts": [
+      "Rectus abdominis",
+      "Transversalis fascia",
+      "External oblique",
+      "Internal oblique",
+      "Pyramidalis"
+     ],
+     "explain": "Rectus abdominis is the long strap muscle on each side of the linea alba, here cut and lifted with forceps.",
+     "pins": [
+      {
+       "x": 0.5417,
+       "y": 0.4583,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which nerves supply it?",
+     "answer": "Anterior rami of T7–T12",
+     "opts": [
+      "Anterior rami of T7–T12",
+      "Anterior rami of L1–L2",
+      "Femoral nerve branches",
+      "Phrenic nerve branches",
+      "Anterior rami of T1–T6"
+     ],
+     "explain": "The lower six thoracic nerves (T7 to T11 intercostal and T12 subcostal) supply rectus abdominis, entering it from the side.",
+     "pins": [
+      {
+       "x": 0.5417,
+       "y": 0.4583,
+       "c": "red"
+      }
+     ],
+     "about": "Rectus abdominis"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Transversalis fascia",
+     "opts": [
+      "Transversalis fascia",
+      "Rectus abdominis",
+      "Posterior layer of rectus sheath",
+      "Parietal peritoneum",
+      "Linea alba"
+     ],
+     "explain": "Below the arcuate line the back of rectus abdominis rests directly on the transversalis fascia.",
+     "pins": [
+      {
+       "x": 0.4896,
+       "y": 0.7778,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Why is there no posterior rectus sheath here?",
+     "answer": "All three aponeuroses pass in front here",
+     "opts": [
+      "All three aponeuroses pass in front here",
+      "The sheath was removed in dissection",
+      "Rectus has no sheath at any level",
+      "Peritoneum replaces it below the navel",
+      "It forms only above the costal margin"
+     ],
+     "explain": "Below the arcuate line (about a third of the way from umbilicus to pubis) all three aponeuroses pass in front of rectus, so only transversalis fascia and peritoneum lie behind it. The inferior epigastric vessels enter the sheath at this line.",
+     "pins": [
+      {
+       "x": 0.4896,
+       "y": 0.7778,
+       "c": "red"
+      }
+     ],
+     "about": "Transversalis fascia"
+    }
+   ]
+  },
+  {
+   "id": "MC-15",
+   "spec": "cadaver",
+   "system": "thorax",
+   "set": "mset-1",
+   "order": 21,
+   "title": "Heart: dissection",
+   "view": "Front of the heart. The body's right is on your left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Right coronary artery: dissection",
+   "image": {
+    "src": "img/sc/mast-d15-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-d15-1400.webp",
+    "w2x": 960,
+    "alt": "Dissection of the front of the heart showing a coronary artery in the groove between atrium and ventricle",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Coronary_arteries_2.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Right coronary artery",
+     "opts": [
+      "Right coronary artery",
+      "Right auricle",
+      "Ascending aorta",
+      "Pulmonary trunk",
+      "Anterior interventricular artery"
+     ],
+     "explain": "The right coronary artery runs in the groove between the right atrium and right ventricle (the coronary sulcus).",
+     "pins": [
+      {
+       "x": 0.4792,
+       "y": 0.75,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "From which part of the aorta does it arise?",
+     "answer": "Right (anterior) aortic sinus",
+     "opts": [
+      "Right (anterior) aortic sinus",
+      "Left (posterior) aortic sinus",
+      "Non-coronary aortic sinus",
+      "Arch of the aorta",
+      "Pulmonary trunk"
+     ],
+     "explain": "The right coronary artery arises from the right (anterior) aortic sinus just above the aortic valve. The left coronary arises from the left (posterior) sinus.",
+     "pins": [
+      {
+       "x": 0.4792,
+       "y": 0.75,
+       "c": "red"
+      }
+     ],
+     "about": "Right coronary artery"
+    },
+    {
+     "k": "p1b",
+     "type": "short",
+     "text": "In most people it supplies which part of the conduction system?",
+     "answer": "Sinoatrial and atrioventricular nodes",
+     "opts": [
+      "Sinoatrial and atrioventricular nodes",
+      "Left bundle branch only",
+      "Purkinje fibres of the left ventricle",
+      "Neither node",
+      "Only the bundle of His"
+     ],
+     "explain": "In most hearts the right coronary gives the sinoatrial nodal artery (about 60%) and the atrioventricular nodal artery (about 80%), so a block in it can slow the heart.",
+     "pins": [
+      {
+       "x": 0.4792,
+       "y": 0.75,
+       "c": "red"
+      }
+     ],
+     "about": "Right coronary artery"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Ascending aorta | Pulmonary trunk | Right auricle",
+     "opts": [
+      "Ascending aorta | Pulmonary trunk | Right auricle",
+      "Pulmonary trunk | Ascending aorta | Right auricle",
+      "Ascending aorta | Right auricle | Pulmonary trunk",
+      "Ascending aorta | Pulmonary trunk | Right coronary artery",
+      "Right coronary artery | Ascending aorta | Right auricle"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The ascending aorta leaves the left ventricle behind the pulmonary trunk.. Green: The pulmonary trunk leaves the right ventricle to the left of the aorta.. Yellow: The right auricle is the ear-shaped pouch of the right atrium, here pulled aside..",
+     "pins": [
+      {
+       "x": 0.4062,
+       "y": 0.2639,
+       "c": "red"
+      },
+      {
+       "x": 0.6667,
+       "y": 0.2222,
+       "c": "green"
+      },
+      {
+       "x": 0.2083,
+       "y": 0.6111,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-04",
+   "spec": "model",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 22,
+   "title": "Abdominal organ model",
+   "view": "Seen from the front: spleen on the left, duodenum on the right.",
+   "replaces": [],
+   "lead": "",
+   "name": "Pancreas, duodenum and spleen (model)",
+   "image": {
+    "src": "img/sc/mast-m04-900.webp",
+    "w": 800,
+    "h": 600,
+    "src2x": "img/sc/mast-m04-1400.webp",
+    "w2x": 800,
+    "alt": "Model of the pancreas in the curve of the duodenum, with the spleen, coeliac branches, portal vein and bile duct",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "accesory organs.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Splenic artery",
+     "opts": [
+      "Splenic artery",
+      "Splenic vein",
+      "Coeliac trunk",
+      "Pancreas",
+      "Common hepatic artery"
+     ],
+     "explain": "The splenic artery runs a wavy course along the top of the pancreas to the spleen.",
+     "pins": [
+      {
+       "x": 0.4313,
+       "y": 0.5367,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which of its branches supply the fundus of the stomach?",
+     "answer": "Short gastric arteries",
+     "opts": [
+      "Short gastric arteries",
+      "Right gastric artery",
+      "Left gastroepiploic only",
+      "Gastroduodenal artery",
+      "Right gastroepiploic artery"
+     ],
+     "explain": "Several short gastric arteries pass from the splenic artery through the gastrosplenic ligament to the fundus. The splenic artery also gives the left gastroepiploic artery to the greater curvature.",
+     "pins": [
+      {
+       "x": 0.4313,
+       "y": 0.5367,
+       "c": "red"
+      }
+     ],
+     "about": "Splenic artery"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Spleen | Pancreas | Splenic vein | Duodenum",
+     "opts": [
+      "Spleen | Pancreas | Splenic vein | Duodenum",
+      "Spleen | Pancreas | Duodenum | Splenic vein",
+      "Pancreas | Spleen | Splenic vein | Duodenum",
+      "Spleen | Inferior mesenteric vein | Splenic vein | Duodenum",
+      "Splenic artery | Pancreas | Splenic vein | Duodenum"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The spleen sits at the tail of the pancreas.. Green: The tail of the pancreas reaches the hilum of the spleen.. Yellow: The splenic vein runs along the back of the pancreas, straighter than the artery.. Blue: The duodenum curves around the head of the pancreas..",
+     "pins": [
+      {
+       "x": 0.1375,
+       "y": 0.55,
+       "c": "red"
+      },
+      {
+       "x": 0.2562,
+       "y": 0.6583,
+       "c": "green"
+      },
+      {
+       "x": 0.4475,
+       "y": 0.62,
+       "c": "yellow"
+      },
+      {
+       "x": 0.8,
+       "y": 0.7333,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Left gastric artery | Common hepatic artery | Proper hepatic artery | Bile duct",
+     "opts": [
+      "Left gastric artery | Common hepatic artery | Proper hepatic artery | Bile duct",
+      "Proper hepatic artery | Common hepatic artery | Left gastric artery | Bile duct",
+      "Left gastric artery | Common hepatic artery | Bile duct | Proper hepatic artery",
+      "Left gastric artery | Common hepatic artery | Duodenum | Proper hepatic artery",
+      "Splenic artery | Bile duct | Proper hepatic artery | Common hepatic artery"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The left gastric artery runs up from the coeliac trunk to the lesser curvature of the stomach.. Green: The common hepatic artery runs to the right from the coeliac trunk.. Yellow: The proper hepatic artery runs up to the liver after the gastroduodenal artery branches off.. Blue: The bile duct (green) runs down behind the duodenum and the head of the pancreas..",
+     "pins": [
+      {
+       "x": 0.5975,
+       "y": 0.4,
+       "c": "red"
+      },
+      {
+       "x": 0.64,
+       "y": 0.4,
+       "c": "green"
+      },
+      {
+       "x": 0.7137,
+       "y": 0.3933,
+       "c": "yellow"
+      },
+      {
+       "x": 0.7963,
+       "y": 0.4467,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Coeliac trunk | Portal vein | Inferior mesenteric vein",
+     "opts": [
+      "Coeliac trunk | Portal vein | Inferior mesenteric vein",
+      "Coeliac trunk | Inferior mesenteric vein | Portal vein",
+      "Inferior mesenteric vein | Portal vein | Coeliac trunk",
+      "Splenic artery | Portal vein | Coeliac trunk",
+      "Spleen | Portal vein | Coeliac trunk"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The coeliac trunk is the short artery of the foregut, cut here where it leaves the aorta.. Green: The portal vein runs up behind the bile duct and hepatic artery to the liver.. Yellow: The inferior mesenteric vein comes up from the hindgut to the back of the pancreas..",
+     "pins": [
+      {
+       "x": 0.6025,
+       "y": 0.4667,
+       "c": "red"
+      },
+      {
+       "x": 0.7425,
+       "y": 0.4367,
+       "c": "green"
+      },
+      {
+       "x": 0.5525,
+       "y": 0.8083,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-05",
+   "spec": "model",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 23,
+   "title": "Torso model",
+   "view": "Seen from the front, gut removed. The body's right is on your left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Posterior abdominal wall (torso model)",
+   "image": {
+    "src": "img/sc/mast-m05-900.webp",
+    "w": 735,
+    "h": 581,
+    "src2x": "img/sc/mast-m05-1400.webp",
+    "w2x": 735,
+    "alt": "Torso model with the gut removed, showing the kidneys, suprarenal glands, aorta and its branches, IVC, iliac vessels, rectum and bladder",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "adbdominal aorta.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Coeliac trunk",
+     "opts": [
+      "Coeliac trunk",
+      "Left suprarenal gland",
+      "Superior mesenteric artery",
+      "Right renal artery",
+      "Inferior mesenteric artery"
+     ],
+     "explain": "The coeliac trunk is the first unpaired branch of the abdominal aorta, just below the diaphragm.",
+     "pins": [
+      {
+       "x": 0.5401,
+       "y": 0.117,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which three branches does it give?",
+     "answer": "Left gastric, splenic, common hepatic",
+     "opts": [
+      "Left gastric, splenic, common hepatic",
+      "Left gastric, right gastric, splenic",
+      "Splenic, superior mesenteric, hepatic",
+      "Common hepatic, gastroduodenal, splenic",
+      "Left gastric, splenic, gastroduodenal"
+     ],
+     "explain": "The coeliac trunk divides into the left gastric, splenic and common hepatic arteries. It supplies the foregut: stomach, liver, gallbladder, pancreas (part), spleen and the first half of the duodenum.",
+     "pins": [
+      {
+       "x": 0.5401,
+       "y": 0.117,
+       "c": "red"
+      }
+     ],
+     "about": "Coeliac trunk"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Superior mesenteric artery",
+     "opts": [
+      "Superior mesenteric artery",
+      "Abdominal aorta",
+      "Right renal artery",
+      "Coeliac trunk",
+      "Inferior mesenteric artery"
+     ],
+     "explain": "The superior mesenteric artery leaves the front of the aorta just below the coeliac trunk.",
+     "pins": [
+      {
+       "x": 0.5388,
+       "y": 0.2547,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which part of the duodenum passes between it and the aorta?",
+     "answer": "Third (horizontal) part",
+     "opts": [
+      "Third (horizontal) part",
+      "First (superior) part",
+      "Second (descending) part",
+      "Fourth (ascending) part",
+      "Duodenojejunal flexure"
+     ],
+     "explain": "The third part of the duodenum crosses in front of the aorta, behind the superior mesenteric artery. If the angle between the two arteries is too narrow, the duodenum can be squeezed.",
+     "pins": [
+      {
+       "x": 0.5388,
+       "y": 0.2547,
+       "c": "red"
+      }
+     ],
+     "about": "Superior mesenteric artery"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Right renal artery",
+     "opts": [
+      "Right renal artery",
+      "Right kidney",
+      "Superior mesenteric artery",
+      "Abdominal aorta",
+      "Right renal vein"
+     ],
+     "explain": "The renal arteries leave the sides of the aorta to the kidneys.",
+     "pins": [
+      {
+       "x": 0.4327,
+       "y": 0.2668,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "At about which vertebral level do the renal arteries arise?",
+     "answer": "L1–L2",
+     "opts": [
+      "L1–L2",
+      "T10–T11",
+      "L3–L4",
+      "T12 only",
+      "L5"
+     ],
+     "explain": "The renal arteries arise at about L1 to L2, just below the superior mesenteric artery. The right one is longer and passes behind the IVC.",
+     "pins": [
+      {
+       "x": 0.4327,
+       "y": 0.2668,
+       "c": "red"
+      }
+     ],
+     "about": "Right renal artery"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "External iliac artery",
+     "opts": [
+      "External iliac artery",
+      "Rectum",
+      "Urinary bladder",
+      "Common iliac artery",
+      "Internal iliac artery"
+     ],
+     "explain": "The external iliac artery runs along the pelvic brim towards the groin.",
+     "pins": [
+      {
+       "x": 0.6667,
+       "y": 0.7453,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "It becomes the femoral artery as it passes under which structure?",
+     "answer": "Inguinal ligament",
+     "opts": [
+      "Inguinal ligament",
+      "Lacunar ligament",
+      "Pectineal ligament",
+      "Sacrospinous ligament",
+      "Iliolumbar ligament"
+     ],
+     "explain": "The external iliac artery passes under the inguinal ligament at the midinguinal point and becomes the femoral artery.",
+     "pins": [
+      {
+       "x": 0.6667,
+       "y": 0.7453,
+       "c": "red"
+      }
+     ],
+     "about": "External iliac artery"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Left suprarenal gland",
+     "opts": [
+      "Left suprarenal gland",
+      "Coeliac trunk",
+      "Superior mesenteric artery",
+      "Left kidney",
+      "Spleen"
+     ],
+     "explain": "The suprarenal (adrenal) glands sit on the upper poles of the kidneys.",
+     "pins": [
+      {
+       "x": 0.6531,
+       "y": 0.1119,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Into which vein does the left suprarenal vein drain?",
+     "answer": "Left renal vein",
+     "opts": [
+      "Left renal vein",
+      "Inferior vena cava directly",
+      "Splenic vein",
+      "Left gonadal vein",
+      "Hemiazygos vein"
+     ],
+     "explain": "The left suprarenal vein drains into the left renal vein, like the left gonadal vein. On the right, both drain straight into the IVC.",
+     "pins": [
+      {
+       "x": 0.6531,
+       "y": 0.1119,
+       "c": "red"
+      }
+     ],
+     "about": "Left suprarenal gland"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Abdominal aorta | Inferior vena cava | Common iliac artery | Inferior mesenteric artery",
+     "opts": [
+      "Abdominal aorta | Inferior vena cava | Common iliac artery | Inferior mesenteric artery",
+      "Common iliac artery | Inferior vena cava | Abdominal aorta | Inferior mesenteric artery",
+      "Abdominal aorta | Inferior mesenteric artery | Common iliac artery | Inferior vena cava",
+      "Superior mesenteric artery | Inferior mesenteric artery | Common iliac artery | Inferior vena cava",
+      "Abdominal aorta | Inferior vena cava | Common iliac artery | Right renal artery"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The abdominal aorta runs down on the left of the IVC.. Green: The inferior vena cava runs up on the right of the aorta.. Yellow: The aorta divides into the two common iliac arteries.. Blue: The inferior mesenteric artery leaves the front of the lower aorta..",
+     "pins": [
+      {
+       "x": 0.551,
+       "y": 0.3442,
+       "c": "red"
+      },
+      {
+       "x": 0.4694,
+       "y": 0.4303,
+       "c": "green"
+      },
+      {
+       "x": 0.5782,
+       "y": 0.4991,
+       "c": "yellow"
+      },
+      {
+       "x": 0.5551,
+       "y": 0.4131,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Right kidney | Left kidney | Rectum | Urinary bladder",
+     "opts": [
+      "Right kidney | Left kidney | Rectum | Urinary bladder",
+      "Rectum | Left kidney | Right kidney | Urinary bladder",
+      "Right kidney | Left kidney | Urinary bladder | Rectum",
+      "Rectum | Left kidney | Common iliac artery | Urinary bladder",
+      "Coeliac trunk | Left kidney | Urinary bladder | Rectum"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The right kidney lies on the posterior abdominal wall.. Green: The left kidney lies a little higher than the right.. Yellow: The cut end of the large bowel entering the pelvis behind the bladder.. Blue: The bladder sits low in the front of the pelvis..",
+     "pins": [
+      {
+       "x": 0.3333,
+       "y": 0.2582,
+       "c": "red"
+      },
+      {
+       "x": 0.7007,
+       "y": 0.3012,
+       "c": "green"
+      },
+      {
+       "x": 0.5646,
+       "y": 0.6799,
+       "c": "yellow"
+      },
+      {
+       "x": 0.5061,
+       "y": 0.895,
+       "c": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-06",
+   "spec": "model",
+   "system": "thorax",
+   "set": "mset-1",
+   "order": 24,
+   "title": "Airway model",
+   "view": "Seen from the front. The body's right is on your left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Larynx, trachea and bronchial tree (model)",
+   "image": {
+    "src": "img/sc/mast-m06-900.webp",
+    "w": 502,
+    "h": 900,
+    "src2x": "img/sc/mast-m06-1400.webp",
+    "w2x": 670,
+    "alt": "Model of the larynx, trachea and bronchial tree, with coloured bronchi for the lobes and segments",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "bronchial tree 2.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Right main bronchus",
+     "opts": [
+      "Right main bronchus",
+      "Right middle lobe bronchus",
+      "Right upper lobe bronchus",
+      "Left main bronchus",
+      "Trachea"
+     ],
+     "explain": "The right main bronchus runs down from the carina to the right lung.",
+     "pins": [
+      {
+       "x": 0.3313,
+       "y": 0.675,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Why do inhaled objects usually lodge in it?",
+     "answer": "Wider, shorter and more vertical",
+     "opts": [
+      "Wider, shorter and more vertical",
+      "Narrower, longer and more horizontal",
+      "It arises lower down the trachea",
+      "It has no cartilage rings",
+      "It lies in front of the left one"
+     ],
+     "explain": "The right main bronchus is wider, shorter and runs more steeply down than the left, so a swallowed peanut or tooth usually ends up on the right.",
+     "pins": [
+      {
+       "x": 0.3313,
+       "y": 0.675,
+       "c": "red"
+      }
+     ],
+     "about": "Right main bronchus"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Left main bronchus",
+     "opts": [
+      "Left main bronchus",
+      "Right main bronchus",
+      "Trachea",
+      "Left lower lobe bronchus",
+      "Left upper lobe bronchus"
+     ],
+     "explain": "The left main bronchus is longer and runs more sideways to the left lung.",
+     "pins": [
+      {
+       "x": 0.5463,
+       "y": 0.695,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which vessel arches over it?",
+     "answer": "Arch of the aorta",
+     "opts": [
+      "Arch of the aorta",
+      "Azygos vein",
+      "Left pulmonary vein",
+      "Left brachiocephalic vein",
+      "Descending aorta"
+     ],
+     "explain": "The arch of the aorta hooks over the left main bronchus, and the azygos vein arches over the right one.",
+     "pins": [
+      {
+       "x": 0.5463,
+       "y": 0.695,
+       "c": "red"
+      }
+     ],
+     "about": "Left main bronchus"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Right middle lobe bronchus",
+     "opts": [
+      "Right middle lobe bronchus",
+      "Right lower lobe bronchus",
+      "Right main bronchus",
+      "Right upper lobe bronchus",
+      "Lingular bronchus"
+     ],
+     "explain": "The middle lobe bronchus (yellow) leaves the front of the right bronchus below the upper lobe bronchus.",
+     "pins": [
+      {
+       "x": 0.2597,
+       "y": 0.77,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "How many bronchopulmonary segments does the right middle lobe have?",
+     "answer": "Two",
+     "opts": [
+      "Two",
+      "Three",
+      "One",
+      "Four",
+      "Five"
+     ],
+     "explain": "The right middle lobe has two segments: lateral and medial. The right lung has 10 segments in all.",
+     "pins": [
+      {
+       "x": 0.2597,
+       "y": 0.77,
+       "c": "red"
+      }
+     ],
+     "about": "Right middle lobe bronchus"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Lingular bronchus",
+     "opts": [
+      "Lingular bronchus",
+      "Left upper lobe bronchus",
+      "Left lower lobe bronchus",
+      "Left main bronchus",
+      "Right middle lobe bronchus"
+     ],
+     "explain": "The lingular bronchi (yellow on the left) match the right middle lobe.",
+     "pins": [
+      {
+       "x": 0.8507,
+       "y": 0.795,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which lobe does the lingula belong to?",
+     "answer": "Left upper lobe",
+     "opts": [
+      "Left upper lobe",
+      "Left lower lobe",
+      "Right middle lobe",
+      "Right upper lobe",
+      "Left middle lobe"
+     ],
+     "explain": "The lingula is the tongue-shaped lower part of the left upper lobe, with superior and inferior lingular segments. The left lung has no middle lobe.",
+     "pins": [
+      {
+       "x": 0.8507,
+       "y": 0.795,
+       "c": "red"
+      }
+     ],
+     "about": "Lingular bronchus"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Trachea",
+     "opts": [
+      "Trachea",
+      "Cricoid cartilage",
+      "Right main bronchus",
+      "Thyroid gland",
+      "Oesophagus"
+     ],
+     "explain": "The trachea runs from the cricoid cartilage to its division into the main bronchi.",
+     "pins": [
+      {
+       "x": 0.4299,
+       "y": 0.47,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "About how many C-shaped cartilage rings does it have?",
+     "answer": "About 16–20",
+     "opts": [
+      "About 16–20",
+      "About 6–8",
+      "About 30–35",
+      "About 40–45",
+      "About 10–12"
+     ],
+     "explain": "The trachea has about 16 to 20 C-shaped rings of hyaline cartilage. The gap at the back of each ring is closed by trachealis muscle.",
+     "pins": [
+      {
+       "x": 0.4299,
+       "y": 0.47,
+       "c": "red"
+      }
+     ],
+     "about": "Trachea"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Right upper lobe bronchus | Right lower lobe bronchus | Left upper lobe bronchus | Left lower lobe bronchus",
+     "opts": [
+      "Right upper lobe bronchus | Right lower lobe bronchus | Left upper lobe bronchus | Left lower lobe bronchus",
+      "Right upper lobe bronchus | Left upper lobe bronchus | Right lower lobe bronchus | Left lower lobe bronchus",
+      "Right lower lobe bronchus | Right upper lobe bronchus | Left upper lobe bronchus | Left lower lobe bronchus",
+      "Right upper lobe bronchus | Right lower lobe bronchus | Left upper lobe bronchus | Lingular bronchus",
+      "Right upper lobe bronchus | Right lower lobe bronchus | Left upper lobe bronchus | Right middle lobe bronchus"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The right upper lobe bronchus (red and pink branches) leaves high up, close to the carina.. Green: The right lower lobe bronchi (blue and green) continue downwards.. Yellow: The left upper lobe bronchus (red and pink) goes up to the apex of the left lung.. Blue: The left lower lobe bronchi (blue) continue downwards..",
+     "pins": [
+      {
+       "x": 0.203,
+       "y": 0.63,
+       "c": "red"
+      },
+      {
+       "x": 0.2149,
+       "y": 0.87,
+       "c": "green"
+      },
+      {
+       "x": 0.8119,
+       "y": 0.64,
+       "c": "yellow"
+      },
+      {
+       "x": 0.7075,
+       "y": 0.905,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Thyroid cartilage | Thyroid gland | Cricoid cartilage | Hyoid bone",
+     "opts": [
+      "Thyroid cartilage | Thyroid gland | Cricoid cartilage | Hyoid bone",
+      "Cricoid cartilage | Thyroid gland | Thyroid cartilage | Hyoid bone",
+      "Hyoid bone | Thyroid gland | Cricoid cartilage | Thyroid cartilage",
+      "Left lower lobe bronchus | Thyroid gland | Cricoid cartilage | Hyoid bone",
+      "Hyoid bone | Thyroid gland | Cricoid cartilage | Right main bronchus"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The thyroid cartilage forms the front of the larynx.. Green: The thyroid gland lies on the side of the larynx and upper trachea.. Yellow: The cricoid ring lies below the thyroid cartilage.. Blue: The hyoid bone sits at the top of the model, above the larynx..",
+     "pins": [
+      {
+       "x": 0.5284,
+       "y": 0.16,
+       "c": "red"
+      },
+      {
+       "x": 0.3493,
+       "y": 0.24,
+       "c": "green"
+      },
+      {
+       "x": 0.4836,
+       "y": 0.2617,
+       "c": "yellow"
+      },
+      {
+       "x": 0.4567,
+       "y": 0.04,
+       "c": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-07",
+   "spec": "model",
+   "system": "hn",
+   "set": "mset-1",
+   "order": 25,
+   "title": "Larynx model",
+   "view": "Seen from behind. The body's right is on your right.",
+   "replaces": [],
+   "lead": "",
+   "name": "Larynx from behind (model)",
+   "image": {
+    "src": "img/sc/mast-m07-900.webp",
+    "w": 380,
+    "h": 770,
+    "src2x": "img/sc/mast-m07-1400.webp",
+    "w2x": 380,
+    "alt": "Model of the larynx seen from behind, with the epiglottis, arytenoid cartilages, intrinsic muscles and the back of the trachea",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "larynx.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Arytenoid cartilage",
+     "opts": [
+      "Arytenoid cartilage",
+      "Lamina of thyroid cartilage",
+      "Transverse arytenoid muscle",
+      "Posterior cricoarytenoid",
+      "Corniculate cartilage"
+     ],
+     "explain": "The two small pyramid-shaped arytenoid cartilages sit on the top of the cricoid lamina.",
+     "pins": [
+      {
+       "x": 0.3553,
+       "y": 0.3792,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which part of it does the vocal ligament attach to?",
+     "answer": "Vocal process",
+     "opts": [
+      "Vocal process",
+      "Muscular process",
+      "Apex",
+      "Base (on the cricoid)",
+      "Corniculate cartilage"
+     ],
+     "explain": "The vocal ligament runs from the vocal process (pointing forwards) of the arytenoid to the back of the thyroid cartilage. Muscles that move the arytenoid attach to its muscular process.",
+     "pins": [
+      {
+       "x": 0.3553,
+       "y": 0.3792,
+       "c": "red"
+      }
+     ],
+     "about": "Arytenoid cartilage"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Membranous wall of the trachea",
+     "opts": [
+      "Membranous wall of the trachea",
+      "Posterior cricoarytenoid",
+      "Transverse arytenoid muscle",
+      "Arytenoid cartilage",
+      "Superior horn of thyroid cartilage"
+     ],
+     "explain": "The back of the trachea has no cartilage: the gap in each C-shaped ring is closed by a membrane.",
+     "pins": [
+      {
+       "x": 0.4868,
+       "y": 0.8312,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which muscle lies in this wall?",
+     "answer": "Trachealis",
+     "opts": [
+      "Trachealis",
+      "Inferior constrictor",
+      "Cricopharyngeus",
+      "Longitudinal oesophageal muscle",
+      "Posterior cricoarytenoid"
+     ],
+     "explain": "Trachealis, a band of smooth muscle, joins the ends of the rings at the back. It lets the oesophagus in front of it bulge forward when food passes.",
+     "pins": [
+      {
+       "x": 0.4868,
+       "y": 0.8312,
+       "c": "red"
+      }
+     ],
+     "about": "Membranous wall of the trachea"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Superior horn of thyroid cartilage",
+     "opts": [
+      "Superior horn of thyroid cartilage",
+      "Lamina of thyroid cartilage",
+      "Arytenoid cartilage",
+      "Inferior horn of thyroid cartilage",
+      "Greater horn of hyoid"
+     ],
+     "explain": "The superior horn rises from the back edge of the thyroid lamina towards the hyoid.",
+     "pins": [
+      {
+       "x": 0.1579,
+       "y": 0.2078,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which ligament joins it to the greater horn of the hyoid?",
+     "answer": "Lateral thyrohyoid ligament",
+     "opts": [
+      "Lateral thyrohyoid ligament",
+      "Hyoepiglottic ligament",
+      "Cricothyroid ligament",
+      "Stylohyoid ligament",
+      "Median thyrohyoid ligament"
+     ],
+     "explain": "The lateral thyrohyoid ligament is the thickened back edge of the thyrohyoid membrane. It often holds a tiny triticeous cartilage.",
+     "pins": [
+      {
+       "x": 0.1579,
+       "y": 0.2078,
+       "c": "red"
+      }
+     ],
+     "about": "Superior horn of thyroid cartilage"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Epiglottis | Transverse arytenoid muscle | Posterior cricoarytenoid | Lamina of thyroid cartilage",
+     "opts": [
+      "Epiglottis | Transverse arytenoid muscle | Posterior cricoarytenoid | Lamina of thyroid cartilage",
+      "Epiglottis | Lamina of thyroid cartilage | Posterior cricoarytenoid | Transverse arytenoid muscle",
+      "Posterior cricoarytenoid | Transverse arytenoid muscle | Epiglottis | Lamina of thyroid cartilage",
+      "Epiglottis | Transverse arytenoid muscle | Superior horn of thyroid cartilage | Lamina of thyroid cartilage",
+      "Membranous wall of the trachea | Transverse arytenoid muscle | Posterior cricoarytenoid | Lamina of thyroid cartilage"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: Seen from behind, the epiglottis is the leaf-shaped plate above the laryngeal inlet.. Green: The transverse arytenoid joins the backs of the two arytenoids.. Yellow: The posterior cricoarytenoid muscles cover the back of the cricoid lamina.. Blue: From behind you see the inside of the thyroid laminae on each side..",
+     "pins": [
+      {
+       "x": 0.4474,
+       "y": 0.1558,
+       "c": "red"
+      },
+      {
+       "x": 0.4947,
+       "y": 0.4455,
+       "c": "green"
+      },
+      {
+       "x": 0.3947,
+       "y": 0.5714,
+       "c": "yellow"
+      },
+      {
+       "x": 0.2237,
+       "y": 0.3052,
+       "c": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-08",
+   "spec": "model",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 26,
+   "title": "Stomach model, opened",
+   "view": "Front half removed. The oesophagus is at the top, the duodenum on the left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Stomach, opened (model)",
+   "image": {
+    "src": "img/sc/mast-m08-900.webp",
+    "w": 640,
+    "h": 420,
+    "src2x": "img/sc/mast-m08-1400.webp",
+    "w2x": 640,
+    "alt": "Model of the stomach cut open from the front, showing its inner folds, the oesophagus and the start of the duodenum",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "stomach.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Rugae",
+     "opts": [
+      "Rugae",
+      "Gastric ulcer",
+      "Greater curvature",
+      "Fundus",
+      "Plicae circulares"
+     ],
+     "explain": "Rugae are the folds inside the stomach.",
+     "pins": [
+      {
+       "x": 0.7031,
+       "y": 0.5952,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "What happens to these folds as the stomach fills?",
+     "answer": "They flatten out",
+     "opts": [
+      "They flatten out",
+      "They become deeper",
+      "They close the pylorus",
+      "They produce bile",
+      "They do not change"
+     ],
+     "explain": "Rugae are folds of mucosa and submucosa. They flatten as the stomach fills, which lets it stretch to hold a meal.",
+     "pins": [
+      {
+       "x": 0.7031,
+       "y": 0.5952,
+       "c": "red"
+      }
+     ],
+     "about": "Rugae"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Pyloric sphincter",
+     "opts": [
+      "Pyloric sphincter",
+      "Duodenum",
+      "Gastric ulcer",
+      "Rugae",
+      "Cardiac orifice"
+     ],
+     "explain": "The pyloric sphincter is the thick ring of muscle at the outlet of the stomach into the duodenum.",
+     "pins": [
+      {
+       "x": 0.25,
+       "y": 0.4405,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which muscle layer is thickened to form it?",
+     "answer": "Circular muscle layer",
+     "opts": [
+      "Circular muscle layer",
+      "Longitudinal muscle layer",
+      "Oblique muscle layer",
+      "Muscularis mucosae",
+      "Submucosa"
+     ],
+     "explain": "The middle circular layer of the muscularis externa thickens to form the pyloric sphincter. In infantile pyloric stenosis it is too thick, causing projectile vomiting.",
+     "pins": [
+      {
+       "x": 0.25,
+       "y": 0.4405,
+       "c": "red"
+      }
+     ],
+     "about": "Pyloric sphincter"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Fundus",
+     "opts": [
+      "Fundus",
+      "Cardiac orifice",
+      "Oesophagus",
+      "Rugae",
+      "Body of the stomach"
+     ],
+     "explain": "The fundus is the dome of the stomach above the level of the cardiac orifice.",
+     "pins": [
+      {
+       "x": 0.8438,
+       "y": 0.25,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "What does it usually hold, seen as a dark bubble on a chest X-ray?",
+     "answer": "Swallowed air",
+     "opts": [
+      "Swallowed air",
+      "Most of the gastric acid",
+      "Undigested food",
+      "Bile from the duodenum",
+      "Mucus only"
+     ],
+     "explain": "The fundus is the highest part of the stomach when you stand, so swallowed air collects there and shows as the gastric air bubble under the left dome of the diaphragm.",
+     "pins": [
+      {
+       "x": 0.8438,
+       "y": 0.25,
+       "c": "red"
+      }
+     ],
+     "about": "Fundus"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Gastric ulcer",
+     "opts": [
+      "Gastric ulcer",
+      "Rugae",
+      "Pyloric sphincter",
+      "Cardiac orifice",
+      "Gastric rugae"
+     ],
+     "explain": "The dark red crater on the lesser curvature represents a peptic (gastric) ulcer.",
+     "pins": [
+      {
+       "x": 0.5703,
+       "y": 0.5048,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "A bleeding ulcer high on the lesser curvature most likely erodes which artery?",
+     "answer": "Left gastric artery",
+     "opts": [
+      "Left gastric artery",
+      "Short gastric arteries",
+      "Right gastroepiploic artery",
+      "Splenic artery",
+      "Gastroduodenal artery"
+     ],
+     "explain": "The left and right gastric arteries run along the lesser curvature, so ulcers there bleed from them. Ulcers on the back of the first part of the duodenum bleed from the gastroduodenal artery.",
+     "pins": [
+      {
+       "x": 0.5703,
+       "y": 0.5048,
+       "c": "red"
+      }
+     ],
+     "about": "Gastric ulcer"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Oesophagus | Cardiac orifice | Duodenum | Greater curvature",
+     "opts": [
+      "Oesophagus | Cardiac orifice | Duodenum | Greater curvature",
+      "Oesophagus | Greater curvature | Duodenum | Cardiac orifice",
+      "Greater curvature | Cardiac orifice | Duodenum | Oesophagus",
+      "Oesophagus | Cardiac orifice | Fundus | Greater curvature",
+      "Oesophagus | Duodenum | Rugae | Greater curvature"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The oesophagus enters the stomach at the cardiac orifice.. Green: The cardiac orifice is where the oesophagus opens into the stomach.. Yellow: The first part of the duodenum follows the pylorus.. Blue: The greater curvature is the long, convex lower border of the stomach..",
+     "pins": [
+      {
+       "x": 0.6797,
+       "y": 0.0476,
+       "c": "red"
+      },
+      {
+       "x": 0.6641,
+       "y": 0.1905,
+       "c": "green"
+      },
+      {
+       "x": 0.1016,
+       "y": 0.5714,
+       "c": "yellow"
+      },
+      {
+       "x": 0.7188,
+       "y": 0.8452,
+       "c": "blue"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -19,7 +19,7 @@ for c in sp.get('colours', []):
 autos = sp.get('auto', []); autos = [autos] if isinstance(autos, dict) else autos
 hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV)
 for a in autos:  # bright, saturated label ink (text, arrows); 'only' limits it to label areas, 'keep' protects areas
-    am = ((hsv[:, :, 1] > a.get('s', 185)) & (hsv[:, :, 2] > a.get('v', 150)) & (hsv[:, :, 1] <= a.get('smax', 255)) & (hsv[:, :, 2] <= a.get('vmax', 255))).astype(np.uint8) * 255
+    am = ((hsv[:, :, 1] > a.get('s', 185)) & (hsv[:, :, 2] > a.get('v', 150)) & (hsv[:, :, 1] <= a.get('smax', 255)) & (hsv[:, :, 2] <= a.get('vmax', 255)) & (hsv[:, :, 0] >= a.get('hue', [0, 180])[0]) & (hsv[:, :, 0] <= a.get('hue', [0, 180])[1])).astype(np.uint8) * 255
     if a.get('only'):
         reg = np.zeros((H, W), np.uint8)
         for r in a['only']: reg[int(r[1]):int(r[3]), int(r[0]):int(r[2])] = 255
