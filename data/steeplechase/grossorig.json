@@ -1,5 +1,5 @@
 {
- "note": "DOMiNANCE Originals for the gross steeplechase, on openly licensed real-bone photos by MAKY.OREL (Wikimedia Commons). Built by editor/sc-gross-orig.py.",
+ "note": "DOMiNANCE Originals for the gross steeplechase, on openly licensed real-bone photos by MAKY.OREL (Wikimedia Commons). Set 2 has areas painted by us. Built by editor/sc-gross-orig.py.",
  "systems": [
   {
    "id": "ul",
@@ -36,6 +36,10 @@
   {
    "id": "oset-1",
    "title": "Originals Set 1: bones"
+  },
+  {
+   "id": "oset-2",
+   "title": "Originals Set 2: painted areas"
   }
  ],
  "stations": [
@@ -733,25 +737,25 @@
    "title": "Station 11",
    "lead": "",
    "image": {
-    "key": "grossorig/w12",
+    "key": "grossorig/p12",
     "alt": "Close-up of the upper end of a shoulder bone with two processes",
-    "src": "img/sc/gorig-w12-900.webp",
+    "src": "img/sc/gorig-p12-900.webp",
     "w": 675,
     "h": 900,
-    "src2x": "img/sc/gorig-w12-1400.webp",
+    "src2x": "img/sc/gorig-p12-1400.webp",
     "w2x": 1050,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Scapula_-_coracoid,_acromion.jpg",
-     "note": "resized"
+     "note": "resized; area painted"
     }
    },
    "pointers": [],
    "questions": [
     {
      "k": "a",
-     "text": "Name the bent, finger-like process curving forward in this photo",
+     "text": "Identify the area painted red",
      "type": "short",
      "answer": "Coracoid process",
      "accept": [
@@ -931,25 +935,25 @@
    "title": "Station 14",
    "lead": "",
    "image": {
-    "key": "grossorig/w15",
+    "key": "grossorig/p15",
     "alt": "Lower end of an arm bone seen from behind",
-    "src": "img/sc/gorig-w15-900.webp",
+    "src": "img/sc/gorig-p15-900.webp",
     "w": 900,
     "h": 675,
-    "src2x": "img/sc/gorig-w15-1400.webp",
+    "src2x": "img/sc/gorig-p15-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Humerus_-_olecranon_fossa_(posterior).jpg",
-     "note": "resized"
+     "note": "resized; area painted"
     }
    },
    "pointers": [],
    "questions": [
     {
      "k": "a",
-     "text": "Name the deep hollow above the trochlea on the back of the lower end",
+     "text": "Identify the area painted red",
      "type": "short",
      "answer": "Olecranon fossa",
      "accept": [
@@ -1061,18 +1065,18 @@
    "title": "Station 16",
    "lead": "",
    "image": {
-    "key": "grossorig/w17",
+    "key": "grossorig/p17",
     "alt": "Upper ends of three forearm bones",
-    "src": "img/sc/gorig-w17-900.webp",
+    "src": "img/sc/gorig-p17-900.webp",
     "w": 900,
     "h": 810,
-    "src2x": "img/sc/gorig-w17-1400.webp",
+    "src2x": "img/sc/gorig-p17-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Ulna_-_olecranon_(anterior,_lateral).jpg",
-     "note": "resized"
+     "note": "resized; area painted"
     }
    },
    "pointers": [],
@@ -1091,7 +1095,7 @@
     },
     {
      "k": "b",
-     "text": "Name the large C-shaped notch at the upper end",
+     "text": "Identify the area painted red on the left bone",
      "type": "short",
      "answer": "Trochlear notch",
      "accept": [
@@ -1124,33 +1128,48 @@
    "title": "Station 17",
    "lead": "",
    "image": {
-    "key": "grossorig/w18",
+    "key": "grossorig/p18",
     "alt": "Upper end of a thigh bone seen from the front",
-    "src": "img/sc/gorig-w18-900.webp",
+    "src": "img/sc/gorig-p18-900.webp",
     "w": 775,
     "h": 900,
-    "src2x": "img/sc/gorig-w18-1400.webp",
+    "src2x": "img/sc/gorig-p18-1400.webp",
     "w2x": 1205,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Femur_-_caput_femoris_(anterior).jpg",
-     "note": "resized; specimen label removed"
+     "note": "resized; specimen label removed; area painted"
     }
    },
    "pointers": [],
    "questions": [
     {
      "k": "a",
-     "text": "Identify this bone",
+     "text": "Identify the area painted red",
      "type": "short",
-     "answer": "Femur (upper end)",
+     "answer": "Greater trochanter",
      "accept": [
-      "femur",
-      "thigh bone"
+      "greater trochanter"
      ],
-     "explain": "A round head on a long neck, with the greater trochanter at the top of the shaft: the upper end of the femur.",
+     "explain": "The greater trochanter is the large bump at the top of the femoral shaft, lateral to the neck. It can be felt on the side of the hip, about a hand's breadth below the iliac crest.",
      "marks": 1
+    },
+    {
+     "k": "a2",
+     "text": "Name three muscles attached to it",
+     "type": "points",
+     "points": [
+      "Gluteus medius",
+      "Gluteus minimus",
+      "Piriformis",
+      "Obturator internus with the gemelli",
+      "Obturator externus (trochanteric fossa)"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Gluteus medius; Gluteus minimus; Piriformis; Obturator internus with the gemelli; Obturator externus (trochanteric fossa)",
+     "explain": "Gluteus medius and minimus insert on it and are supplied by the superior gluteal nerve; if they are weak, the pelvis drops on the opposite side when the patient stands on one leg (positive Trendelenburg sign). Catch: gluteus maximus inserts on the gluteal tuberosity and iliotibial tract, not the greater trochanter."
     },
     {
      "k": "b",
@@ -1324,18 +1343,18 @@
    "title": "Station 20",
    "lead": "",
    "image": {
-    "key": "grossorig/w21",
+    "key": "grossorig/p21",
     "alt": "Upper end of a leg bone seen from above",
-    "src": "img/sc/gorig-w21-900.webp",
+    "src": "img/sc/gorig-p21-900.webp",
     "w": 900,
     "h": 707,
-    "src2x": "img/sc/gorig-w21-1400.webp",
+    "src2x": "img/sc/gorig-p21-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Tibia_-_facies_articularis_superior.jpg",
-     "note": "resized"
+     "note": "resized; area painted"
     }
    },
    "pointers": [],
@@ -1357,7 +1376,7 @@
     },
     {
      "k": "b",
-     "text": "Name the raised area between the two articular surfaces",
+     "text": "Identify the area painted red",
      "type": "short",
      "answer": "Intercondylar eminence",
      "accept": [
@@ -1653,6 +1672,555 @@
     }
    ],
    "name": "Skeleton of the foot"
+  },
+  {
+   "id": "GO-H01",
+   "system": "hn",
+   "set": "oset-2",
+   "order": 24,
+   "title": "Station 1",
+   "lead": "",
+   "image": {
+    "key": "grossorig/p04",
+    "alt": "Mandible seen from the side, with an area painted red",
+    "src": "img/sc/gorig-p04-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/gorig-p04-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Cranium_-_mandibula_(lateral_view).jpg",
+     "note": "resized; area painted"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the area painted red",
+     "type": "short",
+     "answer": "Condylar process (head of the mandible)",
+     "accept": [
+      "condylar process",
+      "condyle",
+      "head of mandible",
+      "head of the mandible",
+      "mandibular condyle",
+      "condyle of mandible"
+     ],
+     "explain": "The condylar process is the back process at the top of the ramus. Its head joins the mandibular fossa of the temporal bone. The front process is the coronoid process, for temporalis.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which joint does it form?",
+     "type": "short",
+     "answer": "Temporomandibular joint",
+     "accept": [
+      "temporomandibular joint",
+      "tmj",
+      "temporomandibular"
+     ],
+     "explain": "A synovial joint with an articular disc dividing it into upper and lower compartments: gliding happens in the upper one, hinge movement in the lower.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which muscle inserts on the neck just below it?",
+     "type": "short",
+     "answer": "Lateral pterygoid",
+     "accept": [
+      "lateral pterygoid"
+     ],
+     "explain": "Lateral pterygoid inserts on the pterygoid fovea of the neck and on the disc. It pulls the head forward to open the mouth and protrude the jaw.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "When the jaw dislocates after a big yawn, where does this part come to lie?",
+     "type": "short",
+     "answer": "In front of the articular tubercle (eminence)",
+     "accept": [
+      "in front of articular tubercle",
+      "anterior to articular eminence",
+      "in front of articular eminence",
+      "anterior to articular tubercle",
+      "infratemporal fossa"
+     ],
+     "explain": "The head slides forward over the articular tubercle and gets stuck in front of it, held by spasm of masseter, temporalis and medial pterygoid. It is reduced by pressing down on the back teeth, then pushing back.",
+     "marks": 1
+    }
+   ],
+   "name": "Mandible: condylar process"
+  },
+  {
+   "id": "GO-H02",
+   "system": "back",
+   "set": "oset-2",
+   "order": 25,
+   "title": "Station 2",
+   "lead": "",
+   "image": {
+    "key": "grossorig/n04",
+    "alt": "A vertebra seen from the side, with an upward peg painted red",
+    "src": "img/sc/gorig-n04-900.webp",
+    "w": 675,
+    "h": 900,
+    "src2x": "img/sc/gorig-n04-1400.webp",
+    "w2x": 1050,
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Vertebra_-_axis_(lateral_view).jpg",
+     "note": "resized; area painted"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify this bone",
+     "type": "short",
+     "answer": "Axis (second cervical vertebra, C2)",
+     "accept": [
+      "axis",
+      "c2",
+      "second cervical vertebra",
+      "2nd cervical vertebra"
+     ],
+     "explain": "The axis is the only vertebra with a peg (the dens) rising from its body.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Identify the area painted red",
+     "type": "short",
+     "answer": "Dens (odontoid process)",
+     "accept": [
+      "dens",
+      "odontoid process",
+      "odontoid peg",
+      "dens of axis",
+      "odontoid"
+     ],
+     "explain": "The dens is the body of the atlas that has fused to the axis during development. It projects up into the ring of the atlas.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which ligament holds the red part against the back of the anterior arch of the atlas?",
+     "type": "short",
+     "answer": "Transverse ligament of the atlas",
+     "accept": [
+      "transverse ligament",
+      "transverse ligament of atlas",
+      "transverse ligament of the atlas",
+      "cruciform ligament",
+      "cruciate ligament of atlas"
+     ],
+     "explain": "The transverse ligament (part of the cruciform ligament) stops the dens moving back into the spinal cord. If it ruptures, as can happen in rheumatoid arthritis, the dens can compress the cord.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which movement happens mainly around the red part?",
+     "type": "short",
+     "answer": "Rotation of the head (the 'no' movement)",
+     "accept": [
+      "rotation",
+      "rotation of the head",
+      "no movement",
+      "turning the head",
+      "side to side rotation"
+     ],
+     "explain": "The atlas and skull turn around the dens at the atlanto-axial joints. Catch: nodding ('yes') happens at the atlanto-occipital joints.",
+     "marks": 1
+    }
+   ],
+   "name": "Axis: dens"
+  },
+  {
+   "id": "GO-H03",
+   "system": "abdpel",
+   "set": "oset-2",
+   "order": 26,
+   "title": "Station 3",
+   "lead": "",
+   "image": {
+    "key": "grossorig/n05",
+    "alt": "A hip bone seen from the side, with areas painted red and blue",
+    "src": "img/sc/gorig-n05-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/gorig-n05-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Pelvis_-_os_coxae_(lateral_view)_2.jpg",
+     "note": "resized; area painted"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the area painted red",
+     "type": "short",
+     "answer": "Acetabulum",
+     "accept": [
+      "acetabulum"
+     ],
+     "explain": "The cup-shaped socket that holds the head of the femur. Its rim is deepened by a ring of fibrocartilage, the acetabular labrum.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Identify the opening painted blue",
+     "type": "short",
+     "answer": "Obturator foramen",
+     "accept": [
+      "obturator foramen"
+     ],
+     "explain": "The large opening between the pubis and ischium, closed in life by the obturator membrane except for a small canal at its top.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which three bones meet in the red area?",
+     "type": "points",
+     "points": [
+      "Ilium",
+      "Ischium",
+      "Pubis"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Ilium; Ischium; Pubis",
+     "explain": "They meet at a Y-shaped cartilage in the floor of the acetabulum and fuse at about 15 to 17 years."
+    },
+    {
+     "k": "d",
+     "text": "Which nerve passes through the canal at the top of the blue opening?",
+     "type": "short",
+     "answer": "Obturator nerve",
+     "accept": [
+      "obturator nerve",
+      "obturator"
+     ],
+     "explain": "The obturator nerve (L2–L4) and vessels pass through the obturator canal to supply the adductor muscles of the thigh. A hernia here (obturator hernia) can press on the nerve and cause pain down the inner thigh.",
+     "marks": 1
+    }
+   ],
+   "name": "Hip bone: acetabulum and obturator foramen"
+  },
+  {
+   "id": "GO-H04",
+   "system": "ul",
+   "set": "oset-2",
+   "order": 27,
+   "title": "Station 4",
+   "lead": "",
+   "image": {
+    "key": "grossorig/n09",
+    "alt": "Upper ends of two forearm bones, one end painted red",
+    "src": "img/sc/gorig-n09-900.webp",
+    "w": 900,
+    "h": 696,
+    "src2x": "img/sc/gorig-n09-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Radius_-_proximal_end.jpg",
+     "note": "resized; area painted"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify these bones",
+     "type": "short",
+     "answer": "Radius",
+     "accept": [
+      "radius",
+      "radii"
+     ],
+     "explain": "A small disc-shaped head on a narrow neck: the upper end of the radius.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Identify the area painted red",
+     "type": "short",
+     "answer": "Head of the radius",
+     "accept": [
+      "head of radius",
+      "head of the radius",
+      "radial head",
+      "head"
+     ],
+     "explain": "The disc-shaped head has a shallow cup on top for the capitulum of the humerus and a smooth rim that turns in the radial notch of the ulna.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which ligament encircles it?",
+     "type": "short",
+     "answer": "Annular ligament",
+     "accept": [
+      "annular ligament",
+      "annular ligament of radius"
+     ],
+     "explain": "The annular ligament wraps round the head and is attached to the front and back of the radial notch of the ulna, holding the head in place while it turns in pronation and supination.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "A toddler is swung by the hands and then will not use one arm. What has happened to the red part?",
+     "type": "short",
+     "answer": "It has slipped partly out of the annular ligament (pulled elbow)",
+     "accept": [
+      "pulled elbow",
+      "nursemaids elbow",
+      "nursemaid's elbow",
+      "subluxation",
+      "radial head subluxation",
+      "subluxed",
+      "slipped out of annular ligament"
+     ],
+     "explain": "In young children the head is small, so a sudden pull can draw it partly through the annular ligament (radial head subluxation, 'nursemaid's elbow'). Turning the forearm into supination usually puts it back.",
+     "marks": 1
+    }
+   ],
+   "name": "Radius: head"
+  },
+  {
+   "id": "GO-H05",
+   "system": "ll",
+   "set": "oset-2",
+   "order": 28,
+   "title": "Station 5",
+   "lead": "",
+   "image": {
+    "key": "grossorig/n14",
+    "alt": "Lower end of a thigh bone seen from behind, with an area painted red",
+    "src": "img/sc/gorig-n14-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/gorig-n14-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Femur_-_epicondylus_lateralis_et_medialis_(posterior_view).jpg",
+     "note": "resized; area painted"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the area painted red",
+     "type": "short",
+     "answer": "Intercondylar fossa (notch)",
+     "accept": [
+      "intercondylar fossa",
+      "intercondylar notch"
+     ],
+     "explain": "The deep notch between the two femoral condyles at the back of the lower end of the femur.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the ligaments attached to its walls, and where",
+     "type": "points",
+     "points": [
+      "Anterior cruciate: inner (medial) surface of the lateral condyle",
+      "Posterior cruciate: inner (lateral) surface of the medial condyle"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Anterior cruciate: inner (medial) surface of the lateral condyle; Posterior cruciate: inner (lateral) surface of the medial condyle",
+     "explain": "Remember 'LAMP': the Lateral condyle takes the Anterior cruciate, the Medial condyle takes the Posterior. Each is named for where it attaches on the tibia."
+    },
+    {
+     "k": "c",
+     "text": "Which artery lies just behind this end of the bone and is at risk when it breaks just above the condyles?",
+     "type": "short",
+     "answer": "Popliteal artery",
+     "accept": [
+      "popliteal artery",
+      "popliteal"
+     ],
+     "explain": "The popliteal artery lies deepest in the popliteal fossa, right against the back of the femur. In a supracondylar fracture, gastrocnemius tilts the lower fragment backwards onto the artery.",
+     "marks": 1
+    }
+   ],
+   "name": "Femur: intercondylar fossa"
+  },
+  {
+   "id": "GO-H06",
+   "system": "abdpel",
+   "set": "oset-2",
+   "order": 29,
+   "title": "Station 6",
+   "lead": "",
+   "image": {
+    "key": "grossorig/n15",
+    "alt": "An articulated pelvis seen from the front, with areas painted red and blue",
+    "src": "img/sc/gorig-n15-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/gorig-n15-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Pelvis_-_os_coxae,_os_sacrum_(frontal_view).jpg",
+     "note": "resized; area painted"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the joint painted red",
+     "type": "short",
+     "answer": "Pubic symphysis",
+     "accept": [
+      "pubic symphysis",
+      "symphysis pubis",
+      "symphysis"
+     ],
+     "explain": "The joint in the midline where the bodies of the two pubic bones meet.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "What type of joint is it?",
+     "type": "short",
+     "answer": "Secondary cartilaginous joint (symphysis)",
+     "accept": [
+      "secondary cartilaginous",
+      "secondary cartilaginous joint",
+      "symphysis",
+      "fibrocartilaginous",
+      "cartilaginous",
+      "fibrocartilaginous joint"
+     ],
+     "explain": "The two bone ends are covered with hyaline cartilage and joined by a disc of fibrocartilage. It loosens a little in late pregnancy.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Identify the area painted blue",
+     "type": "short",
+     "answer": "Sacral promontory",
+     "accept": [
+      "sacral promontory",
+      "promontory",
+      "promontory of sacrum",
+      "base of sacrum"
+     ],
+     "explain": "The front edge of the top of the S1 vertebral body, jutting into the pelvic inlet. It is the back landmark of the inlet.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "The distance from the blue area to the upper edge of the red joint is which diameter of the pelvic inlet?",
+     "type": "short",
+     "answer": "True (anatomical) conjugate",
+     "accept": [
+      "true conjugate",
+      "anatomical conjugate",
+      "conjugate",
+      "anteroposterior diameter",
+      "true conjugate diameter"
+     ],
+     "explain": "The true conjugate runs from the sacral promontory to the upper border of the pubic symphysis, about 11 cm. The obstetric conjugate, to the nearest point on the back of the symphysis, is a little shorter and is the narrowest space the baby's head must pass.",
+     "marks": 1
+    }
+   ],
+   "name": "Pelvis: pubic symphysis and sacral promontory"
+  },
+  {
+   "id": "GO-H07",
+   "system": "hn",
+   "set": "oset-2",
+   "order": 30,
+   "title": "Station 7",
+   "lead": "",
+   "image": {
+    "key": "grossorig/n01",
+    "alt": "A skull seen from the side, with a bar of bone painted red",
+    "src": "img/sc/gorig-n01-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/gorig-n01-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Cranium_-_lateral_view.jpg",
+     "note": "resized; area painted"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the area painted red",
+     "type": "short",
+     "answer": "Zygomatic arch",
+     "accept": [
+      "zygomatic arch",
+      "zygoma"
+     ],
+     "explain": "The bar of bone on the side of the face, in front of the ear, that forms the cheekbone's link to the temporal bone.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which two bones form it?",
+     "type": "points",
+     "points": [
+      "Zygomatic process of the temporal bone",
+      "Temporal process of the zygomatic bone"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Zygomatic process of the temporal bone; Temporal process of the zygomatic bone",
+     "explain": "The two processes meet at an oblique suture in the middle of the arch."
+    },
+    {
+     "k": "c",
+     "text": "Which muscle arises from its lower border?",
+     "type": "short",
+     "answer": "Masseter",
+     "accept": [
+      "masseter"
+     ],
+     "explain": "Masseter runs from the arch down to the outer surface of the ramus and angle of the mandible, and closes the jaw. A depressed arch fracture can make opening the mouth painful.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which muscle passes deep to it to reach the coronoid process?",
+     "type": "short",
+     "answer": "Temporalis",
+     "accept": [
+      "temporalis",
+      "temporal muscle"
+     ],
+     "explain": "Temporalis fans out from the temporal fossa, and its tendon passes under the arch to the coronoid process of the mandible.",
+     "marks": 1
+    }
+   ],
+   "name": "Skull: zygomatic arch"
   }
  ]
 }
