@@ -540,7 +540,7 @@ textarea.scin{resize:vertical}
 .scstage .zhint{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;align-items:center;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}.scstage .zhint svg{width:14px;height:14px}
 .scfig.big .scpic{width:100%}
 .scqs{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:10px}
-.scqs li{display:grid;grid-template-columns:22px 1fr;gap:6px}.scqs .qk{font-weight:800;color:var(--gold)}.scqs p{margin:0 0 6px;font-size:16px}
+.scqs>li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px}.scqs .qk{font-weight:800;color:var(--gold)}.scqs>li>div>p{margin:0 0 6px;font-size:16px}
 .center{text-align:center}
 .acard{padding:12px 14px;border-radius:12px;border:1px solid var(--edge);background:var(--panel);margin:10px 0;border-left:3px solid var(--gold)}
 .acard .aq{margin:0 0 4px;font-size:13px;color:var(--muted)}.acard .ans{margin:0;font-size:18px;font-weight:750}
@@ -621,7 +621,7 @@ body:has(.overlay),body:has(.zoom),body:has(.sczoom),body:has(.sclearn){overflow
 .h2row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.h2row h2{margin-right:auto}
 
 /* steeplechase: one question at a time, key features first, clear photo */
-.scqs li.open{display:block}.scqs li.open .acard{margin:0}
+.scqs>li.open{display:block}.scqs li.open .acard{margin:0}
 .qshow{margin-top:8px}
 .ptsh{margin:6px 0 2px;font-size:12.5px;font-weight:750;letter-spacing:.3px;text-transform:uppercase;color:var(--gold-solid)}
 .ptsh.sub{color:var(--muted)}
