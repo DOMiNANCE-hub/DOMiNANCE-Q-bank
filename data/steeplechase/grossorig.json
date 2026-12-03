@@ -2337,6 +2337,886 @@
     }
    ],
    "name": "Trachea and bronchial tree (model)"
+  },
+  {
+   "id": "GO-M02",
+   "system": "hn",
+   "set": "oset-3",
+   "order": 32,
+   "title": "Station 2",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r02",
+    "alt": "A head model cut down the middle, showing the nasal cavity, mouth and pharynx, with letters A to G",
+    "src": "img/sc/gorig-r02-900.webp",
+    "w": 724,
+    "h": 900,
+    "credit": {
+     "by": "RWhitwam",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Upper_respiratory_tract_structures_unlabeled.png",
+     "note": "resized"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the structures labelled E",
+     "type": "short",
+     "answer": "Nasal conchae (superior, middle and inferior)",
+     "accept": [
+      "nasal conchae",
+      "conchae",
+      "turbinates",
+      "nasal turbinates",
+      "superior middle and inferior conchae"
+     ],
+     "explain": "The three curled shelves on the lateral wall. The superior and middle conchae belong to the ethmoid bone; the inferior concha is a bone of its own. Each roofs a meatus.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Identify the spaces labelled D",
+     "type": "short",
+     "answer": "Paranasal sinuses (frontal and sphenoidal)",
+     "accept": [
+      "paranasal sinuses",
+      "frontal and sphenoidal sinuses",
+      "frontal and sphenoid sinuses",
+      "sinuses"
+     ],
+     "explain": "The upper pointer is the frontal sinus in the frontal bone; the back one is the sphenoidal sinus in the body of the sphenoid, just below the pituitary.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Identify the region labelled B",
+     "type": "short",
+     "answer": "Nasopharynx",
+     "accept": [
+      "nasopharynx"
+     ],
+     "explain": "The nasopharynx lies behind the nasal cavity and above the soft palate. It contains the pharyngeal tonsil (adenoid) and the openings of the auditory tubes.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Identify the region labelled A",
+     "type": "short",
+     "answer": "Oropharynx",
+     "accept": [
+      "oropharynx"
+     ],
+     "explain": "The oropharynx lies behind the mouth, from the soft palate down to the tip of the epiglottis. The palatine tonsils sit in its side walls.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Name the opening labelled C, joining the nasal cavity to B",
+     "type": "short",
+     "answer": "Choana (internal naris, posterior nasal aperture)",
+     "accept": [
+      "choana",
+      "choanae",
+      "internal naris",
+      "internal nares",
+      "posterior nasal aperture"
+     ],
+     "explain": "The two choanae open from the back of the nasal cavity into the nasopharynx, one each side of the back edge of the nasal septum (vomer).",
+     "marks": 1
+    },
+    {
+     "k": "f",
+     "text": "Which tube opens into the side wall of B, just behind the inferior concha, and leads to the middle ear?",
+     "type": "short",
+     "answer": "Pharyngotympanic (auditory, Eustachian) tube",
+     "accept": [
+      "pharyngotympanic tube",
+      "auditory tube",
+      "eustachian tube",
+      "pharyngotympanic"
+     ],
+     "explain": "It equalises pressure in the middle ear. In children it is short and level, so throat infections spread easily to the middle ear (otitis media); enlarged adenoids can block it.",
+     "marks": 1
+    }
+   ],
+   "name": "Nasal cavity and pharynx (sagittal model)"
+  },
+  {
+   "id": "GO-M03",
+   "system": "hn",
+   "set": "oset-3",
+   "order": 33,
+   "title": "Station 3",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r03",
+    "alt": "A larynx model from the front, with two halves cut down the middle beside it, and letters A to F",
+    "src": "img/sc/gorig-r03-900.webp",
+    "w": 900,
+    "h": 705,
+    "credit": {
+     "by": "RWhitwam",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Larynx_for_labeling.png",
+     "note": "resized; answer list removed"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the bone labelled A",
+     "type": "short",
+     "answer": "Hyoid bone",
+     "accept": [
+      "hyoid",
+      "hyoid bone"
+     ],
+     "explain": "The U-shaped hyoid lies at C3 and is not joined to any other bone; the larynx hangs from it by the thyrohyoid membrane.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Identify the cartilage labelled B",
+     "type": "short",
+     "answer": "Thyroid cartilage",
+     "accept": [
+      "thyroid cartilage",
+      "thyroid"
+     ],
+     "explain": "Its two laminae meet in front at the laryngeal prominence (Adam's apple). It is the largest cartilage of the larynx.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Identify the structure labelled C",
+     "type": "short",
+     "answer": "Epiglottis",
+     "accept": [
+      "epiglottis"
+     ],
+     "explain": "The leaf-shaped elastic cartilage behind the root of the tongue. It folds back over the laryngeal inlet when you swallow.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Identify the folds labelled D and E",
+     "type": "points",
+     "points": [
+      "D: vestibular (false vocal) fold",
+      "E: vocal (true vocal) fold"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "D: vestibular (false vocal) fold; E: vocal (true vocal) fold",
+     "explain": "The vocal folds are lower and are the ones that vibrate to make sound; the gap between them is the rima glottidis, the narrowest part of the adult larynx. The space between D and E is the laryngeal ventricle."
+    },
+    {
+     "k": "e",
+     "text": "Identify the cartilage labelled F, and give its vertebral level",
+     "type": "short",
+     "answer": "Cricoid cartilage, at C6",
+     "accept": [
+      "cricoid cartilage c6",
+      "cricoid cartilage",
+      "cricoid",
+      "cricoid c6"
+     ],
+     "explain": "The only complete ring of cartilage in the airway, shaped like a signet ring, wide at the back. At C6 the larynx becomes the trachea and the pharynx becomes the oesophagus.",
+     "marks": 1
+    },
+    {
+     "k": "f",
+     "text": "Name the orange, lobulated organ lying on the side of the model below B",
+     "type": "short",
+     "answer": "Thyroid gland",
+     "accept": [
+      "thyroid gland",
+      "thyroid",
+      "lobe of thyroid gland"
+     ],
+     "explain": "Its lobes lie on the sides of the larynx and trachea, joined by the isthmus over the 2nd to 4th tracheal rings. It moves up when you swallow because it is enclosed in the pretracheal fascia.",
+     "marks": 1
+    }
+   ],
+   "name": "Larynx (model)"
+  },
+  {
+   "id": "GO-M04",
+   "system": "thorax",
+   "set": "oset-3",
+   "order": 34,
+   "title": "Station 4",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r04",
+    "alt": "A torso model with the front chest wall removed, the lungs cut open, an area painted red and a tube painted blue",
+    "src": "img/sc/gorig-r04-900.webp",
+    "w": 900,
+    "h": 602,
+    "src2x": "img/sc/gorig-r04-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "John Campbell",
+     "lic": "CC BY 2.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Lung_dissection_model_1.jpg",
+     "note": "resized; areas painted"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the part of the lung painted red",
+     "type": "short",
+     "answer": "Middle lobe",
+     "accept": [
+      "middle lobe",
+      "right middle lobe",
+      "middle lobe of right lung"
+     ],
+     "explain": "The middle lobe lies between the horizontal fissure above and the oblique fissure below. Only the right lung has one.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "So which lung is on the left side of this photo?",
+     "type": "short",
+     "answer": "The right lung",
+     "accept": [
+      "right lung",
+      "right"
+     ],
+     "explain": "Only the right lung has three lobes and a horizontal fissure. Remember the photo shows the model from the front, so the patient's right is on your left.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Identify the muscular tube painted blue",
+     "type": "short",
+     "answer": "Oesophagus",
+     "accept": [
+      "oesophagus",
+      "esophagus"
+     ],
+     "explain": "In the posterior mediastinum the oesophagus lies behind the trachea and the left atrium, with the descending aorta beside it on the left. An enlarged left atrium presses on it and can make swallowing difficult.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "The light-blue ringed tube divides in the middle of the photo. Name the ridge inside it at that point, and its vertebral level",
+     "type": "short",
+     "answer": "Carina, at T4/T5 (sternal angle)",
+     "accept": [
+      "carina t4 t5",
+      "carina",
+      "carina at sternal angle",
+      "carina t4/t5",
+      "carina t5"
+     ],
+     "explain": "The trachea divides into the two main bronchi at the level of the sternal angle. The carina inside is very sensitive and starts the cough reflex.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Name the large red vessel running down beside the blue tube",
+     "type": "short",
+     "answer": "Descending thoracic aorta",
+     "accept": [
+      "descending aorta",
+      "descending thoracic aorta",
+      "thoracic aorta",
+      "aorta"
+     ],
+     "explain": "It continues from the arch of the aorta at the level of T4, runs down on the left of the vertebral column and leaves through the aortic hiatus at T12.",
+     "marks": 1
+    }
+   ],
+   "name": "Lungs and posterior mediastinum (model)"
+  },
+  {
+   "id": "GO-M05",
+   "system": "thorax",
+   "set": "oset-3",
+   "order": 35,
+   "title": "Station 5",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r05",
+    "alt": "A heart model seen from the front and from behind, with letters A to S",
+    "src": "img/sc/gorig-r05-900.webp",
+    "w": 900,
+    "h": 865,
+    "src2x": "img/sc/gorig-r05-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "RWhitwam",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Heart_model_front_back_views.png",
+     "note": "resized"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "On the front view, identify the chamber labelled A",
+     "type": "short",
+     "answer": "Left ventricle",
+     "accept": [
+      "left ventricle"
+     ],
+     "explain": "It forms the apex and most of the left border of the heart.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Identify the vessel labelled D",
+     "type": "short",
+     "answer": "Superior vena cava",
+     "accept": [
+      "superior vena cava",
+      "svc"
+     ],
+     "explain": "It forms from the two brachiocephalic veins behind the 1st right costal cartilage and enters the right atrium at the 3rd costal cartilage.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Identify the vessel labelled F, the first branch of the arch",
+     "type": "short",
+     "answer": "Brachiocephalic trunk",
+     "accept": [
+      "brachiocephalic trunk",
+      "brachiocephalic artery",
+      "innominate artery"
+     ],
+     "explain": "It divides behind the right sternoclavicular joint into the right subclavian and right common carotid arteries. H and I are the left common carotid and left subclavian.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Identify the vessel labelled J",
+     "type": "short",
+     "answer": "Pulmonary trunk",
+     "accept": [
+      "pulmonary trunk",
+      "pulmonary artery"
+     ],
+     "explain": "It leaves the right ventricle, carrying deoxygenated blood (so the model colours it blue), and divides under the arch of the aorta into the right and left pulmonary arteries.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Identify the ear-like flap labelled K",
+     "type": "short",
+     "answer": "Left auricle (of the left atrium)",
+     "accept": [
+      "left auricle",
+      "left atrium",
+      "left atrial appendage",
+      "auricle of left atrium"
+     ],
+     "explain": "The auricle is a small pouch of the atrium. The left one is a common site for clots to form in atrial fibrillation.",
+     "marks": 1
+    },
+    {
+     "k": "f",
+     "text": "Identify the chamber labelled C",
+     "type": "short",
+     "answer": "Right atrium",
+     "accept": [
+      "right atrium",
+      "right auricle"
+     ],
+     "explain": "It forms the right border of the heart, between the superior and inferior venae cavae.",
+     "marks": 1
+    }
+   ],
+   "name": "Heart: front view (model)"
+  },
+  {
+   "id": "GO-M06",
+   "system": "thorax",
+   "set": "oset-3",
+   "order": 36,
+   "title": "Station 6",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r05",
+    "alt": "A heart model seen from the front and from behind, with letters A to S",
+    "src": "img/sc/gorig-r05-900.webp",
+    "w": 900,
+    "h": 865,
+    "src2x": "img/sc/gorig-r05-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "RWhitwam",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Heart_model_front_back_views.png",
+     "note": "resized"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "On the back view, identify the chamber labelled P",
+     "type": "short",
+     "answer": "Left atrium",
+     "accept": [
+      "left atrium"
+     ],
+     "explain": "The left atrium forms most of the base (posterior surface) of the heart, with the four pulmonary veins entering it.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Identify the vessel labelled S, entering P",
+     "type": "short",
+     "answer": "Right pulmonary vein",
+     "accept": [
+      "right pulmonary vein",
+      "pulmonary vein",
+      "right pulmonary veins"
+     ],
+     "explain": "Two pulmonary veins from each lung bring oxygenated blood to the left atrium, so the model colours them red.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Identify the vessel labelled R",
+     "type": "short",
+     "answer": "Inferior vena cava",
+     "accept": [
+      "inferior vena cava",
+      "ivc"
+     ],
+     "explain": "It pierces the central tendon of the diaphragm at T8 and opens into the lowest part of the right atrium.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Identify the vessel labelled M",
+     "type": "short",
+     "answer": "Descending aorta",
+     "accept": [
+      "descending aorta",
+      "descending thoracic aorta",
+      "thoracic aorta"
+     ],
+     "explain": "The aorta arches backwards over the left main bronchus and then runs down behind the heart, in the posterior mediastinum.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Which tube of the posterior mediastinum lies directly behind P?",
+     "type": "short",
+     "answer": "Oesophagus",
+     "accept": [
+      "oesophagus",
+      "esophagus"
+     ],
+     "explain": "The left atrium lies directly in front of the oesophagus, which is why an enlarged left atrium can cause difficulty swallowing and why a probe in the oesophagus gives clear pictures of the heart.",
+     "marks": 1
+    }
+   ],
+   "name": "Heart: back view (model)"
+  },
+  {
+   "id": "GO-M07",
+   "system": "thorax",
+   "set": "oset-3",
+   "order": 37,
+   "title": "Station 7",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r07",
+    "alt": "A heart model opened to show the valves, with letters A to J",
+    "src": "img/sc/gorig-r07-900.webp",
+    "w": 900,
+    "h": 519,
+    "src2x": "img/sc/gorig-r07-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "RWhitwam",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Heart_model_valve_views.png",
+     "note": "resized"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the valve labelled A, and say how many cusps it has",
+     "type": "short",
+     "answer": "Tricuspid (right atrioventricular) valve: three cusps",
+     "accept": [
+      "tricuspid valve three",
+      "tricuspid valve",
+      "tricuspid",
+      "right atrioventricular valve",
+      "tricuspid 3"
+     ],
+     "explain": "It lies between the right atrium and right ventricle, with anterior, posterior and septal cusps.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Identify the valve labelled B",
+     "type": "short",
+     "answer": "Pulmonary valve",
+     "accept": [
+      "pulmonary valve",
+      "pulmonary semilunar valve"
+     ],
+     "explain": "A semilunar valve with three cusps at the start of the pulmonary trunk. It is heard best at the left 2nd intercostal space.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Identify the valve labelled D (and I)",
+     "type": "short",
+     "answer": "Mitral (bicuspid) valve",
+     "accept": [
+      "mitral valve",
+      "mitral",
+      "bicuspid valve",
+      "bicuspid",
+      "left atrioventricular valve"
+     ],
+     "explain": "The left atrioventricular valve, with anterior and posterior cusps. It is heard best at the apex.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Identify the white cords labelled E and G",
+     "type": "short",
+     "answer": "Chordae tendineae",
+     "accept": [
+      "chordae tendineae",
+      "chordae",
+      "tendinous cords"
+     ],
+     "explain": "Fibrous cords from the edges of the cusps to the papillary muscles. They stop the cusps turning inside out into the atrium when the ventricle contracts.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Identify the muscle labelled F",
+     "type": "short",
+     "answer": "Papillary muscle",
+     "accept": [
+      "papillary muscle",
+      "papillary muscles"
+     ],
+     "explain": "It contracts with the ventricle to keep the chordae taut. If one ruptures after a heart attack, the mitral valve leaks suddenly.",
+     "marks": 1
+    },
+    {
+     "k": "f",
+     "text": "Identify the valve labelled H",
+     "type": "short",
+     "answer": "Aortic valve",
+     "accept": [
+      "aortic valve",
+      "aortic semilunar valve"
+     ],
+     "explain": "A semilunar valve with three cusps. The coronary arteries arise from the aortic sinuses just above two of its cusps. It is heard best at the right 2nd intercostal space.",
+     "marks": 1
+    }
+   ],
+   "name": "Heart: valves (model)"
+  },
+  {
+   "id": "GO-M08",
+   "system": "abdpel",
+   "set": "oset-3",
+   "order": 38,
+   "title": "Station 8",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r08",
+    "alt": "A torso model with the chest and abdomen opened, with a small area painted red and a strip painted blue",
+    "src": "img/sc/gorig-r08-900.webp",
+    "w": 699,
+    "h": 900,
+    "src2x": "img/sc/gorig-r08-1400.webp",
+    "w2x": 1087,
+    "credit": {
+     "by": "Realmastery",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Moulage_of_Trunk.JPG",
+     "note": "resized; areas painted"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the organ painted red, under the edge of the liver",
+     "type": "short",
+     "answer": "Gallbladder",
+     "accept": [
+      "gallbladder",
+      "gall bladder",
+      "fundus of gallbladder"
+     ],
+     "explain": "Its fundus projects below the liver edge at the tip of the right 9th costal cartilage, where the lateral edge of rectus meets the costal margin.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Identify the fold painted blue on the front of the liver",
+     "type": "short",
+     "answer": "Falciform ligament",
+     "accept": [
+      "falciform ligament",
+      "falciform"
+     ],
+     "explain": "A sickle-shaped fold of peritoneum joining the front of the liver to the anterior abdominal wall and diaphragm. It marks the boundary between the anatomical right and left lobes.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which fetal remnant runs in the free lower edge of the blue fold?",
+     "type": "short",
+     "answer": "Ligamentum teres (remnant of the left umbilical vein)",
+     "accept": [
+      "ligamentum teres",
+      "round ligament of liver",
+      "ligamentum teres hepatis",
+      "left umbilical vein"
+     ],
+     "explain": "In portal hypertension, small veins alongside it open up and spread out from the umbilicus (caput medusae).",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Identify the organ marked 32",
+     "type": "short",
+     "answer": "Stomach",
+     "accept": [
+      "stomach"
+     ],
+     "explain": "Here its greater curvature faces down; the red vessel along it is the gastro-omental arcade, from which the greater omentum hangs (removed in this model).",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Name the grey-green bowel with sacculations crossing the abdomen below the stomach",
+     "type": "short",
+     "answer": "Transverse colon",
+     "accept": [
+      "transverse colon",
+      "colon",
+      "large intestine"
+     ],
+     "explain": "The transverse colon hangs on its own mesentery (the transverse mesocolon), so it can sag low. Its sacculations are haustra.",
+     "marks": 1
+    }
+   ],
+   "name": "Abdominal organs (torso model)"
+  },
+  {
+   "id": "GO-M09",
+   "system": "abdpel",
+   "set": "oset-3",
+   "order": 39,
+   "title": "Station 9",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r09",
+    "alt": "Several views of a torso model with organs numbered",
+    "src": "img/sc/gorig-r09-900.webp",
+    "w": 900,
+    "h": 600,
+    "src2x": "img/sc/gorig-r09-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "RWhitwam",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Numbered_organs_1.png",
+     "note": "resized"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the gland numbered 30",
+     "type": "short",
+     "answer": "Thyroid gland",
+     "accept": [
+      "thyroid gland",
+      "thyroid"
+     ],
+     "explain": "It lies on the front and sides of the larynx and upper trachea.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Identify the gland numbered 20, in front of the ear",
+     "type": "short",
+     "answer": "Parotid gland",
+     "accept": [
+      "parotid gland",
+      "parotid"
+     ],
+     "explain": "The largest salivary gland. Its duct crosses masseter and opens opposite the upper 2nd molar; the facial nerve runs through the gland.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Identify the vessel numbered 21",
+     "type": "short",
+     "answer": "Superior vena cava",
+     "accept": [
+      "superior vena cava",
+      "svc"
+     ],
+     "explain": "It lies on the right of the ascending aorta and drains the head, neck and upper limbs into the right atrium.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Identify the structure numbered 80",
+     "type": "short",
+     "answer": "Diaphragm",
+     "accept": [
+      "diaphragm"
+     ],
+     "explain": "The dome-shaped muscle separating chest and abdomen, supplied by the phrenic nerves (C3–C5).",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Identify the bowel numbered 19",
+     "type": "short",
+     "answer": "Transverse colon",
+     "accept": [
+      "transverse colon",
+      "colon"
+     ],
+     "explain": "It runs across the abdomen from the hepatic flexure to the splenic flexure.",
+     "marks": 1
+    },
+    {
+     "k": "f",
+     "text": "Identify the structure numbered 9 in the back view",
+     "type": "short",
+     "answer": "Spinal cord",
+     "accept": [
+      "spinal cord",
+      "cord"
+     ],
+     "explain": "In the adult it ends at about L1/L2, so a lumbar puncture is done lower, at L3/L4 or L4/L5.",
+     "marks": 1
+    }
+   ],
+   "name": "Torso model: organs 1"
+  },
+  {
+   "id": "GO-M10",
+   "system": "abdpel",
+   "set": "oset-3",
+   "order": 40,
+   "title": "Station 10",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r10",
+    "alt": "Several views of a torso model with organs numbered",
+    "src": "img/sc/gorig-r10-900.webp",
+    "w": 900,
+    "h": 560,
+    "src2x": "img/sc/gorig-r10-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "RWhitwam",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Numbered_organs_2.png",
+     "note": "resized"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the structure numbered 16",
+     "type": "short",
+     "answer": "Trachea",
+     "accept": [
+      "trachea"
+     ],
+     "explain": "It divides into the main bronchi at the sternal angle (T4/T5).",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Identify the glands numbered 26, capping the kidneys",
+     "type": "short",
+     "answer": "Suprarenal (adrenal) glands",
+     "accept": [
+      "suprarenal glands",
+      "adrenal glands",
+      "suprarenal",
+      "adrenal",
+      "suprarenal gland",
+      "adrenal gland"
+     ],
+     "explain": "The right one is pyramid-shaped and the left one crescent-shaped. The right suprarenal vein is very short and drains straight into the IVC.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Identify the organ numbered 25",
+     "type": "short",
+     "answer": "Pancreas",
+     "accept": [
+      "pancreas"
+     ],
+     "explain": "Its head lies in the curve of the duodenum and its tail reaches the hilum of the spleen; the main duct runs its whole length.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Identify the organ numbered 6",
+     "type": "short",
+     "answer": "Spleen",
+     "accept": [
+      "spleen"
+     ],
+     "explain": "It lies under ribs 9 to 11 on the left, behind the stomach, with its long axis along the 10th rib.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Identify the green organ numbered 3",
+     "type": "short",
+     "answer": "Gallbladder",
+     "accept": [
+      "gallbladder",
+      "gall bladder"
+     ],
+     "explain": "It stores and concentrates bile and lies in a fossa on the underside of the liver.",
+     "marks": 1
+    },
+    {
+     "k": "f",
+     "text": "Identify the organ numbered 18",
+     "type": "short",
+     "answer": "Liver",
+     "accept": [
+      "liver"
+     ],
+     "explain": "The largest gland in the body, mostly under the right ribs, attached to the diaphragm by the coronary and triangular ligaments.",
+     "marks": 1
+    }
+   ],
+   "name": "Torso model: organs 2"
   }
  ]
 }
