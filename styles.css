@@ -646,3 +646,4 @@ body:has(.overlay),body:has(.zoom),body:has(.sczoom),body:has(.sclearn){overflow
 .mqgh{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--muted)}.mqsheet .mqgrid{max-height:55vh;overflow:auto}.mqgrid .grid{padding-top:0}.mqgrid .dot{height:40px}.scexitov .sheet>.grid{max-height:42vh;overflow:auto}
 @media (max-width:899px){.mqrun .scleft{position:sticky;top:0;z-index:3;padding-top:4px;background:var(--bg)}.mqrun .scleft .sccredit{margin:0;padding-bottom:4px}.mqrun .scstage{margin-bottom:6px;max-height:34vh;aspect-ratio:auto;height:34vh}
 .mqrun .mqnav{position:sticky;bottom:0;z-index:4;margin-left:-16px;margin-right:-16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--edge)}}
+.folders+.setup{margin-top:18px}
