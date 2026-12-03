@@ -10081,6 +10081,231 @@
      "about": "Transverse ridge"
     }
    ]
+  },
+  {
+   "id": "MP-12",
+   "spec": "bone",
+   "system": "hn",
+   "set": "mset-1",
+   "order": 34,
+   "title": "Skull: front of the cranial floor",
+   "view": "Close-up seen from above. The front of the skull is at the top right.",
+   "replaces": [
+    "GO-O04"
+   ],
+   "lead": "",
+   "name": "Anterior cranial fossa: close-up",
+   "image": {
+    "src": "img/sc/mast-w03-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-w03-1400.webp",
+    "w2x": 1400,
+    "alt": "Close-up of the front of the skull floor seen from above: a midline ridge with perforated bone on each side",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Cranium_-_os_ethmoidale,_lamina_cribrosa_(superior_view,_detail).jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Crista galli",
+     "opts": [
+      "Crista galli",
+      "Frontal orbital plate",
+      "Cribriform plate",
+      "Frontal crest",
+      "Anterior clinoid process"
+     ],
+     "explain": "The crista galli (\"cock’s comb\") is the sharp midline ridge of the ethmoid that sticks up between the two cribriform plates.",
+     "pins": [
+      {
+       "x": 0.615,
+       "y": 0.375,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which fold of dura is attached to it?",
+     "answer": "Falx cerebri",
+     "opts": [
+      "Falx cerebri",
+      "Tentorium cerebelli",
+      "Falx cerebelli",
+      "Diaphragma sellae",
+      "Tentorial notch"
+     ],
+     "explain": "The front end of the falx cerebri, the sickle-shaped fold of dura between the two cerebral hemispheres, is attached to the crista galli.",
+     "pins": [
+      {
+       "x": 0.615,
+       "y": 0.375,
+       "c": "red"
+      }
+     ],
+     "about": "Crista galli"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Cribriform plate",
+     "opts": [
+      "Cribriform plate",
+      "Crista galli",
+      "Frontal orbital plate",
+      "Frontal crest",
+      "Orbital plate of the frontal bone"
+     ],
+     "explain": "The cribriform plate is the thin sieve-like bone on each side of the crista galli, full of small holes.",
+     "pins": [
+      {
+       "x": 0.555,
+       "y": 0.6,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "What passes through its holes?",
+     "answer": "Olfactory nerve filaments",
+     "opts": [
+      "Olfactory nerve filaments",
+      "Optic nerve fibres",
+      "Ophthalmic veins",
+      "Maxillary nerve branches",
+      "Anterior ethmoidal veins only"
+     ],
+     "explain": "Bundles of olfactory nerve fibres pass up from the roof of the nose through the holes to the olfactory bulb.",
+     "pins": [
+      {
+       "x": 0.555,
+       "y": 0.6,
+       "c": "red"
+      }
+     ],
+     "about": "Cribriform plate"
+    },
+    {
+     "k": "p2b",
+     "type": "short",
+     "text": "After a fracture here, clear fluid drips from the nose. What is it?",
+     "answer": "Cerebrospinal fluid",
+     "opts": [
+      "Cerebrospinal fluid",
+      "Nasal mucus",
+      "Aqueous humour",
+      "Lymph from the neck",
+      "Tears from the duct"
+     ],
+     "explain": "A fracture of the cribriform plate can tear the meninges, so cerebrospinal fluid leaks into the nose (CSF rhinorrhoea). The patient may also lose the sense of smell (anosmia).",
+     "pins": [
+      {
+       "x": 0.555,
+       "y": 0.6,
+       "c": "red"
+      }
+     ],
+     "about": "Cribriform plate"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Frontal crest",
+     "opts": [
+      "Frontal crest",
+      "Crista galli",
+      "Frontal orbital plate",
+      "Cribriform plate",
+      "Internal occipital crest"
+     ],
+     "explain": "The frontal crest is the ridge that runs up the inside of the frontal bone in the midline, in line with the crista galli.",
+     "pins": [
+      {
+       "x": 0.63,
+       "y": 0.14,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "What is attached along it?",
+     "answer": "Falx cerebri",
+     "opts": [
+      "Falx cerebri",
+      "Tentorium cerebelli",
+      "Temporalis muscle",
+      "Galea aponeurotica",
+      "Diaphragma sellae"
+     ],
+     "explain": "The falx cerebri is attached along the frontal crest and then to the crista galli in front.",
+     "pins": [
+      {
+       "x": 0.63,
+       "y": 0.14,
+       "c": "red"
+      }
+     ],
+     "about": "Frontal crest"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Frontal orbital plate",
+     "opts": [
+      "Frontal orbital plate",
+      "Crista galli",
+      "Cribriform plate",
+      "Frontal crest",
+      "Lesser wing of the sphenoid"
+     ],
+     "explain": "The orbital plates are the thin, bumpy parts of the frontal bone on each side, forming the floor of the anterior cranial fossa.",
+     "pins": [
+      {
+       "x": 0.8,
+       "y": 0.42,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "These plates also form which part of the orbit?",
+     "answer": "Roof",
+     "opts": [
+      "Roof",
+      "Floor",
+      "Medial wall",
+      "Lateral wall",
+      "Apex"
+     ],
+     "explain": "Each orbital plate is the roof of the orbit below and the floor of the anterior cranial fossa above. The bumps are impressions of the frontal lobe gyri.",
+     "pins": [
+      {
+       "x": 0.8,
+       "y": 0.42,
+       "c": "red"
+      }
+     ],
+     "about": "Frontal orbital plate"
+    }
+   ]
   }
  ]
 }

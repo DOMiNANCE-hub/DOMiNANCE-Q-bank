@@ -1189,6 +1189,32 @@ ITEMS += [
  ]),
 ]
 
+ITEMS += [
+ dict(id='MP-12', key='w03', src='img/w03.jpg', system='hn', spec='bone', name='Anterior cranial fossa: close-up',
+      alt='Close-up of the front of the skull floor seen from above: a midline ridge with perforated bone on each side',
+      credit={"by": "MAKY.OREL", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Cranium_-_os_ethmoidale,_lamina_cribrosa_(superior_view,_detail).jpg", "note": "resized; pins added in the app"},
+      parts=[
+   part('Crista galli', .615, .375, ['Frontal crest', 'Cribriform plate', 'Anterior clinoid process', 'Dorsum sellae'],
+        'The crista galli ("cock’s comb") is the sharp midline ridge of the ethmoid that sticks up between the two cribriform plates.',
+        [fu('Which fold of dura is attached to it?', ['Falx cerebri', 'Tentorium cerebelli', 'Falx cerebelli', 'Diaphragma sellae', 'Tentorial notch'],
+            'The front end of the falx cerebri, the sickle-shaped fold of dura between the two cerebral hemispheres, is attached to the crista galli.')]),
+   part('Cribriform plate', .555, .60, ['Crista galli', 'Orbital plate of the frontal bone', 'Lesser wing of the sphenoid', 'Frontal crest'],
+        'The cribriform plate is the thin sieve-like bone on each side of the crista galli, full of small holes.',
+        [fu('What passes through its holes?', ['Olfactory nerve filaments', 'Optic nerve fibres', 'Ophthalmic veins', 'Maxillary nerve branches', 'Anterior ethmoidal veins only'],
+            'Bundles of olfactory nerve fibres pass up from the roof of the nose through the holes to the olfactory bulb.'),
+         fu('After a fracture here, clear fluid drips from the nose. What is it?', ['Cerebrospinal fluid', 'Nasal mucus', 'Aqueous humour', 'Lymph from the neck', 'Tears from the duct'],
+            'A fracture of the cribriform plate can tear the meninges, so cerebrospinal fluid leaks into the nose (CSF rhinorrhoea). The patient may also lose the sense of smell (anosmia).')]),
+   part('Frontal crest', .63, .14, ['Crista galli', 'Internal occipital crest', 'Sagittal suture', 'Cribriform plate'],
+        'The frontal crest is the ridge that runs up the inside of the frontal bone in the midline, in line with the crista galli.',
+        [fu('What is attached along it?', ['Falx cerebri', 'Tentorium cerebelli', 'Temporalis muscle', 'Galea aponeurotica', 'Diaphragma sellae'],
+            'The falx cerebri is attached along the frontal crest and then to the crista galli in front.')]),
+   part('Orbital plate of the frontal bone', .80, .42, ['Cribriform plate', 'Lesser wing of the sphenoid', 'Greater wing of the sphenoid', 'Crista galli'],
+        'The orbital plates are the thin, bumpy parts of the frontal bone on each side, forming the floor of the anterior cranial fossa.',
+        follow=[fu('These plates also form which part of the orbit?', ['Roof', 'Floor', 'Medial wall', 'Lateral wall', 'Apex'],
+            'Each orbital plate is the roof of the orbit below and the floor of the anterior cranial fossa above. The bumps are impressions of the frontal lobe gyri.')], short='Frontal orbital plate'),
+ ]),
+]
+
 COL = ['red', 'green', 'yellow', 'blue']
 
 # How each photo is seen, shown above every question (so left/right questions are fair), a neutral title
@@ -1224,6 +1250,7 @@ META = {
  'MC-09': dict(title='Heart specimen', view='Seen from above and in front. The body\'s right is on your left.'),
  'MP-05': dict(title='Scapula', view='Seen from behind. The shoulder end is at the top left.', replaces=['GO-O10']),
  'MP-06': dict(title='Humerus', view='Seen from behind. The shoulder end is at the top left, the elbow end at the bottom right.', replaces=['GO-O13']),
+ 'MP-12': dict(title='Skull: front of the cranial floor', view='Close-up seen from above. The front of the skull is at the top right.', replaces=['GO-O04']),
  'MP-08': dict(title='Skull: internal base', view='Seen from above, skull cap removed. The face end is on the right.', replaces=['GO-O03']),
  'MP-09': dict(title='Vertebra', view='Seen end-on. The front of the bone is at the top.', replaces=['GO-O07']),
  'MP-10': dict(title='Vertebra', view='Seen from the side. The front is on the right; the bone is upside down, so the spine points up.', replaces=['GO-O08']),

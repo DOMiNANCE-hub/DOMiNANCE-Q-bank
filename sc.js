@@ -103,7 +103,7 @@
   }
   const rightOpt = q => (q.opts || optsLib()[norm(q.answer)] || [])[0];
   // coloured pins drawn over the photo for the current question (one stored photo serves every part)
-  const PINC = { red: '#ef4444', green: '#22c55e', yellow: '#facc15', blue: '#3b82f6' };
+  const PINC = { red: '#ef4444', green: '#22c55e', yellow: '#facc15', blue: '#3b82f6', purple: '#a855f7', orange: '#f97316' };
   // needle pins: a fine tip on the structure, a thin needle, and the coloured head out on clear space,
   // so the pin never hides what it points at. Heads go where they are furthest from the other pins and stay on the photo.
   // which pins to draw: the current MCQ's own pins if it has any, otherwise the station's pins
@@ -244,6 +244,8 @@
   /* ---------- image stage ---------- */
   function figure(s, big) {
     const im = s.image; if (!im) return '';
+    // "Plain photo" is for a quick look at one photo: a new photo always shows its pins and marks again
+    if (SC.noMarks && SC.noMarksKey !== keyOf(s)) { SC.noMarks = false; document.body.classList.remove('nomarks'); }
     const w = im.w, h = im.h, r = Math.max(w, h) / 60, pq = overlay(s, w, h);
     const pts = pq + (s.pointers || []).map(p => {
       const x = p.x * w, y = p.y * h, lx = (p.lx != null ? p.lx : Math.min(.95, p.x + .08)) * w, ly = (p.ly != null ? p.ly : Math.max(.05, p.y - .08)) * h;
@@ -257,7 +259,7 @@
     if (big) return '<div class="scfig big">' + pic + cr + '</div>';
     // fixed-shape stage: every image, whatever its shape, sits centred on the same dark stage
     return '<div class="scstage" data-a="sczoom" role="button" tabindex="0" aria-label="Enlarge image">' + pic + '<span class="zhint">' + I.search + 'Zoom</span>' +
-      (s.marks && s.marks.length || pinSource(s) || (s.pointers || []).length ? '<button class="markbtn" data-a="scmarks" aria-pressed="' + !!SC.noMarks + '">' + (SC.noMarks ? 'Show marks' : 'Plain photo') + '</button>' : '') + '</div>' + cr;
+      (s.marks && s.marks.length || pinSource(s) || (s.pointers || []).length ? '<button class="markbtn" data-a="scmarks" data-key="' + esc(keyOf(s)) + '" aria-pressed="' + !!SC.noMarks + '">' + (SC.noMarks ? 'Show marks' : 'Plain photo') + '</button>' : '') + '</div>' + cr;
   }
   // a clear photomicrograph of the same specimen, from our Originals, linked through the shared Learn more topic
   function clearOf(s) {
@@ -713,7 +715,7 @@
           if (!uniq.length) break;
           SC.run = Object.assign({}, L, { keys: uniq, idx: 0, typed: {}, seed: null, shown: {}, rating: {}, requeued: {}, qshown: {}, left: null, reviewing: false, reviewOne: false, cheered: 0, mcqAns: {}, mcqOpen: null, started: Date.now(), label: 'Missed: ' + L.label.replace(/^Missed: /, '') }); save(); D.go('#/sc/run'); break; }
         case 'scmqnext': mqGo(1); break;
-        case 'scmarks': { SC.noMarks = !SC.noMarks; document.body.classList.toggle('nomarks', SC.noMarks); document.querySelectorAll('.markbtn').forEach(b => { b.setAttribute('aria-pressed', SC.noMarks); b.textContent = SC.noMarks ? 'Show marks' : 'Plain photo'; }); break; }
+        case 'scmarks': { SC.noMarks = !SC.noMarks; SC.noMarksKey = SC.noMarks ? el.dataset.key : null; document.body.classList.toggle('nomarks', SC.noMarks); document.querySelectorAll('.markbtn').forEach(b => { b.setAttribute('aria-pressed', SC.noMarks); b.textContent = SC.noMarks ? 'Show marks' : 'Plain photo'; }); break; }
         case 'scmqsys': { const P = mqPicker(), i = P.sys.indexOf(el.dataset.v); if (i >= 0) P.sys.splice(i, 1); else P.sys.push(el.dataset.v); store.set(MQSEL, P); D.render(); break; }
         case 'scmqall': { const P = mqPicker(), all = SC.data.grossorig.systems.map(x => x.id).filter(id => mqPool(Object.assign({}, P, { sys: [id] })).length); P.sys = P.sys.length >= all.length ? [] : all; store.set(MQSEL, P); D.render(); break; }
         case 'scmqstart': { const r = D.route(), P = mqPicker(), list = mqPool(P), sys = SC.data.grossorig.systems.filter(x => P.sys.indexOf(x.id) >= 0).map(x => x.title);
