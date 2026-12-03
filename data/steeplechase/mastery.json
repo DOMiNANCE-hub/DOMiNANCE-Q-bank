@@ -2414,6 +2414,4024 @@
      ]
     }
    ]
+  },
+  {
+   "id": "MC-01",
+   "spec": "cadaver",
+   "system": "hn",
+   "set": "mset-1",
+   "order": 4,
+   "title": "Root of the neck: dissection",
+   "lead": "",
+   "name": "Root of the neck: dissection",
+   "image": {
+    "src": "img/sc/mast-d01-900.webp",
+    "w": 590,
+    "h": 660,
+    "src2x": "img/sc/mast-d01-1400.webp",
+    "w2x": 590,
+    "alt": "Dissection of the front of the lower neck and upper chest: thyroid gland, trachea, carotid arteries, vagus nerves and the great veins",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Trachea.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Thyroid gland",
+     "opts": [
+      "Thyroid gland",
+      "Parathyroid gland",
+      "Thymus",
+      "Submandibular gland",
+      "Sternothyroid muscle"
+     ],
+     "explain": "The thyroid gland sits on the front and sides of the upper trachea. Its two lobes are joined by an isthmus over the 2nd to 4th tracheal rings.",
+     "pins": [
+      {
+       "x": 0.3644,
+       "y": 0.2121,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which nerve, running close to the inferior thyroid artery, is at risk in thyroid surgery?",
+     "answer": "Recurrent laryngeal nerve",
+     "opts": [
+      "Recurrent laryngeal nerve",
+      "Phrenic nerve",
+      "Cervical sympathetic trunk",
+      "Ansa cervicalis",
+      "Accessory nerve"
+     ],
+     "explain": "The recurrent laryngeal nerve runs up in the groove between the trachea and oesophagus, crossing near the inferior thyroid artery. Cutting it paralyses the vocal fold on that side and makes the voice hoarse.",
+     "pins": [
+      {
+       "x": 0.3644,
+       "y": 0.2121,
+       "c": "red"
+      }
+     ],
+     "about": "Thyroid gland"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Trachea",
+     "opts": [
+      "Trachea",
+      "Oesophagus",
+      "Larynx",
+      "Right main bronchus",
+      "Thyroid cartilage"
+     ],
+     "explain": "The trachea is the windpipe, kept open by C-shaped rings of cartilage.",
+     "pins": [
+      {
+       "x": 0.4322,
+       "y": 0.5,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "At which vertebral level does it begin, below the cricoid cartilage?",
+     "answer": "C6",
+     "opts": [
+      "C6",
+      "C4",
+      "C3",
+      "T1",
+      "T4"
+     ],
+     "explain": "The trachea begins at the lower border of the cricoid cartilage (C6) and ends by dividing at the sternal angle (T4/T5).",
+     "pins": [
+      {
+       "x": 0.4322,
+       "y": 0.5,
+       "c": "red"
+      }
+     ],
+     "about": "Trachea"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Right vagus nerve",
+     "opts": [
+      "Right vagus nerve",
+      "Right phrenic nerve",
+      "Right sympathetic trunk",
+      "Ansa cervicalis",
+      "Right recurrent laryngeal nerve"
+     ],
+     "explain": "The vagus nerve runs down the neck inside the carotid sheath, behind and between the common carotid artery and the internal jugular vein.",
+     "pins": [
+      {
+       "x": 0.1627,
+       "y": 0.353,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "As it crosses in front of the right subclavian artery, which branch does it give off?",
+     "answer": "Right recurrent laryngeal nerve",
+     "opts": [
+      "Right recurrent laryngeal nerve",
+      "Right phrenic nerve",
+      "Superior laryngeal nerve",
+      "Ansa subclavia",
+      "Right external laryngeal nerve"
+     ],
+     "explain": "The right recurrent laryngeal nerve hooks under the right subclavian artery and climbs back up to the larynx.",
+     "pins": [
+      {
+       "x": 0.1627,
+       "y": 0.353,
+       "c": "red"
+      }
+     ],
+     "about": "Right vagus nerve"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Left vagus nerve",
+     "opts": [
+      "Left vagus nerve",
+      "Left phrenic nerve",
+      "Left sympathetic trunk",
+      "Left hypoglossal nerve",
+      "Left recurrent laryngeal nerve"
+     ],
+     "explain": "The left vagus runs down beside the left common carotid artery into the chest.",
+     "pins": [
+      {
+       "x": 0.622,
+       "y": 0.3636,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Around which structure does its recurrent laryngeal branch hook?",
+     "answer": "Arch of the aorta",
+     "opts": [
+      "Arch of the aorta",
+      "Left subclavian artery",
+      "Left common carotid artery",
+      "Pulmonary trunk",
+      "Left brachiocephalic vein"
+     ],
+     "explain": "The left recurrent laryngeal nerve hooks under the arch of the aorta, beside the ligamentum arteriosum. An aortic aneurysm or a lung cancer here can cause hoarseness.",
+     "pins": [
+      {
+       "x": 0.622,
+       "y": 0.3636,
+       "c": "red"
+      }
+     ],
+     "about": "Left vagus nerve"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Right common carotid artery",
+     "opts": [
+      "Right common carotid artery",
+      "Right internal jugular vein",
+      "Brachiocephalic trunk",
+      "Right vertebral artery",
+      "Right subclavian artery"
+     ],
+     "explain": "The right common carotid artery runs up the neck beside the trachea and larynx.",
+     "pins": [
+      {
+       "x": 0.2797,
+       "y": 0.4091,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "From which vessel does it arise?",
+     "answer": "Brachiocephalic trunk",
+     "opts": [
+      "Brachiocephalic trunk",
+      "Arch of the aorta",
+      "Right subclavian artery",
+      "Ascending aorta",
+      "Thyrocervical trunk"
+     ],
+     "explain": "The right common carotid comes from the brachiocephalic trunk behind the right sternoclavicular joint. The left one comes straight from the arch of the aorta.",
+     "pins": [
+      {
+       "x": 0.2797,
+       "y": 0.4091,
+       "c": "red"
+      }
+     ],
+     "about": "Right common carotid artery"
+    },
+    {
+     "k": "p5b",
+     "type": "short",
+     "text": "At which level does it divide into the internal and external carotid arteries?",
+     "answer": "Upper border of thyroid cartilage (C4)",
+     "opts": [
+      "Upper border of thyroid cartilage (C4)",
+      "Lower border of cricoid cartilage (C6)",
+      "Angle of the mandible (C2)",
+      "Body of the hyoid bone (C3)",
+      "Sternoclavicular joint (T1)"
+     ],
+     "explain": "It divides at the level of the upper border of the thyroid cartilage (C3/C4). The carotid sinus and carotid body lie at the division.",
+     "pins": [
+      {
+       "x": 0.2797,
+       "y": 0.4091,
+       "c": "red"
+      }
+     ],
+     "about": "Right common carotid artery"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Left common carotid artery",
+     "opts": [
+      "Left common carotid artery",
+      "Left internal jugular vein",
+      "Left subclavian artery",
+      "Left vertebral artery",
+      "Left brachiocephalic vein"
+     ],
+     "explain": "The left common carotid artery runs up beside the trachea on the left.",
+     "pins": [
+      {
+       "x": 0.5678,
+       "y": 0.4045,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "From which vessel does it arise?",
+     "answer": "Arch of the aorta",
+     "opts": [
+      "Arch of the aorta",
+      "Brachiocephalic trunk",
+      "Left subclavian artery",
+      "Ascending aorta",
+      "Thyrocervical trunk"
+     ],
+     "explain": "The left common carotid is the second branch of the arch of the aorta, between the brachiocephalic trunk and the left subclavian artery.",
+     "pins": [
+      {
+       "x": 0.5678,
+       "y": 0.4045,
+       "c": "red"
+      }
+     ],
+     "about": "Left common carotid artery"
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Recurrent laryngeal nerve",
+     "opts": [
+      "Recurrent laryngeal nerve",
+      "Vagus nerve",
+      "Superior laryngeal nerve",
+      "Phrenic nerve",
+      "Sympathetic trunk"
+     ],
+     "explain": "The recurrent laryngeal nerve climbs up in the groove between the trachea and the oesophagus to reach the larynx.",
+     "pins": [
+      {
+       "x": 0.3339,
+       "y": 0.4318,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p7a",
+     "type": "short",
+     "text": "It supplies the only muscle that opens (abducts) the vocal folds. Which muscle?",
+     "answer": "Posterior cricoarytenoid",
+     "opts": [
+      "Posterior cricoarytenoid",
+      "Lateral cricoarytenoid",
+      "Cricothyroid",
+      "Thyroarytenoid",
+      "Transverse arytenoid"
+     ],
+     "explain": "Posterior cricoarytenoid is the only abductor of the vocal folds. If both recurrent nerves are cut, the folds cannot open and breathing is blocked.",
+     "pins": [
+      {
+       "x": 0.3339,
+       "y": 0.4318,
+       "c": "red"
+      }
+     ],
+     "about": "Recurrent laryngeal nerve"
+    },
+    {
+     "k": "p8",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Brachiocephalic trunk",
+     "opts": [
+      "Brachiocephalic trunk",
+      "Right common carotid artery",
+      "Right brachiocephalic vein",
+      "Arch of the aorta",
+      "Right subclavian artery"
+     ],
+     "explain": "The brachiocephalic trunk is the first and largest branch of the arch of the aorta. It runs up to the right.",
+     "pins": [
+      {
+       "x": 0.3305,
+       "y": 0.5727,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8a",
+     "type": "short",
+     "text": "Which two arteries does it divide into?",
+     "answer": "Right subclavian and right common carotid",
+     "opts": [
+      "Right subclavian and right common carotid",
+      "Right subclavian and right vertebral",
+      "Right common carotid and right vertebral",
+      "Right internal and external carotid",
+      "Right subclavian and internal thoracic"
+     ],
+     "explain": "Behind the right sternoclavicular joint it divides into the right subclavian and right common carotid arteries.",
+     "pins": [
+      {
+       "x": 0.3305,
+       "y": 0.5727,
+       "c": "red"
+      }
+     ],
+     "about": "Brachiocephalic trunk"
+    },
+    {
+     "k": "p9",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Right brachiocephalic vein",
+     "opts": [
+      "Right brachiocephalic vein",
+      "Left brachiocephalic vein",
+      "Superior vena cava",
+      "Right internal jugular vein",
+      "Brachiocephalic trunk"
+     ],
+     "explain": "The right brachiocephalic vein is short and runs almost straight down to join the left one.",
+     "pins": [
+      {
+       "x": 0.139,
+       "y": 0.6591,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p10",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Left brachiocephalic vein",
+     "opts": [
+      "Left brachiocephalic vein",
+      "Right brachiocephalic vein",
+      "Arch of the aorta",
+      "Left subclavian artery",
+      "Superior vena cava"
+     ],
+     "explain": "The left brachiocephalic vein is long. It crosses from left to right in front of the branches of the arch of the aorta.",
+     "pins": [
+      {
+       "x": 0.4746,
+       "y": 0.6742,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p10a",
+     "type": "short",
+     "text": "Which two veins join to form it?",
+     "answer": "Left internal jugular and left subclavian",
+     "opts": [
+      "Left internal jugular and left subclavian",
+      "Left external jugular and left subclavian",
+      "Left internal jugular and left vertebral",
+      "Left subclavian and left axillary",
+      "Left internal and external jugular"
+     ],
+     "explain": "It forms behind the left sternoclavicular joint where the internal jugular and subclavian veins meet. The thoracic duct opens near this junction.",
+     "pins": [
+      {
+       "x": 0.4746,
+       "y": 0.6742,
+       "c": "red"
+      }
+     ],
+     "about": "Left brachiocephalic vein"
+    },
+    {
+     "k": "p11",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Superior vena cava",
+     "opts": [
+      "Superior vena cava",
+      "Inferior vena cava",
+      "Ascending aorta",
+      "Right brachiocephalic vein",
+      "Azygos vein"
+     ],
+     "explain": "The superior vena cava forms where the two brachiocephalic veins join, and drains into the right atrium.",
+     "pins": [
+      {
+       "x": 0.2322,
+       "y": 0.8788,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p11a",
+     "type": "short",
+     "text": "Which vein drains into its back just before it enters the pericardium?",
+     "answer": "Azygos vein",
+     "opts": [
+      "Azygos vein",
+      "Hemiazygos vein",
+      "Left brachiocephalic vein",
+      "Internal thoracic vein",
+      "Right superior intercostal vein"
+     ],
+     "explain": "The azygos vein arches forward over the root of the right lung to join the back of the superior vena cava.",
+     "pins": [
+      {
+       "x": 0.2322,
+       "y": 0.8788,
+       "c": "red"
+      }
+     ],
+     "about": "Superior vena cava"
+    },
+    {
+     "k": "p12",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Arch of the aorta",
+     "opts": [
+      "Arch of the aorta",
+      "Ascending aorta",
+      "Pulmonary trunk",
+      "Left brachiocephalic vein",
+      "Brachiocephalic trunk"
+     ],
+     "explain": "The arch of the aorta lies behind the manubrium and gives off three large branches.",
+     "pins": [
+      {
+       "x": 0.5729,
+       "y": 0.7909,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p12a",
+     "type": "short",
+     "text": "At which level does the arch begin and end?",
+     "answer": "Sternal angle (T4/T5)",
+     "opts": [
+      "Sternal angle (T4/T5)",
+      "Jugular notch (T2)",
+      "Xiphisternal joint (T9)",
+      "Cricoid cartilage (C6)",
+      "Seventh thoracic vertebra (T7)"
+     ],
+     "explain": "The arch starts and ends at the level of the sternal angle (T4/T5). Its top reaches the middle of the manubrium.",
+     "pins": [
+      {
+       "x": 0.5729,
+       "y": 0.7909,
+       "c": "red"
+      }
+     ],
+     "about": "Arch of the aorta"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Thyroid gland | Trachea | Right common carotid artery",
+     "opts": [
+      "Thyroid gland | Trachea | Right common carotid artery",
+      "Thyroid gland | Right common carotid artery | Trachea",
+      "Trachea | Thyroid gland | Right common carotid artery",
+      "Brachiocephalic trunk | Trachea | Right common carotid artery",
+      "Thyroid gland | Brachiocephalic trunk | Trachea"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Thyroid gland; Green: Trachea; Yellow: Right common carotid artery.",
+     "pins": [
+      {
+       "x": 0.3644,
+       "y": 0.2121,
+       "c": "red"
+      },
+      {
+       "x": 0.4322,
+       "y": 0.5,
+       "c": "green"
+      },
+      {
+       "x": 0.2797,
+       "y": 0.4091,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green, yellow and blue pins",
+     "answer": "Brachiocephalic trunk | Left brachiocephalic vein | Superior vena cava | Arch of the aorta",
+     "opts": [
+      "Brachiocephalic trunk | Left brachiocephalic vein | Superior vena cava | Arch of the aorta",
+      "Arch of the aorta | Left brachiocephalic vein | Superior vena cava | Brachiocephalic trunk",
+      "Left brachiocephalic vein | Brachiocephalic trunk | Superior vena cava | Arch of the aorta",
+      "Brachiocephalic trunk | Left brachiocephalic vein | Superior vena cava | Left vagus nerve",
+      "Brachiocephalic trunk | Right common carotid artery | Arch of the aorta | Superior vena cava"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Read the pins in order: Red: Brachiocephalic trunk; Green: Left brachiocephalic vein; Yellow: Superior vena cava; Blue: Arch of the aorta.",
+     "pins": [
+      {
+       "x": 0.3305,
+       "y": 0.5727,
+       "c": "red"
+      },
+      {
+       "x": 0.4746,
+       "y": 0.6742,
+       "c": "green"
+      },
+      {
+       "x": 0.2322,
+       "y": 0.8788,
+       "c": "yellow"
+      },
+      {
+       "x": 0.5729,
+       "y": 0.7909,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Right vagus nerve | Left vagus nerve | Left common carotid artery",
+     "opts": [
+      "Right vagus nerve | Left vagus nerve | Left common carotid artery",
+      "Left common carotid artery | Left vagus nerve | Right vagus nerve",
+      "Right vagus nerve | Left common carotid artery | Left vagus nerve",
+      "Left common carotid artery | Superior vena cava | Right vagus nerve",
+      "Right vagus nerve | Left vagus nerve | Left brachiocephalic vein"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Right vagus nerve; Green: Left vagus nerve; Yellow: Left common carotid artery.",
+     "pins": [
+      {
+       "x": 0.1627,
+       "y": 0.353,
+       "c": "red"
+      },
+      {
+       "x": 0.622,
+       "y": 0.3636,
+       "c": "green"
+      },
+      {
+       "x": 0.5678,
+       "y": 0.4045,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-02",
+   "spec": "cadaver",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 5,
+   "title": "Posterior abdominal wall: dissection",
+   "lead": "",
+   "name": "Posterior abdominal wall: dissection",
+   "image": {
+    "src": "img/sc/mast-d02-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-d02-1400.webp",
+    "w2x": 960,
+    "alt": "Dissection of the posterior abdominal wall: kidneys, abdominal aorta, inferior vena cava, ureters and psoas major",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Abdominal_aorta_2.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Right kidney",
+     "opts": [
+      "Right kidney",
+      "Left kidney",
+      "Right suprarenal gland",
+      "Duodenum",
+      "Liver"
+     ],
+     "explain": "The kidneys lie on the posterior abdominal wall on each side of the vertebral column, from about T12 to L3.",
+     "pins": [
+      {
+       "x": 0.2812,
+       "y": 0.1736,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Why does the right kidney usually lie a little lower than the left?",
+     "answer": "The liver lies above it",
+     "opts": [
+      "The liver lies above it",
+      "The spleen lies above it",
+      "The aorta lies on the right",
+      "Its ureter is shorter",
+      "The right renal artery is longer"
+     ],
+     "explain": "The large right lobe of the liver sits above the right kidney and pushes it down, so the right kidney is about 1 to 2 cm lower.",
+     "pins": [
+      {
+       "x": 0.2812,
+       "y": 0.1736,
+       "c": "red"
+      }
+     ],
+     "about": "Right kidney"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Left kidney",
+     "opts": [
+      "Left kidney",
+      "Right kidney",
+      "Spleen",
+      "Left suprarenal gland",
+      "Descending colon"
+     ],
+     "explain": "The left kidney lies a little higher than the right, partly under the spleen and the tail of the pancreas.",
+     "pins": [
+      {
+       "x": 0.7188,
+       "y": 0.1694,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Abdominal aorta",
+     "opts": [
+      "Abdominal aorta",
+      "Inferior vena cava",
+      "Common iliac artery",
+      "Psoas major",
+      "Inferior mesenteric artery"
+     ],
+     "explain": "The abdominal aorta runs down on the front of the lumbar vertebrae, a little to the left of the midline.",
+     "pins": [
+      {
+       "x": 0.5104,
+       "y": 0.3222,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "At which vertebral level does it divide into the common iliac arteries?",
+     "answer": "L4",
+     "opts": [
+      "L4",
+      "L2",
+      "L1",
+      "S1",
+      "T12"
+     ],
+     "explain": "The aorta divides at L4, about at the level of the umbilicus and the highest points of the iliac crests.",
+     "pins": [
+      {
+       "x": 0.5104,
+       "y": 0.3222,
+       "c": "red"
+      }
+     ],
+     "about": "Abdominal aorta"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Inferior vena cava",
+     "opts": [
+      "Inferior vena cava",
+      "Abdominal aorta",
+      "Right ureter",
+      "Psoas major",
+      "Right renal vein"
+     ],
+     "explain": "The inferior vena cava runs up on the right side of the aorta and carries blood from the lower body to the right atrium.",
+     "pins": [
+      {
+       "x": 0.4323,
+       "y": 0.3333,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "At which vertebral level does it pass through the diaphragm?",
+     "answer": "T8",
+     "opts": [
+      "T8",
+      "T10",
+      "T12",
+      "L1",
+      "T6"
+     ],
+     "explain": "The IVC passes through the central tendon of the diaphragm at T8. The oesophagus passes at T10 and the aorta at T12 (I 8 10 eggs at 12).",
+     "pins": [
+      {
+       "x": 0.4323,
+       "y": 0.3333,
+       "c": "red"
+      }
+     ],
+     "about": "Inferior vena cava"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Inferior mesenteric artery",
+     "opts": [
+      "Inferior mesenteric artery",
+      "Superior mesenteric artery",
+      "Coeliac trunk",
+      "Left renal artery",
+      "Left gonadal artery"
+     ],
+     "explain": "The inferior mesenteric artery is the smallest of the three gut arteries from the front of the aorta.",
+     "pins": [
+      {
+       "x": 0.5469,
+       "y": 0.2222,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "At which vertebral level does it arise?",
+     "answer": "L3",
+     "opts": [
+      "L3",
+      "L1",
+      "T12",
+      "L4",
+      "L5"
+     ],
+     "explain": "The coeliac trunk arises at T12, the superior mesenteric artery at L1 and the inferior mesenteric artery at L3.",
+     "pins": [
+      {
+       "x": 0.5469,
+       "y": 0.2222,
+       "c": "red"
+      }
+     ],
+     "about": "Inferior mesenteric artery"
+    },
+    {
+     "k": "p5b",
+     "type": "short",
+     "text": "Which part of the gut does it supply?",
+     "answer": "Hindgut",
+     "opts": [
+      "Hindgut",
+      "Midgut",
+      "Foregut"
+     ],
+     "explain": "It supplies the hindgut: the distal third of the transverse colon, the descending and sigmoid colon, and the upper rectum.",
+     "pins": [
+      {
+       "x": 0.5469,
+       "y": 0.2222,
+       "c": "red"
+      }
+     ],
+     "about": "Inferior mesenteric artery"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Right ureter",
+     "opts": [
+      "Right ureter",
+      "Right gonadal vein",
+      "Inferior vena cava",
+      "Genitofemoral nerve",
+      "Right common iliac artery"
+     ],
+     "explain": "The ureter runs down on the psoas major and crosses the pelvic brim in front of the bifurcation of the common iliac artery.",
+     "pins": [
+      {
+       "x": 0.3875,
+       "y": 0.5111,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "Where is the ureter narrow, so a stone may stick there?",
+     "answer": "Where it crosses the pelvic brim",
+     "opts": [
+      "Where it crosses the pelvic brim",
+      "Where it crosses the psoas tendon",
+      "Where it passes the renal vein",
+      "Where it passes behind the colon",
+      "Where it crosses the IVC"
+     ],
+     "explain": "The ureter is narrowest at three places: where the renal pelvis joins it, where it crosses the pelvic brim (the iliac vessels), and where it enters the bladder wall.",
+     "pins": [
+      {
+       "x": 0.3875,
+       "y": 0.5111,
+       "c": "red"
+      }
+     ],
+     "about": "Right ureter"
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Left ureter",
+     "opts": [
+      "Left ureter",
+      "Left gonadal vein",
+      "Inferior mesenteric vein",
+      "Genitofemoral nerve",
+      "Sympathetic trunk"
+     ],
+     "explain": "The left ureter runs down on the left psoas major, behind the sigmoid mesocolon in the pelvis.",
+     "pins": [
+      {
+       "x": 0.651,
+       "y": 0.6181,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Common iliac artery",
+     "opts": [
+      "Common iliac artery",
+      "External iliac artery",
+      "Internal iliac artery",
+      "Inferior vena cava",
+      "Median sacral artery"
+     ],
+     "explain": "The two common iliac arteries are the end branches of the abdominal aorta.",
+     "pins": [
+      {
+       "x": 0.4427,
+       "y": 0.5556,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8a",
+     "type": "short",
+     "text": "Where does it divide into the internal and external iliac arteries?",
+     "answer": "In front of the sacroiliac joint",
+     "opts": [
+      "In front of the sacroiliac joint",
+      "At the inguinal ligament",
+      "In front of the L4 vertebral body",
+      "At the pubic symphysis",
+      "At the sacral promontory"
+     ],
+     "explain": "Each common iliac artery divides in front of the sacroiliac joint, at the pelvic brim. L4 is where the aorta itself divides.",
+     "pins": [
+      {
+       "x": 0.4427,
+       "y": 0.5556,
+       "c": "red"
+      }
+     ],
+     "about": "Common iliac artery"
+    },
+    {
+     "k": "p9",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Psoas major",
+     "opts": [
+      "Psoas major",
+      "Quadratus lumborum",
+      "Iliacus",
+      "Transversus abdominis",
+      "Descending colon"
+     ],
+     "explain": "Psoas major arises from the sides of the lumbar vertebrae and runs down into the thigh with iliacus to the lesser trochanter.",
+     "pins": [
+      {
+       "x": 0.7156,
+       "y": 0.5139,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p9a",
+     "type": "short",
+     "text": "Which nerve leaves its lateral border to supply the front of the thigh?",
+     "answer": "Femoral nerve",
+     "opts": [
+      "Femoral nerve",
+      "Obturator nerve",
+      "Genitofemoral nerve",
+      "Ilioinguinal nerve",
+      "Sciatic nerve"
+     ],
+     "explain": "The femoral nerve (L2 to L4) comes out at the lateral border of psoas. The obturator nerve leaves at the medial border, and the genitofemoral nerve comes through its front.",
+     "pins": [
+      {
+       "x": 0.7156,
+       "y": 0.5139,
+       "c": "red"
+      }
+     ],
+     "about": "Psoas major"
+    },
+    {
+     "k": "p10",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Descending colon",
+     "opts": [
+      "Descending colon",
+      "Sigmoid colon",
+      "Transverse colon",
+      "Jejunum",
+      "Left ureter"
+     ],
+     "explain": "The descending colon runs down the left side of the posterior abdominal wall to the sigmoid colon.",
+     "pins": [
+      {
+       "x": 0.8333,
+       "y": 0.5486,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p10a",
+     "type": "short",
+     "text": "How is it attached to the posterior abdominal wall?",
+     "answer": "Retroperitoneal, with no mesentery",
+     "opts": [
+      "Retroperitoneal, with no mesentery",
+      "Intraperitoneal, on its own mesentery",
+      "Intraperitoneal, held by the omentum"
+     ],
+     "explain": "The descending colon is secondarily retroperitoneal: peritoneum covers only its front and sides. The transverse and sigmoid colon have mesenteries.",
+     "pins": [
+      {
+       "x": 0.8333,
+       "y": 0.5486,
+       "c": "red"
+      }
+     ],
+     "about": "Descending colon"
+    },
+    {
+     "k": "p11",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Lateral femoral cutaneous nerve",
+     "opts": [
+      "Lateral femoral cutaneous nerve",
+      "Genitofemoral nerve",
+      "Ilioinguinal nerve",
+      "Femoral nerve",
+      "Femoral branch of genitofemoral nerve"
+     ],
+     "explain": "This nerve crosses the iliacus towards the anterior superior iliac spine.",
+     "pins": [
+      {
+       "x": 0.2792,
+       "y": 0.3139,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p11a",
+     "type": "short",
+     "text": "Where does it usually leave the abdomen to reach the thigh?",
+     "answer": "Under the inguinal ligament near the ASIS",
+     "opts": [
+      "Under the inguinal ligament near the ASIS",
+      "Through the obturator canal with its vessels",
+      "Through the femoral canal",
+      "Through the greater sciatic foramen",
+      "Through the deep inguinal ring"
+     ],
+     "explain": "It passes under (or through) the inguinal ligament just medial to the ASIS. Pressure there (tight belts) can cause burning pain on the side of the thigh: meralgia paraesthetica.",
+     "pins": [
+      {
+       "x": 0.2792,
+       "y": 0.3139,
+       "c": "red"
+      }
+     ],
+     "about": "Lateral femoral cutaneous nerve"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Right kidney | Inferior vena cava | Abdominal aorta",
+     "opts": [
+      "Right kidney | Inferior vena cava | Abdominal aorta",
+      "Inferior vena cava | Right kidney | Abdominal aorta",
+      "Right kidney | Abdominal aorta | Inferior vena cava",
+      "Right kidney | Lateral femoral cutaneous nerve | Abdominal aorta",
+      "Right kidney | Lateral femoral cutaneous nerve | Inferior vena cava"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Right kidney; Green: Inferior vena cava; Yellow: Abdominal aorta.",
+     "pins": [
+      {
+       "x": 0.2812,
+       "y": 0.1736,
+       "c": "red"
+      },
+      {
+       "x": 0.4323,
+       "y": 0.3333,
+       "c": "green"
+      },
+      {
+       "x": 0.5104,
+       "y": 0.3222,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green, yellow and blue pins",
+     "answer": "Right ureter | Common iliac artery | Left ureter | Psoas major",
+     "opts": [
+      "Right ureter | Common iliac artery | Left ureter | Psoas major",
+      "Right ureter | Common iliac artery | Psoas major | Left ureter",
+      "Left ureter | Common iliac artery | Right ureter | Psoas major",
+      "Right ureter | Descending colon | Left ureter | Psoas major",
+      "Left kidney | Psoas major | Left ureter | Common iliac artery"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Read the pins in order: Red: Right ureter; Green: Common iliac artery; Yellow: Left ureter; Blue: Psoas major.",
+     "pins": [
+      {
+       "x": 0.3875,
+       "y": 0.5111,
+       "c": "red"
+      },
+      {
+       "x": 0.4427,
+       "y": 0.5556,
+       "c": "green"
+      },
+      {
+       "x": 0.651,
+       "y": 0.6181,
+       "c": "yellow"
+      },
+      {
+       "x": 0.7156,
+       "y": 0.5139,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Inferior mesenteric artery | Descending colon | Lateral femoral cutaneous nerve",
+     "opts": [
+      "Inferior mesenteric artery | Descending colon | Lateral femoral cutaneous nerve",
+      "Inferior mesenteric artery | Lateral femoral cutaneous nerve | Descending colon",
+      "Descending colon | Inferior mesenteric artery | Lateral femoral cutaneous nerve",
+      "Common iliac artery | Descending colon | Inferior mesenteric artery",
+      "Inferior mesenteric artery | Descending colon | Inferior vena cava"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Inferior mesenteric artery; Green: Descending colon; Yellow: Lateral femoral cutaneous nerve.",
+     "pins": [
+      {
+       "x": 0.5469,
+       "y": 0.2222,
+       "c": "red"
+      },
+      {
+       "x": 0.8333,
+       "y": 0.5486,
+       "c": "green"
+      },
+      {
+       "x": 0.2792,
+       "y": 0.3139,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-03",
+   "spec": "cadaver",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 6,
+   "title": "Formation of the portal vein: dissection",
+   "lead": "",
+   "name": "Formation of the portal vein: dissection",
+   "image": {
+    "src": "img/sc/mast-d03-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-d03-1400.webp",
+    "w2x": 960,
+    "alt": "Dissection behind the neck of the pancreas showing the veins that form the portal vein, below the liver",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Abdominal_cavity.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Portal vein",
+     "opts": [
+      "Portal vein",
+      "Inferior vena cava",
+      "Splenic vein",
+      "Superior mesenteric vein",
+      "Common bile duct"
+     ],
+     "explain": "The portal vein carries blood from the gut, spleen and pancreas to the liver.",
+     "pins": [
+      {
+       "x": 0.3979,
+       "y": 0.4792,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which two veins join behind the neck of the pancreas to form it?",
+     "answer": "Splenic and superior mesenteric veins",
+     "opts": [
+      "Splenic and superior mesenteric veins",
+      "Splenic and inferior mesenteric veins",
+      "Superior and inferior mesenteric veins",
+      "Left gastric and splenic veins",
+      "Hepatic and splenic veins"
+     ],
+     "explain": "The splenic vein and the superior mesenteric vein join behind the neck of the pancreas (at about L1/L2) to form the portal vein.",
+     "pins": [
+      {
+       "x": 0.3979,
+       "y": 0.4792,
+       "c": "red"
+      }
+     ],
+     "about": "Portal vein"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Left gastric vein",
+     "opts": [
+      "Left gastric vein",
+      "Right gastric vein",
+      "Splenic vein",
+      "Left gastroepiploic vein",
+      "Inferior mesenteric vein"
+     ],
+     "explain": "The left gastric vein runs along the lesser curvature of the stomach and drains into the portal vein.",
+     "pins": [
+      {
+       "x": 0.5156,
+       "y": 0.4722,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Its oesophageal branches meet systemic veins. What can form there in portal hypertension?",
+     "answer": "Oesophageal varices",
+     "opts": [
+      "Oesophageal varices",
+      "Caput medusae",
+      "Haemorrhoids",
+      "Splenomegaly",
+      "Rectal (anorectal) varices"
+     ],
+     "explain": "At the lower oesophagus the left gastric vein (portal) meets oesophageal veins that drain to the azygos (systemic). High portal pressure swells these into varices, which can bleed badly.",
+     "pins": [
+      {
+       "x": 0.5156,
+       "y": 0.4722,
+       "c": "red"
+      }
+     ],
+     "about": "Left gastric vein"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Splenic vein",
+     "opts": [
+      "Splenic vein",
+      "Splenic artery",
+      "Left renal vein",
+      "Superior mesenteric vein",
+      "Left gastric vein"
+     ],
+     "explain": "The splenic vein runs from the spleen along the back of the pancreas.",
+     "pins": [
+      {
+       "x": 0.5625,
+       "y": 0.5625,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which vein usually drains into it?",
+     "answer": "Inferior mesenteric vein",
+     "opts": [
+      "Inferior mesenteric vein",
+      "Superior mesenteric vein",
+      "Left renal vein",
+      "Right gastric vein",
+      "Left gonadal vein"
+     ],
+     "explain": "The inferior mesenteric vein usually joins the splenic vein behind the body of the pancreas.",
+     "pins": [
+      {
+       "x": 0.5625,
+       "y": 0.5625,
+       "c": "red"
+      }
+     ],
+     "about": "Splenic vein"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Superior mesenteric vein",
+     "opts": [
+      "Superior mesenteric vein",
+      "Superior mesenteric artery",
+      "Inferior mesenteric vein",
+      "Portal vein",
+      "Splenic vein"
+     ],
+     "explain": "The superior mesenteric vein drains the midgut. It lies to the right of the superior mesenteric artery.",
+     "pins": [
+      {
+       "x": 0.4896,
+       "y": 0.6389,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Proper hepatic artery",
+     "opts": [
+      "Proper hepatic artery",
+      "Common hepatic artery",
+      "Gastroduodenal artery",
+      "Portal vein",
+      "Cystic artery"
+     ],
+     "explain": "The proper hepatic artery runs up in the free edge of the lesser omentum to the liver.",
+     "pins": [
+      {
+       "x": 0.25,
+       "y": 0.5208,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Which artery continues as it?",
+     "answer": "Common hepatic artery",
+     "opts": [
+      "Common hepatic artery",
+      "Splenic artery",
+      "Left gastric artery",
+      "Gastroduodenal artery",
+      "Superior mesenteric artery"
+     ],
+     "explain": "The common hepatic artery (from the coeliac trunk) gives off the gastroduodenal artery and then continues as the proper hepatic artery.",
+     "pins": [
+      {
+       "x": 0.25,
+       "y": 0.5208,
+       "c": "red"
+      }
+     ],
+     "about": "Proper hepatic artery"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Common hepatic duct",
+     "opts": [
+      "Common hepatic duct",
+      "Cystic duct",
+      "Bile duct",
+      "Proper hepatic artery",
+      "Main pancreatic duct"
+     ],
+     "explain": "The common hepatic duct is formed by the right and left hepatic ducts at the porta hepatis. Bile has stained it green here.",
+     "pins": [
+      {
+       "x": 0.1615,
+       "y": 0.5736,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "Which duct joins it to form the bile duct?",
+     "answer": "Cystic duct",
+     "opts": [
+      "Cystic duct",
+      "Main pancreatic duct",
+      "Right hepatic duct",
+      "Accessory pancreatic duct",
+      "Left hepatic duct"
+     ],
+     "explain": "The cystic duct from the gallbladder joins the common hepatic duct to form the bile (common bile) duct.",
+     "pins": [
+      {
+       "x": 0.1615,
+       "y": 0.5736,
+       "c": "red"
+      }
+     ],
+     "about": "Common hepatic duct"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Portal vein | Splenic vein | Superior mesenteric vein",
+     "opts": [
+      "Portal vein | Splenic vein | Superior mesenteric vein",
+      "Superior mesenteric vein | Splenic vein | Portal vein",
+      "Portal vein | Superior mesenteric vein | Splenic vein",
+      "Proper hepatic artery | Portal vein | Superior mesenteric vein",
+      "Superior mesenteric vein | Splenic vein | Proper hepatic artery"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Portal vein; Green: Splenic vein; Yellow: Superior mesenteric vein.",
+     "pins": [
+      {
+       "x": 0.3979,
+       "y": 0.4792,
+       "c": "red"
+      },
+      {
+       "x": 0.5625,
+       "y": 0.5625,
+       "c": "green"
+      },
+      {
+       "x": 0.4896,
+       "y": 0.6389,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Proper hepatic artery | Common hepatic duct | Portal vein",
+     "opts": [
+      "Proper hepatic artery | Common hepatic duct | Portal vein",
+      "Proper hepatic artery | Portal vein | Common hepatic duct",
+      "Portal vein | Common hepatic duct | Proper hepatic artery",
+      "Proper hepatic artery | Splenic vein | Portal vein",
+      "Splenic vein | Common hepatic duct | Proper hepatic artery"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Proper hepatic artery; Green: Common hepatic duct; Yellow: Portal vein.",
+     "pins": [
+      {
+       "x": 0.25,
+       "y": 0.5208,
+       "c": "red"
+      },
+      {
+       "x": 0.1615,
+       "y": 0.5736,
+       "c": "green"
+      },
+      {
+       "x": 0.3979,
+       "y": 0.4792,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green, yellow and blue pins",
+     "answer": "Left gastric vein | Splenic vein | Superior mesenteric vein | Proper hepatic artery",
+     "opts": [
+      "Left gastric vein | Splenic vein | Superior mesenteric vein | Proper hepatic artery",
+      "Proper hepatic artery | Splenic vein | Superior mesenteric vein | Left gastric vein",
+      "Superior mesenteric vein | Splenic vein | Left gastric vein | Proper hepatic artery",
+      "Portal vein | Splenic vein | Superior mesenteric vein | Proper hepatic artery",
+      "Left gastric vein | Splenic vein | Superior mesenteric vein | Common hepatic duct"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Read the pins in order: Red: Left gastric vein; Green: Splenic vein; Yellow: Superior mesenteric vein; Blue: Proper hepatic artery.",
+     "pins": [
+      {
+       "x": 0.5156,
+       "y": 0.4722,
+       "c": "red"
+      },
+      {
+       "x": 0.5625,
+       "y": 0.5625,
+       "c": "green"
+      },
+      {
+       "x": 0.4896,
+       "y": 0.6389,
+       "c": "yellow"
+      },
+      {
+       "x": 0.25,
+       "y": 0.5208,
+       "c": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-04",
+   "spec": "cadaver",
+   "system": "hn",
+   "set": "mset-1",
+   "order": 7,
+   "title": "Muscles of the side of the neck: dissection",
+   "lead": "",
+   "name": "Muscles of the side of the neck: dissection",
+   "image": {
+    "src": "img/sc/mast-d04-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-d04-1400.webp",
+    "w2x": 960,
+    "alt": "Dissection of the side of the neck showing sternocleidomastoid, the strap muscles, the scalenes and omohyoid",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Anterior_region_of_neck.jpg (AnatomyUMFTM); labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Sternocleidomastoid",
+     "opts": [
+      "Sternocleidomastoid",
+      "Sternohyoid",
+      "Anterior scalene",
+      "Trapezius",
+      "Superior belly of omohyoid"
+     ],
+     "explain": "Sternocleidomastoid runs from the manubrium and clavicle up to the mastoid process. It divides the neck into anterior and posterior triangles.",
+     "pins": [
+      {
+       "x": 0.4552,
+       "y": 0.4333,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which nerve gives its motor supply?",
+     "answer": "Accessory nerve (CN XI)",
+     "opts": [
+      "Accessory nerve (CN XI)",
+      "Hypoglossal nerve (CN XII)",
+      "Ansa cervicalis (C1–C3)",
+      "Facial nerve (CN VII)",
+      "Vagus nerve (CN X)"
+     ],
+     "explain": "The spinal accessory nerve (CN XI) supplies sternocleidomastoid and trapezius. Branches of C2 and C3 carry sensation from them.",
+     "pins": [
+      {
+       "x": 0.4552,
+       "y": 0.4333,
+       "c": "red"
+      }
+     ],
+     "about": "Sternocleidomastoid"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Sternohyoid",
+     "opts": [
+      "Sternohyoid",
+      "Sternothyroid",
+      "Omohyoid",
+      "Sternocleidomastoid",
+      "Thyrohyoid"
+     ],
+     "explain": "Sternohyoid is a flat strap muscle running from the manubrium up to the hyoid bone.",
+     "pins": [
+      {
+       "x": 0.1927,
+       "y": 0.4653,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which nerve supplies it?",
+     "answer": "Ansa cervicalis",
+     "opts": [
+      "Ansa cervicalis",
+      "Hypoglossal nerve",
+      "Accessory nerve",
+      "Facial nerve",
+      "Glossopharyngeal nerve"
+     ],
+     "explain": "The ansa cervicalis (C1 to C3) supplies sternohyoid, sternothyroid and omohyoid. Thyrohyoid gets C1 fibres that travel with the hypoglossal nerve.",
+     "pins": [
+      {
+       "x": 0.1927,
+       "y": 0.4653,
+       "c": "red"
+      }
+     ],
+     "about": "Sternohyoid"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Superior belly of omohyoid",
+     "opts": [
+      "Superior belly of omohyoid",
+      "Inferior belly of omohyoid",
+      "Sternohyoid",
+      "Thyrohyoid",
+      "Posterior belly of digastric"
+     ],
+     "explain": "Omohyoid has two bellies joined by a tendon. The superior belly runs up to the hyoid bone.",
+     "pins": [
+      {
+       "x": 0.3229,
+       "y": 0.2569,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Inferior belly of omohyoid",
+     "opts": [
+      "Inferior belly of omohyoid",
+      "Superior belly of omohyoid",
+      "Posterior scalene",
+      "Subclavius",
+      "Levator scapulae"
+     ],
+     "explain": "The inferior belly of omohyoid runs across the lower part of the posterior triangle to the scapula.",
+     "pins": [
+      {
+       "x": 0.8177,
+       "y": 0.5833,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Its intermediate tendon is held down by a sling of fascia to which bone?",
+     "answer": "Clavicle",
+     "opts": [
+      "Clavicle",
+      "Hyoid bone",
+      "First rib",
+      "Scapula",
+      "Manubrium"
+     ],
+     "explain": "A fascial sling holds the intermediate tendon of omohyoid down towards the clavicle, so the muscle bends at an angle.",
+     "pins": [
+      {
+       "x": 0.8177,
+       "y": 0.5833,
+       "c": "red"
+      }
+     ],
+     "about": "Inferior belly of omohyoid"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Anterior scalene",
+     "opts": [
+      "Anterior scalene",
+      "Middle scalene",
+      "Posterior scalene",
+      "Sternocleidomastoid",
+      "Longus colli"
+     ],
+     "explain": "Anterior scalene runs from the cervical transverse processes down to the first rib.",
+     "pins": [
+      {
+       "x": 0.6146,
+       "y": 0.4583,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Which nerve runs down on its front surface?",
+     "answer": "Phrenic nerve",
+     "opts": [
+      "Phrenic nerve",
+      "Vagus nerve",
+      "Accessory nerve",
+      "Long thoracic nerve",
+      "Suprascapular nerve"
+     ],
+     "explain": "The phrenic nerve (C3 to C5) runs down on the front of anterior scalene to reach the diaphragm.",
+     "pins": [
+      {
+       "x": 0.6146,
+       "y": 0.4583,
+       "c": "red"
+      }
+     ],
+     "about": "Anterior scalene"
+    },
+    {
+     "k": "p5b",
+     "type": "short",
+     "text": "Which subclavian vessel passes in front of it, and which behind?",
+     "answer": "Vein in front, artery behind",
+     "opts": [
+      "Vein in front, artery behind",
+      "Artery in front, vein behind",
+      "Both vessels in front",
+      "Both vessels behind"
+     ],
+     "explain": "The subclavian vein passes in front of anterior scalene. The subclavian artery and the roots of the brachial plexus pass behind it, between anterior and middle scalene.",
+     "pins": [
+      {
+       "x": 0.6146,
+       "y": 0.4583,
+       "c": "red"
+      }
+     ],
+     "about": "Anterior scalene"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Middle scalene",
+     "opts": [
+      "Middle scalene",
+      "Anterior scalene",
+      "Posterior scalene",
+      "Levator scapulae",
+      "Splenius capitis"
+     ],
+     "explain": "Middle scalene is the largest scalene. The brachial plexus and subclavian artery pass between it and anterior scalene.",
+     "pins": [
+      {
+       "x": 0.6823,
+       "y": 0.3958,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "Which nerve to serratus anterior pierces it?",
+     "answer": "Long thoracic nerve",
+     "opts": [
+      "Long thoracic nerve",
+      "Phrenic nerve",
+      "Accessory nerve",
+      "Suprascapular nerve",
+      "Thoracodorsal nerve"
+     ],
+     "explain": "The long thoracic nerve (C5 to C7) pierces middle scalene and runs down the side of the chest to serratus anterior.",
+     "pins": [
+      {
+       "x": 0.6823,
+       "y": 0.3958,
+       "c": "red"
+      }
+     ],
+     "about": "Middle scalene"
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Posterior scalene",
+     "opts": [
+      "Posterior scalene",
+      "Middle scalene",
+      "Levator scapulae",
+      "Anterior scalene",
+      "Trapezius"
+     ],
+     "explain": "Posterior scalene is the smallest scalene and attaches to the second rib.",
+     "pins": [
+      {
+       "x": 0.7677,
+       "y": 0.3681,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Levator scapulae",
+     "opts": [
+      "Levator scapulae",
+      "Trapezius",
+      "Splenius capitis",
+      "Middle scalene",
+      "Rhomboid minor"
+     ],
+     "explain": "Levator scapulae runs from the upper cervical transverse processes down to the upper medial border of the scapula.",
+     "pins": [
+      {
+       "x": 0.7812,
+       "y": 0.25,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8a",
+     "type": "short",
+     "text": "Which nerve supplies it, together with C3 and C4?",
+     "answer": "Dorsal scapular nerve",
+     "opts": [
+      "Dorsal scapular nerve",
+      "Long thoracic nerve",
+      "Accessory nerve",
+      "Suprascapular nerve",
+      "Thoracodorsal nerve"
+     ],
+     "explain": "The dorsal scapular nerve (C5) supplies levator scapulae and the rhomboids.",
+     "pins": [
+      {
+       "x": 0.7812,
+       "y": 0.25,
+       "c": "red"
+      }
+     ],
+     "about": "Levator scapulae"
+    },
+    {
+     "k": "p9",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Trapezius",
+     "opts": [
+      "Trapezius",
+      "Levator scapulae",
+      "Sternocleidomastoid",
+      "Splenius capitis",
+      "Rhomboid major"
+     ],
+     "explain": "Trapezius forms the back edge of the posterior triangle of the neck.",
+     "pins": [
+      {
+       "x": 0.9427,
+       "y": 0.2222,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Sternocleidomastoid | Sternohyoid | Superior belly of omohyoid",
+     "opts": [
+      "Sternocleidomastoid | Sternohyoid | Superior belly of omohyoid",
+      "Superior belly of omohyoid | Sternohyoid | Sternocleidomastoid",
+      "Sternohyoid | Sternocleidomastoid | Superior belly of omohyoid",
+      "Levator scapulae | Sternohyoid | Superior belly of omohyoid",
+      "Superior belly of omohyoid | Sternohyoid | Anterior scalene"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Sternocleidomastoid; Green: Sternohyoid; Yellow: Superior belly of omohyoid.",
+     "pins": [
+      {
+       "x": 0.4552,
+       "y": 0.4333,
+       "c": "red"
+      },
+      {
+       "x": 0.1927,
+       "y": 0.4653,
+       "c": "green"
+      },
+      {
+       "x": 0.3229,
+       "y": 0.2569,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Anterior scalene | Middle scalene | Posterior scalene",
+     "opts": [
+      "Anterior scalene | Middle scalene | Posterior scalene",
+      "Middle scalene | Anterior scalene | Posterior scalene",
+      "Posterior scalene | Middle scalene | Anterior scalene",
+      "Sternohyoid | Middle scalene | Posterior scalene",
+      "Posterior scalene | Middle scalene | Sternohyoid"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Anterior scalene; Green: Middle scalene; Yellow: Posterior scalene.",
+     "pins": [
+      {
+       "x": 0.6146,
+       "y": 0.4583,
+       "c": "red"
+      },
+      {
+       "x": 0.6823,
+       "y": 0.3958,
+       "c": "green"
+      },
+      {
+       "x": 0.7677,
+       "y": 0.3681,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Levator scapulae | Trapezius | Inferior belly of omohyoid",
+     "opts": [
+      "Levator scapulae | Trapezius | Inferior belly of omohyoid",
+      "Levator scapulae | Inferior belly of omohyoid | Trapezius",
+      "Trapezius | Levator scapulae | Inferior belly of omohyoid",
+      "Trapezius | Sternocleidomastoid | Inferior belly of omohyoid",
+      "Anterior scalene | Trapezius | Levator scapulae"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Levator scapulae; Green: Trapezius; Yellow: Inferior belly of omohyoid.",
+     "pins": [
+      {
+       "x": 0.7812,
+       "y": 0.25,
+       "c": "red"
+      },
+      {
+       "x": 0.9427,
+       "y": 0.2222,
+       "c": "green"
+      },
+      {
+       "x": 0.8177,
+       "y": 0.5833,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-05",
+   "spec": "cadaver",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 8,
+   "title": "Cross-section at the oesophageal hiatus",
+   "lead": "",
+   "name": "Cross-section at the oesophageal hiatus",
+   "image": {
+    "src": "img/sc/mast-d05-900.webp",
+    "w": 640,
+    "h": 518,
+    "src2x": "img/sc/mast-d05-1400.webp",
+    "w2x": 640,
+    "alt": "Horizontal section of the body at about the level of the diaphragm: liver, stomach, spleen, oesophagus, aorta and vertebra",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Esophagus_1.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Liver",
+     "opts": [
+      "Liver",
+      "Stomach",
+      "Spleen",
+      "Diaphragm",
+      "Right lung"
+     ],
+     "explain": "At this level the liver fills most of the section, on the right side of the body.",
+     "pins": [
+      {
+       "x": 0.4453,
+       "y": 0.2703,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Stomach",
+     "opts": [
+      "Stomach",
+      "Spleen",
+      "Liver",
+      "Oesophagus",
+      "Left kidney"
+     ],
+     "explain": "The fundus and body of the stomach lie on the left, under the diaphragm.",
+     "pins": [
+      {
+       "x": 0.3203,
+       "y": 0.5985,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Spleen",
+     "opts": [
+      "Spleen",
+      "Stomach",
+      "Left kidney",
+      "Liver",
+      "Diaphragm"
+     ],
+     "explain": "The spleen lies at the back on the left, behind the stomach.",
+     "pins": [
+      {
+       "x": 0.3359,
+       "y": 0.7143,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which ribs does it lie against?",
+     "answer": "9th to 11th ribs",
+     "opts": [
+      "9th to 11th ribs",
+      "5th to 7th ribs",
+      "7th to 9th ribs",
+      "11th and 12th ribs",
+      "10th to 12th ribs"
+     ],
+     "explain": "The spleen lies under the left 9th, 10th and 11th ribs, with its long axis along the 10th rib. A fracture of these ribs can tear it.",
+     "pins": [
+      {
+       "x": 0.3359,
+       "y": 0.7143,
+       "c": "red"
+      }
+     ],
+     "about": "Spleen"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Oesophagus",
+     "opts": [
+      "Oesophagus",
+      "Aorta",
+      "Inferior vena cava",
+      "Diaphragm",
+      "Stomach"
+     ],
+     "explain": "Here the oesophagus is passing through the diaphragm to join the stomach.",
+     "pins": [
+      {
+       "x": 0.4641,
+       "y": 0.5598,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "At which vertebral level does it pass through the diaphragm?",
+     "answer": "T10",
+     "opts": [
+      "T10",
+      "T8",
+      "T12",
+      "L1",
+      "T6"
+     ],
+     "explain": "The oesophageal hiatus is at T10, in the right crus of the diaphragm. The IVC passes at T8 and the aorta at T12.",
+     "pins": [
+      {
+       "x": 0.4641,
+       "y": 0.5598,
+       "c": "red"
+      }
+     ],
+     "about": "Oesophagus"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Aorta",
+     "opts": [
+      "Aorta",
+      "Oesophagus",
+      "Inferior vena cava",
+      "Azygos vein",
+      "Thoracic duct"
+     ],
+     "explain": "The aorta lies in front of the vertebral body, behind the oesophagus.",
+     "pins": [
+      {
+       "x": 0.4922,
+       "y": 0.6371,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "At which vertebral level does it pass behind the diaphragm?",
+     "answer": "T12",
+     "opts": [
+      "T12",
+      "T10",
+      "T8",
+      "L2",
+      "T11"
+     ],
+     "explain": "The aorta passes behind the median arcuate ligament at T12, so it does not go through the diaphragm itself.",
+     "pins": [
+      {
+       "x": 0.4922,
+       "y": 0.6371,
+       "c": "red"
+      }
+     ],
+     "about": "Aorta"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Inferior vena cava",
+     "opts": [
+      "Inferior vena cava",
+      "Aorta",
+      "Oesophagus",
+      "Portal vein",
+      "Right hepatic vein"
+     ],
+     "explain": "The inferior vena cava is buried in the back of the liver at this level.",
+     "pins": [
+      {
+       "x": 0.5469,
+       "y": 0.5116,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Diaphragm",
+     "opts": [
+      "Diaphragm",
+      "Pericardium",
+      "Psoas major",
+      "Quadratus lumborum",
+      "Oesophagus"
+     ],
+     "explain": "The crura of the diaphragm hug the oesophagus and aorta at the back.",
+     "pins": [
+      {
+       "x": 0.4062,
+       "y": 0.7259,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Vertebral body",
+     "opts": [
+      "Vertebral body",
+      "Intervertebral disc",
+      "Spinal cord",
+      "Spinous process",
+      "Rib"
+     ],
+     "explain": "The vertebral body is the weight-bearing front part of the vertebra.",
+     "pins": [
+      {
+       "x": 0.5594,
+       "y": 0.6911,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p9",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Spinal cord",
+     "opts": [
+      "Spinal cord",
+      "Vertebral body",
+      "Aorta",
+      "Spinous process",
+      "Cauda equina"
+     ],
+     "explain": "The spinal cord lies in the vertebral canal behind the vertebral body.",
+     "pins": [
+      {
+       "x": 0.55,
+       "y": 0.778,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Liver | Stomach | Spleen",
+     "opts": [
+      "Liver | Stomach | Spleen",
+      "Liver | Spleen | Stomach",
+      "Spleen | Stomach | Liver",
+      "Liver | Stomach | Diaphragm",
+      "Inferior vena cava | Stomach | Liver"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Liver; Green: Stomach; Yellow: Spleen.",
+     "pins": [
+      {
+       "x": 0.4453,
+       "y": 0.2703,
+       "c": "red"
+      },
+      {
+       "x": 0.3203,
+       "y": 0.5985,
+       "c": "green"
+      },
+      {
+       "x": 0.3359,
+       "y": 0.7143,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green, yellow and blue pins",
+     "answer": "Oesophagus | Aorta | Inferior vena cava | Diaphragm",
+     "opts": [
+      "Oesophagus | Aorta | Inferior vena cava | Diaphragm",
+      "Aorta | Oesophagus | Inferior vena cava | Diaphragm",
+      "Oesophagus | Inferior vena cava | Aorta | Diaphragm",
+      "Oesophagus | Inferior vena cava | Aorta | Vertebral body",
+      "Oesophagus | Inferior vena cava | Stomach | Diaphragm"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Read the pins in order: Red: Oesophagus; Green: Aorta; Yellow: Inferior vena cava; Blue: Diaphragm.",
+     "pins": [
+      {
+       "x": 0.4641,
+       "y": 0.5598,
+       "c": "red"
+      },
+      {
+       "x": 0.4922,
+       "y": 0.6371,
+       "c": "green"
+      },
+      {
+       "x": 0.5469,
+       "y": 0.5116,
+       "c": "yellow"
+      },
+      {
+       "x": 0.4062,
+       "y": 0.7259,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Vertebral body | Spinal cord | Aorta",
+     "opts": [
+      "Vertebral body | Spinal cord | Aorta",
+      "Vertebral body | Aorta | Spinal cord",
+      "Aorta | Spinal cord | Vertebral body",
+      "Vertebral body | Spinal cord | Diaphragm",
+      "Vertebral body | Stomach | Aorta"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Vertebral body; Green: Spinal cord; Yellow: Aorta.",
+     "pins": [
+      {
+       "x": 0.5594,
+       "y": 0.6911,
+       "c": "red"
+      },
+      {
+       "x": 0.55,
+       "y": 0.778,
+       "c": "green"
+      },
+      {
+       "x": 0.4922,
+       "y": 0.6371,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-06",
+   "spec": "cadaver",
+   "system": "thorax",
+   "set": "mset-1",
+   "order": 9,
+   "title": "Cross-section of the thorax at heart level",
+   "lead": "",
+   "name": "Cross-section of the thorax at heart level",
+   "image": {
+    "src": "img/sc/mast-d06-900.webp",
+    "w": 724,
+    "h": 513,
+    "src2x": "img/sc/mast-d06-1400.webp",
+    "w2x": 724,
+    "alt": "Horizontal section of the chest through the heart: sternum, pericardium, atria, lungs, oesophagus, aorta and chest wall muscles",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Thorax_section_10.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Sternum",
+     "opts": [
+      "Sternum",
+      "Costal cartilage",
+      "Pericardium",
+      "Rib",
+      "Pectoralis major"
+     ],
+     "explain": "The sternum is at the front of the section, in the midline.",
+     "pins": [
+      {
+       "x": 0.4613,
+       "y": 0.0682,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Pericardium",
+     "opts": [
+      "Pericardium",
+      "Pleura",
+      "Sternum",
+      "Diaphragm",
+      "Epicardium"
+     ],
+     "explain": "The pericardium is the fibrous and serous sac around the heart.",
+     "pins": [
+      {
+       "x": 0.3204,
+       "y": 0.1696,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which nerve runs down on the outside of the fibrous pericardium?",
+     "answer": "Phrenic nerve",
+     "opts": [
+      "Phrenic nerve",
+      "Vagus nerve",
+      "Recurrent laryngeal nerve",
+      "Sympathetic trunk",
+      "Intercostal nerve"
+     ],
+     "explain": "Both phrenic nerves run down on the sides of the fibrous pericardium, in front of the lung roots, to the diaphragm.",
+     "pins": [
+      {
+       "x": 0.3204,
+       "y": 0.1696,
+       "c": "red"
+      }
+     ],
+     "about": "Pericardium"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Right atrium",
+     "opts": [
+      "Right atrium",
+      "Left atrium",
+      "Right ventricle",
+      "Pulmonary trunk",
+      "Ascending aorta"
+     ],
+     "explain": "The right atrium receives the venae cavae and the coronary sinus.",
+     "pins": [
+      {
+       "x": 0.489,
+       "y": 0.2827,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Left atrium",
+     "opts": [
+      "Left atrium",
+      "Right atrium",
+      "Left ventricle",
+      "Pulmonary trunk",
+      "Oesophagus"
+     ],
+     "explain": "The left atrium is the most posterior chamber of the heart and receives the four pulmonary veins.",
+     "pins": [
+      {
+       "x": 0.3453,
+       "y": 0.3119,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which tube lies directly behind it, so an enlarged left atrium can press on it?",
+     "answer": "Oesophagus",
+     "opts": [
+      "Oesophagus",
+      "Trachea",
+      "Thoracic duct",
+      "Azygos vein",
+      "Left main bronchus"
+     ],
+     "explain": "The oesophagus lies right behind the left atrium. A barium swallow can show it pushed back when the left atrium is enlarged (e.g. mitral stenosis).",
+     "pins": [
+      {
+       "x": 0.3453,
+       "y": 0.3119,
+       "c": "red"
+      }
+     ],
+     "about": "Left atrium"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Pulmonary artery",
+     "opts": [
+      "Pulmonary artery",
+      "Ascending aorta",
+      "Right atrium",
+      "Pulmonary vein",
+      "Superior vena cava"
+     ],
+     "explain": "The pulmonary arteries carry blood from the right ventricle to the lungs.",
+     "pins": [
+      {
+       "x": 0.4655,
+       "y": 0.3509,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Lung",
+     "opts": [
+      "Lung",
+      "Pleura",
+      "Pericardium",
+      "Liver",
+      "Pectoralis minor"
+     ],
+     "explain": "The lungs fill the two pleural cavities on each side of the heart.",
+     "pins": [
+      {
+       "x": 0.645,
+       "y": 0.5166,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Pleura",
+     "opts": [
+      "Pleura",
+      "Pericardium",
+      "Lung",
+      "Endothoracic fascia",
+      "Diaphragm"
+     ],
+     "explain": "The pleura is the thin serous membrane around each lung.",
+     "pins": [
+      {
+       "x": 0.7417,
+       "y": 0.4971,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p7a",
+     "type": "short",
+     "text": "Which layer lines the inside of the chest wall?",
+     "answer": "Parietal pleura",
+     "opts": [
+      "Parietal pleura",
+      "Visceral pleura"
+     ],
+     "explain": "Parietal pleura lines the chest wall, diaphragm and mediastinum and feels pain. Visceral pleura covers the lung itself and has no pain fibres.",
+     "pins": [
+      {
+       "x": 0.7417,
+       "y": 0.4971,
+       "c": "red"
+      }
+     ],
+     "about": "Pleura"
+    },
+    {
+     "k": "p8",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Aorta",
+     "opts": [
+      "Aorta",
+      "Oesophagus",
+      "Azygos vein",
+      "Pulmonary trunk",
+      "Thoracic duct"
+     ],
+     "explain": "The descending thoracic aorta runs down beside the vertebral column, behind the heart.",
+     "pins": [
+      {
+       "x": 0.4517,
+       "y": 0.5712,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p9",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Oesophagus",
+     "opts": [
+      "Oesophagus",
+      "Aorta",
+      "Trachea",
+      "Azygos vein",
+      "Thoracic duct"
+     ],
+     "explain": "The oesophagus runs down in the posterior mediastinum, behind the left atrium.",
+     "pins": [
+      {
+       "x": 0.5138,
+       "y": 0.5712,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p10",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Pectoralis major",
+     "opts": [
+      "Pectoralis major",
+      "Pectoralis minor",
+      "Serratus anterior",
+      "Latissimus dorsi",
+      "Subscapularis"
+     ],
+     "explain": "Pectoralis major is the large muscle on the front of the chest wall.",
+     "pins": [
+      {
+       "x": 0.7376,
+       "y": 0.1657,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p11",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Pectoralis minor",
+     "opts": [
+      "Pectoralis minor",
+      "Pectoralis major",
+      "Serratus anterior",
+      "Subclavius",
+      "Subscapularis"
+     ],
+     "explain": "Pectoralis minor lies under pectoralis major and runs to the coracoid process.",
+     "pins": [
+      {
+       "x": 0.7666,
+       "y": 0.2924,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p11a",
+     "type": "short",
+     "text": "Which nerve supplies it?",
+     "answer": "Medial pectoral nerve",
+     "opts": [
+      "Medial pectoral nerve",
+      "Long thoracic nerve",
+      "Thoracodorsal nerve",
+      "Axillary nerve",
+      "Musculocutaneous nerve"
+     ],
+     "explain": "The medial pectoral nerve supplies pectoralis minor (and part of pectoralis major). It pierces pectoralis minor on its way.",
+     "pins": [
+      {
+       "x": 0.7666,
+       "y": 0.2924,
+       "c": "red"
+      }
+     ],
+     "about": "Pectoralis minor"
+    },
+    {
+     "k": "p12",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Subscapularis",
+     "opts": [
+      "Subscapularis",
+      "Infraspinatus",
+      "Serratus anterior",
+      "Teres major",
+      "Latissimus dorsi"
+     ],
+     "explain": "Subscapularis lies on the front (costal) surface of the scapula.",
+     "pins": [
+      {
+       "x": 0.1657,
+       "y": 0.7407,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p12a",
+     "type": "short",
+     "text": "Where does it insert?",
+     "answer": "Lesser tubercle of the humerus",
+     "opts": [
+      "Lesser tubercle of the humerus",
+      "Greater tubercle of the humerus",
+      "Intertubercular sulcus",
+      "Deltoid tuberosity",
+      "Coracoid process"
+     ],
+     "explain": "Subscapularis inserts on the lesser tubercle. It is the rotator cuff muscle that turns the arm inward (medial rotation).",
+     "pins": [
+      {
+       "x": 0.1657,
+       "y": 0.7407,
+       "c": "red"
+      }
+     ],
+     "about": "Subscapularis"
+    },
+    {
+     "k": "p13",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Infraspinatus",
+     "opts": [
+      "Infraspinatus",
+      "Subscapularis",
+      "Supraspinatus",
+      "Teres minor",
+      "Latissimus dorsi"
+     ],
+     "explain": "Infraspinatus covers the back of the scapula below the spine.",
+     "pins": [
+      {
+       "x": 0.1133,
+       "y": 0.8246,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p13a",
+     "type": "short",
+     "text": "Which nerve supplies it?",
+     "answer": "Suprascapular nerve",
+     "opts": [
+      "Suprascapular nerve",
+      "Axillary nerve",
+      "Subscapular nerves",
+      "Thoracodorsal nerve",
+      "Dorsal scapular nerve"
+     ],
+     "explain": "The suprascapular nerve supplies supraspinatus and infraspinatus. The axillary nerve supplies teres minor and deltoid.",
+     "pins": [
+      {
+       "x": 0.1133,
+       "y": 0.8246,
+       "c": "red"
+      }
+     ],
+     "about": "Infraspinatus"
+    },
+    {
+     "k": "p14",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Latissimus dorsi",
+     "opts": [
+      "Latissimus dorsi",
+      "Serratus anterior",
+      "Teres major",
+      "Infraspinatus",
+      "Trapezius"
+     ],
+     "explain": "Latissimus dorsi is the broad muscle of the back and side of the trunk.",
+     "pins": [
+      {
+       "x": 0.9185,
+       "y": 0.7992,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p14a",
+     "type": "short",
+     "text": "Which nerve supplies it?",
+     "answer": "Thoracodorsal nerve",
+     "opts": [
+      "Thoracodorsal nerve",
+      "Long thoracic nerve",
+      "Axillary nerve",
+      "Suprascapular nerve",
+      "Dorsal scapular nerve"
+     ],
+     "explain": "The thoracodorsal nerve (C6 to C8) from the posterior cord supplies latissimus dorsi.",
+     "pins": [
+      {
+       "x": 0.9185,
+       "y": 0.7992,
+       "c": "red"
+      }
+     ],
+     "about": "Latissimus dorsi"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green, yellow and blue pins",
+     "answer": "Sternum | Pericardium | Right atrium | Left atrium",
+     "opts": [
+      "Sternum | Pericardium | Right atrium | Left atrium",
+      "Right atrium | Pericardium | Sternum | Left atrium",
+      "Left atrium | Pericardium | Right atrium | Sternum",
+      "Sternum | Pericardium | Pectoralis minor | Left atrium",
+      "Subscapularis | Pericardium | Sternum | Left atrium"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Read the pins in order: Red: Sternum; Green: Pericardium; Yellow: Right atrium; Blue: Left atrium.",
+     "pins": [
+      {
+       "x": 0.4613,
+       "y": 0.0682,
+       "c": "red"
+      },
+      {
+       "x": 0.3204,
+       "y": 0.1696,
+       "c": "green"
+      },
+      {
+       "x": 0.489,
+       "y": 0.2827,
+       "c": "yellow"
+      },
+      {
+       "x": 0.3453,
+       "y": 0.3119,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Pectoralis major | Pectoralis minor | Latissimus dorsi",
+     "opts": [
+      "Pectoralis major | Pectoralis minor | Latissimus dorsi",
+      "Pectoralis minor | Pectoralis major | Latissimus dorsi",
+      "Latissimus dorsi | Pectoralis minor | Pectoralis major",
+      "Pectoralis minor | Sternum | Latissimus dorsi",
+      "Pectoralis major | Latissimus dorsi | Pulmonary artery"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Pectoralis major; Green: Pectoralis minor; Yellow: Latissimus dorsi.",
+     "pins": [
+      {
+       "x": 0.7376,
+       "y": 0.1657,
+       "c": "red"
+      },
+      {
+       "x": 0.7666,
+       "y": 0.2924,
+       "c": "green"
+      },
+      {
+       "x": 0.9185,
+       "y": 0.7992,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Aorta | Oesophagus | Lung",
+     "opts": [
+      "Aorta | Oesophagus | Lung",
+      "Aorta | Lung | Oesophagus",
+      "Oesophagus | Aorta | Lung",
+      "Aorta | Right atrium | Oesophagus",
+      "Lung | Infraspinatus | Aorta"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Aorta; Green: Oesophagus; Yellow: Lung.",
+     "pins": [
+      {
+       "x": 0.4517,
+       "y": 0.5712,
+       "c": "red"
+      },
+      {
+       "x": 0.5138,
+       "y": 0.5712,
+       "c": "green"
+      },
+      {
+       "x": 0.645,
+       "y": 0.5166,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-07",
+   "spec": "cadaver",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 10,
+   "title": "Pancreas and duodenum: specimen",
+   "lead": "",
+   "name": "Pancreas and duodenum: specimen",
+   "image": {
+    "src": "img/sc/mast-d07-900.webp",
+    "w": 790,
+    "h": 345,
+    "src2x": "img/sc/mast-d07-1400.webp",
+    "w2x": 790,
+    "alt": "The pancreas removed with part of the duodenum, the bile duct and the pancreatic duct",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Pancreas_1.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Head of the pancreas",
+     "opts": [
+      "Head of the pancreas",
+      "Body of the pancreas",
+      "Tail of the pancreas",
+      "Duodenum",
+      "Uncinate process"
+     ],
+     "explain": "The head of the pancreas sits in the C-shaped curve of the duodenum.",
+     "pins": [
+      {
+       "x": 0.6899,
+       "y": 0.5884,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Cancer in the head often first shows as painless jaundice. Why?",
+     "answer": "It blocks the bile duct",
+     "opts": [
+      "It blocks the bile duct",
+      "It blocks the pancreatic duct",
+      "It blocks the portal vein",
+      "It blocks the hepatic artery",
+      "It blocks the cystic duct"
+     ],
+     "explain": "The bile duct runs through or behind the head of the pancreas, so a tumour there squeezes it and bile backs up into the blood.",
+     "pins": [
+      {
+       "x": 0.6899,
+       "y": 0.5884,
+       "c": "red"
+      }
+     ],
+     "about": "Head of the pancreas"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Body of the pancreas",
+     "opts": [
+      "Body of the pancreas",
+      "Head of the pancreas",
+      "Tail of the pancreas",
+      "Neck of the pancreas",
+      "Duodenum"
+     ],
+     "explain": "The body of the pancreas crosses the aorta and the left kidney, behind the stomach.",
+     "pins": [
+      {
+       "x": 0.557,
+       "y": 0.3188,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Tail of the pancreas",
+     "opts": [
+      "Tail of the pancreas",
+      "Body of the pancreas",
+      "Head of the pancreas",
+      "Spleen",
+      "Uncinate process"
+     ],
+     "explain": "The tail is the narrow left end of the pancreas.",
+     "pins": [
+      {
+       "x": 0.0734,
+       "y": 0.2232,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which organ does the tail reach, in the splenorenal ligament?",
+     "answer": "Spleen",
+     "opts": [
+      "Spleen",
+      "Left kidney",
+      "Stomach",
+      "Left suprarenal gland",
+      "Descending colon"
+     ],
+     "explain": "The tail runs in the splenorenal ligament to the hilum of the spleen. It can be hurt when the spleen is removed.",
+     "pins": [
+      {
+       "x": 0.0734,
+       "y": 0.2232,
+       "c": "red"
+      }
+     ],
+     "about": "Tail of the pancreas"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Bile duct",
+     "opts": [
+      "Bile duct",
+      "Main pancreatic duct",
+      "Cystic duct",
+      "Portal vein",
+      "Common hepatic duct"
+     ],
+     "explain": "The bile duct runs down behind the first part of the duodenum and the head of the pancreas.",
+     "pins": [
+      {
+       "x": 0.7696,
+       "y": 0.1942,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Main pancreatic duct",
+     "opts": [
+      "Main pancreatic duct",
+      "Bile duct",
+      "Accessory pancreatic duct",
+      "Cystic duct",
+      "Splenic vein"
+     ],
+     "explain": "The main pancreatic duct runs the length of the gland and joins the bile duct at the duodenum.",
+     "pins": [
+      {
+       "x": 0.7975,
+       "y": 0.6986,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Where does it open, with the bile duct?",
+     "answer": "Major duodenal papilla",
+     "opts": [
+      "Major duodenal papilla",
+      "Minor duodenal papilla",
+      "Duodenojejunal flexure",
+      "First part of duodenum",
+      "Pyloric canal"
+     ],
+     "explain": "It joins the bile duct at the hepatopancreatic ampulla and opens on the major duodenal papilla in the second part of the duodenum.",
+     "pins": [
+      {
+       "x": 0.7975,
+       "y": 0.6986,
+       "c": "red"
+      }
+     ],
+     "about": "Main pancreatic duct"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Duodenum",
+     "opts": [
+      "Duodenum",
+      "Jejunum",
+      "Stomach",
+      "Head of the pancreas",
+      "Gallbladder"
+     ],
+     "explain": "The duodenum curves around the head of the pancreas.",
+     "pins": [
+      {
+       "x": 0.9304,
+       "y": 0.2812,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "Which part of the duodenum receives the bile and pancreatic ducts?",
+     "answer": "Second (descending) part",
+     "opts": [
+      "Second (descending) part",
+      "First (superior) part",
+      "Third (horizontal) part",
+      "Fourth (ascending) part"
+     ],
+     "explain": "The ducts open into the second (descending) part of the duodenum, about 7 to 10 cm from the pylorus.",
+     "pins": [
+      {
+       "x": 0.9304,
+       "y": 0.2812,
+       "c": "red"
+      }
+     ],
+     "about": "Duodenum"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Head of the pancreas | Body of the pancreas | Tail of the pancreas",
+     "opts": [
+      "Head of the pancreas | Body of the pancreas | Tail of the pancreas",
+      "Tail of the pancreas | Body of the pancreas | Head of the pancreas",
+      "Body of the pancreas | Head of the pancreas | Tail of the pancreas",
+      "Head of the pancreas | Body of the pancreas | Bile duct",
+      "Head of the pancreas | Body of the pancreas | Main pancreatic duct"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Head of the pancreas; Green: Body of the pancreas; Yellow: Tail of the pancreas.",
+     "pins": [
+      {
+       "x": 0.6899,
+       "y": 0.5884,
+       "c": "red"
+      },
+      {
+       "x": 0.557,
+       "y": 0.3188,
+       "c": "green"
+      },
+      {
+       "x": 0.0734,
+       "y": 0.2232,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Bile duct | Main pancreatic duct | Duodenum",
+     "opts": [
+      "Bile duct | Main pancreatic duct | Duodenum",
+      "Main pancreatic duct | Bile duct | Duodenum",
+      "Bile duct | Duodenum | Main pancreatic duct",
+      "Body of the pancreas | Main pancreatic duct | Duodenum",
+      "Bile duct | Head of the pancreas | Duodenum"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Bile duct; Green: Main pancreatic duct; Yellow: Duodenum.",
+     "pins": [
+      {
+       "x": 0.7696,
+       "y": 0.1942,
+       "c": "red"
+      },
+      {
+       "x": 0.7975,
+       "y": 0.6986,
+       "c": "green"
+      },
+      {
+       "x": 0.9304,
+       "y": 0.2812,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-08",
+   "spec": "cadaver",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 11,
+   "title": "Caecum opened: ileocaecal region",
+   "lead": "",
+   "name": "Caecum opened: ileocaecal region",
+   "image": {
+    "src": "img/sc/mast-d08-900.webp",
+    "w": 860,
+    "h": 720,
+    "src2x": "img/sc/mast-d08-1400.webp",
+    "w2x": 860,
+    "alt": "The caecum cut open to show the ileocaecal valve and the opening of the appendix, with the ileum and ascending colon",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Ileo-cecal_valve.jpg (AnatomyUMFTM); labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Ileocaecal valve",
+     "opts": [
+      "Ileocaecal valve",
+      "Orifice of the appendix",
+      "Caecum",
+      "Ascending colon",
+      "Ileum"
+     ],
+     "explain": "The ileocaecal valve is where the ileum opens into the large intestine, at the junction of caecum and ascending colon.",
+     "pins": [
+      {
+       "x": 0.5093,
+       "y": 0.4625,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "What does it mainly do?",
+     "answer": "Slows ileal emptying and limits backflow",
+     "opts": [
+      "Slows ileal emptying and limits backflow",
+      "Secretes mucus to lubricate the colon",
+      "Absorbs most of the vitamin B12",
+      "Stores faeces until the colon is ready",
+      "Absorbs bile salts"
+     ],
+     "explain": "Its lips slow the passage of ileal contents into the colon and limit backflow of colonic contents into the ileum.",
+     "pins": [
+      {
+       "x": 0.5093,
+       "y": 0.4625,
+       "c": "red"
+      }
+     ],
+     "about": "Ileocaecal valve"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Orifice of the appendix",
+     "opts": [
+      "Orifice of the appendix",
+      "Ileocaecal valve",
+      "Caecum",
+      "Opening of the terminal ileum",
+      "Ascending colon"
+     ],
+     "explain": "The appendix opens into the back of the caecum, about 2 cm below the ileocaecal valve.",
+     "pins": [
+      {
+       "x": 0.5326,
+       "y": 0.75,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Where is McBurney’s point, the surface marking of the base of the appendix?",
+     "answer": "One third from ASIS to umbilicus",
+     "opts": [
+      "One third from ASIS to umbilicus",
+      "Halfway from ASIS to umbilicus",
+      "One third from umbilicus to ASIS",
+      "At the midinguinal point",
+      "Two thirds from ASIS to umbilicus"
+     ],
+     "explain": "McBurney’s point is one third of the way along the line from the right anterior superior iliac spine to the umbilicus.",
+     "pins": [
+      {
+       "x": 0.5326,
+       "y": 0.75,
+       "c": "red"
+      }
+     ],
+     "about": "Orifice of the appendix"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Caecum",
+     "opts": [
+      "Caecum",
+      "Ascending colon",
+      "Ileum",
+      "Appendix",
+      "Rectum"
+     ],
+     "explain": "The caecum is the blind pouch at the start of the large intestine.",
+     "pins": [
+      {
+       "x": 0.3837,
+       "y": 0.6111,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "In which region of the abdomen does it lie?",
+     "answer": "Right iliac fossa",
+     "opts": [
+      "Right iliac fossa",
+      "Right lumbar region",
+      "Umbilical region",
+      "Hypogastrium",
+      "Left iliac fossa"
+     ],
+     "explain": "The caecum lies in the right iliac fossa.",
+     "pins": [
+      {
+       "x": 0.3837,
+       "y": 0.6111,
+       "c": "red"
+      }
+     ],
+     "about": "Caecum"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Ascending colon",
+     "opts": [
+      "Ascending colon",
+      "Caecum",
+      "Ileum",
+      "Transverse colon",
+      "Descending colon"
+     ],
+     "explain": "The ascending colon runs up the right side from the caecum to the hepatic flexure.",
+     "pins": [
+      {
+       "x": 0.6221,
+       "y": 0.1736,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Ileum",
+     "opts": [
+      "Ileum",
+      "Jejunum",
+      "Caecum",
+      "Ascending colon",
+      "Appendix"
+     ],
+     "explain": "The terminal ileum joins the large intestine at the ileocaecal valve.",
+     "pins": [
+      {
+       "x": 0.7907,
+       "y": 0.8333,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Which substance is absorbed mainly in the terminal ileum?",
+     "answer": "Vitamin B12",
+     "opts": [
+      "Vitamin B12",
+      "Iron",
+      "Glucose",
+      "Calcium",
+      "Folic acid (folate)"
+     ],
+     "explain": "Vitamin B12 (bound to intrinsic factor) and bile salts are absorbed in the terminal ileum. Iron and calcium are absorbed mainly in the duodenum.",
+     "pins": [
+      {
+       "x": 0.7907,
+       "y": 0.8333,
+       "c": "red"
+      }
+     ],
+     "about": "Ileum"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Ileocaecal valve | Orifice of the appendix | Caecum",
+     "opts": [
+      "Ileocaecal valve | Orifice of the appendix | Caecum",
+      "Ileocaecal valve | Caecum | Orifice of the appendix",
+      "Orifice of the appendix | Ileocaecal valve | Caecum",
+      "Ileum | Orifice of the appendix | Caecum",
+      "Ileocaecal valve | Orifice of the appendix | Ascending colon"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Ileocaecal valve; Green: Orifice of the appendix; Yellow: Caecum.",
+     "pins": [
+      {
+       "x": 0.5093,
+       "y": 0.4625,
+       "c": "red"
+      },
+      {
+       "x": 0.5326,
+       "y": 0.75,
+       "c": "green"
+      },
+      {
+       "x": 0.3837,
+       "y": 0.6111,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Ascending colon | Ileum | Caecum",
+     "opts": [
+      "Ascending colon | Ileum | Caecum",
+      "Caecum | Ileum | Ascending colon",
+      "Ileum | Ascending colon | Caecum",
+      "Caecum | Ileocaecal valve | Ascending colon",
+      "Orifice of the appendix | Ileum | Caecum"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Ascending colon; Green: Ileum; Yellow: Caecum.",
+     "pins": [
+      {
+       "x": 0.6221,
+       "y": 0.1736,
+       "c": "red"
+      },
+      {
+       "x": 0.7907,
+       "y": 0.8333,
+       "c": "green"
+      },
+      {
+       "x": 0.3837,
+       "y": 0.6111,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MC-09",
+   "spec": "cadaver",
+   "system": "thorax",
+   "set": "mset-1",
+   "order": 12,
+   "title": "Heart from above: great vessels cut",
+   "lead": "",
+   "name": "Heart from above: great vessels cut",
+   "image": {
+    "src": "img/sc/mast-d09-900.webp",
+    "w": 650,
+    "h": 632,
+    "src2x": "img/sc/mast-d09-1400.webp",
+    "w2x": 650,
+    "alt": "A heart seen from above with the aorta and pulmonary trunk cut across, showing the pulmonary valve and both auricles",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Heart,_aorta_and_pulmonary_artery.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Ascending aorta",
+     "opts": [
+      "Ascending aorta",
+      "Pulmonary trunk",
+      "Superior vena cava",
+      "Left atrium",
+      "Right auricle"
+     ],
+     "explain": "The ascending aorta leaves the left ventricle. Here it is cut across, so you see its thick round wall.",
+     "pins": [
+      {
+       "x": 0.2615,
+       "y": 0.3117,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which arteries arise just above the aortic valve?",
+     "answer": "Right and left coronary arteries",
+     "opts": [
+      "Right and left coronary arteries",
+      "Brachiocephalic and left carotid",
+      "Right and left bronchial arteries",
+      "Right and left pulmonary arteries",
+      "Right and left internal thoracic"
+     ],
+     "explain": "The right and left coronary arteries arise from the aortic sinuses just above the cusps of the aortic valve.",
+     "pins": [
+      {
+       "x": 0.2615,
+       "y": 0.3117,
+       "c": "red"
+      }
+     ],
+     "about": "Ascending aorta"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Pulmonary trunk",
+     "opts": [
+      "Pulmonary trunk",
+      "Ascending aorta",
+      "Superior vena cava",
+      "Left auricle",
+      "Right ventricle"
+     ],
+     "explain": "The pulmonary trunk leaves the right ventricle, in front of and to the left of the aorta.",
+     "pins": [
+      {
+       "x": 0.6538,
+       "y": 0.3434,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which fetal channel joined it to the aorta?",
+     "answer": "Ductus arteriosus",
+     "opts": [
+      "Ductus arteriosus",
+      "Ductus venosus",
+      "Foramen ovale",
+      "Umbilical vein",
+      "Ligamentum teres"
+     ],
+     "explain": "In the fetus the ductus arteriosus carried blood from the pulmonary trunk to the aorta, bypassing the lungs. After birth it closes to form the ligamentum arteriosum.",
+     "pins": [
+      {
+       "x": 0.6538,
+       "y": 0.3434,
+       "c": "red"
+      }
+     ],
+     "about": "Pulmonary trunk"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Pulmonary valve",
+     "opts": [
+      "Pulmonary valve",
+      "Aortic valve",
+      "Tricuspid valve",
+      "Mitral valve",
+      "Valve of coronary sinus"
+     ],
+     "explain": "The pulmonary valve guards the start of the pulmonary trunk.",
+     "pins": [
+      {
+       "x": 0.5462,
+       "y": 0.557,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "How many cusps does it have?",
+     "answer": "Three",
+     "opts": [
+      "Three",
+      "Two",
+      "Four",
+      "One"
+     ],
+     "explain": "The pulmonary valve has three semilunar cusps, like the aortic valve.",
+     "pins": [
+      {
+       "x": 0.5462,
+       "y": 0.557,
+       "c": "red"
+      }
+     ],
+     "about": "Pulmonary valve"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Superior vena cava",
+     "opts": [
+      "Superior vena cava",
+      "Ascending aorta",
+      "Pulmonary trunk",
+      "Right auricle",
+      "Right pulmonary artery"
+     ],
+     "explain": "The superior vena cava lies to the right of the ascending aorta.",
+     "pins": [
+      {
+       "x": 0.1662,
+       "y": 0.0981,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which chamber does it drain into?",
+     "answer": "Right atrium",
+     "opts": [
+      "Right atrium",
+      "Left atrium",
+      "Right ventricle",
+      "Coronary sinus"
+     ],
+     "explain": "The superior vena cava opens into the top of the right atrium.",
+     "pins": [
+      {
+       "x": 0.1662,
+       "y": 0.0981,
+       "c": "red"
+      }
+     ],
+     "about": "Superior vena cava"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Right auricle",
+     "opts": [
+      "Right auricle",
+      "Left auricle",
+      "Right ventricle",
+      "Superior vena cava",
+      "Ascending aorta"
+     ],
+     "explain": "The right auricle is the ear-shaped pouch of the right atrium. It wraps around the root of the aorta.",
+     "pins": [
+      {
+       "x": 0.1723,
+       "y": 0.644,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Left auricle",
+     "opts": [
+      "Left auricle",
+      "Right auricle",
+      "Pulmonary trunk",
+      "Left ventricle",
+      "Left atrium wall"
+     ],
+     "explain": "The left auricle is the ear-shaped pouch of the left atrium. It lies beside the pulmonary trunk.",
+     "pins": [
+      {
+       "x": 0.8308,
+       "y": 0.462,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "In atrial fibrillation, where do clots most often form?",
+     "answer": "Left auricle (appendage)",
+     "opts": [
+      "Left auricle (appendage)",
+      "Right atrial appendage",
+      "Pulmonary trunk",
+      "Coronary sinus",
+      "Left ventricle apex"
+     ],
+     "explain": "Blood stagnates in the left atrial appendage (auricle) when the atrium fibrillates, and clots that form there can travel to the brain and cause a stroke.",
+     "pins": [
+      {
+       "x": 0.8308,
+       "y": 0.462,
+       "c": "red"
+      }
+     ],
+     "about": "Left auricle"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Ascending aorta | Pulmonary trunk | Superior vena cava",
+     "opts": [
+      "Ascending aorta | Pulmonary trunk | Superior vena cava",
+      "Pulmonary trunk | Ascending aorta | Superior vena cava",
+      "Superior vena cava | Pulmonary trunk | Ascending aorta",
+      "Pulmonary valve | Pulmonary trunk | Superior vena cava",
+      "Ascending aorta | Superior vena cava | Left auricle"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Ascending aorta; Green: Pulmonary trunk; Yellow: Superior vena cava.",
+     "pins": [
+      {
+       "x": 0.2615,
+       "y": 0.3117,
+       "c": "red"
+      },
+      {
+       "x": 0.6538,
+       "y": 0.3434,
+       "c": "green"
+      },
+      {
+       "x": 0.1662,
+       "y": 0.0981,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Right auricle | Left auricle | Pulmonary valve",
+     "opts": [
+      "Right auricle | Left auricle | Pulmonary valve",
+      "Left auricle | Right auricle | Pulmonary valve",
+      "Right auricle | Pulmonary valve | Left auricle",
+      "Right auricle | Superior vena cava | Left auricle",
+      "Left auricle | Pulmonary trunk | Pulmonary valve"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Right auricle; Green: Left auricle; Yellow: Pulmonary valve.",
+     "pins": [
+      {
+       "x": 0.1723,
+       "y": 0.644,
+       "c": "red"
+      },
+      {
+       "x": 0.8308,
+       "y": 0.462,
+       "c": "green"
+      },
+      {
+       "x": 0.5462,
+       "y": 0.557,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
