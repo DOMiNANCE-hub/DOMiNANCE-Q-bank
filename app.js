@@ -1081,6 +1081,14 @@
     route: () => S.route, render: () => (S.route && S.route.view === 'sc' ? scRefresh(false) : render()) };
   window.addEventListener('hashchange', route);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => {
+    // when a new version takes over, reload once so the student is not left on old files
+    // (straight away on menu pages; after the quiz or station, at the next page change)
+    const hadSW = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadSW || S.reloading) return; S.reloading = true;
+      const busy = () => S.route && (S.route.view === 'quiz' || (S.route.view === 'sc' && (S.route.scTop === 'run')));
+      if (!busy()) location.reload(); else addEventListener('hashchange', () => { if (!busy()) location.reload(); });
+    });
     navigator.serviceWorker.register('./sw.js').then(reg => {
       reg.update().catch(() => {});
       setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);

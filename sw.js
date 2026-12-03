@@ -1,7 +1,7 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v104';
+const CACHE = 'dq-v105';
 const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './manifest.webmanifest',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
@@ -65,11 +65,11 @@ function savedFirst(req, c) {
   return c.match(req, { ignoreSearch: true }).then(hit => { if (hit) { net.catch(() => {}); return hit; } return net; })
     .catch(() => caches.match('./index.html'));
 }
-// Pages: network first, but fall back to the saved copy after 0.8 s on a slow connection.
+// Pages, app code and the catalog: network first, falling back to the saved copy after 2.5 s on a slow connection.
 function netFirst(req, c) {
   const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
   const saved = c.match(req, { ignoreSearch: true });
-  const slow = new Promise(res => setTimeout(res, 800)).then(() => saved).then(hit => hit || net);
+  const slow = new Promise(res => setTimeout(res, 2500)).then(() => saved).then(hit => hit || net);
   return Promise.race([net, slow]).catch(() => saved.then(hit => hit || net))
     .catch(() => caches.match('./index.html'));
 }
@@ -78,5 +78,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.endsWith('reports.html')) return;
   // Photos go straight to the network (browser HTTP cache handles repeats); intercepting them broke loading on protected previews.
   if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) return;
-  e.respondWith(caches.open(CACHE).then(c => (req.mode === 'navigate' ? netFirst : savedFirst)(req, c)));
+    // the page itself and the catalog (which says what is live) always try the network first
+  const fresh = req.mode === 'navigate' || /\/(catalog|comments)\.json$/.test(url.pathname) || /\/(app|sc)\.js$|\/index\.html$|\/$/.test(url.pathname);
+  e.respondWith(caches.open(CACHE).then(c => (fresh ? netFirst : savedFirst)(req, c)));
 });
