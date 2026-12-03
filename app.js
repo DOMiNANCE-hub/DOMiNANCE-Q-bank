@@ -341,7 +341,8 @@
         : '<div class="year soon" aria-disabled="true"><b>' + esc(y.title) + '</b><span>' + esc(y.subtitle) + '</span><span class="badge" style="margin-top:6px;align-self:flex-start">Soon</span></div>';
     }).join('');
     return wrap(topbar() + '<section class="hero"><h1>Study, Practise, <span>Excel.</span></h1><p class="lead">Past questions and DOMiNANCE Originals, sorted by topic, with every answer explained.</p></section>' +
-      resumeCards() + '<h2>Choose your year</h2><div class="years">' + years + '</div>', true);
+      resumeCards() + '<h2>Choose your year</h2><div class="years">' + years + '</div>' +
+      (window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">📲</span><span><b>Install the DQB app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : ''), true);
   }
 
   /* ---------- emoji icons for courses, systems and topics ---------- */
@@ -1004,6 +1005,7 @@
       case 'marking': case 'markOn': case 'timer': { const st = getSetup(); st[act] = el.dataset.v; putSetup(st); render(); break; }
       case 'start': startFromSetup(); break;
       case 'replacego': { const sh = S.sheet; S.sheet = null; beginAttempt(buildAttempt(r, sh.qids, getSetup(), sh.label)); break; }
+      case 'install': if (window.DQI) window.DQI.open(); break;
       case 'sound': { SND.set(!SND.on()); if (SND.on()) { SND.unlock(); SND.play('ok'); } render(); break; }
       case 'zoom': { const z = document.createElement('div'); z.className = 'zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', 'Image, tap to close'); z.innerHTML = '<img src="' + esc(el.dataset.src) + '" alt="">'; z.addEventListener('click', () => z.remove()); document.body.appendChild(z); break; }
       case 'pick': onPick(el.dataset.k); break;
@@ -1101,10 +1103,15 @@
   /* ---------- install to home screen ---------- */
   function setupInstall() {
     const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-    if (standalone || store.get('dq.installDismissed', false)) return;
     const ua = navigator.userAgent || '';
     const isiOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok|; wv\)|Twitter/i.test(ua);
+    const samsung = /SamsungBrowser/i.test(ua), firefox = /Firefox|FxiOS/i.test(ua), opera = /OPR\/|Opera/i.test(ua);
     let deferred = null;
+    const isStandalone = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    window.DQI = { standalone: isStandalone, open: () => { if (deferred) { deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; }); } else helpSheet(); } };
+    const dismissedAt = store.get('dq.installDismissed', 0), snoozed = dismissedAt && (dismissedAt === true || Date.now() - dismissedAt < 7 * 864e5);
+    if (standalone) return;
     function style() {
       if (document.getElementById('dqi-style')) return;
       const s = document.createElement('style'); s.id = 'dqi-style';
@@ -1120,13 +1127,17 @@
         + '.dqi-sheet .dqi-close{margin-top:16px;width:100%;background:#15294f;color:#fff;border:0;border-radius:12px;padding:12px;font-size:15px;font-weight:600;cursor:pointer}';
       document.head.appendChild(s);
     }
-    function dismiss() { const b = document.getElementById('dqinstall'); if (b) b.remove(); store.set('dq.installDismissed', true); }
-    function iosSheet() {
+    function dismiss() { const b = document.getElementById('dqinstall'); if (b) b.remove(); store.set('dq.installDismissed', Date.now()); }
+    function helpSheet() {
+      style();
+      const steps = inApp ? '<p>You opened DQB inside another app (WhatsApp, Instagram and similar), which cannot install apps.</p><ol><li>Tap the <b>⋮</b> or <b>…</b> menu at the top.</li><li>Choose <b>Open in Chrome</b> (or Open in browser / Safari).</li><li>Then tap <b>Install the DQB app</b> again.</li></ol>'
+        : isiOS ? '<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> icon (the square with an up-arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>'
+        : samsung ? '<ol><li>Tap the <b>☰</b> menu at the bottom.</li><li>Tap <b>Add page to</b>, then <b>Home screen</b>.</li></ol>'
+        : firefox ? '<ol><li>Tap the <b>⋮</b> menu.</li><li>Tap <b>Install</b> or <b>Add to Home screen</b>.</li></ol>'
+        : opera ? '<ol><li>Tap the <b>⋮</b> menu.</li><li>Tap <b>Add to</b>, then <b>Home screen</b>.</li></ol>'
+        : '<ol><li>Tap the <b>⋮</b> menu at the top right of Chrome.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>, then <b>Install</b>).</li><li>If you see neither, the app may already be installed: look for DQB on your home screen.</li></ol>';
       const ov = document.createElement('div'); ov.className = 'dqi-ov';
-      ov.innerHTML = '<div class="dqi-sheet"><h3>Add DQB to your home screen</h3>'
-        + '<ol><li>Tap the <b>Share</b> icon (the square with an up-arrow) in Safari’s bottom bar.</li>'
-        + '<li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b> — DQB appears as an app.</li></ol>'
-        + '<button class="dqi-close">Got it</button></div>';
+      ov.innerHTML = '<div class="dqi-sheet"><h3>Install the DQB app</h3>' + steps + '<button class="dqi-close">Got it</button></div>';
       ov.addEventListener('click', ev => { if (ev.target === ov || ev.target.className === 'dqi-close') ov.remove(); });
       document.body.appendChild(ov);
     }
@@ -1140,12 +1151,13 @@
       bar.querySelector('.dqi-x').onclick = dismiss;
       bar.querySelector('.dqi-go').onclick = () => {
         if (deferred) { deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; const b = document.getElementById('dqinstall'); if (b) b.remove(); }); }
-        else if (isiOS) iosSheet();
+        else helpSheet();
       };
     }
-    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; banner(); });
-    window.addEventListener('appinstalled', () => dismiss());
-    if (isiOS) setTimeout(banner, 1500);
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!snoozed) banner(); });
+    window.addEventListener('appinstalled', () => { dismiss(); store.set('dq.installDismissed', true); render(); });
+    // browsers that never offer the one-tap prompt (iPhone, in-app browsers, some Android browsers) get the banner with steps
+    if (!snoozed && (isiOS || inApp || firefox || samsung || opera)) setTimeout(banner, 1500);
   }
   setupInstall();
   window.addEventListener('pagehide', persistAttempt);

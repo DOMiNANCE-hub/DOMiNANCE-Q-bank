@@ -291,7 +291,7 @@ ITEMS += [
       multi=[['Thyroid gland', 'Trachea', 'Right common carotid artery'],
              ['Brachiocephalic trunk', 'Left brachiocephalic vein', 'Superior vena cava', 'Arch of the aorta'],
              ['Right vagus nerve', 'Left vagus nerve', 'Left common carotid artery']]),
- dict(id='MC-02', key='d02', src=DRV + 'c_abd_aorta.jpg', system='abdpel', spec='cadaver', name='Posterior abdominal wall: dissection',
+ dict(id='MC-02', key='d02', src=DRV + 'c_abd_aorta.jpg', crop=[50, 0, 910, 650], system='abdpel', spec='cadaver', name='Posterior abdominal wall: dissection',
       alt='Dissection of the posterior abdominal wall: kidneys, abdominal aorta, inferior vena cava, ureters and psoas major',
       credit=A90('Abdominal_aorta_2.jpg'),
       parts=[
@@ -665,7 +665,7 @@ ITEMS += [
    part('Trachea', 379, 1000, ['Infraglottic cavity', 'Oesophagus', 'Laryngopharynx', 'Cricoid cartilage'],
         'Below the cricoid the airway continues as the trachea, with its rings of cartilage.'),
  ]),
- dict(id='MM-03', key='m03', src=DRV + 'c_liver_model.jpg', system='abdpel', spec='model', name='Liver: underside (model)',
+ dict(id='MM-03', key='m03', src=DRV + 'c_liver_model.jpg', crop=[22, 0, 540, 345], system='abdpel', spec='model', name='Liver: underside (model)',
       alt='Model of a liver turned to show its underside, with the gallbladder, bile ducts, hepatic artery, portal vein and IVC',
       credit=SUPPLIED('under surface fo liver.jpg'),
       parts=[
@@ -770,8 +770,11 @@ def build():
     out = []
     for it in ITEMS:
         src = it['src'] if os.path.isabs(it['src']) else os.path.join(SRC, it['src']); im = Image.open(src).convert('RGB'); W, H = im.size
+        cx0, cy0 = 0, 0
+        if it.get('crop'):  # trim borders for a tidier picture; pixel pins are shifted to match
+            cx0, cy0, cx1, cy1 = it['crop']; im = im.crop((cx0, cy0, cx1, cy1)); W, H = im.size
         for p in it['parts']:  # pins may be given in pixels of the cleaned photo
-            if p['x'] > 1 or p['y'] > 1: p['x'], p['y'] = round(p['x'] / W, 4), round(p['y'] / H, 4)
+            if p['x'] > 1 or p['y'] > 1: p['x'], p['y'] = round((p['x'] - cx0) / W, 4), round((p['y'] - cy0) / H, 4)
         img = {}
         for L, tag in ((900, 'src'), (1400, 'src2x')):
             c = im.copy(); c.thumbnail((L, L)); pth = 'img/sc/mast-%s-%d.webp' % (it['key'], L)
