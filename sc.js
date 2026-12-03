@@ -108,6 +108,7 @@
       list = kindFilter(d.stations.filter(s => inScope(s, scope, id)), st.kind);
       list = scope !== 'set' || r.sc[0] === 'theory' ? D.shuffle(list) : list.sort((a, b) => (a.order || 0) - (b.order || 0));
     }
+    if (st.answer === 'mcq') list = list.filter(s => s.image && mqList(s).length);
     if (st.count !== 'all') list = list.slice(0, +st.count);
     const d = SC.data[r.sc[0]] || {};
     const title = r.sc[0] === 'deck' ? 'Review deck' : scopeTitle(d, scope, id);
@@ -131,7 +132,7 @@
   function rate(key, val) {
     const R = SC.run; R.rating[key] = val;
     // weak stations come back once at the end of this session
-    if ((val === 'dk' || val === 'partly') && !R.requeued[key] && !exam(R)) { R.requeued[key] = 1; R.keys.push(key); }
+    if ((val === 'dk' || val === 'partly') && !R.requeued[key] && !exam(R) && !mcqMode(R)) { R.requeued[key] = 1; R.keys.push(key); }
     const dk = deck();
     if (val === 'mastered') delete dk[key];
     else dk[key] = { r: val, due: Date.now() + DUE_DAYS[val] * 864e5, n: ((dk[key] || {}).n || 0) + 1 };
@@ -251,7 +252,7 @@
       const body = split ? '<p class="ptsh">Key features</p>' + li(q.points.slice(0, need)) + '<p class="ptsh sub">Also accepted</p>' + li(q.points.slice(need)) + '<small class="any">Any ' + need + ' of these</small>'
         : many ? li(q.points) + (need && need < q.points.length ? '<small class="any">Any ' + need + ' of these</small>' : '')
         : mcqMode(R) && mcqable(s, q) && norm(rightOpt(q)) === norm(q.answer) ? '' : '<p class="ans">' + esc(q.answer || '') + '</p>';
-      return '<div class="acard"><p class="aq"><b>' + esc(q.k) + '.</b> ' + esc(q.text) + '</p>' + mine + body + '</div>';
+      return '<div class="acard"><p class="aq"><b>' + esc(q.k) + '.</b> ' + esc(q.text) + '</p>' + mine + body + reportLink(s, q) + '</div>';
     }
   }
   function mcqBlock(s, R) {
@@ -262,7 +263,87 @@
         (pick ? '<div class="acard">' + (pick !== q.answer && q.notes && q.notes[pick] ? '<p><b>Your pick:</b> ' + esc(q.notes[pick]) + '</p>' : '') + '<p><b>Answer ' + esc(q.answer) + ':</b> ' + esc(q.why || '') + '</p></div>' : '') + '</div>';
     }).join('') + '</div>';
   }
+  /* ---------- multiple-choice run: works like the quiz area. One question at a time; the image stays put while its questions last ---------- */
+  const mqList = s => s.questions.filter(q => mcqable(s, q));
+  const LET = 'ABCDE', snd = k => D.snd && D.snd.play(k);
+  function mqFlat(R) { // every question of the session, in order: [station index, part]
+    if (!R.flat) { R.flat = []; R.keys.forEach((key, i) => { const s = byKey(key); if (s) mqList(s).filter(q => !R.only || (R.only[key] || []).indexOf(q.k) >= 0).forEach(q => R.flat.push([i, q.k])); }); R.pos = R.pos || 0; }
+    R.flags = R.flags || {};
+    return R.flat;
+  }
+  const mqCur = R => { const f = mqFlat(R)[R.pos] || R.flat[0]; R.idx = f[0]; const s = byKey(R.keys[f[0]]); return { s, q: s.questions.find(x => x.k === f[1]) }; };
+  const mqT = (R, i) => { const f = R.flat[i]; return R.typed[R.keys[f[0]] + ':' + f[1]]; };
+  function mqTop(R) {
+    const n = mqFlat(R).length, f = R.flat[R.pos], first = R.flat.findIndex(x => x[0] === f[0]), inImg = R.flat.filter(x => x[0] === f[0]).length;
+    const streak = R.streak >= 3 ? '<span class="streak" aria-live="polite">🔥 ' + R.streak + ' in a row</span>' : '';
+    return '<div class="mqtop"><div class="qbar"><button class="iconbtn" data-a="scexit" aria-label="Exit">' + I.x + '</button><div class="pos">' + (R.pos + 1) + ' of ' + n + '</div>' + streak +
+      (D.snd ? '<button class="iconbtn" data-a="scsound" aria-pressed="' + D.snd.on() + '" aria-label="' + (D.snd.on() ? 'Turn sound off' : 'Turn sound on') + '">' + (D.snd.on() ? I.soundOn : I.soundOff) + '</button>' : '') +
+      '<button class="iconbtn" data-a="scmqgrid" aria-label="Question navigator">' + I.grid + '</button><button class="iconbtn flagbtn" data-a="scmqflag" aria-pressed="' + !!R.flags[R.pos] + '" aria-label="' + (R.flags[R.pos] ? 'Remove flag' : 'Flag for review') + '">' + I.star + '</button></div>' +
+      '<div class="progress" aria-hidden="true"><div style="width:' + Math.round((R.pos + 1) / n * 100) + '%"></div></div>' +
+      '<p class="mqsub">Image ' + (f[0] + 1) + ' of ' + R.keys.length + (inImg > 1 ? ' · question ' + (R.pos - first + 1) + ' of ' + inImg + ' on this image' : '') + '</p></div>';
+  }
+  function mqPane(R) {
+    const { s, q } = mqCur(R), t = mqT(R, R.pos), right = rightOpt(q);
+    const opts = optionsFor(s, q).map((x, j) => t
+      ? '<div class="opt' + (x === right ? ' right' : x === t.text ? ' wrong' : '') + '"><b>' + LET[j] + '</b><span>' + esc(x) + '</span>' + (x === right ? I.check : x === t.text ? I.x : '') + '</div>'
+      : '<button class="opt" data-a="scpick" data-k="' + esc(q.k) + '" data-i="' + j + '"><b>' + LET[j] + '</b><span>' + esc(x) + '</span></button>').join('');
+    const fb = t ? '<div class="mqfb ' + (t.res ? 'good' : 'bad') + '" aria-live="polite"><b>' + (t.res ? 'Correct.' : 'Not quite. The answer is ' + esc(right) + '.') + '</b>' +
+      (norm(right) !== norm(q.answer) ? '<p>Full answer: ' + esc(q.answer) + '</p>' : '') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '') + '</div>' : '';
+    const firstOfImg = R.flat.findIndex(x => x[0] === R.flat[R.pos][0]) === R.pos;
+    return (firstOfImg ? lead(s) : '') + '<p class="mqq">' + esc(q.text) + '</p><div class="scopts' + (t ? ' done' : '') + '" role="group" aria-label="Options">' + opts + '</div>' + fb + reportLink(s, q);
+  }
+  function mqNav(R) {
+    const last = R.pos === R.flat.length - 1, t = mqT(R, R.pos), nextImg = !last && R.flat[R.pos + 1][0] !== R.flat[R.pos][0];
+    return '<div class="qnav mqnav"><button class="btn" data-a="scmqprev"' + (R.pos === 0 ? ' aria-disabled="true"' : '') + ' aria-label="Previous question"><span class="bi">' + I.arrowL + '</span> Previous</button>' +
+      '<button class="btn' + (t || last ? ' primary' : '') + '" data-a="scmqnext">' + (last ? 'Finish' : (nextImg ? 'Next image' : 'Next') + ' <span class="bi">' + I.arrowR + '</span>') + '</button></div>';
+  }
+  function vRunMcq() {
+    const R = SC.run, { s } = mqCur(R);
+    const kbd = '<p class="kbd sckbd" aria-hidden="true"><kbd>A</kbd>–<kbd>E</kbd> choose · <kbd>Enter</kbd> next · <kbd>←</kbd><kbd>→</kbd> move · <kbd>Z</kbd> zoom</p>';
+    return '<div class="wrap scwrap mqrun" id="main" data-st="' + esc(keyOf(s)) + '">' + mqTop(R) + '<div class="scgrid"><div class="scleft">' + figure(s) + '</div><div class="scright">' + mqPane(R) + '</div></div>' + mqNav(R) + kbd + '</div>';
+  }
+  function mqShow() { // same image: change only the question area; new image: redraw the page
+    const R = SC.run; save(); const { s } = mqCur(R), w = document.querySelector('.mqrun');
+    if (!w || w.dataset.st !== keyOf(s)) { D.render(); window.scrollTo(0, 0); return; }
+    w.querySelector('.mqtop').outerHTML = mqTop(R); w.querySelector('.scright').innerHTML = mqPane(R); w.querySelector('.mqnav').outerHTML = mqNav(R);
+    const el = w.querySelector('.scright'), left = w.querySelector('.scleft'), lb = left && innerWidth < 900 ? left.getBoundingClientRect().bottom : 0, top = el.getBoundingClientRect().top;
+    if (top < lb || top > innerHeight * 0.75) window.scrollBy(0, top - lb - 6);
+  }
+  function mqPick(i) {
+    const R = SC.run, { s, q } = mqCur(R), k = keyOf(s) + ':' + q.k; if (R.typed[k]) return;
+    const o = optionsFor(s, q)[i], ok = o === rightOpt(q);
+    R.typed[k] = { text: o, res: ok ? 'exact' : false, mcq: 1 };
+    R.streak = ok ? (R.streak || 0) + 1 : 0;
+    snd(ok ? ([3, 5, 10, 15, 20].indexOf(R.streak) >= 0 ? 'streak' : 'ok') : 'no');
+    mqShow();
+  }
+  function mqGo(step) {
+    const R = SC.run, n = mqFlat(R).length;
+    if (step > 0 && R.pos === n - 1) return mqFinishAsk();
+    R.pos = Math.max(0, Math.min(n - 1, R.pos + step)); snd('tap'); mqShow();
+  }
+  function mqFinishAsk() {
+    const R = SC.run, miss = R.flat.map((x, i) => mqT(R, i) ? null : i).filter(i => i !== null);
+    if (!miss.length) return mqFinish();
+    sheet('overlay scexitov', 'Questions not answered', '<div class="sheet" data-stop="1"><h3>' + miss.length + ' question' + (miss.length === 1 ? '' : 's') + ' not answered</h3><p>Tap a number to go back to it, or finish now. Unanswered questions count as wrong.</p><div class="grid">' +
+      miss.map(i => '<button class="dot" data-a="scmqjump" data-p="' + i + '">' + (i + 1) + '</button>').join('') + '</div><div class="acts"><button class="btn" data-a="scmqjump" data-p="' + miss[0] + '">Go to first</button><button class="btn primary" data-a="scmqdone">Finish anyway</button></div></div>');
+  }
+  function mqFinish() { // each image is rated from its picks, so weak ones land in the Review deck
+    const R = SC.run, by = {};
+    R.flat.forEach((x, i) => { const b = by[x[0]] = by[x[0]] || [0, 0, 0]; b[0]++; const t = mqT(R, i); if (t) { b[1]++; if (t.res) b[2]++; } });
+    Object.keys(by).forEach(i => { const [n, done, got] = by[i]; if (done) { R.shown[i] = true; rate(R.keys[i], got === n ? 'got' : got ? 'partly' : 'dk'); } });
+    const right = R.flat.filter((x, i) => (mqT(R, i) || {}).res).length; R.mqScore = [right, R.flat.length];
+    snd('finish'); finish();
+  }
+  function mqGrid() {
+    const R = SC.run; let html = '', last = -1;
+    R.flat.forEach((x, i) => { const t = mqT(R, i);
+      if (x[0] !== last) { html += (last >= 0 ? '</div>' : '') + '<p class="mqgh">Image ' + (x[0] + 1) + '</p><div class="grid">'; last = x[0]; }
+      html += '<button class="dot' + (t ? (t.res ? ' okd' : ' nod') : '') + (i === R.pos ? ' cur' : '') + '" data-a="scmqjump" data-p="' + i + '" aria-label="Question ' + (i + 1) + '">' + (i + 1) + (R.flags[i] ? '<span class="fl" aria-hidden="true"></span>' : '') + '</button>'; });
+    sheet('overlay scexitov', 'Questions', '<div class="sheet mqsheet" data-stop="1"><h3>Questions</h3><div class="mqgrid">' + html + '</div></div><p class="legend"><span><i style="background:var(--good-bg);border:1px solid var(--good)"></i>Correct</span><span><i style="background:var(--bad-bg);border:1px solid var(--bad)"></i>Wrong</span><span><i style="background:var(--gold);border-radius:50%"></i>Flagged</span></p><div class="acts"><button class="btn" data-close>Close</button></div></div>');
+  }
   function vRun() {
+    if (mcqMode(SC.run)) return vRunMcq();
     const R = SC.run, s = cur(), shown = !!R.shown[R.idx], last = R.idx === R.keys.length - 1;
     const cl = clearOf(s) && (!exam(R) || R.reviewing) ? '<button class="btn small ghost clearbtn" data-a="scclear">' + I.search + 'Clear photo of this specimen</button>' : '';
     const extra = R.keys.length - R.keys.filter((k, i) => R.keys.indexOf(k) === i).length;
@@ -277,12 +358,25 @@
     return '<div class="wrap scwrap" id="main">' + head + jump + layout(s, (cl ? cl : '') + (shown ? aSide(s, R) : qSide(s, R))) + nav + kbd + '</div>';
   }
   function vResults() {
+    if (SC.last.mqScore) return vResultsMcq();
     const R = SC.last, c = R.counts, back = D.baseHash(R.route, 'course') + '/sc';
     const bar = RATE.map(([v, t, cl]) => c[v] ? '<span class="' + cl + '" style="flex:' + c[v] + '"></span>' : '').join('');
     return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">STEEPLECHASE</span><b>' + R.pct + '%</b><span>Got it or mastered · ' + esc(R.label) + '</span>' +
       '<div class="ratebar">' + bar + '</div><div class="ratekey">' + RATE.map(([v, t, cl]) => '<span class="' + cl + '">' + t + ' <b>' + c[v] + '</b></span>').join('') + '</div>' +
       (c.dk + c.partly + c.got ? '<p class="hint">Stations you didn\'t master are in your Review deck.</p>' : '') + '</section>' +
       '<div class="scnav"><a class="btn" href="' + back + '">Done</a><button class="btn primary" data-a="scretry">Go again</button></div>');
+  }
+
+  function vResultsMcq() {
+    const R = SC.last, [right, n] = R.mqScore, pct = n ? Math.round(right / n * 100) : 0, back = D.baseHash(R.route, 'course') + '/sc/mcq';
+    const wrong = n - right, flagged = Object.keys(R.flags || {}).length;
+    if (!R.cheered) { R.cheered = 1; if (D.confetti) { if (pct === 100) D.confetti(70); else if (pct >= 80) D.confetti(40); } }
+    const byImg = R.keys.map((k, i) => { const qs = R.flat.filter(x => x[0] === i); if (!qs.length) return ''; const s = byKey(k), got = qs.filter(x => (R.typed[k + ':' + x[1]] || {}).res).length;
+      return '<div class="hi"><b>' + got + '/' + qs.length + '</b><span>Image ' + (i + 1) + (s && s.name ? ': ' + esc(s.name) : '') + '</span></div>'; }).join('');
+    return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">IMAGE MCQs</span><b>' + pct + '%</b><span>' + right + ' of ' + n + ' correct · ' + esc(R.label) + '</span></section>' +
+      (wrong ? '<p class="hint center">Images you didn\'t get fully right are in your Review deck.</p>' : '<p class="hint center">Every question right. Well done!</p>') +
+      '<div class="acts-col">' + (wrong ? '<button class="btn primary" data-a="scmqretry">Retry the ' + wrong + ' wrong or skipped</button>' : '') + '<button class="btn" data-a="scretry">Go again, all questions</button><a class="btn" href="' + back + '">Done</a></div>' +
+      '<h2>By image</h2><div class="history">' + byImg + '</div>' + (flagged ? '<p class="hint">You flagged ' + flagged + ' question' + (flagged === 1 ? '' : 's') + ' during this session.</p>' : ''));
   }
 
   /* ---------- home, collection, setup ---------- */
@@ -292,7 +386,7 @@
   const row = (href, ico, t, sub, cls) => '<a class="row' + (cls || '') + '" href="' + href + '"><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + esc(t) + '</span><span class="s">' + sub + '</span></span><span class="chev">' + I.chev + '</span></a>';
   function vHome(r) {
     const saved = store.get(SAVE, null), due = deckKeys('due').length, total = deckKeys('all').length;
-    const resume = saved && saved.v === 2 ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(saved.label) + '</span><span class="s">Station ' + (saved.idx + 1) + ' of ' + saved.keys.length + '</span></div><button class="btn small" data-a="scdiscard">Discard</button><button class="btn primary small" data-a="scresume">' + I.play + 'Resume</button></div>' : '';
+    const resume = saved && saved.v === 2 ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(saved.label) + '</span><span class="s">' + (saved.flat ? 'Image MCQs · question ' + (saved.pos + 1) + ' of ' + saved.flat.length : 'Station ' + (saved.idx + 1) + ' of ' + saved.keys.length) + '</span></div><button class="btn small" data-a="scdiscard">Discard</button><button class="btn primary small" data-a="scresume">' + I.play + 'Resume</button></div>' : '';
     const deckRow = total ? row(base(r) + '/deck/all/' + (due ? 'due' : 'all'), I.refresh, 'Review deck', due ? due + ' station' + (due === 1 ? '' : 's') + ' due now · ' + total + ' saved' : total + ' saved · none due yet, review them anyway') : '';
     const hist = store.get('dq.sc.hist.' + r.year + '/' + r.course, []).slice(0, 5);
     const tab = r.mcq ? 'mcq' : (t => t === 'mcq' ? 'gross' : t)(store.get(TAB, 'micro'));
@@ -361,9 +455,40 @@
   }
 
   /* ---------- pop-ups: leave warning, zoom and learn more ---------- */
+  /* ---------- reporting a mistake in a station question (same inbox as the quiz reports) ---------- */
+  const REASONS = ['Wrong answer key', 'Explanation is wrong', 'Typo or wording', 'Unclear or ambiguous', 'Image problem', 'Something else'];
+  const reported = () => store.get('dq.reported', {});
+  const rid = (s, q) => ('sc:' + s.id + ':' + q.k).slice(0, 80);
+  const reportLink = (s, q) => { const done = reported()[rid(s, q)];
+    return '<button class="reportlink" data-a="screport" data-key="' + esc(keyOf(s)) + '" data-k="' + esc(q.k) + '"' + (done ? ' aria-pressed="true"' : '') + '><span aria-hidden="true">🚩</span>' + (done ? 'Reported. Thanks' : 'Report a problem with this question') + '</button>'; };
+  function reportSheet(key, qk) {
+    const s = byKey(key), q = s && s.questions.find(x => x.k === qk); if (!q) return;
+    if (reported()[rid(s, q)]) { sheet('overlay screpov', 'Report', '<div class="sheet report" data-stop="1"><h3>Report this question</h3><p>You already reported this question. Thanks, we\'re on it.</p><div class="acts"><button class="btn primary" data-close>Close</button></div></div>'); return; }
+    const z = sheet('overlay screpov', 'Report this question', '<div class="sheet report" data-stop="1"><h3>Report this question</h3><p>What\'s wrong with it? We check every report.</p><div class="chips">' +
+      REASONS.map((l, i) => '<button class="chip" data-a="screason" data-i="' + i + '" aria-pressed="false">' + l + '</button>').join('') + '</div>' +
+      '<label for="scrnote" class="sr">Details</label><textarea id="scrnote" maxlength="500" rows="3" placeholder="Optional: tell us more, e.g. which part is wrong and what you think is right"></textarea><p class="inline-err" role="alert" hidden></p>' +
+      '<div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" data-a="scrsend">Send report</button></div></div>');
+    z.dataset.key = key; z.dataset.k = qk;
+  }
+  async function sendReport(z) {
+    const s = byKey(z.dataset.key), q = s.questions.find(x => x.k === z.dataset.k), pick = z.querySelector('.chip[aria-pressed="true"]'), err = z.querySelector('.inline-err'), btn = z.querySelector('[data-a="scrsend"]');
+    if (!pick) { err.hidden = false; err.textContent = 'Pick what\'s wrong first.'; return; }
+    if (btn.getAttribute('aria-disabled') === 'true') return;
+    btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Sending…'; err.hidden = true;
+    const t = SC.run && SC.run.typed[keyOf(s) + ':' + q.k], dsys = ((SC.data[s.coll] || {}).systems || []).find(x => x.id === s.system);
+    const body = { qid: rid(s, q), reason: REASONS[+pick.dataset.i], note: (z.querySelector('#scrnote').value || '').trim() + (t && t.mcq ? ' [picked: ' + t.text + ']' : ''),
+      course: 'Steeplechase · ' + (COLL[s.coll] || s.coll), topic: (dsys ? dsys.title + ' › ' : '') + s.id + ' part ' + q.k, stem: (q.text + ' → ' + (q.answer || (q.points || []).join('; '))).slice(0, 400), collection: ('sc-' + s.coll).slice(0, 20), page: location.href, website: '' };
+    try {
+      const r = await fetch('/api/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error(r.status === 503 ? 'Reporting isn\'t switched on yet. Please try again later.' : 'Couldn\'t send. Please try again.');
+      const m = reported(); m[body.qid] = Date.now(); store.set('dq.reported', m);
+      z.remove(); D.toast('🕶️ Agent DMC: Report received. We\'re on it.');
+      document.querySelectorAll('[data-a="screport"][data-key="' + CSS.escape(keyOf(s)) + '"][data-k="' + CSS.escape(q.k) + '"]').forEach(b => { b.setAttribute('aria-pressed', 'true'); b.lastChild.textContent = 'Reported. Thanks'; });
+    } catch (e) { btn.removeAttribute('aria-disabled'); btn.textContent = 'Send report'; err.hidden = false; err.textContent = e && e.message && !/fetch/i.test(e.message) ? e.message : 'Couldn\'t send. Check your connection and try again.'; }
+  }
   function exitSheet() {
-    const R = SC.run, done = Object.keys(R.rating).length;
-    sheet('overlay scexitov', 'Leave this session?', '<div class="sheet" data-stop="1"><h3>Leave this session?</h3><p>You are on station ' + (R.idx + 1) + ' of ' + R.keys.length + (done ? ' and have rated ' + done + '.' : '.') + ' Your progress is saved, so you can resume later.</p>' +
+    const R = SC.run, done = Object.keys(R.rating).length, mc = mcqMode(R) && R.flat, ans = mc ? R.flat.filter((x, i) => mqT(R, i)).length : 0;
+    sheet('overlay scexitov', 'Leave this session?', '<div class="sheet" data-stop="1"><h3>Leave this session?</h3><p>' + (mc ? 'You are on question ' + (R.pos + 1) + ' of ' + R.flat.length + ' and have answered ' + ans + '.' : 'You are on station ' + (R.idx + 1) + ' of ' + R.keys.length + (done ? ' and have rated ' + done + '.' : '.')) + ' Your progress is saved, so you can resume later.</p>' +
       '<div class="acts"><button class="btn" data-close>Keep going</button><button class="btn" data-a="scend">End and see results</button><button class="btn primary" data-a="scleave">Leave</button></div></div>');
   }
   /* ---------- zoom and learn more ---------- */
@@ -438,7 +563,7 @@
           if (r.sc[0] === 'deck') s.mode = 'practice';
           if (s.mode === 'exam' && s.timer === 'off') s.timer = '3';
           store.set(SETUP, Object.assign(getSetup(), { timerMin: s.timerMin }));
-          const run = Object.assign({}, s, { answer: mcqRoute(r).mcq ? 'mcq' : s.answer === 'mcq' ? 'reveal' : s.answer });
+          const run = Object.assign({}, s, mcqRoute(r).mcq ? { answer: 'mcq', mode: 'practice', timer: 'off', kind: 'img' } : { answer: s.answer === 'mcq' ? 'reveal' : s.answer });
           SC.run = newRun(r, el.dataset.scope, el.dataset.id, run); save(); D.go('#/sc/run'); break;
         }
         case 'scresume': SC.run = store.get(SAVE, null); if (SC.run && SC.run.v === 2) D.go('#/sc/run'); else { SC.run = null; store.del(SAVE); D.render(); } break;
@@ -449,14 +574,29 @@
         case 'scnext': go(1); break;
         case 'scprev': go(-1); break;
         case 'scskip': go(1); break;
+        case 'scmqnext': mqGo(1); break;
+        case 'scmqprev': if (SC.run.pos > 0) mqGo(-1); break;
+        case 'scmqgrid': mqGrid(); break;
+        case 'scmqflag': { const R = SC.run; R.flags[R.pos] = !R.flags[R.pos]; if (!R.flags[R.pos]) delete R.flags[R.pos]; mqShow(); break; }
+        case 'scmqjump': { const o = el.closest('.overlay'); if (o) o.remove(); SC.run.pos = +el.dataset.p; mqShow(); break; }
+        case 'scmqdone': { const o = el.closest('.overlay'); if (o) o.remove(); mqFinish(); break; }
+        case 'scsound': { D.snd.set(!D.snd.on()); if (D.snd.on()) { D.snd.unlock(); D.snd.play('ok'); } if (SC.run && mcqMode(SC.run) && document.querySelector('.mqrun')) mqShow(); else D.render(); break; }
+        case 'scmqretry': { const L = SC.last, only = {}, keys = [];
+          L.flat.forEach(x => { const key = L.keys[x[0]], t = L.typed[key + ':' + x[1]]; if (t && t.res) return; if (!only[key]) { only[key] = []; keys.push(key); } only[key].push(x[1]); });
+          if (!keys.length) break;
+          SC.run = Object.assign({}, L, { keys, only, flat: null, pos: 0, idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, flags: {}, streak: 0, mqScore: null, started: Date.now(), label: 'Retry: ' + L.label.replace(/^Retry: /, '') }); save(); D.go('#/sc/run'); break; }
+        case 'screport': reportSheet(el.dataset.key, el.dataset.k); break;
+        case 'screason': el.parentNode.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === el))); break;
+        case 'scrsend': sendReport(el.closest('.screpov')); break;
         case 'scjumpto': R.jumpOpen = !R.jumpOpen; D.render(); break;
         case 'scjump': commitTyped(); R.idx = +el.dataset.i; R.jumpOpen = false; save(); D.render(); scrollTo(0, 0); break;
         case 'sccount': { const t = R.typed[el.dataset.key]; if (t) t.res = 'self'; save(); D.render(); break; }
         case 'scexit': commitTyped(); save(); exitSheet(); break;
         case 'scleave': { const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); commitTyped(); save(); stopTimer(); D.go(D.baseHash(R.route, 'course') + '/sc'); D.toast('Progress saved. Resume it from Steeplechase'); break; }
-        case 'scend': { const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); finish(); break; }
+        case 'scend': { const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); if (mcqMode(SC.run)) mqFinish(); else finish(); break; }
         case 'scq': revealOne(el.dataset.k); break;
-        case 'scpick': { const s = cur(), q = s.questions.find(x => x.k === el.dataset.k), o = optionsFor(s, q)[+el.dataset.i];
+        case 'scpick': { if (mcqMode(SC.run)) { mqPick(+el.dataset.i); break; }
+          const s = cur(), q = s.questions.find(x => x.k === el.dataset.k), o = optionsFor(s, q)[+el.dataset.i];
           R.typed[keyOf(s) + ':' + q.k] = { text: o, res: o === rightOpt(q) ? 'exact' : false, mcq: 1 };
           if (exam(R)) { save(); D.render(); break; }
           revealOne(q.k); break; }
@@ -469,7 +609,7 @@
         case 'scimgretry': { const pic = el.closest('.scpic'), img = pic && pic.querySelector('img'); if (img) { pic.classList.remove('err'); const u = img.src; img.removeAttribute('srcset'); img.src = ''; img.src = u + (u.includes('?') ? '&' : '?') + 'r=' + Date.now(); } break; }
         case 'sclearn': loadLearn().then(openLearn); break;
         case 'scretry': { const L = SC.last, uniq = L.keys.filter((k, i) => L.keys.indexOf(k) === i);
-          SC.run = Object.assign({}, L, { keys: L.settings.mode === 'exam' ? uniq : D.shuffle(uniq), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, qshown: {}, left: null, reviewing: false, mcqAns: {}, mcqOpen: null, started: Date.now() }); save(); D.go('#/sc/run'); break; }
+          SC.run = Object.assign({}, L, { flat: null, pos: 0, flags: {}, streak: 0, mqScore: null, cheered: 0, keys: L.settings.mode === 'exam' || L.mqScore ? uniq : D.shuffle(uniq), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, qshown: {}, left: null, reviewing: false, mcqAns: {}, mcqOpen: null, started: Date.now() }); save(); D.go('#/sc/run'); break; }
       }
     },
     keydown(e) {
@@ -477,6 +617,15 @@
       if (!inField && SC.run && document.getElementById('main') && document.querySelector('.scwrap') && !document.querySelector('.sczoom,.sclearn,.scexitov') && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const q = sel => { const b = document.querySelector(sel); if (b) { e.preventDefault(); b.click(); return true; } return false; };
         const k = e.key;
+        if (document.querySelector('.mqrun')) {
+          const n = '12345'.indexOf(k) >= 0 ? +k : 'abcde'.indexOf(k.toLowerCase()) + 1;
+          if (k.length === 1 && n > 0) { if (q('.scopts:not(.done) .opt:nth-child(' + n + ')')) return; }
+          if (k === 'Enter' || k === 'ArrowRight') { if (q('[data-a="scmqnext"]')) return; }
+          if (k === 'ArrowLeft') { if (q('[data-a="scmqprev"]:not([aria-disabled])')) return; e.preventDefault(); return; }
+          if (k === 'z' || k === 'Z') { if (q('[data-a="sczoom"]')) return; }
+          if (k === 'Escape') { if (q('[data-a="scexit"]')) return; }
+          return;
+        }
         if (k === ' ' || k === 'Enter') { if (q('[data-a="screveal"]') || q('.rate .rb.on,.rate .rb.sug') || q('[data-a="scnext"]') || q('[data-a="scskip"]')) return; }
         if (k >= '1' && k <= '4') { if (q('.rate .rb:nth-child(' + k + ')')) return; }
         if (k === 'ArrowRight') { if (q('[data-a="scnext"]') || q('[data-a="scskip"]')) return; }
