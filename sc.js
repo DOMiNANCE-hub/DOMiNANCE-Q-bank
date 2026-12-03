@@ -12,7 +12,7 @@
   'use strict';
   const D = window.DQ, esc = D.esc, store = D.store, I = D.I;
   const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals', gross: 'Gross past stations', grossorig: 'Gross DOMiNANCE Originals', theory: 'Theory stations', deck: 'Review deck' };
-  const COLL_SUB = { past: 'Stations from past steeplechases, as set', originals: 'Our own stations from the micrograph pool', gross: 'Bones, models and cadaveric specimens from past practicals', grossorig: 'Our own stations on real-bone photos', theory: 'No pictures: picture it from the description' };
+  const COLL_SUB = { past: 'Stations from past steeplechases, as set', originals: 'Our own stations from the micrograph pool', gross: 'Bones, models and cadaveric specimens from past practicals', grossorig: 'Our own stations on bone photos and teaching models', theory: 'No pictures: picture it from the description' };
   const RATE = [['dk', "Didn't know", 'bad'], ['partly', 'Partly', 'warn'], ['got', 'Got it', 'good'], ['mastered', 'Mastered', 'great']];
   const DUE_DAYS = { dk: 0, partly: 1, got: 3 }; // mastered leaves the deck
   const SC = { data: {}, run: null, last: null, timer: 0, zoom: 1 };

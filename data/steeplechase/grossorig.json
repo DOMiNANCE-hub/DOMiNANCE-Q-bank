@@ -40,6 +40,10 @@
   {
    "id": "oset-2",
    "title": "Originals Set 2: painted areas"
+  },
+  {
+   "id": "oset-3",
+   "title": "Originals Set 3: models"
   }
  ],
  "stations": [
@@ -1682,7 +1686,7 @@
    "lead": "",
    "image": {
     "key": "grossorig/p04",
-    "alt": "Mandible seen from the side, with an area painted red",
+    "alt": "Mandible seen from the side, with areas painted red and blue",
     "src": "img/sc/gorig-p04-900.webp",
     "w": 900,
     "h": 675,
@@ -1738,8 +1742,23 @@
      "marks": 1
     },
     {
+     "k": "c2",
+     "text": "Identify the area painted blue, and the muscle that inserts on it",
+     "type": "short",
+     "answer": "Coronoid process: temporalis",
+     "accept": [
+      "coronoid process temporalis",
+      "coronoid process",
+      "coronoid",
+      "coronoid process and temporalis",
+      "coronoid temporalis"
+     ],
+     "explain": "The coronoid process is the thin, pointed front process of the ramus. Temporalis inserts on it (and down the front of the ramus); it closes the jaw and its back fibres pull the jaw backwards.",
+     "marks": 1
+    },
+    {
      "k": "d",
-     "text": "When the jaw dislocates after a big yawn, where does this part come to lie?",
+     "text": "When the jaw dislocates after a big yawn, where does the red part come to lie?",
      "type": "short",
      "answer": "In front of the articular tubercle (eminence)",
      "accept": [
@@ -1753,7 +1772,7 @@
      "marks": 1
     }
    ],
-   "name": "Mandible: condylar process"
+   "name": "Mandible: condylar and coronoid processes"
   },
   {
    "id": "GO-H02",
@@ -2221,6 +2240,103 @@
     }
    ],
    "name": "Skull: zygomatic arch"
+  },
+  {
+   "id": "GO-M01",
+   "system": "thorax",
+   "set": "oset-3",
+   "order": 31,
+   "title": "Station 1",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r01",
+    "alt": "A torso model with the trachea, its two main bronchi and the bronchial tree inside an opened lung, with letters A to F",
+    "src": "img/sc/gorig-r01-900.webp",
+    "w": 900,
+    "h": 540,
+    "src2x": "img/sc/gorig-r01-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "RWhitwam",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Respiratory_model_unlabeled.png",
+     "note": "resized; answer list covered"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the structure labelled A",
+     "type": "short",
+     "answer": "Trachea",
+     "accept": [
+      "trachea",
+      "windpipe"
+     ],
+     "explain": "The trachea runs from the cricoid cartilage (C6) to its division at the sternal angle (T4/T5). Its C-shaped cartilage rings keep it open.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Identify the structure labelled C",
+     "type": "short",
+     "answer": "Left main (primary) bronchus",
+     "accept": [
+      "left main bronchus",
+      "primary bronchus",
+      "main bronchus",
+      "left primary bronchus",
+      "left principal bronchus",
+      "principal bronchus"
+     ],
+     "explain": "C is one of the two main bronchi formed when the trachea divides, here the one going to the lung on the right of the photo, which is the patient's left lung.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Identify the structure labelled B",
+     "type": "short",
+     "answer": "Secondary (lobar) bronchus",
+     "accept": [
+      "secondary bronchus",
+      "lobar bronchus",
+      "secondary lobar bronchus"
+     ],
+     "explain": "Each main bronchus divides into lobar (secondary) bronchi, one for each lobe: three on the right, two on the left.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Identify the structure labelled F, and the lung unit it supplies",
+     "type": "short",
+     "answer": "Tertiary (segmental) bronchus: a bronchopulmonary segment",
+     "accept": [
+      "tertiary bronchus",
+      "segmental bronchus",
+      "tertiary bronchus bronchopulmonary segment",
+      "segmental bronchus bronchopulmonary segment",
+      "bronchopulmonary segment"
+     ],
+     "explain": "Each segmental (tertiary) bronchus, with its own branch of the pulmonary artery, supplies one bronchopulmonary segment, which a surgeon can remove on its own.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "A child inhales a peanut. Give three reasons it usually lodges in the main bronchus on the patient's right",
+     "type": "points",
+     "points": [
+      "The right main bronchus is wider",
+      "It is shorter",
+      "It is more vertical, more in line with the trachea"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "The right main bronchus is wider; It is shorter; It is more vertical, more in line with the trachea",
+     "explain": "The left main bronchus is longer and more horizontal because it has to pass under the arch of the aorta."
+    }
+   ],
+   "name": "Trachea and bronchial tree (model)"
   }
  ]
 }

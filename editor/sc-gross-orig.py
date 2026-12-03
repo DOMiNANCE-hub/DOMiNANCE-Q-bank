@@ -115,11 +115,12 @@ ST = [
 
 # Set 2: areas painted on the photo, as in the practical ("Identify the area painted red")
 ST2 = [
- ("H01", "p04", "Cranium - mandibula (lateral view).jpg", "CC0", "hn", "Mandible: condylar process", "Mandible seen from the side, with an area painted red", [
+ ("H01", "p04", "Cranium - mandibula (lateral view).jpg", "CC0", "hn", "Mandible: condylar and coronoid processes", "Mandible seen from the side, with areas painted red and blue", [
    S("a", "Identify the area painted red", ("Condylar process (head of the mandible)", "The condylar process is the back process at the top of the ramus. Its head joins the mandibular fossa of the temporal bone. The front process is the coronoid process, for temporalis."), ["condylar process", "condyle", "head of mandible", "head of the mandible", "mandibular condyle", "condyle of mandible"]),
    S("b", "Which joint does it form?", ("Temporomandibular joint", "A synovial joint with an articular disc dividing it into upper and lower compartments: gliding happens in the upper one, hinge movement in the lower."), ["temporomandibular joint", "tmj", "temporomandibular"]),
    S("c", "Which muscle inserts on the neck just below it?", ("Lateral pterygoid", "Lateral pterygoid inserts on the pterygoid fovea of the neck and on the disc. It pulls the head forward to open the mouth and protrude the jaw."), ["lateral pterygoid"]),
-   S("d", "When the jaw dislocates after a big yawn, where does this part come to lie?", ("In front of the articular tubercle (eminence)", "The head slides forward over the articular tubercle and gets stuck in front of it, held by spasm of masseter, temporalis and medial pterygoid. It is reduced by pressing down on the back teeth, then pushing back."), ["in front of articular tubercle", "anterior to articular eminence", "in front of articular eminence", "anterior to articular tubercle", "infratemporal fossa"])]),
+   S("c2", "Identify the area painted blue, and the muscle that inserts on it", ("Coronoid process: temporalis", "The coronoid process is the thin, pointed front process of the ramus. Temporalis inserts on it (and down the front of the ramus); it closes the jaw and its back fibres pull the jaw backwards."), ["coronoid process temporalis", "coronoid process", "coronoid", "coronoid process and temporalis", "coronoid temporalis"]),
+   S("d", "When the jaw dislocates after a big yawn, where does the red part come to lie?", ("In front of the articular tubercle (eminence)", "The head slides forward over the articular tubercle and gets stuck in front of it, held by spasm of masseter, temporalis and medial pterygoid. It is reduced by pressing down on the back teeth, then pushing back."), ["in front of articular tubercle", "anterior to articular eminence", "in front of articular eminence", "anterior to articular tubercle", "infratemporal fossa"])]),
  ("H02", "n04", "Vertebra - axis (lateral view).jpg", "CC0", "back", "Axis: dens", "A vertebra seen from the side, with an upward peg painted red", [
    S("a", "Identify this bone", ("Axis (second cervical vertebra, C2)", "The axis is the only vertebra with a peg (the dens) rising from its body."), ["axis", "c2", "second cervical vertebra", "2nd cervical vertebra"]),
    S("b", "Identify the area painted red", ("Dens (odontoid process)", "The dens is the body of the atlas that has fused to the axis during development. It projects up into the ring of the atlas."), ["dens", "odontoid process", "odontoid peg", "dens of axis", "odontoid"]),
@@ -150,16 +151,27 @@ ST2 = [
    S("c", "Which muscle arises from its lower border?", ("Masseter", "Masseter runs from the arch down to the outer surface of the ramus and angle of the mandible, and closes the jaw. A depressed arch fracture can make opening the mouth painful."), ["masseter"]),
    S("d", "Which muscle passes deep to it to reach the coronoid process?", ("Temporalis", "Temporalis fans out from the temporal fossa, and its tendon passes under the arch to the coronoid process of the mandible."), ["temporalis", "temporal muscle"])]),
 ]
+# Set 3: teaching models (letters on the photos are the photographer's own, with their answer key)
+ST3 = [
+ ("M01", "r01", "Respiratory model unlabeled.png", "CC BY-SA 4.0", "thorax", "Trachea and bronchial tree (model)", "A torso model with the trachea, its two main bronchi and the bronchial tree inside an opened lung, with letters A to F", [
+   S("a", "Identify the structure labelled A", ("Trachea", "The trachea runs from the cricoid cartilage (C6) to its division at the sternal angle (T4/T5). Its C-shaped cartilage rings keep it open."), ["trachea", "windpipe"]),
+   S("b", "Identify the structure labelled C", ("Left main (primary) bronchus", "C is one of the two main bronchi formed when the trachea divides, here the one going to the lung on the right of the photo, which is the patient's left lung."), ["left main bronchus", "primary bronchus", "main bronchus", "left primary bronchus", "left principal bronchus", "principal bronchus"]),
+   S("c", "Identify the structure labelled B", ("Secondary (lobar) bronchus", "Each main bronchus divides into lobar (secondary) bronchi, one for each lobe: three on the right, two on the left."), ["secondary bronchus", "lobar bronchus", "secondary lobar bronchus"]),
+   S("d", "Identify the structure labelled F, and the lung unit it supplies", ("Tertiary (segmental) bronchus: a bronchopulmonary segment", "Each segmental (tertiary) bronchus, with its own branch of the pulmonary artery, supplies one bronchopulmonary segment, which a surgeon can remove on its own."), ["tertiary bronchus", "segmental bronchus", "tertiary bronchus bronchopulmonary segment", "segmental bronchus bronchopulmonary segment", "bronchopulmonary segment"]),
+   P("e", "A child inhales a peanut. Give three reasons it usually lodges in the main bronchus on the patient's right", ["The right main bronchus is wider", "It is shorter", "It is more vertical, more in line with the trachea"], 3, "The left main bronchus is longer and more horizontal because it has to pass under the arch of the aorta.")],
+  "RWhitwam", "answer list covered"),
+]
 EDITED = {"w09": "specimen label removed", "w18": "specimen label removed", "w25": "specimen label removed", "p18": "specimen label removed; area painted"}
 
 def photo_path(key, src):
     # w: plain photo; p: our painted copy of photo NN; n: painted second-batch photo
+    if key[0] == 'r': return '/tmp/wr/%s.jpg' % key
     return os.path.join(src, {'w': 'img/w%s.jpg', 'p': 'hl/h%s.jpg', 'n': 'hl/n%s.jpg'}[key[0]] % key[1:])
 
 def build_images(src):
     from PIL import Image
     sizes = {}
-    for sid, key, *_ in ST + ST2:
+    for sid, key, *_ in ST + ST2 + ST3:
         im = Image.open(photo_path(key, src)).convert('RGB')
         out = {}
         for L in (900, 1400):
@@ -177,15 +189,16 @@ def main():
     if len(sys.argv) > 1: IM = build_images(sys.argv[1])
     else: IM = {s['image']['key'].split('/')[1]: {k: s['image'][k] for k in ('src', 'w', 'h', 'src2x', 'w2x') if k in s['image']} for s in json.load(open(OUT))['stations']}
     st = []
-    for setid, lst in (('oset-1', ST), ('oset-2', ST2)):
+    for setid, lst in (('oset-1', ST), ('oset-2', ST2), ('oset-3', ST3)):
         for i, (sid, key, f, lic, sysid, name, alt, qs, *rest) in enumerate(lst):
             im = dict(key='grossorig/' + key, alt=alt, **IM[key])
-            note = 'resized' + ('; ' + EDITED[key] if key in EDITED else '; area painted' if key[0] in 'pn' else '')
-            im['credit'] = {"by": "MAKY.OREL", "lic": lic, "url": C + f.replace(' ', '_'), "note": note}
+            by, extra = (rest[0], rest[1]) if len(rest) >= 2 else ("MAKY.OREL", "")
+            note = 'resized' + ('; ' + EDITED[key] if key in EDITED else '; area painted' if key[0] in 'pn' else '') + ('; ' + extra if extra else '')
+            im['credit'] = {"by": by, "lic": lic, "url": C + f.replace(' ', '_'), "note": note}
             st.append({"id": "GO-" + sid, "system": sysid, "set": setid, "order": len(st), "title": "Station %d" % (i + 1), "lead": "", "image": im, "pointers": [], "questions": qs, "name": name})
     d = {"note": "DOMiNANCE Originals for the gross steeplechase, on openly licensed real-bone photos by MAKY.OREL (Wikimedia Commons). Set 2 has areas painted by us. Built by editor/sc-gross-orig.py.",
          "systems": json.load(open(os.path.join(R, 'data/steeplechase/gross.json')))['systems'],
-         "sets": [{"id": "oset-1", "title": "Originals Set 1: bones"}, {"id": "oset-2", "title": "Originals Set 2: painted areas"}], "stations": st}
+         "sets": [{"id": "oset-1", "title": "Originals Set 1: bones"}, {"id": "oset-2", "title": "Originals Set 2: painted areas"}, {"id": "oset-3", "title": "Originals Set 3: models"}], "stations": st}
     json.dump(d, open(OUT, 'w'), ensure_ascii=False, indent=1)
     print(len(st), 'stations ->', OUT)
 
