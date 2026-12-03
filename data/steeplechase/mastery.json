@@ -4830,6 +4830,1090 @@
      "about": "Left auricle"
     }
    ]
+  },
+  {
+   "id": "MM-01",
+   "spec": "model",
+   "system": "hn",
+   "set": "mset-1",
+   "order": 13,
+   "title": "Head and neck model",
+   "view": "Cut in the midline, seen from the left. The face is on the left.",
+   "replaces": [
+    "GO-M02"
+   ],
+   "lead": "",
+   "name": "Head and neck: midline section (model)",
+   "image": {
+    "src": "img/sc/mast-m01-900.webp",
+    "w": 601,
+    "h": 900,
+    "src2x": "img/sc/mast-m01-1400.webp",
+    "w2x": 855,
+    "alt": "A model of the head and neck cut in the midline, seen from the left side: nasal cavity, mouth, pharynx and larynx",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "nasal cavity clear.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Middle nasal concha",
+     "opts": [
+      "Middle nasal concha",
+      "Inferior nasal concha",
+      "Frontal sinus",
+      "Hard palate",
+      "Superior nasal concha"
+     ],
+     "explain": "The middle concha is a curled shelf of the ethmoid bone on the side wall of the nose. The space under it is the middle meatus.",
+     "pins": [
+      {
+       "x": 0.45,
+       "y": 0.215,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which of these opens into the meatus under it?",
+     "answer": "Maxillary sinus",
+     "opts": [
+      "Maxillary sinus",
+      "Sphenoid sinus",
+      "Posterior ethmoidal cells",
+      "Nasolacrimal duct",
+      "Pharyngotympanic tube"
+     ],
+     "explain": "The maxillary sinus opens through the semilunar hiatus in the middle meatus, high on the sinus wall, which is why it drains poorly when you are upright.",
+     "pins": [
+      {
+       "x": 0.45,
+       "y": 0.215,
+       "c": "red"
+      }
+     ],
+     "about": "Middle nasal concha"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Inferior nasal concha",
+     "opts": [
+      "Inferior nasal concha",
+      "Middle nasal concha",
+      "Hard palate",
+      "Tongue",
+      "Inferior nasal meatus"
+     ],
+     "explain": "The inferior concha is a separate bone. It is the largest concha and lies just above the floor of the nose.",
+     "pins": [
+      {
+       "x": 0.43,
+       "y": 0.29,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "What opens into the meatus beneath it?",
+     "answer": "Nasolacrimal duct",
+     "opts": [
+      "Nasolacrimal duct",
+      "Maxillary sinus",
+      "Frontal sinus",
+      "Sphenoid sinus",
+      "Anterior ethmoidal cells"
+     ],
+     "explain": "The nasolacrimal duct opens into the inferior meatus. That is why your nose runs when you cry.",
+     "pins": [
+      {
+       "x": 0.43,
+       "y": 0.29,
+       "c": "red"
+      }
+     ],
+     "about": "Inferior nasal concha"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Sphenoid sinus",
+     "opts": [
+      "Sphenoid sinus",
+      "Opening of the auditory tube",
+      "Nasopharynx",
+      "Soft palate",
+      "Frontal sinus"
+     ],
+     "explain": "The sphenoid sinus is the air space in the body of the sphenoid bone, behind the top of the nasal cavity.",
+     "pins": [
+      {
+       "x": 0.69,
+       "y": 0.2,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which gland sits just above it, so surgeons can reach it through this sinus?",
+     "answer": "Pituitary gland",
+     "opts": [
+      "Pituitary gland",
+      "Pineal gland",
+      "Lacrimal gland",
+      "Parotid gland",
+      "Thymus"
+     ],
+     "explain": "The pituitary gland sits in the hypophyseal fossa of the sella turcica, right on the roof of the sphenoid sinus. Pituitary tumours are often removed through the nose and this sinus.",
+     "pins": [
+      {
+       "x": 0.69,
+       "y": 0.2,
+       "c": "red"
+      }
+     ],
+     "about": "Sphenoid sinus"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Opening of the auditory tube",
+     "opts": [
+      "Opening of the auditory tube",
+      "Lamina of the cricoid cartilage",
+      "Soft palate",
+      "Sphenoid sinus",
+      "Pharyngeal tonsil"
+     ],
+     "explain": "The pharyngeal opening of the auditory tube lies on the side wall of the nasopharynx, behind the inferior concha, ringed by a bump (torus tubarius).",
+     "pins": [
+      {
+       "x": 0.62,
+       "y": 0.305,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which space does this tube connect to the nasopharynx?",
+     "answer": "Middle ear",
+     "opts": [
+      "Middle ear",
+      "Inner ear",
+      "Mastoid air cells",
+      "External acoustic meatus",
+      "Sphenoid sinus"
+     ],
+     "explain": "The auditory (pharyngotympanic) tube links the nasopharynx with the middle ear and keeps the air pressure equal on both sides of the eardrum.",
+     "pins": [
+      {
+       "x": 0.62,
+       "y": 0.305,
+       "c": "red"
+      }
+     ],
+     "about": "Opening of the auditory tube"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Hard palate",
+     "opts": [
+      "Hard palate",
+      "Inferior nasal concha",
+      "Tongue",
+      "Middle nasal concha",
+      "Soft palate"
+     ],
+     "explain": "The hard palate is the bony front two thirds of the roof of the mouth and the floor of the nose.",
+     "pins": [
+      {
+       "x": 0.3,
+       "y": 0.33,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Which two bones form it?",
+     "answer": "Maxilla and palatine bone",
+     "opts": [
+      "Maxilla and palatine bone",
+      "Maxilla and vomer",
+      "Palatine and sphenoid bones",
+      "Maxilla and ethmoid bone",
+      "Vomer and palatine bone"
+     ],
+     "explain": "The palatine processes of the maxillae form the front three quarters, and the horizontal plates of the palatine bones form the back.",
+     "pins": [
+      {
+       "x": 0.3,
+       "y": 0.33,
+       "c": "red"
+      }
+     ],
+     "about": "Hard palate"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Soft palate",
+     "opts": [
+      "Soft palate",
+      "Uvula",
+      "Opening of the auditory tube",
+      "Nasopharynx",
+      "Hard palate"
+     ],
+     "explain": "The soft palate is the muscular back part of the roof of the mouth. It hangs down behind the hard palate.",
+     "pins": [
+      {
+       "x": 0.57,
+       "y": 0.39,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "Which nerve supplies all its muscles except tensor veli palatini?",
+     "answer": "Vagus nerve",
+     "opts": [
+      "Vagus nerve",
+      "Glossopharyngeal nerve",
+      "Mandibular nerve",
+      "Facial nerve",
+      "Hypoglossal nerve"
+     ],
+     "explain": "The vagus (through the pharyngeal plexus) supplies the palate muscles. Tensor veli palatini is the exception: it is supplied by the mandibular nerve (V3).",
+     "pins": [
+      {
+       "x": 0.57,
+       "y": 0.39,
+       "c": "red"
+      }
+     ],
+     "about": "Soft palate"
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Tongue",
+     "opts": [
+      "Tongue",
+      "Hyoid bone",
+      "Hard palate",
+      "Inferior nasal concha",
+      "Lingual tonsil"
+     ],
+     "explain": "The tongue is a mass of muscle filling the mouth, anchored to the mandible and hyoid.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.45,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p7a",
+     "type": "short",
+     "text": "Which nerve supplies all its muscles except palatoglossus?",
+     "answer": "Hypoglossal nerve",
+     "opts": [
+      "Hypoglossal nerve",
+      "Lingual nerve",
+      "Glossopharyngeal nerve",
+      "Facial nerve",
+      "Vagus nerve"
+     ],
+     "explain": "The hypoglossal nerve (CN XII) supplies the tongue muscles. Palatoglossus is supplied by the vagus. If one hypoglossal nerve is cut, the tongue points to that side when stuck out.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.45,
+       "c": "red"
+      }
+     ],
+     "about": "Tongue"
+    },
+    {
+     "k": "p8",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Hyoid bone",
+     "opts": [
+      "Hyoid bone",
+      "Epiglottis",
+      "Tongue",
+      "Thyroid cartilage",
+      "Body of the mandible"
+     ],
+     "explain": "The hyoid is a U-shaped bone in the front of the neck that does not join any other bone.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.59,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8a",
+     "type": "short",
+     "text": "At which vertebral level does it lie?",
+     "answer": "C3",
+     "opts": [
+      "C3",
+      "C1",
+      "C5",
+      "C6",
+      "T1"
+     ],
+     "explain": "The hyoid lies at about C3. The thyroid cartilage is at C4 to C5 and the cricoid at C6.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.59,
+       "c": "red"
+      }
+     ],
+     "about": "Hyoid bone"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Frontal sinus | Nasopharynx | Uvula | Oropharynx",
+     "opts": [
+      "Frontal sinus | Nasopharynx | Uvula | Oropharynx",
+      "Frontal sinus | Uvula | Nasopharynx | Oropharynx",
+      "Uvula | Nasopharynx | Frontal sinus | Oropharynx",
+      "Oropharynx | Nasopharynx | Uvula | Arch of the cricoid cartilage",
+      "Frontal sinus | Inferior nasal concha | Uvula | Oropharynx"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The frontal sinus is the air space in the frontal bone above the nose.. Green: The nasopharynx is the part of the pharynx behind the nose, above the soft palate.. Yellow: The uvula hangs from the back edge of the soft palate.. Blue: The oropharynx lies behind the mouth, from the soft palate down to the top of the epiglottis..",
+     "pins": [
+      {
+       "x": 0.36,
+       "y": 0.06,
+       "c": "red"
+      },
+      {
+       "x": 0.67,
+       "y": 0.33,
+       "c": "green"
+      },
+      {
+       "x": 0.63,
+       "y": 0.455,
+       "c": "yellow"
+      },
+      {
+       "x": 0.64,
+       "y": 0.53,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Epiglottis | Body of the mandible | Thyroid cartilage",
+     "opts": [
+      "Epiglottis | Body of the mandible | Thyroid cartilage",
+      "Body of the mandible | Epiglottis | Thyroid cartilage",
+      "Thyroid cartilage | Body of the mandible | Epiglottis",
+      "Nasopharynx | Body of the mandible | Thyroid cartilage",
+      "Tongue | Epiglottis | Thyroid cartilage"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The epiglottis is the leaf-shaped cartilage behind the root of the tongue that folds back over the laryngeal inlet when you swallow.. Green: The body of the mandible is cut in the midline here, at the chin.. Yellow: The thyroid cartilage forms the front of the larynx (the Adam’s apple)..",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.605,
+       "c": "red"
+      },
+      {
+       "x": 0.21,
+       "y": 0.51,
+       "c": "green"
+      },
+      {
+       "x": 0.345,
+       "y": 0.75,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Lamina of the cricoid cartilage | Arch of the cricoid cartilage | Oesophagus",
+     "opts": [
+      "Lamina of the cricoid cartilage | Arch of the cricoid cartilage | Oesophagus",
+      "Arch of the cricoid cartilage | Lamina of the cricoid cartilage | Oesophagus",
+      "Oesophagus | Arch of the cricoid cartilage | Lamina of the cricoid cartilage",
+      "Lamina of the cricoid cartilage | Arch of the cricoid cartilage | Epiglottis",
+      "Epiglottis | Arch of the cricoid cartilage | Oesophagus"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The cricoid is shaped like a signet ring: the tall lamina is at the back.. Green: The narrow arch is the front of the cricoid ring, below the thyroid cartilage.. Yellow: The oesophagus starts behind the cricoid cartilage, as the continuation of the pharynx..",
+     "pins": [
+      {
+       "x": 0.56,
+       "y": 0.79,
+       "c": "red"
+      },
+      {
+       "x": 0.375,
+       "y": 0.855,
+       "c": "green"
+      },
+      {
+       "x": 0.555,
+       "y": 0.94,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-02",
+   "spec": "model",
+   "system": "hn",
+   "set": "mset-1",
+   "order": 14,
+   "title": "Larynx model, cut in half",
+   "view": "Cut surface of one half. The front of the larynx is on the right.",
+   "replaces": [],
+   "lead": "",
+   "name": "Larynx: cut in half (model)",
+   "image": {
+    "src": "img/sc/mast-m02-900.webp",
+    "w": 409,
+    "h": 900,
+    "src2x": "img/sc/mast-m02-1400.webp",
+    "w2x": 620,
+    "alt": "One half of a larynx model cut in the midline, seen from the cut surface, with the front on the right",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "larynx sagittal.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Vocal fold",
+     "opts": [
+      "Vocal fold",
+      "Infraglottic cavity",
+      "Vestibular fold",
+      "Thyroid cartilage",
+      "Laryngeal ventricle"
+     ],
+     "explain": "The vocal fold is the lower of the two folds on the inside of the larynx. Its free edge vibrates to make the voice.",
+     "pins": [
+      {
+       "x": 0.6113,
+       "y": 0.4057,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which muscle tightens it to raise the pitch of the voice?",
+     "answer": "Cricothyroid",
+     "opts": [
+      "Cricothyroid",
+      "Posterior cricoarytenoid",
+      "Thyroarytenoid",
+      "Lateral cricoarytenoid",
+      "Transverse arytenoid"
+     ],
+     "explain": "Cricothyroid tilts the thyroid cartilage forward on the cricoid, stretching the vocal folds. It is the only intrinsic laryngeal muscle supplied by the external laryngeal nerve.",
+     "pins": [
+      {
+       "x": 0.6113,
+       "y": 0.4057,
+       "c": "red"
+      }
+     ],
+     "about": "Vocal fold"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Vestibular fold",
+     "opts": [
+      "Vestibular fold",
+      "Vocal fold",
+      "Infraglottic cavity",
+      "Arytenoid muscle",
+      "Aryepiglottic fold"
+     ],
+     "explain": "The vestibular (false vocal) fold is the upper fold. It does not make the voice.",
+     "pins": [
+      {
+       "x": 0.5097,
+       "y": 0.3588,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "What lies between it and the vocal fold below?",
+     "answer": "Laryngeal ventricle",
+     "opts": [
+      "Laryngeal ventricle",
+      "Piriform recess",
+      "Vallecula",
+      "Rima glottidis",
+      "Infraglottic cavity"
+     ],
+     "explain": "The laryngeal ventricle is the small recess between the vestibular fold above and the vocal fold below.",
+     "pins": [
+      {
+       "x": 0.5097,
+       "y": 0.3588,
+       "c": "red"
+      }
+     ],
+     "about": "Vestibular fold"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Epiglottis",
+     "opts": [
+      "Epiglottis",
+      "Pre-epiglottic fat",
+      "Vocal fold",
+      "Hyoid bone",
+      "Thyroid cartilage"
+     ],
+     "explain": "In this cut model the cartilage of the epiglottis is the grey strip in the front wall of the upper larynx.",
+     "pins": [
+      {
+       "x": 0.6919,
+       "y": 0.2164,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "What type of cartilage is it made of?",
+     "answer": "Elastic cartilage",
+     "opts": [
+      "Elastic cartilage",
+      "Hyaline cartilage",
+      "Fibrocartilage",
+      "Calcified hyaline cartilage",
+      "White fibrous tissue"
+     ],
+     "explain": "The epiglottis is elastic cartilage, so it bends and springs back. The thyroid, cricoid and most of the arytenoid cartilages are hyaline and can calcify with age.",
+     "pins": [
+      {
+       "x": 0.6919,
+       "y": 0.2164,
+       "c": "red"
+      }
+     ],
+     "about": "Epiglottis"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Infraglottic cavity",
+     "opts": [
+      "Infraglottic cavity",
+      "Vocal fold",
+      "Vestibular fold",
+      "Thyroid cartilage",
+      "Laryngeal vestibule"
+     ],
+     "explain": "The infraglottic cavity is the part of the larynx below the vocal folds, down to the cricoid.",
+     "pins": [
+      {
+       "x": 0.5597,
+       "y": 0.4842,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "In an emergency, which membrane is cut to get air into this space?",
+     "answer": "Cricothyroid membrane",
+     "opts": [
+      "Cricothyroid membrane",
+      "Thyrohyoid membrane",
+      "Cricotracheal ligament",
+      "Hyoepiglottic ligament",
+      "Quadrangular membrane"
+     ],
+     "explain": "In a cricothyroidotomy the cricothyroid membrane, between the thyroid and cricoid cartilages, is cut. It lies below the vocal folds, so air can reach the lungs past a blockage above.",
+     "pins": [
+      {
+       "x": 0.5597,
+       "y": 0.4842,
+       "c": "red"
+      }
+     ],
+     "about": "Infraglottic cavity"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Lamina of the cricoid cartilage",
+     "opts": [
+      "Lamina of the cricoid cartilage",
+      "Arytenoid muscle",
+      "Arch of the cricoid cartilage",
+      "Infraglottic cavity",
+      "Arytenoid cartilage"
+     ],
+     "explain": "The tall back part of the cricoid ring.",
+     "pins": [
+      {
+       "x": 0.271,
+       "y": 0.4828,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "What makes the cricoid special among the airway cartilages?",
+     "answer": "Only complete ring of cartilage",
+     "opts": [
+      "Only complete ring of cartilage",
+      "Largest cartilage of the larynx",
+      "Only elastic cartilage of the larynx",
+      "Front anchor of the vocal folds",
+      "Forms the laryngeal prominence"
+     ],
+     "explain": "The cricoid is the only complete ring of cartilage in the airway. The thyroid cartilage is the largest and forms the laryngeal prominence.",
+     "pins": [
+      {
+       "x": 0.271,
+       "y": 0.4828,
+       "c": "red"
+      }
+     ],
+     "about": "Lamina of the cricoid cartilage"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Arytenoid muscle",
+     "opts": [
+      "Arytenoid muscle",
+      "Lamina of the cricoid cartilage",
+      "Vestibular fold",
+      "Infraglottic cavity",
+      "Posterior cricoarytenoid"
+     ],
+     "explain": "The arytenoid (interarytenoid) muscle joins the two arytenoid cartilages at the back and closes the back of the glottis.",
+     "pins": [
+      {
+       "x": 0.2887,
+       "y": 0.3089,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Trachea",
+     "opts": [
+      "Trachea",
+      "Infraglottic cavity",
+      "Vocal fold",
+      "Thyroid cartilage",
+      "Oesophagus"
+     ],
+     "explain": "Below the cricoid the airway continues as the trachea, with its rings of cartilage.",
+     "pins": [
+      {
+       "x": 0.6113,
+       "y": 0.7337,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Hyoid bone | Pre-epiglottic fat | Thyroid cartilage",
+     "opts": [
+      "Hyoid bone | Pre-epiglottic fat | Thyroid cartilage",
+      "Hyoid bone | Thyroid cartilage | Pre-epiglottic fat",
+      "Thyroid cartilage | Pre-epiglottic fat | Hyoid bone",
+      "Hyoid bone | Pre-epiglottic fat | Trachea",
+      "Arytenoid muscle | Thyroid cartilage | Pre-epiglottic fat"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The hyoid bone, cut in the midline, lies in front of the top of the epiglottis.. Green: A pad of fat fills the space in front of the epiglottis, behind the hyoid and thyrohyoid membrane.. Yellow: The thyroid cartilage forms the front wall of the larynx; the vocal folds attach to its back surface..",
+     "pins": [
+      {
+       "x": 0.8919,
+       "y": 0.1467,
+       "c": "red"
+      },
+      {
+       "x": 0.7984,
+       "y": 0.2318,
+       "c": "green"
+      },
+      {
+       "x": 0.8016,
+       "y": 0.4321,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-03",
+   "spec": "model",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 15,
+   "title": "Liver model",
+   "view": "The underside of the liver, with the gallbladder at the bottom.",
+   "replaces": [],
+   "lead": "",
+   "name": "Liver: underside (model)",
+   "image": {
+    "src": "img/sc/mast-m03-900.webp",
+    "w": 540,
+    "h": 355,
+    "src2x": "img/sc/mast-m03-1400.webp",
+    "w2x": 540,
+    "alt": "Model of a liver turned to show its underside, with the gallbladder, bile ducts, hepatic artery, portal vein and IVC",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "under surface fo liver.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Caudate lobe",
+     "opts": [
+      "Caudate lobe",
+      "Portal vein",
+      "Inferior vena cava",
+      "Hepatic artery",
+      "Quadrate lobe"
+     ],
+     "explain": "The caudate lobe is on the underside of the liver, between the IVC and the porta hepatis.",
+     "pins": [
+      {
+       "x": 0.4167,
+       "y": 0.3296,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which fissure separates it from the left lobe?",
+     "answer": "Fissure for ligamentum venosum",
+     "opts": [
+      "Fissure for ligamentum venosum",
+      "Fissure for ligamentum teres",
+      "Porta hepatis",
+      "Fossa for the gallbladder",
+      "Groove for the IVC"
+     ],
+     "explain": "The fissure for the ligamentum venosum (the remnant of the fetal ductus venosus) separates the caudate lobe from the left lobe.",
+     "pins": [
+      {
+       "x": 0.4167,
+       "y": 0.3296,
+       "c": "red"
+      }
+     ],
+     "about": "Caudate lobe"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Gallbladder",
+     "opts": [
+      "Gallbladder",
+      "Quadrate lobe",
+      "Hepatic artery",
+      "Cystic duct",
+      "Right lobe"
+     ],
+     "explain": "The gallbladder lies in a fossa on the underside of the right lobe and stores bile.",
+     "pins": [
+      {
+       "x": 0.6296,
+       "y": 0.7042,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Where is its fundus felt on the front of the abdomen?",
+     "answer": "Tip of the right 9th costal cartilage",
+     "opts": [
+      "Tip of the right 9th costal cartilage",
+      "Right 5th intercostal space",
+      "Tip of the right 12th rib",
+      "Xiphisternal joint",
+      "Midpoint of the right inguinal ligament"
+     ],
+     "explain": "The fundus lies where the lateral edge of the right rectus abdominis meets the costal margin, at the tip of the 9th costal cartilage. That is where Murphy’s sign is tested.",
+     "pins": [
+      {
+       "x": 0.6296,
+       "y": 0.7042,
+       "c": "red"
+      }
+     ],
+     "about": "Gallbladder"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Cystic duct",
+     "opts": [
+      "Cystic duct",
+      "Hepatic artery",
+      "Portal vein",
+      "Right lobe",
+      "Bile duct"
+     ],
+     "explain": "The cystic duct runs from the neck of the gallbladder to join the common hepatic duct.",
+     "pins": [
+      {
+       "x": 0.6241,
+       "y": 0.4592,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "What is the twisted fold inside it called?",
+     "answer": "Spiral fold of Heister",
+     "opts": [
+      "Spiral fold of Heister",
+      "Plicae circulares",
+      "Rugae of the stomach",
+      "Haustra of the colon",
+      "Ampulla of Vater"
+     ],
+     "explain": "The mucosa of the cystic duct forms a spiral fold, which keeps the duct open. Gallstones often get stuck here.",
+     "pins": [
+      {
+       "x": 0.6241,
+       "y": 0.4592,
+       "c": "red"
+      }
+     ],
+     "about": "Cystic duct"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Ligamentum teres",
+     "opts": [
+      "Ligamentum teres",
+      "Quadrate lobe",
+      "Hepatic artery",
+      "Portal vein",
+      "Ligamentum venosum"
+     ],
+     "explain": "The ligamentum teres runs in its fissure on the underside of the liver to the porta hepatis.",
+     "pins": [
+      {
+       "x": 0.2685,
+       "y": 0.6197,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "In portal hypertension, small veins running with it to the umbilicus swell. What does this look like?",
+     "answer": "Caput medusae",
+     "opts": [
+      "Caput medusae",
+      "Oesophageal varices",
+      "Haemorrhoids",
+      "Spider naevi",
+      "Palmar erythema"
+     ],
+     "explain": "Para-umbilical veins with the ligamentum teres link the portal vein to the veins of the abdominal wall. When portal pressure is high they swell around the umbilicus as caput medusae.",
+     "pins": [
+      {
+       "x": 0.2685,
+       "y": 0.6197,
+       "c": "red"
+      }
+     ],
+     "about": "Ligamentum teres"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Right lobe | Left lobe | Quadrate lobe",
+     "opts": [
+      "Right lobe | Left lobe | Quadrate lobe",
+      "Left lobe | Right lobe | Quadrate lobe",
+      "Right lobe | Quadrate lobe | Left lobe",
+      "Hepatic artery | Quadrate lobe | Left lobe",
+      "Caudate lobe | Left lobe | Quadrate lobe"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The right lobe is the largest lobe of the liver.. Green: The left lobe lies to the left of the fissures for the ligamentum teres and ligamentum venosum.. Yellow: The quadrate lobe lies between the gallbladder and the ligamentum teres, in front of the porta hepatis..",
+     "pins": [
+      {
+       "x": 0.8333,
+       "y": 0.4085,
+       "c": "red"
+      },
+      {
+       "x": 0.1667,
+       "y": 0.3803,
+       "c": "green"
+      },
+      {
+       "x": 0.4352,
+       "y": 0.6761,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Inferior vena cava | Portal vein | Hepatic artery",
+     "opts": [
+      "Inferior vena cava | Portal vein | Hepatic artery",
+      "Portal vein | Inferior vena cava | Hepatic artery",
+      "Inferior vena cava | Hepatic artery | Portal vein",
+      "Ligamentum teres | Portal vein | Inferior vena cava",
+      "Portal vein | Inferior vena cava | Gallbladder"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The IVC runs in a deep groove on the back of the liver.. Green: The portal vein enters the liver at the porta hepatis (blue-purple here).. Yellow: The hepatic artery (red) brings oxygen-rich blood to the liver at the porta hepatis..",
+     "pins": [
+      {
+       "x": 0.4907,
+       "y": 0.2394,
+       "c": "red"
+      },
+      {
+       "x": 0.4352,
+       "y": 0.4282,
+       "c": "green"
+      },
+      {
+       "x": 0.5,
+       "y": 0.5437,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
