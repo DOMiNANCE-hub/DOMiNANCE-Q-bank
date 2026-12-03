@@ -92,10 +92,12 @@
   const optsLib = () => SC.opts || {};
   const loadOpts = () => SC.opts ? Promise.resolve(SC.opts) : (SC.optsP = SC.optsP || D.getJSON('data/steeplechase/mcqopts.json').then(o => { SC.opts = {}; Object.keys(o).forEach(k => SC.opts[norm(k)] = o[k]); return SC.opts; }, () => (SC.opts = {})));
   const seeded = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; };
-  function optionsFor(s, q) { // the options for this question, shuffled the same way each time; null if none were written
+  function optionsFor(s, q) { // the options for this question: a fresh order each session, kept while the session lasts; null if none were written
     const o = q.opts || optsLib()[norm(q.answer)]; if (!o) return null;
-    s._opts = s._opts || {}; if (s._opts[q.k]) return s._opts[q.k];
-    const rnd = seeded(s.id + ':' + q.k), opts = o.slice();
+    const R = SC.run || SC.last; if (R && !R.seed) R.seed = Math.random().toString(36).slice(2, 8); // set once per session, saved with it
+    const seed = (R && R.seed) || 'x';
+    s._opts = s._opts && s._opts._seed === seed ? s._opts : { _seed: seed }; if (s._opts[q.k]) return s._opts[q.k];
+    const rnd = seeded(seed + ':' + s.id + ':' + q.k), opts = o.slice();
     for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
     return (s._opts[q.k] = opts);
   }
@@ -143,7 +145,7 @@
   // an option that lists several pins ("A | B | C") shows each part beside its pin colour
   const optText = (q, x) => q.multi ? '<span class="mlist">' + String(x).split(' | ').map((t, i) => '<span><i style="background:' + (PINC[q.multi[i]] || q.multi[i]) + '"></i>' + esc(t) + '</span>').join('') + '</span>' : esc(x);
   const mcqMode = R => R.settings.answer === 'mcq';
-  const mcqable = (s, q) => typable(q) && !!optionsFor(s, q);
+  const mcqable = (s, q) => typable(q) && !q.nomcq && !!optionsFor(s, q);
 
   /* ---------- run state ---------- */
   function newRun(r, scope, id, st) {
@@ -709,7 +711,7 @@
         case 'scbackres': finish(); break;
         case 'scmissed': { const L = SC.last, uniq = L.keys.filter((k, i) => L.keys.indexOf(k) === i && rateOf(L.rating[k]) !== 'got');
           if (!uniq.length) break;
-          SC.run = Object.assign({}, L, { keys: uniq, idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, qshown: {}, left: null, reviewing: false, reviewOne: false, cheered: 0, mcqAns: {}, mcqOpen: null, started: Date.now(), label: 'Missed: ' + L.label.replace(/^Missed: /, '') }); save(); D.go('#/sc/run'); break; }
+          SC.run = Object.assign({}, L, { keys: uniq, idx: 0, typed: {}, seed: null, shown: {}, rating: {}, requeued: {}, qshown: {}, left: null, reviewing: false, reviewOne: false, cheered: 0, mcqAns: {}, mcqOpen: null, started: Date.now(), label: 'Missed: ' + L.label.replace(/^Missed: /, '') }); save(); D.go('#/sc/run'); break; }
         case 'scmqnext': mqGo(1); break;
         case 'scmarks': { SC.noMarks = !SC.noMarks; document.body.classList.toggle('nomarks', SC.noMarks); document.querySelectorAll('.markbtn').forEach(b => { b.setAttribute('aria-pressed', SC.noMarks); b.textContent = SC.noMarks ? 'Show marks' : 'Plain photo'; }); break; }
         case 'scmqsys': { const P = mqPicker(), i = P.sys.indexOf(el.dataset.v); if (i >= 0) P.sys.splice(i, 1); else P.sys.push(el.dataset.v); store.set(MQSEL, P); D.render(); break; }
@@ -729,7 +731,7 @@
         case 'scmqretry': { const L = SC.last, only = {}, keys = [];
           L.flat.forEach(x => { const key = L.keys[x[0]], t = L.typed[key + ':' + x[1]]; if (t && t.res) return; if (!only[key]) { only[key] = []; keys.push(key); } only[key].push(x[1]); });
           if (!keys.length) break;
-          SC.run = Object.assign({}, L, { keys, only, flat: null, pos: 0, idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, flags: {}, streak: 0, mqScore: null, started: Date.now(), label: 'Retry: ' + L.label.replace(/^Retry: /, '') }); save(); D.go('#/sc/run'); break; }
+          SC.run = Object.assign({}, L, { keys, only, flat: null, pos: 0, idx: 0, typed: {}, seed: null, shown: {}, rating: {}, requeued: {}, flags: {}, streak: 0, mqScore: null, started: Date.now(), label: 'Retry: ' + L.label.replace(/^Retry: /, '') }); save(); D.go('#/sc/run'); break; }
         case 'screport': reportSheet(el.dataset.key, el.dataset.k); break;
         case 'screason': el.parentNode.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === el))); break;
         case 'scpart': { el.parentNode.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === el))); el.closest('.screpov').dataset.k = el.dataset.v; break; }

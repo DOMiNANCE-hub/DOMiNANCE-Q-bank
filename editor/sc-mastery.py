@@ -12,7 +12,7 @@ Coordinates are fractions of the image width and height, checked by eye on zoome
 
 Run: python3 editor/sc-mastery.py /path/to/sources
 """
-import json, os, sys, random
+import json, os, sys, random, re
 from PIL import Image
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,15 +62,15 @@ ITEMS = [
             'The anterior (ventral) rami of S1 to S4 leave through these foramina and join the sacral plexus. The posterior rami leave through the posterior sacral foramina at the back.')]),
    part('Sacroiliac joint', .35, .33, ['Lumbosacral joint', 'Hip joint', 'Pubic symphysis', 'Sacrococcygeal joint'],
         'The sacroiliac joint is where the auricular (ear-shaped) surfaces of the sacrum and ilium meet, on each side of the sacrum.',
-        [fu('What type of joint is it?', ['Synovial plane joint', 'Secondary cartilaginous joint', 'Primary cartilaginous joint', 'Fibrous joint (suture)', 'Synovial hinge joint'],
+        [fu('What type of joint is the sacroiliac joint?', ['Synovial plane joint', 'Secondary cartilaginous joint', 'Primary cartilaginous joint', 'Fibrous joint (suture)', 'Synovial hinge joint'],
             'It is a synovial joint of the plane type at the front, held behind by very strong interosseous sacroiliac ligaments (a fibrous part). It moves very little, which makes it stable for carrying body weight.')]),
    part('Pubic symphysis', .513, .62, ['Sacroiliac joint', 'Pubic tubercle', 'Obturator crest', 'Ischiopubic ramus'],
         'The pubic symphysis is the joint in the midline where the bodies of the two pubic bones meet, joined by a disc of fibrocartilage.',
-        [fu('What type of joint is it?', ['Secondary cartilaginous joint', 'Primary cartilaginous joint', 'Synovial plane joint', 'Fibrous joint (syndesmosis)', 'Synovial hinge joint'],
+        [fu('What type of joint is the pubic symphysis?', ['Secondary cartilaginous joint', 'Primary cartilaginous joint', 'Synovial plane joint', 'Fibrous joint (syndesmosis)', 'Synovial hinge joint'],
             'A symphysis is a secondary cartilaginous joint: hyaline cartilage covers each bone end, and a fibrocartilage disc joins them. It loosens a little in late pregnancy.')]),
    part('Superior pubic ramus', .33, .52, ['Inferior pubic ramus', 'Ramus of the ischium', 'Body of the pubis', 'Body of the ischium'],
         'The superior pubic ramus runs from the body of the pubis outwards and upwards to the acetabulum.',
-        [fu('Which sharp ridge on its upper surface continues the pelvic brim?', ['Pecten pubis (pectineal line)', 'Pubic crest', 'Arcuate line of the ilium', 'Obturator crest of the pubis', 'Iliac crest'],
+        [fu('Which sharp ridge on its upper surface continues the pelvic brim?', ['Pecten pubis (pectineal line)', 'Pubic crest', 'Arcuate line (of the ilium)', 'Obturator crest (of the pubis)', 'Iliac crest'],
             'The pecten pubis is the sharp ridge on the upper surface of the superior ramus. With the pubic crest, the arcuate line of the ilium and the sacral promontory it forms the pelvic brim (linea terminalis).')]),
    part('Obturator foramen', .40, .66, ['Greater sciatic foramen', 'Lesser sciatic foramen', 'Acetabular notch', 'Pelvic inlet'],
         'The obturator foramen is the large opening in the hip bone below the acetabulum, framed by the pubis and the ischium.',
@@ -106,7 +106,7 @@ ITEMS = [
             'The spring (plantar calcaneonavicular) ligament runs from the sustentaculum tali to the navicular and holds up the head of the talus, keeping up the medial longitudinal arch.')]),
    part('Calcaneus', .86, .57, ['Talus', 'Cuboid', 'Navicular', 'Lateral cuneiform'],
         'The calcaneus (heel bone) is the largest tarsal bone. It takes your weight when you stand and walk.',
-        [fu('Which large tendon attaches to the back of this bone?', ['Tendo calcaneus (Achilles)', 'Tibialis posterior tendon', 'Fibularis longus tendon', 'Tibialis anterior tendon', 'Flexor hallucis longus tendon'],
+        [fu('Which large tendon attaches to the back of this bone?', ['Tendo calcaneus (Achilles)', 'Tibialis posterior tendon', 'Fibularis (peroneus) longus tendon', 'Tibialis anterior tendon', 'Flexor hallucis longus (FHL) tendon'],
             'The tendo calcaneus (Achilles tendon) of gastrocnemius and soleus attaches to the back of the calcaneus. They lift the heel (plantarflexion).')]),
    part('Navicular', .60, .38, ['Cuboid', 'Medial cuneiform', 'Head of the talus', 'Intermediate cuneiform'],
         'The navicular is the boat-shaped bone on the medial side, between the head of the talus and the three cuneiforms.',
@@ -128,7 +128,7 @@ ITEMS = [
         'The first metatarsal is the shortest and thickest metatarsal. Its head carries two sesamoid bones underneath and takes much of the weight when you push off.'),
    part('Second metatarsal', .379, .455, ['First metatarsal', 'Third metatarsal', 'Intermediate cuneiform', 'Fourth metatarsal'],
         'The second metatarsal is the longest metatarsal. Its base is wedged between the cuneiforms, which makes it the most fixed one.',
-        [fu('Which metatarsal most often gets a stress (march) fracture?', ['Second metatarsal', 'First metatarsal', 'Fifth metatarsal', 'Fourth metatarsal'],
+        [fu('Which metatarsal most often gets a stress (march) fracture?', ['Second metatarsal', 'First metatarsal', 'Fifth metatarsal', 'Fourth metatarsal', 'Third metatarsal'],
             'The long, fixed second metatarsal takes repeated load in long marches or running and is the classic site of a stress (march) fracture, with the third close behind.')]),
    part('Fifth metatarsal', .47, .662, ['Fourth metatarsal', 'Cuboid', 'First metatarsal', 'Third metatarsal'],
         'The fifth metatarsal is on the lateral edge of the foot. Its base sticks out as a tuberosity you can feel on the side of the foot.'),
@@ -183,7 +183,7 @@ ITEMS = [
             'The mental nerve is the end branch of the inferior alveolar nerve. It supplies the skin of the chin and the lower lip.')]),
    part('Mental protuberance', .735, .665, ['Mental foramen', 'Angle of the mandible', 'Alveolar part', 'Genial tubercles'],
         'The mental protuberance is the triangular bump at the front of the chin.'),
-   part('Mandibular foramen', .585, .447, ['Mental foramen (near side)', 'Foramen ovale', 'Mandibular notch (far side)', 'Lingula of the far ramus'],
+   part('Mandibular foramen', .585, .447, ['Mandibular canal', 'Foramen ovale', 'Mandibular notch (far side)', 'Lingula of the far ramus'],
         'Here you see the inner surface of the far ramus. The mandibular foramen is the opening near its centre, leading into the mandibular canal.',
         [fu('Which nerve enters the mandible through this opening?', ['Inferior alveolar nerve', 'Lingual nerve', 'Mental nerve', 'Auriculotemporal nerve', 'Nerve to mylohyoid'],
             'The inferior alveolar nerve and vessels enter the mandibular foramen and run in the mandibular canal to supply the lower teeth. Dentists inject local anaesthetic near here.')],
@@ -198,7 +198,7 @@ ITEMS = [
       parts=[
    part('Anterior arch', .51, .715, ['Posterior arch', 'Lateral mass', 'Transverse process', 'Anterior tubercle'],
         'The anterior arch is the short, front part of the ring. The atlas has no body: the dens of the axis takes its place.',
-        [fu('Which part of the axis touches a facet on the back of this arch?', ['Dens (odontoid process)', 'Body of the axis', 'Spinous process of the axis', 'Superior articular facet', 'Transverse process of the axis'],
+        [fu('Which part of the axis touches a facet on the back of this arch?', ['Dens (odontoid process)', 'Body of the axis', 'Spinous process (bifid)', 'Superior articular facet', 'Transverse process (of the axis)'],
             'The dens of the axis touches the facet on the back of the anterior arch. The transverse ligament holds it there from behind, forming the median atlanto-axial joint.')]),
    part('Anterior tubercle', .505, .775, ['Posterior tubercle', 'Transverse process', 'Lateral mass', 'Anterior arch'],
         'The anterior tubercle is the small bump in the middle of the front of the anterior arch.',
@@ -393,7 +393,7 @@ ITEMS += [
         'Anterior scalene runs from the cervical transverse processes down to the first rib.',
         [fu('Which nerve runs down on its front surface?', ['Phrenic nerve', 'Vagus nerve', 'Accessory nerve', 'Long thoracic nerve', 'Suprascapular nerve'],
             'The phrenic nerve (C3 to C5) runs down on the front of anterior scalene to reach the diaphragm.'),
-         fu('Which subclavian vessel passes in front of it, and which behind?', ['Vein in front, artery behind', 'Artery in front, vein behind', 'Both vessels in front', 'Both vessels behind'],
+         fu('Which subclavian vessel passes in front of it, and which behind?', ['Vein in front, artery behind', 'Artery in front, vein behind', 'Both vessels in front', 'Both vessels behind', 'Both pass through it'],
             'The subclavian vein passes in front of anterior scalene. The subclavian artery and the roots of the brachial plexus pass behind it, between anterior and middle scalene.')]),
    part('Middle scalene', 655, 285, ['Anterior scalene', 'Posterior scalene', 'Levator scapulae', 'Splenius capitis'],
         'Middle scalene is the largest scalene. The brachial plexus and subclavian artery pass between it and anterior scalene.',
@@ -469,7 +469,7 @@ ITEMS += [
         'Pectoralis major is the large muscle on the front of the chest wall.'),
    part('Pectoralis minor', 555, 150, ['Pectoralis major', 'Serratus anterior', 'Subclavius', 'Subscapularis'],
         'Pectoralis minor lies under pectoralis major and runs to the coracoid process.',
-        [fu('Which nerve supplies it?', ['Medial pectoral nerve', 'Long thoracic nerve', 'Thoracodorsal nerve', 'Axillary nerve', 'Musculocutaneous nerve'],
+        [fu('Which nerve supplies pectoralis minor?', ['Medial pectoral nerve', 'Long thoracic nerve', 'Thoracodorsal nerve', 'Axillary nerve', 'Musculocutaneous nerve'],
             'The medial pectoral nerve supplies pectoralis minor (and part of pectoralis major). It pierces pectoralis minor on its way.')]),
    part('Subscapularis', 120, 380, ['Infraspinatus', 'Serratus anterior', 'Teres major', 'Latissimus dorsi'],
         'Subscapularis lies on the front (costal) surface of the scapula.',
@@ -477,11 +477,11 @@ ITEMS += [
             'Subscapularis inserts on the lesser tubercle. It is the rotator cuff muscle that turns the arm inward (medial rotation).')]),
    part('Infraspinatus', 82, 423, ['Subscapularis', 'Supraspinatus', 'Teres minor', 'Latissimus dorsi'],
         'Infraspinatus covers the back of the scapula below the spine.',
-        [fu('Which nerve supplies it?', ['Suprascapular nerve', 'Axillary nerve', 'Subscapular nerves', 'Thoracodorsal nerve', 'Dorsal scapular nerve'],
+        [fu('Which nerve supplies infraspinatus?', ['Suprascapular nerve', 'Axillary nerve', 'Subscapular nerves', 'Thoracodorsal nerve', 'Dorsal scapular nerve'],
             'The suprascapular nerve supplies supraspinatus and infraspinatus. The axillary nerve supplies teres minor and deltoid.')]),
    part('Latissimus dorsi', 665, 410, ['Serratus anterior', 'Teres major', 'Infraspinatus', 'Trapezius'],
         'Latissimus dorsi is the broad muscle of the back and side of the trunk.',
-        [fu('Which nerve supplies it?', ['Thoracodorsal nerve', 'Long thoracic nerve', 'Axillary nerve', 'Suprascapular nerve', 'Dorsal scapular nerve'],
+        [fu('Which nerve supplies latissimus dorsi?', ['Thoracodorsal nerve', 'Long thoracic nerve', 'Axillary nerve', 'Suprascapular nerve', 'Dorsal scapular nerve'],
             'The thoracodorsal nerve (C6 to C8) from the posterior cord supplies latissimus dorsi.')]),
  ],
       multi=[['Sternum', 'Pericardium', 'Right atrium', 'Left atrium'],
@@ -509,7 +509,7 @@ ITEMS += [
             'It joins the bile duct at the hepatopancreatic ampulla and opens on the major duodenal papilla in the second part of the duodenum.')]),
    part('Duodenum', 735, 97, ['Jejunum', 'Stomach', 'Head of the pancreas', 'Gallbladder'],
         'The duodenum curves around the head of the pancreas.',
-        [fu('Which part of the duodenum receives the bile and pancreatic ducts?', ['Second (descending) part', 'First (superior) part', 'Third (horizontal) part', 'Fourth (ascending) part'],
+        [fu('Which part of the duodenum receives the bile and pancreatic ducts?', ['Second (descending) part', 'First (superior) part', 'Third (horizontal) part', 'Fourth (ascending) part', 'Duodenojejunal flexure'],
             'The ducts open into the second (descending) part of the duodenum, about 7 to 10 cm from the pylorus.')]),
  ],
       multi=[['Head of the pancreas', 'Body of the pancreas', 'Tail of the pancreas'],
@@ -520,7 +520,7 @@ ITEMS += [
       parts=[
    part('Ileocaecal valve', 438, 333, ['Orifice of the appendix', 'Caecum', 'Ascending colon', 'Ileum'],
         'The ileocaecal valve is where the ileum opens into the large intestine, at the junction of caecum and ascending colon.',
-        [fu('What does it mainly do?', ['Slows ileal emptying and limits backflow', 'Secretes mucus to lubricate the colon', 'Absorbs most of the vitamin B12', 'Stores faeces until the colon is ready', 'Absorbs bile salts'],
+        [fu('What does it mainly do?', ['Slows ileal emptying and limits backflow', 'Secretes mucus and lubricates the colon', 'Absorbs most of the vitamin B12', 'Stores faeces until the colon is ready', 'Absorbs water and bile salts'],
             'Its lips slow the passage of ileal contents into the colon and limit backflow of colonic contents into the ileum.')]),
    part('Orifice of the appendix', 458, 540, ['Ileocaecal valve', 'Caecum', 'Opening of the terminal ileum', 'Ascending colon'],
         'The appendix opens into the back of the caecum, about 2 cm below the ileocaecal valve.',
@@ -553,7 +553,7 @@ ITEMS += [
             'In the fetus the ductus arteriosus carried blood from the pulmonary trunk to the aorta, bypassing the lungs. After birth it closes to form the ligamentum arteriosum.')]),
    part('Pulmonary valve', 355, 352, ['Aortic valve', 'Tricuspid valve', 'Mitral valve', 'Valve of coronary sinus'],
         'The pulmonary valve guards the start of the pulmonary trunk.',
-        [fu('How many cusps does it have?', ['Three', 'Two', 'Four', 'One'],
+        [fu('How many cusps does it have?', ['Three', 'Two', 'Four', 'One', 'Five'],
             'The pulmonary valve has three semilunar cusps, like the aortic valve.')]),
    part('Superior vena cava', 108, 62, ['Ascending aorta', 'Pulmonary trunk', 'Right auricle', 'Right pulmonary artery'],
         'The superior vena cava lies to the right of the ascending aorta.',
@@ -563,7 +563,7 @@ ITEMS += [
         'The right auricle is the ear-shaped pouch of the right atrium. It wraps around the root of the aorta.'),
    part('Left auricle', 540, 292, ['Right auricle', 'Pulmonary trunk', 'Left ventricle', 'Left atrium wall'],
         'The left auricle is the ear-shaped pouch of the left atrium. It lies beside the pulmonary trunk.',
-        [fu('In atrial fibrillation, where do clots most often form?', ['Left auricle (appendage)', 'Right atrial appendage', 'Pulmonary trunk', 'Coronary sinus', 'Left ventricle apex'],
+        [fu('In atrial fibrillation, where do clots most often form?', ['Left auricle (appendage)', 'Right auricle (appendage)', 'Pulmonary trunk', 'Coronary sinus', 'Left ventricle (apex)'],
             'Blood stagnates in the left atrial appendage (auricle) when the atrium fibrillates, and clots that form there can travel to the brain and cause a stroke.')]),
  ],
       multi=[['Ascending aorta', 'Pulmonary trunk', 'Superior vena cava'],
@@ -802,7 +802,7 @@ ITEMS += [
         'The right coronary artery runs in the groove between the right atrium and right ventricle (the coronary sulcus).',
         [fu('From which part of the aorta does it arise?', ['Right (anterior) aortic sinus', 'Left (posterior) aortic sinus', 'Non-coronary aortic sinus', 'Arch of the aorta', 'Pulmonary trunk'],
             'The right coronary artery arises from the right (anterior) aortic sinus just above the aortic valve. The left coronary arises from the left (posterior) sinus.'),
-         fu('In most people it supplies which part of the conduction system?', ['Sinoatrial and atrioventricular nodes', 'Left bundle branch only', 'Purkinje fibres of the left ventricle', 'Neither node', 'Only the bundle of His'],
+         fu('In most people it supplies which part of the conduction system?', ['Sinoatrial and atrioventricular nodes', 'Left bundle branch only', 'Purkinje fibres of the left ventricle', 'Bundle of His and right bundle', 'Only the bundle of His'],
             'In most hearts the right coronary gives the sinoatrial nodal artery (about 60%) and the atrioventricular nodal artery (about 80%), so a block in it can slow the heart.')]),
    part('Ascending aorta', 390, 190, ['Pulmonary trunk', 'Superior vena cava', 'Right auricle', 'Left atrium'],
         'The ascending aorta leaves the left ventricle behind the pulmonary trunk.'),
@@ -1117,7 +1117,7 @@ ITEMS += [
             'The cerebellum, pons and medulla lie in the posterior cranial fossa, under the tentorium cerebelli.')]),
    part('Petrous ridge', .43, .31, ['Lesser wing of the sphenoid', 'Greater wing of the sphenoid', 'Dorsum sellae', 'Internal occipital crest'],
         'The petrous ridge is the sharp upper edge of the petrous part of the temporal bone, between the middle and posterior fossae.',
-        [fu('What does the petrous part of the temporal bone contain?', ['Middle and inner ear', 'Maxillary sinus', 'Pituitary gland', 'Lacrimal gland', 'Ethmoidal air cells'],
+        [fu('What does the petrous part of the temporal bone contain?', ['Middle and inner ear', 'Frontal and sphenoid sinuses', 'Pituitary gland', 'Lacrimal gland', 'Ethmoidal air cells'],
             'The dense petrous bone holds the middle ear cavity and the inner ear (cochlea and semicircular canals). The tentorium cerebelli is attached along its ridge.')]),
  ]),
  dict(id='MP-09', key='w06', src='img/w06.jpg', system='back', spec='bone', name='Cervical vertebra',
@@ -1249,14 +1249,15 @@ def multi_opts(names, pool, rnd):
 def ident_opts(p, parts, rnd):
     """right name + mostly other structures on the same photo (nearest first), topped up with hand-written look-alikes;
     keeps the right answer from standing out as the longest."""
-    right = p['opts'][0]; low = {right.lower()}
+    base = lambda n: re.sub(r'\s*\([^)]*\)', '', n).strip().lower()  # 'Mental foramen' and 'Mental foramen (near side)' count as one
+    right = p['opts'][0]; low = {right.lower(), base(right)}
     near = sorted((x for x in parts if x is not p), key=lambda x: (x['x'] - p['x']) ** 2 + (x['y'] - p['y']) ** 2)
     pick = []
     for x in near:
         n = x['opts'][0]
-        if len(pick) < 3 and n.lower() not in low and not (n.lower() in right.lower() or right.lower() in n.lower()): pick.append(n); low.add(n.lower())
+        if len(pick) < 3 and n.lower() not in low and base(n) not in low and not (n.lower() in right.lower() or right.lower() in n.lower()): pick.append(n); low.update((n.lower(), base(n)))
     for n in p['opts'][1:]:
-        if len(pick) < 4 and n.lower() not in low: pick.append(n); low.add(n.lower())
+        if len(pick) < 4 and n.lower() not in low and base(n) not in low: pick.append(n); low.update((n.lower(), base(n)))
     if len(pick) >= 4 and len(right) > max(len(x) for x in pick) + 2:  # swap in a longer look-alike if one exists
         longer = [n for n in p['opts'][1:] + [x['opts'][0] for x in near] if n.lower() not in low and len(n) >= len(right) - 2]
         if longer: pick[min(range(len(pick)), key=lambda i: len(pick[i]))] = longer[0]

@@ -10,6 +10,7 @@ OUT = os.path.join(R, 'data/steeplechase/grossorig.json')
 C = 'https://commons.wikimedia.org/wiki/File:'
 
 def S(k, a, x, acc=()): return {"k": k, "text": a, "type": "short", "answer": x[0], "accept": list(acc), "explain": x[1], "marks": 1}
+def NOMCQ(k, a, x, acc=()): return dict(S(k, a, x, acc), nomcq=True)  # only two real answers: no 5-option MCQ
 def P(k, a, pts, need, ex): return {"k": k, "text": a, "type": "points", "points": pts, "need": need, "marks": need, "answer": "; ".join(pts), "explain": ex}
 
 # (id, photo no, Commons file, licence, system, name, alt, questions, edited)
@@ -94,7 +95,7 @@ ST = [
  ("O20", "p21", "Tibia - facies articularis superior.jpg", "CC0", "ll", "Tibia: upper articular surface", "Upper end of a leg bone seen from above", [
    S("a", "Identify the bone and surface shown", ("Upper articular surface of the tibia (tibial plateau)", "The flat upper surface of the tibia, with medial and lateral articular areas for the femoral condyles."), ["tibia", "tibial plateau", "superior articular surface of tibia", "upper end of tibia", "tibial condyles"]),
    S("b", "Identify the area outlined in red", ("Intercondylar eminence", "The intercondylar eminence has medial and lateral tubercles. The anterior cruciate ligament attaches in front of it and the posterior cruciate ligament behind it."), ["intercondylar eminence", "intercondylar tubercles", "tibial spines", "intercondylar eminences"]),
-   S("c", "Which meniscus is torn more often?", ("Medial meniscus", "The medial meniscus is fixed to the tibial (medial) collateral ligament, so it cannot move out of the way when the knee twists. A blow to the outside of the knee can tear the medial collateral ligament, medial meniscus and anterior cruciate ligament together (the 'unhappy triad')."), ["medial meniscus", "medial"])], False),
+   NOMCQ("c", "Which meniscus is torn more often?", ("Medial meniscus", "The medial meniscus is fixed to the tibial (medial) collateral ligament, so it cannot move out of the way when the knee twists. A blow to the outside of the knee can tear the medial collateral ligament, medial meniscus and anterior cruciate ligament together (the 'unhappy triad')."), ["medial meniscus", "medial"])], False),
  ("O21", "w22", "Tibia - malleolus medialis.jpg", "CC0", "ll", "Tibia: medial malleolus", "Lower end of a leg bone", [
    S("a", "Name the projection at the red pin", ("Medial malleolus (of the tibia)", "The medial malleolus is the inner ankle bump, on the tibia. The lateral malleolus is on the fibula and reaches lower."), ["medial malleolus", "medial malleolus of tibia"]),
    S("b", "Which ligament attaches to it?", ("Deltoid (medial) ligament", "The strong, fan-shaped deltoid ligament spreads from the medial malleolus to the navicular, talus and calcaneus. It is so strong that a hard eversion may break off the malleolus instead of tearing the ligament."), ["deltoid ligament", "deltoid", "medial ligament of ankle", "medial collateral ligament of ankle"]),
@@ -179,7 +180,7 @@ ST3 = [
   "RWhitwam", "answer list removed"),
  ("M04", "r04", "Lung dissection model 1.jpg", "CC BY 2.0", "thorax", "Lungs and posterior mediastinum (model)", "A torso model with the front chest wall removed, the lungs cut open, an area outlined in red and a tube outlined in blue", [
    S("a", "Identify the part of the lung outlined in red", ("Middle lobe", "The middle lobe lies between the horizontal fissure above and the oblique fissure below. Only the right lung has one."), ["middle lobe", "right middle lobe", "middle lobe of right lung"]),
-   S("b", "So which lung is on the left side of this photo?", ("The right lung", "Only the right lung has three lobes and a horizontal fissure. Remember the photo shows the model from the front, so the patient's right is on your left."), ["right lung", "right"]),
+   NOMCQ("b", "So which lung is on the left side of this photo?", ("The right lung", "Only the right lung has three lobes and a horizontal fissure. Remember the photo shows the model from the front, so the patient's right is on your left."), ["right lung", "right"]),
    S("c", "Identify the muscular tube outlined in blue", ("Oesophagus", "In the posterior mediastinum the oesophagus lies behind the trachea and the left atrium, with the descending aorta beside it on the left. An enlarged left atrium presses on it and can make swallowing difficult."), ["oesophagus", "esophagus"]),
    S("d", "The light-blue ringed tube divides in the middle of the photo. Name the ridge inside it at that point, and its vertebral level", ("Carina, at T4/T5 (sternal angle)", "The trachea divides into the two main bronchi at the level of the sternal angle. The carina inside is very sensitive and starts the cough reflex."), ["carina t4 t5", "carina", "carina at sternal angle", "carina t4/t5", "carina t5"]),
    S("e", "Name the large red vessel running down beside the blue tube", ("Descending thoracic aorta", "It continues from the arch of the aorta at the level of T4, runs down on the left of the vertebral column and leaves through the aortic hiatus at T12."), ["descending aorta", "descending thoracic aorta", "thoracic aorta", "aorta"])],
