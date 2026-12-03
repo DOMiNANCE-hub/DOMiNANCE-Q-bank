@@ -104,6 +104,12 @@
   const PINC = { red: '#ef4444', green: '#22c55e', yellow: '#facc15', blue: '#3b82f6' };
   // needle pins: a fine tip on the structure, a thin needle, and the coloured head out on clear space,
   // so the pin never hides what it points at. Heads go where they are furthest from the other pins and stay on the photo.
+  // which pins to draw: the current MCQ's own pins if it has any, otherwise the station's pins
+  function pinSource(s) {
+    const q = SC.pinQ && SC.pinQ.key === keyOf(s) ? SC.pinQ.q : null;
+    return q && q.pins && q.pins.length ? q : s.pins && s.pins.length ? s : null;
+  }
+  const overlay = (s, w, h) => { const ps = pinSource(s); return marksSvg(s, w, h) + (ps ? pinsSvg(ps, w, h) : ''); };
   function pinsSvg(q, w, h) {
     const ps = (q && q.pins) || []; if (!ps.length) return '';
     const M = Math.max(w, h), r = M / 46, L = M * 0.12, tips = ps.map(p => [p.x * w, p.y * h]), heads = [];
@@ -236,7 +242,7 @@
   /* ---------- image stage ---------- */
   function figure(s, big) {
     const im = s.image; if (!im) return '';
-    const w = im.w, h = im.h, r = Math.max(w, h) / 60, pq = marksSvg(s, w, h) + (SC.pinQ && SC.pinQ.key === keyOf(s) ? pinsSvg(SC.pinQ.q, w, h) : s.pins ? pinsSvg(s, w, h) : '');
+    const w = im.w, h = im.h, r = Math.max(w, h) / 60, pq = overlay(s, w, h);
     const pts = pq + (s.pointers || []).map(p => {
       const x = p.x * w, y = p.y * h, lx = (p.lx != null ? p.lx : Math.min(.95, p.x + .08)) * w, ly = (p.ly != null ? p.ly : Math.max(.05, p.y - .08)) * h;
       return '<g class="scp"><line x1="' + lx + '" y1="' + ly + '" x2="' + x + '" y2="' + y + '" stroke-width="' + r / 4 + '"/><circle cx="' + x + '" cy="' + y + '" r="' + r / 3.2 + '"/>' +
@@ -249,7 +255,7 @@
     if (big) return '<div class="scfig big">' + pic + cr + '</div>';
     // fixed-shape stage: every image, whatever its shape, sits centred on the same dark stage
     return '<div class="scstage" data-a="sczoom" role="button" tabindex="0" aria-label="Enlarge image">' + pic + '<span class="zhint">' + I.search + 'Zoom</span>' +
-      (s.marks && s.marks.length || (SC.pinQ && SC.pinQ.key === keyOf(s)) || (s.pointers || []).length ? '<button class="markbtn" data-a="scmarks" aria-pressed="' + !!SC.noMarks + '">' + (SC.noMarks ? 'Show marks' : 'Plain photo') + '</button>' : '') + '</div>' + cr;
+      (s.marks && s.marks.length || pinSource(s) || (s.pointers || []).length ? '<button class="markbtn" data-a="scmarks" aria-pressed="' + !!SC.noMarks + '">' + (SC.noMarks ? 'Show marks' : 'Plain photo') + '</button>' : '') + '</div>' + cr;
   }
   // a clear photomicrograph of the same specimen, from our Originals, linked through the shared Learn more topic
   function clearOf(s) {
@@ -390,7 +396,7 @@
     const R = SC.run; save(); const { s } = mqCur(R), w = document.querySelector('.mqrun');
     if (!w || w.dataset.st !== keyOf(s)) { D.render(); window.scrollTo(0, 0); return; }
     w.querySelector('.mqtop').outerHTML = mqTop(R); w.querySelector('.scright').innerHTML = mqPane(R); w.querySelector('.mqnav').outerHTML = mqNav(R);
-    const svg = w.querySelector('.scstage svg'); if (svg && s.image) svg.innerHTML = marksSvg(s, s.image.w, s.image.h) + pinsSvg(SC.pinQ.q, s.image.w, s.image.h); // move the pins, keep the photo
+    const svg = w.querySelector('.scstage svg'); if (svg && s.image) svg.innerHTML = overlay(s, s.image.w, s.image.h); // move the pins, keep the photo
     const el = w.querySelector('.scright'), left = w.querySelector('.scleft'), lb = left && innerWidth < 900 ? left.getBoundingClientRect().bottom : 0, top = el.getBoundingClientRect().top;
     if (top < lb || top > innerHeight * 0.75) window.scrollBy(0, top - lb - 6);
   }
