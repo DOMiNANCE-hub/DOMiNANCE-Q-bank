@@ -8122,6 +8122,1022 @@
      ]
     }
    ]
+  },
+  {
+   "id": "MP-05",
+   "spec": "bone",
+   "system": "ul",
+   "set": "mset-1",
+   "order": 27,
+   "title": "Scapula",
+   "view": "Seen from behind. The shoulder end is at the top left.",
+   "replaces": [
+    "GO-O10"
+   ],
+   "lead": "",
+   "name": "Scapula: back view",
+   "image": {
+    "src": "img/sc/mast-w11-900.webp",
+    "w": 675,
+    "h": 900,
+    "src2x": "img/sc/mast-w11-1400.webp",
+    "w2x": 1050,
+    "alt": "A left scapula seen from behind, with its spine and acromion at the top left",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Scapula_-_posterior_view.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Acromion",
+     "opts": [
+      "Acromion",
+      "Spine of the scapula",
+      "Infraspinous fossa",
+      "Lateral border",
+      "Coracoid process"
+     ],
+     "explain": "The acromion is the flat end of the spine that overhangs the shoulder joint. It is the tip of the shoulder you can feel.",
+     "pins": [
+      {
+       "x": 0.2,
+       "y": 0.1898,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which bone does the acromion join at a synovial joint?",
+     "answer": "Clavicle",
+     "opts": [
+      "Clavicle",
+      "Humerus",
+      "First rib",
+      "Manubrium",
+      "Coracoid process"
+     ],
+     "explain": "The acromion joins the lateral end of the clavicle at the acromioclavicular joint. The humerus joins the glenoid cavity, not the acromion.",
+     "pins": [
+      {
+       "x": 0.2,
+       "y": 0.1898,
+       "c": "red"
+      }
+     ],
+     "about": "Acromion"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Spine of the scapula",
+     "opts": [
+      "Spine of the scapula",
+      "Acromion",
+      "Infraspinous fossa",
+      "Lateral border",
+      "Superior border"
+     ],
+     "explain": "The spine is the ridge across the back of the scapula. It divides the back into a small fossa above and a large fossa below.",
+     "pins": [
+      {
+       "x": 0.4198,
+       "y": 0.275,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which muscle is attached to the upper lip of the spine and the acromion?",
+     "answer": "Trapezius",
+     "opts": [
+      "Trapezius",
+      "Deltoid",
+      "Rhomboid major",
+      "Levator scapulae",
+      "Teres major"
+     ],
+     "explain": "Trapezius inserts on the upper lip of the spine, the acromion and the clavicle. Deltoid arises from the lower lip of the spine, the acromion and the clavicle.",
+     "pins": [
+      {
+       "x": 0.4198,
+       "y": 0.275,
+       "c": "red"
+      }
+     ],
+     "about": "Spine of the scapula"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Infraspinous fossa",
+     "opts": [
+      "Infraspinous fossa",
+      "Lateral border",
+      "Medial border",
+      "Inferior angle",
+      "Supraspinous fossa"
+     ],
+     "explain": "The infraspinous fossa is the large hollow on the back of the scapula below the spine.",
+     "pins": [
+      {
+       "x": 0.55,
+       "y": 0.5602,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which nerve supplies the muscle that fills this fossa?",
+     "answer": "Suprascapular nerve",
+     "opts": [
+      "Suprascapular nerve",
+      "Axillary nerve",
+      "Dorsal scapular nerve",
+      "Subscapular nerve",
+      "Long thoracic nerve"
+     ],
+     "explain": "Infraspinatus fills the fossa. It is supplied by the suprascapular nerve, which reaches it by passing round the spinoglenoid notch. It is one of the rotator cuff muscles and rotates the arm laterally.",
+     "pins": [
+      {
+       "x": 0.55,
+       "y": 0.5602,
+       "c": "red"
+      }
+     ],
+     "about": "Infraspinous fossa"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Inferior angle",
+     "opts": [
+      "Inferior angle",
+      "Medial border",
+      "Lateral border",
+      "Infraspinous fossa",
+      "Superior angle"
+     ],
+     "explain": "The inferior angle is the lowest point of the scapula, where the medial and lateral borders meet.",
+     "pins": [
+      {
+       "x": 0.6901,
+       "y": 0.7801,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "With the arm at the side, the inferior angle lies at the level of which rib?",
+     "answer": "7th rib",
+     "opts": [
+      "7th rib",
+      "2nd rib",
+      "4th rib",
+      "10th rib",
+      "12th rib"
+     ],
+     "explain": "The inferior angle lies over the 7th rib (or the 7th intercostal space). It is a landmark for counting ribs on the back.",
+     "pins": [
+      {
+       "x": 0.6901,
+       "y": 0.7801,
+       "c": "red"
+      }
+     ],
+     "about": "Inferior angle"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Medial border",
+     "opts": [
+      "Medial border",
+      "Infraspinous fossa",
+      "Inferior angle",
+      "Lateral border",
+      "Superior border"
+     ],
+     "explain": "The medial (vertebral) border is the long edge nearest the vertebral column.",
+     "pins": [
+      {
+       "x": 0.7849,
+       "y": 0.55,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Which nerve supplies the rhomboid muscles that attach to this border?",
+     "answer": "Dorsal scapular nerve",
+     "opts": [
+      "Dorsal scapular nerve",
+      "Long thoracic nerve",
+      "Accessory nerve",
+      "Suprascapular nerve",
+      "Thoracodorsal nerve"
+     ],
+     "explain": "Rhomboid major and minor insert on the medial border and are supplied by the dorsal scapular nerve (C5). Serratus anterior, on the front of the same border, is supplied by the long thoracic nerve.",
+     "pins": [
+      {
+       "x": 0.7849,
+       "y": 0.55,
+       "c": "red"
+      }
+     ],
+     "about": "Medial border"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Lateral border",
+     "opts": [
+      "Lateral border",
+      "Infraspinous fossa",
+      "Inferior angle",
+      "Medial border",
+      "Superior border"
+     ],
+     "explain": "The lateral (axillary) border runs from below the glenoid cavity down to the inferior angle.",
+     "pins": [
+      {
+       "x": 0.5052,
+       "y": 0.6,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "Which rotator cuff muscle arises from the upper part of this border?",
+     "answer": "Teres minor",
+     "opts": [
+      "Teres minor",
+      "Teres major",
+      "Subscapularis",
+      "Supraspinatus",
+      "Latissimus dorsi"
+     ],
+     "explain": "Teres minor arises from the upper two-thirds of the lateral border and is supplied by the axillary nerve. Teres major arises lower down, near the inferior angle, and is not part of the rotator cuff.",
+     "pins": [
+      {
+       "x": 0.5052,
+       "y": 0.6,
+       "c": "red"
+      }
+     ],
+     "about": "Lateral border"
+    }
+   ]
+  },
+  {
+   "id": "MP-06",
+   "spec": "bone",
+   "system": "ul",
+   "set": "mset-1",
+   "order": 28,
+   "title": "Humerus",
+   "view": "Seen from behind. The shoulder end is at the top left, the elbow end at the bottom right.",
+   "replaces": [
+    "GO-O13"
+   ],
+   "lead": "",
+   "name": "Humerus: back view",
+   "image": {
+    "src": "img/sc/mast-w14-900.webp",
+    "w": 900,
+    "h": 526,
+    "src2x": "img/sc/mast-w14-1400.webp",
+    "w2x": 1400,
+    "alt": "A humerus seen from behind, head at the top left and the elbow end at the bottom right",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Humerus_-_posterior.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Head of the humerus",
+     "opts": [
+      "Head of the humerus",
+      "Greater tubercle",
+      "Medial epicondyle",
+      "Radial groove",
+      "Lesser tubercle"
+     ],
+     "explain": "The head is the smooth half-ball at the upper end. It fits the glenoid cavity of the scapula.",
+     "pins": [
+      {
+       "x": 0.1302,
+       "y": 0.1702,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Greater tubercle",
+     "opts": [
+      "Greater tubercle",
+      "Head of the humerus",
+      "Surgical neck",
+      "Radial groove",
+      "Lesser tubercle"
+     ],
+     "explain": "The greater tubercle is the large bump on the lateral side of the upper end.",
+     "pins": [
+      {
+       "x": 0.1198,
+       "y": 0.2701,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which three muscles insert on it?",
+     "answer": "Supraspinatus, infraspinatus, teres minor",
+     "opts": [
+      "Supraspinatus, infraspinatus, teres minor",
+      "Subscapularis, teres major, deltoid",
+      "Supraspinatus, subscapularis, teres major",
+      "Infraspinatus, deltoid, latissimus dorsi",
+      "Teres minor, teres major, subscapularis"
+     ],
+     "explain": "Supraspinatus, infraspinatus and teres minor insert on the greater tubercle, from top to bottom. Subscapularis, the fourth cuff muscle, inserts on the lesser tubercle.",
+     "pins": [
+      {
+       "x": 0.1198,
+       "y": 0.2701,
+       "c": "red"
+      }
+     ],
+     "about": "Greater tubercle"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Surgical neck",
+     "opts": [
+      "Surgical neck",
+      "Greater tubercle",
+      "Head of the humerus",
+      "Radial groove",
+      "Anatomical neck"
+     ],
+     "explain": "The surgical neck is the narrow part of the shaft just below the tubercles, where fractures are common.",
+     "pins": [
+      {
+       "x": 0.2198,
+       "y": 0.2799,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which nerve is at risk when the surgical neck breaks?",
+     "answer": "Axillary nerve",
+     "opts": [
+      "Axillary nerve",
+      "Radial nerve",
+      "Ulnar nerve",
+      "Musculocutaneous nerve",
+      "Median nerve"
+     ],
+     "explain": "The axillary nerve and the posterior circumflex humeral artery wind round the surgical neck. Damage weakens deltoid and leaves numb skin over the lower deltoid (the \"regimental badge\" area).",
+     "pins": [
+      {
+       "x": 0.2198,
+       "y": 0.2799,
+       "c": "red"
+      }
+     ],
+     "about": "Surgical neck"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Radial groove",
+     "opts": [
+      "Radial groove",
+      "Surgical neck",
+      "Greater tubercle",
+      "Medial epicondyle",
+      "Deltoid tuberosity"
+     ],
+     "explain": "The radial (spiral) groove winds obliquely across the back of the shaft.",
+     "pins": [
+      {
+       "x": 0.45,
+       "y": 0.4501,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "A break of the shaft here can cause which sign?",
+     "answer": "Wrist drop",
+     "opts": [
+      "Wrist drop",
+      "Claw hand",
+      "Winged scapula",
+      "Ape hand",
+      "Waiter’s tip"
+     ],
+     "explain": "The radial nerve runs in the groove with the profunda brachii artery. Damage here paralyses the wrist and finger extensors, so the hand hangs down: wrist drop.",
+     "pins": [
+      {
+       "x": 0.45,
+       "y": 0.4501,
+       "c": "red"
+      }
+     ],
+     "about": "Radial groove"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Olecranon fossa",
+     "opts": [
+      "Olecranon fossa",
+      "Trochlea",
+      "Lateral epicondyle",
+      "Medial epicondyle",
+      "Coronoid fossa"
+     ],
+     "explain": "The olecranon fossa is the deep hollow on the back of the lower end, above the trochlea.",
+     "pins": [
+      {
+       "x": 0.8302,
+       "y": 0.6604,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "What fits into it when the elbow is fully straightened?",
+     "answer": "Olecranon of the ulna",
+     "opts": [
+      "Olecranon of the ulna",
+      "Head of the radius",
+      "Coronoid process of the ulna",
+      "Capitulum of the humerus",
+      "Radial tuberosity"
+     ],
+     "explain": "When you straighten the elbow, the olecranon of the ulna slides into this fossa. In full bending, the coronoid process fits the coronoid fossa on the front.",
+     "pins": [
+      {
+       "x": 0.8302,
+       "y": 0.6604,
+       "c": "red"
+      }
+     ],
+     "about": "Olecranon fossa"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Medial epicondyle",
+     "opts": [
+      "Medial epicondyle",
+      "Trochlea",
+      "Olecranon fossa",
+      "Lateral epicondyle",
+      "Capitulum"
+     ],
+     "explain": "The medial epicondyle is the larger, more prominent bump on the inner side of the lower end.",
+     "pins": [
+      {
+       "x": 0.8599,
+       "y": 0.5401,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "Which nerve lies in the groove behind it?",
+     "answer": "Ulnar nerve",
+     "opts": [
+      "Ulnar nerve",
+      "Median nerve",
+      "Radial nerve",
+      "Musculocutaneous nerve",
+      "Axillary nerve"
+     ],
+     "explain": "The ulnar nerve runs in a groove behind the medial epicondyle. Knocking it gives the tingling \"funny bone\" feeling down the little finger.",
+     "pins": [
+      {
+       "x": 0.8599,
+       "y": 0.5401,
+       "c": "red"
+      }
+     ],
+     "about": "Medial epicondyle"
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Lateral epicondyle",
+     "opts": [
+      "Lateral epicondyle",
+      "Olecranon fossa",
+      "Trochlea",
+      "Medial epicondyle",
+      "Capitulum"
+     ],
+     "explain": "The lateral epicondyle is the smaller bump on the outer side of the lower end.",
+     "pins": [
+      {
+       "x": 0.8349,
+       "y": 0.7799,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p7a",
+     "type": "short",
+     "text": "Pain over it after overuse of the wrist extensors is called?",
+     "answer": "Tennis elbow",
+     "opts": [
+      "Tennis elbow",
+      "Golfer’s elbow",
+      "Pulled elbow",
+      "Student’s elbow",
+      "Little leaguer’s elbow"
+     ],
+     "explain": "The common extensor tendon arises from the lateral epicondyle. Overuse causes lateral epicondylitis (tennis elbow). Golfer’s elbow affects the medial epicondyle and flexor origin.",
+     "pins": [
+      {
+       "x": 0.8349,
+       "y": 0.7799,
+       "c": "red"
+      }
+     ],
+     "about": "Lateral epicondyle"
+    },
+    {
+     "k": "p8",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Trochlea",
+     "opts": [
+      "Trochlea",
+      "Olecranon fossa",
+      "Medial epicondyle",
+      "Lateral epicondyle",
+      "Capitulum"
+     ],
+     "explain": "The trochlea is the pulley-shaped joint surface at the lower end, seen here from behind.",
+     "pins": [
+      {
+       "x": 0.8948,
+       "y": 0.6497,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8a",
+     "type": "short",
+     "text": "Which bone does the trochlea join?",
+     "answer": "Ulna",
+     "opts": [
+      "Ulna",
+      "Radius",
+      "Scapula",
+      "Lunate",
+      "Clavicle"
+     ],
+     "explain": "The trochlea joins the trochlear notch of the ulna. The capitulum, beside it on the front, joins the head of the radius.",
+     "pins": [
+      {
+       "x": 0.8948,
+       "y": 0.6497,
+       "c": "red"
+      }
+     ],
+     "about": "Trochlea"
+    }
+   ]
+  },
+  {
+   "id": "MP-07",
+   "spec": "bone",
+   "system": "ll",
+   "set": "mset-1",
+   "order": 29,
+   "title": "Femur",
+   "view": "Seen from behind. The hip end is on the right, the knee end on the left.",
+   "replaces": [
+    "GO-O18"
+   ],
+   "lead": "",
+   "name": "Femur: back view",
+   "image": {
+    "src": "img/sc/mast-w19-900.webp",
+    "w": 900,
+    "h": 225,
+    "src2x": "img/sc/mast-w19-1400.webp",
+    "w2x": 1400,
+    "alt": "A femur seen from behind, head at the top right and the knee end on the left",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Femur_-_posterior_view_(sin,_dex).jpg",
+     "note": "cropped to one bone; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Head of the femur",
+     "opts": [
+      "Head of the femur",
+      "Neck of the femur",
+      "Lesser trochanter",
+      "Intertrochanteric crest",
+      "Greater trochanter"
+     ],
+     "explain": "The head is the smooth ball at the upper end. It fits the acetabulum of the hip bone.",
+     "pins": [
+      {
+       "x": 0.8599,
+       "y": 0.3048,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which artery, in the ligament of the head, matters most in children?",
+     "answer": "Artery of the ligamentum teres",
+     "opts": [
+      "Artery of the ligamentum teres",
+      "Medial circumflex femoral artery",
+      "Superior gluteal artery",
+      "Profunda femoris artery",
+      "Obturator artery only"
+     ],
+     "explain": "In children a branch of the obturator artery in the ligament of the head (ligamentum teres) helps supply the head. In adults most blood comes from the medial circumflex femoral artery through vessels in the neck.",
+     "pins": [
+      {
+       "x": 0.8599,
+       "y": 0.3048,
+       "c": "red"
+      }
+     ],
+     "about": "Head of the femur"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Neck of the femur",
+     "opts": [
+      "Neck of the femur",
+      "Head of the femur",
+      "Lesser trochanter",
+      "Intertrochanteric crest",
+      "Greater trochanter"
+     ],
+     "explain": "The neck joins the head to the shaft at an angle of about 125 degrees.",
+     "pins": [
+      {
+       "x": 0.8151,
+       "y": 0.3299,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "An old woman falls and the leg lies shortened and turned outwards. What has broken?",
+     "answer": "Neck of the femur",
+     "opts": [
+      "Neck of the femur",
+      "Shaft of the femur",
+      "Medial condyle",
+      "Patella",
+      "Lesser trochanter"
+     ],
+     "explain": "A fractured neck of femur is common in older women with thin bones. The leg is shortened and laterally rotated. Breaks inside the capsule can cut the blood supply to the head and cause it to die (avascular necrosis).",
+     "pins": [
+      {
+       "x": 0.8151,
+       "y": 0.3299,
+       "c": "red"
+      }
+     ],
+     "about": "Neck of the femur"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Greater trochanter",
+     "opts": [
+      "Greater trochanter",
+      "Intertrochanteric crest",
+      "Lesser trochanter",
+      "Neck of the femur",
+      "Head of the femur"
+     ],
+     "explain": "The greater trochanter is the large bump at the outer top of the shaft. You can feel it on the side of your hip.",
+     "pins": [
+      {
+       "x": 0.8448,
+       "y": 0.6555,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which muscles insert on it to steady the pelvis when you stand on one leg?",
+     "answer": "Gluteus medius and minimus",
+     "opts": [
+      "Gluteus medius and minimus",
+      "Gluteus maximus only",
+      "Iliacus and psoas major",
+      "Adductor longus and brevis",
+      "Rectus femoris and sartorius"
+     ],
+     "explain": "Gluteus medius and minimus insert on the greater trochanter. When you stand on one leg they stop the pelvis dropping on the other side. If they are weak, it drops: a positive Trendelenburg sign.",
+     "pins": [
+      {
+       "x": 0.8448,
+       "y": 0.6555,
+       "c": "red"
+      }
+     ],
+     "about": "Greater trochanter"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Lesser trochanter",
+     "opts": [
+      "Lesser trochanter",
+      "Neck of the femur",
+      "Head of the femur",
+      "Intertrochanteric crest",
+      "Greater trochanter"
+     ],
+     "explain": "The lesser trochanter is the small bump on the inner back of the shaft, below the neck.",
+     "pins": [
+      {
+       "x": 0.7599,
+       "y": 0.3925,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which muscle inserts on it?",
+     "answer": "Iliopsoas",
+     "opts": [
+      "Iliopsoas",
+      "Gluteus medius",
+      "Piriformis",
+      "Obturator internus",
+      "Quadratus femoris"
+     ],
+     "explain": "Psoas major and iliacus join as iliopsoas and insert on the lesser trochanter. Iliopsoas is the strongest flexor of the hip.",
+     "pins": [
+      {
+       "x": 0.7599,
+       "y": 0.3925,
+       "c": "red"
+      }
+     ],
+     "about": "Lesser trochanter"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Intertrochanteric crest",
+     "opts": [
+      "Intertrochanteric crest",
+      "Greater trochanter",
+      "Lesser trochanter",
+      "Neck of the femur",
+      "Intertrochanteric line"
+     ],
+     "explain": "The intertrochanteric crest is the rounded ridge on the back, joining the two trochanters.",
+     "pins": [
+      {
+       "x": 0.8099,
+       "y": 0.5449,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Which muscle is attached to the tubercle on this crest?",
+     "answer": "Quadratus femoris",
+     "opts": [
+      "Quadratus femoris",
+      "Gluteus maximus",
+      "Adductor magnus",
+      "Vastus lateralis",
+      "Iliopsoas"
+     ],
+     "explain": "Quadratus femoris inserts on the quadrate tubercle on the intertrochanteric crest. The intertrochanteric line is the rougher line on the front, where the capsule attaches.",
+     "pins": [
+      {
+       "x": 0.8099,
+       "y": 0.5449,
+       "c": "red"
+      }
+     ],
+     "about": "Intertrochanteric crest"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Linea aspera",
+     "opts": [
+      "Linea aspera",
+      "Intercondylar fossa",
+      "Lesser trochanter",
+      "Medial condyle",
+      "Intertrochanteric crest"
+     ],
+     "explain": "The linea aspera is the rough ridge down the middle of the back of the shaft.",
+     "pins": [
+      {
+       "x": 0.45,
+       "y": 0.5031,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "Which group of muscles is attached along it?",
+     "answer": "Adductors and vasti",
+     "opts": [
+      "Adductors and vasti",
+      "Hamstrings only",
+      "Glutei and piriformis",
+      "Gastrocnemius and soleus",
+      "Sartorius and gracilis"
+     ],
+     "explain": "The adductor muscles insert along the linea aspera, and vastus medialis and lateralis arise from its lips. The short head of biceps femoris also arises from it.",
+     "pins": [
+      {
+       "x": 0.45,
+       "y": 0.5031,
+       "c": "red"
+      }
+     ],
+     "about": "Linea aspera"
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Medial condyle",
+     "opts": [
+      "Medial condyle",
+      "Intercondylar fossa",
+      "Lateral condyle",
+      "Linea aspera",
+      "Head of the femur"
+     ],
+     "explain": "The medial condyle is the inner of the two rounded knuckles at the knee end.",
+     "pins": [
+      {
+       "x": 0.1099,
+       "y": 0.382,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Lateral condyle",
+     "opts": [
+      "Lateral condyle",
+      "Intercondylar fossa",
+      "Medial condyle",
+      "Linea aspera",
+      "Greater trochanter"
+     ],
+     "explain": "The lateral condyle is the outer of the two knuckles at the knee end.",
+     "pins": [
+      {
+       "x": 0.1198,
+       "y": 0.7411,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p9",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Intercondylar fossa",
+     "opts": [
+      "Intercondylar fossa",
+      "Lateral condyle",
+      "Medial condyle",
+      "Linea aspera",
+      "Popliteal surface"
+     ],
+     "explain": "The intercondylar fossa is the deep notch between the two condyles at the back.",
+     "pins": [
+      {
+       "x": 0.1302,
+       "y": 0.5678,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p9a",
+     "type": "short",
+     "text": "Which ligaments are attached to its walls?",
+     "answer": "Cruciate ligaments",
+     "opts": [
+      "Cruciate ligaments",
+      "Collateral ligaments",
+      "Patellar ligament",
+      "Meniscofemoral ligaments only",
+      "Oblique popliteal ligament"
+     ],
+     "explain": "The anterior and posterior cruciate ligaments attach inside the intercondylar fossa: the anterior cruciate to the lateral wall, the posterior cruciate to the medial wall.",
+     "pins": [
+      {
+       "x": 0.1302,
+       "y": 0.5678,
+       "c": "red"
+      }
+     ],
+     "about": "Intercondylar fossa"
+    }
+   ]
   }
  ]
 }
