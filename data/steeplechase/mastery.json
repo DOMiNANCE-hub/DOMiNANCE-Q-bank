@@ -10306,6 +10306,1074 @@
      "about": "Frontal orbital plate"
     }
    ]
+  },
+  {
+   "id": "MP-13",
+   "spec": "bone",
+   "system": "hn",
+   "set": "mset-1",
+   "order": 35,
+   "title": "Newborn skull",
+   "view": "Seen from the front and above. The face is at the bottom.",
+   "replaces": [
+    "GO-O02"
+   ],
+   "lead": "",
+   "name": "Newborn skull",
+   "image": {
+    "src": "img/sc/mast-w01-900.webp",
+    "w": 760,
+    "h": 900,
+    "src2x": "img/sc/mast-w01-1400.webp",
+    "w2x": 1183,
+    "alt": "A newborn skull seen from the front and above, with a diamond-shaped gap on top",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Cranium_-_baby,_fontanel.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Anterior fontanelle",
+     "opts": [
+      "Anterior fontanelle",
+      "Parietal bone",
+      "Frontal bone",
+      "Orbit",
+      "Posterior fontanelle"
+     ],
+     "explain": "The anterior fontanelle is the diamond-shaped soft spot where the two frontal and two parietal bones meet.",
+     "pins": [
+      {
+       "x": 0.46,
+       "y": 0.235,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "A baby’s anterior fontanelle is sunken. What does this most suggest?",
+     "answer": "Dehydration",
+     "opts": [
+      "Dehydration",
+      "Raised intracranial pressure",
+      "Hydrocephalus",
+      "Meningitis",
+      "Normal crying"
+     ],
+     "explain": "A sunken fontanelle suggests dehydration. A tense, bulging one (when the baby is calm and upright) suggests raised pressure inside the skull, as in meningitis or hydrocephalus.",
+     "pins": [
+      {
+       "x": 0.46,
+       "y": 0.235,
+       "c": "red"
+      }
+     ],
+     "about": "Anterior fontanelle"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Frontal bone",
+     "opts": [
+      "Frontal bone",
+      "Orbit",
+      "Anterior fontanelle",
+      "Parietal bone",
+      "Occipital bone"
+     ],
+     "explain": "The frontal bone forms the forehead. At birth it is in two halves joined by the metopic (frontal) suture.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.45,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which suture joins the two halves of the frontal bone at birth?",
+     "answer": "Metopic suture",
+     "opts": [
+      "Metopic suture",
+      "Coronal suture",
+      "Sagittal suture",
+      "Lambdoid suture",
+      "Squamous suture"
+     ],
+     "explain": "The metopic (frontal) suture joins the two halves of the newborn frontal bone. It usually fuses in the first two years.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.45,
+       "c": "red"
+      }
+     ],
+     "about": "Frontal bone"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Parietal bone | Orbit | Mandible",
+     "opts": [
+      "Parietal bone | Orbit | Mandible",
+      "Parietal bone | Mandible | Orbit",
+      "Orbit | Parietal bone | Mandible",
+      "Frontal bone | Mandible | Orbit",
+      "Orbit | Parietal bone | Frontal bone"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The parietal bones form the top and sides of the skull, behind the anterior fontanelle.. Green: The orbit is the bony socket for the eye. In a newborn the orbits are large compared with the face.. Yellow: The mandible is the lower jaw. At birth it is in two halves joined in the midline..",
+     "pins": [
+      {
+       "x": 0.63,
+       "y": 0.19,
+       "c": "red"
+      },
+      {
+       "x": 0.47,
+       "y": 0.66,
+       "c": "green"
+      },
+      {
+       "x": 0.38,
+       "y": 0.8,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MP-14",
+   "spec": "bone",
+   "system": "ul",
+   "set": "mset-1",
+   "order": 36,
+   "title": "Clavicle",
+   "view": "Two right clavicles. Top: seen from above; bottom: from below. The sternal end is on the left.",
+   "replaces": [
+    "GO-O12"
+   ],
+   "lead": "",
+   "name": "Clavicle",
+   "image": {
+    "src": "img/sc/mast-w13-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-w13-1400.webp",
+    "w2x": 1400,
+    "alt": "Two right clavicles: the top one seen from above, the bottom one from below",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Clavicula_-_dex.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Sternal end",
+     "opts": [
+      "Sternal end",
+      "Middle third",
+      "Conoid tubercle",
+      "Acromial end",
+      "Costal tuberosity"
+     ],
+     "explain": "The sternal (medial) end is the thick, rounded end that joins the manubrium.",
+     "pins": [
+      {
+       "x": 0.15,
+       "y": 0.4,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "What type of joint does it form with the manubrium?",
+     "answer": "Synovial saddle joint",
+     "opts": [
+      "Synovial saddle joint",
+      "Synovial plane joint",
+      "Primary cartilaginous joint",
+      "Fibrous syndesmosis",
+      "Synovial pivot joint"
+     ],
+     "explain": "The sternoclavicular joint is a synovial saddle joint with an articular disc inside. It is the only bony joint between the upper limb and the trunk.",
+     "pins": [
+      {
+       "x": 0.15,
+       "y": 0.4,
+       "c": "red"
+      }
+     ],
+     "about": "Sternal end"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Acromial end",
+     "opts": [
+      "Acromial end",
+      "Conoid tubercle",
+      "Middle third",
+      "Sternal end",
+      "Costal tuberosity"
+     ],
+     "explain": "The acromial (lateral) end is the flat end that joins the acromion of the scapula.",
+     "pins": [
+      {
+       "x": 0.84,
+       "y": 0.35,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Conoid tubercle",
+     "opts": [
+      "Conoid tubercle",
+      "Acromial end",
+      "Middle third",
+      "Sternal end",
+      "Costal tuberosity"
+     ],
+     "explain": "The conoid tubercle is a rough bump on the underside near the lateral end.",
+     "pins": [
+      {
+       "x": 0.7,
+       "y": 0.6,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which ligament attaches to it?",
+     "answer": "Coracoclavicular ligament",
+     "opts": [
+      "Coracoclavicular ligament",
+      "Costoclavicular ligament",
+      "Acromioclavicular ligament",
+      "Interclavicular ligament",
+      "Coracoacromial ligament"
+     ],
+     "explain": "The conoid part of the coracoclavicular ligament attaches to the conoid tubercle, and the trapezoid part to the trapezoid line beside it. This ligament holds the scapula (and arm) up from the clavicle.",
+     "pins": [
+      {
+       "x": 0.7,
+       "y": 0.6,
+       "c": "red"
+      }
+     ],
+     "about": "Conoid tubercle"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Middle third",
+     "opts": [
+      "Middle third",
+      "Sternal end",
+      "Conoid tubercle",
+      "Acromial end",
+      "Costal tuberosity"
+     ],
+     "explain": "The shaft is thinnest where its middle and lateral thirds meet.",
+     "pins": [
+      {
+       "x": 0.45,
+       "y": 0.37,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Why does the clavicle usually break at the junction of its middle and lateral thirds?",
+     "answer": "Its two curves meet there",
+     "opts": [
+      "Its two curves meet there",
+      "No muscles attach there",
+      "It has no blood supply there",
+      "The bone is hollow there",
+      "Ligaments pull it apart there"
+     ],
+     "explain": "The clavicle has a forward curve medially and a backward curve laterally. Where the curves meet is the weakest point, so a fall on the outstretched hand usually breaks it there.",
+     "pins": [
+      {
+       "x": 0.45,
+       "y": 0.37,
+       "c": "red"
+      }
+     ],
+     "about": "Middle third"
+    }
+   ]
+  },
+  {
+   "id": "MP-15",
+   "spec": "bone",
+   "system": "ul",
+   "set": "mset-1",
+   "order": 37,
+   "title": "Scapula",
+   "view": "The top of the bone seen from above.",
+   "replaces": [
+    "GO-O11"
+   ],
+   "lead": "",
+   "name": "Scapula: from above",
+   "image": {
+    "src": "img/sc/mast-w12-900.webp",
+    "w": 675,
+    "h": 900,
+    "src2x": "img/sc/mast-w12-1400.webp",
+    "w2x": 1050,
+    "alt": "The top of a scapula seen from above, with two hooked processes",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Scapula_-_coracoid,_acromion.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Coracoid process",
+     "opts": [
+      "Coracoid process",
+      "Suprascapular notch",
+      "Acromion",
+      "Spine of the scapula",
+      "Superior angle"
+     ],
+     "explain": "The coracoid process is the hook-like process that curves forward from the top of the scapula, below the clavicle.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.3,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which of these muscles is attached to it?",
+     "answer": "Pectoralis minor",
+     "opts": [
+      "Pectoralis minor",
+      "Pectoralis major",
+      "Deltoid",
+      "Trapezius",
+      "Supraspinatus"
+     ],
+     "explain": "Pectoralis minor inserts on the coracoid process; coracobrachialis and the short head of biceps arise from its tip.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.3,
+       "c": "red"
+      }
+     ],
+     "about": "Coracoid process"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Acromion",
+     "opts": [
+      "Acromion",
+      "Coracoid process",
+      "Suprascapular notch",
+      "Spine of the scapula",
+      "Superior angle"
+     ],
+     "explain": "The acromion is the flat process at the end of the spine, forming the point of the shoulder.",
+     "pins": [
+      {
+       "x": 0.22,
+       "y": 0.36,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Suprascapular notch",
+     "opts": [
+      "Suprascapular notch",
+      "Coracoid process",
+      "Acromion",
+      "Spinoglenoid notch",
+      "Glenoid cavity"
+     ],
+     "explain": "The suprascapular notch is the small notch in the upper border, just medial to the base of the coracoid process.",
+     "pins": [
+      {
+       "x": 0.73,
+       "y": 0.44,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which nerve passes through it, under the ligament that bridges it?",
+     "answer": "Suprascapular nerve",
+     "opts": [
+      "Suprascapular nerve",
+      "Axillary nerve",
+      "Dorsal scapular nerve",
+      "Long thoracic nerve",
+      "Subscapular nerve"
+     ],
+     "explain": "The suprascapular nerve passes through the notch below the superior transverse scapular ligament; the suprascapular artery passes above the ligament. The nerve supplies supraspinatus and infraspinatus.",
+     "pins": [
+      {
+       "x": 0.73,
+       "y": 0.44,
+       "c": "red"
+      }
+     ],
+     "about": "Suprascapular notch"
+    }
+   ]
+  },
+  {
+   "id": "MP-16",
+   "spec": "bone",
+   "system": "ul",
+   "set": "mset-1",
+   "order": 38,
+   "title": "Ulna",
+   "view": "Upper ends. Left: seen from the side; middle and right: from the front.",
+   "replaces": [
+    "GO-O16"
+   ],
+   "lead": "",
+   "name": "Ulna: upper end",
+   "image": {
+    "src": "img/sc/mast-w17-900.webp",
+    "w": 900,
+    "h": 810,
+    "src2x": "img/sc/mast-w17-1400.webp",
+    "w2x": 1400,
+    "alt": "Three ulnae: the left one seen from the side, the other two from the front",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Ulna_-_olecranon_(anterior,_lateral).jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Olecranon",
+     "opts": [
+      "Olecranon",
+      "Trochlear notch",
+      "Coronoid process",
+      "Ulnar tuberosity",
+      "Radial notch"
+     ],
+     "explain": "The olecranon is the beak-like top of the ulna that forms the point of the elbow.",
+     "pins": [
+      {
+       "x": 0.255,
+       "y": 0.165,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which muscle inserts on this point of the elbow?",
+     "answer": "Triceps brachii",
+     "opts": [
+      "Triceps brachii",
+      "Biceps brachii",
+      "Brachialis",
+      "Anconeus only",
+      "Brachioradialis"
+     ],
+     "explain": "Triceps brachii inserts on the olecranon and straightens (extends) the elbow.",
+     "pins": [
+      {
+       "x": 0.255,
+       "y": 0.165,
+       "c": "red"
+      }
+     ],
+     "about": "Olecranon"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Trochlear notch",
+     "opts": [
+      "Trochlear notch",
+      "Olecranon",
+      "Coronoid process",
+      "Ulnar tuberosity",
+      "Radial notch"
+     ],
+     "explain": "The trochlear notch is the deep C-shaped hollow between the olecranon and the coronoid process.",
+     "pins": [
+      {
+       "x": 0.27,
+       "y": 0.26,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which part of the humerus fits into it?",
+     "answer": "Trochlea",
+     "opts": [
+      "Trochlea",
+      "Capitulum",
+      "Medial epicondyle",
+      "Olecranon fossa",
+      "Head of the humerus"
+     ],
+     "explain": "The trochlear notch grips the trochlea of the humerus to form the hinge of the elbow joint.",
+     "pins": [
+      {
+       "x": 0.27,
+       "y": 0.26,
+       "c": "red"
+      }
+     ],
+     "about": "Trochlear notch"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Coronoid process",
+     "opts": [
+      "Coronoid process",
+      "Trochlear notch",
+      "Olecranon",
+      "Ulnar tuberosity",
+      "Radial notch"
+     ],
+     "explain": "The coronoid process is the projecting lip at the front of the trochlear notch.",
+     "pins": [
+      {
+       "x": 0.155,
+       "y": 0.335,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which muscle inserts on it and the tuberosity just below?",
+     "answer": "Brachialis",
+     "opts": [
+      "Brachialis",
+      "Biceps brachii",
+      "Triceps brachii",
+      "Pronator quadratus",
+      "Supinator"
+     ],
+     "explain": "Brachialis inserts on the coronoid process and ulnar tuberosity. It is the main flexor of the elbow. Biceps inserts on the radius instead.",
+     "pins": [
+      {
+       "x": 0.155,
+       "y": 0.335,
+       "c": "red"
+      }
+     ],
+     "about": "Coronoid process"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Ulnar tuberosity",
+     "opts": [
+      "Ulnar tuberosity",
+      "Trochlear notch",
+      "Coronoid process",
+      "Olecranon",
+      "Radial tuberosity"
+     ],
+     "explain": "The ulnar tuberosity is the rough area on the front of the ulna, just below the coronoid process.",
+     "pins": [
+      {
+       "x": 0.535,
+       "y": 0.47,
+       "c": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MP-17",
+   "spec": "bone",
+   "system": "ll",
+   "set": "mset-1",
+   "order": 39,
+   "title": "Fibula",
+   "view": "Top: seen from the front; bottom: from behind. The knee end is on the left.",
+   "replaces": [
+    "GO-O22"
+   ],
+   "lead": "",
+   "name": "Fibula",
+   "image": {
+    "src": "img/sc/mast-w23-900.webp",
+    "w": 900,
+    "h": 390,
+    "src2x": "img/sc/mast-w23-1400.webp",
+    "w2x": 1400,
+    "alt": "Two fibulae lying side to side, the upper one seen from the front and the lower one from behind",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Fibula_(anterior,_posterior).jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Head of the fibula",
+     "opts": [
+      "Head of the fibula",
+      "Neck of the fibula",
+      "Lateral malleolus",
+      "Medial malleolus",
+      "Tibial tuberosity"
+     ],
+     "explain": "The head is the knob at the upper end of the fibula, below the knee.",
+     "pins": [
+      {
+       "x": 0.09,
+       "y": 0.67,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which thigh muscle inserts on this knob?",
+     "answer": "Biceps femoris",
+     "opts": [
+      "Biceps femoris",
+      "Semitendinosus",
+      "Semimembranosus",
+      "Sartorius",
+      "Gracilis"
+     ],
+     "explain": "The tendon of biceps femoris (a hamstring) inserts on the head of the fibula, together with the lateral collateral ligament of the knee.",
+     "pins": [
+      {
+       "x": 0.09,
+       "y": 0.67,
+       "c": "red"
+      }
+     ],
+     "about": "Head of the fibula"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Neck of the fibula",
+     "opts": [
+      "Neck of the fibula",
+      "Head of the fibula",
+      "Lateral malleolus",
+      "Interosseous border",
+      "Malleolar fossa"
+     ],
+     "explain": "The neck is the narrow part just below the head.",
+     "pins": [
+      {
+       "x": 0.17,
+       "y": 0.68,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "A tight plaster cast presses on the nerve here. What will the patient have?",
+     "answer": "Foot drop",
+     "opts": [
+      "Foot drop",
+      "Claw toes",
+      "Flat foot",
+      "Loss of ankle jerk",
+      "Weak calf only"
+     ],
+     "explain": "The common fibular (peroneal) nerve winds round the neck of the fibula, just under the skin. Pressure here paralyses the muscles that lift the foot, so the foot drops and the toes drag.",
+     "pins": [
+      {
+       "x": 0.17,
+       "y": 0.68,
+       "c": "red"
+      }
+     ],
+     "about": "Neck of the fibula"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Lateral malleolus",
+     "opts": [
+      "Lateral malleolus",
+      "Neck of the fibula",
+      "Head of the fibula",
+      "Medial malleolus",
+      "Calcaneal tuberosity"
+     ],
+     "explain": "The lateral malleolus is the flat lower end of the fibula, forming the bump on the outside of the ankle.",
+     "pins": [
+      {
+       "x": 0.9,
+       "y": 0.67,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "An inversion sprain of the ankle most often tears which ligament attached to it?",
+     "answer": "Anterior talofibular",
+     "opts": [
+      "Anterior talofibular",
+      "Deltoid ligament",
+      "Calcaneofibular",
+      "Posterior talofibular",
+      "Spring ligament"
+     ],
+     "explain": "Turning the foot inwards (inversion) most often tears the anterior talofibular ligament, part of the lateral ligament of the ankle. The deltoid ligament is on the medial side.",
+     "pins": [
+      {
+       "x": 0.9,
+       "y": 0.67,
+       "c": "red"
+      }
+     ],
+     "about": "Lateral malleolus"
+    }
+   ]
+  },
+  {
+   "id": "MP-18",
+   "spec": "bone",
+   "system": "ll",
+   "set": "mset-1",
+   "order": 40,
+   "title": "Patella",
+   "view": "Three patellae seen from behind. The upper border is at the top.",
+   "replaces": [
+    "GO-O19"
+   ],
+   "lead": "",
+   "name": "Patella: back view",
+   "image": {
+    "src": "img/sc/mast-w20-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-w20-1400.webp",
+    "w2x": 1400,
+    "alt": "Three patellae seen from behind, showing their back surfaces",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Patella_-_facies_posterior_patellae.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Articular surface",
+     "opts": [
+      "Articular surface",
+      "Base",
+      "Apex",
+      "Anterior surface",
+      "Tibial tuberosity"
+     ],
+     "explain": "The smooth back of the patella is covered with cartilage and glides on the patellar surface of the femur.",
+     "pins": [
+      {
+       "x": 0.25,
+       "y": 0.45,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Its lateral facet is larger and deeper. What does this help prevent?",
+     "answer": "Lateral dislocation of the patella",
+     "opts": [
+      "Lateral dislocation of the patella",
+      "Medial dislocation of the patella",
+      "Hyperextension of the knee",
+      "Tearing of the cruciate ligaments",
+      "Fracture of the patella"
+     ],
+     "explain": "The quadriceps pulls the patella slightly outwards. The large lateral facet, the raised lateral lip of the femur and vastus medialis all help stop it slipping laterally.",
+     "pins": [
+      {
+       "x": 0.25,
+       "y": 0.45,
+       "c": "red"
+      }
+     ],
+     "about": "Articular surface"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Apex",
+     "opts": [
+      "Apex",
+      "Base",
+      "Articular surface",
+      "Anterior surface",
+      "Lateral facet"
+     ],
+     "explain": "The apex is the pointed lower end of the patella.",
+     "pins": [
+      {
+       "x": 0.49,
+       "y": 0.615,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "What is attached to the apex?",
+     "answer": "Patellar ligament",
+     "opts": [
+      "Patellar ligament",
+      "Quadriceps tendon",
+      "Iliotibial tract",
+      "Medial collateral ligament",
+      "Sartorius tendon"
+     ],
+     "explain": "The patellar ligament runs from the apex to the tibial tuberosity. Tapping it gives the knee jerk (L3, L4).",
+     "pins": [
+      {
+       "x": 0.49,
+       "y": 0.615,
+       "c": "red"
+      }
+     ],
+     "about": "Apex"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Base",
+     "opts": [
+      "Base",
+      "Apex",
+      "Articular surface",
+      "Anterior surface",
+      "Medial facet"
+     ],
+     "explain": "The base is the broad upper border of the patella.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.37,
+       "c": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MP-19",
+   "spec": "bone",
+   "system": "ll",
+   "set": "mset-1",
+   "order": 41,
+   "title": "Tibia",
+   "view": "Lower end seen from the front.",
+   "replaces": [
+    "GO-O21"
+   ],
+   "lead": "",
+   "name": "Tibia: lower end",
+   "image": {
+    "src": "img/sc/mast-w22-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-w22-1400.webp",
+    "w2x": 1400,
+    "alt": "The lower end of a tibia, with a projection on one side",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Tibia_-_malleolus_medialis.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Medial malleolus",
+     "opts": [
+      "Medial malleolus",
+      "Inferior articular surface",
+      "Lateral malleolus",
+      "Fibular notch",
+      "Tibial tuberosity"
+     ],
+     "explain": "The medial malleolus is the projection on the inner side of the lower end, the bump on the inside of the ankle.",
+     "pins": [
+      {
+       "x": 0.31,
+       "y": 0.76,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which ligament is attached to it?",
+     "answer": "Deltoid ligament",
+     "opts": [
+      "Deltoid ligament",
+      "Anterior talofibular",
+      "Calcaneofibular",
+      "Spring ligament",
+      "Plantar fascia"
+     ],
+     "explain": "The strong deltoid (medial) ligament of the ankle fans out from the medial malleolus to the navicular, talus and calcaneus.",
+     "pins": [
+      {
+       "x": 0.31,
+       "y": 0.76,
+       "c": "red"
+      }
+     ],
+     "about": "Medial malleolus"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Inferior articular surface",
+     "opts": [
+      "Inferior articular surface",
+      "Medial malleolus",
+      "Fibular notch of the tibia",
+      "Tibial plateau",
+      "Groove for tibialis posterior"
+     ],
+     "explain": "The smooth lower surface of the tibia that sits on the talus.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.68,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which bone does it rest on at the ankle joint?",
+     "answer": "Talus",
+     "opts": [
+      "Talus",
+      "Calcaneus",
+      "Navicular",
+      "Cuboid",
+      "Fibula"
+     ],
+     "explain": "The lower end of the tibia rests on the trochlea of the talus. With the two malleoli it forms the mortise of the ankle joint.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.68,
+       "c": "red"
+      }
+     ],
+     "about": "Inferior articular surface"
+    }
+   ]
   }
  ]
 }
