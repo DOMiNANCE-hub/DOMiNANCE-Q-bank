@@ -1,5 +1,5 @@
 {
- "note": "DOMiNANCE Originals for the gross steeplechase, on openly licensed real-bone photos by MAKY.OREL (Wikimedia Commons). Set 2 has areas painted by us. Built by editor/sc-gross-orig.py.",
+ "note": "DOMiNANCE Originals for the gross steeplechase, on openly licensed real-bone photos by MAKY.OREL (Wikimedia Commons). Some stations have areas outlined by the app (station marks). Built by editor/sc-gross-orig.py.",
  "systems": [
   {
    "id": "ul",
@@ -39,7 +39,7 @@
   },
   {
    "id": "oset-2",
-   "title": "Originals Set 2: painted areas"
+   "title": "Originals Set 2: marked areas"
   },
   {
    "id": "oset-3",
@@ -49,6 +49,7 @@
  "stations": [
   {
    "id": "GO-O01",
+   "spec": "bone",
    "system": "hn",
    "set": "oset-1",
    "order": 0,
@@ -70,6 +71,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -112,11 +114,11 @@
      "marks": 1
     }
    ],
-   "name": "Pterion",
-   "spec": "bone"
+   "name": "Pterion"
   },
   {
    "id": "GO-O02",
+   "spec": "bone",
    "system": "hn",
    "set": "oset-1",
    "order": 1,
@@ -138,6 +140,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -187,11 +190,11 @@
      "explain": "Feel the fontanelle with the baby upright and calm. Tense and bulging: raised pressure. Sunken: dehydration. Early closure can mean craniosynostosis or a small brain."
     }
    ],
-   "name": "Newborn skull: anterior fontanelle",
-   "spec": "bone"
+   "name": "Newborn skull: anterior fontanelle"
   },
   {
    "id": "GO-O03",
+   "spec": "bone",
    "system": "hn",
    "set": "oset-1",
    "order": 2,
@@ -213,6 +216,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -255,11 +259,11 @@
      "marks": 1
     }
    ],
-   "name": "Internal cranial base",
-   "spec": "bone"
+   "name": "Internal cranial base"
   },
   {
    "id": "GO-O04",
+   "spec": "bone",
    "system": "hn",
    "set": "oset-1",
    "order": 3,
@@ -281,6 +285,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -328,11 +333,11 @@
      "explain": "A tear of the dura with the fracture lets CSF leak into the nose, which opens a path for infection to reach the meninges. The fluid tests positive for glucose (and beta-2 transferrin), unlike nasal mucus."
     }
    ],
-   "name": "Cribriform plate of the ethmoid",
-   "spec": "bone"
+   "name": "Cribriform plate of the ethmoid"
   },
   {
    "id": "GO-O05",
+   "spec": "bone",
    "system": "hn",
    "set": "oset-1",
    "order": 4,
@@ -354,6 +359,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -392,11 +398,11 @@
      "explain": "The coronoid process (front, flat) gives insertion to temporalis. The condylar process (back) has a head that joins the temporal bone at the temporomandibular joint, and lateral pterygoid inserts on its neck. Masseter inserts on the outer surface of the ramus and angle."
     }
    ],
-   "name": "Mandible: mental foramen",
-   "spec": "bone"
+   "name": "Mandible: mental foramen"
   },
   {
    "id": "GO-O06",
+   "spec": "bone",
    "system": "back",
    "set": "oset-1",
    "order": 5,
@@ -418,6 +424,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -464,11 +471,11 @@
      "marks": 1
     }
    ],
-   "name": "Atlas (C1)",
-   "spec": "bone"
+   "name": "Atlas (C1)"
   },
   {
    "id": "GO-O07",
+   "spec": "bone",
    "system": "back",
    "set": "oset-1",
    "order": 6,
@@ -490,6 +497,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -533,11 +541,11 @@
      "marks": 1
     }
    ],
-   "name": "Cervical vertebra",
-   "spec": "bone"
+   "name": "Cervical vertebra"
   },
   {
    "id": "GO-O08",
+   "spec": "bone",
    "system": "back",
    "set": "oset-1",
    "order": 7,
@@ -559,6 +567,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -605,11 +614,11 @@
      "marks": 1
     }
    ],
-   "name": "Thoracic vertebra",
-   "spec": "bone"
+   "name": "Thoracic vertebra"
   },
   {
    "id": "GO-O09",
+   "spec": "bone",
    "system": "abdpel",
    "set": "oset-1",
    "order": 8,
@@ -631,6 +640,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -676,11 +686,11 @@
      "marks": 1
     }
    ],
-   "name": "Sacrum",
-   "spec": "bone"
+   "name": "Sacrum"
   },
   {
    "id": "GO-O10",
+   "spec": "bone",
    "system": "ul",
    "set": "oset-1",
    "order": 9,
@@ -702,6 +712,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -740,11 +751,11 @@
      "marks": 1
     }
    ],
-   "name": "Scapula: posterior surface",
-   "spec": "bone"
+   "name": "Scapula: posterior surface"
   },
   {
    "id": "GO-O11",
+   "spec": "bone",
    "system": "ul",
    "set": "oset-1",
    "order": 10,
@@ -753,23 +764,82 @@
    "image": {
     "key": "grossorig/p12",
     "alt": "Close-up of the upper end of a shoulder bone with two processes",
-    "src": "img/sc/gorig-p12-900.webp",
+    "src": "img/sc/gorig-p12m-900.webp",
     "w": 675,
     "h": 900,
-    "src2x": "img/sc/gorig-p12-1400.webp",
+    "src2x": "img/sc/gorig-p12m-1400.webp",
     "w2x": 1050,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Scapula_-_coracoid,_acromion.jpg",
-     "note": "resized; area painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.36,
+       0.3
+      ],
+      [
+       0.41,
+       0.27
+      ],
+      [
+       0.52,
+       0.26
+      ],
+      [
+       0.62,
+       0.28
+      ],
+      [
+       0.69,
+       0.32
+      ],
+      [
+       0.72,
+       0.38
+      ],
+      [
+       0.71,
+       0.45
+      ],
+      [
+       0.66,
+       0.45
+      ],
+      [
+       0.65,
+       0.38
+      ],
+      [
+       0.6,
+       0.34
+      ],
+      [
+       0.52,
+       0.34
+      ],
+      [
+       0.45,
+       0.34
+      ],
+      [
+       0.38,
+       0.34
+      ]
+     ]
+    }
+   ],
    "questions": [
     {
      "k": "a",
-     "text": "Identify the area painted red",
+     "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Coracoid process",
      "accept": [
@@ -808,11 +878,11 @@
      "marks": 1
     }
    ],
-   "name": "Scapula: coracoid process",
-   "spec": "bone"
+   "name": "Scapula: coracoid process"
   },
   {
    "id": "GO-O12",
+   "spec": "bone",
    "system": "ul",
    "set": "oset-1",
    "order": 11,
@@ -834,6 +904,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -877,11 +948,11 @@
      "explain": "So the shoulder sags down and forward, and the patient supports the arm with the other hand."
     }
    ],
-   "name": "Clavicle",
-   "spec": "bone"
+   "name": "Clavicle"
   },
   {
    "id": "GO-O13",
+   "spec": "bone",
    "system": "ul",
    "set": "oset-1",
    "order": 12,
@@ -903,6 +974,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -941,11 +1013,11 @@
      "marks": 1
     }
    ],
-   "name": "Humerus: radial groove",
-   "spec": "bone"
+   "name": "Humerus: radial groove"
   },
   {
    "id": "GO-O14",
+   "spec": "bone",
    "system": "ul",
    "set": "oset-1",
    "order": 13,
@@ -954,23 +1026,34 @@
    "image": {
     "key": "grossorig/p15",
     "alt": "Lower end of an arm bone seen from behind",
-    "src": "img/sc/gorig-p15-900.webp",
+    "src": "img/sc/gorig-p15m-900.webp",
     "w": 900,
     "h": 675,
-    "src2x": "img/sc/gorig-p15-1400.webp",
+    "src2x": "img/sc/gorig-p15m-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Humerus_-_olecranon_fossa_(posterior).jpg",
-     "note": "resized; area painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "ell",
+     "p": [
+      0.51,
+      0.48,
+      0.07,
+      0.085
+     ]
+    }
+   ],
    "questions": [
     {
      "k": "a",
-     "text": "Identify the area painted red",
+     "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Olecranon fossa",
      "accept": [
@@ -1007,11 +1090,11 @@
      "explain": "Catch (ulnar paradox): clawing is milder when the nerve is cut at the elbow than at the wrist, because the medial half of flexor digitorum profundus is also paralysed, so the fingers do not curl as much."
     }
    ],
-   "name": "Humerus: lower end, posterior",
-   "spec": "bone"
+   "name": "Humerus: lower end, posterior"
   },
   {
    "id": "GO-O15",
+   "spec": "bone",
    "system": "ul",
    "set": "oset-1",
    "order": 14,
@@ -1033,6 +1116,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -1073,11 +1157,11 @@
      "marks": 1
     }
    ],
-   "name": "Radius: lower end",
-   "spec": "bone"
+   "name": "Radius: lower end"
   },
   {
    "id": "GO-O16",
+   "spec": "bone",
    "system": "ul",
    "set": "oset-1",
    "order": 15,
@@ -1086,19 +1170,58 @@
    "image": {
     "key": "grossorig/p17",
     "alt": "Upper ends of three forearm bones",
-    "src": "img/sc/gorig-p17-900.webp",
+    "src": "img/sc/gorig-p17m-900.webp",
     "w": 900,
     "h": 810,
-    "src2x": "img/sc/gorig-p17-1400.webp",
+    "src2x": "img/sc/gorig-p17m-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Ulna_-_olecranon_(anterior,_lateral).jpg",
-     "note": "resized; area painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.21,
+       0.19
+      ],
+      [
+       0.27,
+       0.18
+      ],
+      [
+       0.31,
+       0.22
+      ],
+      [
+       0.31,
+       0.3
+      ],
+      [
+       0.27,
+       0.35
+      ],
+      [
+       0.21,
+       0.34
+      ],
+      [
+       0.23,
+       0.29
+      ],
+      [
+       0.24,
+       0.24
+      ]
+     ]
+    }
+   ],
    "questions": [
     {
      "k": "a",
@@ -1114,7 +1237,7 @@
     },
     {
      "k": "b",
-     "text": "Identify the area painted red on the left bone",
+     "text": "Identify the area outlined in red on the left bone",
      "type": "short",
      "answer": "Trochlear notch",
      "accept": [
@@ -1137,11 +1260,11 @@
      "marks": 1
     }
    ],
-   "name": "Ulna: upper end",
-   "spec": "bone"
+   "name": "Ulna: upper end"
   },
   {
    "id": "GO-O17",
+   "spec": "bone",
    "system": "ll",
    "set": "oset-1",
    "order": 16,
@@ -1150,23 +1273,66 @@
    "image": {
     "key": "grossorig/p18",
     "alt": "Upper end of a thigh bone seen from the front",
-    "src": "img/sc/gorig-p18-900.webp",
+    "src": "img/sc/gorig-p18m-900.webp",
     "w": 775,
     "h": 900,
-    "src2x": "img/sc/gorig-p18-1400.webp",
+    "src2x": "img/sc/gorig-p18m-1400.webp",
     "w2x": 1205,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Femur_-_caput_femoris_(anterior).jpg",
-     "note": "resized; specimen label removed; area painted"
+     "note": "resized; specimen label removed; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.6,
+       0.23
+      ],
+      [
+       0.68,
+       0.19
+      ],
+      [
+       0.74,
+       0.19
+      ],
+      [
+       0.79,
+       0.24
+      ],
+      [
+       0.82,
+       0.31
+      ],
+      [
+       0.82,
+       0.39
+      ],
+      [
+       0.73,
+       0.39
+      ],
+      [
+       0.64,
+       0.35
+      ],
+      [
+       0.6,
+       0.29
+      ]
+     ]
+    }
+   ],
    "questions": [
     {
      "k": "a",
-     "text": "Identify the area painted red",
+     "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Greater trochanter",
      "accept": [
@@ -1220,11 +1386,11 @@
      "explain": "The shortening and lateral rotation come from the pull of the muscles across the hip, mainly iliopsoas and the gluteal muscles, on the shaft once it is free of the head."
     }
    ],
-   "name": "Femur: head and neck",
-   "spec": "bone"
+   "name": "Femur: head and neck"
   },
   {
    "id": "GO-O18",
+   "spec": "bone",
    "system": "ll",
    "set": "oset-1",
    "order": 17,
@@ -1246,6 +1412,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -1287,11 +1454,11 @@
      "marks": 1
     }
    ],
-   "name": "Femur: linea aspera",
-   "spec": "bone"
+   "name": "Femur: linea aspera"
   },
   {
    "id": "GO-O19",
+   "spec": "bone",
    "system": "ll",
    "set": "oset-1",
    "order": 18,
@@ -1313,6 +1480,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -1355,11 +1523,11 @@
      "marks": 1
     }
    ],
-   "name": "Patella",
-   "spec": "bone"
+   "name": "Patella"
   },
   {
    "id": "GO-O20",
+   "spec": "bone",
    "system": "ll",
    "set": "oset-1",
    "order": 19,
@@ -1368,19 +1536,58 @@
    "image": {
     "key": "grossorig/p21",
     "alt": "Upper end of a leg bone seen from above",
-    "src": "img/sc/gorig-p21-900.webp",
+    "src": "img/sc/gorig-p21m-900.webp",
     "w": 900,
     "h": 707,
-    "src2x": "img/sc/gorig-p21-1400.webp",
+    "src2x": "img/sc/gorig-p21m-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Tibia_-_facies_articularis_superior.jpg",
-     "note": "resized; area painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.43,
+       0.3
+      ],
+      [
+       0.5,
+       0.27
+      ],
+      [
+       0.56,
+       0.33
+      ],
+      [
+       0.55,
+       0.45
+      ],
+      [
+       0.58,
+       0.56
+      ],
+      [
+       0.53,
+       0.62
+      ],
+      [
+       0.47,
+       0.55
+      ],
+      [
+       0.44,
+       0.43
+      ]
+     ]
+    }
+   ],
    "questions": [
     {
      "k": "a",
@@ -1399,7 +1606,7 @@
     },
     {
      "k": "b",
-     "text": "Identify the area painted red",
+     "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Intercondylar eminence",
      "accept": [
@@ -1424,11 +1631,11 @@
      "marks": 1
     }
    ],
-   "name": "Tibia: upper articular surface",
-   "spec": "bone"
+   "name": "Tibia: upper articular surface"
   },
   {
    "id": "GO-O21",
+   "spec": "bone",
    "system": "ll",
    "set": "oset-1",
    "order": 20,
@@ -1450,6 +1657,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -1494,11 +1702,11 @@
      "explain": "Remember 'Tom, Dick And Very Nervous Harry'. They pass under the flexor retinaculum (the tarsal tunnel). Feel the posterior tibial pulse midway between the malleolus and the heel."
     }
    ],
-   "name": "Tibia: medial malleolus",
-   "spec": "bone"
+   "name": "Tibia: medial malleolus"
   },
   {
    "id": "GO-O22",
+   "spec": "bone",
    "system": "ll",
    "set": "oset-1",
    "order": 21,
@@ -1520,6 +1728,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -1563,11 +1772,11 @@
      "marks": 1
     }
    ],
-   "name": "Fibula",
-   "spec": "bone"
+   "name": "Fibula"
   },
   {
    "id": "GO-O23",
+   "spec": "bone",
    "system": "ll",
    "set": "oset-1",
    "order": 22,
@@ -1589,6 +1798,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -1632,11 +1842,11 @@
      "marks": 1
     }
    ],
-   "name": "Calcaneus",
-   "spec": "bone"
+   "name": "Calcaneus"
   },
   {
    "id": "GO-O24",
+   "spec": "bone",
    "system": "ll",
    "set": "oset-1",
    "order": 23,
@@ -1658,6 +1868,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -1698,11 +1909,11 @@
      "marks": 1
     }
    ],
-   "name": "Skeleton of the foot",
-   "spec": "bone"
+   "name": "Skeleton of the foot"
   },
   {
    "id": "GO-H01",
+   "spec": "bone",
    "system": "hn",
    "set": "oset-2",
    "order": 24,
@@ -1710,24 +1921,97 @@
    "lead": "",
    "image": {
     "key": "grossorig/p04",
-    "alt": "Mandible seen from the side, with areas painted red and blue",
-    "src": "img/sc/gorig-p04-900.webp",
+    "alt": "Mandible seen from the side, with areas outlined in red and blue",
+    "src": "img/sc/gorig-p04m-900.webp",
     "w": 900,
     "h": 675,
-    "src2x": "img/sc/gorig-p04-1400.webp",
+    "src2x": "img/sc/gorig-p04m-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Cranium_-_mandibula_(lateral_view).jpg",
-     "note": "resized; area painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.19,
+       0.35
+      ],
+      [
+       0.22,
+       0.33
+      ],
+      [
+       0.26,
+       0.33
+      ],
+      [
+       0.28,
+       0.36
+      ],
+      [
+       0.28,
+       0.4
+      ],
+      [
+       0.25,
+       0.42
+      ],
+      [
+       0.21,
+       0.41
+      ],
+      [
+       0.19,
+       0.39
+      ]
+     ]
+    },
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.323,
+       0.348
+      ],
+      [
+       0.333,
+       0.333
+      ],
+      [
+       0.343,
+       0.342
+      ],
+      [
+       0.349,
+       0.4
+      ],
+      [
+       0.353,
+       0.44
+      ],
+      [
+       0.33,
+       0.445
+      ],
+      [
+       0.326,
+       0.4
+      ]
+     ],
+     "c": "blue"
+    }
+   ],
    "questions": [
     {
      "k": "a",
-     "text": "Identify the area painted red",
+     "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Condylar process (head of the mandible)",
      "accept": [
@@ -1767,7 +2051,7 @@
     },
     {
      "k": "c2",
-     "text": "Identify the area painted blue, and the muscle that inserts on it",
+     "text": "Identify the area outlined in blue, and the muscle that inserts on it",
      "type": "short",
      "answer": "Coronoid process: temporalis",
      "accept": [
@@ -1796,11 +2080,11 @@
      "marks": 1
     }
    ],
-   "name": "Mandible: condylar and coronoid processes",
-   "spec": "bone"
+   "name": "Mandible: condylar and coronoid processes"
   },
   {
    "id": "GO-H02",
+   "spec": "bone",
    "system": "back",
    "set": "oset-2",
    "order": 25,
@@ -1808,20 +2092,51 @@
    "lead": "",
    "image": {
     "key": "grossorig/n04",
-    "alt": "A vertebra seen from the side, with an upward peg painted red",
-    "src": "img/sc/gorig-n04-900.webp",
+    "alt": "A vertebra seen from the side, with an upward peg outlined in red",
+    "src": "img/sc/gorig-n04m-900.webp",
     "w": 675,
     "h": 900,
-    "src2x": "img/sc/gorig-n04-1400.webp",
+    "src2x": "img/sc/gorig-n04m-1400.webp",
     "w2x": 1050,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Vertebra_-_axis_(lateral_view).jpg",
-     "note": "resized; area painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.36,
+       0.36
+      ],
+      [
+       0.4,
+       0.34
+      ],
+      [
+       0.44,
+       0.35
+      ],
+      [
+       0.45,
+       0.4
+      ],
+      [
+       0.44,
+       0.45
+      ],
+      [
+       0.37,
+       0.45
+      ]
+     ]
+    }
+   ],
    "questions": [
     {
      "k": "a",
@@ -1839,7 +2154,7 @@
     },
     {
      "k": "b",
-     "text": "Identify the area painted red",
+     "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Dens (odontoid process)",
      "accept": [
@@ -1883,11 +2198,11 @@
      "marks": 1
     }
    ],
-   "name": "Axis: dens",
-   "spec": "bone"
+   "name": "Axis: dens"
   },
   {
    "id": "GO-H03",
+   "spec": "bone",
    "system": "abdpel",
    "set": "oset-2",
    "order": 26,
@@ -1895,24 +2210,45 @@
    "lead": "",
    "image": {
     "key": "grossorig/n05",
-    "alt": "A hip bone seen from the side, with areas painted red and blue",
-    "src": "img/sc/gorig-n05-900.webp",
+    "alt": "A hip bone seen from the side, with areas outlined in red and blue",
+    "src": "img/sc/gorig-n05m-900.webp",
     "w": 900,
     "h": 675,
-    "src2x": "img/sc/gorig-n05-1400.webp",
+    "src2x": "img/sc/gorig-n05m-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Pelvis_-_os_coxae_(lateral_view)_2.jpg",
-     "note": "resized; area painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "ell",
+     "p": [
+      0.555,
+      0.53,
+      0.095,
+      0.12
+     ]
+    },
+    {
+     "t": "ell",
+     "p": [
+      0.715,
+      0.48,
+      0.05,
+      0.12
+     ],
+     "c": "blue"
+    }
+   ],
    "questions": [
     {
      "k": "a",
-     "text": "Identify the area painted red",
+     "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Acetabulum",
      "accept": [
@@ -1923,7 +2259,7 @@
     },
     {
      "k": "b",
-     "text": "Identify the opening painted blue",
+     "text": "Identify the opening outlined in blue",
      "type": "short",
      "answer": "Obturator foramen",
      "accept": [
@@ -1959,11 +2295,11 @@
      "marks": 1
     }
    ],
-   "name": "Hip bone: acetabulum and obturator foramen",
-   "spec": "bone"
+   "name": "Hip bone: acetabulum and obturator foramen"
   },
   {
    "id": "GO-H04",
+   "spec": "bone",
    "system": "ul",
    "set": "oset-2",
    "order": 27,
@@ -1971,20 +2307,31 @@
    "lead": "",
    "image": {
     "key": "grossorig/n09",
-    "alt": "Upper ends of two forearm bones, one end painted red",
-    "src": "img/sc/gorig-n09-900.webp",
+    "alt": "Upper ends of two forearm bones, one end outlined in red",
+    "src": "img/sc/gorig-n09m-900.webp",
     "w": 900,
     "h": 696,
-    "src2x": "img/sc/gorig-n09-1400.webp",
+    "src2x": "img/sc/gorig-n09m-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Radius_-_proximal_end.jpg",
-     "note": "resized; area painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "ell",
+     "p": [
+      0.635,
+      0.635,
+      0.13,
+      0.155
+     ]
+    }
+   ],
    "questions": [
     {
      "k": "a",
@@ -2000,7 +2347,7 @@
     },
     {
      "k": "b",
-     "text": "Identify the area painted red",
+     "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Head of the radius",
      "accept": [
@@ -2042,11 +2389,11 @@
      "marks": 1
     }
    ],
-   "name": "Radius: head",
-   "spec": "bone"
+   "name": "Radius: head"
   },
   {
    "id": "GO-H05",
+   "spec": "bone",
    "system": "ll",
    "set": "oset-2",
    "order": 28,
@@ -2054,24 +2401,55 @@
    "lead": "",
    "image": {
     "key": "grossorig/n14",
-    "alt": "Lower end of a thigh bone seen from behind, with an area painted red",
-    "src": "img/sc/gorig-n14-900.webp",
+    "alt": "Lower end of a thigh bone seen from behind, with an area outlined in red",
+    "src": "img/sc/gorig-n14m-900.webp",
     "w": 900,
     "h": 675,
-    "src2x": "img/sc/gorig-n14-1400.webp",
+    "src2x": "img/sc/gorig-n14m-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Femur_-_epicondylus_lateralis_et_medialis_(posterior_view).jpg",
-     "note": "resized; area painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.4,
+       0.38
+      ],
+      [
+       0.46,
+       0.33
+      ],
+      [
+       0.5,
+       0.38
+      ],
+      [
+       0.49,
+       0.48
+      ],
+      [
+       0.44,
+       0.53
+      ],
+      [
+       0.4,
+       0.49
+      ]
+     ]
+    }
+   ],
    "questions": [
     {
      "k": "a",
-     "text": "Identify the area painted red",
+     "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Intercondylar fossa (notch)",
      "accept": [
@@ -2107,11 +2485,11 @@
      "marks": 1
     }
    ],
-   "name": "Femur: intercondylar fossa",
-   "spec": "bone"
+   "name": "Femur: intercondylar fossa"
   },
   {
    "id": "GO-H06",
+   "spec": "bone",
    "system": "abdpel",
    "set": "oset-2",
    "order": 29,
@@ -2119,24 +2497,65 @@
    "lead": "",
    "image": {
     "key": "grossorig/n15",
-    "alt": "An articulated pelvis seen from the front, with areas painted red and blue",
-    "src": "img/sc/gorig-n15-900.webp",
+    "alt": "An articulated pelvis seen from the front, with areas outlined in red and blue",
+    "src": "img/sc/gorig-n15m-900.webp",
     "w": 900,
     "h": 675,
-    "src2x": "img/sc/gorig-n15-1400.webp",
+    "src2x": "img/sc/gorig-n15m-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Pelvis_-_os_coxae,_os_sacrum_(frontal_view).jpg",
-     "note": "resized; area painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.475,
+       0.49
+      ],
+      [
+       0.525,
+       0.48
+      ],
+      [
+       0.54,
+       0.6
+      ],
+      [
+       0.525,
+       0.74
+      ],
+      [
+       0.49,
+       0.74
+      ],
+      [
+       0.475,
+       0.61
+      ]
+     ]
+    },
+    {
+     "t": "ell",
+     "p": [
+      0.5,
+      0.245,
+      0.06,
+      0.03
+     ],
+     "c": "blue"
+    }
+   ],
    "questions": [
     {
      "k": "a",
-     "text": "Identify the joint painted red",
+     "text": "Identify the joint outlined in red",
      "type": "short",
      "answer": "Pubic symphysis",
      "accept": [
@@ -2165,7 +2584,7 @@
     },
     {
      "k": "c",
-     "text": "Identify the area painted blue",
+     "text": "Identify the area outlined in blue",
      "type": "short",
      "answer": "Sacral promontory",
      "accept": [
@@ -2193,11 +2612,11 @@
      "marks": 1
     }
    ],
-   "name": "Pelvis: pubic symphysis and sacral promontory",
-   "spec": "bone"
+   "name": "Pelvis: pubic symphysis and sacral promontory"
   },
   {
    "id": "GO-H07",
+   "spec": "bone",
    "system": "hn",
    "set": "oset-2",
    "order": 30,
@@ -2205,24 +2624,55 @@
    "lead": "",
    "image": {
     "key": "grossorig/n01",
-    "alt": "A skull seen from the side, with a bar of bone painted red",
-    "src": "img/sc/gorig-n01-900.webp",
+    "alt": "A skull seen from the side, with a bar of bone outlined in red",
+    "src": "img/sc/gorig-n01m-900.webp",
     "w": 900,
     "h": 675,
-    "src2x": "img/sc/gorig-n01-1400.webp",
+    "src2x": "img/sc/gorig-n01m-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "MAKY.OREL",
      "lic": "CC0",
      "url": "https://commons.wikimedia.org/wiki/File:Cranium_-_lateral_view.jpg",
-     "note": "resized; area painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.6,
+       0.565
+      ],
+      [
+       0.72,
+       0.555
+      ],
+      [
+       0.83,
+       0.565
+      ],
+      [
+       0.83,
+       0.605
+      ],
+      [
+       0.72,
+       0.6
+      ],
+      [
+       0.6,
+       0.61
+      ]
+     ]
+    }
+   ],
    "questions": [
     {
      "k": "a",
-     "text": "Identify the area painted red",
+     "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Zygomatic arch",
      "accept": [
@@ -2269,11 +2719,11 @@
      "marks": 1
     }
    ],
-   "name": "Skull: zygomatic arch",
-   "spec": "bone"
+   "name": "Skull: zygomatic arch"
   },
   {
    "id": "GO-M01",
+   "spec": "model",
    "system": "thorax",
    "set": "oset-3",
    "order": 31,
@@ -2295,6 +2745,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -2367,11 +2818,11 @@
      "explain": "The left main bronchus is longer and more horizontal because it has to pass under the arch of the aorta."
     }
    ],
-   "name": "Trachea and bronchial tree (model)",
-   "spec": "model"
+   "name": "Trachea and bronchial tree (model)"
   },
   {
    "id": "GO-M02",
+   "spec": "model",
    "system": "hn",
    "set": "oset-3",
    "order": 32,
@@ -2391,6 +2842,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -2473,11 +2925,11 @@
      "marks": 1
     }
    ],
-   "name": "Nasal cavity and pharynx (sagittal model)",
-   "spec": "model"
+   "name": "Nasal cavity and pharynx (sagittal model)"
   },
   {
    "id": "GO-M03",
+   "spec": "model",
    "system": "hn",
    "set": "oset-3",
    "order": 33,
@@ -2497,6 +2949,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -2574,11 +3027,11 @@
      "marks": 1
     }
    ],
-   "name": "Larynx (model)",
-   "spec": "model"
+   "name": "Larynx (model)"
   },
   {
    "id": "GO-M04",
+   "spec": "model",
    "system": "thorax",
    "set": "oset-3",
    "order": 34,
@@ -2586,24 +3039,83 @@
    "lead": "",
    "image": {
     "key": "grossorig/r04",
-    "alt": "A torso model with the front chest wall removed, the lungs cut open, an area painted red and a tube painted blue",
-    "src": "img/sc/gorig-r04-900.webp",
+    "alt": "A torso model with the front chest wall removed, the lungs cut open, an area outlined in red and a tube outlined in blue",
+    "src": "img/sc/gorig-r04m-900.webp",
     "w": 900,
     "h": 602,
-    "src2x": "img/sc/gorig-r04-1400.webp",
+    "src2x": "img/sc/gorig-r04m-1400.webp",
     "w2x": 1400,
     "credit": {
      "by": "John Campbell",
      "lic": "CC BY 2.0",
      "url": "https://commons.wikimedia.org/wiki/File:Lung_dissection_model_1.jpg",
-     "note": "resized; areas painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.232,
+       0.475
+      ],
+      [
+       0.425,
+       0.468
+      ],
+      [
+       0.425,
+       0.598
+      ],
+      [
+       0.226,
+       0.605
+      ]
+     ],
+     "a": 120
+    },
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.477,
+       0.5
+      ],
+      [
+       0.53,
+       0.475
+      ],
+      [
+       0.548,
+       0.55
+      ],
+      [
+       0.548,
+       0.72
+      ],
+      [
+       0.52,
+       0.765
+      ],
+      [
+       0.49,
+       0.74
+      ],
+      [
+       0.474,
+       0.62
+      ]
+     ],
+     "c": "blue",
+     "a": 130
+    }
+   ],
    "questions": [
     {
      "k": "a",
-     "text": "Identify the part of the lung painted red",
+     "text": "Identify the part of the lung outlined in red",
      "type": "short",
      "answer": "Middle lobe",
      "accept": [
@@ -2628,7 +3140,7 @@
     },
     {
      "k": "c",
-     "text": "Identify the muscular tube painted blue",
+     "text": "Identify the muscular tube outlined in blue",
      "type": "short",
      "answer": "Oesophagus",
      "accept": [
@@ -2668,11 +3180,11 @@
      "marks": 1
     }
    ],
-   "name": "Lungs and posterior mediastinum (model)",
-   "spec": "model"
+   "name": "Lungs and posterior mediastinum (model)"
   },
   {
    "id": "GO-M05",
+   "spec": "model",
    "system": "thorax",
    "set": "oset-3",
    "order": 35,
@@ -2694,6 +3206,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -2770,11 +3283,11 @@
      "marks": 1
     }
    ],
-   "name": "Heart: front view (model)",
-   "spec": "model"
+   "name": "Heart: front view (model)"
   },
   {
    "id": "GO-M06",
+   "spec": "model",
    "system": "thorax",
    "set": "oset-3",
    "order": 36,
@@ -2796,6 +3309,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -2859,11 +3373,11 @@
      "marks": 1
     }
    ],
-   "name": "Heart: back view (model)",
-   "spec": "model"
+   "name": "Heart: back view (model)"
   },
   {
    "id": "GO-M07",
+   "spec": "model",
    "system": "thorax",
    "set": "oset-3",
    "order": 37,
@@ -2885,6 +3399,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -2966,11 +3481,11 @@
      "marks": 1
     }
    ],
-   "name": "Heart: valves (model)",
-   "spec": "model"
+   "name": "Heart: valves (model)"
   },
   {
    "id": "GO-M08",
+   "spec": "model",
    "system": "abdpel",
    "set": "oset-3",
    "order": 38,
@@ -2978,24 +3493,66 @@
    "lead": "",
    "image": {
     "key": "grossorig/r08",
-    "alt": "A torso model with the chest and abdomen opened, with a small area painted red and a strip painted blue",
-    "src": "img/sc/gorig-r08-900.webp",
+    "alt": "A torso model with the chest and abdomen opened, with a small area outlined in red and a strip outlined in blue",
+    "src": "img/sc/gorig-r08m-900.webp",
     "w": 699,
     "h": 900,
-    "src2x": "img/sc/gorig-r08-1400.webp",
+    "src2x": "img/sc/gorig-r08m-1400.webp",
     "w2x": 1087,
     "credit": {
      "by": "Realmastery",
      "lic": "CC BY-SA 4.0",
      "url": "https://commons.wikimedia.org/wiki/File:Moulage_of_Trunk.JPG",
-     "note": "resized; areas painted"
+     "note": "resized; areas marked in the app"
     }
    },
    "pointers": [],
+   "marks": [
+    {
+     "t": "ell",
+     "p": [
+      0.262,
+      0.7,
+      0.03,
+      0.018
+     ]
+    },
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.352,
+       0.452
+      ],
+      [
+       0.398,
+       0.452
+      ],
+      [
+       0.375,
+       0.55
+      ],
+      [
+       0.366,
+       0.657
+      ],
+      [
+       0.338,
+       0.657
+      ],
+      [
+       0.343,
+       0.55
+      ]
+     ],
+     "c": "blue",
+     "a": 110
+    }
+   ],
    "questions": [
     {
      "k": "a",
-     "text": "Identify the organ painted red, under the edge of the liver",
+     "text": "Identify the organ outlined in red, under the edge of the liver",
      "type": "short",
      "answer": "Gallbladder",
      "accept": [
@@ -3008,7 +3565,7 @@
     },
     {
      "k": "b",
-     "text": "Identify the fold painted blue on the front of the liver",
+     "text": "Identify the fold outlined in blue on the front of the liver",
      "type": "short",
      "answer": "Falciform ligament",
      "accept": [
@@ -3057,11 +3614,11 @@
      "marks": 1
     }
    ],
-   "name": "Abdominal organs (torso model)",
-   "spec": "model"
+   "name": "Abdominal organs (torso model)"
   },
   {
    "id": "GO-M09",
+   "spec": "model",
    "system": "abdpel",
    "set": "oset-3",
    "order": 39,
@@ -3083,6 +3640,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -3156,11 +3714,11 @@
      "marks": 1
     }
    ],
-   "name": "Torso model: organs 1",
-   "spec": "model"
+   "name": "Torso model: organs 1"
   },
   {
    "id": "GO-M10",
+   "spec": "model",
    "system": "abdpel",
    "set": "oset-3",
    "order": 40,
@@ -3182,6 +3740,7 @@
     }
    },
    "pointers": [],
+   "marks": [],
    "questions": [
     {
      "k": "a",
@@ -3256,8 +3815,7 @@
      "marks": 1
     }
    ],
-   "name": "Torso model: organs 2",
-   "spec": "model"
+   "name": "Torso model: organs 2"
   }
  ]
 }

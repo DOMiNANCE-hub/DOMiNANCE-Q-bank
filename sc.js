@@ -98,10 +98,37 @@
   const rightOpt = q => (q.opts || optsLib()[norm(q.answer)] || [])[0];
   // coloured pins drawn over the photo for the current question (one stored photo serves every part)
   const PINC = { red: '#ef4444', green: '#22c55e', yellow: '#facc15', blue: '#3b82f6' };
+  // needle pins: a fine tip on the structure, a thin needle, and the coloured head out on clear space,
+  // so the pin never hides what it points at. Heads go where they are furthest from the other pins and stay on the photo.
   function pinsSvg(q, w, h) {
-    const r = Math.max(w, h) / 54;
-    return (q && q.pins || []).map(p => { const x = p.x * w, y = p.y * h, c = PINC[p.c] || p.c;
-      return '<g class="mpin"><circle cx="' + x + '" cy="' + y + '" r="' + r * 1.55 + '" fill="rgba(0,0,0,.38)"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '" stroke="#fff" stroke-width="' + r * .32 + '"/></g>'; }).join('');
+    const ps = (q && q.pins) || []; if (!ps.length) return '';
+    const M = Math.max(w, h), r = M / 46, L = M * 0.12, tips = ps.map(p => [p.x * w, p.y * h]), heads = [];
+    const out = ps.map((p, i) => {
+      const [x, y] = tips[i], c = PINC[p.c] || p.c; let hx, hy;
+      if (p.hx != null) { hx = p.hx * w; hy = p.hy * h; }
+      else { let best = -1;
+        for (let k = 0; k < 16; k++) { const a = -Math.PI / 2 + k * Math.PI / 8, cx = x + Math.cos(a) * L, cy = y + Math.sin(a) * L;
+          if (cx < r * 1.6 || cy < r * 1.6 || cx > w - r * 1.6 || cy > h - r * 1.6) continue;
+          const d = Math.min(...tips.filter((t, j) => j !== i).concat(heads).map(t => Math.hypot(t[0] - cx, t[1] - cy)).concat([M]));
+          const sc = d - k * 0.001 * M; if (sc > best) { best = sc; hx = cx; hy = cy; } }
+        if (hx == null) { hx = x; hy = Math.max(r * 2, y - L); } }
+      heads.push([hx, hy]);
+      return '<g class="mpin"><line x1="' + x + '" y1="' + y + '" x2="' + hx + '" y2="' + hy + '" stroke="rgba(0,0,0,.6)" stroke-width="' + r * .5 + '" stroke-linecap="round"/>' +
+        '<line x1="' + x + '" y1="' + y + '" x2="' + hx + '" y2="' + hy + '" stroke="#fff" stroke-width="' + r * .24 + '" stroke-linecap="round"/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="' + r * .26 + '" fill="#fff" stroke="#000" stroke-width="' + r * .1 + '"/>' +
+        '<circle cx="' + hx + '" cy="' + hy + '" r="' + r + '" fill="' + c + '" stroke="#fff" stroke-width="' + r * .3 + '"/></g>';
+    });
+    return out.join('');
+  }
+  // painted areas are drawn by the app as an outline with a faint tint, so the surface still shows through
+  const MARKC = { red: '#ef4444', blue: '#3b82f6', green: '#22c55e', yellow: '#facc15', black: '#111' };
+  function marksSvg(s, w, h) {
+    const M = Math.max(w, h);
+    return (s.marks || []).map(m => { const c = MARKC[m.c || 'red'] || m.c, sw = M / 260;
+      const shape = m.t === 'ell' ? '<ellipse cx="' + m.p[0] * w + '" cy="' + m.p[1] * h + '" rx="' + m.p[2] * w + '" ry="' + m.p[3] * h + '"'
+        : '<polygon points="' + m.p.map(([x, y]) => (x * w).toFixed(1) + ',' + (y * h).toFixed(1)).join(' ') + '"';
+      return '<g class="mark">' + shape + ' fill="none" stroke="rgba(0,0,0,.6)" stroke-width="' + sw * 2.2 + '" stroke-linejoin="round"/>' +
+        shape + ' fill="' + c + '" fill-opacity=".16" stroke="' + c + '" stroke-width="' + sw + '" stroke-linejoin="round"/></g>'; }).join('');
   }
   // an option that lists several pins ("A | B | C") shows each part beside its pin colour
   const optText = (q, x) => q.multi ? '<span class="mlist">' + String(x).split(' | ').map((t, i) => '<span><i style="background:' + (PINC[q.multi[i]] || q.multi[i]) + '"></i>' + esc(t) + '</span>').join('') + '</span>' : esc(x);
@@ -199,7 +226,7 @@
   /* ---------- image stage ---------- */
   function figure(s, big) {
     const im = s.image; if (!im) return '';
-    const w = im.w, h = im.h, r = Math.max(w, h) / 60, pq = SC.pinQ && SC.pinQ.key === keyOf(s) ? pinsSvg(SC.pinQ.q, w, h) : '';
+    const w = im.w, h = im.h, r = Math.max(w, h) / 60, pq = marksSvg(s, w, h) + (SC.pinQ && SC.pinQ.key === keyOf(s) ? pinsSvg(SC.pinQ.q, w, h) : '');
     const pts = pq + (s.pointers || []).map(p => {
       const x = p.x * w, y = p.y * h, lx = (p.lx != null ? p.lx : Math.min(.95, p.x + .08)) * w, ly = (p.ly != null ? p.ly : Math.max(.05, p.y - .08)) * h;
       return '<g class="scp"><line x1="' + lx + '" y1="' + ly + '" x2="' + x + '" y2="' + y + '" stroke-width="' + r / 4 + '"/><circle cx="' + x + '" cy="' + y + '" r="' + r / 3.2 + '"/>' +
@@ -210,7 +237,8 @@
     const c = im.credit, cr = c ? '<p class="sccredit">Photo: ' + esc(c.by) + ', <a href="' + esc(c.url) + '" target="_blank" rel="noopener">Wikimedia Commons</a>, ' + esc(c.lic) + (c.note ? ' (' + esc(c.note) + ')' : '') + '</p>' : '';
     if (big) return '<div class="scfig big">' + pic + cr + '</div>';
     // fixed-shape stage: every image, whatever its shape, sits centred on the same dark stage
-    return '<div class="scstage" data-a="sczoom" role="button" tabindex="0" aria-label="Enlarge image">' + pic + '<span class="zhint">' + I.search + 'Zoom</span></div>' + cr;
+    return '<div class="scstage" data-a="sczoom" role="button" tabindex="0" aria-label="Enlarge image">' + pic + '<span class="zhint">' + I.search + 'Zoom</span>' +
+      (s.marks && s.marks.length || (SC.pinQ && SC.pinQ.key === keyOf(s)) || (s.pointers || []).length ? '<button class="markbtn" data-a="scmarks" aria-pressed="' + !!SC.noMarks + '">' + (SC.noMarks ? 'Show marks' : 'Plain photo') + '</button>' : '') + '</div>' + cr;
   }
   // a clear photomicrograph of the same specimen, from our Originals, linked through the shared Learn more topic
   function clearOf(s) {
@@ -300,7 +328,7 @@
     const fb = t ? '<div class="mqfb ' + (t.res ? 'good' : 'bad') + '" aria-live="polite"><b>' + (t.res ? 'Correct.' : q.multi ? 'Not quite. The right list is marked in green.' : 'Not quite. The answer is ' + esc(right) + '.') + '</b>' +
       (!q.multi && norm(right) !== norm(q.answer) ? '<p>Full answer: ' + esc(q.answer) + '</p>' : '') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '') + '</div>' : '';
     const firstOfImg = R.flat.findIndex(x => x[0] === R.flat[R.pos][0]) === R.pos;
-    return (firstOfImg ? lead(s) : '') + (q.about ? '<p class="mqabout"><i style="background:' + PINC.red + '"></i>Red pin: ' + esc(q.about) + '</p>' : '') + '<p class="mqq">' + esc(q.text) + '</p><div class="scopts' + (t ? ' done' : '') + '" role="group" aria-label="Options">' + opts + '</div>' + fb + reportLink(s, q);
+    return (s.view ? '<p class="mqview">' + esc(s.view) + '</p>' : firstOfImg ? lead(s) : '') + (q.about ? '<p class="mqabout"><i style="background:' + PINC.red + '"></i>Red pin: ' + esc(q.about) + '</p>' : '') + '<p class="mqq">' + esc(q.text) + '</p><div class="scopts' + (t ? ' done' : '') + '" role="group" aria-label="Options">' + opts + '</div>' + fb + reportLink(s, q);
   }
   function mqNav(R) {
     const last = R.pos === R.flat.length - 1, t = mqT(R, R.pos), nextImg = !last && R.flat[R.pos + 1][0] !== R.flat[R.pos][0];
@@ -398,8 +426,11 @@
   // Image MCQs topic picker: several regions, from Originals, past stations or both
   const MQSEL = 'dq.sc.mqsel';
   const mqPicker = () => { const P = Object.assign({ sys: ['ul', 'll', 'thorax', 'abdpel', 'back', 'hn'], src: 'all', order: 'mix', spec: 'bone' }, store.get(MQSEL, {})); if (P.src === 'both') P.src = 'all'; return P; };
-  const mqPool = P => ['mastery', 'grossorig', 'gross'].filter(c => P.src === 'all' || P.src === c).reduce((a, c) => a.concat(((SC.data[c] || {}).stations || [])
-    .filter(st => st.image && (st.spec || 'bone') === P.spec && P.sys.indexOf(st.system) >= 0 && mqList(st).length).sort((x, y) => (x.order || 0) - (y.order || 0))), []);
+  const mqPool = P => { const cs = ['mastery', 'grossorig', 'gross'].filter(c => P.src === 'all' || P.src === c);
+    // a Label-every-part photo replaces the Originals station that asks the same things on the same photo
+    const gone = new Set(cs.indexOf('mastery') >= 0 ? (((SC.data.mastery || {}).stations) || []).reduce((a, x) => a.concat(x.replaces || []), []) : []);
+    return cs.reduce((a, c) => a.concat(((SC.data[c] || {}).stations || [])
+      .filter(st => st.image && !gone.has(st.id) && (st.spec || 'bone') === P.spec && P.sys.indexOf(st.system) >= 0 && mqList(st).length).sort((x, y) => (x.order || 0) - (y.order || 0))), []); };
   function vHome(r) {
     const saved = store.get(SAVE, null), due = deckKeys('due').length, total = deckKeys('all').length;
     const resume = saved && saved.v === 2 ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(saved.label) + '</span><span class="s">' + (saved.flat ? 'Image MCQs · question ' + (saved.pos + 1) + ' of ' + saved.flat.length : 'Station ' + (saved.idx + 1) + ' of ' + saved.keys.length) + '</span></div><button class="btn small" data-a="scdiscard">Discard</button><button class="btn primary small" data-a="scresume">' + I.play + 'Resume</button></div>' : '';
@@ -603,6 +634,7 @@
         case 'scprev': go(-1); break;
         case 'scskip': go(1); break;
         case 'scmqnext': mqGo(1); break;
+        case 'scmarks': { SC.noMarks = !SC.noMarks; document.body.classList.toggle('nomarks', SC.noMarks); document.querySelectorAll('.markbtn').forEach(b => { b.setAttribute('aria-pressed', SC.noMarks); b.textContent = SC.noMarks ? 'Show marks' : 'Plain photo'; }); break; }
         case 'scmqsys': { const P = mqPicker(), i = P.sys.indexOf(el.dataset.v); if (i >= 0) P.sys.splice(i, 1); else P.sys.push(el.dataset.v); store.set(MQSEL, P); D.render(); break; }
         case 'scmqall': { const P = mqPicker(), all = SC.data.grossorig.systems.map(x => x.id).filter(id => mqPool(Object.assign({}, P, { sys: [id] })).length); P.sys = P.sys.length >= all.length ? [] : all; store.set(MQSEL, P); D.render(); break; }
         case 'scmqstart': { const r = D.route(), P = mqPicker(), list = mqPool(P), sys = SC.data.grossorig.systems.filter(x => P.sys.indexOf(x.id) >= 0).map(x => x.title);

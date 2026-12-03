@@ -84,8 +84,8 @@ ITEMS = [
             'The hamstrings (semitendinosus, semimembranosus and the long head of biceps femoris) arise from the ischial tuberosity. Part of adductor magnus does too.')]),
    part('Pubic arch', .5125, .81, ['Greater sciatic notch', 'Obturator foramen', 'Acetabular notch', 'Pelvic outlet (inferior aperture)'],
         'The pubic arch is formed by the two ischiopubic rami meeting at the pubic symphysis. The angle between them is the subpubic angle.',
-        [fu('How does the subpubic angle differ between the sexes?', ['Wider in females', 'Wider in males', 'The same in both sexes'],
-            'In females it is about 80 to 90 degrees (roughly the angle between your thumb and index finger). In males it is narrower, about 50 to 60 degrees (the angle between your index and middle fingers). A wide arch helps childbirth.')],
+        [fu('What is the usual subpubic angle in an adult female pelvis?', ['About 80–90 degrees', 'About 50–60 degrees', 'About 30–40 degrees', 'About 110–120 degrees', 'About 140–150 degrees'],
+            'In females it is about 80 to 90 degrees (roughly the angle between your thumb and index finger). In males it is narrower, about 50 to 60 degrees (index and middle fingers). A wide arch helps childbirth.')],
         short='Pubic arch (subpubic angle)'),
  ],
       multi=[['Iliac crest', 'Anterior superior iliac spine', 'Iliac fossa'],
@@ -138,8 +138,8 @@ ITEMS = [
             'Fibularis (peroneus) brevis inserts on the tuberosity. A sudden twist inward (inversion) can pull off a small piece of bone with it: an avulsion fracture.')]),
    part('Proximal phalanx of the great toe', .2115, .391, ['Distal phalanx of the great toe', 'First metatarsal', 'Middle phalanx of the second toe', 'Head of the first metatarsal'],
         'The great toe has two phalanges: a proximal and a distal one. The proximal phalanx joins the head of the first metatarsal.',
-        [fu('How many phalanges does the great toe have?', ['Two', 'Three', 'One', 'Four'],
-            'Like the thumb, the great toe (hallux) has only two phalanges, proximal and distal. The other toes have three each.')]),
+        [fu('Which joint is deformed in hallux valgus (a bunion)?', ['First metatarsophalangeal joint', 'First tarsometatarsal joint', 'Interphalangeal joint of the great toe', 'Second metatarsophalangeal joint', 'Talonavicular joint'],
+            'In hallux valgus the great toe bends towards the other toes at the first metatarsophalangeal joint, and the head of the first metatarsal sticks out on the medial side as a bunion.')]),
    part('Distal phalanx of the great toe', .119, .379, ['Proximal phalanx of the great toe', 'Middle phalanx of the great toe', 'Head of the first metatarsal', 'Sesamoid bone'],
         'The distal phalanx is the tip bone of the great toe, under the nail.'),
  ],
@@ -263,8 +263,7 @@ ITEMS += [
             'It divides at the level of the upper border of the thyroid cartilage (C3/C4). The carotid sinus and carotid body lie at the division.')]),
    part('Left common carotid artery', 335, 267, ['Left internal jugular vein', 'Left subclavian artery', 'Left vertebral artery', 'Left brachiocephalic vein'],
         'The left common carotid artery runs up beside the trachea on the left.',
-        [fu('From which vessel does it arise?', ['Arch of the aorta', 'Brachiocephalic trunk', 'Left subclavian artery', 'Ascending aorta', 'Thyrocervical trunk'],
-            'The left common carotid is the second branch of the arch of the aorta, between the brachiocephalic trunk and the left subclavian artery.')]),
+        []),
    part('Recurrent laryngeal nerve', 197, 285, ['Vagus nerve', 'Superior laryngeal nerve', 'Phrenic nerve', 'Sympathetic trunk'],
         'The recurrent laryngeal nerve climbs up in the groove between the trachea and the oesophagus to reach the larynx.',
         [fu('It supplies the only muscle that opens (abducts) the vocal folds. Which muscle?', ['Posterior cricoarytenoid', 'Lateral cricoarytenoid', 'Cricothyroid', 'Thyroarytenoid', 'Transverse arytenoid'],
@@ -308,14 +307,14 @@ ITEMS += [
             'The aorta divides at L4, about at the level of the umbilicus and the highest points of the iliac crests.')]),
    part('Inferior vena cava', 415, 240, ['Abdominal aorta', 'Right ureter', 'Psoas major', 'Right renal vein'],
         'The inferior vena cava runs up on the right side of the aorta and carries blood from the lower body to the right atrium.',
-        [fu('At which vertebral level does it pass through the diaphragm?', ['T8', 'T10', 'T12', 'L1', 'T6'],
-            'The IVC passes through the central tendon of the diaphragm at T8. The oesophagus passes at T10 and the aorta at T12 (I 8 10 eggs at 12).')]),
+        [fu('Which vein crosses in front of the aorta, just below the superior mesenteric artery, to reach it?', ['Left renal vein', 'Left gonadal vein', 'Inferior mesenteric vein', 'Left suprarenal vein', 'Hemiazygos vein'],
+            'The left renal vein is long: it crosses in front of the aorta, in the angle below the superior mesenteric artery, to join the IVC. If the two arteries squeeze it, blood backs up into the left kidney and left gonadal vein (nutcracker syndrome).')]),
    part('Inferior mesenteric artery', 525, 160, ['Superior mesenteric artery', 'Coeliac trunk', 'Left renal artery', 'Left gonadal artery'],
         'The inferior mesenteric artery is the smallest of the three gut arteries from the front of the aorta.',
         [fu('At which vertebral level does it arise?', ['L3', 'L1', 'T12', 'L4', 'L5'],
             'The coeliac trunk arises at T12, the superior mesenteric artery at L1 and the inferior mesenteric artery at L3.'),
-         fu('Which part of the gut does it supply?', ['Hindgut', 'Midgut', 'Foregut'],
-            'It supplies the hindgut: the distal third of the transverse colon, the descending and sigmoid colon, and the upper rectum.')]),
+         fu('Where along the colon does its territory begin?', ['Distal third of the transverse colon', 'Hepatic flexure', 'Caecum', 'Proximal third of the transverse colon', 'Middle of the ascending colon'],
+            'The inferior mesenteric artery supplies the hindgut: from the distal third of the transverse colon through the descending and sigmoid colon to the upper rectum. The superior mesenteric artery supplies the colon before that point.')]),
    part('Right ureter', 372, 368, ['Right gonadal vein', 'Inferior vena cava', 'Genitofemoral nerve', 'Right common iliac artery'],
         'The ureter runs down on the psoas major and crosses the pelvic brim in front of the bifurcation of the common iliac artery.',
         [fu('Where is the ureter narrow, so a stone may stick there?', ['Where it crosses the pelvic brim', 'Where it crosses the psoas tendon', 'Where it passes the renal vein', 'Where it passes behind the colon', 'Where it crosses the IVC'],
@@ -332,8 +331,8 @@ ITEMS += [
             'The femoral nerve (L2 to L4) comes out at the lateral border of psoas. The obturator nerve leaves at the medial border, and the genitofemoral nerve comes through its front.')]),
    part('Descending colon', 800, 395, ['Sigmoid colon', 'Transverse colon', 'Jejunum', 'Left ureter'],
         'The descending colon runs down the left side of the posterior abdominal wall to the sigmoid colon.',
-        [fu('How is it attached to the posterior abdominal wall?', ['Retroperitoneal, with no mesentery', 'Intraperitoneal, on its own mesentery', 'Intraperitoneal, held by the omentum'],
-            'The descending colon is secondarily retroperitoneal: peritoneum covers only its front and sides. The transverse and sigmoid colon have mesenteries.')]),
+        [fu('Like this part, which other part of the large intestine is retroperitoneal, with no mesentery?', ['Ascending colon', 'Transverse colon', 'Sigmoid colon', 'Vermiform appendix', 'Rectosigmoid junction'],
+            'The ascending and descending colon are pressed onto the posterior abdominal wall with peritoneum only on their front and sides. The transverse colon, sigmoid colon and appendix each hang on their own mesentery.')]),
    part('Lateral femoral cutaneous nerve', 268, 226, ['Genitofemoral nerve', 'Ilioinguinal nerve', 'Femoral nerve', 'Femoral branch of genitofemoral nerve'],
         'This nerve crosses the iliacus towards the anterior superior iliac spine.',
         [fu('Where does it usually leave the abdomen to reach the thigh?', ['Under the inguinal ligament near the ASIS', 'Through the obturator canal with its vessels', 'Through the femoral canal', 'Through the greater sciatic foramen', 'Through the deep inguinal ring'],
@@ -427,7 +426,7 @@ ITEMS += [
    part('Oesophagus', 297, 290, ['Aorta', 'Inferior vena cava', 'Diaphragm', 'Stomach'],
         'Here the oesophagus is passing through the diaphragm to join the stomach.',
         [fu('At which vertebral level does it pass through the diaphragm?', ['T10', 'T8', 'T12', 'L1', 'T6'],
-            'The oesophageal hiatus is at T10, in the right crus of the diaphragm. The IVC passes at T8 and the aorta at T12.')]),
+            'The oesophageal hiatus is at T10. Its edges are formed by fibres of the right crus of the diaphragm, which act like a sphincter around the oesophagus.')]),
    part('Aorta', 315, 330, ['Oesophagus', 'Inferior vena cava', 'Azygos vein', 'Thoracic duct'],
         'The aorta lies in front of the vertebral body, behind the oesophagus.',
         [fu('At which vertebral level does it pass behind the diaphragm?', ['T12', 'T10', 'T8', 'L2', 'T11'],
@@ -436,10 +435,6 @@ ITEMS += [
         'The inferior vena cava is buried in the back of the liver at this level.'),
    part('Diaphragm', 260, 376, ['Pericardium', 'Psoas major', 'Quadratus lumborum', 'Oesophagus'],
         'The crura of the diaphragm hug the oesophagus and aorta at the back.'),
-   part('Vertebral body', 358, 358, ['Intervertebral disc', 'Spinal cord', 'Spinous process', 'Rib'],
-        'The vertebral body is the weight-bearing front part of the vertebra.'),
-   part('Spinal cord', 352, 403, ['Vertebral body', 'Aorta', 'Spinous process', 'Cauda equina'],
-        'The spinal cord lies in the vertebral canal behind the vertebral body.'),
  ],
       multi=[['Liver', 'Stomach', 'Spleen'],
              ['Oesophagus', 'Aorta', 'Inferior vena cava', 'Diaphragm'],
@@ -462,12 +457,10 @@ ITEMS += [
             'The oesophagus lies right behind the left atrium. A barium swallow can show it pushed back when the left atrium is enlarged (e.g. mitral stenosis).')]),
    part('Pulmonary artery', 337, 180, ['Ascending aorta', 'Right atrium', 'Pulmonary vein', 'Superior vena cava'],
         'The pulmonary arteries carry blood from the right ventricle to the lungs.'),
-   part('Lung', 467, 265, ['Pleura', 'Pericardium', 'Liver', 'Pectoralis minor'],
-        'The lungs fill the two pleural cavities on each side of the heart.'),
    part('Pleura', 537, 255, ['Pericardium', 'Lung', 'Endothoracic fascia', 'Diaphragm'],
         'The pleura is the thin serous membrane around each lung.',
-        [fu('Which layer lines the inside of the chest wall?', ['Parietal pleura', 'Visceral pleura'],
-            'Parietal pleura lines the chest wall, diaphragm and mediastinum and feels pain. Visceral pleura covers the lung itself and has no pain fibres.')]),
+        [fu('Pain from the parietal pleura on the central diaphragm is felt at the shoulder tip. Which nerve carries it?', ['Phrenic nerve', 'Intercostal nerves', 'Vagus nerve', 'Sympathetic trunk', 'Greater splanchnic nerve'],
+            'The phrenic nerve (C3 to C5) carries pain from the mediastinal and central diaphragmatic pleura, so it is felt in the C4 skin of the shoulder tip. The costal pleura is supplied by the intercostal nerves. Visceral pleura has no pain fibres.')]),
    part('Aorta', 327, 293, ['Oesophagus', 'Azygos vein', 'Pulmonary trunk', 'Thoracic duct'],
         'The descending thoracic aorta runs down beside the vertebral column, behind the heart.'),
    part('Oesophagus', 372, 293, ['Aorta', 'Trachea', 'Azygos vein', 'Thoracic duct'],
@@ -535,8 +528,8 @@ ITEMS += [
             'McBurney’s point is one third of the way along the line from the right anterior superior iliac spine to the umbilicus.')]),
    part('Caecum', 330, 440, ['Ascending colon', 'Ileum', 'Appendix', 'Rectum'],
         'The caecum is the blind pouch at the start of the large intestine.',
-        [fu('In which region of the abdomen does it lie?', ['Right iliac fossa', 'Right lumbar region', 'Umbilical region', 'Hypogastrium', 'Left iliac fossa'],
-            'The caecum lies in the right iliac fossa.')]),
+        [fu('Which artery supplies the appendix, running in its small mesentery?', ['Appendicular artery', 'Right colic artery', 'Middle colic artery', 'Marginal artery of colon', 'Superior rectal artery'],
+            'The appendicular artery, a branch of the ileocolic artery (from the superior mesenteric), runs in the mesoappendix. It is an end artery, so if it clots the appendix can become gangrenous.')]),
    part('Ascending colon', 535, 125, ['Caecum', 'Ileum', 'Transverse colon', 'Descending colon'],
         'The ascending colon runs up the right side from the caecum to the hepatic flexure.'),
    part('Ileum', 680, 600, ['Jejunum', 'Caecum', 'Ascending colon', 'Appendix'],
@@ -564,8 +557,8 @@ ITEMS += [
             'The pulmonary valve has three semilunar cusps, like the aortic valve.')]),
    part('Superior vena cava', 108, 62, ['Ascending aorta', 'Pulmonary trunk', 'Right auricle', 'Right pulmonary artery'],
         'The superior vena cava lies to the right of the ascending aorta.',
-        [fu('Which chamber does it drain into?', ['Right atrium', 'Left atrium', 'Right ventricle', 'Coronary sinus'],
-            'The superior vena cava opens into the top of the right atrium.')]),
+        [fu('At which level does it open into the right atrium?', ['3rd right costal cartilage', '2nd right costal cartilage', '4th left costal cartilage', '5th right costal cartilage', 'Sternal angle'],
+            'The superior vena cava forms behind the 1st right costal cartilage and opens into the right atrium at the level of the 3rd right costal cartilage.')]),
    part('Right auricle', 112, 407, ['Left auricle', 'Right ventricle', 'Superior vena cava', 'Ascending aorta'],
         'The right auricle is the ear-shaped pouch of the right atrium. It wraps around the root of the aorta.'),
    part('Left auricle', 540, 292, ['Right auricle', 'Pulmonary trunk', 'Left ventricle', 'Left atrium wall'],
@@ -579,12 +572,31 @@ ITEMS += [
 
 COL = ['red', 'green', 'yellow', 'blue']
 
+# How each photo is seen, shown above every question (so left/right questions are fair), a neutral title
+# (it must not name what is asked), and the Originals stations that ask the same facts on the same photo
+# (left out of Image MCQs when these sets are included, so nothing is asked twice).
+META = {
+ 'MP-01': dict(title='Bony pelvis', view='Seen from the front. The body\'s right is on your left.', replaces=['GO-H06']),
+ 'MP-02': dict(title='Bones of the foot', view='A left foot seen from above. Toes on the left, heel on the right.', replaces=['GO-O24']),
+ 'MP-03': dict(title='Mandible', view='Seen from the side. The chin is on the right.', replaces=['GO-O05', 'GO-H01']),
+ 'MP-04': dict(title='First cervical vertebra', view='Seen from above. The front is at the bottom.', replaces=['GO-O06']),
+ 'MC-01': dict(title='Neck and upper chest: dissection', view='Seen from the front. The body\'s right is on your left.'),
+ 'MC-02': dict(title='Abdomen: dissection', view='Seen from the front, gut removed. The body\'s right is on your left.'),
+ 'MC-03': dict(title='Upper abdomen: dissection', view='Seen from the front, liver lifted up. The body\'s right is on your left.'),
+ 'MC-04': dict(title='Neck: dissection', view='The right side of the neck. Front of the neck on the left.'),
+ 'MC-05': dict(title='Body section', view='Horizontal section seen from below. The front is at the top; the body\'s left is on your left.'),
+ 'MC-06': dict(title='Body section', view='Horizontal section seen from below. The front is at the top; the body\'s left is on your left.'),
+ 'MC-07': dict(title='Abdominal organ specimen', view='Seen from the front, removed from the body.'),
+ 'MC-08': dict(title='Bowel specimen, opened', view='Opened specimen seen from the front.'),
+ 'MC-09': dict(title='Heart specimen', view='Seen from above and in front. The body\'s right is on your left.'),
+}
+
 def multi_opts(names, pool, rnd):
     """right list first, then four wrong lists: two swaps and two replacements from the same photo."""
     right = list(names); outs = [right]; seen = {tuple(right)}
     others = [p for p in pool if p not in names]
     tries = 0
-    while len(outs) < 5 and tries < 200:
+    while len(outs) < 5 and tries < 300:
         tries += 1; o = list(right)
         if len(outs) < 3 or not others:
             i, j = rnd.sample(range(len(o)), 2); o[i], o[j] = o[j], o[i]
@@ -594,6 +606,33 @@ def multi_opts(names, pool, rnd):
         if tuple(o) not in seen: seen.add(tuple(o)); outs.append(o)
     return [' | '.join(o) for o in outs]
 
+def ident_opts(p, parts, rnd):
+    """right name + mostly other structures on the same photo (nearest first), topped up with hand-written look-alikes;
+    keeps the right answer from standing out as the longest."""
+    right = p['opts'][0]; low = {right.lower()}
+    near = sorted((x for x in parts if x is not p), key=lambda x: (x['x'] - p['x']) ** 2 + (x['y'] - p['y']) ** 2)
+    pick = []
+    for x in near:
+        n = x['opts'][0]
+        if len(pick) < 3 and n.lower() not in low and not (n.lower() in right.lower() or right.lower() in n.lower()): pick.append(n); low.add(n.lower())
+    for n in p['opts'][1:]:
+        if len(pick) < 4 and n.lower() not in low: pick.append(n); low.add(n.lower())
+    if len(pick) >= 4 and len(right) > max(len(x) for x in pick) + 2:  # swap in a longer look-alike if one exists
+        longer = [n for n in p['opts'][1:] + [x['opts'][0] for x in near] if n.lower() not in low and len(n) >= len(right) - 2]
+        if longer: pick[min(range(len(pick)), key=lambda i: len(pick[i]))] = longer[0]
+    return [right] + pick[:4]
+
+def groups_of(names):
+    n = len(names)
+    if n < 3: return [], names
+    k = n // 3; sizes = [3] * k
+    for i in range(n - 3 * k): sizes[i % k] += 1  # remainders make some groups of 4
+    out, i = [], 0
+    for z in sizes:
+        if z > 4: out.append(names[i:i + 3]); out.append(names[i + 3:i + z]); i += z; continue
+        out.append(names[i:i + z]); i += z
+    return [g for g in out if len(g) >= 3], [x for g in out if len(g) < 3 for x in g]
+
 def build():
     out = []
     for it in ITEMS:
@@ -602,34 +641,47 @@ def build():
             if p['x'] > 1 or p['y'] > 1: p['x'], p['y'] = round(p['x'] / W, 4), round(p['y'] / H, 4)
         img = {}
         for L, tag in ((900, 'src'), (1400, 'src2x')):
-            c = im.copy(); c.thumbnail((L, L)); p = 'img/sc/mast-%s-%d.webp' % (it['key'], L)
-            c.save(os.path.join(R, p), 'WEBP', quality=80, method=6); img[tag] = p
+            c = im.copy(); c.thumbnail((L, L)); pth = 'img/sc/mast-%s-%d.webp' % (it['key'], L)
+            c.save(os.path.join(R, pth), 'WEBP', quality=80, method=6); img[tag] = pth
             if L == 900: img['w'], img['h'] = c.size
             else: img['w2x'] = c.size[0]
         img['alt'] = it['alt']; img['credit'] = it['credit']
-        qs, byname, rnd = [], {}, random.Random(it['id'])
-        for n, p in enumerate(it['parts'], 1):
-            byname[p['name']] = p; pin = [dict(x=p['x'], y=p['y'], c='red')]
-            qs.append(dict(k='p%d' % n, type='short', text='Identify the part marked by the red pin', answer=p['opts'][0], opts=p['opts'], explain=p['explain'], pins=pin))
+        meta = META.get(it['id'], {})
+        qs, rnd = [], random.Random(it['id'])
+        byname = {p['name']: p for p in it['parts']}
+        # each part is tested once: parts with follow-ups get their own pin; the rest are named in 3-4-pin groups
+        solo = [p for p in it['parts'] if p['follow']]
+        grouped, extra = groups_of([p['name'] for p in it['parts'] if not p['follow']])
+        solo += [byname[n] for n in extra]
+        solo.sort(key=lambda p: it['parts'].index(p))
+        for n, p in enumerate(solo, 1):
+            pin = [dict(x=p['x'], y=p['y'], c='red')]
+            qs.append(dict(k='p%d' % n, type='short', text='Identify the structure at the red pin', answer=p['opts'][0], opts=ident_opts(p, it['parts'], rnd), explain=p['explain'], pins=pin))
             for m, f in enumerate(p['follow'], 1):
                 qs.append(dict(k='p%d%s' % (n, 'abcdef'[m - 1]), type='short', text=f['text'], answer=f['opts'][0], opts=f['opts'], explain=f['explain'], pins=pin, about=p['opts'][0]))
-        pool = [p['name'] for p in it['parts']]
-        for n, names in enumerate(it.get('multi', []), 1):
-            cols = COL[:len(names)]
-            opts = multi_opts(names, pool, rnd)
-            qs.append(dict(k='m%d' % n, type='short', text='Identify the parts marked by the ' + ', '.join(cols[:-1]) + ' and ' + cols[-1] + ' pins', answer=opts[0], opts=opts, multi=cols,
-                           explain='Read the pins in order: ' + '; '.join('%s: %s' % (c.capitalize(), x) for c, x in zip(cols, names)) + '.',
+        pool = [p['opts'][0] for p in it['parts']]
+        for n, names in enumerate(grouped, 1):
+            cols = COL[:len(names)]; right = [byname[x]['opts'][0] for x in names]
+            opts = multi_opts(right, pool, rnd)
+            qs.append(dict(k='m%d' % n, type='short', text='Identify the structures at the ' + ', '.join(cols[:-1]) + ' and ' + cols[-1] + ' pins', answer=opts[0], opts=opts, multi=cols,
+                           explain=' '.join('%s: %s.' % (c.capitalize(), byname[x]['explain']) for c, x in zip(cols, names)),
                            pins=[dict(x=byname[x]['x'], y=byname[x]['y'], c=c) for c, x in zip(cols, names)]))
-        out.append(dict(id=it['id'], spec=it['spec'], system=it['system'], set='mset-1', order=len(out), title=it['name'], lead='', name=it['name'], image=img, pointers=[], questions=qs))
+        out.append(dict(id=it['id'], spec=it['spec'], system=it['system'], set='mset-1', order=len(out), title=meta.get('title', it['name']), view=meta.get('view', ''),
+                        replaces=meta.get('replaces', []), lead='', name=it['name'], image=img, pointers=[], questions=qs))
     systems = json.load(open(os.path.join(R, 'data/steeplechase/grossorig.json')))['systems']
     d = {"note": "Label every part: one photo, pins drawn by the app. Built by editor/sc-mastery.py.", "systems": systems,
          "sets": [{"id": "mset-1", "title": "Label every part"}], "stations": out}
     json.dump(d, open(os.path.join(R, 'data/steeplechase/mastery.json'), 'w'), ensure_ascii=False, indent=1)
-    # the same quality rules as the hand-written options: no duplicates, right answer not the longest
+    seen = {}
     for st in out:
         for q in st['questions']:
-            o = q['opts']; assert len(o) == len(set(o)), (st['id'], q['k'])
-            if len(o) > 2 and not q.get('multi') and len(o[0]) > max(len(x) for x in o[1:]) + 2: print('right answer is longest:', st['id'], q['k'], o[0])
+            o = q['opts']; assert len(o) == len(set(o)), (st['id'], q['k'], o)
+            if len(o) < 4 and not q.get('multi'): print('few options:', st['id'], q['k'])
+            if len(o) > 2 and not q.get('multi') and len(o[0]) > max(len(x) for x in o[1:]) + 2: print('right answer is longest:', st['id'], q['k'], o[0], o[1:])
+            if not q['k'].startswith('m') and '?' in q['text']:  # the same follow-up asked twice anywhere
+                key = q['text'].lower()
+                if key in seen: print('asked twice:', st['id'], seen[key], q['text'][:60])
+                seen[key] = st['id']
     print(len(out), 'items,', sum(len(s['questions']) for s in out), 'questions')
 
 build()

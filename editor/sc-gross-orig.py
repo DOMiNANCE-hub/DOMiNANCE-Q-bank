@@ -55,7 +55,7 @@ ST = [
    P("b", "Name the muscles that arise from the fossae above and below the spine, and their nerve", ["Supraspinatus (above the spine): suprascapular nerve", "Infraspinatus (below the spine): suprascapular nerve"], 2, "Both are rotator cuff muscles supplied by the suprascapular nerve (C5, C6). Supraspinatus starts abduction; infraspinatus laterally rotates the arm."),
    S("c", "After a shoulder injury a man cannot start lifting his arm sideways (the first 15°). Which muscle is most likely torn?", ("Supraspinatus", "Supraspinatus starts abduction (0–15°), deltoid carries it to 90°, and trapezius with serratus anterior rotate the scapula to take the arm above the head. The supraspinatus tendon is the most often torn part of the rotator cuff (SITS: supraspinatus, infraspinatus, teres minor, subscapularis)."), ["supraspinatus"])], False),
  ("O11", "p12", "Scapula - coracoid, acromion.jpg", "CC0", "ul", "Scapula: coracoid process", "Close-up of the upper end of a shoulder bone with two processes", [
-   S("a", "Identify the area painted red", ("Coracoid process", "The coracoid process projects forward from the upper border of the scapula, below the clavicle. The flat process behind it is the acromion."), ["coracoid process", "coracoid"]),
+   S("a", "Identify the area outlined in red", ("Coracoid process", "The coracoid process projects forward from the upper border of the scapula, below the clavicle. The flat process behind it is the acromion."), ["coracoid process", "coracoid"]),
    P("b", "List three muscles attached to it", ["Pectoralis minor", "Coracobrachialis", "Short head of biceps brachii"], 3, "Pectoralis minor inserts on it; coracobrachialis and the short head of biceps arise from its tip. Catch: the long head of biceps arises from the supraglenoid tubercle, not the coracoid."),
    S("c", "Which ligament joins this process to the clavicle and is torn in a severe acromioclavicular dislocation?", ("Coracoclavicular ligament (conoid and trapezoid parts)", "The coracoclavicular ligament (conoid and trapezoid parts) holds the clavicle down. When it tears as well as the acromioclavicular ligament, the clavicle rides up into a visible step."), ["coracoclavicular ligament", "coracoclavicular", "conoid and trapezoid ligaments", "conoid and trapezoid"])], False),
  ("O12", "w13", "Clavicula - dex.jpg", "CC0", "ul", "Clavicle", "Two S-shaped long bones", [
@@ -67,7 +67,7 @@ ST = [
    S("b", "Which nerve runs in the shallow groove winding obliquely across the back of its shaft?", ("Radial nerve", "The radial nerve runs with the profunda brachii artery in the radial (spiral) groove."), ["radial nerve", "radial"]),
    S("c", "A fracture through the middle of the shaft damages this nerve. What deformity of the hand results?", ("Wrist drop", "The wrist and finger extensors are paralysed, so the hand hangs down. Triceps is mostly spared, because its branches leave the nerve above the groove. There is numbness over a small patch on the back of the hand between the thumb and index finger."), ["wrist drop", "wristdrop", "drop wrist"])], False),
  ("O14", "p15", "Humerus - olecranon fossa (posterior).jpg", "CC0", "ul", "Humerus: lower end, posterior", "Lower end of an arm bone seen from behind", [
-   S("a", "Identify the area painted red", ("Olecranon fossa", "It receives the olecranon of the ulna when the elbow is fully straightened. On the front, the coronoid fossa takes the coronoid process in flexion."), ["olecranon fossa"]),
+   S("a", "Identify the area outlined in red", ("Olecranon fossa", "It receives the olecranon of the ulna when the elbow is fully straightened. On the front, the coronoid fossa takes the coronoid process in flexion."), ["olecranon fossa"]),
    S("b", "Which nerve lies in the groove behind the medial epicondyle?", ("Ulnar nerve", "The ulnar nerve can be rolled under the finger behind the medial epicondyle (the 'funny bone')."), ["ulnar nerve", "ulnar"]),
    P("c", "State two results of injury to this nerve at the elbow", ["Claw hand, worst in the ring and little fingers", "Weak finger abduction and adduction (wasted interossei)", "Numbness of the little finger and half the ring finger", "Positive Froment's sign (weak adductor pollicis)"], 2, "Catch (ulnar paradox): clawing is milder when the nerve is cut at the elbow than at the wrist, because the medial half of flexor digitorum profundus is also paralysed, so the fingers do not curl as much.")], False),
  ("O15", "w16", "Radius - distal end.jpg", "CC0", "ul", "Radius: lower end", "Lower ends of two forearm bones", [
@@ -76,10 +76,10 @@ ST = [
    S("c", "Which two carpal bones join this end of the bone?", ("Scaphoid and lunate", "The radius joins the scaphoid and lunate at the wrist joint. The triquetrum touches the articular disc, not the ulna directly."), ["scaphoid and lunate", "lunate and scaphoid", "scaphoid lunate"])], False),
  ("O16", "p17", "Ulna - olecranon (anterior, lateral).jpg", "CC0", "ul", "Ulna: upper end", "Upper ends of three forearm bones", [
    S("a", "Identify these bones", ("Ulna (upper end)", "A large hook-like upper end with a deep notch: the ulna."), ["ulna", "ulnae"]),
-   S("b", "Identify the area painted red on the left bone", ("Trochlear notch", "The trochlear notch, between the olecranon above and the coronoid process below, grips the trochlea of the humerus. Next to it, the radial notch takes the head of the radius."), ["trochlear notch", "semilunar notch"]),
+   S("b", "Identify the area outlined in red on the left bone", ("Trochlear notch", "The trochlear notch, between the olecranon above and the coronoid process below, grips the trochlea of the humerus. Next to it, the radial notch takes the head of the radius."), ["trochlear notch", "semilunar notch"]),
    S("c", "Which muscle inserts on the olecranon?", ("Triceps brachii", "Triceps inserts on the olecranon and straightens the elbow. Catch: brachialis inserts on the ulna (ulnar tuberosity), while biceps inserts on the radius (radial tuberosity)."), ["triceps", "triceps brachii"])], False),
  ("O17", "p18", "Femur - caput femoris (anterior).jpg", "CC0", "ll", "Femur: head and neck", "Upper end of a thigh bone seen from the front", [
-   S("a", "Identify the area painted red", ("Greater trochanter", "The greater trochanter is the large bump at the top of the femoral shaft, lateral to the neck. It can be felt on the side of the hip, about a hand's breadth below the iliac crest."), ["greater trochanter"]),
+   S("a", "Identify the area outlined in red", ("Greater trochanter", "The greater trochanter is the large bump at the top of the femoral shaft, lateral to the neck. It can be felt on the side of the hip, about a hand's breadth below the iliac crest."), ["greater trochanter"]),
    P("a2", "Name three muscles attached to it", ["Gluteus medius", "Gluteus minimus", "Piriformis", "Obturator internus with the gemelli", "Obturator externus (trochanteric fossa)"], 3, "Gluteus medius and minimus insert on it and are supplied by the superior gluteal nerve; if they are weak, the pelvis drops on the opposite side when the patient stands on one leg (positive Trendelenburg sign). Catch: gluteus maximus inserts on the gluteal tuberosity and iliotibial tract, not the greater trochanter."),
    S("b", "An elderly woman breaks the neck of this bone inside the joint capsule. Damage to which artery puts the head at risk of avascular necrosis?", ("Medial circumflex femoral artery", "The retinacular branches of the medial circumflex femoral artery run up along the neck to the head. An intracapsular fracture tears them. The small artery in the ligament of the head (from the obturator artery) is not enough in adults."), ["medial circumflex femoral artery", "medial circumflex femoral", "retinacular arteries", "medial femoral circumflex artery"]),
    P("c", "State two signs of a displaced fracture of the neck of this bone", ["The leg is shortened", "The leg is turned outwards (laterally rotated)", "Groin pain and inability to bear weight"], 2, "The shortening and lateral rotation come from the pull of the muscles across the hip, mainly iliopsoas and the gluteal muscles, on the shaft once it is free of the head.")], True),
@@ -93,7 +93,7 @@ ST = [
    S("c", "In which direction does it tend to dislocate?", ("Laterally", "The pull of quadriceps runs along the femur, which slopes inward, so it tends to pull the patella outward. The lowest fibres of vastus medialis and the high front of the lateral femoral condyle resist this. Catch: the lateral facet on the back is larger than the medial facet, which helps you side the bone."), ["laterally", "lateral", "outwards", "outward"])], False),
  ("O20", "p21", "Tibia - facies articularis superior.jpg", "CC0", "ll", "Tibia: upper articular surface", "Upper end of a leg bone seen from above", [
    S("a", "Identify the bone and surface shown", ("Upper articular surface of the tibia (tibial plateau)", "The flat upper surface of the tibia, with medial and lateral articular areas for the femoral condyles."), ["tibia", "tibial plateau", "superior articular surface of tibia", "upper end of tibia", "tibial condyles"]),
-   S("b", "Identify the area painted red", ("Intercondylar eminence", "The intercondylar eminence has medial and lateral tubercles. The anterior cruciate ligament attaches in front of it and the posterior cruciate ligament behind it."), ["intercondylar eminence", "intercondylar tubercles", "tibial spines", "intercondylar eminences"]),
+   S("b", "Identify the area outlined in red", ("Intercondylar eminence", "The intercondylar eminence has medial and lateral tubercles. The anterior cruciate ligament attaches in front of it and the posterior cruciate ligament behind it."), ["intercondylar eminence", "intercondylar tubercles", "tibial spines", "intercondylar eminences"]),
    S("c", "Which meniscus is torn more often?", ("Medial meniscus", "The medial meniscus is fixed to the tibial (medial) collateral ligament, so it cannot move out of the way when the knee twists. A blow to the outside of the knee can tear the medial collateral ligament, medial meniscus and anterior cruciate ligament together (the 'unhappy triad')."), ["medial meniscus", "medial"])], False),
  ("O21", "w22", "Tibia - malleolus medialis.jpg", "CC0", "ll", "Tibia: medial malleolus", "Lower end of a leg bone", [
    S("a", "Name the projection at the lower end of this bone", ("Medial malleolus (of the tibia)", "The medial malleolus is the inner ankle bump, on the tibia. The lateral malleolus is on the fibula and reaches lower."), ["medial malleolus", "medial malleolus of tibia"]),
@@ -113,40 +113,40 @@ ST = [
    S("c", "After a twisting (inversion) injury, an X-ray shows a fracture at the base of the 5th metatarsal. Which tendon pulled it off?", ("Fibularis (peroneus) brevis", "Fibularis brevis inserts on the tuberosity at the base of the 5th metatarsal. A sudden inversion pulls a fragment off (avulsion). Catch: a Jones fracture is a different break, a little further along the bone, and heals poorly."), ["fibularis brevis", "peroneus brevis", "peroneus brevis tendon", "fibularis brevis tendon"])], False),
 ]
 
-# Set 2: areas painted on the photo, as in the practical ("Identify the area painted red")
+# Set 2: areas painted on the photo, as in the practical ("Identify the area outlined in red")
 ST2 = [
- ("H01", "p04", "Cranium - mandibula (lateral view).jpg", "CC0", "hn", "Mandible: condylar and coronoid processes", "Mandible seen from the side, with areas painted red and blue", [
-   S("a", "Identify the area painted red", ("Condylar process (head of the mandible)", "The condylar process is the back process at the top of the ramus. Its head joins the mandibular fossa of the temporal bone. The front process is the coronoid process, for temporalis."), ["condylar process", "condyle", "head of mandible", "head of the mandible", "mandibular condyle", "condyle of mandible"]),
+ ("H01", "p04", "Cranium - mandibula (lateral view).jpg", "CC0", "hn", "Mandible: condylar and coronoid processes", "Mandible seen from the side, with areas outlined in red and blue", [
+   S("a", "Identify the area outlined in red", ("Condylar process (head of the mandible)", "The condylar process is the back process at the top of the ramus. Its head joins the mandibular fossa of the temporal bone. The front process is the coronoid process, for temporalis."), ["condylar process", "condyle", "head of mandible", "head of the mandible", "mandibular condyle", "condyle of mandible"]),
    S("b", "Which joint does it form?", ("Temporomandibular joint", "A synovial joint with an articular disc dividing it into upper and lower compartments: gliding happens in the upper one, hinge movement in the lower."), ["temporomandibular joint", "tmj", "temporomandibular"]),
    S("c", "Which muscle inserts on the neck just below it?", ("Lateral pterygoid", "Lateral pterygoid inserts on the pterygoid fovea of the neck and on the disc. It pulls the head forward to open the mouth and protrude the jaw."), ["lateral pterygoid"]),
-   S("c2", "Identify the area painted blue, and the muscle that inserts on it", ("Coronoid process: temporalis", "The coronoid process is the thin, pointed front process of the ramus. Temporalis inserts on it (and down the front of the ramus); it closes the jaw and its back fibres pull the jaw backwards."), ["coronoid process temporalis", "coronoid process", "coronoid", "coronoid process and temporalis", "coronoid temporalis"]),
+   S("c2", "Identify the area outlined in blue, and the muscle that inserts on it", ("Coronoid process: temporalis", "The coronoid process is the thin, pointed front process of the ramus. Temporalis inserts on it (and down the front of the ramus); it closes the jaw and its back fibres pull the jaw backwards."), ["coronoid process temporalis", "coronoid process", "coronoid", "coronoid process and temporalis", "coronoid temporalis"]),
    S("d", "When the jaw dislocates after a big yawn, where does the red part come to lie?", ("In front of the articular tubercle (eminence)", "The head slides forward over the articular tubercle and gets stuck in front of it, held by spasm of masseter, temporalis and medial pterygoid. It is reduced by pressing down on the back teeth, then pushing back."), ["in front of articular tubercle", "anterior to articular eminence", "in front of articular eminence", "anterior to articular tubercle", "infratemporal fossa"])]),
- ("H02", "n04", "Vertebra - axis (lateral view).jpg", "CC0", "back", "Axis: dens", "A vertebra seen from the side, with an upward peg painted red", [
+ ("H02", "n04", "Vertebra - axis (lateral view).jpg", "CC0", "back", "Axis: dens", "A vertebra seen from the side, with an upward peg outlined in red", [
    S("a", "Identify this bone", ("Axis (second cervical vertebra, C2)", "The axis is the only vertebra with a peg (the dens) rising from its body."), ["axis", "c2", "second cervical vertebra", "2nd cervical vertebra"]),
-   S("b", "Identify the area painted red", ("Dens (odontoid process)", "The dens is the body of the atlas that has fused to the axis during development. It projects up into the ring of the atlas."), ["dens", "odontoid process", "odontoid peg", "dens of axis", "odontoid"]),
+   S("b", "Identify the area outlined in red", ("Dens (odontoid process)", "The dens is the body of the atlas that has fused to the axis during development. It projects up into the ring of the atlas."), ["dens", "odontoid process", "odontoid peg", "dens of axis", "odontoid"]),
    S("c", "Which ligament holds the red part against the back of the anterior arch of the atlas?", ("Transverse ligament of the atlas", "The transverse ligament (part of the cruciform ligament) stops the dens moving back into the spinal cord. If it ruptures, as can happen in rheumatoid arthritis, the dens can compress the cord."), ["transverse ligament", "transverse ligament of atlas", "transverse ligament of the atlas", "cruciform ligament", "cruciate ligament of atlas"]),
    S("d", "Which movement happens mainly around the red part?", ("Rotation of the head (the 'no' movement)", "The atlas and skull turn around the dens at the atlanto-axial joints. Catch: nodding ('yes') happens at the atlanto-occipital joints."), ["rotation", "rotation of the head", "no movement", "turning the head", "side to side rotation"])]),
- ("H03", "n05", "Pelvis - os coxae (lateral view) 2.jpg", "CC0", "abdpel", "Hip bone: acetabulum and obturator foramen", "A hip bone seen from the side, with areas painted red and blue", [
-   S("a", "Identify the area painted red", ("Acetabulum", "The cup-shaped socket that holds the head of the femur. Its rim is deepened by a ring of fibrocartilage, the acetabular labrum."), ["acetabulum"]),
-   S("b", "Identify the opening painted blue", ("Obturator foramen", "The large opening between the pubis and ischium, closed in life by the obturator membrane except for a small canal at its top."), ["obturator foramen"]),
+ ("H03", "n05", "Pelvis - os coxae (lateral view) 2.jpg", "CC0", "abdpel", "Hip bone: acetabulum and obturator foramen", "A hip bone seen from the side, with areas outlined in red and blue", [
+   S("a", "Identify the area outlined in red", ("Acetabulum", "The cup-shaped socket that holds the head of the femur. Its rim is deepened by a ring of fibrocartilage, the acetabular labrum."), ["acetabulum"]),
+   S("b", "Identify the opening outlined in blue", ("Obturator foramen", "The large opening between the pubis and ischium, closed in life by the obturator membrane except for a small canal at its top."), ["obturator foramen"]),
    P("c", "Which three bones meet in the red area?", ["Ilium", "Ischium", "Pubis"], 3, "They meet at a Y-shaped cartilage in the floor of the acetabulum and fuse at about 15 to 17 years."),
    S("d", "Which nerve passes through the canal at the top of the blue opening?", ("Obturator nerve", "The obturator nerve (L2–L4) and vessels pass through the obturator canal to supply the adductor muscles of the thigh. A hernia here (obturator hernia) can press on the nerve and cause pain down the inner thigh."), ["obturator nerve", "obturator"])]),
- ("H04", "n09", "Radius - proximal end.jpg", "CC0", "ul", "Radius: head", "Upper ends of two forearm bones, one end painted red", [
+ ("H04", "n09", "Radius - proximal end.jpg", "CC0", "ul", "Radius: head", "Upper ends of two forearm bones, one end outlined in red", [
    S("a", "Identify these bones", ("Radius", "A small disc-shaped head on a narrow neck: the upper end of the radius."), ["radius", "radii"]),
-   S("b", "Identify the area painted red", ("Head of the radius", "The disc-shaped head has a shallow cup on top for the capitulum of the humerus and a smooth rim that turns in the radial notch of the ulna."), ["head of radius", "head of the radius", "radial head", "head"]),
+   S("b", "Identify the area outlined in red", ("Head of the radius", "The disc-shaped head has a shallow cup on top for the capitulum of the humerus and a smooth rim that turns in the radial notch of the ulna."), ["head of radius", "head of the radius", "radial head", "head"]),
    S("c", "Which ligament encircles it?", ("Annular ligament", "The annular ligament wraps round the head and is attached to the front and back of the radial notch of the ulna, holding the head in place while it turns in pronation and supination."), ["annular ligament", "annular ligament of radius"]),
    S("d", "A toddler is swung by the hands and then will not use one arm. What has happened to the red part?", ("It has slipped partly out of the annular ligament (pulled elbow)", "In young children the head is small, so a sudden pull can draw it partly through the annular ligament (radial head subluxation, 'nursemaid's elbow'). Turning the forearm into supination usually puts it back."), ["pulled elbow", "nursemaids elbow", "nursemaid's elbow", "subluxation", "radial head subluxation", "subluxed", "slipped out of annular ligament"])]),
- ("H05", "n14", "Femur - epicondylus lateralis et medialis (posterior view).jpg", "CC0", "ll", "Femur: intercondylar fossa", "Lower end of a thigh bone seen from behind, with an area painted red", [
-   S("a", "Identify the area painted red", ("Intercondylar fossa (notch)", "The deep notch between the two femoral condyles at the back of the lower end of the femur."), ["intercondylar fossa", "intercondylar notch"]),
+ ("H05", "n14", "Femur - epicondylus lateralis et medialis (posterior view).jpg", "CC0", "ll", "Femur: intercondylar fossa", "Lower end of a thigh bone seen from behind, with an area outlined in red", [
+   S("a", "Identify the area outlined in red", ("Intercondylar fossa (notch)", "The deep notch between the two femoral condyles at the back of the lower end of the femur."), ["intercondylar fossa", "intercondylar notch"]),
    P("b", "Name the ligaments attached to its walls, and where", ["Anterior cruciate: inner (medial) surface of the lateral condyle", "Posterior cruciate: inner (lateral) surface of the medial condyle"], 2, "Remember 'LAMP': the Lateral condyle takes the Anterior cruciate, the Medial condyle takes the Posterior. Each is named for where it attaches on the tibia."),
    S("c", "Which artery lies just behind this end of the bone and is at risk when it breaks just above the condyles?", ("Popliteal artery", "The popliteal artery lies deepest in the popliteal fossa, right against the back of the femur. In a supracondylar fracture, gastrocnemius tilts the lower fragment backwards onto the artery."), ["popliteal artery", "popliteal"])]),
- ("H06", "n15", "Pelvis - os coxae, os sacrum (frontal view).jpg", "CC0", "abdpel", "Pelvis: pubic symphysis and sacral promontory", "An articulated pelvis seen from the front, with areas painted red and blue", [
-   S("a", "Identify the joint painted red", ("Pubic symphysis", "The joint in the midline where the bodies of the two pubic bones meet."), ["pubic symphysis", "symphysis pubis", "symphysis"]),
+ ("H06", "n15", "Pelvis - os coxae, os sacrum (frontal view).jpg", "CC0", "abdpel", "Pelvis: pubic symphysis and sacral promontory", "An articulated pelvis seen from the front, with areas outlined in red and blue", [
+   S("a", "Identify the joint outlined in red", ("Pubic symphysis", "The joint in the midline where the bodies of the two pubic bones meet."), ["pubic symphysis", "symphysis pubis", "symphysis"]),
    S("b", "What type of joint is it?", ("Secondary cartilaginous joint (symphysis)", "The two bone ends are covered with hyaline cartilage and joined by a disc of fibrocartilage. It loosens a little in late pregnancy."), ["secondary cartilaginous", "secondary cartilaginous joint", "symphysis", "fibrocartilaginous", "cartilaginous", "fibrocartilaginous joint"]),
-   S("c", "Identify the area painted blue", ("Sacral promontory", "The front edge of the top of the S1 vertebral body, jutting into the pelvic inlet. It is the back landmark of the inlet."), ["sacral promontory", "promontory", "promontory of sacrum", "base of sacrum"]),
+   S("c", "Identify the area outlined in blue", ("Sacral promontory", "The front edge of the top of the S1 vertebral body, jutting into the pelvic inlet. It is the back landmark of the inlet."), ["sacral promontory", "promontory", "promontory of sacrum", "base of sacrum"]),
    S("d", "The distance from the blue area to the upper edge of the red joint is which diameter of the pelvic inlet?", ("True (anatomical) conjugate", "The true conjugate runs from the sacral promontory to the upper border of the pubic symphysis, about 11 cm. The obstetric conjugate, to the nearest point on the back of the symphysis, is a little shorter and is the narrowest space the baby's head must pass."), ["true conjugate", "anatomical conjugate", "conjugate", "anteroposterior diameter", "true conjugate diameter"])]),
- ("H07", "n01", "Cranium - lateral view.jpg", "CC0", "hn", "Skull: zygomatic arch", "A skull seen from the side, with a bar of bone painted red", [
-   S("a", "Identify the area painted red", ("Zygomatic arch", "The bar of bone on the side of the face, in front of the ear, that forms the cheekbone's link to the temporal bone."), ["zygomatic arch", "zygoma"]),
+ ("H07", "n01", "Cranium - lateral view.jpg", "CC0", "hn", "Skull: zygomatic arch", "A skull seen from the side, with a bar of bone outlined in red", [
+   S("a", "Identify the area outlined in red", ("Zygomatic arch", "The bar of bone on the side of the face, in front of the ear, that forms the cheekbone's link to the temporal bone."), ["zygomatic arch", "zygoma"]),
    P("b", "Which two bones form it?", ["Zygomatic process of the temporal bone", "Temporal process of the zygomatic bone"], 2, "The two processes meet at an oblique suture in the middle of the arch."),
    S("c", "Which muscle arises from its lower border?", ("Masseter", "Masseter runs from the arch down to the outer surface of the ramus and angle of the mandible, and closes the jaw. A depressed arch fracture can make opening the mouth painful."), ["masseter"]),
    S("d", "Which muscle passes deep to it to reach the coronoid process?", ("Temporalis", "Temporalis fans out from the temporal fossa, and its tendon passes under the arch to the coronoid process of the mandible."), ["temporalis", "temporal muscle"])]),
@@ -177,13 +177,13 @@ ST3 = [
    S("e", "Identify the cartilage labelled F, and give its vertebral level", ("Cricoid cartilage, at C6", "The only complete ring of cartilage in the airway, shaped like a signet ring, wide at the back. At C6 the larynx becomes the trachea and the pharynx becomes the oesophagus."), ["cricoid cartilage c6", "cricoid cartilage", "cricoid", "cricoid c6"]),
    S("f", "Name the orange, lobulated organ lying on the side of the model below B", ("Thyroid gland", "Its lobes lie on the sides of the larynx and trachea, joined by the isthmus over the 2nd to 4th tracheal rings. It moves up when you swallow because it is enclosed in the pretracheal fascia."), ["thyroid gland", "thyroid", "lobe of thyroid gland"])],
   "RWhitwam", "answer list removed"),
- ("M04", "r04", "Lung dissection model 1.jpg", "CC BY 2.0", "thorax", "Lungs and posterior mediastinum (model)", "A torso model with the front chest wall removed, the lungs cut open, an area painted red and a tube painted blue", [
-   S("a", "Identify the part of the lung painted red", ("Middle lobe", "The middle lobe lies between the horizontal fissure above and the oblique fissure below. Only the right lung has one."), ["middle lobe", "right middle lobe", "middle lobe of right lung"]),
+ ("M04", "r04", "Lung dissection model 1.jpg", "CC BY 2.0", "thorax", "Lungs and posterior mediastinum (model)", "A torso model with the front chest wall removed, the lungs cut open, an area outlined in red and a tube outlined in blue", [
+   S("a", "Identify the part of the lung outlined in red", ("Middle lobe", "The middle lobe lies between the horizontal fissure above and the oblique fissure below. Only the right lung has one."), ["middle lobe", "right middle lobe", "middle lobe of right lung"]),
    S("b", "So which lung is on the left side of this photo?", ("The right lung", "Only the right lung has three lobes and a horizontal fissure. Remember the photo shows the model from the front, so the patient's right is on your left."), ["right lung", "right"]),
-   S("c", "Identify the muscular tube painted blue", ("Oesophagus", "In the posterior mediastinum the oesophagus lies behind the trachea and the left atrium, with the descending aorta beside it on the left. An enlarged left atrium presses on it and can make swallowing difficult."), ["oesophagus", "esophagus"]),
+   S("c", "Identify the muscular tube outlined in blue", ("Oesophagus", "In the posterior mediastinum the oesophagus lies behind the trachea and the left atrium, with the descending aorta beside it on the left. An enlarged left atrium presses on it and can make swallowing difficult."), ["oesophagus", "esophagus"]),
    S("d", "The light-blue ringed tube divides in the middle of the photo. Name the ridge inside it at that point, and its vertebral level", ("Carina, at T4/T5 (sternal angle)", "The trachea divides into the two main bronchi at the level of the sternal angle. The carina inside is very sensitive and starts the cough reflex."), ["carina t4 t5", "carina", "carina at sternal angle", "carina t4/t5", "carina t5"]),
    S("e", "Name the large red vessel running down beside the blue tube", ("Descending thoracic aorta", "It continues from the arch of the aorta at the level of T4, runs down on the left of the vertebral column and leaves through the aortic hiatus at T12."), ["descending aorta", "descending thoracic aorta", "thoracic aorta", "aorta"])],
-  "John Campbell", "areas painted"),
+  "John Campbell", ""),
  ("M05", "r05", "Heart model front back views.png", "CC BY-SA 4.0", "thorax", "Heart: front view (model)", "A heart model seen from the front and from behind, with letters A to S", [
    S("a", "On the front view, identify the chamber labelled A", ("Left ventricle", "It forms the apex and most of the left border of the heart."), ["left ventricle"]),
    S("b", "Identify the vessel labelled D", ("Superior vena cava", "It forms from the two brachiocephalic veins behind the 1st right costal cartilage and enters the right atrium at the 3rd costal cartilage."), ["superior vena cava", "svc"]),
@@ -207,13 +207,13 @@ ST3 = [
    S("e", "Identify the muscle labelled F", ("Papillary muscle", "It contracts with the ventricle to keep the chordae taut. If one ruptures after a heart attack, the mitral valve leaks suddenly."), ["papillary muscle", "papillary muscles"]),
    S("f", "Identify the valve labelled H", ("Aortic valve", "A semilunar valve with three cusps. The coronary arteries arise from the aortic sinuses just above two of its cusps. It is heard best at the right 2nd intercostal space."), ["aortic valve", "aortic semilunar valve"])],
   "RWhitwam", ""),
- ("M08", "r08", "Moulage of Trunk.JPG", "CC BY-SA 4.0", "abdpel", "Abdominal organs (torso model)", "A torso model with the chest and abdomen opened, with a small area painted red and a strip painted blue", [
-   S("a", "Identify the organ painted red, under the edge of the liver", ("Gallbladder", "Its fundus projects below the liver edge at the tip of the right 9th costal cartilage, where the lateral edge of rectus meets the costal margin."), ["gallbladder", "gall bladder", "fundus of gallbladder"]),
-   S("b", "Identify the fold painted blue on the front of the liver", ("Falciform ligament", "A sickle-shaped fold of peritoneum joining the front of the liver to the anterior abdominal wall and diaphragm. It marks the boundary between the anatomical right and left lobes."), ["falciform ligament", "falciform"]),
+ ("M08", "r08", "Moulage of Trunk.JPG", "CC BY-SA 4.0", "abdpel", "Abdominal organs (torso model)", "A torso model with the chest and abdomen opened, with a small area outlined in red and a strip outlined in blue", [
+   S("a", "Identify the organ outlined in red, under the edge of the liver", ("Gallbladder", "Its fundus projects below the liver edge at the tip of the right 9th costal cartilage, where the lateral edge of rectus meets the costal margin."), ["gallbladder", "gall bladder", "fundus of gallbladder"]),
+   S("b", "Identify the fold outlined in blue on the front of the liver", ("Falciform ligament", "A sickle-shaped fold of peritoneum joining the front of the liver to the anterior abdominal wall and diaphragm. It marks the boundary between the anatomical right and left lobes."), ["falciform ligament", "falciform"]),
    S("c", "Which fetal remnant runs in the free lower edge of the blue fold?", ("Ligamentum teres (remnant of the left umbilical vein)", "In portal hypertension, small veins alongside it open up and spread out from the umbilicus (caput medusae)."), ["ligamentum teres", "round ligament of liver", "ligamentum teres hepatis", "left umbilical vein"]),
    S("d", "Identify the organ marked 32", ("Stomach", "Here its greater curvature faces down; the red vessel along it is the gastro-omental arcade, from which the greater omentum hangs (removed in this model)."), ["stomach"]),
    S("e", "Name the grey-green bowel with sacculations crossing the abdomen below the stomach", ("Transverse colon", "The transverse colon hangs on its own mesentery (the transverse mesocolon), so it can sag low. Its sacculations are haustra."), ["transverse colon", "colon", "large intestine"])],
-  "Realmastery", "areas painted"),
+  "Realmastery", ""),
  ("M09", "r09", "Numbered organs 1.png", "CC BY-SA 4.0", "abdpel", "Torso model: organs 1", "Several views of a torso model with organs numbered", [
    S("a", "Identify the gland numbered 30", ("Thyroid gland", "It lies on the front and sides of the larynx and upper trachea."), ["thyroid gland", "thyroid"]),
    S("b", "Identify the gland numbered 20, in front of the ear", ("Parotid gland", "The largest salivary gland. Its duct crosses masseter and opens opposite the upper 2nd molar; the facial nerve runs through the gland."), ["parotid gland", "parotid"]),
@@ -231,12 +231,25 @@ ST3 = [
    S("f", "Identify the organ numbered 18", ("Liver", "The largest gland in the body, mostly under the right ribs, attached to the diaphragm by the coronary and triangular ligaments."), ["liver"])],
   "RWhitwam", ""),
 ]
-EDITED = {"w09": "specimen label removed", "w18": "specimen label removed", "w25": "specimen label removed", "p18": "specimen label removed; area painted"}
+EDITED = {"w09": "specimen label removed", "w18": "specimen label removed", "w25": "specimen label removed", "p18": "specimen label removed"}
+
+# Painted areas are no longer baked into the photos: the app draws them as outlines (station marks),
+# so the bone surface stays visible and students can switch to the plain photo.
+# Shapes come from the painting specs used before (normalised coordinates).
+MARKS = {}
+def load_marks(src):
+    import json as _j
+    m = {}
+    for f, pre in (('hl/spec1.json', 'p'), ('hl/spec3.json', 'p'), ('hl/spec2.json', 'n')):
+        for k, v in _j.load(open(os.path.join(src, f))).items(): m[pre + k[1:]] = v['shapes']
+    ws = _j.load(open('/tmp/wm/spec.json')); m['r04'] = ws['lung']['shapes']; m['r08'] = ws['trunk']['shapes']
+    return m
 
 def photo_path(key, src):
-    # w: plain photo; p: our painted copy of photo NN; n: painted second-batch photo
+    # w: plain photo; p/n: photo NN with areas marked by the app; r: model photo
+    if key in ('r04', 'r08'): return {'r04': '/tmp/wm/lung.jpg', 'r08': '/tmp/wm/trunk.jpg'}[key]
     if key[0] == 'r': return '/tmp/wr/%s.jpg' % key
-    return os.path.join(src, {'w': 'img/w%s.jpg', 'p': 'hl/h%s.jpg', 'n': 'hl/n%s.jpg'}[key[0]] % key[1:])
+    return os.path.join(src, {'w': 'img/w%s.jpg', 'p': 'img/w%s.jpg', 'n': 'img2/n%s.jpg'}[key[0]] % key[1:])
 
 def build_images(src):
     from PIL import Image
@@ -247,7 +260,7 @@ def build_images(src):
         for L in (900, 1400):
             if L == 1400 and max(im.size) < 1500: continue
             c = im.copy(); c.thumbnail((L, L), Image.LANCZOS)
-            p = 'img/sc/gorig-%s-%d.webp' % (key, L)
+            p = 'img/sc/gorig-%s%s-%d.webp' % (key, 'm' if key in MARKS else '', L)
             c.save(os.path.join(R, p), 'WEBP', quality=80, method=6)
             if L == 900: out.update(src=p, w=c.size[0], h=c.size[1])
             else: out.update(src2x=p, w2x=c.size[0])
@@ -256,6 +269,8 @@ def build_images(src):
 
 def main():
     # python3 editor/sc-gross-orig.py /tmp/wc   (folder holding img/wNN.jpg and hl/hNN.jpg, hl/nNN.jpg)
+    global MARKS
+    MARKS = load_marks(sys.argv[1] if len(sys.argv) > 1 else '/tmp/wc')
     if len(sys.argv) > 1: IM = build_images(sys.argv[1])
     else: IM = {s['image']['key'].split('/')[1]: {k: s['image'][k] for k in ('src', 'w', 'h', 'src2x', 'w2x') if k in s['image']} for s in json.load(open(OUT))['stations']}
     st = []
@@ -263,12 +278,12 @@ def main():
         for i, (sid, key, f, lic, sysid, name, alt, qs, *rest) in enumerate(lst):
             im = dict(key='grossorig/' + key, alt=alt, **IM[key])
             by, extra = (rest[0], rest[1]) if len(rest) >= 2 else ("MAKY.OREL", "")
-            note = 'resized' + ('; ' + EDITED[key] if key in EDITED else '; area painted' if key[0] in 'pn' else '') + ('; ' + extra if extra else '')
+            note = 'resized' + ('; ' + EDITED[key] if key in EDITED else '') + ('; areas marked in the app' if key in MARKS else '') + ('; ' + extra if extra else '')
             im['credit'] = {"by": by, "lic": lic, "url": C + f.replace(' ', '_'), "note": note}
-            st.append({"id": "GO-" + sid, "spec": "model" if sid.startswith("M") else "bone", "system": sysid, "set": setid, "order": len(st), "title": "Station %d" % (i + 1), "lead": "", "image": im, "pointers": [], "questions": qs, "name": name})
-    d = {"note": "DOMiNANCE Originals for the gross steeplechase, on openly licensed real-bone photos by MAKY.OREL (Wikimedia Commons). Set 2 has areas painted by us. Built by editor/sc-gross-orig.py.",
+            st.append({"id": "GO-" + sid, "spec": "model" if sid.startswith("M") else "bone", "system": sysid, "set": setid, "order": len(st), "title": "Station %d" % (i + 1), "lead": "", "image": im, "pointers": [], "marks": MARKS.get(key, []), "questions": qs, "name": name})
+    d = {"note": "DOMiNANCE Originals for the gross steeplechase, on openly licensed real-bone photos by MAKY.OREL (Wikimedia Commons). Some stations have areas outlined by the app (station marks). Built by editor/sc-gross-orig.py.",
          "systems": json.load(open(os.path.join(R, 'data/steeplechase/gross.json')))['systems'],
-         "sets": [{"id": "oset-1", "title": "Originals Set 1: bones"}, {"id": "oset-2", "title": "Originals Set 2: painted areas"}, {"id": "oset-3", "title": "Originals Set 3: models"}], "stations": st}
+         "sets": [{"id": "oset-1", "title": "Originals Set 1: bones"}, {"id": "oset-2", "title": "Originals Set 2: marked areas"}, {"id": "oset-3", "title": "Originals Set 3: models"}], "stations": st}
     json.dump(d, open(OUT, 'w'), ensure_ascii=False, indent=1)
     print(len(st), 'stations ->', OUT)
 

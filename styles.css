@@ -644,9 +644,11 @@ body:has(.overlay),body:has(.zoom),body:has(.sczoom),body:has(.sclearn){overflow
 .mqtop{margin:-6px 0 8px}.mqtop .pos{text-align:left}.mqsub{margin:6px 0 0;color:var(--muted);font-size:13.5px}
 .mqrun .mqnav{margin-top:14px}.mqrun .mqnav .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .mqgh{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--muted)}.mqsheet .mqgrid{max-height:55vh;overflow:auto}.mqgrid .grid{padding-top:0}.mqgrid .dot{height:40px}.scexitov .sheet>.grid{max-height:42vh;overflow:auto}
-@media (max-width:899px){.mqrun .scleft{position:sticky;top:0;z-index:3;padding-top:4px;background:var(--bg)}.mqrun .scleft .sccredit{margin:0;padding-bottom:4px}.mqrun .scstage{margin-bottom:6px;max-height:34vh;aspect-ratio:auto;height:34vh}
+@media (max-width:899px){.mqrun .scleft{position:sticky;top:0;z-index:3;padding-top:4px;background:var(--bg)}.mqrun .scleft .sccredit{margin:0;padding-bottom:4px}.mqrun .scstage{margin-bottom:6px;max-height:42vh;aspect-ratio:auto;height:42vh}
 .mqrun .mqnav{position:sticky;bottom:0;z-index:4;margin-left:-16px;margin-right:-16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--edge)}}
 .folders+.setup{margin-top:18px}
 .mqspec{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin-top:2px}.mqspec button small{display:block;font-size:11.5px;font-weight:500;opacity:.8}
 .mlist{display:flex;flex-direction:column;gap:3px}.mlist>span{display:flex;align-items:center;gap:8px}.mlist i{flex:none;width:11px;height:11px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .mqabout{display:inline-flex;align-items:center;gap:7px;margin:0 0 2px;padding:3px 10px;border-radius:999px;background:var(--panel2);font-size:13px;color:var(--muted)}.mqabout i{width:10px;height:10px;border-radius:50%;border:1.5px solid #fff}
+.markbtn{position:absolute;left:8px;bottom:8px;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;border:0;font:inherit;font-size:12px}
+body.nomarks .scpic svg{display:none}.mqview{margin:0 0 4px;font-size:12.5px;color:var(--muted)}
