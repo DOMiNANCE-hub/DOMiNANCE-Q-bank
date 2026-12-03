@@ -1,0 +1,955 @@
+{
+ "note": "Text-only gross anatomy stations: picture the specimen from the description. Built by editor/sc-theory.py from editor/theory/*.py.",
+ "systems": [
+  {
+   "id": "cvs",
+   "title": "Cardiovascular: mediastinum, heart and great vessels",
+   "emo": "🫀"
+  }
+ ],
+ "sets": [
+  {
+   "id": "tset-all",
+   "title": "All topics, mixed"
+  }
+ ],
+ "stations": [
+  {
+   "id": "TH-cvs-01",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 0,
+   "title": "Station 1",
+   "lead": "Picture the chest cut in the midline. Between the two pleural sacs lies a central partition. An imaginary plane runs from the sternal angle back to the lower border of T4, cutting this partition into an upper and a lower part.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the part above this plane",
+     "type": "short",
+     "answer": "Superior mediastinum",
+     "accept": [
+      "superior mediastinum",
+      "superior"
+     ],
+     "explain": "The plane through the sternal angle and the T4/T5 disc (transverse thoracic plane) separates the superior mediastinum above from the inferior mediastinum below.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "List the subdivisions of the part below the plane",
+     "type": "points",
+     "points": [
+      "Anterior mediastinum",
+      "Middle mediastinum",
+      "Posterior mediastinum"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Anterior mediastinum; Middle mediastinum; Posterior mediastinum",
+     "explain": "The pericardium is the key: anterior mediastinum lies in front of it, middle mediastinum is the pericardium and heart, posterior mediastinum lies behind it (in front of T5–T12)."
+    },
+    {
+     "k": "c",
+     "text": "In which subdivision does the heart lie?",
+     "type": "short",
+     "answer": "Middle mediastinum",
+     "accept": [
+      "middle mediastinum",
+      "middle"
+     ],
+     "explain": "The middle mediastinum holds the heart in its pericardium, the roots of the great vessels, the phrenic nerves and the main bronchi.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "An adult has a mass behind the sternum, in front of the pericardium. In which subdivision is it?",
+     "type": "short",
+     "answer": "Anterior mediastinum",
+     "accept": [
+      "anterior mediastinum",
+      "anterior"
+     ],
+     "explain": "The anterior mediastinum lies between the sternum and the pericardium. It holds fat, lymph nodes, sternopericardial ligaments and, in children, the lower part of the thymus. Masses here are remembered as the '4 Ts': thymoma, teratoma, thyroid (retrosternal) and 'terrible' lymphoma.",
+     "marks": 1
+    }
+   ],
+   "name": "Divisions of the mediastinum"
+  },
+  {
+   "id": "TH-cvs-02",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 1,
+   "title": "Station 2",
+   "lead": "Imagine removing the manubrium and looking back into the superior mediastinum, then peeling it away layer by layer from front to back.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "List the main layers you meet, from front to back",
+     "type": "points",
+     "points": [
+      "Thymus (or its fatty remnant)",
+      "Great veins: brachiocephalic veins and superior vena cava",
+      "Arch of the aorta and its three branches",
+      "Trachea",
+      "Oesophagus"
+     ],
+     "need": 5,
+     "marks": 5,
+     "answer": "Thymus (or its fatty remnant); Great veins: brachiocephalic veins and superior vena cava; Arch of the aorta and its three branches; Trachea; Oesophagus",
+     "explain": "Thymus, veins, arteries, airway, gut. The nerves (phrenic, vagus, left recurrent laryngeal) and the thoracic duct run among these layers, and the vertebral column (T1–T4) lies behind."
+    },
+    {
+     "k": "b",
+     "text": "Which nerve hooks under the arch of the aorta?",
+     "type": "short",
+     "answer": "Left recurrent laryngeal nerve",
+     "accept": [
+      "left recurrent laryngeal nerve",
+      "left recurrent laryngeal",
+      "recurrent laryngeal nerve",
+      "recurrent laryngeal"
+     ],
+     "explain": "The left vagus gives off the left recurrent laryngeal nerve, which hooks under the arch, just lateral to the ligamentum arteriosum, then runs up in the groove between the trachea and oesophagus. Catch: the right recurrent laryngeal nerve hooks under the right subclavian artery instead.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "A patient with a large aneurysm of the aortic arch develops a hoarse voice. Explain why",
+     "type": "points",
+     "points": [
+      "The aneurysm stretches or compresses the left recurrent laryngeal nerve",
+      "This paralyses the muscles of the left vocal fold"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "The aneurysm stretches or compresses the left recurrent laryngeal nerve; This paralyses the muscles of the left vocal fold",
+     "explain": "The left recurrent laryngeal nerve supplies all the intrinsic muscles of the left half of the larynx except cricothyroid. Lung cancer at the left hilum and an enlarged left atrium (Ortner's syndrome) can do the same."
+    }
+   ],
+   "name": "Superior mediastinum: layers"
+  },
+  {
+   "id": "TH-cvs-03",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 2,
+   "title": "Station 3",
+   "lead": "Imagine the space behind the pericardium and the diaphragm's upper surface, in front of the bodies of T5 to T12.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "List four structures found in this space",
+     "type": "points",
+     "points": [
+      "Descending thoracic aorta",
+      "Oesophagus",
+      "Thoracic duct",
+      "Azygos and hemiazygos veins",
+      "Vagus nerves (oesophageal plexus)",
+      "Sympathetic trunks and splanchnic nerves"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Descending thoracic aorta; Oesophagus; Thoracic duct; Azygos and hemiazygos veins; Vagus nerves (oesophageal plexus); Sympathetic trunks and splanchnic nerves",
+     "explain": "Strictly, the sympathetic trunks lie just lateral to the posterior mediastinum on the heads of the ribs, but they are usually listed with it."
+    },
+    {
+     "k": "b",
+     "text": "The thoracic duct runs up between which two structures?",
+     "type": "short",
+     "answer": "The aorta and the azygos vein",
+     "accept": [
+      "aorta and azygos vein",
+      "azygos vein and aorta",
+      "aorta and azygos",
+      "azygos and aorta",
+      "descending aorta and azygos vein"
+     ],
+     "explain": "Behind the oesophagus, the thoracic duct lies between the descending aorta on its left and the azygos vein on its right. At about T5 it crosses to the left and runs up into the superior mediastinum.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "A patient with mitral stenosis has a hugely enlarged left atrium and difficulty swallowing. Which posterior mediastinal structure is being pressed on?",
+     "type": "short",
+     "answer": "Oesophagus",
+     "accept": [
+      "oesophagus",
+      "esophagus"
+     ],
+     "explain": "The left atrium forms most of the back of the heart and lies directly in front of the oesophagus. A barium swallow shows the oesophagus pushed backwards. This is also why a probe in the oesophagus gives such good pictures of the heart (transoesophageal echo).",
+     "marks": 1
+    }
+   ],
+   "name": "Posterior mediastinum"
+  },
+  {
+   "id": "TH-cvs-04",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 3,
+   "title": "Station 4",
+   "lead": "Imagine the heart in place in the chest, as its outline appears on a frontal chest X-ray.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which chamber forms most of the right border?",
+     "type": "short",
+     "answer": "Right atrium",
+     "accept": [
+      "right atrium"
+     ],
+     "explain": "The right border is formed by the right atrium, with the superior vena cava above it.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which chamber forms most of the front (sternocostal) surface?",
+     "type": "short",
+     "answer": "Right ventricle",
+     "accept": [
+      "right ventricle"
+     ],
+     "explain": "The right ventricle forms most of the sternocostal surface, which is why a stab wound to the front of the chest most often enters it.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which chamber forms most of the base (posterior surface)?",
+     "type": "short",
+     "answer": "Left atrium",
+     "accept": [
+      "left atrium"
+     ],
+     "explain": "The base faces backwards and is formed mainly by the left atrium, with the four pulmonary veins entering it. Catch: the base is at the back, not the bottom; the heart rests on the diaphragm by its inferior (diaphragmatic) surface, formed mainly by the ventricles.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Where is the apex beat normally felt?",
+     "type": "short",
+     "answer": "Left 5th intercostal space, in the midclavicular line",
+     "accept": [
+      "left 5th intercostal space midclavicular line",
+      "5th intercostal space midclavicular line",
+      "left fifth intercostal space midclavicular line",
+      "5th left intercostal space",
+      "left 5th intercostal space"
+     ],
+     "explain": "The apex (left ventricle) lies about 9 cm from the midline in the left 5th intercostal space. A displaced apex beat suggests an enlarged heart or a shift of the mediastinum.",
+     "marks": 1
+    }
+   ],
+   "name": "Heart: borders and surfaces"
+  },
+  {
+   "id": "TH-cvs-05",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 4,
+   "title": "Station 5",
+   "lead": "Imagine the pericardial sac has been opened from the front and you slide your hand behind the heart.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Your fingers enter a blind recess behind the left atrium, bounded by the pulmonary veins and the inferior vena cava. Name it",
+     "type": "short",
+     "answer": "Oblique sinus",
+     "accept": [
+      "oblique sinus",
+      "oblique pericardial sinus"
+     ],
+     "explain": "The oblique sinus is a cul-de-sac formed by the reflection of serous pericardium around the veins. You cannot pass a finger out of it.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Your finger passes from side to side behind the aorta and pulmonary trunk, in front of the superior vena cava. Name this passage",
+     "type": "short",
+     "answer": "Transverse sinus",
+     "accept": [
+      "transverse sinus",
+      "transverse pericardial sinus"
+     ],
+     "explain": "The transverse sinus separates the arterial (aorta and pulmonary trunk) from the venous reflections. Surgeons pass a clamp or ligature through it to stop flow in both great arteries during heart surgery.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which nerve supplies the fibrous and parietal pericardium, so that its pain can be felt at the shoulder?",
+     "type": "short",
+     "answer": "Phrenic nerve",
+     "accept": [
+      "phrenic nerve",
+      "phrenic"
+     ],
+     "explain": "The phrenic nerve (C3–C5) runs down on the pericardium. Pain from it is referred to the C4 dermatome over the shoulder. The visceral layer (epicardium) is insensitive to pain.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Fluid rapidly fills the sac after a stab wound (cardiac tamponade). State two results",
+     "type": "points",
+     "points": [
+      "The heart is squeezed and cannot fill, so output and blood pressure fall",
+      "Neck veins distend (raised JVP)",
+      "Heart sounds become muffled"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "The heart is squeezed and cannot fill, so output and blood pressure fall; Neck veins distend (raised JVP); Heart sounds become muffled",
+     "explain": "The fibrous pericardium cannot stretch quickly, so the pressure in the sac rises and stops the heart filling. Low blood pressure, raised JVP and muffled heart sounds form Beck's triad. Treatment: draw the fluid off with a needle (pericardiocentesis), entering below the xiphoid process."
+    }
+   ],
+   "name": "Pericardium and its sinuses"
+  },
+  {
+   "id": "TH-cvs-06",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 5,
+   "title": "Station 6",
+   "lead": "Imagine the right atrium opened through its front wall. The back part of its wall is smooth, the front part is ridged with parallel muscle bands, and a vertical muscular ridge separates the two.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the smooth part",
+     "type": "short",
+     "answer": "Sinus venarum",
+     "accept": [
+      "sinus venarum",
+      "sinus venarum cavarum"
+     ],
+     "explain": "The sinus venarum develops from the sinus venosus, which is why the venae cavae open into it. The rough part (with pectinate muscles) is the true atrium, from the primitive atrium, and includes the auricle.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the vertical ridge between the smooth and rough parts",
+     "type": "short",
+     "answer": "Crista terminalis",
+     "accept": [
+      "crista terminalis"
+     ],
+     "explain": "The crista terminalis matches the sulcus terminalis on the outside. The SA node lies at its upper end, near the opening of the SVC.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the oval depression on the septal wall",
+     "type": "short",
+     "answer": "Fossa ovalis",
+     "accept": [
+      "fossa ovalis"
+     ],
+     "explain": "The fossa ovalis is the remnant of the foramen ovale; its raised margin is the limbus (annulus) ovalis. In about 1 in 4 adults a probe can still pass through (probe-patent foramen ovale).",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name four openings into this chamber",
+     "type": "points",
+     "points": [
+      "Superior vena cava",
+      "Inferior vena cava (with a rudimentary valve)",
+      "Coronary sinus (with its valve)",
+      "Right atrioventricular (tricuspid) orifice",
+      "Anterior cardiac veins and venae cordis minimae"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Superior vena cava; Inferior vena cava (with a rudimentary valve); Coronary sinus (with its valve); Right atrioventricular (tricuspid) orifice; Anterior cardiac veins and venae cordis minimae",
+     "explain": "The coronary sinus opens between the IVC opening and the tricuspid orifice. The tricuspid orifice is the only outlet."
+    }
+   ],
+   "name": "Right atrium: interior"
+  },
+  {
+   "id": "TH-cvs-07",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 6,
+   "title": "Station 7",
+   "lead": "Imagine looking into the right ventricle. A muscular band runs from the septum to the base of the anterior papillary muscle. The upper part, leading to the pulmonary trunk, is smooth.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the muscular band",
+     "type": "short",
+     "answer": "Septomarginal trabecula (moderator band)",
+     "accept": [
+      "septomarginal trabecula",
+      "moderator band"
+     ],
+     "explain": "The septomarginal trabecula carries the right bundle branch to the anterior papillary muscle, so that it contracts in time to tense the cusps. It also stops the ventricle over-distending (hence 'moderator band').",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the smooth outflow part",
+     "type": "short",
+     "answer": "Infundibulum (conus arteriosus)",
+     "accept": [
+      "infundibulum",
+      "conus arteriosus"
+     ],
+     "explain": "The infundibulum is smooth because it comes from the bulbus cordis. The rest of the cavity is rough with trabeculae carneae.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the muscular ridge separating the inflow from the outflow part",
+     "type": "short",
+     "answer": "Supraventricular crest",
+     "accept": [
+      "supraventricular crest",
+      "crista supraventricularis"
+     ],
+     "explain": "The supraventricular crest lies between the tricuspid and pulmonary orifices, so blood flows in through one and out through the other at an angle.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the cusps of the valve at the inflow",
+     "type": "points",
+     "points": [
+      "Anterior",
+      "Posterior",
+      "Septal"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Anterior; Posterior; Septal",
+     "explain": "The tricuspid valve has anterior, posterior and septal cusps. Chordae tendineae join their edges to the papillary muscles, which stop the cusps turning inside out (everting) when the ventricle contracts."
+    }
+   ],
+   "name": "Right ventricle: interior"
+  },
+  {
+   "id": "TH-cvs-08",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 7,
+   "title": "Station 8",
+   "lead": "Now picture the left ventricle. Its wall is much thicker than the right's, its cavity is circular in cross-section, and its inflow valve has only two cusps.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Explain why its wall is so much thicker than the right ventricle's",
+     "type": "points",
+     "points": [
+      "It pumps blood into the high-pressure systemic circulation",
+      "The right ventricle only pumps into the low-pressure pulmonary circulation"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "It pumps blood into the high-pressure systemic circulation; The right ventricle only pumps into the low-pressure pulmonary circulation",
+     "explain": "The left ventricle wall is about three times as thick as the right. Its cavity is circular in cross-section, while the right ventricle's is crescent-shaped (semilunar) because the septum bulges into it."
+    },
+    {
+     "k": "b",
+     "text": "Name the two-cusped valve",
+     "type": "short",
+     "answer": "Mitral (bicuspid) valve",
+     "accept": [
+      "mitral valve",
+      "mitral",
+      "bicuspid valve",
+      "bicuspid",
+      "left atrioventricular valve"
+     ],
+     "explain": "The mitral valve has an anterior and a posterior cusp. The anterior cusp lies between the inflow and the aortic outflow.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which part of the interventricular septum is the usual site of a ventricular septal defect?",
+     "type": "short",
+     "answer": "Membranous part",
+     "accept": [
+      "membranous part",
+      "membranous",
+      "membranous septum",
+      "membranous part of interventricular septum"
+     ],
+     "explain": "The thin membranous part lies at the top of the septum, near the aortic valve. It forms last in development, so it is the most common site of a VSD.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Weeks after a heart attack, a papillary muscle in this ventricle ruptures. Which valve now leaks?",
+     "type": "short",
+     "answer": "Mitral valve (mitral regurgitation)",
+     "accept": [
+      "mitral valve",
+      "mitral",
+      "mitral regurgitation",
+      "mitral incompetence"
+     ],
+     "explain": "Without the papillary muscle pulling on the chordae, a mitral cusp is pushed back into the left atrium during systole, so blood leaks backwards (regurgitation). It gives a pansystolic murmur at the apex.",
+     "marks": 1
+    }
+   ],
+   "name": "Left ventricle and valves"
+  },
+  {
+   "id": "TH-cvs-09",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 8,
+   "title": "Station 9",
+   "lead": "You hold a stethoscope to a patient's chest and want to listen to each heart valve. Remember: where a valve sounds best is not where it lies.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Where do you listen to the aortic valve?",
+     "type": "short",
+     "answer": "Right 2nd intercostal space, at the edge of the sternum",
+     "accept": [
+      "right 2nd intercostal space",
+      "right second intercostal space",
+      "2nd right intercostal space",
+      "right 2nd intercostal space at sternal edge"
+     ],
+     "explain": "Aortic sound is carried up the aorta, which runs to the right of the sternum. Anatomically, the aortic valve lies behind the left half of the sternum at the 3rd intercostal space.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Where do you listen to the pulmonary valve?",
+     "type": "short",
+     "answer": "Left 2nd intercostal space, at the edge of the sternum",
+     "accept": [
+      "left 2nd intercostal space",
+      "left second intercostal space",
+      "2nd left intercostal space",
+      "left 2nd intercostal space at sternal edge"
+     ],
+     "explain": "The pulmonary valve lies highest of all, behind the left 3rd costal cartilage, and is heard over the left 2nd intercostal space.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Where do you listen to the tricuspid valve?",
+     "type": "short",
+     "answer": "Lower left edge of the sternum (left 4th–5th intercostal space)",
+     "accept": [
+      "lower left sternal edge",
+      "left lower sternal border",
+      "left 4th intercostal space",
+      "left 5th intercostal space at sternal edge",
+      "lower left sternal border"
+     ],
+     "explain": "The tricuspid valve lies behind the sternum at the 4th intercostal space and is heard at the lower left sternal edge.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Where do you listen to the mitral valve?",
+     "type": "short",
+     "answer": "At the apex: left 5th intercostal space, midclavicular line",
+     "accept": [
+      "apex",
+      "apex of the heart",
+      "left 5th intercostal space midclavicular line",
+      "5th intercostal space midclavicular line"
+     ],
+     "explain": "The mitral valve lies behind the left half of the sternum at the 4th costal cartilage, but is heard best at the apex, where the left ventricle meets the chest wall. The order from top to bottom of where the valves lie is P, A, M, T.",
+     "marks": 1
+    }
+   ],
+   "name": "Listening to the valves"
+  },
+  {
+   "id": "TH-cvs-10",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 9,
+   "title": "Station 10",
+   "lead": "Imagine the root of the aorta with its three bulging aortic sinuses, two of which give rise to the coronary arteries.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which artery arises from the anterior (right) aortic sinus?",
+     "type": "short",
+     "answer": "Right coronary artery",
+     "accept": [
+      "right coronary artery",
+      "right coronary",
+      "rca"
+     ],
+     "explain": "The right coronary artery arises from the anterior aortic sinus and the left coronary artery from the left posterior sinus. The right posterior sinus gives no artery (the 'non-coronary' sinus).",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "What decides whether a heart is called right- or left-dominant?",
+     "type": "short",
+     "answer": "Which artery gives the posterior interventricular artery",
+     "accept": [
+      "which artery gives the posterior interventricular artery",
+      "origin of the posterior interventricular artery",
+      "posterior interventricular artery",
+      "which gives posterior interventricular artery",
+      "posterior descending artery"
+     ],
+     "explain": "In about 70–80% of hearts the right coronary gives the posterior interventricular artery (right dominant). In about 10% it comes from the circumflex branch of the left coronary (left dominant).",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "A man collapses with a large anterior heart attack from a block of the so-called 'widow-maker' artery. Name the artery",
+     "type": "short",
+     "answer": "Anterior interventricular artery (left anterior descending)",
+     "accept": [
+      "anterior interventricular artery",
+      "left anterior descending artery",
+      "lad",
+      "left anterior descending",
+      "anterior interventricular"
+     ],
+     "explain": "The anterior interventricular (LAD) branch of the left coronary supplies the front of both ventricles and the front two-thirds of the septum, including most of the bundle branches. A block near its start kills a large part of the left ventricle.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which artery supplies the SA node in about 60% of people?",
+     "type": "short",
+     "answer": "Right coronary artery",
+     "accept": [
+      "right coronary artery",
+      "right coronary",
+      "rca"
+     ],
+     "explain": "The SA nodal branch comes from the right coronary in about 60% and from the circumflex in about 40%. The AV nodal artery usually comes from the right coronary, at the crux of the heart.",
+     "marks": 1
+    }
+   ],
+   "name": "Coronary arteries"
+  },
+  {
+   "id": "TH-cvs-11",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 10,
+   "title": "Station 11",
+   "lead": "Imagine turning the heart over to view its back. In the groove between the left atrium and left ventricle runs a wide venous channel about 3 cm long.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name this channel",
+     "type": "short",
+     "answer": "Coronary sinus",
+     "accept": [
+      "coronary sinus"
+     ],
+     "explain": "The coronary sinus runs in the posterior part of the coronary (atrioventricular) groove and opens into the right atrium.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which vein runs with the anterior interventricular artery and drains into this channel?",
+     "type": "short",
+     "answer": "Great cardiac vein",
+     "accept": [
+      "great cardiac vein",
+      "great cardiac"
+     ],
+     "explain": "The great cardiac vein starts at the apex, runs up with the anterior interventricular artery, then turns into the coronary groove with the circumflex artery to become the coronary sinus.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which vein runs with the posterior interventricular artery?",
+     "type": "short",
+     "answer": "Middle cardiac vein",
+     "accept": [
+      "middle cardiac vein",
+      "middle cardiac"
+     ],
+     "explain": "The middle cardiac vein runs in the posterior interventricular groove. The small cardiac vein runs with the marginal branch of the right coronary.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Into which chamber does the channel open?",
+     "type": "short",
+     "answer": "Right atrium",
+     "accept": [
+      "right atrium"
+     ],
+     "explain": "It opens between the IVC opening and the tricuspid orifice, guarded by a small valve. Catch: the anterior cardiac veins skip the coronary sinus and open directly into the right atrium.",
+     "marks": 1
+    }
+   ],
+   "name": "Venous drainage of the heart"
+  },
+  {
+   "id": "TH-cvs-12",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 11,
+   "title": "Station 12",
+   "lead": "Follow the arch of the aorta from right to left as it curves backwards over the root of the left lung.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "List its branches in order",
+     "type": "points",
+     "points": [
+      "Brachiocephalic trunk",
+      "Left common carotid artery",
+      "Left subclavian artery"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Brachiocephalic trunk; Left common carotid artery; Left subclavian artery",
+     "explain": "The arch lies entirely in the superior mediastinum, beginning and ending at the level of the sternal angle."
+    },
+    {
+     "k": "b",
+     "text": "Behind which joint does the first branch divide?",
+     "type": "short",
+     "answer": "Right sternoclavicular joint",
+     "accept": [
+      "right sternoclavicular joint",
+      "sternoclavicular joint"
+     ],
+     "explain": "The brachiocephalic trunk divides behind the right sternoclavicular joint into the right subclavian and right common carotid arteries. Catch: on the left, the common carotid and subclavian come straight from the arch.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "The ligament joining the arch to the left pulmonary artery is the remnant of which fetal vessel?",
+     "type": "short",
+     "answer": "Ductus arteriosus",
+     "accept": [
+      "ductus arteriosus"
+     ],
+     "explain": "The ligamentum arteriosum is the remnant of the ductus arteriosus, which shunted blood from the pulmonary trunk to the aorta, bypassing the lungs. If it stays open after birth it causes a continuous ('machinery') murmur.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "A young man has high blood pressure in his arms, weak delayed femoral pulses and notching of his ribs on X-ray. Where is the narrowing usually found?",
+     "type": "short",
+     "answer": "Just beyond the left subclavian artery, near the ligamentum arteriosum",
+     "accept": [
+      "distal to left subclavian artery",
+      "beyond left subclavian artery",
+      "near ligamentum arteriosum",
+      "just beyond the left subclavian",
+      "at ligamentum arteriosum",
+      "isthmus of aorta"
+     ],
+     "explain": "This is coarctation of the aorta. Blood reaches the lower body through enlarged collaterals (internal thoracic to intercostal arteries); the swollen intercostal arteries erode the lower borders of the ribs (rib notching).",
+     "marks": 1
+    }
+   ],
+   "name": "Arch of the aorta"
+  },
+  {
+   "id": "TH-cvs-13",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 12,
+   "title": "Station 13",
+   "lead": "Follow the aorta as it passes behind the median arcuate ligament of the diaphragm into the abdomen, down the front of the lumbar vertebrae.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "At what vertebral level does it enter the abdomen?",
+     "type": "short",
+     "answer": "T12",
+     "accept": [
+      "t12",
+      "twelfth thoracic vertebra",
+      "12th thoracic vertebra"
+     ],
+     "explain": "The aorta passes through the aortic hiatus at T12, behind the diaphragm, so breathing does not squeeze it. Catch: the IVC passes at T8 and the oesophagus at T10 ('I 8 10 eggs at 12').",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name its three unpaired branches to the gut and the level of each",
+     "type": "points",
+     "points": [
+      "Coeliac trunk: T12",
+      "Superior mesenteric artery: L1",
+      "Inferior mesenteric artery: L3"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Coeliac trunk: T12; Superior mesenteric artery: L1; Inferior mesenteric artery: L3",
+     "explain": "These supply the foregut (coeliac), midgut (SMA) and hindgut (IMA)."
+    },
+    {
+     "k": "c",
+     "text": "Name the three branches of the first of these",
+     "type": "points",
+     "points": [
+      "Left gastric artery",
+      "Splenic artery",
+      "Common hepatic artery"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Left gastric artery; Splenic artery; Common hepatic artery",
+     "explain": "The coeliac trunk is very short, and divides just above the pancreas. The splenic artery is the largest and runs a twisting course along the upper border of the pancreas."
+    },
+    {
+     "k": "d",
+     "text": "At what level does the aorta divide, and into what?",
+     "type": "short",
+     "answer": "L4, into the right and left common iliac arteries",
+     "accept": [
+      "l4",
+      "l4 into common iliac arteries",
+      "l4 common iliac arteries",
+      "fourth lumbar vertebra"
+     ],
+     "explain": "The bifurcation at L4 lies at about the level of the umbilicus and the highest points of the iliac crests (supracristal plane). Catch: the IVC forms a level lower, at L5.",
+     "marks": 1
+    }
+   ],
+   "name": "Abdominal aorta and its branches"
+  },
+  {
+   "id": "TH-cvs-14",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 13,
+   "title": "Station 14",
+   "lead": "Imagine the veins of the superior mediastinum draining towards the right atrium. One vein crosses the midline behind the manubrium; another arches forward over the root of the right lung.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which two veins join to form the superior vena cava?",
+     "type": "short",
+     "answer": "Right and left brachiocephalic veins",
+     "accept": [
+      "right and left brachiocephalic veins",
+      "brachiocephalic veins",
+      "left and right brachiocephalic veins"
+     ],
+     "explain": "They join behind the lower border of the 1st right costal cartilage. The SVC then enters the right atrium at the level of the 3rd costal cartilage.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which vein arches over the root of the right lung to join the superior vena cava?",
+     "type": "short",
+     "answer": "Azygos vein",
+     "accept": [
+      "azygos vein",
+      "azygos",
+      "vena azygos"
+     ],
+     "explain": "The azygos vein runs up on the right of the vertebral bodies and arches forward over the right lung root at about T4 to end in the SVC. It links the SVC and IVC systems, so it can carry blood back to the heart if the IVC is blocked.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Explain why the left brachiocephalic vein is much longer than the right",
+     "type": "points",
+     "points": [
+      "The SVC lies to the right of the midline",
+      "So the left vein must cross the midline behind the manubrium to reach it"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "The SVC lies to the right of the midline; So the left vein must cross the midline behind the manubrium to reach it",
+     "explain": "The left brachiocephalic vein runs obliquely across, in front of the arch's three branches. In young children it can rise above the top of the manubrium, where it is at risk during a tracheostomy."
+    },
+    {
+     "k": "d",
+     "text": "Each brachiocephalic vein is formed by the union of which two veins?",
+     "type": "short",
+     "answer": "Internal jugular and subclavian veins",
+     "accept": [
+      "internal jugular and subclavian veins",
+      "subclavian and internal jugular veins",
+      "internal jugular and subclavian",
+      "subclavian and internal jugular"
+     ],
+     "explain": "They join behind the sternal end of the clavicle. The thoracic duct enters at the junction on the left, and the right lymphatic duct on the right.",
+     "marks": 1
+    }
+   ],
+   "name": "Great veins of the thorax"
+  },
+  {
+   "id": "TH-cvs-15",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 14,
+   "title": "Station 15",
+   "lead": "Picture the septum between the atria in a baby at the moment of its first breaths, as the lungs expand and the placenta is cut off.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the opening in this septum that is used before birth",
+     "type": "short",
+     "answer": "Foramen ovale",
+     "accept": [
+      "foramen ovale"
+     ],
+     "explain": "Blood from the IVC is directed by the crista dividens through the foramen ovale into the left atrium, bypassing the lungs.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Explain why it closes at birth",
+     "type": "points",
+     "points": [
+      "Pressure in the left atrium rises above that in the right",
+      "This pushes the flap (septum primum) against the septum secundum"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Pressure in the left atrium rises above that in the right; This pushes the flap (septum primum) against the septum secundum",
+     "explain": "With the first breaths, pulmonary blood flow and the return to the left atrium rise; with the placenta gone, the return to the right atrium falls. The flap is pressed shut at once and fuses over the following months."
+    },
+    {
+     "k": "c",
+     "text": "Name its remnant in the adult heart",
+     "type": "short",
+     "answer": "Fossa ovalis",
+     "accept": [
+      "fossa ovalis"
+     ],
+     "explain": "The floor of the fossa ovalis is the old septum primum (the flap); its rim, the limbus, is the edge of the septum secundum.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which other fetal shunt between the great arteries normally closes in the first days of life?",
+     "type": "short",
+     "answer": "Ductus arteriosus",
+     "accept": [
+      "ductus arteriosus"
+     ],
+     "explain": "The ductus arteriosus closes by muscle contraction, triggered by the rise in oxygen and fall in prostaglandins, and becomes the ligamentum arteriosum. A third shunt, the ductus venosus in the liver, becomes the ligamentum venosum.",
+     "marks": 1
+    }
+   ],
+   "name": "Interatrial septum before and after birth"
+  }
+ ]
+}

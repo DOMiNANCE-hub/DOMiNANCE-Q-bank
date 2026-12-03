@@ -10,8 +10,8 @@
 (function () {
   'use strict';
   const D = window.DQ, esc = D.esc, store = D.store, I = D.I;
-  const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals', gross: 'Gross past stations', grossorig: 'Gross DOMiNANCE Originals', deck: 'Review deck' };
-  const COLL_SUB = { past: 'Stations from past steeplechases, as set', originals: 'Our own stations from the micrograph pool', gross: 'Bones, models and cadaveric specimens from past practicals', grossorig: 'Our own stations on real-bone photos' };
+  const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals', gross: 'Gross past stations', grossorig: 'Gross DOMiNANCE Originals', theory: 'Theory stations', deck: 'Review deck' };
+  const COLL_SUB = { past: 'Stations from past steeplechases, as set', originals: 'Our own stations from the micrograph pool', gross: 'Bones, models and cadaveric specimens from past practicals', grossorig: 'Our own stations on real-bone photos', theory: 'No pictures: picture it from the description' };
   const RATE = [['dk', "Didn't know", 'bad'], ['partly', 'Partly', 'warn'], ['got', 'Got it', 'good'], ['mastered', 'Mastered', 'great']];
   const DUE_DAYS = { dk: 0, partly: 1, got: 3 }; // mastered leaves the deck
   const SC = { data: {}, run: null, last: null, timer: 0, zoom: 1 };
@@ -34,10 +34,10 @@
   // load only the collections a screen needs; the rest arrive in the background
   const collsFor = (r) => { const sub = r.sc || [];
     if (r.scTop === 'run' || r.scTop === 'results') { const R = r.scTop === 'run' ? SC.run || store.get(SAVE, null) : SC.last; return [...new Set(((R && R.keys) || []).map(k => String(k).split('|')[0]))]; }
-    if (sub[0] === 'deck') return ['past', 'originals', 'gross', 'grossorig'];
+    if (sub[0] === 'deck') return ['past', 'originals', 'gross', 'grossorig', 'theory'];
     if (COLL_SUB[sub[0]]) return [sub[0]];
     return []; };
-  const loadAll = () => Promise.all([load('past'), load('originals'), load('gross'), load('grossorig')]);
+  const loadAll = () => Promise.all([load('past'), load('originals'), load('gross'), load('grossorig'), load('theory')]);
   const learnOf = s => (typeof s.learn === 'string' ? (SC.learn || {})[s.learn] : s.learn) || null;
   const byKey = key => { const [c, id] = String(key).split('|'); return SC.data[c] && SC.data[c].byId[id]; };
   const keyOf = s => s.coll + '|' + s.id;
@@ -171,7 +171,7 @@
   }
   function aSide(s, R) {
     const k = keyOf(s);
-    const spec = s.name ? '<div class="specimen"><span>Specimen</span><b>' + esc(s.name) + '</b></div>' : '';
+    const spec = s.name ? '<div class="specimen"><span>' + (s.image ? 'Specimen' : 'Topic') + '</span><b>' + esc(s.name) + '</b></div>' : '';
     const cards = s.questions.map(q => {
       const t = R.typed[k + ':' + q.k];
       let mine = '';
@@ -229,8 +229,13 @@
     const deckRow = total ? (due ? row(base(r) + '/deck/all/due', I.refresh, 'Review deck', due + ' station' + (due === 1 ? '' : 's') + ' due now') : '<div class="row soon"><span class="ico">' + I.refresh + '</span><span class="txt"><span class="t">Review deck</span><span class="s">' + total + ' saved · nothing due right now</span></span></div>') : '';
     const hist = store.get('dq.sc.hist.' + r.year + '/' + r.course, []).slice(0, 5);
     const tab = store.get(TAB, 'micro');
-    const tabs = '<div class="seg sctabs" role="tablist" aria-label="Steeplechase type">' + [['micro', 'Microanatomy'], ['gross', 'Gross anatomy']].map(([k, l]) => '<button role="tab" data-a="sctab" data-v="' + k + '" aria-pressed="' + (tab === k) + '" aria-selected="' + (tab === k) + '">' + l + '</button>').join('') + '</div>';
+    const tabs = '<div class="seg sctabs" role="tablist" aria-label="Steeplechase type">' + [['micro', 'Microanatomy'], ['gross', 'Gross anatomy'], ['theory', 'Theory']].map(([k, l]) => '<button role="tab" data-a="sctab" data-v="' + k + '" aria-pressed="' + (tab === k) + '" aria-selected="' + (tab === k) + '">' + l + '</button>').join('') + '</div>';
     const head = D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }]) + '<h1>Steeplechase</h1>' + tabs;
+    if (tab === 'theory') { const td = SC.data.theory;
+      if (!td) load('theory').then(() => D.render(), () => {});
+      const sysRows = td ? td.systems.map(x => { const n = td.stations.filter(s => s.system === x.id).length; return row(base(r) + '/theory/sys/' + x.id, D.emo(x.emo), x.title, n + ' station' + (n === 1 ? '' : 's')); }).join('') : '';
+      return D.wrap(head + '<p class="lead">Gross anatomy stations without pictures. Each one describes the specimen in words: picture it, then answer as you would at the station.</p>' + resume +
+      '<div class="list">' + deckRow + row(base(r) + '/theory/set/tset-all', I.folders, 'All topics, mixed', td ? td.stations.length + ' stations' : 'Loading…') + sysRows + '</div>'); }
     if (tab === 'gross') return D.wrap(head + '<p class="lead">Spot stations on bones, models and cadaveric specimens, as in the gross anatomy practical.</p>' + resume +
       '<div class="list">' + deckRow + row(base(r) + '/gross', I.archive, 'Past stations', COLL_SUB.gross) +
       row(base(r) + '/grossorig', I.spark, 'DOMiNANCE Originals', COLL_SUB.grossorig) + '</div>');
