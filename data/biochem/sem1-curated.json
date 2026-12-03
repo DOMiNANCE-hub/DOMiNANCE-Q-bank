@@ -4532,113 +4532,11 @@
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
-        },
-        {
-          "label": "B",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "C",
           "text": "Both true, correct explanation"
         },
         {
-          "label": "D",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "E",
-          "text": "Both false"
-        }
-      ],
-      "correctAnswer": "C",
-      "why": "The reason is the direct mechanism.",
-      "topicId": "lipids",
-      "subtopic": "Cholesterol and bile acids",
-      "difficulty": "hard",
-      "lockOrder": true,
-      "notes": {}
-    },
-    {
-      "id": "dq-bio-ar2",
-      "type": "single-best",
-      "stem": "Assertion: Acetyl-CoA carboxylase catalyses the committed step of fatty-acid synthesis.\nReason: It adds carbon dioxide to acetyl-CoA to form malonyl-CoA.",
-      "options": [
-        {
-          "label": "A",
-          "text": "Both true, not correct explanation"
-        },
-        {
           "label": "B",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "C",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "D",
-          "text": "Both true, correct explanation"
-        },
-        {
-          "label": "E",
-          "text": "Both false"
-        }
-      ],
-      "correctAnswer": "D",
-      "why": "Malonyl-CoA formation is the committed, rate-limiting step.",
-      "topicId": "lipids",
-      "subtopic": "Fatty acid synthesis",
-      "difficulty": "hard",
-      "lockOrder": true,
-      "notes": {}
-    },
-    {
-      "id": "dq-bio-ar3",
-      "type": "single-best",
-      "stem": "Assertion: Fatty-acid synthesis and β-oxidation are not active at the same time.\nReason: Malonyl-CoA inhibits carnitine acyltransferase I, blocking fatty-acyl entry into mitochondria.",
-      "options": [
-        {
-          "label": "A",
           "text": "Both true, not correct explanation"
-        },
-        {
-          "label": "B",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "C",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "D",
-          "text": "Both false"
-        },
-        {
-          "label": "E",
-          "text": "Both true, correct explanation"
-        }
-      ],
-      "correctAnswer": "E",
-      "why": "This reciprocal control is the mechanism.",
-      "topicId": "lipids",
-      "subtopic": "Fatty acid synthesis",
-      "difficulty": "hard",
-      "lockOrder": true,
-      "notes": {}
-    },
-    {
-      "id": "dq-bio-ar4",
-      "type": "single-best",
-      "stem": "Assertion: Acetyl-CoA carboxylase requires biotin.\nReason: Biotin is a water-soluble vitamin of the B group.",
-      "options": [
-        {
-          "label": "A",
-          "text": "Both true, not correct explanation"
-        },
-        {
-          "label": "B",
-          "text": "Both true, correct explanation"
         },
         {
           "label": "C",
@@ -4654,6 +4552,108 @@
         }
       ],
       "correctAnswer": "A",
+      "why": "The reason is the direct mechanism.",
+      "topicId": "lipids",
+      "subtopic": "Cholesterol and bile acids",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-ar2",
+      "type": "single-best",
+      "stem": "Assertion: Acetyl-CoA carboxylase catalyses the committed step of fatty-acid synthesis.\nReason: It adds carbon dioxide to acetyl-CoA to form malonyl-CoA.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true, correct explanation"
+        },
+        {
+          "label": "B",
+          "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Malonyl-CoA formation is the committed, rate-limiting step.",
+      "topicId": "lipids",
+      "subtopic": "Fatty acid synthesis",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-ar3",
+      "type": "single-best",
+      "stem": "Assertion: Fatty-acid synthesis and β-oxidation are not active at the same time.\nReason: Malonyl-CoA inhibits carnitine acyltransferase I, blocking fatty-acyl entry into mitochondria.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true, correct explanation"
+        },
+        {
+          "label": "B",
+          "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "This reciprocal control is the mechanism.",
+      "topicId": "lipids",
+      "subtopic": "Fatty acid synthesis",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-ar4",
+      "type": "single-best",
+      "stem": "Assertion: Acetyl-CoA carboxylase requires biotin.\nReason: Biotin is a water-soluble vitamin of the B group.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true, correct explanation"
+        },
+        {
+          "label": "B",
+          "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "B",
       "why": "Both true, but its solubility class does not explain why the enzyme needs it; biotin is needed as the CO₂ carrier.",
       "topicId": "lipids",
       "subtopic": "Fatty acid synthesis",
@@ -4672,11 +4672,11 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Both true, not correct explanation"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -4687,7 +4687,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
+      "correctAnswer": "C",
       "why": "The complex does have a thioesterase, which releases the chain at 16 carbons, so the reason is false.",
       "topicId": "lipids",
       "subtopic": "Fatty acid synthesis",
@@ -4766,31 +4766,31 @@
     {
       "id": "dq-bio-ar8",
       "type": "single-best",
-      "stem": "Assertion: Essential fatty acids must be supplied in the diet.\nReason: Mammals cannot insert double bonds beyond carbon 9 of a fatty acid.",
+      "stem": "Assertion: Essential fatty acids must be supplied in the diet.\nReason: Mammals cannot insert any double bonds into fatty acids.",
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
-          "text": "Both true, correct explanation"
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "E",
-      "why": "Hence linoleate and linolenate are essential.",
+      "correctAnswer": "C",
+      "why": "The assertion is true: linoleic and α-linolenic acids must come from food. The reason is false: mammals do have desaturases and can insert double bonds, but only up to carbon 9 (Δ9). They cannot insert them beyond carbon 9, which is the real reason these fatty acids are essential.",
       "topicId": "lipids",
       "subtopic": "Fatty acid synthesis",
       "difficulty": "hard",
@@ -4804,26 +4804,26 @@
       "options": [
         {
           "label": "A",
-          "text": "Both false"
-        },
-        {
-          "label": "B",
           "text": "Both true, correct explanation"
         },
         {
-          "label": "C",
+          "label": "B",
           "text": "Both true, not correct explanation"
         },
         {
-          "label": "D",
+          "label": "C",
           "text": "Assertion true, Reason false"
         },
         {
-          "label": "E",
+          "label": "D",
           "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "E",
       "why": "Synthesis is cytosolic and carried out by a single multienzyme complex; both are false.",
       "topicId": "lipids",
       "subtopic": "Fatty acid synthesis",
@@ -4842,22 +4842,22 @@
         },
         {
           "label": "B",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "C",
           "text": "Both true, not correct explanation"
         },
         {
-          "label": "D",
+          "label": "C",
           "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
           "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
+      "correctAnswer": "D",
       "why": "Glucagon favours oxidation, so the assertion is false; the reason is true.",
       "topicId": "lipids",
       "subtopic": "Fatty acid synthesis",
@@ -4872,15 +4872,15 @@
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Both true, correct explanation"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -4891,7 +4891,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "C",
+      "correctAnswer": "A",
       "why": "Proteolytic feedback shortens the enzyme’s life.",
       "topicId": "lipids",
       "subtopic": "Cholesterol and bile acids",
@@ -4910,22 +4910,22 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both true, not correct explanation"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
           "text": "Both false"
         }
       ],
-      "correctAnswer": "D",
+      "correctAnswer": "B",
       "why": "Both true, but amphipathicity explains emulsification, not cholesterol elimination.",
       "topicId": "lipids",
       "subtopic": "Cholesterol and bile acids",
@@ -4948,18 +4948,18 @@
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
-          "text": "Assertion true, Reason false"
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "E",
+      "correctAnswer": "C",
       "why": "Insulin promotes dephosphorylation, the active form; phosphorylation inactivates it, so the reason is false.",
       "topicId": "lipids",
       "subtopic": "Cholesterol and bile acids",
@@ -4970,7 +4970,7 @@
     {
       "id": "dq-bio-ar14",
       "type": "single-best",
-      "stem": "Assertion: Citrate activates acetyl-CoA carboxylase.\nReason: A high citrate level signals plentiful two-carbon units for storage.",
+      "stem": "Assertion: Citrate activates acetyl-CoA carboxylase.\nReason: Citrate is the product of the acetyl-CoA carboxylase reaction.",
       "options": [
         {
           "label": "A",
@@ -4993,8 +4993,8 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
-      "why": "Fuel excess promotes fat synthesis.",
+      "correctAnswer": "C",
+      "why": "The assertion is true: citrate is a feed-forward activator that makes acetyl-CoA carboxylase polymerise into its active form, signalling plenty of two-carbon units. The reason is false: the product of acetyl-CoA carboxylase is malonyl-CoA, not citrate.",
       "topicId": "lipids",
       "subtopic": "Fatty acid synthesis",
       "difficulty": "hard",
@@ -5012,22 +5012,22 @@
         },
         {
           "label": "B",
-          "text": "Both false"
-        },
-        {
-          "label": "C",
           "text": "Both true, not correct explanation"
         },
         {
-          "label": "D",
+          "label": "C",
           "text": "Assertion true, Reason false"
         },
         {
-          "label": "E",
+          "label": "D",
           "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
+      "correctAnswer": "E",
       "why": "The liver makes bile acids using 7α-hydroxylase; both statements are false.",
       "topicId": "lipids",
       "subtopic": "Cholesterol and bile acids",
@@ -5038,31 +5038,31 @@
     {
       "id": "dq-bio-ar16",
       "type": "single-best",
-      "stem": "Assertion: Glycine is optically inactive.\nReason: Its R group is a hydrogen, so its α-carbon is not a chiral centre.",
+      "stem": "Assertion: Glycine is optically inactive.\nReason: Glycine is the smallest amino acid and makes up about a third of the residues in collagen.",
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both true, correct explanation"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
           "text": "Both false"
         }
       ],
-      "correctAnswer": "D",
-      "why": "No four different groups, no chirality.",
+      "correctAnswer": "B",
+      "why": "Both statements are true, but the reason does not explain the assertion. Glycine is optically inactive because its R group is a hydrogen atom, so its α-carbon carries two identical groups and is not a chiral centre. Its abundance in collagen is a separate fact.",
       "topicId": "nitrogen",
       "subtopic": "Amino acids and proteins",
       "difficulty": "hard",
@@ -5072,31 +5072,31 @@
     {
       "id": "dq-bio-ar17",
       "type": "single-best",
-      "stem": "Assertion: Serum AST and ALT rise in liver injury.\nReason: They are released from damaged hepatocytes.",
+      "stem": "Assertion: ALT is a more specific marker of heart muscle injury than AST.\nReason: AST and ALT are released into the blood from damaged hepatocytes.",
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
-          "text": "Both true, correct explanation"
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "E",
-      "why": "Leakage from injured cells raises the serum level.",
+      "correctAnswer": "D",
+      "why": "The assertion is false: ALT is found mainly in the liver, so it is the more specific marker of liver (not heart) injury; AST is also present in heart and skeletal muscle. The reason is true: both enzymes leak from damaged liver cells.",
       "topicId": "nitrogen",
       "subtopic": "Amino acid reactions",
       "difficulty": "hard",
@@ -5110,15 +5110,15 @@
       "options": [
         {
           "label": "A",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "B",
           "text": "Both true, correct explanation"
         },
         {
-          "label": "C",
+          "label": "B",
           "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -5129,7 +5129,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "C",
       "why": "They do have α-amino groups; the reason is false.",
       "topicId": "nitrogen",
       "subtopic": "Amino acid reactions",
@@ -5140,15 +5140,15 @@
     {
       "id": "dq-bio-ar19",
       "type": "single-best",
-      "stem": "Assertion: Proline cannot undergo transamination.\nReason: It has a secondary (imino) amino group that blocks the usual PLP chemistry.",
+      "stem": "Assertion: Proline undergoes transamination like most other amino acids.\nReason: Proline has a primary α-amino group.",
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Both true, correct explanation"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
@@ -5163,8 +5163,8 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
-      "why": "The secondary amino group is the reason.",
+      "correctAnswer": "E",
+      "why": "Both are false. Proline (with lysine and threonine) does not take part in transamination. Proline is an imino acid: its α-nitrogen is part of a ring, a secondary amine, which cannot form the usual Schiff base with pyridoxal phosphate.",
       "topicId": "nitrogen",
       "subtopic": "Amino acid reactions",
       "difficulty": "hard",
@@ -5186,18 +5186,18 @@
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Assertion true, Reason false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
           "text": "Both false"
         }
       ],
-      "correctAnswer": "C",
+      "correctAnswer": "D",
       "why": "Proteins use L-α-amino acids; the assertion is false, the reason true.",
       "topicId": "nitrogen",
       "subtopic": "Amino acids and proteins",
@@ -5216,22 +5216,22 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both true, not correct explanation"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
           "text": "Both false"
         }
       ],
-      "correctAnswer": "D",
+      "correctAnswer": "B",
       "why": "Both true, but the melting behaviour does not explain the zwitterion state.",
       "topicId": "nitrogen",
       "subtopic": "Amino acids and proteins",
@@ -5250,75 +5250,7 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "C",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "D",
-          "text": "Both false"
-        },
-        {
-          "label": "E",
           "text": "Both true, not correct explanation"
-        }
-      ],
-      "correctAnswer": "E",
-      "why": "Both true, but being biomarkers does not explain what class of enzyme they are.",
-      "topicId": "nitrogen",
-      "subtopic": "Amino acid reactions",
-      "difficulty": "hard",
-      "lockOrder": true,
-      "notes": {}
-    },
-    {
-      "id": "dq-bio-ar23",
-      "type": "single-best",
-      "stem": "Assertion: Glutamate dehydrogenase carries out oxidative deamination of glutamate.\nReason: It is allosterically activated by GTP and ATP.",
-      "options": [
-        {
-          "label": "A",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "B",
-          "text": "Both true, correct explanation"
-        },
-        {
-          "label": "C",
-          "text": "Both true, not correct explanation"
-        },
-        {
-          "label": "D",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "E",
-          "text": "Both false"
-        }
-      ],
-      "correctAnswer": "A",
-      "why": "GTP and ATP inhibit it; GDP and ADP activate it, so the reason is false.",
-      "topicId": "nitrogen",
-      "subtopic": "Amino acid reactions",
-      "difficulty": "hard",
-      "lockOrder": true,
-      "notes": {}
-    },
-    {
-      "id": "dq-bio-ar24",
-      "type": "single-best",
-      "stem": "Assertion: Transdeamination allows virtually all amino acids to be deaminated.\nReason: Amino groups are funnelled onto glutamate, which is then oxidatively deaminated.",
-      "options": [
-        {
-          "label": "A",
-          "text": "Both true, not correct explanation"
-        },
-        {
-          "label": "B",
-          "text": "Both true, correct explanation"
         },
         {
           "label": "C",
@@ -5334,6 +5266,74 @@
         }
       ],
       "correctAnswer": "B",
+      "why": "Both true, but being biomarkers does not explain what class of enzyme they are.",
+      "topicId": "nitrogen",
+      "subtopic": "Amino acid reactions",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-ar23",
+      "type": "single-best",
+      "stem": "Assertion: Glutamate dehydrogenase carries out oxidative deamination of glutamate.\nReason: It is allosterically activated by GTP and ATP.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true, correct explanation"
+        },
+        {
+          "label": "B",
+          "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "GTP and ATP inhibit it; GDP and ADP activate it, so the reason is false.",
+      "topicId": "nitrogen",
+      "subtopic": "Amino acid reactions",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-ar24",
+      "type": "single-best",
+      "stem": "Assertion: Transdeamination allows virtually all amino acids to be deaminated.\nReason: Amino groups are funnelled onto glutamate, which is then oxidatively deaminated.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true, correct explanation"
+        },
+        {
+          "label": "B",
+          "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "A",
       "why": "Collection then release of nitrogen is the mechanism.",
       "topicId": "nitrogen",
       "subtopic": "Amino acid reactions",
@@ -5356,18 +5356,18 @@
         },
         {
           "label": "C",
-          "text": "Both false"
-        },
-        {
-          "label": "D",
           "text": "Assertion true, Reason false"
         },
         {
-          "label": "E",
+          "label": "D",
           "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "C",
+      "correctAnswer": "E",
       "why": "Pepsin is activated by acid and works best near pH 2; both are false.",
       "topicId": "nitrogen",
       "subtopic": "Amino acid reactions",
@@ -5416,45 +5416,11 @@
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "C",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "D",
-          "text": "Both false"
-        },
-        {
-          "label": "E",
-          "text": "Both true, correct explanation"
-        }
-      ],
-      "correctAnswer": "E",
-      "why": "Tyrosine can then no longer be made.",
-      "topicId": "nitrogen",
-      "subtopic": "Amino acids and proteins",
-      "difficulty": "hard",
-      "lockOrder": true,
-      "notes": {}
-    },
-    {
-      "id": "dq-bio-ar28",
-      "type": "single-best",
-      "stem": "Assertion: The α-helix is a form of secondary structure.\nReason: Tertiary structure is stabilised by van der Waals forces, hydrogen bonds and ionic bonds.",
-      "options": [
-        {
-          "label": "A",
           "text": "Both true, not correct explanation"
-        },
-        {
-          "label": "B",
-          "text": "Both true, correct explanation"
         },
         {
           "label": "C",
@@ -5470,6 +5436,40 @@
         }
       ],
       "correctAnswer": "A",
+      "why": "Tyrosine can then no longer be made.",
+      "topicId": "nitrogen",
+      "subtopic": "Amino acids and proteins",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-ar28",
+      "type": "single-best",
+      "stem": "Assertion: The α-helix is a form of secondary structure.\nReason: Tertiary structure is stabilised by van der Waals forces, hydrogen bonds and ionic bonds.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true, correct explanation"
+        },
+        {
+          "label": "B",
+          "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "B",
       "why": "Both true, but the two statements concern different structural levels.",
       "topicId": "nitrogen",
       "subtopic": "Amino acids and proteins",
@@ -5488,45 +5488,11 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "C",
           "text": "Both true, not correct explanation"
         },
         {
-          "label": "D",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "E",
-          "text": "Both false"
-        }
-      ],
-      "correctAnswer": "B",
-      "why": "Those are glucogenic products; ketogenic amino acids give acetyl-CoA or acetoacetyl-CoA, so the reason is false.",
-      "topicId": "nitrogen",
-      "subtopic": "Amino acid reactions",
-      "difficulty": "hard",
-      "lockOrder": true,
-      "notes": {}
-    },
-    {
-      "id": "dq-bio-ar30",
-      "type": "single-best",
-      "stem": "Assertion: Cystine is formed from two molecules of cysteine.\nReason: Their sulfhydryl groups are joined by a disulfide bond.",
-      "options": [
-        {
-          "label": "A",
-          "text": "Both true, not correct explanation"
-        },
-        {
-          "label": "B",
-          "text": "Assertion true, Reason false"
-        },
-        {
           "label": "C",
-          "text": "Both true, correct explanation"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -5538,7 +5504,41 @@
         }
       ],
       "correctAnswer": "C",
-      "why": "Oxidation links the two thiols.",
+      "why": "Those are glucogenic products; ketogenic amino acids give acetyl-CoA or acetoacetyl-CoA, so the reason is false.",
+      "topicId": "nitrogen",
+      "subtopic": "Amino acid reactions",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-ar30",
+      "type": "single-best",
+      "stem": "Assertion: Cystine is formed from two molecules of cysteine.\nReason: The two cysteines are joined by a peptide bond between their side chains.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true, correct explanation"
+        },
+        {
+          "label": "B",
+          "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The assertion is true. The reason is false: the two sulfhydryl (–SH) groups are oxidised to form a disulfide (–S–S–) bond, not a peptide bond. Disulfide bonds stabilise the shape of many extracellular proteins.",
       "topicId": "nitrogen",
       "subtopic": "Amino acids and proteins",
       "difficulty": "hard",
@@ -5548,31 +5548,31 @@
     {
       "id": "dq-bio-ar31",
       "type": "single-best",
-      "stem": "Assertion: The hydroxyl radical is the most damaging reactive oxygen species.\nReason: It reacts avidly with lipids, proteins and nucleic acids.",
+      "stem": "Assertion: The hydroxyl radical is the most reactive and damaging reactive oxygen species.\nReason: Superoxide dismutase converts superoxide into hydrogen peroxide.",
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
-          "text": "Both true, correct explanation"
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "E",
-      "why": "Its reactivity makes it the most damaging.",
+      "correctAnswer": "B",
+      "why": "Both statements are true, but the reason does not explain the assertion. The hydroxyl radical is so damaging because it reacts instantly with almost any molecule nearby (lipids, proteins, DNA), and no enzyme removes it. SOD's reaction is a separate fact about removing superoxide.",
       "topicId": "ros",
       "subtopic": "Free radicals and antioxidants",
       "difficulty": "hard",
@@ -5586,15 +5586,15 @@
       "options": [
         {
           "label": "A",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "B",
           "text": "Both true, correct explanation"
         },
         {
-          "label": "C",
+          "label": "B",
           "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -5605,7 +5605,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "C",
       "why": "It has no unpaired electron; it is a non-radical ROS, so the reason is false.",
       "topicId": "ros",
       "subtopic": "Free radicals and antioxidants",
@@ -5616,15 +5616,15 @@
     {
       "id": "dq-bio-ar33",
       "type": "single-best",
-      "stem": "Assertion: Humans depend on dietary vitamin C.\nReason: Humans lack the enzyme L-gulonolactone oxidase.",
+      "stem": "Assertion: Most mammals, like humans, depend on dietary vitamin C.\nReason: Humans lack the enzyme L-gulonolactone oxidase.",
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Both true, correct explanation"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
@@ -5639,8 +5639,8 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
-      "why": "So ascorbate cannot be synthesised.",
+      "correctAnswer": "D",
+      "why": "The assertion is false: most mammals make their own vitamin C. Humans, other primates and guinea pigs cannot. The reason is true: humans lack L-gulonolactone oxidase, the last enzyme of the pathway, so they must get vitamin C from food.",
       "topicId": "ros",
       "subtopic": "Free radicals and antioxidants",
       "difficulty": "hard",
@@ -5658,11 +5658,11 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Both true, not correct explanation"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -5673,7 +5673,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "C",
+      "correctAnswer": "B",
       "why": "Both true, but its damage comes chiefly from forming the hydroxyl radical with metal ions, not from diffusion.",
       "topicId": "ros",
       "subtopic": "Free radicals and antioxidants",
@@ -5692,22 +5692,22 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both true, not correct explanation"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
           "text": "Both false"
         }
       ],
-      "correctAnswer": "D",
+      "correctAnswer": "B",
       "why": "Both true, but the two statements are unrelated.",
       "topicId": "ros",
       "subtopic": "Free radicals and antioxidants",
@@ -5734,14 +5734,14 @@
         },
         {
           "label": "D",
-          "text": "Both false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
-          "text": "Assertion false, Reason true"
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "E",
+      "correctAnswer": "D",
       "why": "Peroxynitrite is a non-radical reactive species, so the assertion is false; the reason is true.",
       "topicId": "ros",
       "subtopic": "Free radicals and antioxidants",
@@ -5794,22 +5794,22 @@
         },
         {
           "label": "B",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "C",
           "text": "Both true, not correct explanation"
         },
         {
-          "label": "D",
+          "label": "C",
           "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
           "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
+      "correctAnswer": "D",
       "why": "Catalase acts on hydrogen peroxide, not superoxide, so the assertion is false; the reason is true.",
       "topicId": "ros",
       "subtopic": "Free radicals and antioxidants",
@@ -5832,18 +5832,18 @@
         },
         {
           "label": "C",
-          "text": "Both false"
-        },
-        {
-          "label": "D",
           "text": "Assertion true, Reason false"
         },
         {
-          "label": "E",
+          "label": "D",
           "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "C",
+      "correctAnswer": "E",
       "why": "Hydrogen peroxide is a non-radical ROS, and the two families differ; both false.",
       "topicId": "ros",
       "subtopic": "Free radicals and antioxidants",
@@ -5854,31 +5854,31 @@
     {
       "id": "dq-bio-ar40",
       "type": "single-best",
-      "stem": "Assertion: NADPH is needed to regenerate reduced glutathione.\nReason: Glutathione reductase uses NADPH to reduce GSSG to GSH.",
+      "stem": "Assertion: NADPH is needed to regenerate reduced glutathione.\nReason: Glutathione reductase uses NADH from glycolysis to reduce GSSG to GSH.",
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both true, correct explanation"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
           "text": "Both false"
         }
       ],
-      "correctAnswer": "D",
-      "why": "The pentose phosphate pathway supplies this NADPH.",
+      "correctAnswer": "C",
+      "why": "The assertion is true. The reason is false: glutathione reductase uses NADPH, supplied mainly by the pentose phosphate pathway (glucose-6-phosphate dehydrogenase), not NADH. This is why G6PD deficiency leaves red cells open to oxidative damage.",
       "topicId": "ros",
       "subtopic": "Free radicals and antioxidants",
       "difficulty": "hard",
@@ -5896,75 +5896,7 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "C",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "D",
-          "text": "Both false"
-        },
-        {
-          "label": "E",
           "text": "Both true, not correct explanation"
-        }
-      ],
-      "correctAnswer": "E",
-      "why": "Both true, but where LDL is made does not explain its atherogenic effect once oxidised.",
-      "topicId": "ros",
-      "subtopic": "Free radicals and antioxidants",
-      "difficulty": "hard",
-      "lockOrder": true,
-      "notes": {}
-    },
-    {
-      "id": "dq-bio-ar42",
-      "type": "single-best",
-      "stem": "Assertion: Carotenoids act as antioxidants.\nReason: They donate electrons to regenerate catalase.",
-      "options": [
-        {
-          "label": "A",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "B",
-          "text": "Both true, correct explanation"
-        },
-        {
-          "label": "C",
-          "text": "Both true, not correct explanation"
-        },
-        {
-          "label": "D",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "E",
-          "text": "Both false"
-        }
-      ],
-      "correctAnswer": "A",
-      "why": "Carotenoids physically quench singlet oxygen; they do not regenerate catalase, so the reason is false.",
-      "topicId": "ros",
-      "subtopic": "Free radicals and antioxidants",
-      "difficulty": "hard",
-      "lockOrder": true,
-      "notes": {}
-    },
-    {
-      "id": "dq-bio-ar43",
-      "type": "single-best",
-      "stem": "Assertion: Neutrophils generate superoxide to kill microbes.\nReason: NADPH oxidase catalyses this respiratory burst.",
-      "options": [
-        {
-          "label": "A",
-          "text": "Both true, not correct explanation"
-        },
-        {
-          "label": "B",
-          "text": "Both true, correct explanation"
         },
         {
           "label": "C",
@@ -5980,7 +5912,75 @@
         }
       ],
       "correctAnswer": "B",
-      "why": "The burst is the microbicidal mechanism.",
+      "why": "Both true, but where LDL is made does not explain its atherogenic effect once oxidised.",
+      "topicId": "ros",
+      "subtopic": "Free radicals and antioxidants",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-ar42",
+      "type": "single-best",
+      "stem": "Assertion: Carotenoids act as antioxidants.\nReason: They donate electrons to regenerate catalase.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true, correct explanation"
+        },
+        {
+          "label": "B",
+          "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Carotenoids physically quench singlet oxygen; they do not regenerate catalase, so the reason is false.",
+      "topicId": "ros",
+      "subtopic": "Free radicals and antioxidants",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
+    },
+    {
+      "id": "dq-bio-ar43",
+      "type": "single-best",
+      "stem": "Assertion: In chronic granulomatous disease, neutrophils kill catalase-positive bacteria normally.\nReason: NADPH oxidase normally catalyses the respiratory burst that produces superoxide.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true, correct explanation"
+        },
+        {
+          "label": "B",
+          "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "The assertion is false: in chronic granulomatous disease NADPH oxidase is missing, so there is no respiratory burst, and patients suffer repeated infections with catalase-positive organisms (e.g. Staphylococcus aureus, Aspergillus). The reason is true.",
       "topicId": "ros",
       "subtopic": "Free radicals and antioxidants",
       "difficulty": "hard",
@@ -6002,18 +6002,18 @@
         },
         {
           "label": "C",
-          "text": "Both false"
-        },
-        {
-          "label": "D",
           "text": "Assertion true, Reason false"
         },
         {
-          "label": "E",
+          "label": "D",
           "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "C",
+      "correctAnswer": "E",
       "why": "It removes peroxides using glutathione, not superoxide or NADPH directly; both false.",
       "topicId": "ros",
       "subtopic": "Free radicals and antioxidants",
@@ -8458,11 +8458,11 @@
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Both true, correct explanation"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
@@ -8477,7 +8477,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
+      "correctAnswer": "A",
       "why": "This astrocyte reaction is directly protective (S7).",
       "topicId": "nitrogen",
       "subtopic": "Ammonia transport and the urea cycle",
@@ -8495,11 +8495,11 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Both true, not correct explanation"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -8510,7 +8510,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "C",
+      "correctAnswer": "B",
       "why": "Both are true, but urea simply being the main nitrogen end product is not why BUN reflects kidney function — that is because the kidneys excrete urea (S13, S22).",
       "topicId": "nitrogen",
       "subtopic": "Ammonia transport and the urea cycle",
@@ -8532,18 +8532,18 @@
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Assertion true, Reason false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
           "text": "Both false"
         }
       ],
-      "correctAnswer": "D",
+      "correctAnswer": "C",
       "why": "OTC is mitochondrial, but citrulline actually moves out into the cytosol (S22–S24).",
       "topicId": "nitrogen",
       "subtopic": "Ammonia transport and the urea cycle",
@@ -9168,11 +9168,11 @@
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Both true, correct explanation"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
@@ -9187,7 +9187,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
+      "correctAnswer": "A",
       "why": "The type II enzyme defect underlies the ocular and skin syndrome (S30–S31).",
       "topicId": "nitrogen",
       "subtopic": "Amino acid catabolism and inborn errors",
@@ -9205,11 +9205,11 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Both true, not correct explanation"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -9220,7 +9220,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "C",
+      "correctAnswer": "B",
       "why": "Both facts are true, but the urine odour does not explain the thiamine response — thiamine (as TPP) is the cofactor of branched-chain α-ketoacid dehydrogenase (S13, S42).",
       "topicId": "nitrogen",
       "subtopic": "Amino acid catabolism and inborn errors",
@@ -9878,11 +9878,11 @@
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Both true, correct explanation"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
@@ -9897,7 +9897,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
+      "correctAnswer": "A",
       "why": "This is the lecture's mechanism of connective-tissue injury (S10).",
       "topicId": "nitrogen",
       "subtopic": "Sulfur amino acid metabolism",
@@ -9915,11 +9915,11 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Both true, not correct explanation"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -9930,7 +9930,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "C",
+      "correctAnswer": "B",
       "why": "Both facts are true, but avidin binding does not explain biotin carboxylation (S24).",
       "topicId": "nitrogen",
       "subtopic": "Sulfur amino acid metabolism",
@@ -9956,14 +9956,14 @@
         },
         {
           "label": "D",
-          "text": "Both false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
-          "text": "Assertion false, Reason true"
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "D",
+      "correctAnswer": "E",
       "why": "Both claims are false: THF carries various one-carbon units and SAM donates methyl groups (S4, S22–S23).",
       "topicId": "nitrogen",
       "subtopic": "Sulfur amino acid metabolism",
@@ -10877,26 +10877,26 @@
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
-          "text": "Both true, correct explanation"
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "E",
+      "correctAnswer": "A",
       "why": "Ammonia S14–S15: lower ATP impairs active transport and nerve conduction.",
       "topicId": "nitrogen",
       "subtopic": "Ammonia transport and the urea cycle",
@@ -12546,44 +12546,11 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "C",
           "text": "Both true, not correct explanation"
         },
         {
-          "label": "D",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "E",
-          "text": "Both false"
-        }
-      ],
-      "correctAnswer": "B",
-      "why": "Carbon S17–S19, S38: low tyrosine availability can reduce pigmentation; the stated reason is false.",
-      "topicId": "nitrogen",
-      "subtopic": "Amino acid catabolism and inborn errors",
-      "difficulty": "hard",
-      "lockOrder": true
-    },
-    {
-      "id": "dq-bio-nit-144",
-      "type": "single-best",
-      "stem": "Assertion: Histidinaemia can lead to elevated histidine in blood.\nReason: Histidine ammonia lyase is deficient in this disorder.",
-      "options": [
-        {
-          "label": "A",
-          "text": "Both true, not correct explanation"
-        },
-        {
-          "label": "B",
-          "text": "Assertion true, Reason false"
-        },
-        {
           "label": "C",
-          "text": "Both true, correct explanation"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -12595,11 +12562,45 @@
         }
       ],
       "correctAnswer": "C",
-      "why": "Carbon S42: the enzyme defect explains the raised histidine.",
+      "why": "Carbon S17–S19, S38: low tyrosine availability can reduce pigmentation; the stated reason is false.",
       "topicId": "nitrogen",
       "subtopic": "Amino acid catabolism and inborn errors",
       "difficulty": "hard",
       "lockOrder": true
+    },
+    {
+      "id": "dq-bio-nit-144",
+      "type": "single-best",
+      "stem": "Assertion: Histidinaemia can lead to elevated histidine in blood.\nReason: Histidine decarboxylase, the enzyme that forms histamine, is deficient in this disorder.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both true, correct explanation"
+        },
+        {
+          "label": "B",
+          "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The assertion is true. The reason is false: histidinaemia is caused by deficiency of histidase (histidine ammonia lyase), the first enzyme in histidine breakdown. Histidine decarboxylase makes histamine and is not the enzyme affected.",
+      "topicId": "nitrogen",
+      "subtopic": "Amino acid catabolism and inborn errors",
+      "difficulty": "hard",
+      "lockOrder": true,
+      "notes": {}
     },
     {
       "id": "dq-bio-nit-145",
@@ -13668,7 +13669,7 @@
     {
       "id": "dq-bio-nit-178",
       "type": "single-best",
-      "stem": "Assertion: Methyl transfer from S-adenosylmethionine yields S-adenosylhomocysteine.\nReason: Methyltransferases transfer a methyl group from SAM to an acceptor.",
+      "stem": "Assertion: Methyl transfer from S-adenosylmethionine (SAM) yields S-adenosylhomocysteine.\nReason: SAM is formed from methionine and ATP.",
       "options": [
         {
           "label": "A",
@@ -13691,12 +13692,13 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
-      "why": "Sulfur S5 figure: SAM donates methyl groups to acceptors, yielding SAH.",
+      "correctAnswer": "B",
+      "why": "Both are true, but the reason does not explain the assertion. SAH is formed because a methyltransferase removes the methyl group from SAM and passes it to an acceptor, leaving SAH. How SAM is made (methionine + ATP) is a separate fact.",
       "topicId": "nitrogen",
       "subtopic": "Sulfur amino acid metabolism",
       "difficulty": "hard",
-      "lockOrder": true
+      "lockOrder": true,
+      "notes": {}
     },
     {
       "id": "dq-bio-nit-179",
@@ -13709,11 +13711,11 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Both true, not correct explanation"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -13724,7 +13726,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
+      "correctAnswer": "C",
       "why": "Sulfur S14: most are asymptomatic; only some have liver abnormalities.",
       "topicId": "nitrogen",
       "subtopic": "Sulfur amino acid metabolism",
@@ -14092,7 +14094,7 @@
     {
       "id": "dq-bio-haem-ar-02",
       "type": "single-best",
-      "stem": "Assertion: Haem represses transcription of the ALA synthase gene.\nReason: Haem is the end product of the pathway and acts as a feedback inhibitor.",
+      "stem": "Assertion: Haem represses synthesis of hepatic ALA synthase.\nReason: ALA synthase requires pyridoxal phosphate as a coenzyme.",
       "options": [
         {
           "label": "A",
@@ -14115,17 +14117,18 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "B",
       "lockOrder": true,
-      "why": "End-product (haem) feedback repression of ALA synthase is the main regulatory mechanism.",
+      "why": "Both are true, but the reason does not explain the assertion. Haem represses ALA synthase because it is the end product of the pathway and acts as a feedback regulator. The need for pyridoxal phosphate (vitamin B6) is a separate fact, which explains why B6 deficiency can cause anaemia.",
       "topicId": "haem",
       "subtopic": "Haem regulation",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {}
     },
     {
       "id": "dq-bio-haem-ar-03",
       "type": "single-best",
-      "stem": "Assertion: Carbon monoxide is produced during the catabolism of haem.\nReason: Haem oxygenase cleaves the α-methene bridge of haem, releasing CO.",
+      "stem": "Assertion: Carbon monoxide is produced during the breakdown of haem.\nReason: Biliverdin reductase cleaves the α-methene bridge of haem, releasing CO.",
       "options": [
         {
           "label": "A",
@@ -14148,12 +14151,13 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "C",
       "lockOrder": true,
-      "why": "Haem oxygenase is the only endogenous source of CO, produced as it opens the ring.",
+      "why": "The assertion is true. The reason is false: haem oxygenase opens the ring at the α-methene bridge, releasing CO and iron and forming biliverdin. Biliverdin reductase then reduces biliverdin to bilirubin.",
       "topicId": "haem",
       "subtopic": "Haem catabolism",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {}
     },
     {
       "id": "dq-bio-haem-ar-04",
@@ -15600,7 +15604,7 @@
     {
       "id": "dq-bio-hb-ar-04",
       "type": "single-best",
-      "stem": "Assertion: Fetal haemoglobin has a higher oxygen affinity than adult HbA.\nReason: Fetal haemoglobin binds 2,3-BPG less strongly than adult haemoglobin.",
+      "stem": "Assertion: Fetal haemoglobin has a lower oxygen affinity than adult HbA.\nReason: Fetal haemoglobin binds 2,3-BPG less strongly than adult haemoglobin.",
       "options": [
         {
           "label": "A",
@@ -15623,12 +15627,13 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "D",
       "lockOrder": true,
-      "why": "Weaker BPG binding leaves fetal Hb with higher oxygen affinity, aiding placental transfer.",
+      "why": "The assertion is false: HbF has a higher oxygen affinity than HbA, which lets the fetus take oxygen from the mother's blood across the placenta. The reason is true: the γ chains of HbF bind 2,3-BPG weakly, and that is why its affinity is higher.",
       "topicId": "haemoglobin",
       "subtopic": "Oxygen carriers",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {}
     },
     {
       "id": "dq-bio-hb-ar-05",
@@ -17009,7 +17014,7 @@
     {
       "id": "dq-bio-iem-ar-03",
       "type": "single-best",
-      "stem": "Assertion: Urea cycle defects cause hyperammonaemia.\nReason: The urea cycle is the main route for converting waste nitrogen into urea.",
+      "stem": "Assertion: Urea cycle defects cause hyperammonaemia.\nReason: The urea cycle takes place partly in the mitochondria and partly in the cytosol of hepatocytes.",
       "options": [
         {
           "label": "A",
@@ -17032,12 +17037,13 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "B",
       "lockOrder": true,
-      "why": "Blocking the cycle leaves ammonia undisposed, so the reason explains the hyperammonaemia.",
+      "why": "Both are true, but the reason does not explain the assertion. Defects cause hyperammonaemia because the urea cycle is the main route for turning toxic ammonia into urea; when it is blocked, ammonia builds up. Where the steps happen is a separate fact.",
       "topicId": "iem",
       "subtopic": "Urea cycle defects",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {}
     },
     {
       "id": "dq-bio-iem-ar-04",
@@ -18383,26 +18389,26 @@
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both true, correct explanation"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
           "text": "Both false"
         }
       ],
-      "correctAnswer": "D",
+      "correctAnswer": "A",
       "lockOrder": true,
       "why": "The trichloromethyl radical triggering lipid peroxidation is exactly how CCl4 injures hepatocytes.",
       "topicId": "ros",
@@ -18412,35 +18418,36 @@
     {
       "id": "dq-bio-ros2-ar-02",
       "type": "single-best",
-      "stem": "Assertion: Glutathione peroxidase activity depends on an adequate dietary intake of selenium.\nReason: Glutathione peroxidase is a selenium-containing enzyme (a selenoprotein).",
+      "stem": "Assertion: Glutathione peroxidase activity depends on an adequate dietary intake of zinc.\nReason: Glutathione peroxidase is a zinc-containing metalloenzyme.",
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
-          "text": "Both true, correct explanation"
+          "text": "Both false"
         }
       ],
       "correctAnswer": "E",
       "lockOrder": true,
-      "why": "Because it is a selenoprotein, selenium supply directly limits its activity.",
+      "why": "Both are false. Glutathione peroxidase is a selenoprotein: it contains selenium (as selenocysteine), so its activity depends on dietary selenium, not zinc.",
       "topicId": "ros",
       "subtopic": "Antioxidant systems",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {}
     },
     {
       "id": "dq-bio-ros2-ar-03",
@@ -18482,11 +18489,11 @@
       "options": [
         {
           "label": "A",
-          "text": "Both true, not correct explanation"
+          "text": "Both true, correct explanation"
         },
         {
           "label": "B",
-          "text": "Both true, correct explanation"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
@@ -18501,7 +18508,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
+      "correctAnswer": "A",
       "lockOrder": true,
       "why": "Blocking xanthine oxidase removes the superoxide burst, which is how allopurinol protects.",
       "topicId": "ros",
@@ -18519,11 +18526,11 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Both true, not correct explanation"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -18534,7 +18541,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "C",
+      "correctAnswer": "B",
       "lockOrder": true,
       "why": "Both are true, but the cytosolic cofactors do not explain the manganese in the mitochondrial form.",
       "topicId": "ros",
@@ -18552,22 +18559,22 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both true, not correct explanation"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
           "text": "Both false"
         }
       ],
-      "correctAnswer": "D",
+      "correctAnswer": "B",
       "lockOrder": true,
       "why": "Both are true plasma antioxidant facts, but haptoglobin's role does not explain ceruloplasmin's.",
       "topicId": "ros",
@@ -18585,22 +18592,22 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Assertion false, Reason true"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
-          "text": "Both false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
-          "text": "Both true, not correct explanation"
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "E",
+      "correctAnswer": "B",
       "lockOrder": true,
       "why": "Both are true dietary-antioxidant facts, but one does not explain the other.",
       "topicId": "ros",
@@ -18614,15 +18621,15 @@
       "options": [
         {
           "label": "A",
-          "text": "Assertion true, Reason false"
-        },
-        {
-          "label": "B",
           "text": "Both true, correct explanation"
         },
         {
-          "label": "C",
+          "label": "B",
           "text": "Both true, not correct explanation"
+        },
+        {
+          "label": "C",
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -18633,7 +18640,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "C",
       "lockOrder": true,
       "why": "They are antioxidants, but they act by SEQUESTERING iron, not by making hydrogen peroxide.",
       "topicId": "ros",
@@ -18651,11 +18658,11 @@
         },
         {
           "label": "B",
-          "text": "Assertion true, Reason false"
+          "text": "Both true, not correct explanation"
         },
         {
           "label": "C",
-          "text": "Both true, not correct explanation"
+          "text": "Assertion true, Reason false"
         },
         {
           "label": "D",
@@ -18666,7 +18673,7 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
+      "correctAnswer": "C",
       "lockOrder": true,
       "why": "The radical does come from CCl4, but CCl4 is an exogenous solvent, not a glycine metabolite.",
       "topicId": "ros",
@@ -18758,14 +18765,14 @@
         },
         {
           "label": "D",
-          "text": "Both false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
-          "text": "Assertion false, Reason true"
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "E",
+      "correctAnswer": "D",
       "lockOrder": true,
       "why": "Termination combines radicals into NON-radical products (assertion false); the propagation statement is true.",
       "topicId": "ros",
@@ -18779,26 +18786,26 @@
       "options": [
         {
           "label": "A",
-          "text": "Assertion false, Reason true"
-        },
-        {
-          "label": "B",
           "text": "Both true, correct explanation"
         },
         {
-          "label": "C",
+          "label": "B",
           "text": "Both true, not correct explanation"
         },
         {
-          "label": "D",
+          "label": "C",
           "text": "Assertion true, Reason false"
+        },
+        {
+          "label": "D",
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "D",
       "lockOrder": true,
       "why": "Desferrioxamine works by iron chelation, not singlet-oxygen scavenging (assertion false); the reason is true.",
       "topicId": "ros",
@@ -18816,22 +18823,22 @@
         },
         {
           "label": "B",
-          "text": "Both false"
-        },
-        {
-          "label": "C",
           "text": "Both true, not correct explanation"
         },
         {
-          "label": "D",
+          "label": "C",
           "text": "Assertion true, Reason false"
         },
         {
-          "label": "E",
+          "label": "D",
           "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "B",
+      "correctAnswer": "E",
       "lockOrder": true,
       "why": "There is a termination step and peroxyl radicals do combine; both statements are false.",
       "topicId": "ros",
@@ -18853,18 +18860,18 @@
         },
         {
           "label": "C",
-          "text": "Both false"
-        },
-        {
-          "label": "D",
           "text": "Assertion true, Reason false"
         },
         {
-          "label": "E",
+          "label": "D",
           "text": "Assertion false, Reason true"
+        },
+        {
+          "label": "E",
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "C",
+      "correctAnswer": "E",
       "lockOrder": true,
       "why": "Oxygen toxicity is the harmful effect of oxidative species, which clearly do damage tissue; both false.",
       "topicId": "ros",
@@ -18890,14 +18897,14 @@
         },
         {
           "label": "D",
-          "text": "Both false"
+          "text": "Assertion false, Reason true"
         },
         {
           "label": "E",
-          "text": "Assertion false, Reason true"
+          "text": "Both false"
         }
       ],
-      "correctAnswer": "D",
+      "correctAnswer": "E",
       "lockOrder": true,
       "why": "Urate is actually an antioxidant, and humans cannot synthesise vitamin C; both statements are false.",
       "topicId": "ros",
@@ -19913,7 +19920,7 @@
     {
       "id": "dq-bio-haem2-ar-03",
       "type": "single-best",
-      "stem": "Assertion: Crigler-Najjar syndrome type II responds to phenobarbital.\nReason: Phenobarbital induces the residual UDP-glucuronyl transferase activity.",
+      "stem": "Assertion: Crigler-Najjar syndrome type I responds well to phenobarbital.\nReason: Phenobarbital induces UDP-glucuronyl transferase activity.",
       "options": [
         {
           "label": "A",
@@ -19936,17 +19943,18 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "D",
       "lockOrder": true,
-      "why": "Enzyme induction raising the partial UGT activity is why phenobarbital helps type II.",
+      "why": "The assertion is false: in type I the enzyme is completely absent, so there is nothing for phenobarbital to induce, and the jaundice does not improve. Type II, with some residual enzyme, does respond. The reason is true.",
       "topicId": "haem",
       "subtopic": "Bilirubin disorders",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {}
     },
     {
       "id": "dq-bio-haem2-ar-04",
       "type": "single-best",
-      "stem": "Assertion: In obstructive jaundice the urine becomes dark.\nReason: Water-soluble conjugated bilirubin is filtered and excreted in the urine.",
+      "stem": "Assertion: In obstructive jaundice the urine becomes dark.\nReason: Unconjugated bilirubin is water-soluble and is filtered by the kidney.",
       "options": [
         {
           "label": "A",
@@ -19969,12 +19977,13 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "C",
       "lockOrder": true,
-      "why": "Conjugated bilirubin spilling into urine is exactly what darkens it in obstruction.",
+      "why": "The assertion is true. The reason is false: it is conjugated bilirubin that is water-soluble and passes into the urine. Unconjugated bilirubin is bound to albumin and is not filtered, so it never appears in urine (acholuric jaundice in haemolysis).",
       "topicId": "haem",
       "subtopic": "Jaundice patterns",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {}
     },
     {
       "id": "dq-bio-haem2-ar-05",
@@ -21440,7 +21449,7 @@
     {
       "id": "dq-bio-hb2-ar-02",
       "type": "single-best",
-      "stem": "Assertion: Sickle-cell trait gives some protection against falciparum malaria.\nReason: Parasitised trait cells tend to sickle and are removed, limiting parasite growth.",
+      "stem": "Assertion: Sickle-cell trait gives some protection against falciparum malaria.\nReason: Sickle-cell disease is inherited in an autosomal recessive pattern.",
       "options": [
         {
           "label": "A",
@@ -21463,17 +21472,18 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "B",
       "lockOrder": true,
-      "why": "Preferential sickling and clearance of infected cells is the basis of malaria protection.",
+      "why": "Both are true, but the reason does not explain the assertion. Protection comes from infected trait cells sickling and being removed by the spleen, which limits the parasite's growth. The pattern of inheritance is a separate fact.",
       "topicId": "haemoglobin",
       "subtopic": "Haemoglobinopathies",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {}
     },
     {
       "id": "dq-bio-hb2-ar-03",
       "type": "single-best",
-      "stem": "Assertion: Methaemoglobinaemia produces cyanosis that does not improve with oxygen.\nReason: Ferric (Fe3+) methaemoglobin is unable to bind oxygen.",
+      "stem": "Assertion: The cyanosis of methaemoglobinaemia improves rapidly when 100% oxygen is given.\nReason: Ferric (Fe3+) methaemoglobin binds oxygen more tightly than ferrous haemoglobin.",
       "options": [
         {
           "label": "A",
@@ -21496,12 +21506,13 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "E",
       "lockOrder": true,
-      "why": "Because the ferric haem cannot carry O2, giving oxygen does not relieve the cyanosis.",
+      "why": "Both are false. Methaemoglobin contains ferric iron (Fe3+), which cannot bind oxygen at all, so giving oxygen does not relieve the cyanosis. Treatment is methylene blue, which helps reduce Fe3+ back to Fe2+.",
       "topicId": "haemoglobin",
       "subtopic": "Methaemoglobin",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {}
     },
     {
       "id": "dq-bio-hb2-ar-04",
@@ -23034,7 +23045,7 @@
     {
       "id": "dq-bio-iem2-ar-02",
       "type": "single-best",
-      "stem": "Assertion: Lesch-Nyhan syndrome causes hyperuricaemia.\nReason: HGPRT deficiency blocks purine salvage, so purines are degraded to uric acid.",
+      "stem": "Assertion: Lesch-Nyhan syndrome causes a low blood uric acid level.\nReason: HGPRT deficiency blocks the salvage of purine bases.",
       "options": [
         {
           "label": "A",
@@ -23057,17 +23068,18 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "D",
       "lockOrder": true,
-      "why": "Loss of salvage diverting purines to uric acid is why urate rises.",
+      "why": "The assertion is false: Lesch-Nyhan syndrome causes hyperuricaemia. The reason is true: without HGPRT the purine bases cannot be salvaged, PRPP builds up and drives more purine synthesis, and the extra purines are broken down to uric acid.",
       "topicId": "iem",
       "subtopic": "Purine disorders",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {}
     },
     {
       "id": "dq-bio-iem2-ar-03",
       "type": "single-best",
-      "stem": "Assertion: Wilson's disease can be treated with penicillamine.\nReason: Penicillamine chelates the copper that accumulates in the tissues.",
+      "stem": "Assertion: Wilson's disease is treated with the iron chelator desferrioxamine.\nReason: Wilson's disease is a disorder of iron overload.",
       "options": [
         {
           "label": "A",
@@ -23090,12 +23102,13 @@
           "text": "Both false"
         }
       ],
-      "correctAnswer": "A",
+      "correctAnswer": "E",
       "lockOrder": true,
-      "why": "Copper chelation is exactly how penicillamine treats Wilson's disease.",
+      "why": "Both are false. Wilson's disease is a disorder of copper overload (ATP7B defect), treated with copper chelators such as penicillamine or trientine, and zinc. Desferrioxamine is used for iron overload.",
       "topicId": "iem",
       "subtopic": "Metal transport",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {}
     },
     {
       "id": "dq-bio-iem2-ar-04",

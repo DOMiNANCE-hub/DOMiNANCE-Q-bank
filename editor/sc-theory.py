@@ -6,24 +6,31 @@ import json, os, importlib.util, glob
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(R, 'data/steeplechase/theory.json')
 SYSTEMS = [
- {"id": "cvs", "title": "Cardiovascular: mediastinum, heart and great vessels", "emo": "🫀"},
- {"id": "resp", "title": "Respiratory: nose, larynx, trachea, bronchi and lungs", "emo": "🫁"},
- {"id": "oral", "title": "Oral cavity and anterior neck", "emo": "👅"},
- {"id": "walls", "title": "Thoracic and abdominal walls", "emo": "🧍"},
- {"id": "abd", "title": "Abdominal organs and peritoneum", "emo": "🫃"},
+ {"id": "cvs", "title": "Cardiovascular system: mediastinum, heart, great vessels and thoracic wall", "emo": "🫀"},
+ {"id": "resp", "title": "Respiratory system (incl. diaphragm)", "emo": "🫁"},
+ {"id": "abd", "title": "Digestive system: abdominal wall, peritoneum and organs", "emo": "🫃"},
+ {"id": "hn", "title": "Head and neck: oral cavity and anterior neck", "emo": "👅"},
  {"id": "osteo", "title": "Osteology", "emo": "🦴"},
 ]
+# content files are written by topic as taught; each station is filed under the body system it belongs to
+FILES = ["cvs", "resp", "oral", "walls", "abd", "osteo"]
+HOME = {"oral": "hn", "walls": None}
+WALLS = {"Layers of an intercostal space": "cvs", "Intercostal nerves and dermatomes": "cvs", "Internal thoracic artery": "cvs",
+         "Diaphragm: openings and nerves": "resp"}  # the rest of the walls file is abdominal wall: digestive
 
 def main():
-    st = []
-    for sysd in SYSTEMS:
-        f = os.path.join(R, 'editor/theory', sysd['id'] + '.py')
-        if not os.path.exists(f): continue
-        spec = importlib.util.spec_from_file_location('t_' + sysd['id'], f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-        for i, (name, lead, qs) in enumerate(m.ST):
+    st, n = [], {}
+    for fname in FILES:
+        f = os.path.join(R, 'editor/theory', fname + '.py')
+        spec = importlib.util.spec_from_file_location('t_' + fname, f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        for name, lead, qs in m.ST:
             for q in qs: assert q['k'] and q['text'] and q['explain'], (name, q)
-            st.append({"id": "TH-%s-%02d" % (sysd['id'], i + 1), "system": sysd['id'], "set": "tset-all", "order": i,
-                       "title": "Station %d" % (i + 1), "lead": lead, "pointers": [], "questions": qs, "name": name})
+            sysid = WALLS.get(name, 'abd') if fname == 'walls' else HOME.get(fname, fname)
+            n[sysid] = n.get(sysid, 0) + 1
+            st.append({"id": "TH-%s-%02d" % (sysid, n[sysid]), "system": sysid, "set": "tset-all", "order": len(st),
+                       "title": "Station %d" % n[sysid], "lead": lead, "pointers": [], "questions": qs, "name": name})
+    order = [x['id'] for x in SYSTEMS]; st.sort(key=lambda x: (order.index(x['system']), x['order']))
+    for i, x in enumerate(st): x['order'] = i
     have = {s['system'] for s in st}
     d = {"note": "Text-only gross anatomy stations: picture the specimen from the description. Built by editor/sc-theory.py from editor/theory/*.py.",
          "systems": [s for s in SYSTEMS if s['id'] in have],

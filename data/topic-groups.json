@@ -146,27 +146,28 @@
     ],
     "gross": [
       {
-        "id": "grp-g-nerves",
-        "title": "Nerves and Autonomic System",
+        "id": "grp-g-cvs",
+        "title": "Cardiovascular and lymphatic systems",
         "members": [
-          "g-nerves",
-          "g-ans"
-        ]
-      },
-      {
-        "id": "grp-g-urinary",
-        "title": "Urinary System and Suprarenal Glands",
-        "members": [
-          "g-urinary",
-          "g-endo"
+          "g-heart",
+          "g-lymph"
         ]
       },
       {
         "id": "grp-g-repro",
-        "title": "Reproductive Systems and Breast",
+        "title": "Reproductive system and breast",
         "members": [
           "g-male",
           "g-female"
+        ]
+      },
+      {
+        "id": "grp-g-nervous",
+        "title": "Nervous system",
+        "members": [
+          "g-cns",
+          "g-nerves",
+          "g-ans"
         ]
       }
     ],
@@ -180,10 +181,9 @@
         ]
       },
       {
-        "id": "grp-m-endorepro",
-        "title": "Endocrine and Reproductive Systems",
+        "id": "grp-m-repro",
+        "title": "Reproductive system",
         "members": [
-          "m-endo",
           "m-male",
           "m-female"
         ]

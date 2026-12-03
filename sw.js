@@ -1,8 +1,7 @@
 /* DOMiNANCE Q Bank service worker.
-   Shell + questions: network first when online (so a fresh launch shows the latest),
-   cached copy when offline. The whole bank is precached on install, so it works fully
-   offline after the first visit. Images: cache first (file names never change). */
-const CACHE = 'dq-v103';
+   Files: saved copy first (instant), refreshed in the background. Each release bumps CACHE,
+   which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
+const CACHE = 'dq-v104';
 const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './manifest.webmanifest',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
@@ -41,20 +40,36 @@ const DATA = [
 
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c =>
-    c.addAll(CORE).catch(() => {}).then(() =>
-      Promise.allSettled(DATA.map(u => fetch(u).then(r => { if (r.ok) return c.put(u, r); }))))));
+  // only the app shell on install; the question files are warmed later, one at a time, when the page is idle
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})));
 });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
+let warming = false;
+self.addEventListener('message', e => {
+  if (!e.data) return;
+  if (e.data.type === 'SKIP_WAITING') self.skipWaiting();
+  // the page asks for this a few seconds after it has finished loading: fetch the rest of the bank
+  // for offline use, one file at a time so it never competes with what the student is opening
+  if (e.data.type === 'WARM' && !warming) {
+    warming = true;
+    e.waitUntil(caches.open(CACHE).then(async c => {
+      for (const u of DATA) { try { if (!(await c.match(u, { ignoreSearch: true }))) { const r = await fetch(u); if (r.ok) await c.put(u, r); } } catch (err) {} }
+    }));
+  }
+});
 
-// Network first, but never make the student wait on a slow connection: if the network has not
-// answered within 1.2 s and a saved copy exists, show the saved copy now; the network reply still
-// refreshes the cache for next time.
+// Saved copy first, so opening a topic is instant; the network refreshes the copy in the background.
+// Each release changes CACHE, so a new version always starts from fresh files.
+function savedFirst(req, c) {
+  const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
+  return c.match(req, { ignoreSearch: true }).then(hit => { if (hit) { net.catch(() => {}); return hit; } return net; })
+    .catch(() => caches.match('./index.html'));
+}
+// Pages: network first, but fall back to the saved copy after 0.8 s on a slow connection.
 function netFirst(req, c) {
   const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
   const saved = c.match(req, { ignoreSearch: true });
-  const slow = new Promise(res => setTimeout(res, 1200)).then(() => saved).then(hit => hit || net);
+  const slow = new Promise(res => setTimeout(res, 800)).then(() => saved).then(hit => hit || net);
   return Promise.race([net, slow]).catch(() => saved.then(hit => hit || net))
     .catch(() => caches.match('./index.html'));
 }
@@ -63,5 +78,5 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.endsWith('reports.html')) return;
   // Photos go straight to the network (browser HTTP cache handles repeats); intercepting them broke loading on protected previews.
   if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) return;
-  e.respondWith(caches.open(CACHE).then(c => netFirst(req, c)));
+  e.respondWith(caches.open(CACHE).then(c => (req.mode === 'navigate' ? netFirst : savedFirst)(req, c)));
 });

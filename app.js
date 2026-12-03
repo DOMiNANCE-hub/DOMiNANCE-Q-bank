@@ -199,7 +199,7 @@
   async function loadCourse(key, course, low) {
     const get = u => getJSON(u, low);
     if (S.cache[key]) return S.cache[key];
-    const data = { key, course, topics: [], past: [], curated: [] };
+    const data = { key, course, topics: [], past: [], curated: [] }, hidden = new Set();
     // fetch every file of the course at once (was one after another: slow on mobile data)
     const groupsP = get('data/topic-groups.json').catch(() => ({ systems: {} }));
     const files = await Promise.all((course.systems || []).map(sys => Promise.all([
@@ -209,12 +209,14 @@
     ])));
     (course.systems || []).forEach((sys, si) => {
       const [topics, pastFiles, curFiles] = files[si];
-      topics.sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(t => { if (course.onlyTag && t.tag !== course.onlyTag) return; data.topics.push({ id: t.id, title: t.title, short: t.short || t.title, tag: course.onlyTag ? '' : (t.tag || ''), sys: sys.id, sysTitle: sys.title }); });
+      topics.sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(t => { if (course.onlyTag ? t.tag !== course.onlyTag : t.tag) { if (!course.onlyTag) hidden.add(t.id); return; } data.topics.push({ id: t.id, title: t.title, short: t.short || t.title, tag: course.onlyTag ? '' : (t.tag || ''), sys: sys.id, sysTitle: sys.title }); });
       pastFiles.forEach(j => (j.sets || []).forEach(set => (set.questions || []).forEach(q => data.past.push(normPast(q, sys.id)))));
       curFiles.forEach(j => (j.questions || []).forEach(q => data.curated.push(normCurated(q, sys.id))));
     });
     const known = new Set(data.topics.map(t => t.id));
     if (course.onlyTag) { data.past = data.past.filter(q => known.has(q.topic)); data.curated = data.curated.filter(q => known.has(q.topic)); }
+    // a later year does not list the earlier year's topics (e.g. HB1 osteology in HB2 anatomy)
+    else if (hidden.size) { data.past = data.past.filter(q => !hidden.has(q.topic)); data.curated = data.curated.filter(q => !hidden.has(q.topic)); }
     [...data.past, ...data.curated].forEach(q => { if (!known.has(q.topic)) { q.topic = 'other-' + q.sys; } });
     (course.systems || []).forEach(sys => {
       if ([...data.past, ...data.curated].some(q => q.topic === 'other-' + sys.id)) data.topics.push({ id: 'other-' + sys.id, title: 'Other ' + sys.title + ' questions', short: 'Other', sys: sys.id, sysTitle: sys.title });
@@ -407,8 +409,8 @@
     const coll = k => '<a class="row" href="' + baseHash(Object.assign({}, r, { coll: k }), 'topics') + '"><span class="ico">' + (k === 'past' ? I.archive : I.spark) + '</span><span class="txt"><span class="t">' + COLL[k] + '</span><span class="s">' + COLL_SUB[k] + '</span><span class="s n">' + d[k].length + ' questions</span></span><span class="chev">' + I.chev + '</span></a>';
     return wrap(topbar() + crumbs(trail(r, 'course')) + '<h1>' + esc(c.title) + '</h1><p class="lead">' + (d.past.length && d.curated.length ? 'Choose a collection. Both are sorted by topic.' : 'Questions are sorted by topic.') + '</p>' + resumeCards(ck) +
       '<div class="list">' + ['past', 'curated'].filter(k => d[k].length).map(coll).join('') +
-      (c.steeplechase === 'live' ? '<a class="row" href="' + baseHash(r, 'course') + '/sc"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Spot diagnosis · photomicrograph stations</span></span><span class="chev">' + I.chev + '</span></a>' : c.steeplechase ? '<div class="row soon" aria-disabled="true"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Spot diagnosis · photomicrograph stations</span><span class="s n">Coming soon</span></span></div>' : '') + '</div>' +
-      '<h2>Your recent scores</h2>' + (hist.length ? '<div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(COLL[h.coll]) + ' · ' + esc(h.label) + '<br><small>' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : '<p class="empty">Finish a quiz and your scores will show here.</p>'));
+      (c.steeplechase === 'live' ? '<a class="row" href="' + baseHash(r, 'course') + '/sc"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Microanatomy, gross anatomy and theory stations</span></span><span class="chev">' + I.chev + '</span></a>' : c.steeplechase ? '<div class="row soon" aria-disabled="true"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Microanatomy, gross anatomy and theory stations</span><span class="s n">Coming soon</span></span></div>' : '') + '</div>' +
+      (hist.length ? '<div class="h2row"><h2>Your recent scores</h2><button class="linkbtn" data-a="clearhist" data-k="' + esc(ck) + '">Clear</button></div>' : '<h2>Your recent scores</h2>') + (hist.length ? '<div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(COLL[h.coll]) + ' · ' + esc(h.label) + '<br><small>' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : '<p class="empty">Finish a quiz and your scores will show here.</p>'));
   }
 
   const shortTitle = t => String(t).replace(/\s*\([^)]*\)/g, '').trim() || String(t);
@@ -648,7 +650,7 @@
         if (i === a.idx) cls += ' cur';
         return '<button class="' + cls + '" data-a="jump" data-i="' + i + '" aria-label="Question ' + (i + 1) + '">' + (i + 1) + (a.flags[id] ? '<span class="fl" aria-hidden="true"></span>' : '') + '</button>';
       }).join('');
-      const legend = go_ ? '<i style="background:var(--good-bg);border:1px solid var(--good)"></i>Correct <i style="background:var(--bad-bg);border:1px solid var(--bad)"></i>Wrong ' : '<i style="background:var(--panel2);border:1px solid var(--edge2)"></i>Answered ';
+      const legend = go_ ? '<span><i style="background:var(--good-bg);border:1px solid var(--good)"></i>Correct</span><span><i style="background:var(--bad-bg);border:1px solid var(--bad)"></i>Wrong</span>' : '<span><i style="background:var(--panel2);border:1px solid var(--edge2)"></i>Answered</span><span><i style="background:transparent;border:1px solid var(--edge2)"></i>Not yet</span>';
       return '<div class="overlay" data-a="closesheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><h3 id="sh-t">Questions</h3><div class="grid">' + dots + '</div><p class="legend">' + legend + '<span><i style="background:var(--gold);border-radius:50%"></i>Flagged</span></p><div class="acts"><button class="btn" data-a="closesheet">Close</button></div></div></div>';
     }
     if (sh.kind === 'submit') {
@@ -823,8 +825,10 @@
       const dist = calm ? 18 + Math.random() * 34 : 60 + Math.random() * (count > 30 ? 260 : 120);
       const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - (calm ? 8 : 40);
       const fall = calm ? 18 : 120, rot = calm ? 0 : Math.random() * 540;
-      if (p.animate) p.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + (dy + fall) + 'px)) rotate(' + rot + 'deg)', opacity: 0 }], { duration: calm ? 650 : 900 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.3,1)' });
-      setTimeout(() => p.remove(), calm ? 800 : 1600);
+      // fill: both keeps each piece hidden before it starts and after it ends, so none flash or snap back
+      const an = p.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + (dy + fall) + 'px)) rotate(' + rot + 'deg)', opacity: 0 }], { duration: calm ? 650 : 900 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
+      an.onfinish = an.oncancel = () => p.remove();
+      setTimeout(() => p.remove(), 2500);
     }
   }
 
@@ -1013,6 +1017,7 @@
       case 'navigator': S.sheet = { kind: 'nav' }; render(); break;
       case 'jump': { const a = S.attempt; a.idx = parseInt(el.dataset.i, 10) || 0; S.sheet = null; S.inlineErr = ''; persistAttempt(); render(); window.scrollTo(0, 0); break; }
       case 'exit': S.sheet = { kind: 'exit' }; render(); break;
+      case 'clearhist': if (confirm('Clear your recent scores for this course?')) { store.del('dq.hist.' + el.dataset.k); toast('Recent scores cleared'); render(); } break;
       case 'closesheet': S.sheet = null; render(); break;
       case 'dmcinfo': S.sheet = { kind: 'dmcinfo' }; render(); { const b = document.querySelector('.sheet .btn'); if (b) b.focus(); } break;
       case 'tinfo': S.sheet = { kind: 'tinfo', id: el.dataset.id }; render(); { const b = document.querySelector('.sheet .btn'); if (b) b.focus(); } break;
@@ -1079,6 +1084,9 @@
     navigator.serviceWorker.register('./sw.js').then(reg => {
       reg.update().catch(() => {});
       setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+      // once the page has settled, let the worker fetch the rest of the bank for offline use
+      const warm = () => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ type: 'WARM' })).catch(() => {});
+      setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 8000 }) : warm()), 6000);
     }).catch(() => {});
   });
 

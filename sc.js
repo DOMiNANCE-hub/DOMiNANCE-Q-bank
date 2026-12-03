@@ -2,6 +2,7 @@
    Loaded on demand by app.js. Data: data/steeplechase/{past,originals}.json.
    Routes: #/<year>/<course>/sc                       home (collections + review deck)
            #/<year>/<course>/sc/<coll>                systems + past sets
+           #/<year>/<course>/sc/<coll>/grp/<group>    a broad system's subtopics (grps = all of it)
            #/<year>/<course>/sc/<coll>/<sys|set>/<id> setup   (coll "deck" = review deck)
            #/sc/run · #/sc/results
    Flow per station: question side -> Show answer (Flashcard) or Check (Type: one-word
@@ -16,10 +17,22 @@
   const DUE_DAYS = { dk: 0, partly: 1, got: 3 }; // mastered leaves the deck
   const SC = { data: {}, run: null, last: null, timer: 0, zoom: 1 };
   const TAB = 'dq.sc.tab', SAVE = 'dq.sc.run', SETUP = 'dq.sc.setup', DECK = 'dq.sc.deck';
-  const defSetup = { mode: 'practice', timer: 'off', timerMin: 3, answer: 'reveal', count: 'all' };
+  const defSetup = { mode: 'practice', timer: 'off', timerMin: 3, answer: 'reveal', count: 'all', show: 'each', kind: 'img' };
   const getSetup = () => Object.assign({}, defSetup, store.get(SETUP, {}));
   const deck = () => store.get(DECK, {});
   const dueIds = () => { const d = deck(), now = Date.now(); return Object.keys(d).filter(k => d[k].due <= now); };
+  // a saved station whose collection is loaded but which no longer exists (hidden or removed) is not counted
+  const live = k => { const c = String(k).split('|')[0]; return !SC.data[c] || !!byKey(k); };
+  const deckKeys = which => (which === 'all' ? Object.keys(deck()) : dueIds()).filter(live);
+  // broad systems for the microanatomy collections: open one to see its subtopics before setup
+  const GROUPS = [
+    { id: 'digestive', title: 'Digestive system', emo: '🍽️', members: ['oral', 'gi', 'liver'] },
+    { id: 'repro', title: 'Reproductive system', emo: '🧬', members: ['male', 'female'] },
+    { id: 'cvslymph', title: 'Cardiovascular and lymphoid', emo: '🫀', members: ['cvs', 'lymph'] },
+    { id: 'basic', title: 'Basic tissues', emo: '🧫', members: ['epi', 'ct', 'muscle', 'nerve'] }];
+  const grpOf = id => GROUPS.find(g => g.id === id);
+  const inScope = (st, scope, id) => scope === 'set' ? st.set === id : scope === 'grps' ? (grpOf(id) || { members: [] }).members.indexOf(st.system) >= 0 : st.system === id;
+  const scopeTitle = (d, scope, id) => scope === 'set' ? ((d.sets || []).find(x => x.id === id) || {}).title : scope === 'grps' ? (grpOf(id) || {}).title : ((d.systems || []).find(x => x.id === id) || {}).title;
 
   /* ---------- data ---------- */
   function load(coll) {
@@ -27,6 +40,11 @@
     return D.getJSON('data/steeplechase/' + coll + '.json').then(d => {
       d.stations = (d.stations || []).filter(s => !s.hidden);
       d.byId = {}; d.stations.forEach(s => { s.coll = coll; d.byId[s.id] = s; });
+      // features that turn up in many stations (e.g. 'fibrous capsule') are generic: list the distinctive ones first
+      const key = t => String(t).toLowerCase().replace(/\([^)]*\)/g, '').replace(/[^a-z]+/g, ' ').trim(), freq = {};
+      d.stations.forEach(s => s.questions.forEach(q => (q.points || []).forEach(t => { const k = key(t); freq[k] = (freq[k] || 0) + 1; })));
+      d.stations.forEach(s => s.questions.forEach(q => { if (q.type === 'points' && q.points && q.points.length > (q.need || 1) && /identif|characteristic|feature|distinguish|reason/i.test(q.text)) {
+        q.points = q.points.map((t, i) => [t, i]).sort((a, b) => (freq[key(a[0])] || 1) - (freq[key(b[0])] || 1) || a[1] - b[1]).map(x => x[0]); q.ranked = true; } }));
       SC.data[coll] = d; return d;
     });
   }
@@ -69,18 +87,22 @@
   /* ---------- run state ---------- */
   function newRun(r, scope, id, st) {
     let list;
-    if (r.sc[0] === 'deck') list = D.shuffle(dueIds().map(byKey).filter(Boolean));
+    if (r.sc[0] === 'deck') list = D.shuffle(deckKeys(id).map(byKey).filter(Boolean));
     else {
       const d = SC.data[r.sc[0]];
-      list = d.stations.filter(s => scope === 'set' ? s.set === id : s.system === id);
-      list = scope === 'sys' ? D.shuffle(list) : list.sort((a, b) => (a.order || 0) - (b.order || 0));
+      list = kindFilter(d.stations.filter(s => inScope(s, scope, id)), st.kind);
+      list = scope !== 'set' || r.sc[0] === 'theory' ? D.shuffle(list) : list.sort((a, b) => (a.order || 0) - (b.order || 0));
     }
     if (st.count !== 'all') list = list.slice(0, +st.count);
     const d = SC.data[r.sc[0]] || {};
-    const title = r.sc[0] === 'deck' ? 'Review deck' : scope === 'set' ? ((d.sets || []).find(x => x.id === id) || {}).title : ((d.systems || []).find(x => x.id === id) || {}).title;
+    const title = r.sc[0] === 'deck' ? 'Review deck' : scopeTitle(d, scope, id);
     return { v: 2, route: { year: r.year, sem: r.sem, course: r.course }, coll: r.sc[0], label: title || id, settings: st,
-      keys: list.map(keyOf), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, left: null, started: Date.now() };
+      keys: list.map(keyOf), idx: 0, typed: {}, shown: {}, qshown: {}, rating: {}, requeued: {}, left: null, started: Date.now() };
   }
+  // stations with a specimen photo and stations without one are kept apart unless the student asks for both
+  const kindFilter = (list, kind) => { const img = list.filter(s => s.image), txt = list.filter(s => !s.image);
+    if (!img.length || !txt.length) return list; return kind === 'text' ? txt : kind === 'all' ? list : img; };
+  const each = R => R.settings.show !== 'all' && !exam(R);
   const save = () => { const R = SC.run; if (R) store.set(SAVE, R); else store.del(SAVE); };
   const cur = () => byKey(SC.run.keys[SC.run.idx]);
   const exam = R => R.settings.mode === 'exam';
@@ -123,6 +145,14 @@
     const R = SC.run, s = cur(); commitTyped(); stopTimer();
     markTyped(keyOf(s), s); R.shown[R.idx] = true; save(); D.render();
   }
+  function revealOne(k) { // one part (a, b, c...) at a time; once every part is open, the station counts as answered
+    const R = SC.run, s = cur(); commitTyped(); R.qshown = R.qshown || {};
+    const t = R.typed[keyOf(s) + ':' + k], q = s.questions.find(x => x.k === k);
+    if (t && t.text && t.res !== 'self' && q && typable(q)) t.res = check(q, t.text);
+    R.qshown[R.idx + ':' + k] = true;
+    if (s.questions.every(x => R.qshown[R.idx + ':' + x.k])) return reveal();
+    save(); D.render();
+  }
   function finish() {
     const R = SC.run; stopTimer(); commitTyped();
     if (exam(R) && !R.reviewing) { // exam: go back through every station to see answers and rate
@@ -156,6 +186,11 @@
     // fixed-shape stage: every image, whatever its shape, sits centred on the same dark stage
     return '<div class="scstage" data-a="sczoom" role="button" tabindex="0" aria-label="Enlarge image">' + pic + '<span class="zhint">' + I.search + 'Zoom</span></div>' + cr;
   }
+  // a clear photomicrograph of the same specimen, from our Originals, linked through the shared Learn more topic
+  function clearOf(s) {
+    if (!s || s.coll !== 'past' || !s.learn || !SC.data.originals) return null;
+    return SC.data.originals.stations.find(o => o.image && o.learn === s.learn) || null;
+  }
   function prefetch() { const R = SC.run, n = byKey(R.keys[R.idx + 1] || ''); if (n && n.image) { const i = new Image(); i.decoding = 'async'; i.src = (n.image.src2x && innerWidth * (devicePixelRatio || 1) > n.image.w) ? n.image.src2x : n.image.src; } }
 
   /* ---------- station views ---------- */
@@ -163,16 +198,26 @@
   const layout = (s, side) => s.image ? '<div class="scgrid"><div class="scleft">' + figure(s) + '</div><div class="scright">' + side + '</div></div>' : '<div class="sctext">' + side + '</div>';
   function qSide(s, R) {
     const k = keyOf(s), typeMode = R.settings.answer === 'type';
-    return lead(s) + '<ol class="scqs">' + s.questions.map(q => '<li><span class="qk">' + esc(q.k) + '.</span><div><p>' + esc(q.text) + '</p>' +
+    const one = each(R) && s.questions.length > 1, open = q => one && R.qshown && R.qshown[R.idx + ':' + q.k];
+    return lead(s) + '<ol class="scqs">' + s.questions.map(q => open(q) ? '<li class="open">' + card(s, R, q) + '</li>' : '<li><span class="qk">' + esc(q.k) + '.</span><div><p>' + esc(q.text) + '</p>' +
       (typeMode && typable(q) ? '<input class="scin" data-key="' + esc(k + ':' + q.k) + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Type your answer" value="' + esc((R.typed[k + ':' + q.k] || {}).text || '') + '">' : '') +
+      (one ? '<button class="btn small ghost qshow" data-a="scq" data-k="' + esc(q.k) + '">' + (typeMode && typable(q) ? 'Check' : 'Show answer') + '</button>' : '') +
       '</div></li>').join('') + '</ol>' +
       (exam(R) ? '' : '<p class="hint center">' + (typeMode && s.questions.some(typable) ? 'Type the one-word answers and think through the rest.' : 'Answer in your head or on paper first.') + '</p>' +
-        '<button class="btn primary big" data-a="screveal">' + (typeMode && s.questions.some(typable) ? 'Check answers' : 'Show answer') + '</button>');
+        '<button class="btn primary big" data-a="screveal">' + (one ? 'Show all answers' : typeMode && s.questions.some(typable) ? 'Check answers' : 'Show answer') + '</button>');
   }
   function aSide(s, R) {
     const k = keyOf(s);
     const spec = s.name ? '<div class="specimen"><span>' + (s.image ? 'Specimen' : 'Topic') + '</span><b>' + esc(s.name) + '</b></div>' : '';
-    const cards = s.questions.map(q => {
+    const cards = s.questions.map(q => card(s, R, q)).join('');
+    const more = s.learn || s.questions.some(q => q.explain) ? '<button class="btn ghost small morebtn" data-a="sclearn">' + I.book + 'Learn more</button>' : '';
+    const sug = suggest(s, R), curR = R.rating[k];
+    const rateRow = '<p class="hint center">How did you do?</p><div class="rate">' + RATE.map(([v, t, c], i) => '<button class="rb ' + c + (curR === v ? ' on' : !curR && sug === v ? ' sug' : '') + '" data-a="scrate" data-v="' + v + '"><kbd class="kn">' + (i + 1) + '</kbd>' + t + '</button>').join('') + '</div>';
+    return lead(s) + spec + cards + more + (s.mcq && s.mcq.length && !exam(R) ? mcqBlock(s, R) : '') + rateRow;
+  }
+  function card(s, R, q) {
+    const k = keyOf(s);
+    {
       const t = R.typed[k + ':' + q.k];
       let mine = '';
       if (R.settings.answer === 'type' && typable(q)) {
@@ -180,14 +225,13 @@
         mine = '<p class="mine ' + (res ? 'good' : 'bad') + '">' + (res ? I.check : I.x) + '<span>' + (txt ? esc(txt) : '<i>No answer</i>') + '</span>' + (res === 'close' ? '<small>Almost: check the spelling</small>' : '') +
           (!res && txt ? '<button class="linkbtn" data-a="sccount" data-key="' + esc(k + ':' + q.k) + '">Means the same? Count it</button>' : '') + '</p>';
       }
-      const body = q.type === 'points' && q.points && q.points.length ? '<ul class="pts">' + q.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' + (q.need && q.need < q.points.length ? '<small class="any">Any ' + q.need + ' of these</small>' : '')
+      const many = q.type === 'points' && q.points && q.points.length, need = q.need || 0, split = many && q.ranked && need && need < q.points.length;
+      const li = arr => '<ul class="pts">' + arr.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
+      const body = split ? '<p class="ptsh">Key features</p>' + li(q.points.slice(0, need)) + '<p class="ptsh sub">Also accepted</p>' + li(q.points.slice(need)) + '<small class="any">Any ' + need + ' of these</small>'
+        : many ? li(q.points) + (need && need < q.points.length ? '<small class="any">Any ' + need + ' of these</small>' : '')
         : '<p class="ans">' + esc(q.answer || '') + '</p>';
       return '<div class="acard"><p class="aq"><b>' + esc(q.k) + '.</b> ' + esc(q.text) + '</p>' + mine + body + '</div>';
-    }).join('');
-    const more = s.learn || s.questions.some(q => q.explain) ? '<button class="btn ghost small morebtn" data-a="sclearn">' + I.book + 'Learn more</button>' : '';
-    const sug = suggest(s, R), curR = R.rating[k];
-    const rateRow = '<p class="hint center">How did you do?</p><div class="rate">' + RATE.map(([v, t, c], i) => '<button class="rb ' + c + (curR === v ? ' on' : !curR && sug === v ? ' sug' : '') + '" data-a="scrate" data-v="' + v + '"><kbd class="kn">' + (i + 1) + '</kbd>' + t + '</button>').join('') + '</div>';
-    return lead(s) + spec + cards + more + (s.mcq && s.mcq.length && !exam(R) ? mcqBlock(s, R) : '') + rateRow;
+    }
   }
   function mcqBlock(s, R) {
     if (R.mcqOpen !== keyOf(s)) return '<button class="btn small ghost" data-a="scmcq">' + I.spark + 'Practise this slide (' + s.mcq.length + ' MCQ' + (s.mcq.length === 1 ? '' : 's') + ')</button>';
@@ -199,6 +243,7 @@
   }
   function vRun() {
     const R = SC.run, s = cur(), shown = !!R.shown[R.idx], last = R.idx === R.keys.length - 1;
+    const cl = clearOf(s) && (!exam(R) || R.reviewing) ? '<button class="btn small ghost clearbtn" data-a="scclear">' + I.search + 'Clear photo of this specimen</button>' : '';
     const extra = R.keys.length - R.keys.filter((k, i) => R.keys.indexOf(k) === i).length;
     const head = '<div class="schead"><button class="iconbtn" data-a="scexit" aria-label="Exit">' + I.x + '</button>' + (!exam(R) || R.reviewing ? '<button class="pos posbtn" data-a="scjumpto" aria-expanded="' + !!R.jumpOpen + '">' : '<span class="pos">') + (R.reviewing ? 'Review · ' : '') + 'Station ' + (R.idx + 1) + ' <small>of ' + R.keys.length + '</small>' + (!exam(R) || R.reviewing ? I.chev + '</button>' : '</span>') +
       (timed(R) && !shown ? '<span class="sctime" id="sctime">' + D.fmtTime(R.left != null ? R.left : secs(R)) + '</span>' : extra ? '<span class="again">' + extra + ' to repeat</span>' : '<span></span>') + '</div>' +
@@ -208,7 +253,7 @@
       : '<div class="scnav">' + (R.idx > 0 ? '<button class="btn ghost small" data-a="scprev">' + I.arrowL + 'Previous</button>' : '<span></span>') + (!last ? '<button class="btn ghost small" data-a="scskip">Skip' + I.arrowR + '</button>' : '<span></span>') + '</div>';
     const jump = free && R.jumpOpen ? '<div class="scjump" role="group" aria-label="Go to station">' + R.keys.map((k, i) => '<button class="' + (i === R.idx ? 'on ' : '') + (R.rating[k] ? 'r-' + R.rating[k] : R.shown[i] ? 'seen' : '') + '" data-a="scjump" data-i="' + i + '" aria-label="Station ' + (i + 1) + '">' + (i + 1) + '</button>').join('') + '</div>' : '';
     const kbd = '<p class="kbd sckbd" aria-hidden="true"><kbd>Space</kbd> ' + (shown ? 'next' : 'show answer') + (shown ? ' · <kbd>1</kbd>–<kbd>4</kbd> rate' : '') + (free ? ' · <kbd>←</kbd><kbd>→</kbd> move' : '') + (s.image ? ' · <kbd>Z</kbd> zoom' : '') + (shown ? ' · <kbd>L</kbd> learn more' : '') + '</p>';
-    return '<div class="wrap scwrap" id="main">' + head + jump + layout(s, shown ? aSide(s, R) : qSide(s, R)) + nav + kbd + '</div>';
+    return '<div class="wrap scwrap" id="main">' + head + jump + layout(s, (cl ? cl : '') + (shown ? aSide(s, R) : qSide(s, R))) + nav + kbd + '</div>';
   }
   function vResults() {
     const R = SC.last, c = R.counts, back = D.baseHash(R.route, 'course') + '/sc';
@@ -224,9 +269,9 @@
   const crumbsTo = (r, extra) => D.crumbs(D.trail(r, 'course').concat(extra || []));
   const row = (href, ico, t, sub, cls) => '<a class="row' + (cls || '') + '" href="' + href + '"><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + esc(t) + '</span><span class="s">' + sub + '</span></span><span class="chev">' + I.chev + '</span></a>';
   function vHome(r) {
-    const saved = store.get(SAVE, null), due = dueIds().filter(k => !SC.data[String(k).split('|')[0]] || byKey(k)).length, total = Object.keys(deck()).length;
+    const saved = store.get(SAVE, null), due = deckKeys('due').length, total = deckKeys('all').length;
     const resume = saved && saved.v === 2 ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(saved.label) + '</span><span class="s">Station ' + (saved.idx + 1) + ' of ' + saved.keys.length + '</span></div><button class="btn small" data-a="scdiscard">Discard</button><button class="btn primary small" data-a="scresume">' + I.play + 'Resume</button></div>' : '';
-    const deckRow = total ? (due ? row(base(r) + '/deck/all/due', I.refresh, 'Review deck', due + ' station' + (due === 1 ? '' : 's') + ' due now') : '<div class="row soon"><span class="ico">' + I.refresh + '</span><span class="txt"><span class="t">Review deck</span><span class="s">' + total + ' saved · nothing due right now</span></span></div>') : '';
+    const deckRow = total ? row(base(r) + '/deck/all/' + (due ? 'due' : 'all'), I.refresh, 'Review deck', due ? due + ' station' + (due === 1 ? '' : 's') + ' due now · ' + total + ' saved' : total + ' saved · none due yet, review them anyway') : '';
     const hist = store.get('dq.sc.hist.' + r.year + '/' + r.course, []).slice(0, 5);
     const tab = store.get(TAB, 'micro');
     const tabs = '<div class="seg sctabs" role="tablist" aria-label="Steeplechase type">' + [['micro', 'Microanatomy'], ['gross', 'Gross anatomy'], ['theory', 'Theory']].map(([k, l]) => '<button role="tab" data-a="sctab" data-v="' + k + '" aria-pressed="' + (tab === k) + '" aria-selected="' + (tab === k) + '">' + l + '</button>').join('') + '</div>';
@@ -241,45 +286,68 @@
       row(base(r) + '/grossorig', I.spark, 'DOMiNANCE Originals', COLL_SUB.grossorig) + '</div>');
     return D.wrap(head + '<p class="lead">Photomicrograph stations, as in the practical exam.</p>' + resume +
       '<div class="list">' + deckRow + ['past', 'originals'].map(k => row(base(r) + '/' + k, k === 'past' ? I.archive : I.spark, COLL[k], COLL_SUB[k])).join('') + '</div>' +
-      (hist.length ? '<h2>Recent sessions</h2><div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(h.label) + '<br><small>' + h.n + ' stations · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : ''));
+      (hist.length ? '<div class="h2row"><h2>Recent sessions</h2><button class="linkbtn" data-a="scclearhist">Clear</button></div><div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(h.label) + '<br><small>' + h.n + ' stations · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : ''));
   }
   function vColl(r, d) {
     const coll = r.sc[0], count = {}, setCount = {};
     d.stations.forEach(s => { count[s.system] = (count[s.system] || 0) + 1; if (s.set) setCount[s.set] = (setCount[s.set] || 0) + 1; });
     const sets = (d.sets || []).filter(x => setCount[x.id]).map(x => row(base(r) + '/' + coll + '/set/' + x.id, I.folders, x.title, setCount[x.id] + ' stations')).join('');
-    const sys = (d.systems || []).filter(x => count[x.id]).map(x => row(base(r) + '/' + coll + '/sys/' + x.id, D.emo(x.emo || '🔬'), x.title, count[x.id] + ' station' + (count[x.id] === 1 ? '' : 's'))).join('');
+    const n = c => c + ' station' + (c === 1 ? '' : 's');
+    const groups = (coll === 'past' || coll === 'originals') ? GROUPS.filter(g => g.members.filter(m => count[m]).length > 1) : [];
+    const grouped = new Set(); groups.forEach(g => g.members.forEach(m => grouped.add(m)));
+    const sys = groups.map(g => row(base(r) + '/' + coll + '/grp/' + g.id, D.emo(g.emo), g.title, g.members.filter(m => count[m]).map(m => ((d.systems || []).find(x => x.id === m) || { title: m }).title).join(' · ') + ' · ' + n(g.members.reduce((a, m) => a + (count[m] || 0), 0))))
+      .concat((d.systems || []).filter(x => count[x.id] && !grouped.has(x.id)).map(x => row(base(r) + '/' + coll + '/sys/' + x.id, D.emo(x.emo || '🔬'), x.title, n(count[x.id])))).join('');
     return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: COLL[coll], href: base(r) + '/' + coll }]) + '<h1>' + COLL[coll] + '</h1>' +
       (d.stations.length ? '' : '<p class="empty">Stations are being checked and will appear here soon.</p>') +
       (sets ? '<h2>Full sets</h2><div class="list cols">' + sets + '</div>' : '') + (sys ? '<h2>By system</h2><div class="list cols">' + sys + '</div>' : ''));
   }
+  function vGroup(r, d) { // a broad system: all of it, or one subtopic
+    const coll = r.sc[0], g = grpOf(r.sc[2]) || { title: r.sc[2], members: [] }, count = {};
+    d.stations.forEach(s => { count[s.system] = (count[s.system] || 0) + 1; });
+    const n = c => c + ' station' + (c === 1 ? '' : 's'), tot = g.members.reduce((a, m) => a + (count[m] || 0), 0);
+    return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: COLL[coll], href: base(r) + '/' + coll }, { label: g.title, href: location.hash }]) + '<h1>' + esc(g.title) + '</h1><p class="lead">Practise the whole system, or pick one part.</p>' +
+      '<div class="list">' + row(base(r) + '/' + coll + '/grps/' + g.id, D.emo(g.emo || '🔬'), 'All of ' + g.title.toLowerCase(), n(tot)) +
+      g.members.filter(m => count[m]).map(m => { const x = (d.systems || []).find(y => y.id === m) || { title: m }; return row(base(r) + '/' + coll + '/sys/' + m, D.emo(x.emo || '🔬'), x.title, n(count[m])); }).join('') + '</div>');
+  }
   const seg = (name, opts, curv) => '<div class="seg" role="radiogroup">' + opts.map(([v, t]) => '<button role="radio" aria-checked="' + (String(curv) === String(v)) + '" class="' + (String(curv) === String(v) ? 'on' : '') + '" data-a="scset" data-f="' + name + '" data-v="' + v + '">' + t + '</button>').join('') + '</div>';
   function vSetup(r) {
     const coll = r.sc[0], scope = r.sc[1], id = r.sc[2], s = getSetup(), isDeck = coll === 'deck', d = SC.data[coll] || {};
-    const n = isDeck ? dueIds().filter(byKey).length : d.stations.filter(x => scope === 'set' ? x.set === id : x.system === id).length;
-    const title = isDeck ? 'Review deck' : scope === 'set' ? ((d.sets || []).find(x => x.id === id) || {}).title : ((d.systems || []).find(x => x.id === id) || {}).title;
+    const pool = isDeck ? [] : d.stations.filter(x => inScope(x, scope, id)), nImg = pool.filter(x => x.image).length, nTxt = pool.length - nImg, both = nImg && nTxt;
+    const n = isDeck ? deckKeys(id).filter(byKey).length : kindFilter(pool, s.kind).length;
+    const title = isDeck ? 'Review deck' : scopeTitle(d, scope, id);
     const ex = s.mode === 'exam' && !isDeck;
     const timerOpts = [['off', 'Off'], ['1', '1 min'], ['2', '2 min'], ['3', '3 min'], ['5', '5 min'], ['custom', 'Custom']].filter(o => !(ex && o[0] === 'off'));
     const counts = [['all', 'All ' + n]].concat([5, 10, 20].filter(c => c < n).map(c => [String(c), String(c)]));
     return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }].concat(isDeck ? [] : [{ label: COLL[coll], href: base(r) + '/' + coll }]).concat([{ label: title || id, href: location.hash }])) +
-      '<h1>' + esc(title || id) + '</h1><p class="lead">' + n + ' station' + (n === 1 ? '' : 's') + (scope === 'set' ? ' · in exam order' : ' · shuffled') + '</p><div class="setup">' +
+      '<h1>' + esc(title || id) + '</h1><p class="lead">' + n + ' station' + (n === 1 ? '' : 's') + (scope === 'set' && coll !== 'theory' ? ' · in exam order' : ' · shuffled') + '</p><div class="setup">' +
+      (isDeck ? '<div class="field"><span class="lbl">Stations</span>' + seg('deckwhich', [['due', 'Due now (' + deckKeys('due').length + ')'], ['all', 'All saved (' + deckKeys('all').length + ')']], id) + '</div>' : '') +
+      (both ? '<div class="field"><span class="lbl">Stations</span>' + seg('kind', [['img', 'With specimen photo (' + nImg + ')'], ['text', 'Without photo (' + nTxt + ')'], ['all', 'Both (' + pool.length + ')']], s.kind) + '<p class="hint">Stations whose photo we do not have are kept apart, so you practise like the real exam.</p></div>' : '') +
       (isDeck ? '' : '<div class="field"><span class="lbl">Mode</span>' + seg('mode', [['practice', 'Practice'], ['exam', 'Exam']], s.mode) + '<p class="hint">' + (ex ? 'Timed, moves on by itself, no going back. See answers and rate yourself at the end.' : 'See the answer after each station and rate yourself.') + '</p></div>') +
       '<div class="field"><span class="lbl">Answering</span>' + seg('answer', [['reveal', 'Flashcard'], ['type', 'Type one-word answers']], s.answer) + '</div>' +
+      (ex ? '' : '<div class="field"><span class="lbl">Show answers</span>' + seg('show', [['each', 'One question at a time'], ['all', 'All at once']], s.show) + '</div>') +
       '<div class="field"><span class="lbl">Time per station</span>' + seg('timer', timerOpts, ex && s.timer === 'off' ? '3' : s.timer) +
       (s.timer === 'custom' ? '<div class="scrow"><input type="number" class="sccustom" min="0.5" max="30" step="0.5" value="' + esc(s.timerMin) + '" aria-label="Minutes per station"><span>minutes</span></div>' : '') + '</div>' +
       (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, s.count) + '</div>' : '') +
-      '</div><button class="btn primary big" data-a="scstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start</button>');
+      '</div><button class="btn primary big" data-a="scstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start</button>' +
+      (isDeck && deckKeys('all').length ? '<p class="center"><button class="linkbtn" data-a="scclearDeck">Empty the review deck</button></p>' : ''));
   }
 
-  /* ---------- pop-ups: zoom and learn more ---------- */
+  /* ---------- pop-ups: leave warning, zoom and learn more ---------- */
+  function exitSheet() {
+    const R = SC.run, done = Object.keys(R.rating).length;
+    sheet('overlay scexitov', 'Leave this session?', '<div class="sheet" data-stop="1"><h3>Leave this session?</h3><p>You are on station ' + (R.idx + 1) + ' of ' + R.keys.length + (done ? ' and have rated ' + done + '.' : '.') + ' Your progress is saved, so you can resume later.</p>' +
+      '<div class="acts"><button class="btn" data-close>Keep going</button><button class="btn" data-a="scend">End and see results</button><button class="btn primary" data-a="scleave">Leave</button></div></div>');
+  }
+  /* ---------- zoom and learn more ---------- */
   function sheet(cls, label, inner) {
     const z = document.createElement('div'); z.className = cls; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', label); z.innerHTML = inner;
     const close = () => { z.remove(); document.removeEventListener('keydown', onKey); }, onKey = e => { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', onKey); z.addEventListener('click', e => { if (e.target === z || e.target.closest('[data-close]')) close(); });
     document.body.appendChild(z); const f = z.querySelector('[data-close]'); if (f) f.focus(); return z;
   }
-  function openZoom() {
-    const st = cur(), im = st.image; if (!im) return;
-    const z = sheet('sczoom', 'Enlarged image', '<div class="zbar"><span class="zt">' + esc(st.title || '') + '</span><span class="zlv" aria-live="polite">100%</span><button class="iconbtn" data-z="-" aria-label="Zoom out">−</button><button class="iconbtn" data-z="0" aria-label="Fit to screen">Fit</button><button class="iconbtn" data-z="+" aria-label="Zoom in">+</button><button class="iconbtn" data-close aria-label="Close">' + I.x + '</button></div><div class="zpane"><div class="zin">' + figure(st, true) + '</div></div><p class="zhelp">Pinch or use + and − to zoom · drag to move · double-tap to zoom in</p>');
+  function openZoom(other) {
+    const st = other || cur(), im = st.image; if (!im) return;
+    const z = sheet('sczoom', 'Enlarged image', '<div class="zbar"><span class="zt">' + esc(other ? 'Clear photo of the same specimen' : st.title || '') + '</span><span class="zlv" aria-live="polite">100%</span><button class="iconbtn" data-z="-" aria-label="Zoom out">−</button><button class="iconbtn" data-z="0" aria-label="Fit to screen">Fit</button><button class="iconbtn" data-z="+" aria-label="Zoom in">+</button><button class="iconbtn" data-close aria-label="Close">' + I.x + '</button></div><div class="zpane"><div class="zin">' + figure(st, true) + '</div></div><p class="zhelp">Pinch or use + and − to zoom · drag to move · double-tap to zoom in</p>');
     const pane = z.querySelector('.zpane'), zin = z.querySelector('.zin'), lv = z.querySelector('.zlv');
     const ratio = im.w / im.h, fit = () => Math.min(pane.clientWidth, pane.clientHeight * ratio);
     let level = 1;
@@ -327,7 +395,8 @@
       if (r.scTop === 'run') return SC.run ? vRun() : null;
       if (r.scTop === 'results') return SC.last ? vResults() : null;
       if (!sub[0]) return vHome(r);
-      if (sub[0] === 'deck' || sub[1] === 'sys' || sub[1] === 'set') return vSetup(r);
+      if (sub[0] === 'deck' || sub[1] === 'sys' || sub[1] === 'set' || sub[1] === 'grps') return vSetup(r);
+      if (sub[1] === 'grp') return vGroup(r, SC.data[sub[0]]);
       return vColl(r, SC.data[COLL_SUB[sub[0]] ? sub[0] : 'past']);
     },
     after(r) { if (r.scTop === 'run' && SC.run) { startTimer(); prefetch(); }
@@ -335,7 +404,7 @@
     click(act, el) {
       const R = SC.run;
       switch (act) {
-        case 'scset': { const s = getSetup(); s[el.dataset.f] = el.dataset.v; if (el.dataset.f === 'mode') s.timer = s.mode === 'exam' ? (s.timer === 'off' ? '3' : s.timer) : 'off'; store.set(SETUP, s); D.render(); break; }
+        case 'scset': { if (el.dataset.f === 'deckwhich') { D.go(base(D.route()) + '/deck/all/' + el.dataset.v); break; } const s = getSetup(); s[el.dataset.f] = el.dataset.v; if (el.dataset.f === 'mode') s.timer = s.mode === 'exam' ? (s.timer === 'off' ? '3' : s.timer) : 'off'; store.set(SETUP, s); D.render(); break; }
         case 'scstart': {
           const r = D.route(), s = getSetup(), c = document.querySelector('.sccustom'); if (c) s.timerMin = +c.value || 3;
           if (r.sc[0] === 'deck') s.mode = 'practice';
@@ -354,19 +423,25 @@
         case 'scjumpto': R.jumpOpen = !R.jumpOpen; D.render(); break;
         case 'scjump': commitTyped(); R.idx = +el.dataset.i; R.jumpOpen = false; save(); D.render(); scrollTo(0, 0); break;
         case 'sccount': { const t = R.typed[el.dataset.key]; if (t) t.res = 'self'; save(); D.render(); break; }
-        case 'scexit': commitTyped(); save(); stopTimer(); D.go(D.baseHash(R.route, 'course') + '/sc'); D.toast('Progress saved'); break;
+        case 'scexit': commitTyped(); save(); exitSheet(); break;
+        case 'scleave': { const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); commitTyped(); save(); stopTimer(); D.go(D.baseHash(R.route, 'course') + '/sc'); D.toast('Progress saved. Resume it from Steeplechase'); break; }
+        case 'scend': { const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); finish(); break; }
+        case 'scq': revealOne(el.dataset.k); break;
+        case 'scclear': { const c = clearOf(cur()); if (c) openZoom(c); break; }
+        case 'scclearhist': { const r = D.route(); if (confirm('Clear your recent Steeplechase sessions?')) { store.del('dq.sc.hist.' + r.year + '/' + r.course); D.toast('Recent sessions cleared'); D.render(); } break; }
+        case 'scclearDeck': if (confirm('Empty the review deck? Saved stations and their review dates will be removed.')) { store.del(DECK); D.toast('Review deck emptied'); D.go(base(D.route())); } break;
         case 'scmcq': R.mcqOpen = R.keys[R.idx]; D.render(); break;
         case 'scmcqpick': R.mcqAns = R.mcqAns || {}; R.mcqAns[R.keys[R.idx] + ':' + el.dataset.q] = el.dataset.k; D.render(); break;
         case 'sczoom': openZoom(); break;
         case 'scimgretry': { const pic = el.closest('.scpic'), img = pic && pic.querySelector('img'); if (img) { pic.classList.remove('err'); const u = img.src; img.removeAttribute('srcset'); img.src = ''; img.src = u + (u.includes('?') ? '&' : '?') + 'r=' + Date.now(); } break; }
         case 'sclearn': loadLearn().then(openLearn); break;
         case 'scretry': { const L = SC.last, uniq = L.keys.filter((k, i) => L.keys.indexOf(k) === i);
-          SC.run = Object.assign({}, L, { keys: L.settings.mode === 'exam' ? uniq : D.shuffle(uniq), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, left: null, reviewing: false, mcqAns: {}, mcqOpen: null, started: Date.now() }); save(); D.go('#/sc/run'); break; }
+          SC.run = Object.assign({}, L, { keys: L.settings.mode === 'exam' ? uniq : D.shuffle(uniq), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, qshown: {}, left: null, reviewing: false, mcqAns: {}, mcqOpen: null, started: Date.now() }); save(); D.go('#/sc/run'); break; }
       }
     },
     keydown(e) {
       const inField = e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
-      if (!inField && SC.run && document.getElementById('main') && document.querySelector('.scwrap') && !document.querySelector('.sczoom,.sclearn') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (!inField && SC.run && document.getElementById('main') && document.querySelector('.scwrap') && !document.querySelector('.sczoom,.sclearn,.scexitov') && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const q = sel => { const b = document.querySelector(sel); if (b) { e.preventDefault(); b.click(); return true; } return false; };
         const k = e.key;
         if (k === ' ' || k === 'Enter') { if (q('[data-a="screveal"]') || q('.rate .rb.on,.rate .rb.sug') || q('[data-a="scnext"]') || q('[data-a="scskip"]')) return; }
@@ -374,6 +449,7 @@
         if (k === 'ArrowRight') { if (q('[data-a="scnext"]') || q('[data-a="scskip"]')) return; }
         if (k === 'ArrowLeft') { if (q('[data-a="scprev"]')) return; }
         if (k === 'z' || k === 'Z') { if (q('[data-a="sczoom"]')) return; }
+        if (k === 'Escape') { if (q('[data-a="scexit"]')) return; }
         if (k === 'l' || k === 'L') { if (q('[data-a="sclearn"]')) return; }
         if (k === 'Escape' && SC.run.jumpOpen) { SC.run.jumpOpen = false; D.render(); return; }
       }
