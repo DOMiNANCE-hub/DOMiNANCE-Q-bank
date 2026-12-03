@@ -9138,6 +9138,945 @@
      "about": "Intercondylar fossa"
     }
    ]
+  },
+  {
+   "id": "MP-08",
+   "spec": "bone",
+   "system": "hn",
+   "set": "mset-1",
+   "order": 30,
+   "title": "Skull: internal base",
+   "view": "Seen from above, skull cap removed. The face end is on the right.",
+   "replaces": [
+    "GO-O03"
+   ],
+   "lead": "",
+   "name": "Internal cranial base",
+   "image": {
+    "src": "img/sc/mast-w02-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-w02-1400.webp",
+    "w2x": 1400,
+    "alt": "The floor of the skull seen from above with the skull cap removed; the face end is on the right",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Cranium_-_basis_cranii_interna.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Foramen magnum",
+     "opts": [
+      "Foramen magnum",
+      "Hypophyseal fossa",
+      "Posterior cranial fossa",
+      "Petrous ridge",
+      "Jugular foramen"
+     ],
+     "explain": "The foramen magnum is the large hole in the floor of the posterior cranial fossa.",
+     "pins": [
+      {
+       "x": 0.39,
+       "y": 0.53,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which of these passes through it?",
+     "answer": "Vertebral arteries",
+     "opts": [
+      "Vertebral arteries",
+      "Internal jugular vein",
+      "Mandibular nerve",
+      "Facial nerve",
+      "Middle meningeal artery"
+     ],
+     "explain": "The medulla oblongata continues as the spinal cord through the foramen magnum, with the two vertebral arteries and the spinal roots of the accessory nerve. The internal jugular vein leaves through the jugular foramen.",
+     "pins": [
+      {
+       "x": 0.39,
+       "y": 0.53,
+       "c": "red"
+      }
+     ],
+     "about": "Foramen magnum"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Hypophyseal fossa",
+     "opts": [
+      "Hypophyseal fossa",
+      "Foramen magnum",
+      "Anterior cranial fossa",
+      "Middle cranial fossa",
+      "Cribriform plate"
+     ],
+     "explain": "The hypophyseal fossa is the saddle-shaped hollow (sella turcica) in the middle of the skull floor, on the body of the sphenoid.",
+     "pins": [
+      {
+       "x": 0.565,
+       "y": 0.505,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which organ sits in it?",
+     "answer": "Pituitary gland",
+     "opts": [
+      "Pituitary gland",
+      "Pineal gland",
+      "Olfactory bulb",
+      "Trigeminal ganglion",
+      "Optic chiasma"
+     ],
+     "explain": "The pituitary gland sits in the hypophyseal fossa. The optic chiasma lies just above and in front of it, so a pituitary tumour growing upwards presses on the chiasma and causes loss of the outer halves of both fields of vision (bitemporal hemianopia).",
+     "pins": [
+      {
+       "x": 0.565,
+       "y": 0.505,
+       "c": "red"
+      }
+     ],
+     "about": "Hypophyseal fossa"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Anterior cranial fossa",
+     "opts": [
+      "Anterior cranial fossa",
+      "Hypophyseal fossa",
+      "Middle cranial fossa",
+      "Petrous ridge",
+      "Posterior cranial fossa"
+     ],
+     "explain": "The anterior cranial fossa is the shallow front part of the skull floor, over the orbits and nose.",
+     "pins": [
+      {
+       "x": 0.75,
+       "y": 0.4,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which part of the brain rests in it?",
+     "answer": "Frontal lobes",
+     "opts": [
+      "Frontal lobes",
+      "Temporal lobes",
+      "Cerebellum",
+      "Occipital lobes",
+      "Brainstem"
+     ],
+     "explain": "The frontal lobes rest in the anterior cranial fossa. The temporal lobes lie in the middle fossae and the cerebellum in the posterior fossa.",
+     "pins": [
+      {
+       "x": 0.75,
+       "y": 0.4,
+       "c": "red"
+      }
+     ],
+     "about": "Anterior cranial fossa"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Middle cranial fossa",
+     "opts": [
+      "Middle cranial fossa",
+      "Petrous ridge",
+      "Hypophyseal fossa",
+      "Anterior cranial fossa",
+      "Posterior cranial fossa"
+     ],
+     "explain": "The middle cranial fossa is the deeper butterfly-shaped part of the floor on each side of the sella.",
+     "pins": [
+      {
+       "x": 0.55,
+       "y": 0.29,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which lobe of the brain fills it?",
+     "answer": "Temporal lobe",
+     "opts": [
+      "Temporal lobe",
+      "Frontal lobe",
+      "Occipital lobe",
+      "Parietal lobe",
+      "Cerebellum"
+     ],
+     "explain": "The temporal lobes fill the two halves of the middle cranial fossa. Its floor has the foramina rotundum, ovale and spinosum, for the maxillary nerve, the mandibular nerve and the middle meningeal artery.",
+     "pins": [
+      {
+       "x": 0.55,
+       "y": 0.29,
+       "c": "red"
+      }
+     ],
+     "about": "Middle cranial fossa"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Posterior cranial fossa",
+     "opts": [
+      "Posterior cranial fossa",
+      "Foramen magnum",
+      "Petrous ridge",
+      "Middle cranial fossa",
+      "Anterior cranial fossa"
+     ],
+     "explain": "The posterior cranial fossa is the deepest part of the floor, around the foramen magnum.",
+     "pins": [
+      {
+       "x": 0.27,
+       "y": 0.4,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Which part of the brain lies in it?",
+     "answer": "Cerebellum",
+     "opts": [
+      "Cerebellum",
+      "Temporal lobe",
+      "Frontal lobe",
+      "Pituitary gland",
+      "Thalamus"
+     ],
+     "explain": "The cerebellum, pons and medulla lie in the posterior cranial fossa, under the tentorium cerebelli.",
+     "pins": [
+      {
+       "x": 0.27,
+       "y": 0.4,
+       "c": "red"
+      }
+     ],
+     "about": "Posterior cranial fossa"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Petrous ridge",
+     "opts": [
+      "Petrous ridge",
+      "Middle cranial fossa",
+      "Posterior cranial fossa",
+      "Foramen magnum",
+      "Lesser wing of the sphenoid"
+     ],
+     "explain": "The petrous ridge is the sharp upper edge of the petrous part of the temporal bone, between the middle and posterior fossae.",
+     "pins": [
+      {
+       "x": 0.43,
+       "y": 0.31,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "What does the petrous part of the temporal bone contain?",
+     "answer": "Middle and inner ear",
+     "opts": [
+      "Middle and inner ear",
+      "Maxillary sinus",
+      "Pituitary gland",
+      "Lacrimal gland",
+      "Ethmoidal air cells"
+     ],
+     "explain": "The dense petrous bone holds the middle ear cavity and the inner ear (cochlea and semicircular canals). The tentorium cerebelli is attached along its ridge.",
+     "pins": [
+      {
+       "x": 0.43,
+       "y": 0.31,
+       "c": "red"
+      }
+     ],
+     "about": "Petrous ridge"
+    }
+   ]
+  },
+  {
+   "id": "MP-09",
+   "spec": "bone",
+   "system": "back",
+   "set": "mset-1",
+   "order": 31,
+   "title": "Vertebra",
+   "view": "Seen end-on. The front of the bone is at the top.",
+   "replaces": [
+    "GO-O07"
+   ],
+   "lead": "",
+   "name": "Cervical vertebra",
+   "image": {
+    "src": "img/sc/mast-w06-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-w06-1400.webp",
+    "w2x": 1400,
+    "alt": "A cervical vertebra seen end-on, body at the top and a forked spine at the bottom",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Vertebra_-_axis.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Body",
+     "opts": [
+      "Body",
+      "Foramen transversarium",
+      "Vertebral foramen",
+      "Lamina",
+      "Transverse process"
+     ],
+     "explain": "The body is the solid block at the front that carries the weight.",
+     "pins": [
+      {
+       "x": 0.52,
+       "y": 0.3,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Vertebral foramen",
+     "opts": [
+      "Vertebral foramen",
+      "Lamina",
+      "Foramen transversarium",
+      "Body",
+      "Intervertebral foramen"
+     ],
+     "explain": "The vertebral foramen is the large central hole behind the body. Stacked together they form the vertebral canal.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.46,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "What runs through it?",
+     "answer": "Spinal cord",
+     "opts": [
+      "Spinal cord",
+      "Vertebral artery",
+      "Sympathetic trunk",
+      "Phrenic nerve",
+      "Oesophagus"
+     ],
+     "explain": "The spinal cord and its coverings (meninges) run through the vertebral foramen. In the cervical region the foramen is large and triangular because the cord is thick here.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.46,
+       "c": "red"
+      }
+     ],
+     "about": "Vertebral foramen"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Foramen transversarium",
+     "opts": [
+      "Foramen transversarium",
+      "Vertebral foramen",
+      "Body",
+      "Lamina",
+      "Intervertebral foramen"
+     ],
+     "explain": "The foramen transversarium is the small hole in each transverse process. Only cervical vertebrae have it.",
+     "pins": [
+      {
+       "x": 0.39,
+       "y": 0.37,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which vessel runs through it from C6 up to C1?",
+     "answer": "Vertebral artery",
+     "opts": [
+      "Vertebral artery",
+      "Common carotid artery",
+      "Internal jugular vein",
+      "Inferior thyroid artery",
+      "Deep cervical artery"
+     ],
+     "explain": "The vertebral artery enters the foramen transversarium of C6 and runs up through C6 to C1, then through the foramen magnum. C7 usually carries only small veins.",
+     "pins": [
+      {
+       "x": 0.39,
+       "y": 0.37,
+       "c": "red"
+      }
+     ],
+     "about": "Foramen transversarium"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Bifid spinous process",
+     "opts": [
+      "Bifid spinous process",
+      "Lamina",
+      "Vertebral foramen",
+      "Foramen transversarium",
+      "Transverse process"
+     ],
+     "explain": "The spinous process points backwards and is split into two at its tip (bifid).",
+     "pins": [
+      {
+       "x": 0.52,
+       "y": 0.73,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which cervical vertebra has a long spine that is not split?",
+     "answer": "C7",
+     "opts": [
+      "C7",
+      "C2",
+      "C3",
+      "C5",
+      "C6"
+     ],
+     "explain": "C3 to C6 have short, bifid spines (C2 may too). C7 has a long, single spine you can feel at the base of the neck: the vertebra prominens.",
+     "pins": [
+      {
+       "x": 0.52,
+       "y": 0.73,
+       "c": "red"
+      }
+     ],
+     "about": "Bifid spinous process"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Lamina",
+     "opts": [
+      "Lamina",
+      "Vertebral foramen",
+      "Bifid spinous process",
+      "Foramen transversarium",
+      "Pedicle"
+     ],
+     "explain": "The laminae are the flat plates that join the sides of the arch to the spine, forming the back of the vertebral foramen.",
+     "pins": [
+      {
+       "x": 0.44,
+       "y": 0.57,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Removing laminae to free a squeezed spinal cord is called?",
+     "answer": "Laminectomy",
+     "opts": [
+      "Laminectomy",
+      "Discectomy",
+      "Facetectomy",
+      "Corpectomy",
+      "Foraminotomy"
+     ],
+     "explain": "A laminectomy removes laminae to give the spinal cord or nerve roots more room.",
+     "pins": [
+      {
+       "x": 0.44,
+       "y": 0.57,
+       "c": "red"
+      }
+     ],
+     "about": "Lamina"
+    }
+   ]
+  },
+  {
+   "id": "MP-10",
+   "spec": "bone",
+   "system": "back",
+   "set": "mset-1",
+   "order": 32,
+   "title": "Vertebra",
+   "view": "Seen from the side. The front is on the right; the bone is upside down, so the spine points up.",
+   "replaces": [
+    "GO-O08"
+   ],
+   "lead": "",
+   "name": "Thoracic vertebra: side view",
+   "image": {
+    "src": "img/sc/mast-w08-900.webp",
+    "w": 675,
+    "h": 900,
+    "src2x": "img/sc/mast-w08-1400.webp",
+    "w2x": 1050,
+    "alt": "A thoracic vertebra seen from the side, body on the right and a long spine pointing up",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(lateral).jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Body",
+     "opts": [
+      "Body",
+      "Inferior vertebral notch",
+      "Transverse process",
+      "Spinous process",
+      "Lamina"
+     ],
+     "explain": "The body is the heart-shaped block of bone at the front.",
+     "pins": [
+      {
+       "x": 0.68,
+       "y": 0.62,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Spinous process",
+     "opts": [
+      "Spinous process",
+      "Inferior vertebral notch",
+      "Transverse process",
+      "Transverse costal facet",
+      "Superior articular process"
+     ],
+     "explain": "The spinous process of a thoracic vertebra is long and slopes steeply downwards (here it points up because the bone is turned over).",
+     "pins": [
+      {
+       "x": 0.39,
+       "y": 0.38,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Why do thoracic spines slope down steeply?",
+     "answer": "They overlap like roof tiles",
+     "opts": [
+      "They overlap like roof tiles",
+      "They carry the ribs",
+      "They hold the kidneys",
+      "They form the facet joints",
+      "They protect the aorta"
+     ],
+     "explain": "Long, downward-sloping thoracic spines overlap the vertebra below like roof tiles. This limits bending backwards and protects the cord.",
+     "pins": [
+      {
+       "x": 0.39,
+       "y": 0.38,
+       "c": "red"
+      }
+     ],
+     "about": "Spinous process"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Transverse process",
+     "opts": [
+      "Transverse process",
+      "Transverse costal facet",
+      "Inferior vertebral notch",
+      "Spinous process",
+      "Body"
+     ],
+     "explain": "The transverse process sticks out sideways from the junction of pedicle and lamina.",
+     "pins": [
+      {
+       "x": 0.33,
+       "y": 0.62,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Transverse costal facet",
+     "opts": [
+      "Transverse costal facet",
+      "Transverse process",
+      "Inferior vertebral notch",
+      "Spinous process",
+      "Costal facet of the body"
+     ],
+     "explain": "The facet near the tip of the transverse process joins the tubercle of the rib.",
+     "pins": [
+      {
+       "x": 0.285,
+       "y": 0.655,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which part of the rib joins this facet?",
+     "answer": "Tubercle",
+     "opts": [
+      "Tubercle",
+      "Head",
+      "Neck",
+      "Angle",
+      "Costal groove"
+     ],
+     "explain": "The tubercle of a rib joins the facet on the transverse process (costotransverse joint). The head of the rib joins the facets on the bodies (costovertebral joint).",
+     "pins": [
+      {
+       "x": 0.285,
+       "y": 0.655,
+       "c": "red"
+      }
+     ],
+     "about": "Transverse costal facet"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Costal facet of the body",
+     "opts": [
+      "Costal facet of the body",
+      "Inferior vertebral notch",
+      "Transverse process",
+      "Transverse costal facet",
+      "Superior articular facet"
+     ],
+     "explain": "The small facet (demifacet) on the side of the body joins the head of a rib.",
+     "pins": [
+      {
+       "x": 0.6,
+       "y": 0.64,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Having facets on the body for ribs tells you the vertebra is from which region?",
+     "answer": "Thoracic",
+     "opts": [
+      "Thoracic",
+      "Cervical",
+      "Lumbar",
+      "Sacral",
+      "Coccygeal"
+     ],
+     "explain": "Only thoracic vertebrae have costal facets on their bodies, because only they carry ribs. Cervical vertebrae have foramina transversaria; lumbar vertebrae have big bodies and short, square spines.",
+     "pins": [
+      {
+       "x": 0.6,
+       "y": 0.64,
+       "c": "red"
+      }
+     ],
+     "about": "Costal facet of the body"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Inferior vertebral notch",
+     "opts": [
+      "Inferior vertebral notch",
+      "Costal facet of the body",
+      "Transverse process",
+      "Body",
+      "Vertebral foramen"
+     ],
+     "explain": "The deep notch below the pedicle. With the notch of the next vertebra it forms an intervertebral foramen.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.6,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "What leaves the vertebral canal through the intervertebral foramen?",
+     "answer": "Spinal nerve",
+     "opts": [
+      "Spinal nerve",
+      "Spinal cord",
+      "Vertebral artery",
+      "Sympathetic trunk",
+      "Azygos vein"
+     ],
+     "explain": "Each spinal nerve leaves through an intervertebral foramen. A slipped disc or bony spur here can press on the nerve.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.6,
+       "c": "red"
+      }
+     ],
+     "about": "Inferior vertebral notch"
+    }
+   ]
+  },
+  {
+   "id": "MP-11",
+   "spec": "bone",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 33,
+   "title": "Sacrum",
+   "view": "Seen from the front (pelvic surface). The top of the bone is at the top.",
+   "replaces": [
+    "GO-O09"
+   ],
+   "lead": "",
+   "name": "Sacrum: front view",
+   "image": {
+    "src": "img/sc/mast-w09-900.webp",
+    "w": 726,
+    "h": 900,
+    "src2x": "img/sc/mast-w09-1400.webp",
+    "w2x": 1130,
+    "alt": "A sacrum seen from the front (pelvic surface), with four pairs of holes and a small coccyx below",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Pelvis_-_os_sacrum_(anterior).jpg",
+     "note": "specimen label removed; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Sacral promontory",
+     "opts": [
+      "Sacral promontory",
+      "Anterior sacral foramen",
+      "Ala of the sacrum",
+      "Transverse ridge",
+      "Sacral hiatus"
+     ],
+     "explain": "The promontory is the jutting front edge of the top of the first sacral body.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.19,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "The promontory forms part of the edge of which opening?",
+     "answer": "Pelvic inlet",
+     "opts": [
+      "Pelvic inlet",
+      "Pelvic outlet",
+      "Obturator foramen",
+      "Greater sciatic foramen",
+      "Sacral hiatus"
+     ],
+     "explain": "The promontory is the back point of the pelvic inlet (pelvic brim). In obstetrics, the distance from it to the pubic symphysis (the true conjugate) shows whether the inlet is wide enough.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.19,
+       "c": "red"
+      }
+     ],
+     "about": "Sacral promontory"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Ala of the sacrum",
+     "opts": [
+      "Ala of the sacrum",
+      "Anterior sacral foramen",
+      "Sacral promontory",
+      "Transverse ridge",
+      "Auricular surface"
+     ],
+     "explain": "The ala (wing) is the broad flat part on each side of the top of the sacrum.",
+     "pins": [
+      {
+       "x": 0.24,
+       "y": 0.28,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Anterior sacral foramen",
+     "opts": [
+      "Anterior sacral foramen",
+      "Ala of the sacrum",
+      "Sacral promontory",
+      "Transverse ridge",
+      "Posterior sacral foramen"
+     ],
+     "explain": "There are four pairs of anterior (pelvic) sacral foramina on the front of the sacrum.",
+     "pins": [
+      {
+       "x": 0.33,
+       "y": 0.37,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "What passes through them?",
+     "answer": "Anterior rami of sacral nerves",
+     "opts": [
+      "Anterior rami of sacral nerves",
+      "Posterior rami of sacral nerves",
+      "Internal iliac arteries",
+      "Sympathetic trunks",
+      "Ureters"
+     ],
+     "explain": "The anterior rami of the sacral spinal nerves leave through the anterior sacral foramina and help form the sacral plexus. The posterior rami leave through the posterior foramina on the back.",
+     "pins": [
+      {
+       "x": 0.33,
+       "y": 0.37,
+       "c": "red"
+      }
+     ],
+     "about": "Anterior sacral foramen"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Transverse ridge",
+     "opts": [
+      "Transverse ridge",
+      "Anterior sacral foramen",
+      "Ala of the sacrum",
+      "Sacral promontory",
+      "Median sacral crest"
+     ],
+     "explain": "The transverse ridges cross the front of the sacrum between the foramina.",
+     "pins": [
+      {
+       "x": 0.42,
+       "y": 0.61,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "What do these ridges mark?",
+     "answer": "Fused vertebral bodies",
+     "opts": [
+      "Fused vertebral bodies",
+      "Piriformis attachments",
+      "Ligament attachments",
+      "Sacral nerve grooves",
+      "Fused transverse processes"
+     ],
+     "explain": "The sacrum forms from five vertebrae that fuse. The transverse ridges mark where their bodies joined, in place of intervertebral discs.",
+     "pins": [
+      {
+       "x": 0.42,
+       "y": 0.61,
+       "c": "red"
+      }
+     ],
+     "about": "Transverse ridge"
+    }
+   ]
   }
  ]
 }
