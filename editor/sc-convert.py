@@ -3,6 +3,9 @@ Convert ChatGPT's steeplechase_past_questions_v1_with_answers.json + pool matche
 into data/steeplechase/past.json for the app. Stations show only when every question has
 a checked answer (and, for image stations, a non-disputed pool image that has been processed).
 Overrides from Claude's review live in review_past.json (station/question level)."""
+# editorial notes (why a part was dropped, photo swaps) are for us, not students
+EDITORIAL=__import__('re').compile(r"left out|isn't clear enough|not in the recalled paper|aren't readable|cannot be read",2)
+def student_lead(t): return '' if EDITORIAL.search(t) else t
 import json, csv, os, re, sys
 import pathlib
 R=str(pathlib.Path(__file__).resolve().parent.parent)+'/'; U=R+'editor/sc-source/'
@@ -59,7 +62,7 @@ for s in d['stations']:
     needs_img=s.get('has_image') and r.get('match_status')!='No image recorded'
     hidden=not qs or not allready or (needs_img and not img) or so.get('hide')
     st={'id':sid,'system':sy[0],'set':SETS.get(s['source_file'],('set-x','Other'))[0],'order':len(stations),'title':so.get('title') or ('Station '+str(s.get('original_number') or '').replace('[unclear]','').strip()).strip(),
-        'lead':so.get('lead') or s.get('station_heading') or '','image':img,'pointers':so.get('pointers',[]),'questions':qs}
+        'lead':student_lead(so.get('lead') or s.get('station_heading') or ''),'image':img,'pointers':so.get('pointers',[]),'questions':qs}
     ident=r.get('final_consensus_identification','') if 'DISPUTED' not in r.get('final_consensus_identification','') else ''
     idq=[q for q in s.get('questions',[]) if re.match(r'(identify|which part|what part|comment|just comment)',(q.get('question_text') or q.get('text') or '').strip().lower())]
     ida=''

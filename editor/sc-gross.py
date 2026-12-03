@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Build data/steeplechase/gross.json (gross anatomy past stations) from the Obeng Gross Practicals photos.
-Photos: img/sc/gross-pNN-*.webp (cropped so typed answer sheets are not shown). Image sizes from /tmp/gross_imgs.json
-when rebuilding images; otherwise read from the existing gross.json."""
+Photos: img/sc/gross-pNNc-*.webp, cropped so question cards and answer sheets are not shown (ink wiped where a card
+sat under the specimen). Image entries are read from the existing gross.json."""
 import json, os, sys
 # what the station shows: bone, model or cadaveric specimen (Image MCQs shows them under separate tabs)
 SPEC={"G01":"cadaver","G02":"cadaver","G04":"cadaver","G05":"cadaver","G06":"cadaver","G20":"cadaver","G08":"model"}
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(R,'data/steeplechase/gross.json')
-try: IM={int(k):v for k,v in json.load(open('/tmp/gross_imgs.json')).items()}
-except Exception: IM={int(s['image']['key'].split('/p')[1]):s['image'] for s in json.load(open(OUT))['stations']}
+# photos are cropped/cleaned by hand (question cards removed); keep whatever gross.json already points at
+IM={int(s['image']['key'].split('/p')[1]):s['image'] for s in json.load(open(OUT))['stations']}
 def S(k,a,x='',acc=()): return {"k":k,"text":a,"type":"short","answer":x[0],"accept":list(acc),"explain":x[1],"marks":1}
 def P(k,a,pts,need,ex): return {"k":k,"text":a,"type":"points","points":pts,"need":need,"marks":need,"answer":"; ".join(pts),"explain":ex}
-RECON="The question card is not in this photo. The questions below (in brackets) are the ones usually set for a tagged muscle; the answers follow the class answer sheet, checked against standard texts."
+RECON="The card is not in this photo, so these are the questions usually set for a tagged muscle."
 ST=[
- ("G01",1,"thorax","Breasts (mammary glands)","Part (ii) asked you to identify the area shaded red, which cannot be judged reliably from this photo, so it is left out.",[
+ ("G01",1,"thorax","Breasts (mammary glands)","",[
    S("i","Identify the structures",("Mammary glands (breasts)","These are the breasts (mammary glands) on a model of the anterior chest wall: rounded glandular mounds with a nipple and areola, lying on pectoralis major."),["breasts","breast","mammary glands","mammary gland"]),
    S("iii","Define the vertical extent of the glands depicted",("From the 2nd to the 6th rib","The base of the breast extends vertically from the 2nd to the 6th rib, and horizontally from the lateral border of the sternum to the midaxillary line. The axillary tail (of Spence) extends up into the axilla."),["2nd to 6th ribs","2nd to 6th rib","second to sixth ribs","ribs 2 to 6","2-6"])]),
  ("G02",2,"thorax","Right lung","",[
@@ -40,7 +40,7 @@ ST=[
  ("G08",14,"abdpel","Male pelvis: urinary bladder","",[
    S("a","Part labelled S is?",("Urinary bladder","On this sagittal male pelvis model, the hollow muscular organ behind the pubic symphysis, above the prostate, is the urinary bladder."),["urinary bladder","bladder"]),
    P("b","List the 4 parts of male urethra",["Preprostatic (intramural) part","Prostatic part","Membranous part","Spongy (penile) part"],4,"The male urethra (about 18–20 cm) runs: preprostatic in the bladder neck, prostatic (widest and most dilatable) through the prostate, membranous (shortest and least dilatable) through the external sphincter, and spongy within the corpus spongiosum to the external urethral orifice (the narrowest point).")]),
- ("G09",15,"ll","Femur","Part (b) asked you to name the part labelled A, which cannot be read reliably in this photo, so it is left out.",[
+ ("G09",15,"ll","Femur","",[
    S("a","Identify the [bone]",("Femur","The longest and strongest bone of the body: a rounded head on a long neck, greater and lesser trochanters, and two condyles at the lower end."),["femur","thigh bone"])]),
  ("G10",21,"ll","Femur: lesser trochanter","",[
    S("a","Identify the area shaded red",("Lesser trochanter","A conical projection on the posteromedial side of the femur, where the neck joins the shaft."),["lesser trochanter"]),
@@ -48,7 +48,7 @@ ST=[
  ("G11",22,"ul","Radius: radial tuberosity","",[
    S("a","Identify th[i]s bone",("Radius","The lateral bone of the forearm: small disc-shaped head at the elbow, wide lower end at the wrist."),["radius"]),
    S("b","State the attachment of the area painted green",("Biceps brachii tendon (on the radial tuberosity)","The green area is the radial tuberosity, just below the neck of the radius. The biceps tendon inserts here, so biceps is a strong supinator as well as a flexor of the elbow. Biceps: musculocutaneous nerve (C5–C7)."),["biceps","biceps brachii","biceps tendon","biceps brachii tendon"])]),
- ("G12",24,"ul","Clavicle","Part (b) asked you to state which side of the body this clavicle comes from, which cannot be judged reliably from this photo, so it is left out.",[
+ ("G12",24,"ul","Clavicle","",[
    S("a","Identify th[is] bone",("Clavicle","An S-shaped long bone with a rounded medial (sternal) end and a flat lateral (acromial) end. To side it: the flat end is lateral, the rough surface faces down, and the medial two-thirds curve forward."),["clavicle","collar bone","collarbone"])]),
  ("G13",25,"thorax","Sternal angle","",[
    S("a","Name the area painted red",("Sternal angle (angle of Louis)","The junction of the manubrium and the body of the sternum (manubriosternal joint), felt as a ridge on the front of the chest."),["sternal angle","angle of louis","manubriosternal joint","manubriosternal junction"]),
@@ -78,7 +78,7 @@ ST=[
  ("G21",44,"ul","Humerus: medial epicondyle","",[
    S("a","Identify the area painted red",("Medial epicondyle","The prominent bony projection on the medial side of the lower end of the humerus (the 'funny bone')."),["medial epicondyle","medial epicondyle of humerus"]),
    P("b","Identify the structures related to this area",["Common flexor origin (pronator teres, flexor carpi radialis, palmaris longus, FDS, flexor carpi ulnaris)","Ulnar nerve (in the groove behind it)","Ulnar collateral ligament of the elbow"],2,"The superficial forearm flexors arise from it by the common flexor tendon (inflamed in 'golfer's elbow'). The ulnar nerve runs behind it and can be injured in a fracture.")]),
- ("G22",45,"hn","Mandible: mandibular foramen","Part B asked for the structure related to the area marked black, which cannot be judged reliably from this photo, so it is left out.",[
+ ("G22",45,"hn","Mandible: mandibular foramen","",[
    S("A","Identify one structure that passes through the opening indicated by the hook D",("Inferior alveolar nerve (or artery or vein)","The hook passes through the mandibular foramen on the inner surface of the ramus. The inferior alveolar nerve (from V3), artery and vein enter here to supply the lower teeth; the lingula in front is where the sphenomandibular ligament attaches. Dentists inject here to block the nerve."),["inferior alveolar nerve","inferior alveolar artery","inferior alveolar vein","inferior alveolar vessels"])]),
 ]
 SYS=[{"id":"ul","title":"Upper limb","emo":"💪"},{"id":"ll","title":"Lower limb","emo":"🦵"},{"id":"thorax","title":"Thorax","emo":"🫁"},{"id":"abdpel","title":"Abdomen & pelvis","emo":"🫃"},{"id":"back","title":"Back","emo":"🦴"},{"id":"hn","title":"Head & neck","emo":"🧠"}]
@@ -86,5 +86,5 @@ out=[]
 for i,(sid,p,sys_,name,lead,qs) in enumerate(ST):
   im=IM[p]; image={k:im[k] for k in ('key','src','w','h','src2x','w2x') if k in im}
   out.append({"id":"GP-"+sid,"spec":SPEC.get(sid,"bone"),"system":sys_,"set":"gset-1","order":i,"title":f"Station {i+1}","lead":lead,"image":image,"pointers":[],"questions":qs,"name":name})
-json.dump({"note":"Gross anatomy past stations, from the Obeng Gross Practicals photos. Built by editor/sc-gross.py. Typed answer sheets are cropped out of the photos.","systems":SYS,"sets":[{"id":"gset-1","title":"Past Set 1"}],"stations":out},open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
+json.dump({"note":"Gross anatomy past stations, from the Obeng Gross Practicals photos. Built by editor/sc-gross.py. Question cards are cropped or wiped out of the photos.","systems":SYS,"sets":[{"id":"gset-1","title":"Past Set 1"}],"stations":out},open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
 print(len(out),'stations')
