@@ -11,8 +11,8 @@
 (function () {
   'use strict';
   const D = window.DQ, esc = D.esc, store = D.store, I = D.I;
-  const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals', gross: 'Gross past stations', grossorig: 'Gross DOMiNANCE Originals', theory: 'Theory stations', deck: 'Review deck' };
-  const COLL_SUB = { past: 'Stations from past steeplechases, as set', originals: 'Our own stations from the micrograph pool', gross: 'Bones, models and cadaveric specimens from past practicals', grossorig: 'Our own stations on bone photos and teaching models', theory: 'No pictures: picture it from the description' };
+  const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals', gross: 'Gross past stations', grossorig: 'Gross DOMiNANCE Originals', theory: 'Theory stations', mastery: 'Label every part', deck: 'Review deck' };
+  const COLL_SUB = { past: 'Stations from past steeplechases, as set', originals: 'Our own stations from the micrograph pool', gross: 'Bones, models and cadaveric specimens from past practicals', grossorig: 'Our own stations on bone photos and teaching models', theory: 'No pictures: picture it from the description', mastery: 'One photo, every part pinned in turn, with questions under each' };
   const RATE = [['dk', "Didn't know", 'bad'], ['partly', 'Partly', 'warn'], ['got', 'Got it', 'good'], ['mastered', 'Mastered', 'great']];
   const DUE_DAYS = { dk: 0, partly: 1, got: 3 }; // mastered leaves the deck
   const SC = { data: {}, run: null, last: null, timer: 0, zoom: 1 };
@@ -37,7 +37,7 @@
   /* ---------- data ---------- */
   function load(coll) {
     if (SC.data[coll]) return Promise.resolve(SC.data[coll]);
-    return Promise.all([D.getJSON('data/steeplechase/' + coll + '.json'), /gross/.test(coll) ? loadOpts() : null]).then(([d]) => {
+    return Promise.all([D.getJSON('data/steeplechase/' + coll + '.json'), /gross|mastery/.test(coll) ? loadOpts() : null]).then(([d]) => {
       d.stations = (d.stations || []).filter(s => !s.hidden);
       d.byId = {}; d.stations.forEach(s => { s.coll = coll; d.byId[s.id] = s; });
       // features that turn up in many stations (e.g. 'fibrous capsule') are generic: list the distinctive ones first
@@ -52,10 +52,10 @@
   // load only the collections a screen needs; the rest arrive in the background
   const collsFor = (r) => { mcqRoute(r); const sub = r.sc || [];
     if (r.scTop === 'run' || r.scTop === 'results') { const R = r.scTop === 'run' ? SC.run || store.get(SAVE, null) : SC.last; return [...new Set(((R && R.keys) || []).map(k => String(k).split('|')[0]))]; }
-    if (sub[0] === 'deck') return ['past', 'originals', 'gross', 'grossorig', 'theory'];
+    if (sub[0] === 'deck') return ['past', 'originals', 'gross', 'grossorig', 'theory', 'mastery'];
     if (COLL_SUB[sub[0]]) return [sub[0]];
     return []; };
-  const loadAll = () => Promise.all([load('past'), load('originals'), load('gross'), load('grossorig'), load('theory')]);
+  const loadAll = () => Promise.all([load('past'), load('originals'), load('gross'), load('grossorig'), load('theory'), load('mastery')]);
   const learnOf = s => (typeof s.learn === 'string' ? (SC.learn || {})[s.learn] : s.learn) || null;
   const byKey = key => { const [c, id] = String(key).split('|'); return SC.data[c] && SC.data[c].byId[id]; };
   const keyOf = s => s.coll + '|' + s.id;
@@ -89,13 +89,22 @@
   const loadOpts = () => SC.opts ? Promise.resolve(SC.opts) : (SC.optsP = SC.optsP || D.getJSON('data/steeplechase/mcqopts.json').then(o => { SC.opts = {}; Object.keys(o).forEach(k => SC.opts[norm(k)] = o[k]); return SC.opts; }, () => (SC.opts = {})));
   const seeded = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; };
   function optionsFor(s, q) { // the options for this question, shuffled the same way each time; null if none were written
-    const o = optsLib()[norm(q.answer)]; if (!o) return null;
+    const o = q.opts || optsLib()[norm(q.answer)]; if (!o) return null;
     s._opts = s._opts || {}; if (s._opts[q.k]) return s._opts[q.k];
     const rnd = seeded(s.id + ':' + q.k), opts = o.slice();
     for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
     return (s._opts[q.k] = opts);
   }
-  const rightOpt = q => (optsLib()[norm(q.answer)] || [])[0];
+  const rightOpt = q => (q.opts || optsLib()[norm(q.answer)] || [])[0];
+  // coloured pins drawn over the photo for the current question (one stored photo serves every part)
+  const PINC = { red: '#ef4444', green: '#22c55e', yellow: '#facc15', blue: '#3b82f6' };
+  function pinsSvg(q, w, h) {
+    const r = Math.max(w, h) / 54;
+    return (q && q.pins || []).map(p => { const x = p.x * w, y = p.y * h, c = PINC[p.c] || p.c;
+      return '<g class="mpin"><circle cx="' + x + '" cy="' + y + '" r="' + r * 1.55 + '" fill="rgba(0,0,0,.38)"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '" stroke="#fff" stroke-width="' + r * .32 + '"/></g>'; }).join('');
+  }
+  // an option that lists several pins ("A | B | C") shows each part beside its pin colour
+  const optText = (q, x) => q.multi ? '<span class="mlist">' + String(x).split(' | ').map((t, i) => '<span><i style="background:' + (PINC[q.multi[i]] || q.multi[i]) + '"></i>' + esc(t) + '</span>').join('') + '</span>' : esc(x);
   const mcqMode = R => R.settings.answer === 'mcq';
   const mcqable = (s, q) => typable(q) && !!optionsFor(s, q);
 
@@ -133,6 +142,7 @@
     const R = SC.run; R.rating[key] = val;
     // weak stations come back once at the end of this session
     if ((val === 'dk' || val === 'partly') && !R.requeued[key] && !exam(R) && !mcqMode(R)) { R.requeued[key] = 1; R.keys.push(key); }
+    if (/^mastery\|/.test(key)) return; // label-every-part sets are MCQ-only, so they stay out of the flashcard deck
     const dk = deck();
     if (val === 'mastered') delete dk[key];
     else dk[key] = { r: val, due: Date.now() + DUE_DAYS[val] * 864e5, n: ((dk[key] || {}).n || 0) + 1 };
@@ -189,8 +199,8 @@
   /* ---------- image stage ---------- */
   function figure(s, big) {
     const im = s.image; if (!im) return '';
-    const w = im.w, h = im.h, r = Math.max(w, h) / 60;
-    const pts = (s.pointers || []).map(p => {
+    const w = im.w, h = im.h, r = Math.max(w, h) / 60, pq = SC.pinQ && SC.pinQ.key === keyOf(s) ? pinsSvg(SC.pinQ.q, w, h) : '';
+    const pts = pq + (s.pointers || []).map(p => {
       const x = p.x * w, y = p.y * h, lx = (p.lx != null ? p.lx : Math.min(.95, p.x + .08)) * w, ly = (p.ly != null ? p.ly : Math.max(.05, p.y - .08)) * h;
       return '<g class="scp"><line x1="' + lx + '" y1="' + ly + '" x2="' + x + '" y2="' + y + '" stroke-width="' + r / 4 + '"/><circle cx="' + x + '" cy="' + y + '" r="' + r / 3.2 + '"/>' +
         '<circle class="lab" cx="' + lx + '" cy="' + ly + '" r="' + r + '" stroke-width="' + r / 6 + '"/><text x="' + lx + '" y="' + ly + '" font-size="' + r * 1.15 + '">' + esc(p.l) + '</text></g>';
@@ -271,7 +281,7 @@
     R.flags = R.flags || {};
     return R.flat;
   }
-  const mqCur = R => { const f = mqFlat(R)[R.pos] || R.flat[0]; R.idx = f[0]; const s = byKey(R.keys[f[0]]); return { s, q: s.questions.find(x => x.k === f[1]) }; };
+  const mqCur = R => { const f = mqFlat(R)[R.pos] || R.flat[0]; R.idx = f[0]; const s = byKey(R.keys[f[0]]), q = s.questions.find(x => x.k === f[1]); SC.pinQ = { key: keyOf(s), q }; return { s, q }; };
   const mqT = (R, i) => { const f = R.flat[i]; return R.typed[R.keys[f[0]] + ':' + f[1]]; };
   function mqTop(R) {
     const n = mqFlat(R).length, f = R.flat[R.pos], first = R.flat.findIndex(x => x[0] === f[0]), inImg = R.flat.filter(x => x[0] === f[0]).length;
@@ -285,12 +295,12 @@
   function mqPane(R) {
     const { s, q } = mqCur(R), t = mqT(R, R.pos), right = rightOpt(q);
     const opts = optionsFor(s, q).map((x, j) => t
-      ? '<div class="opt' + (x === right ? ' right' : x === t.text ? ' wrong' : '') + '"><b>' + LET[j] + '</b><span>' + esc(x) + '</span>' + (x === right ? I.check : x === t.text ? I.x : '') + '</div>'
-      : '<button class="opt" data-a="scpick" data-k="' + esc(q.k) + '" data-i="' + j + '"><b>' + LET[j] + '</b><span>' + esc(x) + '</span></button>').join('');
-    const fb = t ? '<div class="mqfb ' + (t.res ? 'good' : 'bad') + '" aria-live="polite"><b>' + (t.res ? 'Correct.' : 'Not quite. The answer is ' + esc(right) + '.') + '</b>' +
-      (norm(right) !== norm(q.answer) ? '<p>Full answer: ' + esc(q.answer) + '</p>' : '') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '') + '</div>' : '';
+      ? '<div class="opt' + (x === right ? ' right' : x === t.text ? ' wrong' : '') + '"><b>' + LET[j] + '</b><span>' + optText(q, x) + '</span>' + (x === right ? I.check : x === t.text ? I.x : '') + '</div>'
+      : '<button class="opt" data-a="scpick" data-k="' + esc(q.k) + '" data-i="' + j + '"><b>' + LET[j] + '</b><span>' + optText(q, x) + '</span></button>').join('');
+    const fb = t ? '<div class="mqfb ' + (t.res ? 'good' : 'bad') + '" aria-live="polite"><b>' + (t.res ? 'Correct.' : q.multi ? 'Not quite. The right list is marked in green.' : 'Not quite. The answer is ' + esc(right) + '.') + '</b>' +
+      (!q.multi && norm(right) !== norm(q.answer) ? '<p>Full answer: ' + esc(q.answer) + '</p>' : '') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '') + '</div>' : '';
     const firstOfImg = R.flat.findIndex(x => x[0] === R.flat[R.pos][0]) === R.pos;
-    return (firstOfImg ? lead(s) : '') + '<p class="mqq">' + esc(q.text) + '</p><div class="scopts' + (t ? ' done' : '') + '" role="group" aria-label="Options">' + opts + '</div>' + fb + reportLink(s, q);
+    return (firstOfImg ? lead(s) : '') + (q.about ? '<p class="mqabout"><i style="background:' + PINC.red + '"></i>Red pin: ' + esc(q.about) + '</p>' : '') + '<p class="mqq">' + esc(q.text) + '</p><div class="scopts' + (t ? ' done' : '') + '" role="group" aria-label="Options">' + opts + '</div>' + fb + reportLink(s, q);
   }
   function mqNav(R) {
     const last = R.pos === R.flat.length - 1, t = mqT(R, R.pos), nextImg = !last && R.flat[R.pos + 1][0] !== R.flat[R.pos][0];
@@ -306,6 +316,7 @@
     const R = SC.run; save(); const { s } = mqCur(R), w = document.querySelector('.mqrun');
     if (!w || w.dataset.st !== keyOf(s)) { D.render(); window.scrollTo(0, 0); return; }
     w.querySelector('.mqtop').outerHTML = mqTop(R); w.querySelector('.scright').innerHTML = mqPane(R); w.querySelector('.mqnav').outerHTML = mqNav(R);
+    const svg = w.querySelector('.scstage svg'); if (svg && s.image) svg.innerHTML = pinsSvg(SC.pinQ.q, s.image.w, s.image.h); // move the pins, keep the photo
     const el = w.querySelector('.scright'), left = w.querySelector('.scleft'), lb = left && innerWidth < 900 ? left.getBoundingClientRect().bottom : 0, top = el.getBoundingClientRect().top;
     if (top < lb || top > innerHeight * 0.75) window.scrollBy(0, top - lb - 6);
   }
@@ -374,7 +385,7 @@
     const byImg = R.keys.map((k, i) => { const qs = R.flat.filter(x => x[0] === i); if (!qs.length) return ''; const s = byKey(k), got = qs.filter(x => (R.typed[k + ':' + x[1]] || {}).res).length;
       return '<div class="hi"><b>' + got + '/' + qs.length + '</b><span>Image ' + (i + 1) + (s && s.name ? ': ' + esc(s.name) : '') + '</span></div>'; }).join('');
     return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">IMAGE MCQs</span><b>' + pct + '%</b><span>' + right + ' of ' + n + ' correct · ' + esc(R.label) + '</span></section>' +
-      (wrong ? '<p class="hint center">Images you didn\'t get fully right are in your Review deck.</p>' : '<p class="hint center">Every question right. Well done!</p>') +
+      (wrong ? '<p class="hint center">' + (R.keys.some(k => !/^mastery\|/.test(k)) ? 'Stations you didn\'t get fully right are in your Review deck. ' : '') + 'Use Retry to go over the ones you missed.</p>' : '<p class="hint center">Every question right. Well done!</p>') +
       '<div class="acts-col">' + (wrong ? '<button class="btn primary" data-a="scmqretry">Retry the ' + wrong + ' wrong or skipped</button>' : '') + '<button class="btn" data-a="scretry">Go again, all questions</button><a class="btn" href="' + back + '">Done</a></div>' +
       '<h2>By image</h2><div class="history">' + byImg + '</div>' + (flagged ? '<p class="hint">You flagged ' + flagged + ' question' + (flagged === 1 ? '' : 's') + ' during this session.</p>' : ''));
   }
@@ -386,9 +397,9 @@
   const row = (href, ico, t, sub, cls) => '<a class="row' + (cls || '') + '" href="' + href + '"><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + esc(t) + '</span><span class="s">' + sub + '</span></span><span class="chev">' + I.chev + '</span></a>';
   // Image MCQs topic picker: several regions, from Originals, past stations or both
   const MQSEL = 'dq.sc.mqsel';
-  const mqPicker = () => Object.assign({ sys: ['ul', 'll', 'thorax', 'abdpel', 'back', 'hn'], src: 'both', order: 'mix' }, store.get(MQSEL, {}));
-  const mqPool = P => ['grossorig', 'gross'].filter(c => P.src === 'both' || P.src === c).reduce((a, c) => a.concat(((SC.data[c] || {}).stations || [])
-    .filter(st => st.image && P.sys.indexOf(st.system) >= 0 && mqList(st).length).sort((x, y) => (x.order || 0) - (y.order || 0))), []);
+  const mqPicker = () => { const P = Object.assign({ sys: ['ul', 'll', 'thorax', 'abdpel', 'back', 'hn'], src: 'all', order: 'mix', spec: 'bone' }, store.get(MQSEL, {})); if (P.src === 'both') P.src = 'all'; return P; };
+  const mqPool = P => ['mastery', 'grossorig', 'gross'].filter(c => P.src === 'all' || P.src === c).reduce((a, c) => a.concat(((SC.data[c] || {}).stations || [])
+    .filter(st => st.image && (st.spec || 'bone') === P.spec && P.sys.indexOf(st.system) >= 0 && mqList(st).length).sort((x, y) => (x.order || 0) - (y.order || 0))), []);
   function vHome(r) {
     const saved = store.get(SAVE, null), due = deckKeys('due').length, total = deckKeys('all').length;
     const resume = saved && saved.v === 2 ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(saved.label) + '</span><span class="s">' + (saved.flat ? 'Image MCQs · question ' + (saved.pos + 1) + ' of ' + saved.flat.length : 'Station ' + (saved.idx + 1) + ' of ' + saved.keys.length) + '</span></div><button class="btn small" data-a="scdiscard">Discard</button><button class="btn primary small" data-a="scresume">' + I.play + 'Resume</button></div>' : '';
@@ -403,16 +414,19 @@
       return D.wrap(head + '<p class="lead">Gross anatomy stations without pictures. Each one describes the specimen in words: picture it, then answer as you would at the station.</p>' + resume +
       '<div class="list">' + deckRow + row(base(r) + '/theory/set/tset-all', I.folders, 'All topics, mixed', td ? td.stations.length + ' stations' : 'Loading…') + sysRows + '</div>'); }
     if (tab === 'mcq') {
-      const ready = SC.data.gross && SC.data.grossorig && SC.opts; if (!ready) loadAll().then(() => D.render(), () => {});
+      const ready = SC.data.gross && SC.data.grossorig && SC.data.mastery && SC.opts; if (!ready) loadAll().then(() => D.render(), () => {});
       const P = mqPicker(), pool = ready ? mqPool(P) : [], qn = pool.reduce((a, x) => a + mqList(x).length, 0);
       const sys = ready ? SC.data.grossorig.systems : [];
       const cnt = id => ready ? mqPool(Object.assign({}, P, { sys: [id] })).reduce((a, x) => a + mqList(x).length, 0) : 0;
       const folders = sys.filter(x => cnt(x.id)).map(x => '<button class="folder" data-a="scmqsys" data-v="' + x.id + '" aria-pressed="' + (P.sys.indexOf(x.id) >= 0) + '"><span class="tick">' + I.check + '</span><span class="ft">' + D.emo(x.emo || '🦴') + ' ' + esc(x.title) + '</span><span class="fc">' + cnt(x.id) + ' questions</span></button>').join('');
       const allOn = sys.length && sys.every(x => P.sys.indexOf(x.id) >= 0 || !cnt(x.id));
+      const specN = v => ready ? mqPool(Object.assign({}, P, { spec: v, sys: sys.map(x => x.id) })).reduce((a, x) => a + mqList(x).length, 0) : 0;
+      const specTabs = '<div class="seg sctabs mqspec" role="tablist" aria-label="Specimen type">' + [['bone', 'Bones'], ['model', 'Models'], ['cadaver', 'Cadaveric']].map(([v, l]) =>
+        '<button role="tab" data-a="scset" data-f="mqspec" data-v="' + v + '" aria-selected="' + (P.spec === v) + '" aria-pressed="' + (P.spec === v) + '">' + l + (ready ? '<small>' + specN(v) + ' questions</small>' : '') + '</button>').join('') + '</div>';
       return D.wrap(head + '<p class="lead">The gross stations as multiple choice: see the bone, model or specimen, then pick the right answer from five. Good for covering a lot quickly.</p>' + resume +
-        '<div class="h2row"><h2>Choose topics</h2><button class="linkbtn" data-a="scmqall">' + (allOn ? 'Clear' : 'Select all') + '</button></div>' +
-        (ready ? '<div class="folders">' + folders + '</div>' : '<p class="hint">Loading topics…</p>') +
-        '<div class="setup"><div class="field"><span class="lbl">Stations from</span>' + seg('mqsrc', [['both', 'Both'], ['grossorig', 'DOMiNANCE Originals'], ['gross', 'Past stations']], P.src) + '</div>' +
+        specTabs + '<div class="h2row"><h2>Choose topics</h2><button class="linkbtn" data-a="scmqall">' + (allOn ? 'Clear' : 'Select all') + '</button></div>' +
+        (ready ? (folders ? '<div class="folders">' + folders + '</div>' : '<p class="empty">No ' + (P.spec === 'cadaver' ? 'cadaveric' : P.spec) + ' questions yet. More are being added.</p>') : '<p class="hint">Loading topics…</p>') +
+        '<div class="setup"><div class="field"><span class="lbl">Stations from</span>' + seg('mqsrc', [['all', 'All'], ['mastery', 'Label every part'], ['grossorig', 'DOMiNANCE Originals'], ['gross', 'Past stations']], P.src) + '</div>' +
         '<div class="field"><span class="lbl">Order</span>' + seg('mqorder', [['mix', 'Shuffled'], ['set', 'In order']], P.order) + '</div></div>' +
         '<button class="btn primary big" data-a="scmqstart"' + (qn ? '' : ' disabled') + '>' + I.play + (qn ? 'Start ' + qn + ' questions · ' + pool.length + ' images' : P.sys.length ? 'No questions here yet' : 'Choose at least one topic') + '</button>' +
         '<h2>Or practise a full set</h2><div class="list">' + row(base(r) + '/grossorig', I.spark, 'DOMiNANCE Originals', 'Bones, painted areas and teaching models') + row(base(r) + '/gross', I.archive, 'Past stations', 'From past gross practicals') + '</div>'); }
@@ -590,10 +604,10 @@
         case 'scskip': go(1); break;
         case 'scmqnext': mqGo(1); break;
         case 'scmqsys': { const P = mqPicker(), i = P.sys.indexOf(el.dataset.v); if (i >= 0) P.sys.splice(i, 1); else P.sys.push(el.dataset.v); store.set(MQSEL, P); D.render(); break; }
-        case 'scmqall': { const P = mqPicker(), all = SC.data.grossorig.systems.map(x => x.id); P.sys = P.sys.length >= all.length ? [] : all; store.set(MQSEL, P); D.render(); break; }
+        case 'scmqall': { const P = mqPicker(), all = SC.data.grossorig.systems.map(x => x.id).filter(id => mqPool(Object.assign({}, P, { sys: [id] })).length); P.sys = P.sys.length >= all.length ? [] : all; store.set(MQSEL, P); D.render(); break; }
         case 'scmqstart': { const r = D.route(), P = mqPicker(), list = mqPool(P), sys = SC.data.grossorig.systems.filter(x => P.sys.indexOf(x.id) >= 0).map(x => x.title);
           if (!list.length) break;
-          SC.run = { v: 2, route: { year: r.year, sem: r.sem, course: r.course }, coll: 'mcq', label: 'Image MCQs: ' + (sys.length >= 6 ? 'all regions' : sys.join(', ')),
+          SC.run = { v: 2, route: { year: r.year, sem: r.sem, course: r.course }, coll: 'mcq', label: ({ bone: 'Bones', model: 'Models', cadaver: 'Cadaveric' }[P.spec] || 'Image MCQs') + ': ' + (sys.length >= 6 ? 'all regions' : sys.join(', ')),
             settings: Object.assign(getSetup(), { answer: 'mcq', mode: 'practice', timer: 'off', kind: 'img', count: 'all' }),
             keys: (P.order === 'mix' ? D.shuffle(list) : list).map(keyOf), idx: 0, typed: {}, shown: {}, qshown: {}, rating: {}, requeued: {}, left: null, started: Date.now() };
           save(); D.go('#/sc/run'); break; }

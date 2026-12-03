@@ -3,6 +3,8 @@
 Photos: img/sc/gross-pNN-*.webp (cropped so typed answer sheets are not shown). Image sizes from /tmp/gross_imgs.json
 when rebuilding images; otherwise read from the existing gross.json."""
 import json, os, sys
+# what the station shows: bone, model or cadaveric specimen (Image MCQs shows them under separate tabs)
+SPEC={"G01":"cadaver","G02":"cadaver","G04":"cadaver","G05":"cadaver","G06":"cadaver","G20":"cadaver","G08":"model"}
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(R,'data/steeplechase/gross.json')
 try: IM={int(k):v for k,v in json.load(open('/tmp/gross_imgs.json')).items()}
@@ -83,6 +85,6 @@ SYS=[{"id":"ul","title":"Upper limb","emo":"💪"},{"id":"ll","title":"Lower lim
 out=[]
 for i,(sid,p,sys_,name,lead,qs) in enumerate(ST):
   im=IM[p]; image={k:im[k] for k in ('key','src','w','h','src2x','w2x') if k in im}
-  out.append({"id":"GP-"+sid,"system":sys_,"set":"gset-1","order":i,"title":f"Station {i+1}","lead":lead,"image":image,"pointers":[],"questions":qs,"name":name})
+  out.append({"id":"GP-"+sid,"spec":SPEC.get(sid,"bone"),"system":sys_,"set":"gset-1","order":i,"title":f"Station {i+1}","lead":lead,"image":image,"pointers":[],"questions":qs,"name":name})
 json.dump({"note":"Gross anatomy past stations, from the Obeng Gross Practicals photos. Built by editor/sc-gross.py. Typed answer sheets are cropped out of the photos.","systems":SYS,"sets":[{"id":"gset-1","title":"Past Set 1"}],"stations":out},open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
 print(len(out),'stations')

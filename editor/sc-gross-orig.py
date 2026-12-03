@@ -265,7 +265,7 @@ def main():
             by, extra = (rest[0], rest[1]) if len(rest) >= 2 else ("MAKY.OREL", "")
             note = 'resized' + ('; ' + EDITED[key] if key in EDITED else '; area painted' if key[0] in 'pn' else '') + ('; ' + extra if extra else '')
             im['credit'] = {"by": by, "lic": lic, "url": C + f.replace(' ', '_'), "note": note}
-            st.append({"id": "GO-" + sid, "system": sysid, "set": setid, "order": len(st), "title": "Station %d" % (i + 1), "lead": "", "image": im, "pointers": [], "questions": qs, "name": name})
+            st.append({"id": "GO-" + sid, "spec": "model" if sid.startswith("M") else "bone", "system": sysid, "set": setid, "order": len(st), "title": "Station %d" % (i + 1), "lead": "", "image": im, "pointers": [], "questions": qs, "name": name})
     d = {"note": "DOMiNANCE Originals for the gross steeplechase, on openly licensed real-bone photos by MAKY.OREL (Wikimedia Commons). Set 2 has areas painted by us. Built by editor/sc-gross-orig.py.",
          "systems": json.load(open(os.path.join(R, 'data/steeplechase/gross.json')))['systems'],
          "sets": [{"id": "oset-1", "title": "Originals Set 1: bones"}, {"id": "oset-2", "title": "Originals Set 2: painted areas"}, {"id": "oset-3", "title": "Originals Set 3: models"}], "stations": st}

@@ -1,0 +1,2419 @@
+{
+ "note": "Label every part: one photo, pins drawn by the app. Built by editor/sc-mastery.py.",
+ "systems": [
+  {
+   "id": "ul",
+   "title": "Upper limb",
+   "emo": "💪"
+  },
+  {
+   "id": "ll",
+   "title": "Lower limb",
+   "emo": "🦵"
+  },
+  {
+   "id": "thorax",
+   "title": "Thorax",
+   "emo": "🫁"
+  },
+  {
+   "id": "abdpel",
+   "title": "Abdomen & pelvis",
+   "emo": "🫃"
+  },
+  {
+   "id": "back",
+   "title": "Back",
+   "emo": "🦴"
+  },
+  {
+   "id": "hn",
+   "title": "Head & neck",
+   "emo": "🧠"
+  }
+ ],
+ "sets": [
+  {
+   "id": "mset-1",
+   "title": "Label every part"
+  }
+ ],
+ "stations": [
+  {
+   "id": "MP-01",
+   "spec": "bone",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 0,
+   "title": "Bony pelvis: front view",
+   "lead": "",
+   "name": "Bony pelvis: front view",
+   "image": {
+    "src": "img/sc/mast-n15-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-n15-1400.webp",
+    "w2x": 1400,
+    "alt": "Articulated bony pelvis seen from the front and a little above: both hip bones, the sacrum and the pubic symphysis",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Pelvis_-_os_coxae,_os_sacrum_(frontal_view).jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Iliac crest",
+     "opts": [
+      "Iliac crest",
+      "Arcuate line",
+      "Iliac tubercle",
+      "Anterior border of the ilium",
+      "Auricular surface"
+     ],
+     "explain": "The iliac crest is the long curved upper border of the ilium. You can feel it along your side between the ribs and the hip.",
+     "pins": [
+      {
+       "x": 0.18,
+       "y": 0.09,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "A line joining the highest points of the two iliac crests crosses the vertebral column at which level?",
+     "answer": "L4",
+     "opts": [
+      "L4",
+      "L1",
+      "L2",
+      "T12",
+      "S1"
+     ],
+     "explain": "This is the supracristal plane, at the L4 spinous process (or the L3/L4 gap). Doctors use it to find the right gap for a lumbar puncture, below the end of the spinal cord at L1/L2.",
+     "pins": [
+      {
+       "x": 0.18,
+       "y": 0.09,
+       "c": "red"
+      }
+     ],
+     "about": "Iliac crest"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Anterior superior iliac spine (ASIS)",
+     "opts": [
+      "Anterior superior iliac spine (ASIS)",
+      "Anterior inferior iliac spine (AIIS)",
+      "Iliopubic eminence",
+      "Tubercle of the iliac crest",
+      "Posterior superior iliac spine (PSIS)"
+     ],
+     "explain": "The anterior superior iliac spine (ASIS) is the front end of the iliac crest. It is easy to feel at the front of the hip.",
+     "pins": [
+      {
+       "x": 0.13,
+       "y": 0.42,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which ligament stretches from this point to the pubic tubercle?",
+     "answer": "Inguinal ligament",
+     "opts": [
+      "Inguinal ligament",
+      "Lacunar ligament",
+      "Pectineal ligament",
+      "Iliolumbar ligament",
+      "Sacrotuberous ligament"
+     ],
+     "explain": "The inguinal ligament is the rolled-under lower edge of the external oblique aponeurosis. It runs from the ASIS to the pubic tubercle and forms the floor of the inguinal canal.",
+     "pins": [
+      {
+       "x": 0.13,
+       "y": 0.42,
+       "c": "red"
+      }
+     ],
+     "about": "Anterior superior iliac spine (ASIS)"
+    },
+    {
+     "k": "p2b",
+     "type": "short",
+     "text": "Which muscle arises from this point?",
+     "answer": "Sartorius",
+     "opts": [
+      "Sartorius",
+      "Rectus femoris",
+      "Gracilis",
+      "Iliacus",
+      "Pectineus"
+     ],
+     "explain": "Sartorius arises from the ASIS. Rectus femoris (straight head) arises from the spine just below it, the anterior inferior iliac spine.",
+     "pins": [
+      {
+       "x": 0.13,
+       "y": 0.42,
+       "c": "red"
+      }
+     ],
+     "about": "Anterior superior iliac spine (ASIS)"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Iliac fossa",
+     "opts": [
+      "Iliac fossa",
+      "Gluteal surface of the ilium",
+      "Acetabular fossa",
+      "Greater sciatic notch",
+      "Auricular surface"
+     ],
+     "explain": "The iliac fossa is the smooth, hollow inner surface of the wing of the ilium. It faces forward and inward, towards the abdomen.",
+     "pins": [
+      {
+       "x": 0.25,
+       "y": 0.27,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which muscle arises from this surface?",
+     "answer": "Iliacus",
+     "opts": [
+      "Iliacus",
+      "Psoas major",
+      "Gluteus medius",
+      "Quadratus lumborum",
+      "Obturator internus"
+     ],
+     "explain": "Iliacus fills the iliac fossa. It joins psoas major to form iliopsoas, which inserts on the lesser trochanter of the femur and is the strongest flexor of the hip.",
+     "pins": [
+      {
+       "x": 0.25,
+       "y": 0.27,
+       "c": "red"
+      }
+     ],
+     "about": "Iliac fossa"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Sacral promontory",
+     "opts": [
+      "Sacral promontory",
+      "Ala of the sacrum",
+      "Body of L5",
+      "Sacral hiatus",
+      "Median sacral crest"
+     ],
+     "explain": "The sacral promontory is the front edge of the top of the body of S1. It bulges forward into the pelvis.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.285,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which vertebra forms this landmark?",
+     "answer": "First sacral vertebra (S1)",
+     "opts": [
+      "First sacral vertebra (S1)",
+      "Fifth lumbar vertebra (L5)",
+      "Second sacral vertebra (S2)",
+      "Fourth lumbar vertebra (L4)",
+      "First coccygeal segment"
+     ],
+     "explain": "The promontory is the anterior lip of the body of S1. The line from it to the top of the pubic symphysis is the true conjugate, the front-to-back diameter of the pelvic inlet.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.285,
+       "c": "red"
+      }
+     ],
+     "about": "Sacral promontory"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Ala of the sacrum",
+     "opts": [
+      "Ala of the sacrum",
+      "Sacral promontory",
+      "Iliac fossa",
+      "Lateral sacral crest",
+      "Auricular surface of ilium"
+     ],
+     "explain": "The ala (wing) is the flat part of the sacrum on each side of the body of S1. It joins the ilium at the sacroiliac joint.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.25,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Anterior sacral foramen",
+     "opts": [
+      "Anterior sacral foramen",
+      "Posterior sacral foramen",
+      "Sacral hiatus",
+      "Obturator foramen",
+      "Intervertebral foramen"
+     ],
+     "explain": "The four pairs of anterior (pelvic) sacral foramina open on the front of the sacrum, between its fused bodies.",
+     "pins": [
+      {
+       "x": 0.574,
+       "y": 0.341,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p6a",
+     "type": "short",
+     "text": "What passes through these openings?",
+     "answer": "Anterior rami of the sacral nerves",
+     "opts": [
+      "Anterior rami of the sacral nerves",
+      "Posterior rami of the sacral nerves",
+      "The sacral sympathetic trunk",
+      "The median sacral artery",
+      "The filum terminale"
+     ],
+     "explain": "The anterior (ventral) rami of S1 to S4 leave through these foramina and join the sacral plexus. The posterior rami leave through the posterior sacral foramina at the back.",
+     "pins": [
+      {
+       "x": 0.574,
+       "y": 0.341,
+       "c": "red"
+      }
+     ],
+     "about": "Anterior sacral foramen"
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Sacroiliac joint",
+     "opts": [
+      "Sacroiliac joint",
+      "Lumbosacral joint",
+      "Hip joint",
+      "Pubic symphysis",
+      "Sacrococcygeal joint"
+     ],
+     "explain": "The sacroiliac joint is where the auricular (ear-shaped) surfaces of the sacrum and ilium meet, on each side of the sacrum.",
+     "pins": [
+      {
+       "x": 0.35,
+       "y": 0.33,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p7a",
+     "type": "short",
+     "text": "What type of joint is it?",
+     "answer": "Synovial plane joint",
+     "opts": [
+      "Synovial plane joint",
+      "Secondary cartilaginous joint",
+      "Primary cartilaginous joint",
+      "Fibrous joint (suture)",
+      "Synovial hinge joint"
+     ],
+     "explain": "It is a synovial joint of the plane type at the front, held behind by very strong interosseous sacroiliac ligaments (a fibrous part). It moves very little, which makes it stable for carrying body weight.",
+     "pins": [
+      {
+       "x": 0.35,
+       "y": 0.33,
+       "c": "red"
+      }
+     ],
+     "about": "Sacroiliac joint"
+    },
+    {
+     "k": "p8",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Pubic symphysis",
+     "opts": [
+      "Pubic symphysis",
+      "Sacroiliac joint",
+      "Pubic tubercle",
+      "Obturator crest",
+      "Ischiopubic ramus"
+     ],
+     "explain": "The pubic symphysis is the joint in the midline where the bodies of the two pubic bones meet, joined by a disc of fibrocartilage.",
+     "pins": [
+      {
+       "x": 0.513,
+       "y": 0.62,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8a",
+     "type": "short",
+     "text": "What type of joint is it?",
+     "answer": "Secondary cartilaginous joint",
+     "opts": [
+      "Secondary cartilaginous joint",
+      "Primary cartilaginous joint",
+      "Synovial plane joint",
+      "Fibrous joint (syndesmosis)",
+      "Synovial hinge joint"
+     ],
+     "explain": "A symphysis is a secondary cartilaginous joint: hyaline cartilage covers each bone end, and a fibrocartilage disc joins them. It loosens a little in late pregnancy.",
+     "pins": [
+      {
+       "x": 0.513,
+       "y": 0.62,
+       "c": "red"
+      }
+     ],
+     "about": "Pubic symphysis"
+    },
+    {
+     "k": "p9",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Superior pubic ramus",
+     "opts": [
+      "Superior pubic ramus",
+      "Inferior pubic ramus",
+      "Ramus of the ischium",
+      "Body of the pubis",
+      "Body of the ischium"
+     ],
+     "explain": "The superior pubic ramus runs from the body of the pubis outwards and upwards to the acetabulum.",
+     "pins": [
+      {
+       "x": 0.33,
+       "y": 0.52,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p9a",
+     "type": "short",
+     "text": "Which sharp ridge on its upper surface continues the pelvic brim?",
+     "answer": "Pecten pubis (pectineal line)",
+     "opts": [
+      "Pecten pubis (pectineal line)",
+      "Pubic crest",
+      "Arcuate line of the ilium",
+      "Obturator crest of the pubis",
+      "Iliac crest"
+     ],
+     "explain": "The pecten pubis is the sharp ridge on the upper surface of the superior ramus. With the pubic crest, the arcuate line of the ilium and the sacral promontory it forms the pelvic brim (linea terminalis).",
+     "pins": [
+      {
+       "x": 0.33,
+       "y": 0.52,
+       "c": "red"
+      }
+     ],
+     "about": "Superior pubic ramus"
+    },
+    {
+     "k": "p10",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Obturator foramen",
+     "opts": [
+      "Obturator foramen",
+      "Greater sciatic foramen",
+      "Lesser sciatic foramen",
+      "Acetabular notch",
+      "Pelvic inlet"
+     ],
+     "explain": "The obturator foramen is the large opening in the hip bone below the acetabulum, framed by the pubis and the ischium.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.66,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p10a",
+     "type": "short",
+     "text": "What closes most of this opening in life?",
+     "answer": "Obturator membrane",
+     "opts": [
+      "Obturator membrane",
+      "Sacrospinous ligament",
+      "Inguinal ligament",
+      "Pubic arcuate ligament",
+      "Iliopectineal arch"
+     ],
+     "explain": "The obturator membrane closes the foramen except for a small gap at the top, the obturator canal. The obturator nerve and vessels pass through that canal into the thigh.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.66,
+       "c": "red"
+      }
+     ],
+     "about": "Obturator foramen"
+    },
+    {
+     "k": "p11",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Ischiopubic ramus",
+     "opts": [
+      "Ischiopubic ramus",
+      "Superior pubic ramus",
+      "Ischial spine",
+      "Body of the pubis",
+      "Iliopubic eminence"
+     ],
+     "explain": "The ischiopubic ramus is the bar of bone below the obturator foramen. It is made of the inferior pubic ramus joined to the ramus of the ischium.",
+     "pins": [
+      {
+       "x": 0.46,
+       "y": 0.8,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p12",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Ischial tuberosity",
+     "opts": [
+      "Ischial tuberosity",
+      "Ischial spine",
+      "Lesser trochanter",
+      "Ischiopubic ramus",
+      "Body of the pubis"
+     ],
+     "explain": "The ischial tuberosity is the thick, rough lower part of the ischium. You sit on it.",
+     "pins": [
+      {
+       "x": 0.34,
+       "y": 0.84,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p12a",
+     "type": "short",
+     "text": "Which group of muscles arises from it?",
+     "answer": "Hamstrings",
+     "opts": [
+      "Hamstrings",
+      "Adductor longus and brevis",
+      "Gluteus maximus",
+      "Quadriceps femoris",
+      "Iliopsoas"
+     ],
+     "explain": "The hamstrings (semitendinosus, semimembranosus and the long head of biceps femoris) arise from the ischial tuberosity. Part of adductor magnus does too.",
+     "pins": [
+      {
+       "x": 0.34,
+       "y": 0.84,
+       "c": "red"
+      }
+     ],
+     "about": "Ischial tuberosity"
+    },
+    {
+     "k": "p13",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Pubic arch (subpubic angle)",
+     "opts": [
+      "Pubic arch (subpubic angle)",
+      "Greater sciatic notch",
+      "Obturator foramen",
+      "Acetabular notch",
+      "Pelvic outlet (inferior aperture)"
+     ],
+     "explain": "The pubic arch is formed by the two ischiopubic rami meeting at the pubic symphysis. The angle between them is the subpubic angle.",
+     "pins": [
+      {
+       "x": 0.5125,
+       "y": 0.81,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p13a",
+     "type": "short",
+     "text": "How does the subpubic angle differ between the sexes?",
+     "answer": "Wider in females",
+     "opts": [
+      "Wider in females",
+      "Wider in males",
+      "The same in both sexes"
+     ],
+     "explain": "In females it is about 80 to 90 degrees (roughly the angle between your thumb and index finger). In males it is narrower, about 50 to 60 degrees (the angle between your index and middle fingers). A wide arch helps childbirth.",
+     "pins": [
+      {
+       "x": 0.5125,
+       "y": 0.81,
+       "c": "red"
+      }
+     ],
+     "about": "Pubic arch (subpubic angle)"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Iliac crest | Anterior superior iliac spine | Iliac fossa",
+     "opts": [
+      "Iliac crest | Anterior superior iliac spine | Iliac fossa",
+      "Anterior superior iliac spine | Iliac crest | Iliac fossa",
+      "Iliac fossa | Anterior superior iliac spine | Iliac crest",
+      "Anterior superior iliac spine | Iliac crest | Ala of the sacrum",
+      "Sacroiliac joint | Anterior superior iliac spine | Iliac crest"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Iliac crest; Green: Anterior superior iliac spine; Yellow: Iliac fossa.",
+     "pins": [
+      {
+       "x": 0.18,
+       "y": 0.09,
+       "c": "red"
+      },
+      {
+       "x": 0.13,
+       "y": 0.42,
+       "c": "green"
+      },
+      {
+       "x": 0.25,
+       "y": 0.27,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green, yellow and blue pins",
+     "answer": "Sacral promontory | Ala of the sacrum | Anterior sacral foramen | Sacroiliac joint",
+     "opts": [
+      "Sacral promontory | Ala of the sacrum | Anterior sacral foramen | Sacroiliac joint",
+      "Sacroiliac joint | Ala of the sacrum | Anterior sacral foramen | Sacral promontory",
+      "Sacral promontory | Ala of the sacrum | Sacroiliac joint | Anterior sacral foramen",
+      "Sacroiliac joint | Ala of the sacrum | Anterior sacral foramen | Iliac fossa",
+      "Sacral promontory | Pubic symphysis | Ala of the sacrum | Sacroiliac joint"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Read the pins in order: Red: Sacral promontory; Green: Ala of the sacrum; Yellow: Anterior sacral foramen; Blue: Sacroiliac joint.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.285,
+       "c": "red"
+      },
+      {
+       "x": 0.4,
+       "y": 0.25,
+       "c": "green"
+      },
+      {
+       "x": 0.574,
+       "y": 0.341,
+       "c": "yellow"
+      },
+      {
+       "x": 0.35,
+       "y": 0.33,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Obturator foramen | Ischial tuberosity | Pubic symphysis",
+     "opts": [
+      "Obturator foramen | Ischial tuberosity | Pubic symphysis",
+      "Ischial tuberosity | Obturator foramen | Pubic symphysis",
+      "Pubic symphysis | Ischial tuberosity | Obturator foramen",
+      "Ischial tuberosity | Ala of the sacrum | Pubic symphysis",
+      "Ala of the sacrum | Ischial tuberosity | Pubic symphysis"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Obturator foramen; Green: Ischial tuberosity; Yellow: Pubic symphysis.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.66,
+       "c": "red"
+      },
+      {
+       "x": 0.34,
+       "y": 0.84,
+       "c": "green"
+      },
+      {
+       "x": 0.513,
+       "y": 0.62,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MP-02",
+   "spec": "bone",
+   "system": "ll",
+   "set": "mset-1",
+   "order": 1,
+   "title": "Bones of the foot: from above",
+   "lead": "",
+   "name": "Bones of the foot: from above",
+   "image": {
+    "src": "img/sc/mast-w26-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-w26-1400.webp",
+    "w2x": 1400,
+    "alt": "Skeleton of a left foot seen from above, toes to the left and the heel to the right",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Ossa_pedis_(sin)_-_superior_view.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Talus",
+     "opts": [
+      "Talus",
+      "Calcaneus",
+      "Navicular",
+      "Cuboid",
+      "Medial cuneiform"
+     ],
+     "explain": "The talus sits on top of the calcaneus. Its upper surface, the trochlea, is the part that fits into the ankle joint.",
+     "pins": [
+      {
+       "x": 0.75,
+       "y": 0.4,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "The trochlea on top of this bone joins which bones at the ankle joint?",
+     "answer": "Tibia and fibula",
+     "opts": [
+      "Tibia and fibula",
+      "Tibia only",
+      "Calcaneus and navicular",
+      "Fibula and calcaneus",
+      "Tibia and calcaneus"
+     ],
+     "explain": "The ankle (talocrural) joint is between the trochlea of the talus below and the lower ends of the tibia and fibula above, which grip it like a mortise.",
+     "pins": [
+      {
+       "x": 0.75,
+       "y": 0.4,
+       "c": "red"
+      }
+     ],
+     "about": "Talus"
+    },
+    {
+     "k": "p1b",
+     "type": "short",
+     "text": "Which special feature does this bone have?",
+     "answer": "No muscle attaches to it",
+     "opts": [
+      "No muscle attaches to it",
+      "It is the largest tarsal bone",
+      "It has a groove for fibularis longus",
+      "It carries the sustentaculum tali",
+      "It is a sesamoid bone"
+     ],
+     "explain": "No muscle attaches to the talus. Its blood supply enters mainly through the neck, so a fracture of the neck can cut off the supply to the body (avascular necrosis).",
+     "pins": [
+      {
+       "x": 0.75,
+       "y": 0.4,
+       "c": "red"
+      }
+     ],
+     "about": "Talus"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Head of the talus",
+     "opts": [
+      "Head of the talus",
+      "Body of the talus",
+      "Navicular",
+      "Medial cuneiform",
+      "Sustentaculum tali"
+     ],
+     "explain": "The rounded head of the talus points forward and joins the navicular at the talonavicular joint.",
+     "pins": [
+      {
+       "x": 0.655,
+       "y": 0.4,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which ligament supports this part from below?",
+     "answer": "Spring ligament",
+     "opts": [
+      "Spring ligament",
+      "Long plantar ligament",
+      "Deltoid ligament",
+      "Short plantar ligament",
+      "Calcaneofibular ligament"
+     ],
+     "explain": "The spring (plantar calcaneonavicular) ligament runs from the sustentaculum tali to the navicular and holds up the head of the talus, keeping up the medial longitudinal arch.",
+     "pins": [
+      {
+       "x": 0.655,
+       "y": 0.4,
+       "c": "red"
+      }
+     ],
+     "about": "Head of the talus"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Calcaneus",
+     "opts": [
+      "Calcaneus",
+      "Talus",
+      "Cuboid",
+      "Navicular",
+      "Lateral cuneiform"
+     ],
+     "explain": "The calcaneus (heel bone) is the largest tarsal bone. It takes your weight when you stand and walk.",
+     "pins": [
+      {
+       "x": 0.86,
+       "y": 0.57,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which large tendon attaches to the back of this bone?",
+     "answer": "Tendo calcaneus (Achilles)",
+     "opts": [
+      "Tendo calcaneus (Achilles)",
+      "Tibialis posterior tendon",
+      "Fibularis longus tendon",
+      "Tibialis anterior tendon",
+      "Flexor hallucis longus tendon"
+     ],
+     "explain": "The tendo calcaneus (Achilles tendon) of gastrocnemius and soleus attaches to the back of the calcaneus. They lift the heel (plantarflexion).",
+     "pins": [
+      {
+       "x": 0.86,
+       "y": 0.57,
+       "c": "red"
+      }
+     ],
+     "about": "Calcaneus"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Navicular",
+     "opts": [
+      "Navicular",
+      "Cuboid",
+      "Medial cuneiform",
+      "Head of the talus",
+      "Intermediate cuneiform"
+     ],
+     "explain": "The navicular is the boat-shaped bone on the medial side, between the head of the talus and the three cuneiforms.",
+     "pins": [
+      {
+       "x": 0.6,
+       "y": 0.38,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which tendon inserts mainly on the tuberosity of this bone?",
+     "answer": "Tibialis posterior",
+     "opts": [
+      "Tibialis posterior",
+      "Tibialis anterior",
+      "Fibularis longus",
+      "Flexor hallucis longus",
+      "Extensor hallucis longus"
+     ],
+     "explain": "Tibialis posterior inserts mainly on the navicular tuberosity (with slips to other tarsal bones). It inverts the foot and supports the medial arch.",
+     "pins": [
+      {
+       "x": 0.6,
+       "y": 0.38,
+       "c": "red"
+      }
+     ],
+     "about": "Navicular"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Medial cuneiform",
+     "opts": [
+      "Medial cuneiform",
+      "Intermediate cuneiform",
+      "Lateral cuneiform",
+      "Navicular",
+      "Base of first metatarsal"
+     ],
+     "explain": "The medial cuneiform is the largest of the three cuneiforms. It joins the navicular behind and the first metatarsal in front.",
+     "pins": [
+      {
+       "x": 0.519,
+       "y": 0.353,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Which two tendons attach to this bone and the base of the first metatarsal?",
+     "answer": "Tibialis anterior and fibularis longus",
+     "opts": [
+      "Tibialis anterior and fibularis longus",
+      "Tibialis posterior and fibularis brevis",
+      "Extensor hallucis longus and brevis",
+      "Flexor hallucis longus and brevis",
+      "Fibularis tertius and tibialis anterior"
+     ],
+     "explain": "Tibialis anterior (from the front) and fibularis longus (from under the foot) both attach here. Together they work like a stirrup under the medial side of the foot.",
+     "pins": [
+      {
+       "x": 0.519,
+       "y": 0.353,
+       "c": "red"
+      }
+     ],
+     "about": "Medial cuneiform"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Intermediate cuneiform",
+     "opts": [
+      "Intermediate cuneiform",
+      "Medial cuneiform",
+      "Lateral cuneiform",
+      "Cuboid",
+      "Base of second metatarsal"
+     ],
+     "explain": "The intermediate cuneiform is the smallest cuneiform. It is set back, so the base of the second metatarsal locks in between the medial and lateral cuneiforms.",
+     "pins": [
+      {
+       "x": 0.529,
+       "y": 0.419,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Lateral cuneiform",
+     "opts": [
+      "Lateral cuneiform",
+      "Intermediate cuneiform",
+      "Medial cuneiform",
+      "Cuboid",
+      "Navicular"
+     ],
+     "explain": "The lateral cuneiform lies between the intermediate cuneiform and the cuboid, and joins the third metatarsal.",
+     "pins": [
+      {
+       "x": 0.529,
+       "y": 0.488,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Cuboid",
+     "opts": [
+      "Cuboid",
+      "Calcaneus",
+      "Lateral cuneiform",
+      "Navicular",
+      "Base of fifth metatarsal"
+     ],
+     "explain": "The cuboid is the cube-shaped bone on the lateral side, between the calcaneus behind and the fourth and fifth metatarsals in front.",
+     "pins": [
+      {
+       "x": 0.57,
+       "y": 0.56,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8a",
+     "type": "short",
+     "text": "Which tendon runs in the groove on the underside of this bone?",
+     "answer": "Fibularis longus",
+     "opts": [
+      "Fibularis longus",
+      "Fibularis brevis",
+      "Tibialis posterior",
+      "Flexor digitorum longus",
+      "Flexor hallucis longus"
+     ],
+     "explain": "The fibularis (peroneus) longus tendon turns under the foot in the groove on the cuboid, then crosses the sole to the medial cuneiform and first metatarsal.",
+     "pins": [
+      {
+       "x": 0.57,
+       "y": 0.56,
+       "c": "red"
+      }
+     ],
+     "about": "Cuboid"
+    },
+    {
+     "k": "p9",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "First metatarsal",
+     "opts": [
+      "First metatarsal",
+      "Second metatarsal",
+      "Proximal phalanx of the great toe",
+      "Medial cuneiform",
+      "Fifth metatarsal"
+     ],
+     "explain": "The first metatarsal is the shortest and thickest metatarsal. Its head carries two sesamoid bones underneath and takes much of the weight when you push off.",
+     "pins": [
+      {
+       "x": 0.373,
+       "y": 0.384,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p10",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Second metatarsal",
+     "opts": [
+      "Second metatarsal",
+      "First metatarsal",
+      "Third metatarsal",
+      "Intermediate cuneiform",
+      "Fourth metatarsal"
+     ],
+     "explain": "The second metatarsal is the longest metatarsal. Its base is wedged between the cuneiforms, which makes it the most fixed one.",
+     "pins": [
+      {
+       "x": 0.379,
+       "y": 0.455,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p10a",
+     "type": "short",
+     "text": "Which metatarsal most often gets a stress (march) fracture?",
+     "answer": "Second metatarsal",
+     "opts": [
+      "Second metatarsal",
+      "First metatarsal",
+      "Fifth metatarsal",
+      "Fourth metatarsal"
+     ],
+     "explain": "The long, fixed second metatarsal takes repeated load in long marches or running and is the classic site of a stress (march) fracture, with the third close behind.",
+     "pins": [
+      {
+       "x": 0.379,
+       "y": 0.455,
+       "c": "red"
+      }
+     ],
+     "about": "Second metatarsal"
+    },
+    {
+     "k": "p11",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Fifth metatarsal",
+     "opts": [
+      "Fifth metatarsal",
+      "Fourth metatarsal",
+      "Cuboid",
+      "First metatarsal",
+      "Third metatarsal"
+     ],
+     "explain": "The fifth metatarsal is on the lateral edge of the foot. Its base sticks out as a tuberosity you can feel on the side of the foot.",
+     "pins": [
+      {
+       "x": 0.47,
+       "y": 0.662,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p12",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Tuberosity of the fifth metatarsal",
+     "opts": [
+      "Tuberosity of the fifth metatarsal",
+      "Head of the fifth metatarsal",
+      "Tuberosity of the navicular bone",
+      "Groove on the cuboid",
+      "Base of the fourth metatarsal"
+     ],
+     "explain": "The tuberosity is the bump at the base of the fifth metatarsal, on the outer edge of the foot.",
+     "pins": [
+      {
+       "x": 0.55,
+       "y": 0.665,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p12a",
+     "type": "short",
+     "text": "Which tendon inserts here, and can pull it off in an inversion injury?",
+     "answer": "Fibularis brevis",
+     "opts": [
+      "Fibularis brevis",
+      "Fibularis longus",
+      "Tibialis anterior",
+      "Extensor digitorum longus",
+      "Tibialis posterior"
+     ],
+     "explain": "Fibularis (peroneus) brevis inserts on the tuberosity. A sudden twist inward (inversion) can pull off a small piece of bone with it: an avulsion fracture.",
+     "pins": [
+      {
+       "x": 0.55,
+       "y": 0.665,
+       "c": "red"
+      }
+     ],
+     "about": "Tuberosity of the fifth metatarsal"
+    },
+    {
+     "k": "p13",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Proximal phalanx of the great toe",
+     "opts": [
+      "Proximal phalanx of the great toe",
+      "Distal phalanx of the great toe",
+      "First metatarsal",
+      "Middle phalanx of the second toe",
+      "Head of the first metatarsal"
+     ],
+     "explain": "The great toe has two phalanges: a proximal and a distal one. The proximal phalanx joins the head of the first metatarsal.",
+     "pins": [
+      {
+       "x": 0.2115,
+       "y": 0.391,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p13a",
+     "type": "short",
+     "text": "How many phalanges does the great toe have?",
+     "answer": "Two",
+     "opts": [
+      "Two",
+      "Three",
+      "One",
+      "Four"
+     ],
+     "explain": "Like the thumb, the great toe (hallux) has only two phalanges, proximal and distal. The other toes have three each.",
+     "pins": [
+      {
+       "x": 0.2115,
+       "y": 0.391,
+       "c": "red"
+      }
+     ],
+     "about": "Proximal phalanx of the great toe"
+    },
+    {
+     "k": "p14",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Distal phalanx of the great toe",
+     "opts": [
+      "Distal phalanx of the great toe",
+      "Proximal phalanx of the great toe",
+      "Middle phalanx of the great toe",
+      "Head of the first metatarsal",
+      "Sesamoid bone"
+     ],
+     "explain": "The distal phalanx is the tip bone of the great toe, under the nail.",
+     "pins": [
+      {
+       "x": 0.119,
+       "y": 0.379,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green, yellow and blue pins",
+     "answer": "Talus | Navicular | Medial cuneiform | Cuboid",
+     "opts": [
+      "Talus | Navicular | Medial cuneiform | Cuboid",
+      "Talus | Medial cuneiform | Navicular | Cuboid",
+      "Cuboid | Navicular | Medial cuneiform | Talus",
+      "Navicular | Talus | Intermediate cuneiform | Cuboid",
+      "Distal phalanx of the great toe | Navicular | Talus | Cuboid"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Read the pins in order: Red: Talus; Green: Navicular; Yellow: Medial cuneiform; Blue: Cuboid.",
+     "pins": [
+      {
+       "x": 0.75,
+       "y": 0.4,
+       "c": "red"
+      },
+      {
+       "x": 0.6,
+       "y": 0.38,
+       "c": "green"
+      },
+      {
+       "x": 0.519,
+       "y": 0.353,
+       "c": "yellow"
+      },
+      {
+       "x": 0.57,
+       "y": 0.56,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Calcaneus | Cuboid | Tuberosity of the fifth metatarsal",
+     "opts": [
+      "Calcaneus | Cuboid | Tuberosity of the fifth metatarsal",
+      "Tuberosity of the fifth metatarsal | Cuboid | Calcaneus",
+      "Cuboid | Calcaneus | Tuberosity of the fifth metatarsal",
+      "Calcaneus | Cuboid | First metatarsal",
+      "Calcaneus | Tuberosity of the fifth metatarsal | Intermediate cuneiform"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Calcaneus; Green: Cuboid; Yellow: Tuberosity of the fifth metatarsal.",
+     "pins": [
+      {
+       "x": 0.86,
+       "y": 0.57,
+       "c": "red"
+      },
+      {
+       "x": 0.57,
+       "y": 0.56,
+       "c": "green"
+      },
+      {
+       "x": 0.55,
+       "y": 0.665,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "First metatarsal | Proximal phalanx of the great toe | Distal phalanx of the great toe",
+     "opts": [
+      "First metatarsal | Proximal phalanx of the great toe | Distal phalanx of the great toe",
+      "Distal phalanx of the great toe | Proximal phalanx of the great toe | First metatarsal",
+      "First metatarsal | Distal phalanx of the great toe | Proximal phalanx of the great toe",
+      "Proximal phalanx of the great toe | Lateral cuneiform | Distal phalanx of the great toe",
+      "Distal phalanx of the great toe | Proximal phalanx of the great toe | Intermediate cuneiform"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: First metatarsal; Green: Proximal phalanx of the great toe; Yellow: Distal phalanx of the great toe.",
+     "pins": [
+      {
+       "x": 0.373,
+       "y": 0.384,
+       "c": "red"
+      },
+      {
+       "x": 0.2115,
+       "y": 0.391,
+       "c": "green"
+      },
+      {
+       "x": 0.119,
+       "y": 0.379,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m4",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Medial cuneiform | Intermediate cuneiform | Lateral cuneiform",
+     "opts": [
+      "Medial cuneiform | Intermediate cuneiform | Lateral cuneiform",
+      "Lateral cuneiform | Intermediate cuneiform | Medial cuneiform",
+      "Medial cuneiform | Lateral cuneiform | Intermediate cuneiform",
+      "Lateral cuneiform | Calcaneus | Medial cuneiform",
+      "Medial cuneiform | First metatarsal | Lateral cuneiform"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Medial cuneiform; Green: Intermediate cuneiform; Yellow: Lateral cuneiform.",
+     "pins": [
+      {
+       "x": 0.519,
+       "y": 0.353,
+       "c": "red"
+      },
+      {
+       "x": 0.529,
+       "y": 0.419,
+       "c": "green"
+      },
+      {
+       "x": 0.529,
+       "y": 0.488,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MP-03",
+   "spec": "bone",
+   "system": "hn",
+   "set": "mset-1",
+   "order": 2,
+   "title": "Mandible: side view",
+   "lead": "",
+   "name": "Mandible: side view",
+   "image": {
+    "src": "img/sc/mast-w04-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-w04-1400.webp",
+    "w2x": 1400,
+    "alt": "A mandible seen from the side, chin to the right; the inner surface of the far ramus shows behind",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Cranium_-_mandibula_(lateral_view).jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Condylar process",
+     "opts": [
+      "Condylar process",
+      "Coronoid process",
+      "Mandibular notch",
+      "Angle of the mandible",
+      "Styloid process"
+     ],
+     "explain": "The condylar process is the back of the two processes at the top of the ramus. Its rounded head fits into the mandibular fossa of the temporal bone.",
+     "pins": [
+      {
+       "x": 0.215,
+       "y": 0.355,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which joint does its head form?",
+     "answer": "Temporomandibular joint",
+     "opts": [
+      "Temporomandibular joint",
+      "Atlanto-occipital joint",
+      "Incudomallear joint",
+      "Zygomaticotemporal suture",
+      "Lateral atlanto-axial joint"
+     ],
+     "explain": "The head of the condyle and the mandibular fossa of the temporal bone form the temporomandibular joint (TMJ). It has an articular disc inside.",
+     "pins": [
+      {
+       "x": 0.215,
+       "y": 0.355,
+       "c": "red"
+      }
+     ],
+     "about": "Condylar process"
+    },
+    {
+     "k": "p1b",
+     "type": "short",
+     "text": "Which muscle inserts on the front of its neck?",
+     "answer": "Lateral pterygoid",
+     "opts": [
+      "Lateral pterygoid",
+      "Medial pterygoid",
+      "Temporalis",
+      "Masseter",
+      "Buccinator"
+     ],
+     "explain": "Lateral pterygoid inserts on the pterygoid fovea on the front of the neck of the condyle and on the disc. It pulls the condyle forward to open the mouth.",
+     "pins": [
+      {
+       "x": 0.215,
+       "y": 0.355,
+       "c": "red"
+      }
+     ],
+     "about": "Condylar process"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Coronoid process",
+     "opts": [
+      "Coronoid process",
+      "Condylar process",
+      "Mandibular notch",
+      "Styloid process",
+      "Lingula"
+     ],
+     "explain": "The coronoid process is the thin, pointed front process at the top of the ramus.",
+     "pins": [
+      {
+       "x": 0.325,
+       "y": 0.36,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which muscle inserts on it?",
+     "answer": "Temporalis",
+     "opts": [
+      "Temporalis",
+      "Masseter",
+      "Lateral pterygoid",
+      "Medial pterygoid",
+      "Buccinator"
+     ],
+     "explain": "Temporalis passes down deep to the zygomatic arch and inserts on the coronoid process and the front of the ramus. It closes the jaw and its back fibres pull it backwards.",
+     "pins": [
+      {
+       "x": 0.325,
+       "y": 0.36,
+       "c": "red"
+      }
+     ],
+     "about": "Coronoid process"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Mandibular notch",
+     "opts": [
+      "Mandibular notch",
+      "Coronoid process",
+      "Mental foramen",
+      "Mandibular foramen",
+      "Angle of the mandible"
+     ],
+     "explain": "The mandibular notch is the curved dip between the coronoid and condylar processes.",
+     "pins": [
+      {
+       "x": 0.287,
+       "y": 0.395,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which nerve and vessels pass through this notch to reach the masseter?",
+     "answer": "Masseteric nerve and vessels",
+     "opts": [
+      "Masseteric nerve and vessels",
+      "Buccal nerve and vessels",
+      "Lingual nerve and vessels",
+      "Inferior alveolar nerve and vessels",
+      "Auriculotemporal nerve and vessels"
+     ],
+     "explain": "The masseteric nerve (from the mandibular nerve, V3) and the masseteric vessels pass laterally through the notch to supply the masseter.",
+     "pins": [
+      {
+       "x": 0.287,
+       "y": 0.395,
+       "c": "red"
+      }
+     ],
+     "about": "Mandibular notch"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Ramus of the mandible",
+     "opts": [
+      "Ramus of the mandible",
+      "Body of the mandible",
+      "Angle of the mandible",
+      "Alveolar part",
+      "Coronoid process"
+     ],
+     "explain": "The ramus is the flat, upright part at the back of the mandible. It carries the condylar and coronoid processes at the top.",
+     "pins": [
+      {
+       "x": 0.31,
+       "y": 0.52,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which muscle covers the outer surface of the ramus?",
+     "answer": "Masseter",
+     "opts": [
+      "Masseter",
+      "Temporalis",
+      "Medial pterygoid",
+      "Lateral pterygoid",
+      "Buccinator"
+     ],
+     "explain": "Masseter runs from the zygomatic arch to the outer surface of the ramus and angle. Medial pterygoid covers the inner surface in the same way.",
+     "pins": [
+      {
+       "x": 0.31,
+       "y": 0.52,
+       "c": "red"
+      }
+     ],
+     "about": "Ramus of the mandible"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Angle of the mandible",
+     "opts": [
+      "Angle of the mandible",
+      "Ramus of the mandible",
+      "Mental protuberance",
+      "Condylar process",
+      "Body of the mandible"
+     ],
+     "explain": "The angle is the corner where the back edge of the ramus meets the lower border of the body.",
+     "pins": [
+      {
+       "x": 0.355,
+       "y": 0.68,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Which ligament runs from the styloid process to near this angle?",
+     "answer": "Stylomandibular ligament",
+     "opts": [
+      "Stylomandibular ligament",
+      "Sphenomandibular ligament",
+      "Stylohyoid ligament",
+      "Lateral temporomandibular ligament",
+      "Pterygomandibular raphe"
+     ],
+     "explain": "The stylomandibular ligament runs from the styloid process to the angle and back of the ramus. It is a thickening of the deep cervical fascia.",
+     "pins": [
+      {
+       "x": 0.355,
+       "y": 0.68,
+       "c": "red"
+      }
+     ],
+     "about": "Angle of the mandible"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Body of the mandible",
+     "opts": [
+      "Body of the mandible",
+      "Ramus of the mandible",
+      "Angle of the mandible",
+      "Mental protuberance",
+      "Coronoid process"
+     ],
+     "explain": "The body is the horizontal, horseshoe-shaped part that carries the lower teeth.",
+     "pins": [
+      {
+       "x": 0.52,
+       "y": 0.64,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Alveolar part",
+     "opts": [
+      "Alveolar part",
+      "Base of the mandible",
+      "Oblique line",
+      "Mylohyoid line",
+      "Mental protuberance"
+     ],
+     "explain": "The alveolar part is the upper edge of the body that holds the sockets (alveoli) of the teeth. When teeth are lost, it slowly wears away.",
+     "pins": [
+      {
+       "x": 0.55,
+       "y": 0.56,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Mental foramen",
+     "opts": [
+      "Mental foramen",
+      "Mandibular foramen",
+      "Infraorbital foramen",
+      "Supraorbital foramen",
+      "Mandibular notch"
+     ],
+     "explain": "The mental foramen is the small hole on the outer surface of the body, usually below the second premolar.",
+     "pins": [
+      {
+       "x": 0.605,
+       "y": 0.677,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8a",
+     "type": "short",
+     "text": "Which nerve comes out through it?",
+     "answer": "Mental nerve",
+     "opts": [
+      "Mental nerve",
+      "Lingual nerve",
+      "Buccal nerve",
+      "Infraorbital nerve",
+      "Mylohyoid nerve"
+     ],
+     "explain": "The mental nerve is the end branch of the inferior alveolar nerve. It supplies the skin of the chin and the lower lip.",
+     "pins": [
+      {
+       "x": 0.605,
+       "y": 0.677,
+       "c": "red"
+      }
+     ],
+     "about": "Mental foramen"
+    },
+    {
+     "k": "p9",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Mental protuberance",
+     "opts": [
+      "Mental protuberance",
+      "Mental foramen",
+      "Angle of the mandible",
+      "Alveolar part",
+      "Genial tubercles"
+     ],
+     "explain": "The mental protuberance is the triangular bump at the front of the chin.",
+     "pins": [
+      {
+       "x": 0.735,
+       "y": 0.665,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p10",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Mandibular foramen (far side)",
+     "opts": [
+      "Mandibular foramen (far side)",
+      "Mental foramen (near side)",
+      "Foramen ovale",
+      "Mandibular notch (far side)",
+      "Lingula of the far ramus"
+     ],
+     "explain": "Here you see the inner surface of the far ramus. The mandibular foramen is the opening near its centre, leading into the mandibular canal.",
+     "pins": [
+      {
+       "x": 0.585,
+       "y": 0.447,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p10a",
+     "type": "short",
+     "text": "Which nerve enters the mandible through this opening?",
+     "answer": "Inferior alveolar nerve",
+     "opts": [
+      "Inferior alveolar nerve",
+      "Lingual nerve",
+      "Mental nerve",
+      "Auriculotemporal nerve",
+      "Nerve to mylohyoid"
+     ],
+     "explain": "The inferior alveolar nerve and vessels enter the mandibular foramen and run in the mandibular canal to supply the lower teeth. Dentists inject local anaesthetic near here.",
+     "pins": [
+      {
+       "x": 0.585,
+       "y": 0.447,
+       "c": "red"
+      }
+     ],
+     "about": "Mandibular foramen (far side)"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Condylar process | Coronoid process | Mandibular notch",
+     "opts": [
+      "Condylar process | Coronoid process | Mandibular notch",
+      "Mandibular notch | Coronoid process | Condylar process",
+      "Coronoid process | Condylar process | Mandibular notch",
+      "Coronoid process | Condylar process | Alveolar part",
+      "Condylar process | Mental protuberance | Mandibular notch"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Condylar process; Green: Coronoid process; Yellow: Mandibular notch.",
+     "pins": [
+      {
+       "x": 0.215,
+       "y": 0.355,
+       "c": "red"
+      },
+      {
+       "x": 0.325,
+       "y": 0.36,
+       "c": "green"
+      },
+      {
+       "x": 0.287,
+       "y": 0.395,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green, yellow and blue pins",
+     "answer": "Angle of the mandible | Body of the mandible | Mental foramen | Mental protuberance",
+     "opts": [
+      "Angle of the mandible | Body of the mandible | Mental foramen | Mental protuberance",
+      "Angle of the mandible | Mental foramen | Body of the mandible | Mental protuberance",
+      "Body of the mandible | Angle of the mandible | Mental foramen | Mental protuberance",
+      "Mandibular foramen | Body of the mandible | Mental foramen | Mental protuberance",
+      "Mental protuberance | Body of the mandible | Mandibular foramen | Angle of the mandible"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Read the pins in order: Red: Angle of the mandible; Green: Body of the mandible; Yellow: Mental foramen; Blue: Mental protuberance.",
+     "pins": [
+      {
+       "x": 0.355,
+       "y": 0.68,
+       "c": "red"
+      },
+      {
+       "x": 0.52,
+       "y": 0.64,
+       "c": "green"
+      },
+      {
+       "x": 0.605,
+       "y": 0.677,
+       "c": "yellow"
+      },
+      {
+       "x": 0.735,
+       "y": 0.665,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Ramus of the mandible | Alveolar part | Mandibular foramen",
+     "opts": [
+      "Ramus of the mandible | Alveolar part | Mandibular foramen",
+      "Ramus of the mandible | Mandibular foramen | Alveolar part",
+      "Mandibular foramen | Alveolar part | Ramus of the mandible",
+      "Ramus of the mandible | Mandibular foramen | Mental protuberance",
+      "Mental protuberance | Ramus of the mandible | Mandibular foramen"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Ramus of the mandible; Green: Alveolar part; Yellow: Mandibular foramen.",
+     "pins": [
+      {
+       "x": 0.31,
+       "y": 0.52,
+       "c": "red"
+      },
+      {
+       "x": 0.55,
+       "y": 0.56,
+       "c": "green"
+      },
+      {
+       "x": 0.585,
+       "y": 0.447,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MP-04",
+   "spec": "bone",
+   "system": "back",
+   "set": "mset-1",
+   "order": 3,
+   "title": "Atlas (C1): from above",
+   "lead": "",
+   "name": "Atlas (C1): from above",
+   "image": {
+    "src": "img/sc/mast-w05-900.webp",
+    "w": 900,
+    "h": 703,
+    "src2x": "img/sc/mast-w05-1400.webp",
+    "w2x": 1400,
+    "alt": "The atlas, first cervical vertebra, seen from above: a ring of bone with two lateral masses",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Vertebra_-_atlas.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Anterior arch",
+     "opts": [
+      "Anterior arch",
+      "Posterior arch",
+      "Lateral mass",
+      "Transverse process",
+      "Anterior tubercle"
+     ],
+     "explain": "The anterior arch is the short, front part of the ring. The atlas has no body: the dens of the axis takes its place.",
+     "pins": [
+      {
+       "x": 0.51,
+       "y": 0.715,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which part of the axis touches a facet on the back of this arch?",
+     "answer": "Dens (odontoid process)",
+     "opts": [
+      "Dens (odontoid process)",
+      "Body of the axis",
+      "Spinous process of the axis",
+      "Superior articular facet",
+      "Transverse process of the axis"
+     ],
+     "explain": "The dens of the axis touches the facet on the back of the anterior arch. The transverse ligament holds it there from behind, forming the median atlanto-axial joint.",
+     "pins": [
+      {
+       "x": 0.51,
+       "y": 0.715,
+       "c": "red"
+      }
+     ],
+     "about": "Anterior arch"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Anterior tubercle",
+     "opts": [
+      "Anterior tubercle",
+      "Posterior tubercle",
+      "Transverse process",
+      "Lateral mass",
+      "Anterior arch"
+     ],
+     "explain": "The anterior tubercle is the small bump in the middle of the front of the anterior arch.",
+     "pins": [
+      {
+       "x": 0.505,
+       "y": 0.775,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which neck muscle attaches here?",
+     "answer": "Longus colli",
+     "opts": [
+      "Longus colli",
+      "Longus capitis",
+      "Rectus capitis posterior minor",
+      "Scalenus anterior",
+      "Semispinalis capitis"
+     ],
+     "explain": "Longus colli (a deep front neck muscle) attaches to the anterior tubercle of the atlas, as does the anterior longitudinal ligament.",
+     "pins": [
+      {
+       "x": 0.505,
+       "y": 0.775,
+       "c": "red"
+      }
+     ],
+     "about": "Anterior tubercle"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Posterior arch",
+     "opts": [
+      "Posterior arch",
+      "Anterior arch",
+      "Lateral mass",
+      "Lamina of the axis",
+      "Transverse process"
+     ],
+     "explain": "The posterior arch is the longer, curved back part of the ring. It is thin and can break in a fall onto the head.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.31,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Posterior tubercle",
+     "opts": [
+      "Posterior tubercle",
+      "Anterior tubercle",
+      "Spinous process",
+      "Transverse process",
+      "Lateral mass"
+     ],
+     "explain": "The posterior tubercle is a small bump on the back of the posterior arch. The atlas has no proper spinous process; this is all that is left of it.",
+     "pins": [
+      {
+       "x": 0.515,
+       "y": 0.265,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which small suboccipital muscle arises here?",
+     "answer": "Rectus capitis posterior minor",
+     "opts": [
+      "Rectus capitis posterior minor",
+      "Rectus capitis posterior major",
+      "Obliquus capitis inferior",
+      "Obliquus capitis superior",
+      "Longus colli"
+     ],
+     "explain": "Rectus capitis posterior minor runs from the posterior tubercle of the atlas up to the occipital bone. Rectus capitis posterior major comes from the spine of the axis instead.",
+     "pins": [
+      {
+       "x": 0.515,
+       "y": 0.265,
+       "c": "red"
+      }
+     ],
+     "about": "Posterior tubercle"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Superior articular facet",
+     "opts": [
+      "Superior articular facet",
+      "Inferior articular facet",
+      "Facet for the dens",
+      "Transverse process",
+      "Vertebral foramen"
+     ],
+     "explain": "The superior articular facets are the large kidney-shaped hollows on top of the lateral masses.",
+     "pins": [
+      {
+       "x": 0.29,
+       "y": 0.56,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Which bone does it join, and which movement happens there?",
+     "answer": "Occipital condyle: nodding (yes)",
+     "opts": [
+      "Occipital condyle: nodding (yes)",
+      "Occipital condyle: rotation (no)",
+      "Axis: nodding (yes)",
+      "Axis: rotation (no)",
+      "Mastoid process: nodding (yes)"
+     ],
+     "explain": "The occipital condyles sit in these facets at the atlanto-occipital joints, where you nod (the yes movement). Turning the head (no) happens between atlas and axis.",
+     "pins": [
+      {
+       "x": 0.29,
+       "y": 0.56,
+       "c": "red"
+      }
+     ],
+     "about": "Superior articular facet"
+    },
+    {
+     "k": "p6",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Transverse process",
+     "opts": [
+      "Transverse process",
+      "Lateral mass",
+      "Posterior tubercle",
+      "Anterior tubercle",
+      "Superior articular facet"
+     ],
+     "explain": "The transverse processes of the atlas are long and stick out far to the sides. You can feel their tips between the mastoid process and the angle of the jaw.",
+     "pins": [
+      {
+       "x": 0.14,
+       "y": 0.5,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p7",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Foramen transversarium",
+     "opts": [
+      "Foramen transversarium",
+      "Vertebral foramen",
+      "Intervertebral foramen",
+      "Groove for vertebral artery",
+      "Jugular foramen"
+     ],
+     "explain": "The foramen transversarium is the hole in each transverse process of a cervical vertebra.",
+     "pins": [
+      {
+       "x": 0.212,
+       "y": 0.585,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p7a",
+     "type": "short",
+     "text": "Which artery passes through it?",
+     "answer": "Vertebral artery",
+     "opts": [
+      "Vertebral artery",
+      "Internal carotid artery",
+      "Ascending cervical artery",
+      "Deep cervical artery",
+      "Occipital artery"
+     ],
+     "explain": "The vertebral artery runs up through the foramina transversaria of C6 to C1, then curves back over the posterior arch of the atlas to enter the skull through the foramen magnum.",
+     "pins": [
+      {
+       "x": 0.212,
+       "y": 0.585,
+       "c": "red"
+      }
+     ],
+     "about": "Foramen transversarium"
+    },
+    {
+     "k": "p8",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Groove for the vertebral artery",
+     "opts": [
+      "Groove for the vertebral artery",
+      "Foramen transversarium",
+      "Posterior tubercle",
+      "Superior articular facet",
+      "Facet for the dens on the arch"
+     ],
+     "explain": "On top of the posterior arch, just behind each lateral mass, is a groove where the vertebral artery curves backwards.",
+     "pins": [
+      {
+       "x": 0.33,
+       "y": 0.42,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p8a",
+     "type": "short",
+     "text": "Which nerve lies in this groove with the artery?",
+     "answer": "Suboccipital nerve (C1)",
+     "opts": [
+      "Suboccipital nerve (C1)",
+      "Greater occipital nerve (C2)",
+      "Lesser occipital nerve",
+      "Third occipital nerve (C3)",
+      "Accessory nerve (CN XI)"
+     ],
+     "explain": "The suboccipital nerve (posterior ramus of C1) lies between the artery and the bone here. It supplies the small suboccipital muscles.",
+     "pins": [
+      {
+       "x": 0.33,
+       "y": 0.42,
+       "c": "red"
+      }
+     ],
+     "about": "Groove for the vertebral artery"
+    },
+    {
+     "k": "p9",
+     "type": "short",
+     "text": "Identify the part marked by the red pin",
+     "answer": "Vertebral foramen",
+     "opts": [
+      "Vertebral foramen",
+      "Foramen transversarium",
+      "Foramen magnum",
+      "Intervertebral foramen",
+      "Groove for the vertebral artery"
+     ],
+     "explain": "The vertebral foramen of the atlas is large. The front part holds the dens, the back part the spinal cord.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.47,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p9a",
+     "type": "short",
+     "text": "Which ligament divides this opening into a front part for the dens and a back part for the spinal cord?",
+     "answer": "Transverse ligament of the atlas",
+     "opts": [
+      "Transverse ligament of the atlas",
+      "Alar ligament",
+      "Apical ligament of the dens",
+      "Tectorial membrane",
+      "Posterior atlanto-occipital membrane"
+     ],
+     "explain": "The transverse ligament of the atlas runs between the two lateral masses behind the dens. If it tears, the dens can press on the spinal cord.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.47,
+       "c": "red"
+      }
+     ],
+     "about": "Vertebral foramen"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Anterior arch | Posterior arch | Superior articular facet",
+     "opts": [
+      "Anterior arch | Posterior arch | Superior articular facet",
+      "Superior articular facet | Posterior arch | Anterior arch",
+      "Anterior arch | Superior articular facet | Posterior arch",
+      "Anterior arch | Anterior tubercle | Superior articular facet",
+      "Posterior arch | Anterior arch | Anterior tubercle"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Anterior arch; Green: Posterior arch; Yellow: Superior articular facet.",
+     "pins": [
+      {
+       "x": 0.51,
+       "y": 0.715,
+       "c": "red"
+      },
+      {
+       "x": 0.4,
+       "y": 0.31,
+       "c": "green"
+      },
+      {
+       "x": 0.29,
+       "y": 0.56,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green, yellow and blue pins",
+     "answer": "Anterior tubercle | Posterior tubercle | Transverse process | Foramen transversarium",
+     "opts": [
+      "Anterior tubercle | Posterior tubercle | Transverse process | Foramen transversarium",
+      "Transverse process | Posterior tubercle | Anterior tubercle | Foramen transversarium",
+      "Foramen transversarium | Posterior tubercle | Transverse process | Anterior tubercle",
+      "Anterior arch | Posterior tubercle | Transverse process | Foramen transversarium",
+      "Anterior tubercle | Transverse process | Posterior tubercle | Posterior arch"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Read the pins in order: Red: Anterior tubercle; Green: Posterior tubercle; Yellow: Transverse process; Blue: Foramen transversarium.",
+     "pins": [
+      {
+       "x": 0.505,
+       "y": 0.775,
+       "c": "red"
+      },
+      {
+       "x": 0.515,
+       "y": 0.265,
+       "c": "green"
+      },
+      {
+       "x": 0.14,
+       "y": 0.5,
+       "c": "yellow"
+      },
+      {
+       "x": 0.212,
+       "y": 0.585,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the parts marked by the red, green and yellow pins",
+     "answer": "Vertebral foramen | Groove for the vertebral artery | Superior articular facet",
+     "opts": [
+      "Vertebral foramen | Groove for the vertebral artery | Superior articular facet",
+      "Groove for the vertebral artery | Vertebral foramen | Superior articular facet",
+      "Vertebral foramen | Superior articular facet | Groove for the vertebral artery",
+      "Groove for the vertebral artery | Vertebral foramen | Foramen transversarium",
+      "Transverse process | Groove for the vertebral artery | Superior articular facet"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Read the pins in order: Red: Vertebral foramen; Green: Groove for the vertebral artery; Yellow: Superior articular facet.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.47,
+       "c": "red"
+      },
+      {
+       "x": 0.33,
+       "y": 0.42,
+       "c": "green"
+      },
+      {
+       "x": 0.29,
+       "y": 0.56,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
