@@ -1,12 +1,12 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v109';
+const CACHE = 'dq-v110';
 const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './manifest.webmanifest',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 const DATA = [
-  './data/catalog.json', './data/steeplechase/past.json', './data/steeplechase/learn.json', './data/steeplechase/gross.json', './data/steeplechase/grossorig.json', './data/steeplechase/theory.json', './data/steeplechase/originals.json', './data/comments.json', './data/topic-groups.json', './data/topics.json',
+  './data/catalog.json', './data/steeplechase/past.json', './data/steeplechase/learn.json', './data/steeplechase/gross.json', './data/steeplechase/grossorig.json', './data/steeplechase/mcqopts.json', './data/steeplechase/theory.json', './data/steeplechase/originals.json', './data/comments.json', './data/topic-groups.json', './data/topics.json',
   './data/past-questions.json',
   './data/physiology/cvs-curated.json',
   './data/anatomy/embryo-past.json', './data/anatomy/embryo-topics.json',

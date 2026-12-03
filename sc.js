@@ -37,7 +37,7 @@
   /* ---------- data ---------- */
   function load(coll) {
     if (SC.data[coll]) return Promise.resolve(SC.data[coll]);
-    return D.getJSON('data/steeplechase/' + coll + '.json').then(d => {
+    return Promise.all([D.getJSON('data/steeplechase/' + coll + '.json'), /gross/.test(coll) ? loadOpts() : null]).then(([d]) => {
       d.stations = (d.stations || []).filter(s => !s.hidden);
       d.byId = {}; d.stations.forEach(s => { s.coll = coll; d.byId[s.id] = s; });
       // features that turn up in many stations (e.g. 'fibrous capsule') are generic: list the distinctive ones first
@@ -50,7 +50,7 @@
   }
   const loadLearn = () => SC.learn ? Promise.resolve(SC.learn) : (SC.learnP = SC.learnP || D.getJSON('data/steeplechase/learn.json').then(l => (SC.learn = l), () => (SC.learn = {})));
   // load only the collections a screen needs; the rest arrive in the background
-  const collsFor = (r) => { const sub = r.sc || [];
+  const collsFor = (r) => { mcqRoute(r); const sub = r.sc || [];
     if (r.scTop === 'run' || r.scTop === 'results') { const R = r.scTop === 'run' ? SC.run || store.get(SAVE, null) : SC.last; return [...new Set(((R && R.keys) || []).map(k => String(k).split('|')[0]))]; }
     if (sub[0] === 'deck') return ['past', 'originals', 'gross', 'grossorig', 'theory'];
     if (COLL_SUB[sub[0]]) return [sub[0]];
@@ -83,6 +83,21 @@
     return ok.some(a => a.length >= 8 && lev1(a, v)) ? 'close' : false;
   }
   const typable = q => q.type === 'short';
+  /* ---------- multiple-choice mode: options built from the answers of other stations of the same kind ---------- */
+  // hand-written options (data/steeplechase/mcqopts.json), keyed by the answer text; the first one is right
+  const optsLib = () => SC.opts || {};
+  const loadOpts = () => SC.opts ? Promise.resolve(SC.opts) : (SC.optsP = SC.optsP || D.getJSON('data/steeplechase/mcqopts.json').then(o => { SC.opts = {}; Object.keys(o).forEach(k => SC.opts[norm(k)] = o[k]); return SC.opts; }, () => (SC.opts = {})));
+  const seeded = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; };
+  function optionsFor(s, q) { // the options for this question, shuffled the same way each time; null if none were written
+    const o = optsLib()[norm(q.answer)]; if (!o) return null;
+    s._opts = s._opts || {}; if (s._opts[q.k]) return s._opts[q.k];
+    const rnd = seeded(s.id + ':' + q.k), opts = o.slice();
+    for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+    return (s._opts[q.k] = opts);
+  }
+  const rightOpt = q => (optsLib()[norm(q.answer)] || [])[0];
+  const mcqMode = R => R.settings.answer === 'mcq';
+  const mcqable = (s, q) => typable(q) && !!optionsFor(s, q);
 
   /* ---------- run state ---------- */
   function newRun(r, scope, id, st) {
@@ -109,7 +124,7 @@
   const timed = R => exam(R) || R.settings.timer !== 'off';
   const secs = R => Math.round(60 * (R.settings.timer === 'custom' ? +R.settings.timerMin || 3 : R.settings.timer === 'off' ? 3 : +R.settings.timer));
   function suggest(s, R) { // pre-selected rating in Type mode, from the auto-checked answers
-    const qs = s.questions.filter(typable); if (!qs.length || R.settings.answer !== 'type') return null;
+    const qs = s.questions.filter(typable); if (!qs.length || (R.settings.answer !== 'type' && !mcqMode(R))) return null;
     const right = qs.filter(q => (R.typed[keyOf(s) + ':' + q.k] || {}).res).length;
     return right === qs.length ? 'got' : right ? 'partly' : 'dk';
   }
@@ -140,7 +155,7 @@
     if (R.idx + step >= R.keys.length) return finish();
     R.idx = Math.max(0, R.idx + step); R.left = null; save(); D.render(); window.scrollTo(0, 0);
   }
-  function markTyped(k, s) { s.questions.filter(typable).forEach(q => { const t = SC.run.typed[k + ':' + q.k]; if (t && t.text && t.res !== 'self') t.res = check(q, t.text); }); }
+  function markTyped(k, s) { s.questions.filter(typable).forEach(q => { const t = SC.run.typed[k + ':' + q.k]; if (t && t.text && t.res !== 'self' && !t.mcq) t.res = check(q, t.text); }); }
   function reveal() {
     const R = SC.run, s = cur(); commitTyped(); stopTimer();
     markTyped(keyOf(s), s); R.shown[R.idx] = true; save(); D.render();
@@ -148,7 +163,7 @@
   function revealOne(k) { // one part (a, b, c...) at a time; once every part is open, the station counts as answered
     const R = SC.run, s = cur(); commitTyped(); R.qshown = R.qshown || {};
     const t = R.typed[keyOf(s) + ':' + k], q = s.questions.find(x => x.k === k);
-    if (t && t.text && t.res !== 'self' && q && typable(q)) t.res = check(q, t.text);
+    if (t && t.text && t.res !== 'self' && !t.mcq && q && typable(q)) t.res = check(q, t.text);
     R.qshown[R.idx + ':' + k] = true;
     if (s.questions.every(x => R.qshown[R.idx + ':' + x.k])) return reveal();
     save(); D.render();
@@ -198,13 +213,16 @@
   const layout = (s, side) => s.image ? '<div class="scgrid"><div class="scleft">' + figure(s) + '</div><div class="scright">' + side + '</div></div>' : '<div class="sctext">' + side + '</div>';
   function qSide(s, R) {
     const k = keyOf(s), typeMode = R.settings.answer === 'type';
-    const one = each(R) && s.questions.length > 1, open = q => one && R.qshown && R.qshown[R.idx + ':' + q.k];
+    const mc = mcqMode(R), one = (each(R) && s.questions.length > 1) || mc, open = q => one && R.qshown && R.qshown[R.idx + ':' + q.k];
+    const opts = q => { const o = optionsFor(s, q), t = R.typed[k + ':' + q.k];
+      return '<div class="scopts">' + o.map((x, i) => '<button class="opt' + (t && t.text === x ? ' picked' : '') + '" data-a="scpick" data-k="' + esc(q.k) + '" data-i="' + i + '"><b>' + 'ABCDE'[i] + '</b><span>' + esc(x) + '</span></button>').join('') + '</div>'; };
     return lead(s) + '<ol class="scqs">' + s.questions.map(q => open(q) ? '<li class="open">' + card(s, R, q) + '</li>' : '<li><span class="qk">' + esc(q.k) + '.</span><div><p>' + esc(q.text) + '</p>' +
       (typeMode && typable(q) ? '<input class="scin" data-key="' + esc(k + ':' + q.k) + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Type your answer" value="' + esc((R.typed[k + ':' + q.k] || {}).text || '') + '">' : '') +
-      (one ? '<button class="btn small ghost qshow" data-a="scq" data-k="' + esc(q.k) + '">' + (typeMode && typable(q) ? 'Check' : 'Show answer') + '</button>' : '') +
+      (mc && mcqable(s, q) ? opts(q) : one && !(exam(R) && mc) ? '<button class="btn small ghost qshow" data-a="scq" data-k="' + esc(q.k) + '">' + (typeMode && typable(q) ? 'Check' : 'Show answer') + '</button>' : '') +
       '</div></li>').join('') + '</ol>' +
-      (exam(R) ? '' : '<p class="hint center">' + (typeMode && s.questions.some(typable) ? 'Type the one-word answers and think through the rest.' : 'Answer in your head or on paper first.') + '</p>' +
+      (exam(R) ? '' : '<p class="hint center">' + (mc ? 'Pick an answer for each part; parts without options are answered in your head.' : typeMode && s.questions.some(typable) ? 'Type the one-word answers and think through the rest.' : 'Answer in your head or on paper first.') + '</p>' +
         '<button class="btn primary big" data-a="screveal">' + (one ? 'Show all answers' : typeMode && s.questions.some(typable) ? 'Check answers' : 'Show answer') + '</button>');
+    // (in an exam, picks are kept quietly and marked in the review)
   }
   function aSide(s, R) {
     const k = keyOf(s);
@@ -220,7 +238,10 @@
     {
       const t = R.typed[k + ':' + q.k];
       let mine = '';
-      if (R.settings.answer === 'type' && typable(q)) {
+      if (mcqMode(R) && mcqable(s, q)) { // the options stay on screen, marked right and wrong
+        const right = rightOpt(q);
+        mine = '<div class="scopts done">' + optionsFor(s, q).map((x, i) => '<div class="opt' + (x === right ? ' right' : t && t.text === x ? ' wrong' : '') + '"><b>' + 'ABCDE'[i] + '</b><span>' + esc(x) + '</span>' + (x === right ? I.check : t && t.text === x ? I.x : '') + '</div>').join('') + '</div>' + (t ? '' : '<p class="mine bad">' + I.x + '<span><i>No answer picked</i></span></p>');
+      } else if (R.settings.answer === 'type' && typable(q)) {
         const res = t && t.res, txt = t && t.text;
         mine = '<p class="mine ' + (res ? 'good' : 'bad') + '">' + (res ? I.check : I.x) + '<span>' + (txt ? esc(txt) : '<i>No answer</i>') + '</span>' + (res === 'close' ? '<small>Almost: check the spelling</small>' : '') +
           (!res && txt ? '<button class="linkbtn" data-a="sccount" data-key="' + esc(k + ':' + q.k) + '">Means the same? Count it</button>' : '') + '</p>';
@@ -229,7 +250,7 @@
       const li = arr => '<ul class="pts">' + arr.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
       const body = split ? '<p class="ptsh">Key features</p>' + li(q.points.slice(0, need)) + '<p class="ptsh sub">Also accepted</p>' + li(q.points.slice(need)) + '<small class="any">Any ' + need + ' of these</small>'
         : many ? li(q.points) + (need && need < q.points.length ? '<small class="any">Any ' + need + ' of these</small>' : '')
-        : '<p class="ans">' + esc(q.answer || '') + '</p>';
+        : mcqMode(R) && mcqable(s, q) && norm(rightOpt(q)) === norm(q.answer) ? '' : '<p class="ans">' + esc(q.answer || '') + '</p>';
       return '<div class="acard"><p class="aq"><b>' + esc(q.k) + '.</b> ' + esc(q.text) + '</p>' + mine + body + '</div>';
     }
   }
@@ -265,7 +286,8 @@
   }
 
   /* ---------- home, collection, setup ---------- */
-  const base = r => D.baseHash(r, 'course') + '/sc';
+  const mcqRoute = r => { if (r && r.sc && r.sc[0] === 'mcq') { r.mcq = true; r.sc = r.sc.slice(1); } return r; };
+  const base = r => D.baseHash(r, 'course') + '/sc' + (mcqRoute(r).mcq ? '/mcq' : '');
   const crumbsTo = (r, extra) => D.crumbs(D.trail(r, 'course').concat(extra || []));
   const row = (href, ico, t, sub, cls) => '<a class="row' + (cls || '') + '" href="' + href + '"><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + esc(t) + '</span><span class="s">' + sub + '</span></span><span class="chev">' + I.chev + '</span></a>';
   function vHome(r) {
@@ -273,14 +295,20 @@
     const resume = saved && saved.v === 2 ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(saved.label) + '</span><span class="s">Station ' + (saved.idx + 1) + ' of ' + saved.keys.length + '</span></div><button class="btn small" data-a="scdiscard">Discard</button><button class="btn primary small" data-a="scresume">' + I.play + 'Resume</button></div>' : '';
     const deckRow = total ? row(base(r) + '/deck/all/' + (due ? 'due' : 'all'), I.refresh, 'Review deck', due ? due + ' station' + (due === 1 ? '' : 's') + ' due now · ' + total + ' saved' : total + ' saved · none due yet, review them anyway') : '';
     const hist = store.get('dq.sc.hist.' + r.year + '/' + r.course, []).slice(0, 5);
-    const tab = store.get(TAB, 'micro');
-    const tabs = '<div class="seg sctabs" role="tablist" aria-label="Steeplechase type">' + [['micro', 'Microanatomy'], ['gross', 'Gross anatomy'], ['theory', 'Theory']].map(([k, l]) => '<button role="tab" data-a="sctab" data-v="' + k + '" aria-pressed="' + (tab === k) + '" aria-selected="' + (tab === k) + '">' + l + '</button>').join('') + '</div>';
+    const tab = r.mcq ? 'mcq' : (t => t === 'mcq' ? 'gross' : t)(store.get(TAB, 'micro'));
+    const tabs = '<div class="seg sctabs" role="tablist" aria-label="Steeplechase type">' + [['micro', 'Microanatomy'], ['gross', 'Gross anatomy'], ['mcq', 'Image MCQs'], ['theory', 'Theory']].map(([k, l]) => '<button role="tab" data-a="sctab" data-v="' + k + '" aria-pressed="' + (tab === k) + '" aria-selected="' + (tab === k) + '">' + l + '</button>').join('') + '</div>';
     const head = D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }]) + '<h1>Steeplechase</h1>' + tabs;
     if (tab === 'theory') { const td = SC.data.theory;
       if (!td) load('theory').then(() => D.render(), () => {});
       const sysRows = td ? td.systems.map(x => { const n = td.stations.filter(s => s.system === x.id).length; return row(base(r) + '/theory/sys/' + x.id, D.emo(x.emo), x.title, n + ' station' + (n === 1 ? '' : 's')); }).join('') : '';
       return D.wrap(head + '<p class="lead">Gross anatomy stations without pictures. Each one describes the specimen in words: picture it, then answer as you would at the station.</p>' + resume +
       '<div class="list">' + deckRow + row(base(r) + '/theory/set/tset-all', I.folders, 'All topics, mixed', td ? td.stations.length + ' stations' : 'Loading…') + sysRows + '</div>'); }
+    if (tab === 'mcq') { if (!SC.data.gross) loadAll().then(() => D.render(), () => {});
+      const sysRows = c => { const d = SC.data[c]; if (!d) return ''; const cnt = {}; d.stations.forEach(st => { if (st.image) cnt[st.system] = (cnt[st.system] || 0) + 1; });
+        return (d.systems || []).filter(x => cnt[x.id]).map(x => row(base(r) + '/' + c + '/sys/' + x.id, D.emo(x.emo || '🦴'), x.title, cnt[x.id] + ' station' + (cnt[x.id] === 1 ? '' : 's'))).join(''); };
+      return D.wrap(head + '<p class="lead">The gross stations as multiple choice: see the bone, model or specimen, then pick the right answer from five. Good for covering a lot quickly.</p>' + resume +
+        '<div class="list">' + row(base(r) + '/grossorig', I.spark, 'DOMiNANCE Originals', 'Bones, painted areas and teaching models') + row(base(r) + '/gross', I.archive, 'Past stations', 'From past gross practicals') + '</div>' +
+        '<h2>By region, Originals</h2><div class="list">' + sysRows('grossorig') + '</div>'); }
     if (tab === 'gross') return D.wrap(head + '<p class="lead">Spot stations on bones, models and cadaveric specimens, as in the gross anatomy practical.</p>' + resume +
       '<div class="list">' + deckRow + row(base(r) + '/gross', I.archive, 'Past stations', COLL_SUB.gross) +
       row(base(r) + '/grossorig', I.spark, 'DOMiNANCE Originals', COLL_SUB.grossorig) + '</div>');
@@ -319,12 +347,12 @@
     const timerOpts = [['off', 'Off'], ['1', '1 min'], ['2', '2 min'], ['3', '3 min'], ['5', '5 min'], ['custom', 'Custom']].filter(o => !(ex && o[0] === 'off'));
     const counts = [['all', 'All ' + n]].concat([5, 10, 20].filter(c => c < n).map(c => [String(c), String(c)]));
     return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }].concat(isDeck ? [] : [{ label: COLL[coll], href: base(r) + '/' + coll }]).concat([{ label: title || id, href: location.hash }])) +
-      '<h1>' + esc(title || id) + '</h1><p class="lead">' + n + ' station' + (n === 1 ? '' : 's') + (scope === 'set' && coll !== 'theory' ? ' · in exam order' : ' · shuffled') + '</p><div class="setup">' +
+      '<h1>' + esc(title || id) + '</h1><p class="lead">' + n + ' station' + (n === 1 ? '' : 's') + (scope === 'set' && coll !== 'theory' ? ' · in exam order' : ' · shuffled') + (r.mcq ? ' · multiple choice' : '') + '</p><div class="setup">' +
       (isDeck ? '<div class="field"><span class="lbl">Stations</span>' + seg('deckwhich', [['due', 'Due now (' + deckKeys('due').length + ')'], ['all', 'All saved (' + deckKeys('all').length + ')']], id) + '</div>' : '') +
       (both ? '<div class="field"><span class="lbl">Stations</span>' + seg('kind', [['img', 'With specimen photo (' + nImg + ')'], ['text', 'Without photo (' + nTxt + ')'], ['all', 'Both (' + pool.length + ')']], s.kind) + '<p class="hint">Stations whose photo we do not have are kept apart, so you practise like the real exam.</p></div>' : '') +
       (isDeck ? '' : '<div class="field"><span class="lbl">Mode</span>' + seg('mode', [['practice', 'Practice'], ['exam', 'Exam']], s.mode) + '<p class="hint">' + (ex ? 'Timed, moves on by itself, no going back. See answers and rate yourself at the end.' : 'See the answer after each station and rate yourself.') + '</p></div>') +
-      '<div class="field"><span class="lbl">Answering</span>' + seg('answer', [['reveal', 'Flashcard'], ['type', 'Type one-word answers']], s.answer) + '</div>' +
-      (ex ? '' : '<div class="field"><span class="lbl">Show answers</span>' + seg('show', [['each', 'One question at a time'], ['all', 'All at once']], s.show) + '</div>') +
+      (r.mcq ? '' : '<div class="field"><span class="lbl">Answering</span>' + seg('answer', [['reveal', 'Flashcard'], ['type', 'Type one-word answers']], s.answer === 'mcq' ? 'reveal' : s.answer) + '</div>') +
+      (ex || r.mcq ? '' : '<div class="field"><span class="lbl">Show answers</span>' + seg('show', [['each', 'One question at a time'], ['all', 'All at once']], s.show) + '</div>') +
       '<div class="field"><span class="lbl">Time per station</span>' + seg('timer', timerOpts, ex && s.timer === 'off' ? '3' : s.timer) +
       (s.timer === 'custom' ? '<div class="scrow"><input type="number" class="sccustom" min="0.5" max="30" step="0.5" value="' + esc(s.timerMin) + '" aria-label="Minutes per station"><span>minutes</span></div>' : '') + '</div>' +
       (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, s.count) + '</div>' : '') +
@@ -388,7 +416,7 @@
   /* ---------- public API used by app.js ---------- */
   window.DQSC = {
     async view(r) {
-      stopTimer();
+      stopTimer(); mcqRoute(r);
       const sub = r.sc || [];
       if (r.scTop === 'run' && !SC.run) { const s = store.get(SAVE, null); if (s && s.v === 2) SC.run = s; } // reopened after a reload: carry on where they were
       await Promise.all(collsFor(r).map(load));
@@ -410,10 +438,11 @@
           if (r.sc[0] === 'deck') s.mode = 'practice';
           if (s.mode === 'exam' && s.timer === 'off') s.timer = '3';
           store.set(SETUP, Object.assign(getSetup(), { timerMin: s.timerMin }));
-          SC.run = newRun(r, el.dataset.scope, el.dataset.id, s); save(); D.go('#/sc/run'); break;
+          const run = Object.assign({}, s, { answer: mcqRoute(r).mcq ? 'mcq' : s.answer === 'mcq' ? 'reveal' : s.answer });
+          SC.run = newRun(r, el.dataset.scope, el.dataset.id, run); save(); D.go('#/sc/run'); break;
         }
         case 'scresume': SC.run = store.get(SAVE, null); if (SC.run && SC.run.v === 2) D.go('#/sc/run'); else { SC.run = null; store.del(SAVE); D.render(); } break;
-        case 'sctab': store.set(TAB, el.dataset.v); D.render(); break;
+        case 'sctab': store.set(TAB, el.dataset.v); D.go(D.baseHash(D.route(), 'course') + '/sc' + (el.dataset.v === 'mcq' ? '/mcq' : '')); break;
         case 'scdiscard': store.del(SAVE); D.toast('Saved session discarded'); D.render(); break;
         case 'screveal': reveal(); break;
         case 'scrate': rate(R.keys[R.idx], el.dataset.v); go(1); break;
@@ -427,6 +456,10 @@
         case 'scleave': { const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); commitTyped(); save(); stopTimer(); D.go(D.baseHash(R.route, 'course') + '/sc'); D.toast('Progress saved. Resume it from Steeplechase'); break; }
         case 'scend': { const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); finish(); break; }
         case 'scq': revealOne(el.dataset.k); break;
+        case 'scpick': { const s = cur(), q = s.questions.find(x => x.k === el.dataset.k), o = optionsFor(s, q)[+el.dataset.i];
+          R.typed[keyOf(s) + ':' + q.k] = { text: o, res: o === rightOpt(q) ? 'exact' : false, mcq: 1 };
+          if (exam(R)) { save(); D.render(); break; }
+          revealOne(q.k); break; }
         case 'scclear': { const c = clearOf(cur()); if (c) openZoom(c); break; }
         case 'scclearhist': { const r = D.route(); if (confirm('Clear your recent Steeplechase sessions?')) { store.del('dq.sc.hist.' + r.year + '/' + r.course); D.toast('Recent sessions cleared'); D.render(); } break; }
         case 'scclearDeck': if (confirm('Empty the review deck? Saved stations and their review dates will be removed.')) { store.del(DECK); D.toast('Review deck emptied'); D.go(base(D.route())); } break;
