@@ -21,7 +21,7 @@
   const rateOf = v => v === 'mastered' ? 'got' : v;
   const SC = { data: {}, run: null, last: null, timer: 0, zoom: 1 };
   const TAB = 'dq.sc.tab', SAVE = 'dq.sc.run', SETUP = 'dq.sc.setup', DECK = 'dq.sc.deck', MASTERED = 'dq.sc.mastered';
-  const defSetup = { mode: 'practice', timer: 'off', timerMin: 3, answer: 'reveal', count: 'all', show: 'each', kind: 'img' };
+  const defSetup = { mode: 'practice', timer: 'off', timerMin: 2, answer: 'reveal', count: 'all', show: 'each', kind: 'img' };
   const getSetup = () => Object.assign({}, defSetup, store.get(SETUP, {}));
   const deck = () => store.get(DECK, {});
   const dueIds = () => { const d = deck(), now = Date.now(); return Object.keys(d).filter(k => d[k].due <= now); };
@@ -173,7 +173,7 @@
   const cur = () => byKey(SC.run.keys[SC.run.idx]);
   const exam = R => R.settings.mode === 'exam';
   const timed = R => exam(R) || R.settings.timer !== 'off';
-  const secs = R => Math.round(60 * (R.settings.timer === 'custom' ? +R.settings.timerMin || 3 : R.settings.timer === 'off' ? 3 : +R.settings.timer));
+  const secs = R => Math.round(60 * (R.settings.timer === 'custom' ? +R.settings.timerMin || 2 : R.settings.timer === 'off' ? 2 : +R.settings.timer));
   function suggest(s, R) { // pre-selected rating in Type mode, from the auto-checked answers
     const qs = s.questions.filter(typable); if (!qs.length || (R.settings.answer !== 'type' && !mcqMode(R))) return null;
     const right = qs.filter(q => (R.typed[keyOf(s) + ':' + q.k] || {}).res).length;
@@ -572,11 +572,12 @@
     const ex = s.mode === 'exam' && !isDeck;
     const timerOpts = [['off', 'Off'], ['1', '1 min'], ['2', '2 min'], ['3', '3 min'], ['5', '5 min'], ['custom', 'Custom']].filter(o => !(ex && o[0] === 'off'));
     const counts = [['all', 'All ' + n]].concat([5, 10, 20].filter(c => c < n).map(c => [String(c), String(c)]));
-    const tLabel = s.timer === 'off' && !ex ? 'No timer' : s.timer === 'custom' ? s.timerMin + ' min per station' : ((ex && s.timer === 'off' ? '3' : s.timer) + ' min per station');
+    const tLabel = s.timer === 'off' && !ex ? 'No timer' : s.timer === 'custom' ? s.timerMin + ' min per station' : ((ex && s.timer === 'off' ? '2' : s.timer) + ' min per station');
     const sumBits = [r.mcq ? 'Multiple choice' : (s.answer === 'type' ? 'Type answers' : 'Flashcard')].concat(ex || r.mcq ? [] : [s.show === 'all' ? 'All answers at once' : 'One answer at a time']).concat([tLabel]).concat(counts.length > 1 ? [s.count === 'all' ? 'All ' + n + ' stations' : s.count + ' stations'] : []);
     const more = (r.mcq ? '' : '<div class="field"><span class="lbl">Answering</span>' + seg('answer', [['reveal', 'Flashcard'], ['type', 'Type one-word answers']], s.answer === 'mcq' ? 'reveal' : s.answer) + '</div>') +
       (ex || r.mcq ? '' : '<div class="field"><span class="lbl">Show answers</span>' + seg('show', [['each', 'One question at a time'], ['all', 'All at once']], s.show) + '</div>') +
-      '<div class="field"><span class="lbl">Time per station</span>' + seg('timer', timerOpts, ex && s.timer === 'off' ? '3' : s.timer) +
+      '<div class="field"><span class="lbl">Time per station</span>' + seg('timer', timerOpts, ex && s.timer === 'off' ? '2' : s.timer) +
+      (ex ? '<p class="schint">The real exam gives 3–4 min a station. Practising at 2 min builds speed.</p>' : '') +
       (s.timer === 'custom' ? '<div class="scrow"><input type="number" class="sccustom" min="0.5" max="30" step="0.5" value="' + esc(s.timerMin) + '" aria-label="Minutes per station"><span>minutes</span></div>' : '') + '</div>' +
       (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, s.count) + '</div>' : '');
     return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }].concat(isDeck ? [] : [{ label: COLL[coll], href: base(r) + '/' + coll }]).concat([{ label: title || id, href: location.hash }])) +
@@ -698,11 +699,11 @@
       switch (act) {
         case 'scmore': SC.moreOpen = !SC.moreOpen; D.render(); break;
         case 'scset': { if (/^mq/.test(el.dataset.f)) { const P = mqPicker(); P[el.dataset.f.slice(2)] = el.dataset.v; store.set(MQSEL, P); D.render(); break; }
-          if (el.dataset.f === 'deckwhich') { D.go(base(D.route()) + '/deck/all/' + el.dataset.v); break; } const s = getSetup(); s[el.dataset.f] = el.dataset.v; if (el.dataset.f === 'mode') s.timer = s.mode === 'exam' ? (s.timer === 'off' ? '3' : s.timer) : 'off'; store.set(SETUP, s); D.render(); break; }
+          if (el.dataset.f === 'deckwhich') { D.go(base(D.route()) + '/deck/all/' + el.dataset.v); break; } const s = getSetup(); s[el.dataset.f] = el.dataset.v; if (el.dataset.f === 'mode') s.timer = s.mode === 'exam' ? (s.timer === 'off' ? '2' : s.timer) : 'off'; store.set(SETUP, s); D.render(); break; }
         case 'scstart': {
-          const r = D.route(), s = getSetup(), c = document.querySelector('.sccustom'); if (c) s.timerMin = +c.value || 3;
+          const r = D.route(), s = getSetup(), c = document.querySelector('.sccustom'); if (c) s.timerMin = +c.value || 2;
           if (r.sc[0] === 'deck') s.mode = 'practice';
-          if (s.mode === 'exam' && s.timer === 'off') s.timer = '3';
+          if (s.mode === 'exam' && s.timer === 'off') s.timer = '2';
           store.set(SETUP, Object.assign(getSetup(), { timerMin: s.timerMin }));
           const run = Object.assign({}, s, mcqRoute(r).mcq ? { answer: 'mcq', mode: 'practice', timer: 'off', kind: 'img' } : { answer: s.answer === 'mcq' ? 'reveal' : s.answer });
           SC.run = newRun(r, el.dataset.scope, el.dataset.id, run); save(); D.go('#/sc/run'); break;
