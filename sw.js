@@ -1,7 +1,7 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant start, even on slow data), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v135';
+const CACHE = 'dq-v136';
 const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];

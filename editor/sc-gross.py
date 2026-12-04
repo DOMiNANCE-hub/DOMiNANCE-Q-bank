@@ -8,7 +8,7 @@ SPEC={"G01":"cadaver","G02":"cadaver","G04":"cadaver","G05":"cadaver","G06":"cad
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(R,'data/steeplechase/gross.json')
 # photos are cropped/cleaned by hand (question cards removed); keep whatever gross.json already points at
-IM={int(s['image']['key'].split('/p')[1]):s['image'] for s in json.load(open(OUT))['stations']}
+IM={int(s['image']['key'].split('/p')[1]):s['image'] for s in json.load(open(OUT))['stations'] if s['image']['key'].startswith('gross/p')}
 def S(k,a,x='',acc=()): return {"k":k,"text":a,"type":"short","answer":x[0],"accept":list(acc),"explain":x[1],"marks":1}
 def P(k,a,pts,need,ex): return {"k":k,"text":a,"type":"points","points":pts,"need":need,"marks":need,"answer":"; ".join(pts),"explain":ex}
 RECON="The card is not in this photo, so these are the questions usually set for a tagged muscle."
@@ -86,5 +86,8 @@ out=[]
 for i,(sid,p,sys_,name,lead,qs) in enumerate(ST):
   im=IM[p]; image={k:im[k] for k in ('key','src','w','h','src2x','w2x') if k in im}
   out.append({"id":"GP-"+sid,"spec":SPEC.get(sid,"bone"),"system":sys_,"set":"gset-1","order":i,"title":f"Station {i+1}","lead":lead,"image":image,"pointers":[],"questions":qs,"name":name})
-json.dump({"note":"Gross anatomy past stations, from the Obeng Gross Practicals photos. Built by editor/sc-gross.py. Question cards are cropped or wiped out of the photos.","systems":SYS,"sets":[{"id":"gset-1","title":"Past Set 1"}],"stations":out},open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
+import importlib.util as _u
+_sp=_u.spec_from_file_location('sc_outline',os.path.join(R,'editor','sc-outline.py')); _ol=_u.module_from_spec(_sp); _sp.loader.exec_module(_ol)
+out+=_ol.stations(len(out))
+json.dump({"note":"Gross anatomy past stations, from the Obeng Gross Practicals photos, plus specimens from the lecturers' virtual practical outlines (editor/sc-outline.py). Built by editor/sc-gross.py. Question cards are cropped or wiped out of the photos.","systems":SYS,"sets":[{"id":"gset-1","title":"Past Set 1"},{"id":"gset-2","title":"Practical outlines: Virtual Gross 1, 2, 3 & 7"}],"stations":out},open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
 print(len(out),'stations')

@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Gross steeplechase stations from the lecturers' 2026/27 virtual practical outlines
+(Anatomy practical sessions 3, 4, 6 and 13 = Virtual Gross 1, 2, 3 and 7).
+Each image is one specimen cut from the outline with the lecturers' own labels (i, ii, ...).
+Only labels we could identify with confidence are asked; the rest are left out.
+Imported by editor/sc-gross.py (stations, set gset-2) and editor/sc-mcq-opts.py (OPTS).
+Rebuild images: python3 editor/sc-outline.py /path/to/cuts   (folder of vg1-A.jpg ... cut from 220-dpi page renders)"""
+import os, sys
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def S(k, a, x, acc=()): return {"k": k, "text": a, "type": "short", "answer": x[0], "accept": list(acc), "explain": x[1], "marks": 1}
+def T(k, a, x, acc=()): return dict(S(k, a, x, acc), nomcq=True)  # theory part: typed or shown, not a 5-option MCQ
+def P(k, a, pts, need, ex): return {"k": k, "text": a, "type": "points", "points": pts, "need": need, "marks": need, "answer": "; ".join(pts), "explain": ex}
+def L(lab): return "Identify the structure labelled %s" % lab
+
+VG = {"vg1": "Virtual Gross 1 (Practical 3: mediastinum and pericardium)", "vg2": "Virtual Gross 2 (Practical 4: the heart)",
+      "vg3": "Virtual Gross 3 (Practical 6: vessels of the head, neck and upper limb)", "vg7": "Virtual Gross 7 (Practical 13: trachea, pleura and lungs)"}
+
+# (station id, cut key, system, spec, name, questions)
+ST = [
+ # ---------- Virtual Gross 1: mediastinum and pericardium ----------
+ ("OL01", "vg1-A", "thorax", "cadaver", "Inferior mediastinum", [
+   S("i", "The bracket i marks the space between the two dashed lines. Name this part of the mediastinum", ("Inferior mediastinum", "The upper dashed line is the transverse thoracic plane through the sternal angle; the lower one is the diaphragm. The space between them is the inferior mediastinum. The pericardium splits it into anterior, middle (the heart) and posterior parts."), ["inferior mediastinum", "inferior part of the mediastinum"]),
+   T("b", "At what vertebral level does the plane of the upper dashed line meet the back?", ("Lower border of T4 (the T4/T5 disc)", "The plane runs from the sternal angle (2nd costal cartilage) back to the disc between T4 and T5. It divides the mediastinum into superior and inferior parts."), ["t4/t5", "t4 t5", "t4-t5", "t4 and t5", "lower border of t4", "t4/5", "disc between t4 and t5", "intervertebral disc between t4 and t5"]),
+   P("c", "List four structures found at the level of this plane", ["Beginning and end of the arch of the aorta", "Bifurcation of the trachea", "Azygos vein arching into the SVC", "Ligamentum arteriosum, with the left recurrent laryngeal nerve hooking the arch", "Bifurcation of the pulmonary trunk", "Thoracic duct crossing from right to left", "Deep cardiac plexus"], 4, "A handy list for 'what does the sternal angle plane pass through': the arch of the aorta starts and ends here, the trachea divides, the azygos arches into the SVC, and the thoracic duct crosses to the left.")]),
+ ("OL02", "vg1-B", "thorax", "cadaver", "Brachiocephalic veins and SVC", [
+   S("i", L("i"), ("Right brachiocephalic vein", "Formed behind the right sternoclavicular joint by the right internal jugular and right subclavian veins. It runs almost straight down."), ["right brachiocephalic vein", "right brachiocephalic", "right innominate vein"]),
+   S("ii", L("ii"), ("Left brachiocephalic vein", "Formed behind the left sternoclavicular joint. It crosses obliquely to the right, behind the manubrium and in front of the arch branches, to join its partner."), ["left brachiocephalic vein", "left brachiocephalic", "left innominate vein"]),
+   S("iii", L("iii"), ("Superior vena cava", "The two brachiocephalic veins join behind the right 1st costal cartilage to form the SVC, which drains into the right atrium. It receives the azygos vein just before entering the pericardium."), ["superior vena cava", "svc"]),
+   T("d", "Which of i and ii is longer, and why?", ("The left brachiocephalic vein (ii), because it has to cross the midline", "The left vein is about 6 cm long and crosses from the left side to the right, where the SVC lies; the right vein is only about 2.5 cm and nearly vertical."), ["left brachiocephalic vein", "left", "ii", "the left one", "left brachiocephalic"])]),
+ ("OL03", "vg1-C", "thorax", "cadaver", "Thoracic duct", [
+   S("iv", L("iv"), ("Thoracic duct", "A thin, beaded (valved) channel climbing on the left side of the oesophagus, behind the left common carotid. It carries lymph from everything below the diaphragm and the left upper body."), ["thoracic duct"]),
+   T("b", "Where does it end?", ("At the junction of the left internal jugular and left subclavian veins (left venous angle)", "It arches laterally at the level of C7 and opens into the left venous angle. A tear (e.g. in neck surgery) causes chylothorax or a chyle leak."), ["left venous angle", "junction of left internal jugular and left subclavian veins", "left subclavian vein", "left brachiocephalic vein", "junction of the left subclavian and internal jugular veins"])]),
+ ("OL04", "vg1-D", "thorax", "cadaver", "Superior mediastinum: arch and its branches", [
+   S("vi", L("vi"), ("Trachea", "The midline tube with C-shaped cartilage rings, in front of the oesophagus."), ["trachea"]),
+   S("vii", L("vii"), ("Brachiocephalic trunk", "The first and largest branch of the arch. It runs up to the right and divides behind the right sternoclavicular joint into the right common carotid and right subclavian arteries."), ["brachiocephalic trunk", "brachiocephalic artery", "innominate artery"]),
+   S("viii", L("viii"), ("Right vagus nerve", "It comes down from the carotid sheath, crosses in front of the right subclavian artery (giving the right recurrent laryngeal nerve, which hooks under that artery) and runs down on the right side of the trachea."), ["right vagus nerve", "right vagus", "vagus nerve", "vagus"]),
+   S("ix", L("ix"), ("Left common carotid artery", "The second branch of the arch. Unlike the right one, it begins in the thorax, so it has a thoracic and a cervical part."), ["left common carotid artery", "left common carotid", "common carotid artery"]),
+   S("xi", L("xi"), ("Left subclavian artery", "The third branch of the arch, lying behind and lateral to the left common carotid."), ["left subclavian artery", "left subclavian", "subclavian artery"]),
+   S("xii", L("xii"), ("Left vagus nerve", "It descends across the left side of the arch of the aorta, behind the phrenic nerve, and gives off the left recurrent laryngeal nerve below the arch."), ["left vagus nerve", "left vagus", "vagus nerve", "vagus"]),
+   S("xiii", L("xiii"), ("Arch of the aorta", "It begins and ends at the level of the sternal angle, arching over the root of the left lung and giving the three branches seen here."), ["arch of aorta", "arch of the aorta", "aortic arch"]),
+   S("xiv", L("xiv"), ("Left recurrent laryngeal nerve", "The branch of the left vagus that hooks under the arch, behind the ligamentum arteriosum, and climbs back up in the groove between the trachea and oesophagus. An aortic aneurysm or a tumour here can cause hoarseness."), ["left recurrent laryngeal nerve", "recurrent laryngeal nerve", "left recurrent laryngeal"]),
+   S("xv", L("xv"), ("Left phrenic nerve", "It runs down more laterally and in front, across the arch, then over the pericardium in front of the lung root to the diaphragm. The vagus passes behind the lung root; the phrenic passes in front."), ["left phrenic nerve", "phrenic nerve", "left phrenic"])]),
+ ("OL05", "vg1-E", "thorax", "cadaver", "Internal thoracic vessels", [
+   S("i", "Labels i and ii mark a pair of vessels running down behind the costal cartilages, about a finger's breadth from the sternum. Name them", ("Internal thoracic (internal mammary) artery and vein", "They run down on the inner surface of the anterior chest wall, behind the costal cartilages and in front of transversus thoracis. The artery is often used as a coronary bypass graft."), ["internal thoracic artery and vein", "internal thoracic vessels", "internal mammary vessels", "internal mammary artery and vein", "internal thoracic artery", "internal thoracic vein", "internal mammary artery"]),
+   T("b", "The artery is a branch of which vessel?", ("First part of the subclavian artery", "It arises from the first part of the subclavian artery, medial to scalenus anterior."), ["subclavian artery", "first part of the subclavian artery", "1st part of subclavian artery", "subclavian"]),
+   P("c", "Name its two terminal branches", ["Superior epigastric artery", "Musculophrenic artery"], 2, "It divides in the 6th intercostal space. The superior epigastric enters the rectus sheath and joins the inferior epigastric; the musculophrenic follows the costal margin.")]),
+ ("OL06", "vg1-G", "thorax", "cadaver", "Middle mediastinum: pericardium opened", [
+   S("i", L("i"), ("Pericardium (cut and turned back)", "The pericardial sac has been opened and reflected to show the heart. The cut edge shows the tough fibrous pericardium lined by the parietal serous layer."), ["pericardium", "fibrous pericardium", "pericardial sac", "parietal pericardium", "reflected pericardium", "cut pericardium"]),
+   S("iii", L("iii"), ("Right atrium", "It forms the right border of the heart, between the SVC above and the IVC below."), ["right atrium"]),
+   S("iv", L("iv"), ("Left phrenic nerve", "It runs down on the pericardium in front of the root of the left lung, to supply the diaphragm (C3, C4, C5). It also carries pain fibres from the pericardium, so pericarditis can cause shoulder-tip pain."), ["left phrenic nerve", "phrenic nerve", "left phrenic"]),
+   S("v", L("v"), ("Right ventricle", "Most of the anterior (sternocostal) surface of the heart is right ventricle, covered here by epicardial fat."), ["right ventricle"])]),
+ ("OL07", "vg1-H", "thorax", "cadaver", "Posterior mediastinum", [
+   S("i", L("i"), ("Azygos vein", "It climbs on the right side of the vertebral bodies, collecting the right posterior intercostal veins, and arches forward over the right lung root into the SVC."), ["azygos vein", "azygos", "vena azygos"]),
+   S("ii", L("ii"), ("Oesophagus", "The muscular tube behind the heart, covered here by the nerve plexus formed by the vagi."), ["oesophagus", "esophagus", "thoracic oesophagus"]),
+   S("iii", L("iii"), ("Oesophageal plexus (from the vagus nerves)", "The two vagi spread out on the oesophagus as a plexus, then regroup as the anterior and posterior vagal trunks that pass through the oesophageal hiatus."), ["oesophageal plexus", "esophageal plexus", "vagus nerve", "vagal plexus", "vagus nerves", "oesophageal nerve plexus"]),
+   S("iv", L("iv"), ("Descending thoracic aorta", "It runs down on the left side of the vertebral bodies, behind the oesophagus, and leaves the thorax behind the median arcuate ligament at T12."), ["descending thoracic aorta", "descending aorta", "thoracic aorta"])]),
+ ("OL08", "vg1-J", "thorax", "cadaver", "Posterior mediastinum: left side", [
+   S("ix", L("ix"), ("Sympathetic trunk", "A chain of ganglia running down over the heads of the ribs, outside the mediastinal pleura."), ["sympathetic trunk", "sympathetic chain", "thoracic sympathetic trunk"]),
+   S("x", L("x"), ("Posterior intercostal vein", "It runs in the intercostal space with its artery and nerve (vein, artery, nerve from above down, in the costal groove)."), ["posterior intercostal vein", "intercostal vein", "posterior intercostal vessels", "intercostal vessels"]),
+   S("xii", L("xii"), ("Greater splanchnic nerve", "Fibres from the T5–T9 sympathetic ganglia run down and medially over the vertebral bodies, pierce the crus of the diaphragm and end in the coeliac ganglion."), ["greater splanchnic nerve", "splanchnic nerve", "greater splanchnic"]),
+   T("d", "Which vein drains the lower spaces between the ribs on the left, crossing behind the aorta to join the azygos?", ("Hemiazygos vein", "The hemiazygos drains the lower left spaces and crosses at about T9; the accessory hemiazygos drains the upper left spaces (4th–8th) and crosses at about T8."), ["hemiazygos vein", "hemiazygos"])]),
+ ("OL09", "vg1-L", "thorax", "cadaver", "Layers of the pericardium", [
+   S("i", L("i"), ("Parietal pericardium (fibrous pericardium lined by the parietal serous layer)", "The outer sac, cut open here. The tough fibrous layer blends with the great vessels above and the central tendon of the diaphragm below; the parietal serous layer lines it."), ["parietal pericardium", "fibrous pericardium", "parietal layer of serous pericardium", "parietal serous pericardium", "pericardial sac"]),
+   S("ii", L("ii"), ("Visceral pericardium (epicardium)", "The serous layer stuck to the surface of the heart. It reflects at the roots of the great vessels to become the parietal layer."), ["visceral pericardium", "epicardium", "visceral layer of serous pericardium", "visceral serous pericardium"]),
+   T("c", "What lies in the space between i and ii?", ("A thin film of serous (pericardial) fluid", "The pericardial cavity is a potential space holding about 20–50 mL of fluid, which lets the heart glide as it beats."), ["pericardial fluid", "serous fluid", "fluid", "a thin film of fluid", "pericardial cavity"]),
+   T("d", "After a stab wound, blood fills this space and the heart can no longer fill. Name the condition", ("Cardiac tamponade", "Fluid in the tight fibrous sac squeezes the heart: low blood pressure, raised neck veins and muffled heart sounds (Beck's triad). It is drained by pericardiocentesis, for example from below the xiphoid (Larrey's point)."), ["cardiac tamponade", "tamponade", "pericardial tamponade"])]),
+ ("OL10", "vg1-N", "thorax", "cadaver", "Transverse pericardial sinus", [
+   S("a", "The gloved finger has been passed behind the great arteries, inside the pericardium. Name the space it is in", ("Transverse pericardial sinus", "The transverse sinus is a passage above the heart, behind the ascending aorta and pulmonary trunk and in front of the SVC, left atrium and pulmonary veins."), ["transverse sinus", "transverse pericardial sinus", "transverse sinus of pericardium"]),
+   T("b", "Which two vessels lie in front of the finger?", ("Ascending aorta and pulmonary trunk", "The arterial outflow vessels lie in front; the venous structures (SVC, pulmonary veins, left atrium) lie behind."), ["ascending aorta and pulmonary trunk", "aorta and pulmonary trunk", "pulmonary trunk and aorta", "pulmonary trunk and ascending aorta"]),
+   T("c", "State its surgical importance", ("A surgeon passes a clamp or tape through it to stop flow in the aorta and pulmonary trunk during heart surgery (e.g. bypass)", "Because only the great arteries lie in front of it, passing a finger or ligature through the sinus isolates them for clamping."), ["clamp the aorta and pulmonary trunk", "ligature around the aorta and pulmonary trunk", "to clamp the great arteries", "clamping during cardiac surgery", "cardiac surgery"])]),
+ ("OL11", "vg1-O", "thorax", "cadaver", "Oblique pericardial sinus", [
+   S("a", "The hand has been slipped up behind the heart from below. Name the space it is in", ("Oblique pericardial sinus", "The oblique sinus is a blind recess behind the heart, bounded by the reflections of the pericardium around the pulmonary veins and IVC."), ["oblique sinus", "oblique pericardial sinus", "oblique sinus of pericardium"]),
+   T("b", "Which heart chamber lies in front of it?", ("Left atrium", "The left atrium forms the front wall of the oblique sinus; the fibrous pericardium and, behind it, the oesophagus form the back wall."), ["left atrium"]),
+   T("c", "Which organ lies just behind the pericardium here?", ("Oesophagus", "That is why an enlarged left atrium (e.g. in mitral stenosis) can press on the oesophagus and cause difficulty swallowing, and why a probe in the oesophagus gives good views of the heart."), ["oesophagus", "esophagus"])]),
+ # ---------- Virtual Gross 2: the heart ----------
+ ("OL12", "vg2-A", "thorax", "cadaver", "Heart: surfaces and borders (front)", [
+   S("i", L("i"), ("Sternocostal (anterior) surface", "The front surface, facing the sternum and costal cartilages. It is formed mostly by the right ventricle."), ["sternocostal surface", "anterior surface"]),
+   S("ii", L("ii"), ("Right border", "Formed by the right atrium, between the SVC and IVC."), ["right border", "right margin"]),
+   S("iii", L("iii"), ("Inferior (acute) border", "Formed mainly by the right ventricle, with a little of the left ventricle near the apex."), ["inferior border", "acute border", "acute margin", "inferior margin"]),
+   S("iv", L("iv"), ("Left (obtuse) border", "Formed mainly by the left ventricle, with the left auricle at the top."), ["left border", "obtuse border", "obtuse margin", "left margin"]),
+   S("v", L("v"), ("Apex of the heart", "The tip of the left ventricle, pointing down, forward and to the left."), ["apex", "apex of the heart", "cardiac apex"]),
+   T("f", "What is the surface landmark for the apex?", ("Left 5th intercostal space in the midclavicular line (about 9 cm from the midline)", "This is where the apex beat is felt. A displaced apex beat suggests an enlarged heart."), ["left 5th intercostal space midclavicular line", "5th intercostal space midclavicular line", "fifth intercostal space", "5th intercostal space", "left fifth intercostal space"])]),
+ ("OL13", "vg2-B", "thorax", "cadaver", "Heart: surfaces (back and below)", [
+   S("vi", L("vi"), ("Diaphragmatic (inferior) surface", "The flat surface resting on the central tendon of the diaphragm, formed mainly by the left ventricle."), ["diaphragmatic surface", "inferior surface"]),
+   S("viii", L("viii"), ("Base of the heart (posterior surface)", "The back of the heart, formed mainly by the left atrium, where the pulmonary veins enter."), ["base", "base of the heart", "posterior surface"]),
+   T("c", "Which chamber forms most of the base?", ("Left atrium", "The base is formed mainly by the left atrium, with a small part of the right atrium."), ["left atrium"])]),
+ ("OL14", "vg2-C", "thorax", "cadaver", "Heart: sulci", [
+   S("i", L("i"), ("Coronary (atrioventricular) sulcus", "The groove encircling the heart between the atria and the ventricles. It carries the right coronary artery, the circumflex artery and the coronary sinus."), ["coronary sulcus", "atrioventricular groove", "atrioventricular sulcus", "coronary groove", "av groove"]),
+   S("ii", L("ii"), ("Anterior interventricular sulcus", "The groove between the two ventricles on the front of the heart."), ["anterior interventricular sulcus", "anterior interventricular groove", "interventricular sulcus", "interventricular groove"]),
+   T("c", "Which artery runs in the groove labelled ii?", ("Anterior interventricular artery (left anterior descending, LAD)", "The LAD, a branch of the left coronary artery, runs in it with the great cardiac vein."), ["anterior interventricular artery", "lad", "left anterior descending artery", "left anterior descending"])]),
+ ("OL15", "vg2-D", "thorax", "cadaver", "Heart: anterior view", [
+   S("i", L("i"), ("Superior vena cava", "It enters the top of the right atrium, to the right of the ascending aorta."), ["superior vena cava", "svc"]),
+   S("ii", L("ii"), ("Right auricle", "The ear-shaped pouch of the right atrium, overlapping the root of the ascending aorta."), ["right auricle", "right atrial appendage", "auricle"]),
+   S("iii", L("iii"), ("Right atrium", "It forms the right border of the heart."), ["right atrium"]),
+   S("v", L("v"), ("Ascending aorta", "It leaves the left ventricle and runs up to the right, behind the pulmonary trunk at first."), ["ascending aorta", "aorta"]),
+   S("vi", L("vi"), ("Pulmonary trunk", "It leaves the right ventricle and runs up to the left, in front of the aorta, then divides under the arch."), ["pulmonary trunk", "pulmonary artery"]),
+   S("vii", L("vii"), ("Left ventricle", "It forms the left border and the apex of the heart."), ["left ventricle"]),
+   S("viii", L("viii"), ("Apex of the heart", "The tip of the left ventricle."), ["apex", "apex of the heart"])]),
+ ("OL16", "vg2-E", "thorax", "cadaver", "Heart: posterior view", [
+   S("xi", L("xi"), ("Left atrium", "It forms most of the base (posterior surface) of the heart and receives the four pulmonary veins."), ["left atrium"]),
+   S("xii", L("xii"), ("Inferior vena cava (cut)", "The cut IVC, with clotted blood, entering the lower part of the right atrium on the back of the heart."), ["inferior vena cava", "ivc", "opening of ivc"])]),
+ ("OL17", "vg2-F", "thorax", "cadaver", "Right atrium opened", [
+   S("i", L("i"), ("Crista terminalis", "The smooth muscular ridge separating the smooth sinus venarum behind from the rough pectinate part in front. It matches the sulcus terminalis outside, and the SA node lies at its top."), ["crista terminalis", "terminal crest"]),
+   S("ii", L("ii"), ("Fossa ovalis", "An oval hollow on the interatrial septum: the remnant of the foramen ovale. Its raised rim is the limbus (annulus ovalis)."), ["fossa ovalis", "fossa ovale"]),
+   S("iii", L("iii"), ("Musculi pectinati (pectinate muscles)", "Comb-like muscle ridges in the auricle and the front wall of the right atrium."), ["musculi pectinati", "pectinate muscles", "pectinate muscle"]),
+   S("iv", L("iv"), ("Opening of the IVC (with its valve)", "The IVC opens into the lower part of the atrium, guarded by the rudimentary Eustachian valve, which in the fetus directed blood towards the foramen ovale."), ["opening of the inferior vena cava", "opening of ivc", "inferior vena cava", "ivc", "valve of the ivc", "eustachian valve", "valve of the inferior vena cava"]),
+   S("v", L("v"), ("Opening of the coronary sinus (with its valve)", "Between the IVC opening and the tricuspid orifice, guarded by the thin Thebesian valve."), ["opening of the coronary sinus", "coronary sinus", "valve of the coronary sinus", "thebesian valve", "coronary sinus opening"]),
+   T("f", "The AV node lies in a small triangle in the floor of this chamber, between structure v, the tricuspid ring and the tendon of Todaro. Name the triangle", ("Koch's triangle", "Surgeons avoid this area to protect the AV node."), ["koch's triangle", "kochs triangle", "triangle of koch", "koch triangle"])]),
+ ("OL18", "vg2-G", "thorax", "cadaver", "Right ventricle opened", [
+   S("vi", L("vi"), ("Anterior cusp of the tricuspid valve", "The largest cusp of the right atrioventricular (tricuspid) valve."), ["anterior cusp of tricuspid valve", "tricuspid valve", "anterior cusp", "cusp of tricuspid valve", "right atrioventricular valve"]),
+   S("vii", L("vii"), ("Chordae tendineae", "Tendinous cords tying the valve cusps to the papillary muscles, so the cusps cannot flip back into the atrium."), ["chordae tendineae", "tendinous cords", "chorda tendinea"]),
+   S("x", L("x"), ("Trabeculae carneae", "The rough muscular ridges lining the inside of the ventricle."), ["trabeculae carneae", "trabecula carnea"]),
+   S("xi", L("xi"), ("Anterior papillary muscle", "The largest papillary muscle of the right ventricle. The moderator band runs to its base."), ["anterior papillary muscle", "papillary muscle"]),
+   T("e", "Which part of the conducting system runs in the moderator band (septomarginal trabecula)?", ("Right bundle branch", "The moderator band carries the right bundle branch from the septum to the anterior papillary muscle, so that muscle contracts in time."), ["right bundle branch", "right branch of the av bundle", "right bundle"])]),
+ ("OL19", "vg2-H", "thorax", "cadaver", "Left ventricle opened", [
+   S("a", "Which chamber of the heart has been opened here?", ("Left ventricle", "A very thick wall (about three times the right ventricle) and two big papillary muscles mark the left ventricle."), ["left ventricle"]),
+   S("xii", L("xii"), ("Papillary muscle", "The left ventricle has two large papillary muscles (anterior and posterior) holding the mitral valve cusps through chordae tendineae."), ["papillary muscle", "anterior papillary muscle", "posterior papillary muscle"]),
+   S("xiv", L("xiv"), ("Trabeculae carneae", "Muscular ridges on the inner wall; in the left ventricle they are fine and dense, especially near the apex."), ["trabeculae carneae", "trabecula carnea"])]),
+ ("OL20", "vg2-K", "thorax", "model", "Great vessels and the conus arteriosus", [
+   S("i", L("i"), ("Brachiocephalic trunk", "The first branch of the arch of the aorta."), ["brachiocephalic trunk", "brachiocephalic artery", "innominate artery"]),
+   S("ii", L("ii"), ("Left subclavian artery", "The last branch of the arch."), ["left subclavian artery", "left subclavian", "subclavian artery"]),
+   S("iii", L("iii"), ("Ligamentum arteriosum", "The fibrous remnant of the ductus arteriosus, joining the left pulmonary artery to the underside of the arch."), ["ligamentum arteriosum"]),
+   S("iv", L("iv"), ("Left pulmonary artery", "Shorter than the right one; it passes in front of the descending aorta to the left lung."), ["left pulmonary artery"]),
+   S("v", L("v"), ("Pulmonary trunk", "It leaves the right ventricle and divides under the arch into right and left pulmonary arteries."), ["pulmonary trunk"]),
+   S("vi", L("vi"), ("Conus arteriosus (infundibulum)", "The smooth-walled outflow part of the right ventricle leading to the pulmonary valve."), ["conus arteriosus", "infundibulum"]),
+   T("g", "Which nerve hooks under structure iii?", ("Left recurrent laryngeal nerve", "It hooks under the arch just behind the ligamentum arteriosum."), ["left recurrent laryngeal nerve", "recurrent laryngeal nerve"])]),
+ ("OL21", "vg2-M", "thorax", "cadaver", "Coronary arteries", [
+   S("i", L("i"), ("Right coronary artery", "It arises from the right (anterior) aortic sinus and runs in the coronary sulcus to the right."), ["right coronary artery", "rca"]),
+   S("ii", L("ii"), ("Left coronary artery", "It arises from the left (posterior) aortic sinus and passes behind the pulmonary trunk before dividing."), ["left coronary artery", "left main coronary artery", "lca"]),
+   S("iii", L("iii"), ("Circumflex artery", "It runs to the left in the coronary sulcus, round the left border to the back of the heart."), ["circumflex artery", "circumflex", "left circumflex artery"]),
+   S("iv", L("iv"), ("Anterior interventricular artery (LAD)", "It runs down the anterior interventricular sulcus to the apex. Its blockage is the commonest cause of a large heart attack."), ["anterior interventricular artery", "left anterior descending artery", "lad", "left anterior descending"]),
+   S("v", L("v"), ("Diagonal branch", "A lateral (diagonal) branch from the LAD to the front of the left ventricle."), ["diagonal artery", "diagonal branch", "diagonal", "lateral branch"]),
+   P("f", "Name two vessels used as grafts when the arteries labelled here are blocked and need a bypass", ["Internal thoracic (mammary) artery", "Great saphenous vein", "Radial artery"], 2, "The left internal thoracic artery to the LAD lasts longest; segments of great saphenous vein are also used.")]),
+ # ---------- Virtual Gross 3: vessels of the head, neck and upper limb ----------
+ ("OL22", "vg3-A", "hn", "cadaver", "Carotid sheath contents", [
+   S("i", L("i"), ("Left common carotid artery", "The medial vessel in the carotid sheath. The left one begins in the thorax from the arch; the right one from the brachiocephalic trunk."), ["left common carotid artery", "common carotid artery", "left common carotid", "common carotid"]),
+   S("ii", L("ii"), ("Vagus nerve", "It lies between and behind the artery and the vein in the carotid sheath."), ["vagus nerve", "left vagus nerve", "vagus"]),
+   S("iii", L("iii"), ("Internal jugular vein", "The lateral, larger and thinner-walled vessel in the carotid sheath."), ["internal jugular vein", "left internal jugular vein", "ijv"]),
+   T("d", "At what level does vessel i divide?", ("Upper border of the thyroid cartilage (C3/C4)", "It divides into internal and external carotid arteries; the carotid sinus and carotid body lie at the division."), ["upper border of thyroid cartilage", "c3/c4", "c4", "c3 c4", "upper border of the thyroid cartilage"])]),
+ ("OL23", "vg3-B", "hn", "cadaver", "Carotid bifurcation", [
+   S("i", L("i"), ("Internal carotid artery", "The posterior branch, which gives no branches in the neck. It enters the carotid canal to supply the brain and eye."), ["internal carotid artery", "internal carotid"]),
+   S("ii", L("ii"), ("External carotid artery", "The anterior branch, which gives many branches in the neck (Some Anatomists Like Freaking Out Poor Medical Students)."), ["external carotid artery", "external carotid"]),
+   T("c", "Name the dilatation at the beginning of i, and its function", ("Carotid sinus: a baroreceptor that senses blood pressure", "It is supplied by the glossopharyngeal nerve. Pressing on it can slow the heart (carotid sinus massage). The nearby carotid body is a chemoreceptor sensing oxygen."), ["carotid sinus", "carotid sinus baroreceptor", "baroreceptor"])]),
+ ("OL24", "vg3-D", "hn", "cadaver", "Subclavian artery", [
+   S("i", L("i"), ("Subclavian artery", "It arches over the first rib and becomes the axillary artery at the outer border of the first rib."), ["subclavian artery", "third part of subclavian artery", "right subclavian artery"]),
+   T("b", "Which muscle divides it into three parts?", ("Scalenus anterior", "First part: medial to the muscle (vertebral, internal thoracic, thyrocervical trunk). Second part: behind it (costocervical trunk). Third part: lateral to it (dorsal scapular)."), ["scalenus anterior", "anterior scalene", "scalene anterior", "anterior scalene muscle"]),
+   T("c", "Name the branch from its second part", ("Costocervical trunk", "It gives the deep cervical artery and the superior (supreme) intercostal artery, which supplies the first two intercostal spaces."), ["costocervical trunk"])]),
+ ("OL25", "vg3-E", "hn", "cadaver", "Root of the neck: veins", [
+   S("i", L("i"), ("Right subclavian vein", "The continuation of the axillary vein from the outer border of the first rib. It lies in front of scalenus anterior, unlike the artery."), ["right subclavian vein", "subclavian vein"]),
+   T("b", "Which vein joins i to form the brachiocephalic vein?", ("Internal jugular vein", "They join behind the sternoclavicular joint (the venous angle). The external jugular drains into the subclavian vein."), ["internal jugular vein", "internal jugular", "ijv"])]),
+ # ---------- Virtual Gross 7: trachea, pleura and lungs ----------
+ ("OL26", "vg7-A", "thorax", "cadaver", "Trachea and main bronchi", [
+   S("ii", L("ii"), ("Tracheal bifurcation (carina)", "The trachea divides into right and left main bronchi. Inside, the keel-shaped ridge at the division is the carina."), ["carina", "tracheal bifurcation", "bifurcation of trachea", "bifurcation of the trachea"]),
+   S("iv", L("iv"), ("Trachea", "The tube with C-shaped cartilage rings, open behind, where trachealis muscle closes the gap."), ["trachea"]),
+   S("v", L("v"), ("Left main (primary) bronchus", "Longer, narrower and more horizontal than the right; it passes under the arch of the aorta."), ["left main bronchus", "left primary bronchus", "left principal bronchus", "left bronchus"]),
+   T("d", "At what vertebral level does tube iv divide at ii?", ("T4/T5 (level of the sternal angle)", "In life it moves a little lower (to about T6) on deep breathing in."), ["t4/t5", "t4 t5", "t4-t5", "t4/5", "sternal angle", "t4 and t5"]),
+   T("e", "Why does an inhaled peanut usually go to the right side rather than into v?", ("The right main bronchus is wider, shorter and more vertical than the left", "The right main bronchus continues almost straight down from the trachea. The carina is also very sensitive and sets off coughing when touched."), ["wider shorter and more vertical", "it is wider and more vertical", "more vertical", "wider", "shorter wider more vertical"])]),
+ ("OL27", "vg7-C", "thorax", "model", "Parietal pleura: cervical part", [
+   S("i", L("i"), ("Cervical pleura (cupula)", "The dome of parietal pleura rising above the first rib into the root of the neck, about 2–3 cm above the medial third of the clavicle."), ["cervical pleura", "cupula", "cupola", "pleural cupula", "dome of pleura"]),
+   T("b", "Which membrane strengthens it from above?", ("Suprapleural membrane (Sibson's fascia)", "A thickening of the endothoracic fascia attached to the inner border of the first rib and the transverse process of C7."), ["suprapleural membrane", "sibson's fascia", "sibsons fascia", "sibson fascia"]),
+   T("c", "Why can a stab wound just above the clavicle cause a pneumothorax?", ("The cervical pleura and lung apex rise above the clavicle into the neck", "Because the cupula projects into the root of the neck, a needle or knife there can enter the pleural cavity."), ["the pleura rises above the clavicle", "cupula is above the clavicle", "apex of lung is in the neck", "pleura extends into the neck"])]),
+ ("OL28", "vg7-D", "thorax", "model", "Costodiaphragmatic recess", [
+   S("iv", L("iv"), ("Costodiaphragmatic recess", "The deep gutter where costal pleura meets diaphragmatic pleura, below the lower edge of the lung. The lung only moves into it on deep breathing in."), ["costodiaphragmatic recess", "costophrenic recess", "costophrenic angle", "costodiaphragmatic angle"]),
+   T("b", "State its clinical importance", ("Fluid (pleural effusion) collects here first, and it is the site for a pleural tap", "On an erect chest X-ray an effusion first blunts the costophrenic angle. A pleural tap is done here, through the lower intercostal space in the midaxillary line, keeping above the rib below to avoid the vessels and nerve."), ["pleural effusion collects here", "site of pleural tap", "fluid collects here", "thoracocentesis", "pleural tap"])]),
+ ("OL29", "vg7-E", "thorax", "cadaver", "Left lung: hilum", [
+   S("a", "Is this the right or the left lung?", ("Left lung", "At the left hilum the pulmonary artery is the highest structure and there is a single main bronchus. The right lung has two bronchi at the hilum (the eparterial bronchus lies above the artery)."), ["left lung", "left"]),
+   S("i", L("i"), ("Left pulmonary artery", "The highest structure at the left hilum."), ["left pulmonary artery", "pulmonary artery"]),
+   S("ii", L("ii"), ("Left main bronchus", "It lies behind and below the artery; its wall contains cartilage."), ["left main bronchus", "main bronchus", "left principal bronchus", "bronchus", "left primary bronchus"]),
+   S("iii", L("iii"), ("Pulmonary veins", "The two pulmonary veins are the lowest and most anterior structures at the hilum."), ["pulmonary veins", "pulmonary vein", "inferior pulmonary vein", "superior pulmonary vein"])]),
+ ("OL30", "vg7-F", "thorax", "cadaver", "Right lung: hilum", [
+   S("iii", L("iii"), ("Bronchi (eparterial and hyparterial)", "The right lung shows two bronchi at the hilum: the superior lobe (eparterial) bronchus above the pulmonary artery, and the intermediate bronchus below it. Use RALS: Right lung, Artery Anterior to the bronchus; Left lung, artery Superior."), ["bronchi", "bronchus", "eparterial bronchus", "right main bronchus", "eparterial and hyparterial bronchi"]),
+   S("i", L("i"), ("Right pulmonary artery (branches)", "The artery lies in front of the main bronchus and below the eparterial bronchus."), ["right pulmonary artery", "pulmonary artery", "branches of pulmonary artery"]),
+   S("ii", L("ii"), ("Pulmonary veins", "The lowest and most anterior vessels at the hilum."), ["pulmonary veins", "pulmonary vein"]),
+   T("d", "One of the tubes labelled iii arises above the artery at this hilum. What is it called?", ("Eparterial bronchus (the right superior lobe bronchus)", "It is the only lobar bronchus that lies above (epi-) the pulmonary artery, and it is found only on the right."), ["eparterial bronchus", "right superior lobe bronchus", "right upper lobe bronchus", "superior lobar bronchus", "eparterial"])]),
+ ("OL31", "vg7-G", "thorax", "cadaver", "Lobes and fissures of the lungs", [
+   S("i", L("i"), ("Superior (upper) lobe", "Present in both lungs."), ["superior lobe", "upper lobe"]),
+   S("ii", L("ii"), ("Oblique fissure", "Present in both lungs, running from about T3 behind to the 6th costal cartilage in front."), ["oblique fissure"]),
+   S("iii", L("iii"), ("Horizontal fissure", "Only in the right lung, along the 4th costal cartilage, separating the superior and middle lobes."), ["horizontal fissure", "transverse fissure"]),
+   S("iv", L("iv"), ("Middle lobe (right lung)", "Only the right lung has a middle lobe; on the left its place is taken by the lingula."), ["middle lobe", "right middle lobe"]),
+   S("v", L("v"), ("Inferior (lower) lobe", "Present in both lungs, below and behind the oblique fissure."), ["inferior lobe", "lower lobe"])]),
+ ("OL32", "vg7-H", "thorax", "model", "Left lung: medial surface", [
+   S("IV", L("IV"), ("Groove for the arch of the aorta", "The arch hooks over the root of the left lung and leaves a curved groove above the hilum."), ["groove for arch of aorta", "aortic arch groove", "groove for aortic arch", "arch of aorta", "groove for the arch of the aorta"]),
+   S("VI", L("VI"), ("Groove for the descending aorta", "A long vertical groove behind the hilum and the pulmonary ligament."), ["groove for descending aorta", "descending aorta", "groove for the descending aorta", "groove for thoracic aorta"]),
+   S("XI", L("XI"), ("Cardiac impression", "The deep hollow made by the heart, deeper on the left lung because the heart lies more to the left."), ["cardiac impression", "cardiac fossa"]),
+   S("XII", L("XII"), ("Cardiac notch", "The notch in the anterior border of the left lung, below which lies the lingula."), ["cardiac notch"]),
+   S("XIII", L("XIII"), ("Diaphragmatic surface (base)", "The concave base resting on the dome of the diaphragm."), ["diaphragmatic surface", "base", "base of lung", "base of the lung"])]),
+ ("OL33", "vg7-I", "thorax", "model", "Right lung: medial surface", [
+   S("X", L("X"), ("Groove for the arch of the azygos vein", "The azygos vein arches forward over the root of the right lung to join the SVC."), ["groove for azygos vein", "azygos groove", "groove for arch of azygos", "arch of azygos vein", "groove for the azygos vein", "azygos vein"]),
+   S("VI", L("VI"), ("Cardiac impression", "Made by the right atrium; it is shallower than on the left lung."), ["cardiac impression"]),
+   T("c", "Name one structure grooving the right lung but not the left", ("Superior vena cava (or azygos vein, or IVC)", "Right lung: SVC, azygos arch, IVC and oesophagus. Left lung: arch and descending aorta, left subclavian artery and left brachiocephalic vein."), ["superior vena cava", "svc", "azygos vein", "azygos", "inferior vena cava", "ivc"])]),
+]
+
+# Image MCQ options: first is the right answer (the app shuffles); right answer never the longest
+OPTS = {
+ "Inferior mediastinum": ["Inferior mediastinum", "Superior mediastinum", "Anterior mediastinum", "Posterior mediastinum", "Thoracic inlet"],
+ "Right brachiocephalic vein": ["Right brachiocephalic vein", "Left brachiocephalic vein", "Right internal jugular vein", "Right subclavian vein", "Brachiocephalic trunk"],
+ "Left brachiocephalic vein": ["Left brachiocephalic vein", "Right brachiocephalic vein", "Left subclavian vein", "Inferior thyroid vein", "Arch of the aorta"],
+ "Superior vena cava": ["Superior vena cava", "Ascending aorta", "Inferior vena cava", "Azygos vein", "Pulmonary trunk"],
+ "Thoracic duct": ["Thoracic duct", "Left vagus nerve", "Left phrenic nerve", "Inferior thyroid artery", "Sympathetic trunk"],
+ "Trachea": ["Trachea", "Oesophagus", "Thyroid isthmus", "Brachiocephalic trunk", "Left main bronchus"],
+ "Brachiocephalic trunk": ["Brachiocephalic trunk", "Right common carotid artery", "Right subclavian artery", "Left common carotid artery", "Superior vena cava"],
+ "Right vagus nerve": ["Right vagus nerve", "Right phrenic nerve", "Right sympathetic trunk", "Right recurrent laryngeal nerve", "Ansa cervicalis"],
+ "Left common carotid artery": ["Left common carotid artery", "Left subclavian artery", "Brachiocephalic trunk", "Left internal jugular vein", "Left vertebral artery"],
+ "Left subclavian artery": ["Left subclavian artery", "Left common carotid artery", "Brachiocephalic trunk", "Left vertebral artery", "Thyrocervical trunk"],
+ "Left vagus nerve": ["Left vagus nerve", "Left phrenic nerve", "Left recurrent laryngeal nerve", "Left sympathetic trunk", "Thoracic duct"],
+ "Arch of the aorta": ["Arch of the aorta", "Ascending aorta", "Pulmonary trunk", "Descending aorta", "Superior vena cava"],
+ "Left recurrent laryngeal nerve": ["Left recurrent laryngeal nerve", "Left superior laryngeal nerve", "Left cardiac branch of vagus", "Left phrenic nerve and vessels", "Left sympathetic trunk"],
+ "Left phrenic nerve": ["Left phrenic nerve", "Left vagus nerve", "Left recurrent laryngeal nerve", "Left sympathetic trunk", "Thoracic duct"],
+ "Internal thoracic (internal mammary) artery and vein": ["Internal thoracic vessels", "Musculophrenic vessels", "Anterior intercostal vessels", "Pericardiophrenic vessels", "Superior epigastric vessels"],
+ "Pericardium (cut and turned back)": ["Pericardium (reflected)", "Mediastinal pleura", "Parietal pleura (reflected)", "Thymus remnant", "Visceral pericardium"],
+ "Right atrium": ["Right atrium", "Right ventricle", "Left atrium", "Superior vena cava", "Right auricle"],
+ "Right ventricle": ["Right ventricle", "Left ventricle", "Right atrium", "Pulmonary trunk", "Left atrium"],
+ "Azygos vein": ["Azygos vein", "Hemiazygos vein", "Thoracic duct", "Sympathetic trunk", "Descending aorta"],
+ "Oesophagus": ["Oesophagus", "Trachea", "Descending aorta", "Azygos vein", "Thoracic duct"],
+ "Oesophageal plexus (from the vagus nerves)": ["Oesophageal plexus", "Sympathetic trunk", "Greater splanchnic nerve", "Phrenic nerve", "Cardiac plexus"],
+ "Descending thoracic aorta": ["Descending thoracic aorta", "Oesophagus", "Azygos vein", "Hemiazygos vein", "Thoracic duct"],
+ "Sympathetic trunk": ["Sympathetic trunk", "Greater splanchnic nerve", "Intercostal nerve", "Vagus nerve", "Phrenic nerve"],
+ "Posterior intercostal vein": ["Posterior intercostal vein", "Hemiazygos vein", "Intercostal nerve", "Greater splanchnic nerve", "Sympathetic trunk"],
+ "Greater splanchnic nerve": ["Greater splanchnic nerve", "Sympathetic trunk", "Lesser splanchnic nerve", "Intercostal nerve", "Hemiazygos vein"],
+ "Parietal pericardium (fibrous pericardium lined by the parietal serous layer)": ["Parietal pericardium", "Visceral pericardium", "Mediastinal pleura", "Endocardium", "Myocardium"],
+ "Visceral pericardium (epicardium)": ["Visceral pericardium", "Parietal pericardium", "Fibrous pericardium", "Endocardium", "Mediastinal pleura"],
+ "Transverse pericardial sinus": ["Transverse pericardial sinus", "Oblique pericardial sinus", "Coronary sinus", "Costomediastinal pleural recess", "Aortic sinus"],
+ "Oblique pericardial sinus": ["Oblique pericardial sinus", "Transverse pericardial sinus", "Coronary sinus", "Costodiaphragmatic recess", "Aortic sinus"],
+ "Sternocostal (anterior) surface": ["Sternocostal surface", "Diaphragmatic surface", "Base of the heart", "Left pulmonary surface", "Right border"],
+ "Right border": ["Right border", "Left border", "Inferior border", "Apex", "Base of the heart"],
+ "Inferior (acute) border": ["Inferior border", "Left border", "Right border", "Base of the heart", "Coronary sulcus"],
+ "Left (obtuse) border": ["Left border", "Right border", "Inferior border", "Apex", "Coronary sulcus"],
+ "Apex of the heart": ["Apex of the heart", "Base of the heart", "Left border", "Inferior border", "Left auricle"],
+ "Diaphragmatic (inferior) surface": ["Diaphragmatic surface", "Sternocostal surface", "Base of the heart", "Left border", "Right border"],
+ "Base of the heart (posterior surface)": ["Base of the heart", "Apex of the heart", "Sternocostal surface", "Diaphragmatic surface", "Right border"],
+ "Coronary (atrioventricular) sulcus": ["Coronary sulcus", "Anterior interventricular sulcus", "Sulcus terminalis", "Posterior interventricular sulcus", "Interatrial groove"],
+ "Anterior interventricular sulcus": ["Anterior interventricular sulcus", "Coronary sulcus", "Posterior interventricular sulcus", "Sulcus terminalis", "Interatrial groove"],
+ "Right auricle": ["Right auricle", "Left auricle", "Right atrium", "Superior vena cava", "Conus arteriosus"],
+ "Ascending aorta": ["Ascending aorta", "Pulmonary trunk", "Superior vena cava", "Arch of the aorta", "Brachiocephalic trunk"],
+ "Pulmonary trunk": ["Pulmonary trunk", "Ascending aorta", "Superior vena cava", "Left auricle", "Left pulmonary artery"],
+ "Left ventricle": ["Left ventricle", "Right ventricle", "Left atrium", "Right atrium", "Interventricular septum"],
+ "Left atrium": ["Left atrium", "Right atrium", "Left ventricle", "Coronary sinus", "Pulmonary trunk"],
+ "Inferior vena cava (cut)": ["Inferior vena cava", "Superior vena cava", "Coronary sinus", "Pulmonary vein", "Descending aorta"],
+ "Crista terminalis": ["Crista terminalis", "Limbus of fossa ovalis", "Septomarginal trabecula", "Musculi pectinati", "Valve of the IVC"],
+ "Fossa ovalis": ["Fossa ovalis", "Opening of coronary sinus", "Opening of the SVC", "Koch's triangle", "Tricuspid orifice"],
+ "Musculi pectinati (pectinate muscles)": ["Musculi pectinati", "Trabeculae carneae", "Chordae tendineae", "Crista terminalis", "Papillary muscles"],
+ "Opening of the IVC (with its valve)": ["Opening of the IVC", "Opening of the SVC", "Fossa ovalis", "Tricuspid orifice", "Coronary sinus opening"],
+ "Opening of the coronary sinus (with its valve)": ["Opening of the coronary sinus", "Opening of the IVC", "Opening of smallest cardiac veins", "Tricuspid orifice", "Opening of the SVC"],
+ "Anterior cusp of the tricuspid valve": ["Anterior cusp, tricuspid valve", "Anterior cusp, mitral valve", "Pulmonary valve cusp", "Septal cusp, tricuspid valve", "Septal papillary muscle"],
+ "Chordae tendineae": ["Chordae tendineae", "Trabeculae carneae", "Pectinate muscles", "Moderator band", "Valve cusps"],
+ "Trabeculae carneae": ["Trabeculae carneae", "Musculi pectinati", "Chordae tendineae", "Papillary muscles", "Moderator band"],
+ "Anterior papillary muscle": ["Anterior papillary muscle", "Septal papillary muscle", "Moderator band", "Supraventricular crest", "Trabeculae carneae"],
+ "Papillary muscle": ["Papillary muscle", "Trabeculae carneae", "Moderator band", "Pectinate muscle", "Crista terminalis"],
+ "Ligamentum arteriosum": ["Ligamentum arteriosum", "Ligamentum venosum", "Left recurrent laryngeal nerve", "Left pulmonary artery", "Ductus venosus"],
+ "Left pulmonary artery": ["Left pulmonary artery", "Right pulmonary artery", "Left pulmonary vein", "Left main bronchus", "Descending aorta"],
+ "Conus arteriosus (infundibulum)": ["Conus arteriosus", "Aortic vestibule", "Supraventricular crest", "Right auricle", "Fossa ovalis"],
+ "Right coronary artery": ["Right coronary artery", "Left coronary artery", "Circumflex artery", "Right marginal artery", "Small cardiac vein"],
+ "Left coronary artery": ["Left coronary artery", "Right coronary artery", "Great cardiac vein", "Circumflex artery", "Diagonal artery"],
+ "Circumflex artery": ["Circumflex artery", "Great cardiac vein", "Right coronary artery", "Diagonal artery", "Left marginal artery"],
+ "Anterior interventricular artery (LAD)": ["Anterior interventricular artery", "Posterior interventricular artery", "Great cardiac vein", "Circumflex artery", "Right marginal artery"],
+ "Diagonal branch": ["Diagonal branch", "Circumflex artery", "Left marginal artery", "Great cardiac vein", "Septal branch"],
+ "Left common carotid artery": ["Left common carotid artery", "Left subclavian artery", "Brachiocephalic trunk", "Left internal jugular vein", "Left vertebral artery"],
+ "Vagus nerve": ["Vagus nerve", "Phrenic nerve", "Sympathetic trunk", "Hypoglossal nerve", "Ansa cervicalis"],
+ "Internal jugular vein": ["Internal jugular vein", "External jugular vein", "Common carotid artery", "Anterior jugular vein", "Vertebral vein"],
+ "Internal carotid artery": ["Internal carotid artery", "External carotid artery", "Common carotid artery", "Superior thyroid artery", "Internal jugular vein"],
+ "External carotid artery": ["External carotid artery", "Internal carotid artery", "Common carotid artery", "Facial artery", "Lingual artery"],
+ "Subclavian artery": ["Subclavian artery", "Subclavian vein", "Axillary artery", "Vertebral artery", "Common carotid artery"],
+ "Right subclavian vein": ["Right subclavian vein", "Right internal jugular vein", "Right brachiocephalic vein", "Right subclavian artery", "External jugular vein"],
+ "Tracheal bifurcation (carina)": ["Tracheal bifurcation (carina)", "Right main bronchus", "Arch of the aorta", "Oesophagus", "Left pulmonary artery and vein"],
+ "Left main (primary) bronchus": ["Left main bronchus", "Right main bronchus", "Left pulmonary artery", "Oesophagus", "Descending aorta"],
+ "Cervical pleura (cupula)": ["Cervical pleura (cupula)", "Costal pleura", "Mediastinal pleura", "Diaphragmatic pleura", "Costodiaphragmatic recess"],
+ "Costodiaphragmatic recess": ["Costodiaphragmatic recess", "Costomediastinal recess", "Oblique fissure", "Cardiac notch", "Cervical pleura"],
+ "Left lung": ["Left lung", "Right lung", "Left lower lobe", "Right upper lobe", "Right middle lobe"],
+ "Left pulmonary artery_": None,
+ "Left main bronchus": ["Left main bronchus", "Left pulmonary artery", "Left pulmonary vein", "Right main bronchus", "Eparterial bronchus"],
+ "Pulmonary veins": ["Pulmonary veins", "Pulmonary artery", "Main bronchus", "Bronchial arteries", "Lymph nodes"],
+ "Bronchi (eparterial and hyparterial)": ["Bronchi (epi- and hyparterial)", "Pulmonary artery branches", "Pulmonary veins", "Bronchial arteries", "Bronchopulmonary lymph nodes"],
+ "Right pulmonary artery (branches)": ["Right pulmonary artery", "Pulmonary veins", "Right main bronchus", "Right superior pulmonary vein", "Azygos vein"],
+ "Superior (upper) lobe": ["Superior lobe", "Middle lobe", "Inferior lobe", "Lingula", "Apex"],
+ "Oblique fissure": ["Oblique fissure", "Horizontal fissure", "Cardiac notch", "Hilum", "Pulmonary ligament"],
+ "Horizontal fissure": ["Horizontal fissure", "Oblique fissure", "Cardiac notch", "Hilum", "Pulmonary ligament"],
+ "Middle lobe (right lung)": ["Middle lobe", "Lingula", "Superior lobe", "Inferior lobe", "Cardiac notch"],
+ "Inferior (lower) lobe": ["Inferior lobe", "Superior lobe", "Middle lobe", "Lingula", "Base"],
+ "Groove for the arch of the aorta": ["Groove for arch of aorta", "Groove for azygos arch", "Groove for descending aorta", "Groove for oesophagus", "Cardiac impression"],
+ "Groove for the descending aorta": ["Groove for descending aorta", "Groove for arch of aorta", "Groove for oesophagus", "Groove for azygos vein", "Groove for left subclavian artery"],
+ "Cardiac impression": ["Cardiac impression", "Cardiac notch", "Groove for oesophagus", "Hilum", "Diaphragmatic surface"],
+ "Cardiac notch": ["Cardiac notch", "Lingula", "Cardiac impression", "Oblique fissure", "Horizontal fissure"],
+ "Diaphragmatic surface (base)": ["Diaphragmatic surface", "Costal surface", "Cardiac impression", "Pulmonary ligament", "Mediastinal surface"],
+ "Groove for the arch of the azygos vein": ["Groove for azygos arch", "Groove for arch of aorta", "Groove for SVC", "Groove for oesophagus", "Groove for IVC"],
+ "Left ventricle_": None,
+}
+OPTS = {k: v for k, v in OPTS.items() if v}
+# the same answer text can appear in other gross files: these keep their existing options
+SHARED = {"Superior vena cava", "Trachea", "Chordae tendineae", "Papillary muscle", "Right atrium", "Left ventricle", "Right ventricle", "Left atrium", "Oesophagus", "Azygos vein"}
+
+def images(src):
+    from PIL import Image
+    out = {}
+    for sid, key, *_ in ST:
+        im = Image.open(os.path.join(src, key + '.jpg')).convert('RGB'); d = {}
+        for Lg in (900, 1400):
+            if Lg == 1400 and max(im.size) < 1200: continue
+            c = im.copy(); c.thumbnail((Lg, Lg), Image.LANCZOS)
+            p = 'img/sc/gout-%s-%d.webp' % (key, Lg); c.save(os.path.join(R, p), 'WEBP', quality=82, method=6)
+            if Lg == 900: d.update(src=p, w=c.size[0], h=c.size[1])
+            else: d.update(src2x=p, w2x=c.size[0])
+        out[key] = d
+    return out
+
+def stations(order0=0):
+    import glob
+    from PIL import Image
+    res = []
+    for i, (sid, key, sysid, spec, name, qs) in enumerate(ST):
+        p9 = 'img/sc/gout-%s-900.webp' % key; p14 = 'img/sc/gout-%s-1400.webp' % key
+        w, h = Image.open(os.path.join(R, p9)).size
+        im = {"key": "gross/" + key, "src": p9, "w": w, "h": h}
+        if os.path.exists(os.path.join(R, p14)): im.update(src2x=p14, w2x=Image.open(os.path.join(R, p14)).size[0])
+        im["alt"] = "Specimen from the lecturers' %s outline, with the lecturers' labels" % VG[key[:3]].split(' (')[0]
+        im["credit"] = {"by": "KNUST Anatomy lecturers' virtual practical outline", "lic": "used with permission", "url": "", "note": "cropped; labels as set"}
+        res.append({"id": "GP-" + sid, "spec": spec, "system": sysid, "set": "gset-2", "order": order0 + i, "title": "Station %d" % (i + 1),
+                    "lead": VG[key[:3]].split(": ")[0] + "), specimen " + key[-1] + ".", "image": im, "pointers": [], "questions": qs, "name": name})
+    return res
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1: print(len(images(sys.argv[1])), 'images')
+    print(len(ST), 'stations,', sum(len(s[5]) for s in ST), 'questions')

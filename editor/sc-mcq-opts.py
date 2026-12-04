@@ -161,6 +161,9 @@ O = {
 "Spleen": ["Spleen","Pancreas","Left kidney","Stomach","Liver"],
 "Liver": ["Liver","Stomach","Spleen","Right lung","Pancreas"],
 }
+import importlib.util as _u, os as _os
+_sp = _u.spec_from_file_location('sc_outline', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'sc-outline.py')); _ol = _u.module_from_spec(_sp); _sp.loader.exec_module(_ol)
+O.update({k: v for k, v in _ol.OPTS.items() if k not in O})
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 bad = []
 for a, o in O.items():
@@ -171,7 +174,7 @@ for c in ['gross', 'grossorig']:
     d = json.load(open(root + '/data/steeplechase/%s.json' % c))
     for s in d['stations']:
         for q in s['questions']:
-            if q['type'] == 'short': need.add(q['answer'])
+            if q['type'] == 'short' and not q.get('nomcq'): need.add(q['answer'])
 miss = sorted(need - set(O)); extra = sorted(set(O) - need)
 print('missing', miss); print('unused', extra); print('problems', bad)
 json.dump(O, open(root + '/data/steeplechase/mcqopts.json', 'w'), ensure_ascii=False, separators=(',', ':'))
