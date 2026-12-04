@@ -2478,7 +2478,7 @@
     {
       "id": "dq-phys-cns-067",
       "type": "single-best",
-      "stem": "The corpus striatum of the basal ganglia is made up of the",
+      "stem": "The striatum (neostriatum) of the basal ganglia is made up of the",
       "options": [
         {
           "label": "A",
@@ -2486,7 +2486,7 @@
         },
         {
           "label": "B",
-          "text": "caudate and putamen"
+          "text": "caudate nucleus and putamen"
         },
         {
           "label": "C",
@@ -2494,7 +2494,7 @@
         },
         {
           "label": "D",
-          "text": "globus pallidus and subthalamic nucleus"
+          "text": "globus pallidus and subthalamus"
         },
         {
           "label": "E",
@@ -2502,10 +2502,16 @@
         }
       ],
       "correctAnswer": "B",
-      "why": "The striatum is the caudate plus putamen; the lentiform nucleus is putamen plus globus pallidus.",
+      "why": "The striatum (neostriatum) is the caudate nucleus plus the putamen. They share the same origin and cell types and receive most of the input to the basal ganglia. The putamen plus the globus pallidus is a different grouping, the lentiform nucleus.",
       "topicId": "cns-basal",
       "subtopic": "Basal ganglia anatomy",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "The thalamus lies medial to the internal capsule. It relays basal ganglia output but is not part of the striatum.",
+        "C": "The putamen plus the globus pallidus form the lentiform nucleus, not the striatum.",
+        "D": "The globus pallidus and subthalamus are output and control nuclei of the basal ganglia, not the striatum.",
+        "E": "The substantia nigra and red nucleus are midbrain nuclei; the nigra feeds dopamine to the striatum but is not part of it."
+      }
     },
     {
       "id": "dq-phys-cns-068",

@@ -1880,11 +1880,11 @@
       "options": [
         {
           "label": "A",
-          "text": "reabsorbed in the proximal tubule and secreted in the distal tubule"
+          "text": "reabsorbed proximally and secreted distally"
         },
         {
           "label": "B",
-          "text": "secreted in the proximal tubule and reabsorbed distally"
+          "text": "secreted proximally and reabsorbed distally"
         },
         {
           "label": "C",
@@ -2478,34 +2478,40 @@
     {
       "id": "dq-phys-renal-067",
       "type": "single-best",
-      "stem": "In a patient with respiratory acidosis the typical arterial picture is",
+      "stem": "In acute (not yet compensated) respiratory acidosis the typical arterial picture is",
       "options": [
         {
           "label": "A",
-          "text": "pH normal with a low PaCO2 and low bicarbonate"
+          "text": "pH normal, PaCO2 low, bicarbonate low"
         },
         {
           "label": "B",
-          "text": "pH below 7.35 with a raised PaCO2 and initially normal bicarbonate"
+          "text": "pH low, PaCO2 high, bicarbonate normal"
         },
         {
           "label": "C",
-          "text": "pH above 7.45 with a low PaCO2"
+          "text": "pH high, PaCO2 low, bicarbonate normal"
         },
         {
           "label": "D",
-          "text": "pH below 7.35 with a low bicarbonate and normal PaCO2"
+          "text": "pH low, PaCO2 normal, bicarbonate low"
         },
         {
           "label": "E",
-          "text": "pH above 7.45 with a raised bicarbonate"
+          "text": "pH high, PaCO2 normal, bicarbonate high"
         }
       ],
       "correctAnswer": "B",
-      "why": "Hypoventilation retains CO2: pH < 7.35, PaCO2 > 45 mmHg, with bicarbonate normal until renal compensation.",
+      "why": "Hypoventilation retains CO2, so PaCO2 rises above 45 mmHg and pH falls below 7.35. The kidneys need days to retain extra bicarbonate, so early on bicarbonate is still about normal.",
       "topicId": "ren-acidbase",
       "subtopic": "Disturbances",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "A normal pH with low PaCO2 and low bicarbonate fits a compensated respiratory alkalosis (or metabolic acidosis), not acute respiratory acidosis.",
+        "C": "High pH with low PaCO2 is acute respiratory alkalosis, from overbreathing, the opposite problem.",
+        "D": "Low pH with low bicarbonate and normal PaCO2 is an uncompensated metabolic acidosis; the primary change is in bicarbonate, not CO2.",
+        "E": "High pH with high bicarbonate is metabolic alkalosis, for example after vomiting."
+      }
     },
     {
       "id": "dq-phys-renal-068",
