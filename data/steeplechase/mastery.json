@@ -8128,11 +8128,1451 @@
    ]
   },
   {
+   "id": "MM-09",
+   "spec": "model",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 27,
+   "title": "Liver model",
+   "view": "Seen from the front and above. The body's right is on your left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Liver: front and top (model)",
+   "image": {
+    "src": "img/sc/mast-ob-liverA-900.webp",
+    "w": 900,
+    "h": 600,
+    "src2x": "img/sc/mast-ob-liverA-1400.webp",
+    "w2x": 960,
+    "alt": "Model of the liver seen from the front and above, with the inferior vena cava at the top and a thin ligament running down the front",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "lic": "used with permission",
+     "url": "",
+     "note": "labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Falciform ligament",
+     "opts": [
+      "Falciform ligament",
+      "Left lobe of the liver",
+      "Right lobe of the liver",
+      "Coronary ligament",
+      "Ligamentum venosum"
+     ],
+     "explain": "The falciform ligament is the thin fold that runs from the front of the liver to the anterior abdominal wall. It marks the surface border between the right and left lobes.",
+     "pins": [
+      {
+       "x": 0.526,
+       "y": 0.609,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "What runs in its free lower edge?",
+     "answer": "Ligamentum teres (remnant of the umbilical vein)",
+     "opts": [
+      "Ligamentum teres (remnant of the umbilical vein)",
+      "Ligamentum venosum (remnant of the ductus venosus)",
+      "The common bile duct and hepatic artery",
+      "The left gastric artery and vein",
+      "The portal vein and its branches"
+     ],
+     "explain": "The free lower edge of the falciform ligament holds the ligamentum teres, the closed-off remnant of the left umbilical vein that brought blood from the placenta before birth.",
+     "pins": [
+      {
+       "x": 0.526,
+       "y": 0.609,
+       "c": "red"
+      }
+     ],
+     "about": "Falciform ligament"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Inferior vena cava",
+     "opts": [
+      "Inferior vena cava",
+      "Coronary ligament",
+      "Right lobe of the liver",
+      "Left triangular ligament",
+      "Portal vein"
+     ],
+     "explain": "The inferior vena cava sits in a deep groove on the back of the liver. The hepatic veins drain straight into it here.",
+     "pins": [
+      {
+       "x": 0.46,
+       "y": 0.086,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which veins drain the liver directly into it?",
+     "answer": "Hepatic veins",
+     "opts": [
+      "Hepatic veins",
+      "Portal vein",
+      "Splenic vein",
+      "Renal veins",
+      "Gastric veins"
+     ],
+     "explain": "Blood leaves the liver through the hepatic veins, which open straight into the inferior vena cava just below the diaphragm. The portal vein brings blood in, it does not drain it.",
+     "pins": [
+      {
+       "x": 0.46,
+       "y": 0.086,
+       "c": "red"
+      }
+     ],
+     "about": "Inferior vena cava"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Coronary ligament",
+     "opts": [
+      "Coronary ligament",
+      "Left triangular ligament",
+      "Inferior vena cava",
+      "Left lobe of the liver",
+      "Falciform ligament"
+     ],
+     "explain": "The coronary ligament is the fold of peritoneum that joins the top of the liver to the underside of the diaphragm.",
+     "pins": [
+      {
+       "x": 0.729,
+       "y": 0.278,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "The area of liver left between its upper and lower layers is called the…",
+     "answer": "Bare area of the liver",
+     "opts": [
+      "Bare area of the liver",
+      "Porta hepatis",
+      "Caudate lobe",
+      "Quadrate lobe",
+      "Fossa for the gallbladder"
+     ],
+     "explain": "The two layers of the coronary ligament spread apart, so a patch of liver is not covered by peritoneum. This is the bare area, which touches the diaphragm directly.",
+     "pins": [
+      {
+       "x": 0.729,
+       "y": 0.278,
+       "c": "red"
+      }
+     ],
+     "about": "Coronary ligament"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Left triangular ligament | Right lobe of the liver | Left lobe of the liver",
+     "opts": [
+      "Left triangular ligament | Right lobe of the liver | Left lobe of the liver",
+      "Left triangular ligament | Left lobe of the liver | Right lobe of the liver",
+      "Left lobe of the liver | Right lobe of the liver | Left triangular ligament",
+      "Left lobe of the liver | Right lobe of the liver | Inferior vena cava",
+      "Left triangular ligament | Right lobe of the liver | Coronary ligament"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The left triangular ligament is where the two layers of the coronary ligament meet at the far left tip of the liver.. Green: The right lobe is the largest part of the liver, lying to the right of the falciform ligament.. Yellow: The left lobe lies to the left of the falciform ligament and reaches across over the stomach..",
+     "pins": [
+      {
+       "x": 0.818,
+       "y": 0.188,
+       "c": "red"
+      },
+      {
+       "x": 0.26,
+       "y": 0.39,
+       "c": "green"
+      },
+      {
+       "x": 0.75,
+       "y": 0.625,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-10",
+   "spec": "model",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 28,
+   "title": "Liver model, underside",
+   "view": "Seen from below. The right lobe is on your right.",
+   "replaces": [],
+   "lead": "",
+   "name": "Liver: underside (model)",
+   "image": {
+    "src": "img/sc/mast-ob-liverB-900.webp",
+    "w": 900,
+    "h": 532,
+    "src2x": "img/sc/mast-ob-liverB-1400.webp",
+    "w2x": 1280,
+    "alt": "Model of the liver seen from below, showing the vessels at the porta hepatis, the gallbladder and the small lobes",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "lic": "used with permission",
+     "url": "",
+     "note": "labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Caudate lobe",
+     "opts": [
+      "Caudate lobe",
+      "Inferior vena cava",
+      "Portal vein",
+      "Left lobe of the liver",
+      "Quadrate lobe"
+     ],
+     "explain": "The caudate lobe lies behind the porta hepatis, between the inferior vena cava and the fissure for the ligamentum venosum.",
+     "pins": [
+      {
+       "x": 0.344,
+       "y": 0.383,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which lobe lies in front of the porta hepatis, beside the gallbladder?",
+     "answer": "Quadrate lobe",
+     "opts": [
+      "Quadrate lobe",
+      "Caudate lobe",
+      "Left lobe",
+      "Right lobe",
+      "Papillary process"
+     ],
+     "explain": "Think \"C\" for caudate behind (closer to the vena cava) and \"Q\" for quadrate in front (next to the gallbladder). The porta hepatis lies between them.",
+     "pins": [
+      {
+       "x": 0.344,
+       "y": 0.383,
+       "c": "red"
+      }
+     ],
+     "about": "Caudate lobe"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Portal vein",
+     "opts": [
+      "Portal vein",
+      "Cystic duct",
+      "Inferior vena cava",
+      "Caudate lobe",
+      "Hepatic artery proper"
+     ],
+     "explain": "The portal vein enters the liver at the porta hepatis. It brings blood from the gut, spleen and pancreas.",
+     "pins": [
+      {
+       "x": 0.547,
+       "y": 0.42,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which two veins join to form it behind the neck of the pancreas?",
+     "answer": "Superior mesenteric and splenic veins",
+     "opts": [
+      "Superior mesenteric and splenic veins",
+      "Inferior mesenteric and renal veins",
+      "Left and right gastric veins",
+      "Hepatic and splenic veins",
+      "Superior and inferior mesenteric veins"
+     ],
+     "explain": "The superior mesenteric vein and the splenic vein join behind the neck of the pancreas to form the portal vein. The inferior mesenteric vein usually drains into the splenic vein first.",
+     "pins": [
+      {
+       "x": 0.547,
+       "y": 0.42,
+       "c": "red"
+      }
+     ],
+     "about": "Portal vein"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Cystic duct",
+     "opts": [
+      "Cystic duct",
+      "Portal vein",
+      "Gallbladder",
+      "Hepatic artery",
+      "Common hepatic duct"
+     ],
+     "explain": "The cystic duct drains the gallbladder. It joins the common hepatic duct to form the common bile duct.",
+     "pins": [
+      {
+       "x": 0.59,
+       "y": 0.575,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "A stone stuck here most typically causes…",
+     "answer": "Biliary colic, without jaundice",
+     "opts": [
+      "Biliary colic, without jaundice",
+      "Deep jaundice with pale stools",
+      "Acute pancreatitis every time",
+      "Painless jaundice",
+      "Portal hypertension"
+     ],
+     "explain": "A stone in the cystic duct blocks only the gallbladder, so bile still flows from the liver to the gut. You get pain (biliary colic or cholecystitis) but usually no jaundice.",
+     "pins": [
+      {
+       "x": 0.59,
+       "y": 0.575,
+       "c": "red"
+      }
+     ],
+     "about": "Cystic duct"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Quadrate lobe | Inferior vena cava | Hepatic artery",
+     "opts": [
+      "Quadrate lobe | Inferior vena cava | Hepatic artery",
+      "Inferior vena cava | Quadrate lobe | Hepatic artery",
+      "Hepatic artery | Inferior vena cava | Quadrate lobe",
+      "Left lobe of the liver | Inferior vena cava | Quadrate lobe",
+      "Left lobe of the liver | Inferior vena cava | Hepatic artery"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The quadrate lobe is the square-ish lobe in front of the porta hepatis, between the gallbladder and the fissure for the ligamentum teres.. Green: The inferior vena cava runs in a groove on the back of the liver.. Yellow: The hepatic artery brings oxygen-rich blood to the liver. It comes from the coeliac trunk via the common hepatic artery..",
+     "pins": [
+      {
+       "x": 0.469,
+       "y": 0.74,
+       "c": "red"
+      },
+      {
+       "x": 0.5,
+       "y": 0.251,
+       "c": "green"
+      },
+      {
+       "x": 0.418,
+       "y": 0.65,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Gallbladder | Right lobe of the liver | Left lobe of the liver",
+     "opts": [
+      "Gallbladder | Right lobe of the liver | Left lobe of the liver",
+      "Left lobe of the liver | Right lobe of the liver | Gallbladder",
+      "Gallbladder | Left lobe of the liver | Right lobe of the liver",
+      "Hepatic artery | Left lobe of the liver | Right lobe of the liver",
+      "Caudate lobe | Right lobe of the liver | Left lobe of the liver"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The gallbladder sits in a fossa on the underside of the right lobe. It stores and concentrates bile.. Green: Seen from below, the right lobe is the large part on the right of the porta hepatis.. Yellow: The left lobe is the thinner part on the far left of the underside..",
+     "pins": [
+      {
+       "x": 0.633,
+       "y": 0.74,
+       "c": "red"
+      },
+      {
+       "x": 0.82,
+       "y": 0.33,
+       "c": "green"
+      },
+      {
+       "x": 0.117,
+       "y": 0.528,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-11",
+   "spec": "model",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 29,
+   "title": "Torso model: large intestine",
+   "view": "Seen from the front, small intestine removed. The body's right is on your left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Large intestine in the abdomen (torso model)",
+   "image": {
+    "src": "img/sc/mast-ob-colon-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-ob-colon-1400.webp",
+    "w2x": 1280,
+    "alt": "Torso model with the small intestine removed, showing the whole frame of the large intestine around the abdomen",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "lic": "used with permission",
+     "url": "",
+     "note": "labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Caecum",
+     "opts": [
+      "Caecum",
+      "Vermiform appendix",
+      "Urinary bladder",
+      "Rectum",
+      "Ascending colon"
+     ],
+     "explain": "The caecum is the blind pouch at the start of the large intestine, in the right iliac fossa.",
+     "pins": [
+      {
+       "x": 0.33,
+       "y": 0.7,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which structure opens into it from its posteromedial wall?",
+     "answer": "Vermiform appendix",
+     "opts": [
+      "Vermiform appendix",
+      "Sigmoid colon",
+      "Common bile duct",
+      "Pancreatic duct",
+      "Ureter"
+     ],
+     "explain": "The appendix opens into the back and inner wall of the caecum, below where the ileum joins. The three taeniae coli of the caecum meet at the base of the appendix, which helps surgeons find it.",
+     "pins": [
+      {
+       "x": 0.33,
+       "y": 0.7,
+       "c": "red"
+      }
+     ],
+     "about": "Caecum"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Vermiform appendix",
+     "opts": [
+      "Vermiform appendix",
+      "Urinary bladder",
+      "Descending colon",
+      "Rectum",
+      "Terminal ileum"
+     ],
+     "explain": "The appendix is the thin worm-like tube hanging from the caecum.",
+     "pins": [
+      {
+       "x": 0.395,
+       "y": 0.742,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Pain from early appendicitis is first felt around the umbilicus because the appendix is a…",
+     "answer": "Midgut structure (T10 referred pain)",
+     "opts": [
+      "Midgut structure (T10 referred pain)",
+      "Foregut structure (T6 referred pain)",
+      "Hindgut structure (L1 referred pain)",
+      "Retroperitoneal structure (L4 pain)",
+      "Somatic structure (local pain only)"
+     ],
+     "explain": "The appendix comes from the midgut, whose visceral pain is referred to the T10 dermatome around the umbilicus. When the inflamed appendix touches the parietal peritoneum, pain moves to the right iliac fossa.",
+     "pins": [
+      {
+       "x": 0.395,
+       "y": 0.742,
+       "c": "red"
+      }
+     ],
+     "about": "Vermiform appendix"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Transverse colon",
+     "opts": [
+      "Transverse colon",
+      "Splenic (left colic) flexure",
+      "Rectum",
+      "Hepatic (right colic) flexure",
+      "Ascending colon"
+     ],
+     "explain": "The transverse colon crosses the abdomen. It hangs on its own mesentery, the transverse mesocolon.",
+     "pins": [
+      {
+       "x": 0.508,
+       "y": 0.29,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which artery mainly supplies it?",
+     "answer": "Middle colic artery",
+     "opts": [
+      "Middle colic artery",
+      "Right colic artery",
+      "Left colic artery",
+      "Ileocolic artery",
+      "Sigmoid arteries"
+     ],
+     "explain": "The middle colic artery, a branch of the superior mesenteric artery, supplies most of the transverse colon. The last third gets blood from the left colic artery of the inferior mesenteric artery.",
+     "pins": [
+      {
+       "x": 0.508,
+       "y": 0.29,
+       "c": "red"
+      }
+     ],
+     "about": "Transverse colon"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Ascending colon | Hepatic (right colic) flexure | Splenic (left colic) flexure | Descending colon",
+     "opts": [
+      "Ascending colon | Hepatic (right colic) flexure | Splenic (left colic) flexure | Descending colon",
+      "Descending colon | Hepatic (right colic) flexure | Splenic (left colic) flexure | Ascending colon",
+      "Hepatic (right colic) flexure | Ascending colon | Splenic (left colic) flexure | Descending colon",
+      "Urinary bladder | Hepatic (right colic) flexure | Splenic (left colic) flexure | Descending colon",
+      "Hepatic (right colic) flexure | Transverse colon | Splenic (left colic) flexure | Descending colon"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The ascending colon runs up the right side from the caecum to the hepatic flexure.. Green: The hepatic flexure is the bend of the colon under the liver, where the ascending colon turns into the transverse colon.. Yellow: The splenic flexure is the bend near the spleen, higher than the hepatic flexure, where the transverse colon turns into the descending colon.. Blue: The descending colon runs down the left side, fixed to the posterior abdominal wall..",
+     "pins": [
+      {
+       "x": 0.234,
+       "y": 0.49,
+       "c": "red"
+      },
+      {
+       "x": 0.258,
+       "y": 0.156,
+       "c": "green"
+      },
+      {
+       "x": 0.727,
+       "y": 0.177,
+       "c": "yellow"
+      },
+      {
+       "x": 0.75,
+       "y": 0.5,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Sigmoid colon | Rectum | Urinary bladder",
+     "opts": [
+      "Sigmoid colon | Rectum | Urinary bladder",
+      "Sigmoid colon | Urinary bladder | Rectum",
+      "Rectum | Sigmoid colon | Urinary bladder",
+      "Urinary bladder | Splenic (left colic) flexure | Sigmoid colon",
+      "Sigmoid colon | Hepatic (right colic) flexure | Urinary bladder"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The sigmoid colon is the S-shaped loop in the pelvis, between the descending colon and the rectum. It has its own mesentery.. Green: The rectum follows the sigmoid colon in the pelvis, in front of the sacrum.. Yellow: The bladder lies low in the pelvis, behind the pubic bones..",
+     "pins": [
+      {
+       "x": 0.594,
+       "y": 0.667,
+       "c": "red"
+      },
+      {
+       "x": 0.47,
+       "y": 0.56,
+       "c": "green"
+      },
+      {
+       "x": 0.46,
+       "y": 0.75,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-12",
+   "spec": "model",
+   "system": "thorax",
+   "set": "mset-1",
+   "order": 30,
+   "title": "Torso model: great vessels",
+   "view": "Seen from the front, chest wall removed. The body's right is on your left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Great vessels of the neck and thorax (torso model)",
+   "image": {
+    "src": "img/sc/mast-ob-thorax-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-ob-thorax-1400.webp",
+    "w2x": 960,
+    "alt": "Torso model with the front of the chest removed, showing the great veins and arteries above the heart, the trachea and the lungs",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "lic": "used with permission",
+     "url": "",
+     "note": "labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Superior vena cava",
+     "opts": [
+      "Superior vena cava",
+      "Right brachiocephalic vein",
+      "Arch of the aorta",
+      "Left brachiocephalic vein",
+      "Right internal jugular vein"
+     ],
+     "explain": "The superior vena cava is formed by the two brachiocephalic veins joining behind the right first costal cartilage. It drains into the right atrium.",
+     "pins": [
+      {
+       "x": 0.435,
+       "y": 0.458,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which vein arches over the right main bronchus to drain into its back?",
+     "answer": "Azygos vein",
+     "opts": [
+      "Azygos vein",
+      "Hemiazygos vein",
+      "Left superior intercostal vein",
+      "Internal thoracic vein",
+      "Inferior thyroid vein"
+     ],
+     "explain": "The azygos vein runs up the back of the thorax and arches forward over the root of the right lung to enter the superior vena cava.",
+     "pins": [
+      {
+       "x": 0.435,
+       "y": 0.458,
+       "c": "red"
+      }
+     ],
+     "about": "Superior vena cava"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Left brachiocephalic vein",
+     "opts": [
+      "Left brachiocephalic vein",
+      "Arch of the aorta",
+      "Left subclavian vein",
+      "Left common carotid artery",
+      "Right brachiocephalic vein"
+     ],
+     "explain": "The left brachiocephalic vein is long and crosses to the right in front of the arch branches. It joins the right one to form the superior vena cava.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.414,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Why is it longer than the right brachiocephalic vein?",
+     "answer": "It crosses the midline to reach the SVC",
+     "opts": [
+      "It crosses the midline to reach the SVC",
+      "It drains both upper limbs and the head",
+      "It receives the azygos vein on its way",
+      "It runs behind the oesophagus to the SVC",
+      "It loops under the arch of the aorta"
+     ],
+     "explain": "The superior vena cava lies on the right side, so the left brachiocephalic vein has to cross from left to right to reach it.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.414,
+       "c": "red"
+      }
+     ],
+     "about": "Left brachiocephalic vein"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Right common carotid artery",
+     "opts": [
+      "Right common carotid artery",
+      "Left common carotid artery",
+      "Right internal jugular vein",
+      "Right subclavian vein",
+      "Right subclavian artery"
+     ],
+     "explain": "On the right, the common carotid artery comes from the brachiocephalic trunk.",
+     "pins": [
+      {
+       "x": 0.4375,
+       "y": 0.319,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Where does the LEFT common carotid come from?",
+     "answer": "Straight from the arch of the aorta",
+     "opts": [
+      "Straight from the arch of the aorta",
+      "From the brachiocephalic trunk on the left",
+      "From the left subclavian near its origin",
+      "From the thyrocervical trunk of the neck",
+      "From the ascending aorta near the valve"
+     ],
+     "explain": "The left common carotid comes straight off the aortic arch. Only the right common carotid comes from the brachiocephalic trunk.",
+     "pins": [
+      {
+       "x": 0.4375,
+       "y": 0.319,
+       "c": "red"
+      }
+     ],
+     "about": "Right common carotid artery"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Right brachiocephalic vein | Right internal jugular vein | Left internal jugular vein",
+     "opts": [
+      "Right brachiocephalic vein | Right internal jugular vein | Left internal jugular vein",
+      "Left internal jugular vein | Right internal jugular vein | Right brachiocephalic vein",
+      "Right brachiocephalic vein | Left internal jugular vein | Right internal jugular vein",
+      "Left subclavian vein | Right internal jugular vein | Left internal jugular vein",
+      "Left brachiocephalic vein | Right internal jugular vein | Left internal jugular vein"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The right brachiocephalic vein is short and runs almost straight down into the superior vena cava.. Green: The internal jugular vein drains the brain and deep neck. It runs beside the common carotid artery in the carotid sheath.. Yellow: The left internal jugular vein joins the left subclavian vein to form the left brachiocephalic vein..",
+     "pins": [
+      {
+       "x": 0.417,
+       "y": 0.419,
+       "c": "red"
+      },
+      {
+       "x": 0.394,
+       "y": 0.268,
+       "c": "green"
+      },
+      {
+       "x": 0.531,
+       "y": 0.271,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Left common carotid artery | Right subclavian vein | Left subclavian vein",
+     "opts": [
+      "Left common carotid artery | Right subclavian vein | Left subclavian vein",
+      "Left subclavian vein | Right subclavian vein | Left common carotid artery",
+      "Right subclavian vein | Left common carotid artery | Left subclavian vein",
+      "Left common carotid artery | Right subclavian vein | Superior vena cava",
+      "Left common carotid artery | Right subclavian vein | Right common carotid artery"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The left common carotid artery arises directly from the arch of the aorta.. Green: The subclavian vein drains the upper limb and joins the internal jugular vein to form the brachiocephalic vein.. Yellow: The left subclavian vein meets the left internal jugular vein. The thoracic duct usually ends at this junction..",
+     "pins": [
+      {
+       "x": 0.498,
+       "y": 0.336,
+       "c": "red"
+      },
+      {
+       "x": 0.361,
+       "y": 0.385,
+       "c": "green"
+      },
+      {
+       "x": 0.568,
+       "y": 0.378,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Arch of the aorta | Trachea | Oesophagus",
+     "opts": [
+      "Arch of the aorta | Trachea | Oesophagus",
+      "Arch of the aorta | Oesophagus | Trachea",
+      "Oesophagus | Trachea | Arch of the aorta",
+      "Arch of the aorta | Oesophagus | Right brachiocephalic vein",
+      "Arch of the aorta | Right common carotid artery | Oesophagus"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The arch of the aorta curves backwards and to the left above the heart, behind the left brachiocephalic vein.. Green: The trachea divides into the two main bronchi behind the arch of the aorta, at about the level of the sternal angle (T4/T5).. Yellow: The oesophagus runs down behind the trachea and then behind the heart in the posterior mediastinum..",
+     "pins": [
+      {
+       "x": 0.495,
+       "y": 0.489,
+       "c": "red"
+      },
+      {
+       "x": 0.467,
+       "y": 0.553,
+       "c": "green"
+      },
+      {
+       "x": 0.469,
+       "y": 0.694,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-13",
+   "spec": "model",
+   "system": "thorax",
+   "set": "mset-1",
+   "order": 31,
+   "title": "Heart model",
+   "view": "Seen from the front. The body's right is on your left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Heart and great vessels (model)",
+   "image": {
+    "src": "img/sc/mast-ob-heart-900.webp",
+    "w": 310,
+    "h": 495,
+    "src2x": "img/sc/mast-ob-heart-1400.webp",
+    "w2x": 310,
+    "alt": "Heart model seen from the front, showing the aorta and its arch branches, the pulmonary trunk and the veins entering the heart",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "lic": "used with permission",
+     "url": "",
+     "note": "labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Ligamentum arteriosum",
+     "opts": [
+      "Ligamentum arteriosum",
+      "Right pulmonary artery",
+      "Pulmonary trunk",
+      "Left pulmonary vein",
+      "Ligamentum venosum"
+     ],
+     "explain": "The ligamentum arteriosum joins the pulmonary trunk to the underside of the aortic arch.",
+     "pins": [
+      {
+       "x": 0.703,
+       "y": 0.323,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "It is the remnant of which fetal vessel?",
+     "answer": "Ductus arteriosus",
+     "opts": [
+      "Ductus arteriosus",
+      "Ductus venosus",
+      "Umbilical vein",
+      "Umbilical artery",
+      "Foramen ovale"
+     ],
+     "explain": "Before birth the ductus arteriosus carries blood from the pulmonary trunk to the aorta, bypassing the lungs. It closes after birth and becomes the ligamentum arteriosum. The left recurrent laryngeal nerve hooks under the arch beside it.",
+     "pins": [
+      {
+       "x": 0.703,
+       "y": 0.323,
+       "c": "red"
+      }
+     ],
+     "about": "Ligamentum arteriosum"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Brachiocephalic trunk",
+     "opts": [
+      "Brachiocephalic trunk",
+      "Left common carotid artery",
+      "Ascending aorta",
+      "Arch of the aorta",
+      "Left subclavian artery"
+     ],
+     "explain": "The brachiocephalic trunk is the first and largest branch of the arch of the aorta.",
+     "pins": [
+      {
+       "x": 0.381,
+       "y": 0.162,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "It divides into which two arteries?",
+     "answer": "Right subclavian and right common carotid",
+     "opts": [
+      "Right subclavian and right common carotid",
+      "Left subclavian and left common carotid",
+      "Right and left common carotids",
+      "Right vertebral and right subclavian",
+      "Internal and external carotids"
+     ],
+     "explain": "Behind the right sternoclavicular joint, the brachiocephalic trunk splits into the right subclavian artery and the right common carotid artery.",
+     "pins": [
+      {
+       "x": 0.381,
+       "y": 0.162,
+       "c": "red"
+      }
+     ],
+     "about": "Brachiocephalic trunk"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Right coronary artery",
+     "opts": [
+      "Right coronary artery",
+      "Pulmonary valve",
+      "Pulmonary trunk",
+      "Ascending aorta",
+      "Anterior interventricular artery"
+     ],
+     "explain": "The right coronary artery runs in the groove between the right atrium and right ventricle.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.632,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "In most people it supplies which part of the conducting system?",
+     "answer": "The SA node and AV node",
+     "opts": [
+      "The SA node and AV node",
+      "Only the left bundle branch",
+      "Only the Purkinje fibres",
+      "The bundle of His only",
+      "None of the conducting system"
+     ],
+     "explain": "In most people the right coronary artery gives the SA nodal artery and the AV nodal artery. That is why blockage of the right coronary can cause slow heart rhythms and heart block.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.632,
+       "c": "red"
+      }
+     ],
+     "about": "Right coronary artery"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Left common carotid artery | Left subclavian artery | Arch of the aorta | Ascending aorta",
+     "opts": [
+      "Left common carotid artery | Left subclavian artery | Arch of the aorta | Ascending aorta",
+      "Arch of the aorta | Left subclavian artery | Left common carotid artery | Ascending aorta",
+      "Ascending aorta | Left subclavian artery | Arch of the aorta | Left common carotid artery",
+      "Left subclavian artery | Left common carotid artery | Arch of the aorta | Right brachiocephalic vein",
+      "Ascending aorta | Left subclavian artery | Arch of the aorta | Left pulmonary vein"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The left common carotid artery is the second branch of the arch of the aorta.. Green: The left subclavian artery is the third and last branch of the arch of the aorta.. Yellow: The arch of the aorta gives off its three branches from its upper side.. Blue: The ascending aorta leaves the left ventricle. Its only branches are the right and left coronary arteries..",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.095,
+       "c": "red"
+      },
+      {
+       "x": 0.565,
+       "y": 0.055,
+       "c": "green"
+      },
+      {
+       "x": 0.565,
+       "y": 0.202,
+       "c": "yellow"
+      },
+      {
+       "x": 0.452,
+       "y": 0.333,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Pulmonary trunk | Superior vena cava | Right brachiocephalic vein | Left brachiocephalic vein",
+     "opts": [
+      "Pulmonary trunk | Superior vena cava | Right brachiocephalic vein | Left brachiocephalic vein",
+      "Pulmonary trunk | Left brachiocephalic vein | Right brachiocephalic vein | Superior vena cava",
+      "Right brachiocephalic vein | Superior vena cava | Pulmonary trunk | Left brachiocephalic vein",
+      "Arch of the aorta | Superior vena cava | Right brachiocephalic vein | Pulmonary trunk",
+      "Pulmonary trunk | Left pulmonary vein | Right brachiocephalic vein | Left brachiocephalic vein"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The pulmonary trunk leaves the right ventricle and carries deoxygenated blood towards the lungs. It is coloured blue on this model.. Green: The superior vena cava enters the top of the right atrium.. Yellow: The right brachiocephalic vein runs straight down into the superior vena cava.. Blue: The left brachiocephalic vein crosses from the left to join the right one, forming the superior vena cava..",
+     "pins": [
+      {
+       "x": 0.694,
+       "y": 0.455,
+       "c": "red"
+      },
+      {
+       "x": 0.161,
+       "y": 0.451,
+       "c": "green"
+      },
+      {
+       "x": 0.103,
+       "y": 0.337,
+       "c": "yellow"
+      },
+      {
+       "x": 0.232,
+       "y": 0.297,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m3",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Right pulmonary artery | Left pulmonary vein | Pulmonary valve",
+     "opts": [
+      "Right pulmonary artery | Left pulmonary vein | Pulmonary valve",
+      "Left pulmonary vein | Right pulmonary artery | Pulmonary valve",
+      "Pulmonary valve | Left pulmonary vein | Right pulmonary artery",
+      "Right coronary artery | Right pulmonary artery | Pulmonary valve",
+      "Left pulmonary vein | Right brachiocephalic vein | Pulmonary valve"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The right pulmonary artery passes to the right under the arch of the aorta and behind the ascending aorta and superior vena cava.. Green: Pulmonary veins bring oxygen-rich blood from the lungs to the left atrium. There are usually four, two from each lung.. Yellow: The pulmonary (semilunar) valve guards the exit from the right ventricle into the pulmonary trunk. It has three cusps..",
+     "pins": [
+      {
+       "x": 0.629,
+       "y": 0.343,
+       "c": "red"
+      },
+      {
+       "x": 0.823,
+       "y": 0.394,
+       "c": "green"
+      },
+      {
+       "x": 0.629,
+       "y": 0.697,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-14",
+   "spec": "model",
+   "system": "thorax",
+   "set": "mset-1",
+   "order": 32,
+   "title": "Right lung model",
+   "view": "Cut to show the inside. The apex is at the top, the trachea on the right.",
+   "replaces": [],
+   "lead": "",
+   "name": "Right lung, cut open (model)",
+   "image": {
+    "src": "img/sc/mast-ob-lung-900.webp",
+    "w": 675,
+    "h": 900,
+    "src2x": "img/sc/mast-ob-lung-1400.webp",
+    "w2x": 960,
+    "alt": "Model of a right lung with part cut away to show the airways and blood vessels branching inside, and the trachea at the top right",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "lic": "used with permission",
+     "url": "",
+     "note": "labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Middle lobe",
+     "opts": [
+      "Middle lobe",
+      "Pulmonary vein",
+      "Pulmonary artery",
+      "Upper lobe",
+      "Upper lobe of the right lung"
+     ],
+     "explain": "Only the right lung has a middle lobe. It lies between the horizontal and oblique fissures.",
+     "pins": [
+      {
+       "x": 0.192,
+       "y": 0.738,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which fissure separates it from the upper lobe?",
+     "answer": "Horizontal fissure",
+     "opts": [
+      "Horizontal fissure",
+      "Oblique fissure",
+      "Azygos lobe fissure",
+      "Cardiac notch",
+      "Accessory fissure"
+     ],
+     "explain": "The horizontal fissure (along the 4th rib in front) separates the upper and middle lobes. The oblique fissure separates the middle and lower lobes.",
+     "pins": [
+      {
+       "x": 0.192,
+       "y": 0.738,
+       "c": "red"
+      }
+     ],
+     "about": "Middle lobe"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Apex of the lung",
+     "opts": [
+      "Apex of the lung",
+      "Trachea",
+      "Pulmonary artery",
+      "Upper lobe",
+      "Base of the lung"
+     ],
+     "explain": "The apex of the lung rises above the clavicle into the root of the neck.",
+     "pins": [
+      {
+       "x": 0.619,
+       "y": 0.078,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Why can a stab wound just above the clavicle cause a pneumothorax?",
+     "answer": "The apex and its pleura rise into the neck",
+     "opts": [
+      "The apex and its pleura rise into the neck",
+      "The trachea lies just under the skin there",
+      "The diaphragm reaches up to that level",
+      "The hilum lies above the clavicle",
+      "The lung has no pleura at the apex"
+     ],
+     "explain": "The apex and the cervical pleura bulge about 2–3 cm above the medial third of the clavicle, so a wound there can enter the pleural space.",
+     "pins": [
+      {
+       "x": 0.619,
+       "y": 0.078,
+       "c": "red"
+      }
+     ],
+     "about": "Apex of the lung"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Right main bronchus",
+     "opts": [
+      "Right main bronchus",
+      "Trachea",
+      "Pulmonary vein",
+      "Pulmonary artery",
+      "Left main bronchus"
+     ],
+     "explain": "The right main bronchus is wider, shorter and more vertical than the left.",
+     "pins": [
+      {
+       "x": 0.828,
+       "y": 0.396,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "So an inhaled foreign body most often lodges in…",
+     "answer": "The right main bronchus",
+     "opts": [
+      "The right main bronchus",
+      "The left main bronchus",
+      "The trachea",
+      "The oesophagus",
+      "The larynx"
+     ],
+     "explain": "Because the right main bronchus is wider and more in line with the trachea, inhaled objects usually fall into it and into the right lower lobe.",
+     "pins": [
+      {
+       "x": 0.828,
+       "y": 0.396,
+       "c": "red"
+      }
+     ],
+     "about": "Right main bronchus"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Pulmonary artery",
+     "opts": [
+      "Pulmonary artery",
+      "Pulmonary vein",
+      "Upper lobe",
+      "Trachea",
+      "Bronchial artery"
+     ],
+     "explain": "On this model blue vessels carry deoxygenated blood. In the lung that is the pulmonary artery, which follows the bronchi into each lobe.",
+     "pins": [
+      {
+       "x": 0.549,
+       "y": 0.3375,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Pulmonary vein",
+     "opts": [
+      "Pulmonary vein",
+      "Pulmonary artery",
+      "Right main bronchus",
+      "Trachea",
+      "Bronchial vein"
+     ],
+     "explain": "Red vessels here carry oxygen-rich blood back to the heart: the pulmonary veins. They run between the lung segments, not with the bronchi.",
+     "pins": [
+      {
+       "x": 0.556,
+       "y": 0.432,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Upper lobe | Lower lobe | Trachea",
+     "opts": [
+      "Upper lobe | Lower lobe | Trachea",
+      "Upper lobe | Trachea | Lower lobe",
+      "Lower lobe | Upper lobe | Trachea",
+      "Trachea | Lower lobe | Pulmonary artery",
+      "Apex of the lung | Lower lobe | Trachea"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The upper lobe is the top lobe, above the horizontal fissure.. Green: The lower lobe lies below and behind the oblique fissure. It is the largest lobe at the back.. Yellow: The trachea is held open by C-shaped rings of cartilage..",
+     "pins": [
+      {
+       "x": 0.351,
+       "y": 0.211,
+       "c": "red"
+      },
+      {
+       "x": 0.785,
+       "y": 0.85,
+       "c": "green"
+      },
+      {
+       "x": 0.775,
+       "y": 0.236,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "MP-05",
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 27,
+   "order": 33,
    "title": "Scapula",
    "view": "Seen from behind. The shoulder end is at the top left.",
    "replaces": [
@@ -8421,7 +9861,7 @@
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 28,
+   "order": 34,
    "title": "Humerus",
    "view": "Seen from behind. The shoulder end is at the top left, the elbow end at the bottom right.",
    "replaces": [
@@ -8774,7 +10214,7 @@
    "spec": "bone",
    "system": "ll",
    "set": "mset-1",
-   "order": 29,
+   "order": 35,
    "title": "Femur",
    "view": "Seen from behind. The hip end is on the right, the knee end on the left.",
    "replaces": [
@@ -9148,7 +10588,7 @@
    "spec": "bone",
    "system": "hn",
    "set": "mset-1",
-   "order": 30,
+   "order": 36,
    "title": "Skull: internal base",
    "view": "Seen from above, skull cap removed. The face end is on the right.",
    "replaces": [
@@ -9437,7 +10877,7 @@
    "spec": "bone",
    "system": "back",
    "set": "mset-1",
-   "order": 31,
+   "order": 37,
    "title": "Vertebra",
    "view": "Seen end-on. The front of the bone is at the top.",
    "replaces": [
@@ -9661,7 +11101,7 @@
    "spec": "bone",
    "system": "back",
    "set": "mset-1",
-   "order": 32,
+   "order": 38,
    "title": "Vertebra",
    "view": "Seen from the side. The front is on the right; the bone is upside down, so the spine points up.",
    "replaces": [
@@ -9906,7 +11346,7 @@
    "spec": "bone",
    "system": "abdpel",
    "set": "mset-1",
-   "order": 33,
+   "order": 39,
    "title": "Sacrum",
    "view": "Seen from the front (pelvic surface). The top of the bone is at the top.",
    "replaces": [
@@ -10087,7 +11527,7 @@
    "spec": "bone",
    "system": "hn",
    "set": "mset-1",
-   "order": 34,
+   "order": 40,
    "title": "Skull: front of the cranial floor",
    "view": "Close-up seen from above. The front of the skull is at the top right.",
    "replaces": [
@@ -10312,7 +11752,7 @@
    "spec": "bone",
    "system": "hn",
    "set": "mset-1",
-   "order": 35,
+   "order": 41,
    "title": "Newborn skull",
    "view": "Seen from the front and above. The face is at the bottom.",
    "replaces": [
@@ -10465,7 +11905,7 @@
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 36,
+   "order": 42,
    "title": "Clavicle",
    "view": "Two right clavicles. Top: seen from above; bottom: from below. The sternal end is on the left.",
    "replaces": [
@@ -10646,7 +12086,7 @@
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 37,
+   "order": 43,
    "title": "Scapula",
    "view": "The top of the bone seen from above.",
    "replaces": [
@@ -10784,7 +12224,7 @@
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 38,
+   "order": 44,
    "title": "Ulna",
    "view": "Upper ends. Left: seen from the side; middle and right: from the front.",
    "replaces": [
@@ -10965,7 +12405,7 @@
    "spec": "bone",
    "system": "ll",
    "set": "mset-1",
-   "order": 39,
+   "order": 45,
    "title": "Fibula",
    "view": "Top: seen from the front; bottom: from behind. The knee end is on the left.",
    "replaces": [
@@ -11125,7 +12565,7 @@
    "spec": "bone",
    "system": "ll",
    "set": "mset-1",
-   "order": 40,
+   "order": 46,
    "title": "Patella",
    "view": "Three patellae seen from behind. The upper border is at the top.",
    "replaces": [
@@ -11263,7 +12703,7 @@
    "spec": "bone",
    "system": "ll",
    "set": "mset-1",
-   "order": 41,
+   "order": 47,
    "title": "Tibia",
    "view": "Lower end seen from the front.",
    "replaces": [

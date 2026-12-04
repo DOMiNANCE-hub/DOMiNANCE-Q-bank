@@ -984,6 +984,11 @@ ITEMS += [
  ]),
 ]
 
+# Senior Obeng's model photos
+import importlib.util as _ilu
+_sp = _ilu.spec_from_file_location('sc_obeng', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sc-obeng.py')); _ob = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_ob)
+ITEMS += _ob.items(part, fu)
+
 # Bones from the Originals photos (MAKY.OREL, CC0): every feature pinned
 ITEMS += [
  dict(id='MP-05', key='w11', src='img/w11.jpg', system='ul', spec='bone', name='Scapula: back view',
@@ -1384,6 +1389,8 @@ META = {
  'MP-11': dict(title='Sacrum', view='Seen from the front (pelvic surface). The top of the bone is at the top.', replaces=['GO-O09']),
  'MP-07': dict(title='Femur', view='Seen from behind. The hip end is on the right, the knee end on the left.', replaces=['GO-O18']),
 }
+
+META.update(_ob.META)
 
 def multi_opts(names, pool, rnd):
     """right list first, then four wrong lists: two swaps and two replacements from the same photo."""
