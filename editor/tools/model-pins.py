@@ -31,7 +31,9 @@ SPEC = {
    'c': ('yellow', .73, .45, 'Identify the valve at the yellow pin'),
    'd': ('blue', .745, .53, 'Identify the white cords at the blue pin'),
    'e': ('purple', .742, .60, 'Identify the muscle at the purple pin'),
-   'f': ('orange', .66, .50, 'Identify the valve at the orange pin')}),
+   'f': ('orange', .66, .50, 'Identify the valve at the orange pin'),
+   'g': (None, 0, 0, 'Just below the orange-pinned valve, the top of the wall between the two ventricles is thin and fibrous instead of muscular. Name this part of the septum'),
+   'h': (None, 0, 0, "On the septal wall of the right atrium, the AV node lies in a small triangle bounded by the attachment of the septal cusp of the red-pinned valve, the opening of the coronary sinus and the tendon of Todaro. Name the triangle")}),
 }
 def save(im, key):
     out = {}

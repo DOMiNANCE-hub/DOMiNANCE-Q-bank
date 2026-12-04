@@ -5005,7 +5005,7 @@
       "Sphenoid sinus",
       "Pharyngeal tonsil"
      ],
-     "explain": "The pharyngeal opening of the auditory tube lies on the side wall of the nasopharynx, behind the inferior concha, ringed by a bump (torus tubarius).",
+     "explain": "The pharyngeal opening of the auditory tube lies on the side wall of the nasopharynx, about 1 cm behind the inferior concha.",
      "pins": [
       {
        "x": 0.62,
@@ -5027,6 +5027,28 @@
       "Sphenoid sinus"
      ],
      "explain": "The auditory (pharyngotympanic) tube links the nasopharynx with the middle ear and keeps the air pressure equal on both sides of the eardrum.",
+     "pins": [
+      {
+       "x": 0.62,
+       "y": 0.305,
+       "c": "red"
+      }
+     ],
+     "about": "Opening of the auditory tube"
+    },
+    {
+     "k": "p4b",
+     "type": "short",
+     "text": "Name the rounded ridge that curves over and behind this opening",
+     "answer": "Torus tubarius",
+     "opts": [
+      "Torus tubarius",
+      "Salpingopharyngeal fold",
+      "Torus levatorius",
+      "Pharyngeal recess",
+      "Palatopharyngeal arch"
+     ],
+     "explain": "The torus tubarius is the end of the cartilage of the auditory tube, raised under the lining like a hood over the back of the opening. The salpingopharyngeal fold runs down from it, and the pharyngeal recess (fossa of Rosenmüller) lies behind it.",
      "pins": [
       {
        "x": 0.62,
@@ -9924,6 +9946,28 @@
      "about": "Tricuspid valve"
     },
     {
+     "k": "p1b",
+     "type": "short",
+     "text": "In the right atrium, the AV node lies in a triangle bounded by the septal cusp of this valve, the opening of the coronary sinus and the tendon of Todaro. Name it",
+     "answer": "Koch's triangle",
+     "opts": [
+      "Koch's triangle",
+      "Triangle of Hesselbach",
+      "Calot's triangle",
+      "Sinus venarum",
+      "Fossa ovalis"
+     ],
+     "explain": "Koch's triangle lies on the septal wall of the right atrium. The AV node sits at its apex, so surgeons working on the tricuspid valve avoid it to prevent heart block.",
+     "pins": [
+      {
+       "x": 0.745,
+       "y": 0.258,
+       "c": "red"
+      }
+     ],
+     "about": "Tricuspid valve"
+    },
+    {
      "k": "p2",
      "type": "short",
      "text": "Identify the structure at the red pin",
@@ -9967,24 +10011,66 @@
      "about": "Papillary muscle"
     },
     {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Interventricular septum",
+     "opts": [
+      "Interventricular septum",
+      "Trabeculae carneae",
+      "Papillary muscle",
+      "Septomarginal trabecula",
+      "Interatrial septum"
+     ],
+     "explain": "The interventricular septum is the thick wall between the right and left ventricles. It bulges into the right ventricle because the pressure in the left ventricle is higher.",
+     "pins": [
+      {
+       "x": 0.574,
+       "y": 0.797,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which part of this septum, just below the aortic valve, is thin and fibrous and is the commonest site of a ventricular septal defect?",
+     "answer": "Membranous part",
+     "opts": [
+      "Membranous part",
+      "Muscular part",
+      "Septomarginal trabecula",
+      "Infundibular (outlet) part",
+      "Interatrial septum"
+     ],
+     "explain": "The membranous part is a small, thin fibrous area at the top of the septum, just under the aortic valve cusps. It is the last part to form in the embryo, so most VSDs occur here. The rest of the septum (the muscular part) is thick.",
+     "pins": [
+      {
+       "x": 0.574,
+       "y": 0.797,
+       "c": "red"
+      }
+     ],
+     "about": "Interventricular septum"
+    },
+    {
      "k": "m1",
      "type": "short",
-     "text": "Identify the structures at the red, green, yellow and blue pins",
-     "answer": "Chordae tendineae | Pulmonary valve | Trabeculae carneae | Interventricular septum",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Chordae tendineae | Pulmonary valve | Trabeculae carneae",
      "opts": [
-      "Chordae tendineae | Pulmonary valve | Trabeculae carneae | Interventricular septum",
-      "Trabeculae carneae | Pulmonary valve | Chordae tendineae | Interventricular septum",
-      "Pulmonary valve | Chordae tendineae | Trabeculae carneae | Interventricular septum",
-      "Papillary muscle | Pulmonary valve | Trabeculae carneae | Interventricular septum",
-      "Chordae tendineae | Pulmonary valve | Trabeculae carneae | Papillary muscle"
+      "Chordae tendineae | Pulmonary valve | Trabeculae carneae",
+      "Pulmonary valve | Chordae tendineae | Trabeculae carneae",
+      "Trabeculae carneae | Pulmonary valve | Chordae tendineae",
+      "Pulmonary valve | Chordae tendineae | Right atrium",
+      "Chordae tendineae | Pulmonary valve | Interventricular septum"
      ],
      "multi": [
       "red",
       "green",
-      "yellow",
-      "blue"
+      "yellow"
      ],
-     "explain": "Red: Chordae tendineae are thin cords that tie the valve cusps to the papillary muscles. They stop the cusps flipping back into the atrium.. Green: The pulmonary (semilunar) valve guards the exit from the right ventricle. It has no chordae.. Yellow: Trabeculae carneae are the irregular muscle ridges lining the inside of the ventricles.. Blue: The interventricular septum is the thick wall between the right and left ventricles. Its upper part is thin and membranous..",
+     "explain": "Red: Chordae tendineae are thin cords that tie the valve cusps to the papillary muscles. They stop the cusps flipping back into the atrium.. Green: The pulmonary (semilunar) valve guards the exit from the right ventricle. It has no chordae.. Yellow: Trabeculae carneae are the irregular muscle ridges lining the inside of the ventricles..",
      "pins": [
       {
        "x": 0.804,
@@ -10000,11 +10086,6 @@
        "x": 0.762,
        "y": 0.703,
        "c": "yellow"
-      },
-      {
-       "x": 0.574,
-       "y": 0.797,
-       "c": "blue"
       }
      ]
     },
@@ -10015,10 +10096,10 @@
      "answer": "Mitral valve | Right atrium | Left atrium",
      "opts": [
       "Mitral valve | Right atrium | Left atrium",
-      "Mitral valve | Left atrium | Right atrium",
       "Right atrium | Mitral valve | Left atrium",
-      "Mitral valve | Right atrium | Papillary muscle",
-      "Mitral valve | Papillary muscle | Left atrium"
+      "Mitral valve | Left atrium | Right atrium",
+      "Trabeculae carneae | Right atrium | Mitral valve",
+      "Left atrium | Trabeculae carneae | Mitral valve"
      ],
      "multi": [
       "red",
