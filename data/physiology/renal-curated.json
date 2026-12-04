@@ -2700,6 +2700,272 @@
       "topicId": "ren-acidbase",
       "subtopic": "Bicarbonate handling",
       "difficulty": "hard"
+    },
+    {
+      "id": "dq-phys-renal-x001",
+      "type": "single-best",
+      "stem": "In a 70 kg adult man, total body water is about:",
+      "options": [
+        {
+          "label": "A",
+          "text": "14 litres"
+        },
+        {
+          "label": "B",
+          "text": "28 litres"
+        },
+        {
+          "label": "C",
+          "text": "5 litres"
+        },
+        {
+          "label": "D",
+          "text": "42 litres"
+        },
+        {
+          "label": "E",
+          "text": "60 litres"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Total body water is about 60% of body weight: 0.6 x 70 = 42 L. About two-thirds (28 L) is intracellular and one-third (14 L) extracellular.",
+      "notes": {
+        "A": "14 litres is the extracellular fluid volume, only one-third of total body water.",
+        "B": "28 litres is the intracellular fluid volume, two-thirds of total body water.",
+        "C": "5 litres is about the total blood volume, not total body water.",
+        "E": "60 litres would be about 86% of body weight, far more than total body water."
+      },
+      "topicId": "ren-fluid",
+      "subtopic": "Body fluid compartments",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-renal-x002",
+      "type": "single-best",
+      "stem": "Which substance is used to measure the extracellular fluid volume?",
+      "options": [
+        {
+          "label": "A",
+          "text": "deuterium oxide"
+        },
+        {
+          "label": "B",
+          "text": "Evans blue dye"
+        },
+        {
+          "label": "C",
+          "text": "radio-iodinated albumin"
+        },
+        {
+          "label": "D",
+          "text": "inulin"
+        },
+        {
+          "label": "E",
+          "text": "tritiated water"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Inulin (or mannitol, sodium) crosses capillaries but not cell membranes, so it spreads through the whole extracellular fluid and measures its volume.",
+      "notes": {
+        "A": "Deuterium oxide spreads through all body water and measures total body water.",
+        "B": "Evans blue binds plasma albumin and measures plasma volume.",
+        "C": "Radio-iodinated albumin stays in the plasma and measures plasma volume.",
+        "E": "Tritiated water spreads through all body water and measures total body water."
+      },
+      "topicId": "ren-fluid",
+      "subtopic": "Body fluid compartments",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-renal-x003",
+      "type": "single-best",
+      "stem": "Interstitial fluid volume cannot be measured directly. It is calculated as:",
+      "options": [
+        {
+          "label": "A",
+          "text": "total body water minus extracellular volume"
+        },
+        {
+          "label": "B",
+          "text": "plasma volume divided by the haematocrit"
+        },
+        {
+          "label": "C",
+          "text": "intracellular volume minus plasma volume"
+        },
+        {
+          "label": "D",
+          "text": "total body water minus plasma volume"
+        },
+        {
+          "label": "E",
+          "text": "extracellular volume minus plasma volume"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Interstitial fluid is the part of the extracellular fluid outside the blood vessels, so it equals extracellular volume minus plasma volume (about 14 - 3 = 11 L).",
+      "notes": {
+        "A": "Total body water minus extracellular volume gives the intracellular volume.",
+        "B": "Plasma volume divided by (1 - haematocrit) gives blood volume, not interstitial volume.",
+        "C": "Intracellular minus plasma volume has no physiological meaning.",
+        "D": "Total body water minus plasma volume includes intracellular fluid, so it is far too large."
+      },
+      "topicId": "ren-fluid",
+      "subtopic": "Body fluid compartments",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-renal-x004",
+      "type": "single-best",
+      "stem": "A man drinks 2 litres of pure water quickly. Once it is absorbed, what happens to his fluid compartments?",
+      "options": [
+        {
+          "label": "A",
+          "text": "only the ECF increases, with osmolality unchanged"
+        },
+        {
+          "label": "B",
+          "text": "both ICF and ECF expand and become dilute"
+        },
+        {
+          "label": "C",
+          "text": "ECF increases and ICF falls"
+        },
+        {
+          "label": "D",
+          "text": "ICF falls with a higher osmolality"
+        },
+        {
+          "label": "E",
+          "text": "neither compartment changes in volume"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Pure water lowers ECF osmolality, so water moves into cells until osmolality is equal. Both compartments expand (about two-thirds into the cells) and both become more dilute.",
+      "notes": {
+        "A": "An isotonic saline infusion, not pure water, would expand only the ECF without changing osmolality.",
+        "C": "Water moves into, not out of, the cells, because the ECF becomes hypotonic.",
+        "D": "Adding water lowers osmolality; the cells swell rather than shrink.",
+        "E": "Water spreads into both compartments, so both volumes change."
+      },
+      "topicId": "ren-fluid",
+      "subtopic": "Osmotic shifts",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-renal-x005",
+      "type": "single-best",
+      "stem": "Infusion of isotonic (0.9%) saline mainly expands the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "intracellular fluid only"
+        },
+        {
+          "label": "B",
+          "text": "intracellular and extracellular fluid equally"
+        },
+        {
+          "label": "C",
+          "text": "extracellular fluid only"
+        },
+        {
+          "label": "D",
+          "text": "plasma volume alone without interstitial fluid"
+        },
+        {
+          "label": "E",
+          "text": "intracellular fluid, shrinking the ECF"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Isotonic saline has the same osmolality as body fluids and its sodium stays outside cells, so it stays in the ECF (plasma and interstitial fluid) without moving water into or out of cells.",
+      "notes": {
+        "A": "Sodium is kept out of cells by the Na+/K+ pump, so the saline does not enter the ICF.",
+        "B": "With no change in osmolality, water does not move into the cells, so the ICF stays the same.",
+        "D": "Saline crosses capillary walls, so it spreads into interstitial fluid as well as plasma.",
+        "E": "The ECF expands; it does not shrink, and the ICF does not change."
+      },
+      "topicId": "ren-fluid",
+      "subtopic": "Osmotic shifts",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-renal-x006",
+      "type": "single-best",
+      "stem": "The main cation of the intracellular fluid is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "sodium"
+        },
+        {
+          "label": "B",
+          "text": "potassium"
+        },
+        {
+          "label": "C",
+          "text": "calcium"
+        },
+        {
+          "label": "D",
+          "text": "chloride"
+        },
+        {
+          "label": "E",
+          "text": "bicarbonate"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Potassium (about 140 mmol/L inside cells) is the main intracellular cation, kept high by the Na+/K+-ATPase. Sodium is the main extracellular cation.",
+      "notes": {
+        "A": "Sodium is the main extracellular cation, about 140 mmol/L in plasma.",
+        "C": "Intracellular free calcium is kept extremely low, about 0.0001 mmol/L.",
+        "D": "Chloride is an anion, not a cation, and is found mainly outside cells.",
+        "E": "Bicarbonate is an anion and is higher in the extracellular fluid."
+      },
+      "topicId": "ren-fluid",
+      "subtopic": "Sodium and potassium",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-renal-x007",
+      "type": "single-best",
+      "stem": "Which hormone mainly shifts potassium from the ECF into cells?",
+      "options": [
+        {
+          "label": "A",
+          "text": "aldosterone"
+        },
+        {
+          "label": "B",
+          "text": "parathyroid hormone"
+        },
+        {
+          "label": "C",
+          "text": "antidiuretic hormone"
+        },
+        {
+          "label": "D",
+          "text": "atrial natriuretic peptide"
+        },
+        {
+          "label": "E",
+          "text": "insulin"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Insulin stimulates the Na+/K+-ATPase in muscle and liver, moving potassium into cells. This is why insulin with glucose is used to treat dangerous hyperkalaemia.",
+      "notes": {
+        "A": "Aldosterone lowers potassium by increasing its excretion by the kidney, not by shifting it into cells.",
+        "B": "Parathyroid hormone regulates calcium and phosphate, not potassium distribution.",
+        "C": "ADH controls water reabsorption in the collecting duct.",
+        "D": "ANP promotes sodium and water loss; it does not shift potassium into cells."
+      },
+      "topicId": "ren-fluid",
+      "subtopic": "Sodium and potassium",
+      "difficulty": "medium"
     }
   ]
 }

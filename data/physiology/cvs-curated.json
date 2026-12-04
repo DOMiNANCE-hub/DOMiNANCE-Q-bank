@@ -5056,6 +5056,1412 @@
       "topicId": "fetal",
       "subtopic": "Fetal circulation",
       "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x001",
+      "type": "single-best",
+      "stem": "In the normal adult at rest, the largest share of the total blood volume is found in the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "systemic arteries"
+        },
+        {
+          "label": "B",
+          "text": "capillaries"
+        },
+        {
+          "label": "C",
+          "text": "pulmonary circulation"
+        },
+        {
+          "label": "D",
+          "text": "heart chambers"
+        },
+        {
+          "label": "E",
+          "text": "systemic veins and venules"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "About 64% of the blood volume is in the systemic veins, which act as a blood reservoir because they are thin-walled and very compliant. Arteries hold about 13%, capillaries about 7%, the pulmonary circulation about 9% and the heart about 7%.",
+      "notes": {
+        "A": "Systemic arteries hold only about 13% of the blood because their walls are stiffer and less distensible than veins.",
+        "B": "Capillaries contain only about 7% of the blood volume, even though their total cross-sectional area is the largest.",
+        "C": "The pulmonary circulation holds about 9% of the blood, far less than the systemic veins.",
+        "D": "The four chambers of the heart together hold about 7% of the blood volume."
+      },
+      "topicId": "cv-introduction",
+      "subtopic": "Overview",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x002",
+      "type": "single-best",
+      "stem": "The velocity of blood flow is lowest in the capillaries because they have the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "largest total cross-sectional area"
+        },
+        {
+          "label": "B",
+          "text": "highest resistance of any vessel"
+        },
+        {
+          "label": "C",
+          "text": "thickest smooth muscle walls"
+        },
+        {
+          "label": "D",
+          "text": "lowest blood pressure in the system"
+        },
+        {
+          "label": "E",
+          "text": "greatest number of valves"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Velocity equals flow divided by total cross-sectional area. Since the same flow passes through all segments, the capillary bed, with by far the largest total area, has the slowest velocity, allowing time for exchange.",
+      "notes": {
+        "B": "The arterioles, not the capillaries, provide the greatest resistance in the systemic circulation.",
+        "C": "Capillaries have no smooth muscle; their wall is a single layer of endothelium.",
+        "D": "The lowest pressure is in the large veins and right atrium, and pressure does not set velocity directly.",
+        "E": "Capillaries have no valves; valves are found in veins of the limbs and in lymphatics."
+      },
+      "topicId": "cv-introduction",
+      "subtopic": "Overview",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x003",
+      "type": "single-best",
+      "stem": "Which vessels are called resistance vessels because they control blood flow into each tissue?",
+      "options": [
+        {
+          "label": "A",
+          "text": "elastic arteries"
+        },
+        {
+          "label": "B",
+          "text": "capillaries"
+        },
+        {
+          "label": "C",
+          "text": "arterioles"
+        },
+        {
+          "label": "D",
+          "text": "venules"
+        },
+        {
+          "label": "E",
+          "text": "large veins"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Arterioles have a thick smooth muscle wall relative to their lumen and are the main site of resistance. Constricting or dilating them sets how much blood enters each capillary bed.",
+      "notes": {
+        "A": "Elastic arteries such as the aorta act as a pressure reservoir; their resistance is low.",
+        "B": "Capillaries are exchange vessels and have no smooth muscle to change their diameter.",
+        "D": "Venules collect blood from capillaries and add little to total resistance.",
+        "E": "Large veins are capacitance vessels that store blood; their resistance is low."
+      },
+      "topicId": "cv-introduction",
+      "subtopic": "Overview",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x004",
+      "type": "single-best",
+      "stem": "A man consumes 250 mL of oxygen per minute. His arterial oxygen content is 200 mL/L and his mixed venous content is 150 mL/L. His cardiac output is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "4 L/min"
+        },
+        {
+          "label": "B",
+          "text": "2.5 L/min"
+        },
+        {
+          "label": "C",
+          "text": "6 L/min"
+        },
+        {
+          "label": "D",
+          "text": "7.5 L/min"
+        },
+        {
+          "label": "E",
+          "text": "5 L/min"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "By the Fick principle, cardiac output = oxygen consumption / (arterial - venous O2 content) = 250 / (200 - 150) = 250 / 50 = 5 L/min.",
+      "notes": {
+        "A": "4 L/min would need an oxygen consumption of 200 mL/min with this arteriovenous difference.",
+        "B": "2.5 L/min would follow if the arteriovenous difference were 100 mL/L, double the value given.",
+        "C": "6 L/min would need an oxygen consumption of 300 mL/min with the same difference.",
+        "D": "7.5 L/min would need the arteriovenous difference to be only about 33 mL/L."
+      },
+      "topicId": "co-measurement",
+      "subtopic": "Fick principle",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x005",
+      "type": "single-best",
+      "stem": "To measure cardiac output by the Fick principle, mixed venous blood is sampled from the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "femoral vein"
+        },
+        {
+          "label": "B",
+          "text": "pulmonary artery"
+        },
+        {
+          "label": "C",
+          "text": "internal jugular vein"
+        },
+        {
+          "label": "D",
+          "text": "right atrium only"
+        },
+        {
+          "label": "E",
+          "text": "left ventricle"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Mixed venous blood is best sampled from the pulmonary artery (via a catheter), because blood from all parts of the body has mixed fully by the time it leaves the right ventricle.",
+      "notes": {
+        "A": "Femoral venous blood reflects only the lower limb, whose oxygen use differs from the whole body.",
+        "C": "Internal jugular blood reflects mainly the brain and is not fully mixed venous blood.",
+        "D": "Blood in the right atrium may not be fully mixed, as streams from the venae cavae and coronary sinus layer there.",
+        "E": "The left ventricle contains oxygenated arterial blood, not mixed venous blood."
+      },
+      "topicId": "co-measurement",
+      "subtopic": "Fick principle",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x006",
+      "type": "single-best",
+      "stem": "In the indicator (dye or thermal) dilution method, cardiac output is calculated from:",
+      "options": [
+        {
+          "label": "A",
+          "text": "the indicator dose divided by the area under its curve"
+        },
+        {
+          "label": "B",
+          "text": "the oxygen consumed divided by the arteriovenous difference"
+        },
+        {
+          "label": "C",
+          "text": "the stroke volume multiplied by the ejection fraction"
+        },
+        {
+          "label": "D",
+          "text": "the mean arterial pressure divided by heart rate"
+        },
+        {
+          "label": "E",
+          "text": "the peak indicator concentration multiplied by time"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "A known amount of indicator (dye or cold saline) is injected; cardiac output = amount injected / area under the concentration-time curve (after correcting for recirculation).",
+      "notes": {
+        "B": "Oxygen consumption over the arteriovenous difference is the Fick method, not indicator dilution.",
+        "C": "Stroke volume times ejection fraction has no meaning as cardiac output; output is stroke volume times heart rate.",
+        "D": "Mean arterial pressure divided by heart rate is not a measure of cardiac output.",
+        "E": "Using only the peak concentration ignores the shape of the curve, so it does not give the output."
+      },
+      "topicId": "co-measurement",
+      "subtopic": "Indicator dilution",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x007",
+      "type": "single-best",
+      "stem": "Venous return to the heart is increased by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "contraction of the leg muscles during walking"
+        },
+        {
+          "label": "B",
+          "text": "standing still for a long time"
+        },
+        {
+          "label": "C",
+          "text": "a rise in right atrial pressure"
+        },
+        {
+          "label": "D",
+          "text": "relaxation of the veins (venodilation)"
+        },
+        {
+          "label": "E",
+          "text": "positive pressure breathing with a ventilator"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "When leg muscles contract, they squeeze the deep veins; the valves let blood move only towards the heart. This skeletal muscle pump raises venous return and lowers venous pressure in the legs.",
+      "notes": {
+        "B": "Standing still lets blood pool in the leg veins and reduces venous return.",
+        "C": "A higher right atrial pressure reduces the pressure gradient driving blood back to the heart.",
+        "D": "Venodilation increases venous capacity, so more blood is held in the veins and less returns.",
+        "E": "Positive pressure ventilation raises intrathoracic pressure, which reduces venous return."
+      },
+      "topicId": "venous-return",
+      "subtopic": "Venous return",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x008",
+      "type": "single-best",
+      "stem": "During inspiration, venous return to the right heart increases because:",
+      "options": [
+        {
+          "label": "A",
+          "text": "intrathoracic pressure falls and abdominal pressure rises"
+        },
+        {
+          "label": "B",
+          "text": "intrathoracic pressure rises above atmospheric"
+        },
+        {
+          "label": "C",
+          "text": "the tricuspid valve closes more firmly"
+        },
+        {
+          "label": "D",
+          "text": "heart rate falls sharply on inspiration"
+        },
+        {
+          "label": "E",
+          "text": "abdominal veins dilate and store more blood during inspiration"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "As the diaphragm descends, pressure in the chest falls (more negative) and pressure in the abdomen rises. Blood is pushed from abdominal veins into thoracic veins: the respiratory pump.",
+      "notes": {
+        "B": "Intrathoracic pressure becomes more negative, not positive, during normal inspiration.",
+        "C": "The tricuspid valve is open during filling; it does not explain the increased return.",
+        "D": "Heart rate actually rises slightly on inspiration (sinus arrhythmia).",
+        "E": "Abdominal pressure rises on inspiration, squeezing blood out of abdominal veins rather than storing it."
+      },
+      "topicId": "venous-return",
+      "subtopic": "Venous return",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x009",
+      "type": "single-best",
+      "stem": "The mean systemic filling pressure is about 7 mmHg. It is increased by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "a large haemorrhage"
+        },
+        {
+          "label": "B",
+          "text": "venodilation by nitrates"
+        },
+        {
+          "label": "C",
+          "text": "an increase in blood volume"
+        },
+        {
+          "label": "D",
+          "text": "spinal anaesthesia"
+        },
+        {
+          "label": "E",
+          "text": "loss of sympathetic tone"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Mean systemic filling pressure is the pressure in the circulation if the heart stopped and pressures equalised. It rises with more blood volume or with venoconstriction, and drives venous return.",
+      "notes": {
+        "A": "Haemorrhage lowers blood volume and therefore lowers mean systemic filling pressure.",
+        "B": "Venodilation increases the capacity of the veins, lowering the filling pressure.",
+        "D": "Spinal anaesthesia blocks sympathetic tone, dilating veins and lowering filling pressure.",
+        "E": "Loss of sympathetic tone relaxes the veins and lowers the filling pressure."
+      },
+      "topicId": "venous-return",
+      "subtopic": "Mean systemic filling pressure",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x010",
+      "type": "single-best",
+      "stem": "Which change would cause oedema by lowering plasma colloid osmotic pressure?",
+      "options": [
+        {
+          "label": "A",
+          "text": "right-sided heart failure"
+        },
+        {
+          "label": "B",
+          "text": "blockage of lymphatics by filariasis"
+        },
+        {
+          "label": "C",
+          "text": "histamine release in an allergic reaction"
+        },
+        {
+          "label": "D",
+          "text": "deep vein thrombosis in the leg"
+        },
+        {
+          "label": "E",
+          "text": "liver cirrhosis with low albumin"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Albumin is made by the liver and provides most of the plasma colloid osmotic pressure. Low albumin (cirrhosis, nephrotic syndrome, malnutrition) lets fluid leave the capillaries, causing oedema.",
+      "notes": {
+        "A": "Right heart failure causes oedema by raising venous and capillary hydrostatic pressure.",
+        "B": "Lymphatic blockage causes oedema by stopping removal of filtered fluid and protein.",
+        "C": "Histamine causes oedema by increasing capillary permeability.",
+        "D": "A deep vein thrombosis raises capillary hydrostatic pressure in the leg, not plasma oncotic pressure."
+      },
+      "topicId": "edema",
+      "subtopic": "Oedema",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x011",
+      "type": "single-best",
+      "stem": "Why is oedema normally prevented even when capillary pressure rises a little?",
+      "options": [
+        {
+          "label": "A",
+          "text": "capillary walls become impermeable to water and salts"
+        },
+        {
+          "label": "B",
+          "text": "plasma proteins leak more into the tissue"
+        },
+        {
+          "label": "C",
+          "text": "lymph flow rises and tissue protein is washed out"
+        },
+        {
+          "label": "D",
+          "text": "arterioles dilate to raise capillary pressure"
+        },
+        {
+          "label": "E",
+          "text": "interstitial pressure becomes very negative"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Safety factors against oedema include low tissue compliance at negative pressures, a large rise in lymph flow, and washout of interstitial protein, which lowers interstitial oncotic pressure.",
+      "notes": {
+        "A": "Capillary walls stay permeable to water; they do not seal off.",
+        "B": "More protein leaking into the tissue would worsen oedema, not prevent it.",
+        "D": "Arteriolar dilation would raise capillary pressure further and promote oedema.",
+        "E": "Interstitial pressure rises (becomes less negative) as fluid accumulates, which opposes further filtration."
+      },
+      "topicId": "edema",
+      "subtopic": "Oedema",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x012",
+      "type": "single-best",
+      "stem": "Pitting oedema in the ankles of a patient with right heart failure is mainly due to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "reduced capillary hydrostatic pressure"
+        },
+        {
+          "label": "B",
+          "text": "raised capillary hydrostatic pressure"
+        },
+        {
+          "label": "C",
+          "text": "raised plasma colloid osmotic pressure"
+        },
+        {
+          "label": "D",
+          "text": "reduced capillary permeability"
+        },
+        {
+          "label": "E",
+          "text": "increased lymphatic drainage"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Right heart failure raises venous pressure, which is transmitted back to the capillaries. Higher capillary hydrostatic pressure pushes more fluid out than the lymphatics can remove.",
+      "notes": {
+        "A": "Reduced capillary pressure would favour reabsorption and prevent oedema.",
+        "C": "Raised plasma oncotic pressure would draw fluid into the capillaries, not out.",
+        "D": "Reduced permeability would lower filtration and protect against oedema.",
+        "E": "Increased lymph drainage removes fluid and protects against oedema."
+      },
+      "topicId": "edema",
+      "subtopic": "Oedema",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x013",
+      "type": "single-best",
+      "stem": "Which feature allows lymphatic capillaries to take up proteins and fluid from the interstitium?",
+      "options": [
+        {
+          "label": "A",
+          "text": "a thick basement membrane with pores"
+        },
+        {
+          "label": "B",
+          "text": "fenestrations like glomerular capillaries"
+        },
+        {
+          "label": "C",
+          "text": "active pumping of protein by endothelium"
+        },
+        {
+          "label": "D",
+          "text": "tight junctions between endothelial cells"
+        },
+        {
+          "label": "E",
+          "text": "overlapping endothelial flap valves"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Lymphatic capillary endothelial cells overlap loosely and are tethered by anchoring filaments. The overlapping edges open inwards like flap valves, letting fluid and proteins in but not out.",
+      "notes": {
+        "A": "Lymphatic capillaries have an incomplete or absent basement membrane, not a thick one with pores.",
+        "B": "Lymphatics do not rely on fenestrations; the gaps are between overlapping cells.",
+        "C": "Protein enters by bulk flow through the flap valves, not by active pumping.",
+        "D": "Tight junctions would block entry; the lymphatic endothelium is deliberately leaky."
+      },
+      "topicId": "lymphatics",
+      "subtopic": "Lymphatics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x014",
+      "type": "single-best",
+      "stem": "Total lymph flow in a resting adult is about:",
+      "options": [
+        {
+          "label": "A",
+          "text": "20 litres per day"
+        },
+        {
+          "label": "B",
+          "text": "2-3 litres per day"
+        },
+        {
+          "label": "C",
+          "text": "100 mL per day"
+        },
+        {
+          "label": "D",
+          "text": "180 litres per day"
+        },
+        {
+          "label": "E",
+          "text": "10 litres per hour"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "About 20 L of fluid filters from capillaries each day; most is reabsorbed and about 2-3 L returns to the blood as lymph, about 100-120 mL per hour.",
+      "notes": {
+        "A": "About 20 L/day is the total filtered at the arterial ends of capillaries, not the lymph flow.",
+        "C": "100 mL per day is far too low; it is closer to the flow per hour.",
+        "D": "180 L/day is the glomerular filtration rate in the kidneys.",
+        "E": "10 L per hour would be about a hundred times the real lymph flow."
+      },
+      "topicId": "lymphatics",
+      "subtopic": "Lymphatics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x015",
+      "type": "single-best",
+      "stem": "Which force mainly moves lymph along the larger lymphatic vessels?",
+      "options": [
+        {
+          "label": "A",
+          "text": "the pumping of the left ventricle"
+        },
+        {
+          "label": "B",
+          "text": "gravity pulling lymph down towards the feet"
+        },
+        {
+          "label": "C",
+          "text": "high pressure in the thoracic duct"
+        },
+        {
+          "label": "D",
+          "text": "osmotic attraction of the venous blood"
+        },
+        {
+          "label": "E",
+          "text": "contraction of smooth muscle in their walls"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Larger lymphatics have valves and smooth muscle in their walls; each segment (lymphangion) contracts when stretched, pumping lymph onwards. Muscle movement and breathing also help.",
+      "notes": {
+        "A": "The left ventricle drives blood flow; its pressure does not reach the lymphatic vessels.",
+        "B": "Most lymph flows upwards towards the neck, against gravity.",
+        "C": "Pressure in the thoracic duct is low; it does not push lymph along the system.",
+        "D": "Lymph enters the veins by flow, not by osmotic attraction."
+      },
+      "topicId": "lymphatics",
+      "subtopic": "Lymphatics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x016",
+      "type": "single-best",
+      "stem": "Arteriovenous anastomoses in the skin of the fingers, toes and ears mainly help to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "supply oxygen to the epidermis"
+        },
+        {
+          "label": "B",
+          "text": "filter bacteria from the blood"
+        },
+        {
+          "label": "C",
+          "text": "increase blood pressure in exercise"
+        },
+        {
+          "label": "D",
+          "text": "regulate heat loss from the body"
+        },
+        {
+          "label": "E",
+          "text": "store blood for haemorrhage"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Arteriovenous anastomoses are thick-walled shunts under sympathetic control. When they open, warm blood flows fast through the venous plexus near the skin, increasing heat loss; when closed, heat is conserved.",
+      "notes": {
+        "A": "Oxygen for the skin cells is supplied by the ordinary capillaries, not by the shunts.",
+        "B": "The skin's vessels do not filter bacteria; that is a role of lymph nodes and the spleen.",
+        "C": "Opening skin shunts lowers, not raises, peripheral resistance and pressure.",
+        "E": "Although skin veins can store some blood, the main role of the anastomoses is temperature control."
+      },
+      "topicId": "skin",
+      "subtopic": "Skin circulation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x017",
+      "type": "single-best",
+      "stem": "The white line produced when a blunt object is drawn lightly across the skin is due to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "release of histamine from mast cells in the dermis"
+        },
+        {
+          "label": "B",
+          "text": "dilation of arterioles by an axon reflex"
+        },
+        {
+          "label": "C",
+          "text": "leakage of plasma into the dermis"
+        },
+        {
+          "label": "D",
+          "text": "sympathetic vasodilation"
+        },
+        {
+          "label": "E",
+          "text": "local constriction of capillaries and venules"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Light stroking causes the precapillary sphincters and venules to contract, emptying them: the white reaction. A firmer stroke gives Lewis's triple response (red line, flare, wheal).",
+      "notes": {
+        "A": "Histamine release from a firmer stroke causes the red line and wheal of the triple response.",
+        "B": "The axon reflex dilates arterioles to give the spreading red flare, not a white line.",
+        "C": "Plasma leakage causes the wheal, the raised part of the triple response.",
+        "D": "Sympathetic nerves mainly constrict skin vessels; vasodilation would cause redness."
+      },
+      "topicId": "skin",
+      "subtopic": "Skin circulation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x018",
+      "type": "single-best",
+      "stem": "In a cold environment, skin blood flow falls mainly because of:",
+      "options": [
+        {
+          "label": "A",
+          "text": "release of nitric oxide"
+        },
+        {
+          "label": "B",
+          "text": "parasympathetic vasodilation"
+        },
+        {
+          "label": "C",
+          "text": "sympathetic vasoconstriction"
+        },
+        {
+          "label": "D",
+          "text": "a rise in cardiac output"
+        },
+        {
+          "label": "E",
+          "text": "accumulation of local metabolites"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Cold activates the sympathetic system, which constricts skin arterioles and closes the arteriovenous anastomoses, reducing heat loss through the skin.",
+      "notes": {
+        "A": "Nitric oxide dilates vessels; it would raise, not lower, skin blood flow.",
+        "B": "Skin vessels have little parasympathetic supply, and dilation would increase heat loss.",
+        "D": "Changes in cardiac output do not explain the selective fall in skin blood flow.",
+        "E": "Local metabolites dilate vessels and mainly control flow in muscle and heart."
+      },
+      "topicId": "skin",
+      "subtopic": "Skin circulation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x019",
+      "type": "single-best",
+      "stem": "In the fetus, most oxygenated blood from the inferior vena cava crosses directly to the left atrium through the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "ductus arteriosus"
+        },
+        {
+          "label": "B",
+          "text": "ductus venosus"
+        },
+        {
+          "label": "C",
+          "text": "pulmonary veins"
+        },
+        {
+          "label": "D",
+          "text": "foramen ovale"
+        },
+        {
+          "label": "E",
+          "text": "umbilical arteries"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "Blood from the placenta reaches the IVC via the ductus venosus. In the right atrium the valve of the IVC directs this oxygen-rich blood through the foramen ovale to the left atrium, and on to the brain and heart.",
+      "notes": {
+        "A": "The ductus arteriosus joins the pulmonary trunk to the aorta, bypassing the lungs, not the atria.",
+        "B": "The ductus venosus carries placental blood past the liver into the IVC.",
+        "C": "The pulmonary veins carry little blood in the fetus because the lungs are not ventilated.",
+        "E": "The umbilical arteries carry deoxygenated blood from the fetus to the placenta."
+      },
+      "topicId": "fetal",
+      "subtopic": "Fetal circulation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x020",
+      "type": "single-best",
+      "stem": "At birth, the ductus arteriosus closes mainly because:",
+      "options": [
+        {
+          "label": "A",
+          "text": "left atrial pressure falls below right atrial pressure"
+        },
+        {
+          "label": "B",
+          "text": "the umbilical cord is clamped and tied"
+        },
+        {
+          "label": "C",
+          "text": "a rise in arterial PO2 and a fall in prostaglandin E2"
+        },
+        {
+          "label": "D",
+          "text": "pulmonary vascular resistance rises sharply"
+        },
+        {
+          "label": "E",
+          "text": "the foramen ovale opens wider"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "After the first breaths, arterial PO2 rises and placental prostaglandin E2 falls; both make the smooth muscle of the ductus contract. Within days it closes and later becomes the ligamentum arteriosum.",
+      "notes": {
+        "A": "Left atrial pressure rises above right after birth; this closes the foramen ovale, not the ductus.",
+        "B": "Clamping the cord stops placental flow but does not itself constrict the ductus.",
+        "D": "Pulmonary vascular resistance falls, not rises, when the lungs expand.",
+        "E": "The foramen ovale closes, not widens, after birth."
+      },
+      "topicId": "fetal",
+      "subtopic": "Fetal circulation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x021",
+      "type": "single-best",
+      "stem": "Fetal blood can carry enough oxygen despite a low PO2 mainly because:",
+      "options": [
+        {
+          "label": "A",
+          "text": "fetal blood has a much lower haemoglobin concentration"
+        },
+        {
+          "label": "B",
+          "text": "the fetal heart pumps very slowly"
+        },
+        {
+          "label": "C",
+          "text": "fetal haemoglobin binds 2,3-BPG more strongly"
+        },
+        {
+          "label": "D",
+          "text": "the placenta adds oxygen by active transport"
+        },
+        {
+          "label": "E",
+          "text": "fetal haemoglobin has a higher affinity for oxygen"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "Fetal haemoglobin (HbF) binds 2,3-BPG weakly, so its oxygen dissociation curve lies to the left: it takes up oxygen at lower PO2. The fetus also has a high haemoglobin concentration and high cardiac output.",
+      "notes": {
+        "A": "The fetus has a higher, not lower, haemoglobin concentration than the adult.",
+        "B": "The fetal heart rate is fast (about 140 beats/min), giving a high cardiac output.",
+        "C": "HbF binds 2,3-BPG less strongly, which is why its oxygen affinity is higher.",
+        "D": "Oxygen crosses the placenta by diffusion, not active transport."
+      },
+      "topicId": "fetal",
+      "subtopic": "Fetal circulation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x022",
+      "type": "single-best",
+      "stem": "In chronic heart failure, the kidneys retain salt and water mainly because of:",
+      "options": [
+        {
+          "label": "A",
+          "text": "activation of the renin-angiotensin system"
+        },
+        {
+          "label": "B",
+          "text": "increased atrial natriuretic peptide action"
+        },
+        {
+          "label": "C",
+          "text": "a rise in glomerular filtration rate"
+        },
+        {
+          "label": "D",
+          "text": "suppression of sympathetic activity"
+        },
+        {
+          "label": "E",
+          "text": "loss of antidiuretic hormone secretion"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Reduced cardiac output lowers renal perfusion, so renin is released. Angiotensin II and aldosterone increase sodium and water retention, which raises blood volume and worsens oedema.",
+      "notes": {
+        "B": "ANP promotes sodium loss; its effect is outweighed in heart failure, so it does not explain retention.",
+        "C": "GFR usually falls, not rises, when renal perfusion is reduced.",
+        "D": "Sympathetic activity is increased in heart failure and adds to sodium retention.",
+        "E": "ADH secretion is increased, not lost, in heart failure, adding to water retention."
+      },
+      "topicId": "heart-failure",
+      "subtopic": "Heart failure",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x023",
+      "type": "single-best",
+      "stem": "Breathlessness when lying flat that is relieved by sitting up (orthopnoea) in left heart failure is due to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "reduced blood flow to the respiratory centre"
+        },
+        {
+          "label": "B",
+          "text": "a rise in pulmonary capillary pressure"
+        },
+        {
+          "label": "C",
+          "text": "a fall in pulmonary capillary pressure"
+        },
+        {
+          "label": "D",
+          "text": "compression of the trachea by the heart"
+        },
+        {
+          "label": "E",
+          "text": "accumulation of fluid in the legs"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Lying flat moves blood from the legs and abdomen to the chest. The failing left ventricle cannot handle the extra return, so pulmonary venous and capillary pressure rise, causing pulmonary congestion.",
+      "notes": {
+        "A": "The respiratory centre is not starved of blood when lying flat.",
+        "C": "Pulmonary capillary pressure rises, not falls, on lying flat in left heart failure.",
+        "D": "The heart does not compress the trachea when the patient lies down.",
+        "E": "Fluid in the legs moves back into the circulation on lying flat; it does not cause breathlessness itself."
+      },
+      "topicId": "heart-failure",
+      "subtopic": "Heart failure",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x024",
+      "type": "single-best",
+      "stem": "In a standing adult, the venous pressure in the feet is about:",
+      "options": [
+        {
+          "label": "A",
+          "text": "0 mmHg"
+        },
+        {
+          "label": "B",
+          "text": "10 mmHg"
+        },
+        {
+          "label": "C",
+          "text": "40 mmHg"
+        },
+        {
+          "label": "D",
+          "text": "90 mmHg"
+        },
+        {
+          "label": "E",
+          "text": "180 mmHg"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "On standing still, the weight of the column of blood from the heart to the feet adds about 90 mmHg to the venous pressure in the feet. Walking lowers it to about 20-30 mmHg by the muscle pump.",
+      "notes": {
+        "A": "0 mmHg is close to the right atrial pressure, not the pressure in the feet when standing.",
+        "B": "10 mmHg is closer to the venous pressure in the feet when lying down.",
+        "C": "40 mmHg is too low for a still, standing adult; it is closer to the value during walking.",
+        "E": "180 mmHg would be the arterial pressure in the feet plus gravity, not the venous pressure."
+      },
+      "topicId": "gravity",
+      "subtopic": "Effects of gravity",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x025",
+      "type": "single-best",
+      "stem": "Why do veins of the neck collapse when a person stands upright?",
+      "options": [
+        {
+          "label": "A",
+          "text": "their valves close tightly in this position"
+        },
+        {
+          "label": "B",
+          "text": "pressure inside falls below atmospheric pressure"
+        },
+        {
+          "label": "C",
+          "text": "the sympathetic system constricts them"
+        },
+        {
+          "label": "D",
+          "text": "blood flows backwards from the heart"
+        },
+        {
+          "label": "E",
+          "text": "the jugular venous pressure rises sharply on standing"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Above the heart, gravity lowers venous pressure; in the neck it would be below atmospheric, so the veins collapse and blood flows through them as through a flattened tube. Inside the rigid skull, the sinuses stay open.",
+      "notes": {
+        "A": "Neck veins have few valves, and valves do not explain the collapse.",
+        "C": "Collapse is due to low pressure, not sympathetic constriction.",
+        "D": "Blood does not flow backwards from the heart into the neck veins.",
+        "E": "Jugular venous pressure falls, not rises, on standing."
+      },
+      "topicId": "gravity",
+      "subtopic": "Effects of gravity",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x026",
+      "type": "single-best",
+      "stem": "In the jugular venous pulse, the 'a' wave is caused by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "right atrial contraction"
+        },
+        {
+          "label": "B",
+          "text": "closure of the tricuspid valve"
+        },
+        {
+          "label": "C",
+          "text": "right ventricular ejection"
+        },
+        {
+          "label": "D",
+          "text": "rapid ventricular filling"
+        },
+        {
+          "label": "E",
+          "text": "atrial filling against a closed valve"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "The 'a' wave is the rise in venous pressure from right atrial contraction at the end of diastole. It is absent in atrial fibrillation and large ('cannon' waves) when the atrium contracts against a closed tricuspid valve.",
+      "notes": {
+        "B": "Bulging of the tricuspid valve at the start of systole produces the 'c' wave.",
+        "C": "Ventricular ejection pulls the atrial floor down, producing the 'x' descent.",
+        "D": "Rapid ventricular filling after the tricuspid valve opens produces the 'y' descent.",
+        "E": "Filling of the atrium against a closed tricuspid valve produces the 'v' wave."
+      },
+      "topicId": "pulses",
+      "subtopic": "Jugular venous pulse",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x027",
+      "type": "single-best",
+      "stem": "A slow-rising, low-volume (plateau) arterial pulse is typical of:",
+      "options": [
+        {
+          "label": "A",
+          "text": "aortic regurgitation"
+        },
+        {
+          "label": "B",
+          "text": "fever"
+        },
+        {
+          "label": "C",
+          "text": "aortic stenosis"
+        },
+        {
+          "label": "D",
+          "text": "mitral stenosis"
+        },
+        {
+          "label": "E",
+          "text": "anaemia"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "In aortic stenosis the narrowed valve slows ejection, so the pulse rises slowly and has a small volume (pulsus parvus et tardus).",
+      "notes": {
+        "A": "Aortic regurgitation gives a large-volume collapsing (water-hammer) pulse.",
+        "B": "Fever gives a fast, bounding pulse from a high cardiac output and vasodilation.",
+        "D": "Mitral stenosis often gives a small, irregular pulse from atrial fibrillation, not a slow-rising one.",
+        "E": "Anaemia gives a bounding pulse from a high cardiac output."
+      },
+      "topicId": "pulses",
+      "subtopic": "Arterial pulse",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x028",
+      "type": "single-best",
+      "stem": "Blood flow in the left coronary artery is greatest during:",
+      "options": [
+        {
+          "label": "A",
+          "text": "isovolumetric contraction"
+        },
+        {
+          "label": "B",
+          "text": "rapid ejection"
+        },
+        {
+          "label": "C",
+          "text": "early diastole"
+        },
+        {
+          "label": "D",
+          "text": "late systole"
+        },
+        {
+          "label": "E",
+          "text": "atrial systole only"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "During systole the contracting left ventricle squeezes the intramural coronary vessels, so left coronary flow is greatest in early diastole when the muscle relaxes and aortic pressure is still high.",
+      "notes": {
+        "A": "Isovolumetric contraction compresses the vessels sharply, reducing left coronary flow.",
+        "B": "Rapid ejection is part of systole, when left coronary flow is reduced.",
+        "D": "Late systole still has high intramural pressure, so flow remains low.",
+        "E": "Atrial systole is at the end of diastole, after coronary flow has already peaked."
+      },
+      "topicId": "coronary",
+      "subtopic": "Coronary circulation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x029",
+      "type": "single-best",
+      "stem": "The most important factor increasing coronary blood flow in exercise is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "sympathetic vasoconstriction"
+        },
+        {
+          "label": "B",
+          "text": "a fall in heart rate"
+        },
+        {
+          "label": "C",
+          "text": "a longer duration of systole"
+        },
+        {
+          "label": "D",
+          "text": "local metabolites such as adenosine"
+        },
+        {
+          "label": "E",
+          "text": "increased extraction of oxygen"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "The heart already extracts about 70% of oxygen at rest, so more oxygen must come from more flow. Metabolites such as adenosine, CO2 and H+ dilate coronary arterioles in proportion to the heart's work.",
+      "notes": {
+        "A": "Direct sympathetic action on coronary alpha receptors constricts vessels; metabolic dilation overrides it.",
+        "B": "Heart rate rises in exercise, shortening diastole.",
+        "C": "Systole does not get longer; diastole shortens as heart rate rises.",
+        "E": "Oxygen extraction is already near maximum at rest, so it cannot rise much."
+      },
+      "topicId": "coronary",
+      "subtopic": "Coronary circulation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x030",
+      "type": "single-best",
+      "stem": "Hypoxia causes the pulmonary arterioles to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "dilate, in the same way as systemic arterioles"
+        },
+        {
+          "label": "B",
+          "text": "constrict, diverting blood to ventilated areas"
+        },
+        {
+          "label": "C",
+          "text": "remain unchanged in diameter"
+        },
+        {
+          "label": "D",
+          "text": "open new capillaries in the apex"
+        },
+        {
+          "label": "E",
+          "text": "constrict only in the upper lobes"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Hypoxic pulmonary vasoconstriction diverts blood away from poorly ventilated alveoli to well-ventilated ones, matching perfusion to ventilation. Global hypoxia (e.g. at altitude) can cause pulmonary hypertension.",
+      "notes": {
+        "A": "Systemic arterioles dilate in hypoxia; pulmonary arterioles do the opposite.",
+        "C": "Pulmonary vessels respond strongly to low alveolar oxygen; they do not stay unchanged.",
+        "D": "Recruitment of apical capillaries is caused by raised pulmonary pressure, not local hypoxia.",
+        "E": "The response occurs wherever alveolar oxygen is low, not only in the upper lobes."
+      },
+      "topicId": "pulmonary",
+      "subtopic": "Pulmonary circulation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x031",
+      "type": "single-best",
+      "stem": "Mean pulmonary arterial pressure in a healthy adult is about:",
+      "options": [
+        {
+          "label": "A",
+          "text": "5 mmHg"
+        },
+        {
+          "label": "B",
+          "text": "15 mmHg"
+        },
+        {
+          "label": "C",
+          "text": "40 mmHg"
+        },
+        {
+          "label": "D",
+          "text": "93 mmHg"
+        },
+        {
+          "label": "E",
+          "text": "120 mmHg"
+        }
+      ],
+      "correctAnswer": "B",
+      "why": "Pulmonary arterial pressure is about 25/8 mmHg, with a mean of about 15 mmHg. The pulmonary circulation is a low-pressure, low-resistance system.",
+      "notes": {
+        "A": "5 mmHg is closer to the left atrial or pulmonary venous pressure.",
+        "C": "A mean pulmonary pressure of 40 mmHg indicates pulmonary hypertension.",
+        "D": "93 mmHg is the normal mean pressure in the systemic arteries.",
+        "E": "120 mmHg is the normal systolic pressure in the aorta."
+      },
+      "topicId": "pulmonary",
+      "subtopic": "Pulmonary circulation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x032",
+      "type": "single-best",
+      "stem": "Blood from the stomach, intestines, spleen and pancreas reaches the liver through the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "hepatic artery"
+        },
+        {
+          "label": "B",
+          "text": "hepatic veins"
+        },
+        {
+          "label": "C",
+          "text": "inferior vena cava"
+        },
+        {
+          "label": "D",
+          "text": "portal vein"
+        },
+        {
+          "label": "E",
+          "text": "superior mesenteric artery"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "The splanchnic circulation drains through the portal vein to the liver, where nutrients are processed before blood leaves by the hepatic veins into the IVC. The portal vein provides about 75% of liver blood flow.",
+      "notes": {
+        "A": "The hepatic artery brings oxygenated blood from the coeliac trunk, about 25% of liver flow.",
+        "B": "The hepatic veins drain blood out of the liver into the IVC.",
+        "C": "The IVC receives blood from the hepatic veins after it has passed through the liver.",
+        "E": "The superior mesenteric artery supplies the midgut; it does not carry blood to the liver."
+      },
+      "topicId": "splanchnic",
+      "subtopic": "Splanchnic circulation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x033",
+      "type": "single-best",
+      "stem": "After a large meal, blood flow to the intestine increases mainly because of:",
+      "options": [
+        {
+          "label": "A",
+          "text": "local hormones and metabolites from digestion"
+        },
+        {
+          "label": "B",
+          "text": "strong sympathetic vasoconstriction of gut arterioles"
+        },
+        {
+          "label": "C",
+          "text": "a fall in cardiac output"
+        },
+        {
+          "label": "D",
+          "text": "closing of the portal vein"
+        },
+        {
+          "label": "E",
+          "text": "reduced activity of the gut"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Digestion releases gut hormones (such as gastrin and CCK), kinins and metabolites that dilate the mucosal arterioles (functional hyperaemia), raising flow by up to several fold.",
+      "notes": {
+        "B": "Sympathetic activity reduces splanchnic flow, as in exercise or haemorrhage.",
+        "C": "Cardiac output tends to rise slightly after a meal, not fall.",
+        "D": "The portal vein must stay open to drain the increased intestinal flow.",
+        "E": "Gut activity increases after a meal; that is why flow rises."
+      },
+      "topicId": "splanchnic",
+      "subtopic": "Splanchnic circulation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x034",
+      "type": "single-best",
+      "stem": "Splitting of the second heart sound normally widens during:",
+      "options": [
+        {
+          "label": "A",
+          "text": "inspiration"
+        },
+        {
+          "label": "B",
+          "text": "expiration"
+        },
+        {
+          "label": "C",
+          "text": "breath-holding at full expiration"
+        },
+        {
+          "label": "D",
+          "text": "the Valsalva strain phase"
+        },
+        {
+          "label": "E",
+          "text": "lying flat after exercise"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "In inspiration, more blood returns to the right heart, so right ventricular ejection lasts longer and the pulmonary valve closes later. The aortic and pulmonary components separate (physiological splitting).",
+      "notes": {
+        "B": "In expiration the two components come closer and may sound as one.",
+        "C": "Breath-holding at full expiration reduces right heart filling and narrows the split.",
+        "D": "During the strain phase of the Valsalva manoeuvre venous return falls, narrowing the split.",
+        "E": "Physiological splitting depends on the breathing cycle, not on posture after exercise."
+      },
+      "topicId": "heart-sounds",
+      "subtopic": "Heart sounds",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x035",
+      "type": "single-best",
+      "stem": "A third heart sound, S3, is produced by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "atrial contraction against a stiff ventricle"
+        },
+        {
+          "label": "B",
+          "text": "closure of the semilunar valves"
+        },
+        {
+          "label": "C",
+          "text": "opening of a stenosed mitral valve"
+        },
+        {
+          "label": "D",
+          "text": "rapid filling of the ventricle in early diastole"
+        },
+        {
+          "label": "E",
+          "text": "turbulence across a narrow aortic valve"
+        }
+      ],
+      "correctAnswer": "D",
+      "why": "S3 occurs just after S2, when blood rushes into the ventricle during rapid filling and the wall vibrates. It can be normal in children and athletes but suggests heart failure in older adults.",
+      "notes": {
+        "A": "Atrial contraction against a stiff ventricle produces the fourth heart sound, S4.",
+        "B": "Closure of the semilunar valves produces the second heart sound.",
+        "C": "Opening of a stenosed mitral valve produces an opening snap.",
+        "E": "Turbulence across a narrow aortic valve produces an ejection systolic murmur."
+      },
+      "topicId": "heart-sounds",
+      "subtopic": "Heart sounds",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x036",
+      "type": "single-best",
+      "stem": "The delay of the impulse at the atrioventricular node is useful because it:",
+      "options": [
+        {
+          "label": "A",
+          "text": "lets atrial contraction finish ventricular filling"
+        },
+        {
+          "label": "B",
+          "text": "speeds up conduction from the atria to the ventricles"
+        },
+        {
+          "label": "C",
+          "text": "lets the ventricles relax fully"
+        },
+        {
+          "label": "D",
+          "text": "protects the SA node from fast rhythms"
+        },
+        {
+          "label": "E",
+          "text": "makes the Purkinje fibres fire first"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "The AV node conducts slowly (about 0.1 s delay), so atrial contraction can finish topping up the ventricles before ventricular systole. It also limits the ventricular rate in fast atrial rhythms.",
+      "notes": {
+        "B": "The AV node slows, not speeds, conduction to the ventricles.",
+        "C": "Ventricular relaxation is not the reason for the AV delay.",
+        "D": "The delay protects the ventricles, not the SA node, from fast atrial rates.",
+        "E": "Purkinje fibres fire after the impulse leaves the AV node and bundle; the delay does not make them fire first."
+      },
+      "topicId": "cardiac-conduction",
+      "subtopic": "Conduction system",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-cvs-x037",
+      "type": "single-best",
+      "stem": "The fastest conduction velocity in the heart (about 4 m/s) is found in the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "SA node"
+        },
+        {
+          "label": "B",
+          "text": "AV node"
+        },
+        {
+          "label": "C",
+          "text": "Purkinje fibres"
+        },
+        {
+          "label": "D",
+          "text": "atrial muscle"
+        },
+        {
+          "label": "E",
+          "text": "ventricular muscle"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "Purkinje fibres are wide cells with many gap junctions, conducting at about 4 m/s, so the whole ventricular wall is activated almost at once for an efficient contraction.",
+      "notes": {
+        "A": "The SA node conducts slowly; its role is to generate the impulse.",
+        "B": "The AV node is the slowest part of the conduction system, about 0.05 m/s.",
+        "D": "Atrial muscle conducts at about 0.3-1 m/s, much slower than Purkinje fibres.",
+        "E": "Ventricular muscle conducts at about 0.3-0.5 m/s, far slower than Purkinje fibres."
+      },
+      "topicId": "cardiac-conduction",
+      "subtopic": "Conduction system",
+      "difficulty": "medium"
     }
   ]
 }

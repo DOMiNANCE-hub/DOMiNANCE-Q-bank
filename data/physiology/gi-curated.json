@@ -3004,6 +3004,234 @@
       "topicId": "gi-metab",
       "subtopic": "Liver metabolism",
       "difficulty": "hard"
+    },
+    {
+      "id": "dq-phys-gi-x001",
+      "type": "single-best",
+      "stem": "The basal metabolic rate is measured with the subject:",
+      "options": [
+        {
+          "label": "A",
+          "text": "asleep straight after a large meal"
+        },
+        {
+          "label": "B",
+          "text": "exercising lightly on a treadmill"
+        },
+        {
+          "label": "C",
+          "text": "awake after drinking coffee"
+        },
+        {
+          "label": "D",
+          "text": "fasting for 3 days in a cold room"
+        },
+        {
+          "label": "E",
+          "text": "awake, resting, 12 hours after a meal"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "BMR is the energy used to keep the body alive at rest: awake, lying still, at least 12 hours after a meal, at a comfortable temperature, and without recent exercise or stimulants.",
+      "notes": {
+        "A": "Sleep lowers and a recent meal raises metabolism, so neither is a basal condition.",
+        "B": "Exercise greatly increases energy use above the basal rate.",
+        "C": "Caffeine stimulates metabolism, so it must be avoided before measuring BMR.",
+        "D": "Prolonged fasting and cold both change metabolism, so they are not basal conditions."
+      },
+      "topicId": "gi-metab",
+      "subtopic": "Energy balance",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-gi-x002",
+      "type": "single-best",
+      "stem": "The rise in heat production after eating, greatest after protein, is called the:",
+      "options": [
+        {
+          "label": "A",
+          "text": "respiratory quotient"
+        },
+        {
+          "label": "B",
+          "text": "basal metabolic rate"
+        },
+        {
+          "label": "C",
+          "text": "thermic effect of food"
+        },
+        {
+          "label": "D",
+          "text": "non-shivering thermogenesis"
+        },
+        {
+          "label": "E",
+          "text": "glycaemic index of food"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The thermic effect of food (specific dynamic action) is the extra energy used to digest, absorb and process food. It is about 30% of the energy content of protein, but only 5-10% for carbohydrate and fat.",
+      "notes": {
+        "A": "The respiratory quotient is the ratio of CO2 produced to O2 used.",
+        "B": "BMR is measured in the fasting state and excludes the effect of a meal.",
+        "D": "Non-shivering thermogenesis is heat made by brown fat, mainly in newborns.",
+        "E": "The glycaemic index describes how fast a food raises blood glucose."
+      },
+      "topicId": "gi-metab",
+      "subtopic": "Energy balance",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-gi-x003",
+      "type": "single-best",
+      "stem": "A respiratory quotient of 0.7 shows that the body is mainly burning:",
+      "options": [
+        {
+          "label": "A",
+          "text": "carbohydrate"
+        },
+        {
+          "label": "B",
+          "text": "protein"
+        },
+        {
+          "label": "C",
+          "text": "fat"
+        },
+        {
+          "label": "D",
+          "text": "alcohol"
+        },
+        {
+          "label": "E",
+          "text": "a mixed diet"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "RQ = CO2 produced / O2 used. Carbohydrate gives 1.0, protein about 0.8 and fat about 0.7. A mixed diet gives about 0.82.",
+      "notes": {
+        "A": "Burning carbohydrate gives an RQ of 1.0, because it uses one O2 per CO2 made.",
+        "B": "Burning protein gives an RQ of about 0.8, between that of fat and carbohydrate.",
+        "D": "Alcohol oxidation gives an RQ of about 0.67, but alcohol is rarely the main fuel.",
+        "E": "A mixed diet gives an RQ of about 0.82, higher than the 0.7 of pure fat."
+      },
+      "topicId": "gi-metab",
+      "subtopic": "Respiratory quotient",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-gi-x004",
+      "type": "single-best",
+      "stem": "Between meals, the liver keeps blood glucose up mainly by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "storing glucose as liver glycogen"
+        },
+        {
+          "label": "B",
+          "text": "secreting insulin into the blood"
+        },
+        {
+          "label": "C",
+          "text": "converting glucose into stored fat"
+        },
+        {
+          "label": "D",
+          "text": "excreting glucose into bile"
+        },
+        {
+          "label": "E",
+          "text": "glycogenolysis and gluconeogenesis"
+        }
+      ],
+      "correctAnswer": "E",
+      "why": "In the fasting state, glucagon stimulates the liver to break down glycogen and, later, to make new glucose from lactate, glycerol and amino acids, keeping blood glucose normal.",
+      "notes": {
+        "A": "Storing glucose as glycogen happens after a meal, lowering blood glucose.",
+        "B": "Insulin is secreted by pancreatic beta cells, not the liver, and lowers blood glucose.",
+        "C": "Converting glucose into fat removes glucose from the blood.",
+        "D": "The liver does not excrete glucose into bile; bile carries bile salts and pigments."
+      },
+      "topicId": "gi-metab",
+      "subtopic": "Liver metabolism",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-gi-x005",
+      "type": "single-best",
+      "stem": "Which vitamin is stored in the liver in the largest amount?",
+      "options": [
+        {
+          "label": "A",
+          "text": "vitamin C"
+        },
+        {
+          "label": "B",
+          "text": "vitamin B1"
+        },
+        {
+          "label": "C",
+          "text": "vitamin A"
+        },
+        {
+          "label": "D",
+          "text": "folic acid"
+        },
+        {
+          "label": "E",
+          "text": "vitamin K"
+        }
+      ],
+      "correctAnswer": "C",
+      "why": "The liver stores large amounts of vitamin A (enough for up to 10 months), vitamin D (3-4 months) and vitamin B12 (a year or more).",
+      "notes": {
+        "A": "Vitamin C is water-soluble and is not stored in large amounts.",
+        "B": "Thiamine (B1) is stored only for a few weeks, so deficiency appears quickly.",
+        "D": "Folate stores in the liver last only a few months, far less than vitamin A.",
+        "E": "Vitamin K stores are small and run out within weeks."
+      },
+      "topicId": "gi-metab",
+      "subtopic": "Liver metabolism",
+      "difficulty": "medium"
+    },
+    {
+      "id": "dq-phys-gi-x006",
+      "type": "single-best",
+      "stem": "Which liver cells remove old red cells and bacteria from portal blood?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Kupffer cells"
+        },
+        {
+          "label": "B",
+          "text": "stellate (Ito) cells"
+        },
+        {
+          "label": "C",
+          "text": "hepatocytes"
+        },
+        {
+          "label": "D",
+          "text": "cholangiocytes"
+        },
+        {
+          "label": "E",
+          "text": "sinusoidal endothelial cells"
+        }
+      ],
+      "correctAnswer": "A",
+      "why": "Kupffer cells are macrophages lining the hepatic sinusoids. They remove bacteria absorbed from the gut and old red cells from portal blood.",
+      "notes": {
+        "B": "Stellate (Ito) cells store vitamin A and lay down collagen in fibrosis.",
+        "C": "Hepatocytes do the metabolic work but are not the main phagocytes.",
+        "D": "Cholangiocytes line the bile ducts and modify bile; they are not phagocytes.",
+        "E": "Sinusoidal endothelial cells are fenestrated lining cells; they are not the main phagocytes."
+      },
+      "topicId": "gi-metab",
+      "subtopic": "Liver metabolism",
+      "difficulty": "medium"
     }
   ]
 }
