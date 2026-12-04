@@ -176,7 +176,7 @@ Q = [
  (93, "The layer of the arteriole wall that can produce vasoconstriction is the", ["Tunica adventitia", "Tunica media", "Tunica intima", "Tunica externa", "Tunica mater"], "B", False,
   "The one or two layers of smooth muscle in the arteriole's tunica media contract to narrow the vessel.",
   {"A": "The adventitia is connective tissue; it cannot contract.", "C": "The intima is the lining, with no muscle in arterioles.", "D": "The tunica externa is the same as the adventitia: connective tissue.", "E": "There is no tunica mater."}),
- (94, "Of the following arteries, the one that is an elastic artery is", ["The subclavian artery", "The external carotid artery", "The brachial artery", "The femoral artery", "None of the above"], "A", False,
+ (94, "Of the following arteries, the one that is an elastic artery is", ["The subclavian artery", "The external carotid artery", "The brachial artery", "The femoral artery", "None of the above"], "A", True,
   "The subclavian artery is a large direct branch of the aortic arch (or brachiocephalic trunk) and is an elastic artery.",
   {"B": "The external carotid is a distributing (muscular) artery.", "C": "The brachial is a muscular artery.", "D": "The femoral is a muscular artery.", "E": "The subclavian artery is elastic, so this is wrong."}),
  (95, "Fenestrated capillaries are located in", ["Skeletal muscles", "Cardiac muscle", "The pituitary", "Bone", "Skin"], "C", False,

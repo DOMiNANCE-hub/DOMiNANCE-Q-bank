@@ -170,7 +170,7 @@
         },
         {
           "label": "C",
-          "text": "glomeruli located in the outer cortex"
+          "text": "glomeruli located in the outer cortex near the capsule"
         },
         {
           "label": "D",
@@ -330,7 +330,7 @@
         },
         {
           "label": "E",
-          "text": "synthesising parathyroid hormone"
+          "text": "synthesising parathyroid hormone in the cortex"
         }
       ],
       "correctAnswer": "D",
@@ -352,7 +352,7 @@
       "options": [
         {
           "label": "A",
-          "text": "bilirubin excreted by the liver"
+          "text": "bilirubin excreted by the liver into the urine"
         },
         {
           "label": "B",
@@ -755,7 +755,13 @@
       "why": "The bladder holds about 500 ml and leaves roughly 50 ml residual after voiding.",
       "topicId": "ren-general",
       "subtopic": "Micturition",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "250 ml would be a large, abnormal residual volume.",
+        "B": "500 ml would be a very large, abnormal residual volume.",
+        "C": "5 ml is less than the normal residual volume of about 50 ml.",
+        "D": "1000 ml left after voiding would be severe urinary retention."
+      }
     },
     {
       "id": "dq-phys-renal-021",
@@ -764,7 +770,7 @@
       "options": [
         {
           "label": "A",
-          "text": "fenestrated endothelium, basement membrane and podocyte slits"
+          "text": "fenestrated endothelium, basement membrane, podocytes"
         },
         {
           "label": "B",
@@ -825,7 +831,13 @@
       "why": "The fixed negative charge repels anions such as albumin, helping keep the filtrate protein-free.",
       "topicId": "ren-gfr",
       "subtopic": "Filtration barrier",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "The charge does not reverse the direction of filtrate flow.",
+        "C": "The charge does not specially attract and filter small cations.",
+        "D": "The charge does not stop water from crossing the barrier.",
+        "E": "The charge reduces, rather than increases, filtration of plasma proteins."
+      }
     },
     {
       "id": "dq-phys-renal-023",
@@ -895,7 +907,13 @@
       "why": "A wider afferent and narrower efferent arteriole maintain a high pressure within the glomerular tuft.",
       "topicId": "ren-gfr",
       "subtopic": "Net filtration pressure",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Low peritubular resistance does not explain the high glomerular pressure.",
+        "B": "The glomerulus drains through the efferent arteriole, not without drainage.",
+        "C": "The glomerulus is not connected directly to the aorta.",
+        "E": "A narrow afferent would lower, rather than raise, glomerular pressure."
+      }
     },
     {
       "id": "dq-phys-renal-025",
@@ -992,7 +1010,7 @@
         },
         {
           "label": "D",
-          "text": "dilates the efferent arteriole to drop pressure"
+          "text": "dilates the efferent arteriole to drop glomerular pressure"
         },
         {
           "label": "E",
@@ -1026,7 +1044,7 @@
         },
         {
           "label": "C",
-          "text": "afferent arteriolar constriction that lowers GFR back to normal"
+          "text": "afferent constriction that returns GFR to normal"
         },
         {
           "label": "D",
@@ -1212,7 +1230,7 @@
         },
         {
           "label": "B",
-          "text": "bound to plasma proteins and unfiltered"
+          "text": "bound to plasma proteins and so not filtered at all"
         },
         {
           "label": "C",
@@ -1490,7 +1508,7 @@
         },
         {
           "label": "E",
-          "text": "once the carriers are saturated, the excess substance is excreted"
+          "text": "saturated carriers let the excess spill into urine"
         }
       ],
       "correctAnswer": "E",
@@ -1535,7 +1553,13 @@
       "why": "Water leaves the water-permeable descending limb osmotically, while solute stays, concentrating the filtrate toward the bend.",
       "topicId": "ren-tubule",
       "subtopic": "Loop of Henle",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "B": "The descending limb is permeable to water, not mainly to solute.",
+        "C": "The descending limb is much more permeable to water than to solute.",
+        "D": "The descending limb is permeable to water, not impermeable to both.",
+        "E": "Active sodium pumping happens in the thick ascending limb."
+      }
     },
     {
       "id": "dq-phys-renal-042",
@@ -1605,7 +1629,13 @@
       "why": "Water loss along the descending limb concentrates the fluid to about 1200 mOsm at the hairpin tip.",
       "topicId": "ren-tubule",
       "subtopic": "Countercurrent",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "600 mOsm is too low for the bend of a long juxtamedullary loop.",
+        "B": "50 mOsm is the most dilute urine, not the loop's bend.",
+        "D": "300 mOsm is the osmolality of plasma, not the bend of the loop.",
+        "E": "100 mOsm is the dilute fluid leaving the ascending limb, not the bend."
+      }
     },
     {
       "id": "dq-phys-renal-044",
@@ -1630,7 +1660,7 @@
         },
         {
           "label": "E",
-          "text": "reabsorbed water while retaining NaCl"
+          "text": "reabsorbed water while keeping NaCl in the lumen"
         }
       ],
       "correctAnswer": "D",
@@ -1858,7 +1888,7 @@
         },
         {
           "label": "E",
-          "text": "inhibiting the secretion of antidiuretic hormone"
+          "text": "suppressing ADH (vasopressin) release"
         }
       ],
       "correctAnswer": "E",
@@ -2207,7 +2237,13 @@
       "why": "Because HCO3- buffers H+, reclaiming HCO3- is equivalent to removing H+ (and losing HCO3- equals gaining H+).",
       "topicId": "ren-fluid",
       "subtopic": "Acid-base link",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Reabsorbing bicarbonate is not equivalent to excreting sodium.",
+        "B": "Reabsorbing bicarbonate is not equivalent to gaining chloride.",
+        "C": "Reabsorbing bicarbonate is not equivalent to losing potassium.",
+        "E": "Gaining bicarbonate is like losing, not gaining, a hydrogen ion."
+      }
     },
     {
       "id": "dq-phys-renal-060",
@@ -2543,7 +2579,13 @@
       "why": "Metabolic acidosis lowers HCO3- below 22 mEq/L while PaCO2 stays normal until respiratory compensation begins.",
       "topicId": "ren-acidbase",
       "subtopic": "Disturbances",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Metabolic acidosis lowers bicarbonate; it is not normal.",
+        "B": "A raised bicarbonate with raised PaCO2 fits metabolic alkalosis or compensation.",
+        "D": "A raised PaCO2 with normal bicarbonate is acute respiratory acidosis.",
+        "E": "A raised bicarbonate with low PaCO2 does not fit metabolic acidosis."
+      }
     },
     {
       "id": "dq-phys-renal-069",
@@ -2613,7 +2655,13 @@
       "why": "Survival is possible only within a pH of roughly 7.0 to 7.8; beyond these, coma or tetany and death follow.",
       "topicId": "ren-acidbase",
       "subtopic": "Disturbances",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "A pH of 6.0 is far below what is compatible with life.",
+        "B": "7.35-7.45 is the normal range, not the absolute limits for life.",
+        "C": "A pH above 7.8 is beyond the limit compatible with life.",
+        "D": "A pH of 5.0-6.5 is far below what is compatible with life."
+      }
     },
     {
       "id": "dq-phys-renal-071",

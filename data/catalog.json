@@ -5,7 +5,7 @@
    "id": "hb1",
    "title": "HB1",
    "subtitle": "First years",
-   "status": "live",
+   "status": "soon",
    "semesters": [
     {
      "id": "sem1",
@@ -174,7 +174,10 @@
        "past": [
         "data/anatomy/micro-past.json"
        ],
-       "curated": ["data/anatomy/micro-curated.json", "data/anatomy/micro-histology-mcqs.json"]
+       "curated": [
+        "data/anatomy/micro-curated.json",
+        "data/anatomy/micro-histology-mcqs.json"
+       ]
       },
       {
        "id": "embryo",

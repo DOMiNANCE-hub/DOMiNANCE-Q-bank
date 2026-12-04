@@ -322,10 +322,10 @@
       "correctAnswer": "E",
       "why": "It comes from glycocalyx once enclosed in the vesicle that formed the fenestration.",
       "notes": {
-        "A": "The basal lamina lies outside.",
-        "B": "Pericytes sit outside the endothelium.",
-        "C": "Junctions lie between cells.",
-        "D": "Unrelated to the nucleus."
+        "A": "The basal lamina lies outside the endothelium, so it cannot form the diaphragm.",
+        "B": "Pericytes sit outside the endothelium and do not form the pore diaphragm.",
+        "C": "Tight junction proteins lie between cells, not across a pore within one cell.",
+        "D": "The nuclear envelope has no link to the fenestral diaphragm."
       }
     },
     {
@@ -358,12 +358,12 @@
         }
       ],
       "correctAnswer": "A",
-      "why": "Pericytes are contractile and respond to endothelial NO.",
+      "why": "Pericytes are contractile cells wrapped around capillaries. They respond mainly to nitric oxide released by the endothelium, which relaxes them.",
       "notes": {
-        "B": "Not their stated control.",
-        "C": "Kidney hormone.",
-        "D": "A local mediator but not the stated control.",
-        "E": "Circulating hormone, not the stated control."
+        "B": "Vagal acetylcholine is not the stated control of pericytes.",
+        "C": "Renin is a kidney hormone that does not directly control pericytes.",
+        "D": "Histamine is a local mediator, but not the stated control of pericytes.",
+        "E": "Adrenal noradrenaline is a circulating hormone, not the stated control."
       }
     },
     {
@@ -442,7 +442,10 @@
       },
       "notes": {
         "B": "THICKER, due to more circular smooth muscle.",
-        "E": "It is thin and poorly developed."
+        "E": "False: its internal elastic membrane is thin and poorly developed.",
+        "A": "True: coronary arteries are classed as medium-sized muscular arteries.",
+        "C": "True: dural venous sinuses are lined by endothelium and have no smooth muscle.",
+        "D": "True: the great saphenous vein has a thick circular muscle coat in its media."
       },
       "why": "False: B, E. THICKER, due to more circular smooth muscle. It is thin and poorly developed."
     },
@@ -858,10 +861,10 @@
       "correctAnswer": "C",
       "why": "Continuous capillaries have tight junctions and an intact basal lamina.",
       "notes": {
-        "A": "Pores 80–100 nm.",
-        "B": "Even more permeable (glomerulus).",
-        "D": "Large gaps.",
-        "E": "Same as sinusoidal."
+        "A": "Fenestrated capillaries with diaphragms have pores of about 80-100 nm, letting more through.",
+        "B": "Fenestrated capillaries without diaphragms (glomerulus) are even more permeable.",
+        "D": "Sinusoids have large gaps that let big molecules and even cells pass.",
+        "E": "Discontinuous capillaries are sinusoids, with large gaps between cells."
       }
     },
     {
@@ -1692,12 +1695,12 @@
         }
       ],
       "correctAnswer": "E",
-      "why": "They have a supportive role.",
+      "why": "Capillary endothelial cells have a ring of the intermediate filaments desmin and vimentin around the nucleus, which gives the cell support.",
       "notes": {
-        "A": "Epithelial/nuclear.",
-        "B": "Contractile proteins, not intermediate filaments.",
-        "C": "Neural.",
-        "D": "Microtubule system."
+        "A": "Keratin is found in epithelial cells and lamin in the nuclear lamina.",
+        "B": "Actin and myosin are contractile proteins, not intermediate filaments.",
+        "C": "Neurofilaments and GFAP are intermediate filaments of nerve and glial cells.",
+        "D": "Tubulin and dynein belong to the microtubule system."
       }
     },
     {
@@ -1768,12 +1771,12 @@
         }
       ],
       "correctAnswer": "B",
-      "why": "Larger molecules cross by pinocytotic vesicles.",
+      "why": "Small molecules under about 10,000 daltons can slip between endothelial cells of continuous capillaries. Larger ones must be carried across in pinocytotic vesicles.",
       "notes": {
-        "A": "Too large.",
-        "C": "Too large.",
-        "D": "Too small.",
-        "E": "Not a molecular weight."
+        "A": "100,000 daltons is far too large to pass between continuous endothelial cells.",
+        "C": "1,000,000 daltons is far too large to pass between endothelial cells.",
+        "D": "500 daltons is too small a cut-off; molecules up to 10,000 daltons pass.",
+        "E": "70 nm is a size of a pore, not a molecular weight cut-off."
       }
     },
     {
@@ -1846,10 +1849,10 @@
       "correctAnswer": "D",
       "why": "During absorption the wall thins and fenestrations increase.",
       "notes": {
-        "A": "Not so.",
-        "B": "Not so.",
-        "C": "This happens during absorption.",
-        "E": "Not so."
+        "A": "The basal lamina stays intact when the gut is not absorbing.",
+        "B": "Fenestrated capillaries do not turn into sinusoids when absorption stops.",
+        "C": "More pinocytotic vesicles appear during absorption, not when it stops.",
+        "E": "The capillaries stay open; they simply have fewer fenestrations."
       }
     },
     {
@@ -2034,12 +2037,12 @@
         }
       ],
       "correctAnswer": "D",
-      "why": "Also the radial and tibial veins.",
+      "why": "Medium veins are the named veins of the limbs, such as the popliteal, radial and tibial veins, about 1-10 mm across.",
       "notes": {
-        "A": "Large.",
-        "B": "Large.",
-        "C": "Large.",
-        "E": "Large."
+        "A": "The superior vena cava is a large vein, not a medium one.",
+        "B": "The hepatic portal vein is a large vein, not a medium one.",
+        "C": "The subclavian vein is a large vein, not a medium one.",
+        "E": "The inferior vena cava is a large vein, not a medium one."
       }
     },
     {
@@ -2150,10 +2153,10 @@
       "correctAnswer": "B",
       "why": "In large veins the intima is thin and the media poorly developed, so there is no sharp intima-media boundary and the smooth muscle is hard to assign to one layer.",
       "notes": {
-        "A": "It has collagen.",
-        "C": "Elastic arteries.",
-        "D": "Not so.",
-        "E": "Simple endothelium."
+        "A": "The adventitia of large veins does contain plenty of collagen.",
+        "C": "Fenestrated elastic membranes are typical of elastic arteries, not large veins.",
+        "D": "The intima of large veins does not have a thick elastic lamina.",
+        "E": "The endothelium is always a single (simple) layer, never stratified."
       }
     },
     {
@@ -2226,10 +2229,10 @@
       "correctAnswer": "D",
       "why": "Arterioles are 10–100 µm; metarterioles are narrower, about 8 µm.",
       "notes": {
-        "A": "Arteriole range.",
-        "B": "Small artery.",
-        "C": "Upper limit of arterioles.",
-        "E": "Arteriole range."
+        "A": "About 80 µm is in the range of arterioles, not metarterioles.",
+        "B": "0.8 mm is the size of a small artery, far larger than a metarteriole.",
+        "C": "0.1 mm (100 µm) is the upper size limit of arterioles, not metarterioles.",
+        "E": "About 40 µm is in the arteriole range, not metarterioles."
       }
     },
     {
@@ -2528,12 +2531,12 @@
         }
       ],
       "correctAnswer": "B",
-      "why": "The diaphragm is thin and non-membranous.",
+      "why": "Seen from the lumen, the thin, non-membranous diaphragm of a fenestration looks like a cartwheel: a central thickening with 14 wedge-shaped gaps between the spokes.",
       "notes": {
-        "A": "Not the number taught.",
-        "C": "Not the number taught.",
-        "D": "Not the number taught.",
-        "E": "Not the number taught."
+        "A": "Four gaps is not the number taught; the diaphragm has 14.",
+        "C": "Eight gaps is not the number taught; the diaphragm has 14.",
+        "D": "Twenty-four gaps is not the number taught; the diaphragm has 14.",
+        "E": "Forty gaps is not the number taught; the diaphragm has 14."
       }
     },
     {
@@ -2984,12 +2987,12 @@
         }
       ],
       "correctAnswer": "D",
-      "why": "The media has a thick circular muscle coat.",
+      "why": "In the great saphenous vein, longitudinal smooth muscle bundles lie in the intima and adventitia, while the media has a thick circular muscle coat.",
       "notes": {
-        "A": "Circular there.",
-        "B": "Also the intima.",
-        "C": "Media is circular.",
-        "E": "Endothelium has no muscle."
+        "A": "The media of the great saphenous vein has circular, not longitudinal, muscle.",
+        "B": "Longitudinal bundles are also in the intima, not the adventitia only.",
+        "C": "The media's muscle is circular, so 'intima and media' is wrong.",
+        "E": "The endothelium contains no muscle, so it cannot hold these bundles."
       }
     },
     {
@@ -3022,12 +3025,12 @@
         }
       ],
       "correctAnswer": "E",
-      "why": "They are classed as medium-sized muscular arteries.",
+      "why": "Coronary arteries are medium-sized muscular arteries, and their walls are thicker than comparable limb arteries because the media holds more circular smooth muscle.",
       "notes": {
-        "A": "Elastic arteries.",
-        "B": "Not the reason.",
-        "C": "Great saphenous vein.",
-        "D": "Not the reason."
+        "A": "Many elastic lamellae in the media describe elastic arteries, not coronaries.",
+        "B": "A thicker adventitia is not the reason for the thicker coronary wall.",
+        "C": "Longitudinal intimal muscle is a feature of the great saphenous vein.",
+        "D": "A thick subendothelial collagen layer is not the reason given."
       }
     },
     {
@@ -3174,12 +3177,12 @@
         }
       ],
       "correctAnswer": "D",
-      "why": "Muscular arteries are 10–1 mm; small arteries 1–0.1 mm.",
+      "why": "Elastic arteries are over about 10 mm across. Muscular arteries are about 10-1 mm and small arteries 1-0.1 mm.",
       "notes": {
-        "A": "Lower limit of muscular arteries.",
-        "B": "Lower limit of small arteries.",
-        "C": "Arterioles.",
-        "E": "Too large as a cut-off."
+        "A": "1 mm is the lower limit of muscular arteries, not elastic ones.",
+        "B": "0.1 mm is the lower size limit of small arteries, not elastic ones.",
+        "C": "100 µm is the size range of arterioles, far below elastic arteries.",
+        "E": "25 mm is too large to be the cut-off for elastic arteries."
       }
     },
     {
@@ -3250,12 +3253,12 @@
         }
       ],
       "correctAnswer": "A",
-      "why": "Small veins have 2–3 loose layers; medium veins 3–5.",
+      "why": "In the comparison table, the media of a large vein has more than five layers of smooth muscle with much collagen. Small veins have 2-3 loose layers and medium veins 3-5.",
       "notes": {
-        "B": "Arterioles.",
-        "C": "Elastic arteries.",
-        "D": "Venules.",
-        "E": "Small arteries."
+        "B": "One to three layers with no collagen describes arterioles.",
+        "C": "Many elastic lamellae alternating with muscle describe elastic arteries.",
+        "D": "Scattered muscle cells and pericytes describe venules.",
+        "E": "Three to ten muscle layers describe small arteries."
       }
     },
     {
@@ -3607,9 +3610,9 @@
       },
       "notes": {
         "A": "Smooth muscle runs concentrically (spirally) around the airway.",
-        "B": "Elastic fibres run longitudinally.",
+        "B": "True: elastic fibres run lengthwise in the walls of the conducting airways.",
         "C": "The lamina propria contains bronchus-associated lymphoid tissue (BALT).",
-        "D": "Seromucous glands lie in the submucosa.",
+        "D": "True: seromucous glands lie in the submucosa of the conducting airways.",
         "E": "The tracheal basement membrane is notably thick."
       },
       "why": "Conducting airways have respiratory epithelium on a basement membrane (thick in the trachea), a lamina propria with BALT and a submucosa with seromucous glands."
@@ -3851,7 +3854,7 @@
         "A": "Type I cells are very thin squamous cells.",
         "B": "They make up about 40% of alveolar lining cells.",
         "C": "They cover about 95% of the alveolar surface.",
-        "D": "Surfactant comes from type II cells.",
+        "D": "False: surfactant comes from type II pneumocytes, not type I.",
         "E": "Type I cells cannot divide; type II cells replace them."
       },
       "why": "Type I pneumocytes are thin squamous cells covering most of the alveolar surface for gas exchange; type II cells make surfactant and replace them."
@@ -4228,12 +4231,12 @@
         }
       ],
       "correctAnswer": "E",
-      "why": "Fluid that collects in Reinke's space cannot drain away.",
+      "why": "The superficial lamina propria of the true vocal fold (Reinke's space) has almost no lymphatics and few vessels, so fluid that collects there cannot drain away.",
       "notes": {
-        "A": "Glands are in the false folds.",
-        "B": "True folds have stratified squamous.",
-        "C": "Deeper.",
-        "D": "Not in the fold."
+        "A": "Seromucous glands are found in the false folds, not the true fold's edge.",
+        "B": "The true fold is covered by stratified squamous, not ciliated, epithelium.",
+        "C": "The vocalis muscle lies deeper, not in the superficial lamina propria.",
+        "D": "There is no elastic cartilage plate within the vocal fold."
       }
     },
     {
@@ -5064,12 +5067,12 @@
         }
       ],
       "correctAnswer": "B",
-      "why": "The true folds vibrate.",
+      "why": "The true vocal folds vibrate to make sound. The false folds and ventricle above them add resonance to that sound.",
       "notes": {
-        "A": "True folds.",
-        "C": "Muscles.",
-        "D": "Not their role.",
-        "E": "Lung."
+        "A": "The true vocal folds, not the false ones, vibrate to make sound.",
+        "C": "The vocal ligament is tensed by laryngeal muscles such as cricothyroid.",
+        "D": "Closing the glottis is not the role of the false folds in speech.",
+        "E": "Surfactant is made by type II cells in the lung alveoli."
       }
     },
     {
@@ -5140,12 +5143,12 @@
         }
       ],
       "correctAnswer": "D",
-      "why": "Stratified squamous protects the vibrating edge.",
+      "why": "Over the vocal ligament, the vibrating edge of the true cord, stratified squamous epithelium replaces respiratory epithelium to resist wear.",
       "notes": {
-        "A": "Deep.",
-        "B": "Not the cord.",
-        "C": "Not the cord.",
-        "E": "Not the cord."
+        "A": "The vocalis muscle lies deep inside the fold, not at its surface.",
+        "B": "The laryngeal ventricle is not part of the true vocal cord.",
+        "C": "The arytenoid cartilage is not part of the true vocal cord surface.",
+        "E": "The false vocal fold is a separate structure, not part of the true cord."
       }
     },
     {
@@ -5216,12 +5219,12 @@
         }
       ],
       "correctAnswer": "A",
-      "why": "Club cells are found only in bronchioles.",
+      "why": "Club (Clara) cells are found in the bronchioles, not the trachea. Goblet, brush, small granule and basal cells are all listed in tracheal epithelium.",
       "notes": {
-        "B": "Listed.",
-        "C": "Listed.",
-        "D": "Listed.",
-        "E": "Listed."
+        "B": "Goblet cells are listed in the tracheal epithelium.",
+        "C": "Brush cells are listed in the tracheal epithelium.",
+        "D": "Small granule (neuroendocrine) cells are listed in the tracheal epithelium.",
+        "E": "Basal (stem) cells are listed in the tracheal epithelium."
       }
     },
     {
@@ -5292,12 +5295,12 @@
         }
       ],
       "correctAnswer": "C",
-      "why": "Otherwise similar.",
+      "why": "Bronchial glands are like tracheal glands, seromucous and in the submucosa, but they sometimes contain myoepithelial cells.",
       "notes": {
-        "A": "Seromucous.",
-        "B": "Not so.",
-        "D": "Submucosa.",
-        "E": "Present."
+        "A": "Bronchial glands are seromucous, not purely serous.",
+        "B": "The glands open into the bronchi, not directly into alveoli.",
+        "D": "The glands lie in the submucosa, not within the cartilage plates.",
+        "E": "Glands are present in the bronchial submucosa, so this is wrong."
       }
     },
     {
@@ -5748,12 +5751,12 @@
         }
       ],
       "correctAnswer": "E",
-      "why": "They end the conducting zone.",
+      "why": "Terminal bronchioles are airway generations 11-16 and mark the end of the conducting zone. After them come the respiratory bronchioles.",
       "notes": {
-        "A": "Trachea and main bronchi.",
-        "B": "Respiratory bronchioles.",
-        "C": "Alveolar ducts.",
-        "D": "Lobar and segmental bronchi."
+        "A": "Generations 0-1 are the trachea and the main bronchi, not bronchioles.",
+        "B": "Generations 17-19 are the respiratory bronchioles, after the terminal ones.",
+        "C": "Generations 20-22 are the alveolar ducts, near the end of the tree.",
+        "D": "Generations 2-10 are lobar, segmental and smaller bronchi."
       }
     },
     {
@@ -5826,10 +5829,10 @@
       "correctAnswer": "B",
       "why": "In the conducting airways the smooth muscle runs concentrically while the elastic fibres run longitudinally, so the airway narrows on constriction but recoils in length.",
       "notes": {
-        "A": "Reversed.",
-        "C": "Muscle is concentric.",
-        "D": "Elastic fibres are longitudinal.",
-        "E": "Elastic fibres are present."
+        "A": "This reverses them: muscle is concentric and elastic fibres longitudinal.",
+        "C": "Muscle runs concentrically (around the airway), not longitudinally.",
+        "D": "Elastic fibres run longitudinally, not in circles.",
+        "E": "Elastic fibres are present in the conducting airway wall."
       }
     },
     {
@@ -5864,10 +5867,10 @@
       "correctAnswer": "C",
       "why": "It is thick, rich in collagen and elastic fibres, and very vascular.",
       "notes": {
-        "A": "Outer coats.",
-        "B": "Not its attachment.",
-        "D": "Not its attachment.",
-        "E": "These lie in the submucosa."
+        "A": "The adventitia and pleura are outer coats; the lamina propria does not attach there.",
+        "B": "The basement membrane of the glands is not where the lamina propria attaches.",
+        "D": "The trachealis and vocalis muscles are not its attachment.",
+        "E": "Seromucous glands lie in the submucosa, not the lamina propria's attachment."
       }
     },
     {
@@ -6052,12 +6055,12 @@
         }
       ],
       "correctAnswer": "C",
-      "why": "They are replaced from basal cells.",
+      "why": "Olfactory receptor cells live about a month and are replaced from basal (stem) cells, one of the few neurons renewed throughout life.",
       "notes": {
-        "A": "Too short.",
-        "B": "Too short.",
-        "D": "Too long.",
-        "E": "Too long."
+        "A": "One day is far too short for the life of an olfactory receptor cell.",
+        "B": "One week is too short; olfactory receptor cells live about a month.",
+        "D": "One year is too long; they are replaced about monthly.",
+        "E": "Ten years is far too long for olfactory receptor cells."
       }
     },
     {
@@ -6092,10 +6095,10 @@
       "correctAnswer": "D",
       "why": "They also give mechanical and metabolic support and have microvilli.",
       "notes": {
-        "A": "Detect odorants.",
-        "B": "Stem cells.",
-        "C": "General sensation.",
-        "E": "Watery secretion that dissolves odorants."
+        "A": "Olfactory receptor cells detect odorants; they do not make the binding proteins.",
+        "B": "Basal cells are stem cells that replace the receptor cells.",
+        "C": "Brush cells are linked with general sensation, not making binding proteins.",
+        "E": "Bowman's glands make the watery secretion that dissolves odorants."
       }
     },
     {
@@ -6548,10 +6551,10 @@
       "correctAnswer": "A",
       "why": "So is the bronchiole; the respiratory bronchiole is simple cuboidal.",
       "notes": {
-        "B": "Trachea and larger bronchi.",
-        "C": "Respiratory bronchiole.",
-        "D": "Alveoli.",
-        "E": "Not in the table."
+        "B": "Pseudostratified columnar epithelium lines the trachea and larger bronchi.",
+        "C": "Simple cuboidal epithelium lines the respiratory bronchioles.",
+        "D": "Simple squamous epithelium lines the alveoli, not the tertiary bronchi.",
+        "E": "Stratified squamous epithelium is not listed in the airway table."
       }
     },
     {
@@ -6584,12 +6587,12 @@
         }
       ],
       "correctAnswer": "B",
-      "why": "The trachea has no complete muscle layer.",
+      "why": "Smooth muscle is most developed (+++) in the bronchioles. The trachea has no complete muscle layer, only the trachealis behind.",
       "notes": {
-        "A": "Absent as a sole layer.",
-        "C": "+",
-        "D": "++",
-        "E": "++"
+        "A": "The trachea has no complete smooth muscle layer, only trachealis.",
+        "C": "The main bronchus has only a little smooth muscle (+).",
+        "D": "The tertiary bronchus has a moderate muscle layer (++).",
+        "E": "The respiratory bronchiole has a moderate muscle layer (++)."
       }
     },
     {
@@ -6624,10 +6627,10 @@
       "correctAnswer": "C",
       "why": "It falls in height to simple columnar or cuboidal in terminal bronchioles.",
       "notes": {
-        "A": "Alveoli.",
-        "B": "Not in bronchioles.",
-        "D": "Smallest ones, and some are ciliated.",
-        "E": "Not described."
+        "A": "Simple squamous epithelium with pneumocytes lines the alveoli.",
+        "B": "Stratified squamous epithelium is not found in the bronchioles.",
+        "D": "Simple cuboidal epithelium lines the smallest bronchioles, not the largest.",
+        "E": "Stratified columnar epithelium is not described in the bronchioles."
       }
     },
     {
@@ -6774,12 +6777,12 @@
         }
       ],
       "correctAnswer": "B",
-      "why": "Tens of millions migrate into the lung each day.",
+      "why": "Alveolar macrophages come from blood monocytes; tens of millions migrate into the lung each day.",
       "notes": {
-        "A": "Epithelial stem cells.",
-        "C": "Make fibres.",
-        "D": "Bronchiolar cells.",
-        "E": "Capillary lining."
+        "A": "Type II pneumocytes are epithelial stem cells, not macrophage precursors.",
+        "C": "Fibroblasts make fibres; they do not become macrophages.",
+        "D": "Club cells are bronchiolar epithelial cells, not macrophage precursors.",
+        "E": "Endothelial cells line capillaries and do not become macrophages."
       }
     },
     {
@@ -6814,10 +6817,10 @@
       "correctAnswer": "C",
       "why": "Loss of alveolar septal cells, including macrophages by apoptosis, contributes to the alveolar wall destruction of emphysema.",
       "notes": {
-        "A": "Bronchiolar constriction.",
-        "B": "Thick mucus.",
-        "D": "Infection.",
-        "E": "Collapse."
+        "A": "Asthma is mainly bronchiolar constriction, not macrophage apoptosis.",
+        "B": "Cystic fibrosis is caused by thick mucus from a CFTR defect.",
+        "D": "Pneumonia is infection of the lung, not macrophage apoptosis.",
+        "E": "Atelectasis is collapse of alveoli, not macrophage apoptosis."
       }
     },
     {
@@ -7517,12 +7520,12 @@
         }
       ],
       "correctAnswer": "E",
-      "why": "Foliate papillae lie on the lateral edge of the tongue.",
+      "why": "Foliate papillae, on the side edge of the back of the tongue, have taste buds that degenerate soon after the second year of life.",
       "notes": {
-        "A": "No taste buds.",
-        "B": "Keep taste buds.",
-        "C": "Keep taste buds.",
-        "D": "A filiform variant."
+        "A": "Filiform papillae never have taste buds at any age.",
+        "B": "Fungiform papillae keep their taste buds throughout life.",
+        "C": "Circumvallate papillae keep their taste buds throughout life.",
+        "D": "Conical papillae are a variant of filiform and have no taste buds."
       }
     },
     {
@@ -7555,12 +7558,12 @@
         }
       ],
       "correctAnswer": "A",
-      "why": "Supporting cells reach the pore but do not synapse.",
+      "why": "Supporting (sustentacular) cells reach the taste pore but do not synapse with nerve fibres. The gustatory receptor cells do.",
       "notes": {
-        "B": "They synapse.",
-        "C": "Same as gustatory.",
-        "D": "Same as gustatory.",
-        "E": "Describes gustatory cells."
+        "B": "Gustatory (neuroepithelial) cells do synapse with nerve fibres.",
+        "C": "Taste receptor cells are the gustatory cells, which do synapse.",
+        "D": "Sensory cells with microvilli are the gustatory cells, which synapse.",
+        "E": "Cells that reach the pore and synapse describe the gustatory cells."
       }
     },
     {
@@ -8550,12 +8553,12 @@
         }
       ],
       "correctAnswer": "A",
-      "why": "Bluish swelling in the floor of the mouth.",
+      "why": "A ranula is a bluish mucous retention cyst in the floor of the mouth, most often arising from the sublingual gland.",
       "notes": {
-        "B": "Not typical.",
-        "C": "Less common.",
-        "D": "Mucocele of the lip.",
-        "E": "Not a gland."
+        "B": "The parotid gland is not a typical source of a ranula.",
+        "C": "The submandibular gland is a less common source of a ranula.",
+        "D": "A cyst from the labial glands is a mucocele of the lip, not a ranula.",
+        "E": "The palatine tonsil is lymphoid tissue, not a salivary gland."
       }
     },
     {
@@ -8930,12 +8933,12 @@
         }
       ],
       "correctAnswer": "A",
-      "why": "Their tips point backward.",
+      "why": "Filiform papillae lie in rows parallel to the sulcus terminalis, with their tips pointing backwards.",
       "notes": {
-        "B": "Not so.",
-        "C": "Not so.",
-        "D": "Foliate.",
-        "E": "No papillae there."
+        "B": "The rows run parallel to the sulcus terminalis, not at right angles to the midline.",
+        "C": "The rows are not arranged around the circumvallate papillae.",
+        "D": "Papillae along the lateral border are the foliate papillae.",
+        "E": "The posterior third has no papillae; it has lymphoid tissue instead."
       }
     },
     {
@@ -9082,12 +9085,12 @@
         }
       ],
       "correctAnswer": "E",
-      "why": "The anatomical crown is all the enamel-covered part.",
+      "why": "The clinical crown is the part visible above the gum. The anatomical crown is all the enamel-covered part, including any below the gum.",
       "notes": {
-        "A": "Includes enamel below the gum.",
-        "B": "Covered by cementum.",
-        "C": "Junction region.",
-        "D": "Where enamel ends."
+        "A": "The anatomical crown includes enamel below the gum, not just the visible part.",
+        "B": "The root is below the gum and covered by cementum, not enamel.",
+        "C": "The neck is the junction region between crown and root.",
+        "D": "The cementoenamel junction is the line where enamel ends."
       }
     },
     {
@@ -9272,12 +9275,12 @@
         }
       ],
       "correctAnswer": "E",
-      "why": "It is avascular and about 65% mineral.",
+      "why": "Cementum is like bone but avascular, about 45-65% mineral, and its canaliculi do not form a connected network.",
       "notes": {
-        "A": "Avascular.",
-        "B": "50–55% collagen.",
-        "C": "About 45–65% mineral.",
-        "D": "Cementoblasts."
+        "A": "Cementum is avascular, unlike bone, which has a rich blood supply.",
+        "B": "Cementum contains about 50-55% collagen, like bone.",
+        "C": "Cementum is about 45-65% mineral, not mineral-free.",
+        "D": "Cementum is laid down by cementoblasts; ameloblasts make enamel."
       }
     },
     {
@@ -9348,12 +9351,12 @@
         }
       ],
       "correctAnswer": "B",
-      "why": "Minor glands secrete continually.",
+      "why": "Major salivary glands secrete mainly in bursts when nerves stimulate them, for example when eating. Minor glands secrete continually.",
       "notes": {
-        "A": "Minor glands.",
-        "C": "Not so.",
-        "D": "Hormones alter composition, not rate.",
-        "E": "Not so."
+        "A": "Continuous secretion without stimulation describes the minor glands.",
+        "C": "Saliva secretion falls during sleep; it does not mainly happen then.",
+        "D": "Hormones change saliva's composition, not mainly its rate.",
+        "E": "Secretion is driven by nerves, not only by a dry mouth."
       }
     },
     {
@@ -9882,10 +9885,10 @@
       "correctAnswer": "A",
       "why": "A ranula (mucocele of the sublingual gland) is treated by marsupialisation, unroofing the cyst so it drains into the mouth.",
       "notes": {
-        "B": "Not for cysts.",
-        "C": "Wrong gland.",
-        "D": "Not related.",
-        "E": "Not the standard."
+        "B": "Radiotherapy is not used for a benign retention cyst.",
+        "C": "Parotidectomy removes the wrong gland; ranulas come from the sublingual.",
+        "D": "Tooth extraction has nothing to do with treating a ranula.",
+        "E": "Duct ligation alone is not the standard treatment for a ranula."
       }
     },
     {
@@ -10414,10 +10417,10 @@
       "correctAnswer": "E",
       "why": "Among lining-mucosa sites the alveolar mucosa shows numerous deep connective-tissue papillae and a loose submucosa, so it is mobile.",
       "notes": {
-        "A": "Fewer, shorter papillae.",
-        "B": "Fewer, shorter papillae.",
-        "C": "Fewer, shorter papillae.",
-        "D": "Fewer, shorter papillae."
+        "A": "The soft palate's lining mucosa has fewer, shorter papillae.",
+        "B": "The floor of the mouth has fewer, shorter connective tissue papillae.",
+        "C": "The inner cheek has fewer, shorter connective tissue papillae.",
+        "D": "The ventral tongue has fewer, shorter connective tissue papillae."
       }
     },
     {
@@ -10868,12 +10871,12 @@
         }
       ],
       "correctAnswer": "B",
-      "why": "They have microvilli and synapse with nerve cells.",
+      "why": "Neuroepithelial (gustatory) cells are the most numerous cells in a taste bud. They have microvilli at the pore and synapse with nerve fibres.",
       "notes": {
-        "A": "Less numerous.",
-        "C": "Small stem cells.",
-        "D": "Glands.",
-        "E": "Not taste bud cells."
+        "A": "Sustentacular (supporting) cells are less numerous than neuroepithelial cells.",
+        "C": "Basal cells are small stem cells and are few in number.",
+        "D": "Myoepithelial cells are found around glands, not in taste buds.",
+        "E": "Langerhans cells are immune cells of the epithelium, not taste bud cells."
       }
     },
     {
@@ -11894,12 +11897,12 @@
         }
       ],
       "correctAnswer": "D",
-      "why": "It is a mixed, predominantly mucous gland.",
+      "why": "The sublingual gland is mixed but mainly mucous: most of its secretory units are purely mucous, and only a few have serous demilunes.",
       "notes": {
-        "A": "Parotid.",
-        "B": "Submandibular.",
-        "C": "Only a few have demilunes.",
-        "E": "Not so."
+        "A": "Purely serous units with no demilunes describe the parotid gland.",
+        "B": "Serous units with a few mucous cells describe the submandibular gland.",
+        "C": "Only a few, not all, of its mucous units have demilunes.",
+        "E": "The gland is mainly mucous, not equally serous and mucous."
       }
     },
     {

@@ -109,7 +109,13 @@
       "why": "Submucosal ganglia form plexuses in the small and large intestine but not in the stomach or oesophagus.",
       "topicId": "gi-general",
       "subtopic": "Gut wall",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "The colon and rectum do have a submucosal (Meissner) plexus.",
+        "B": "The ileum and caecum do have a submucosal (Meissner) plexus.",
+        "D": "The small and large intestine both have a submucosal plexus.",
+        "E": "The duodenum and jejunum both have a submucosal plexus."
+      }
     },
     {
       "id": "dq-phys-gi-004",
@@ -255,7 +261,13 @@
       "why": "Slow waves bring the membrane toward threshold; the superimposed spike potentials actually drive contraction.",
       "topicId": "gi-general",
       "subtopic": "Electrical activity",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Gap junctions stay open; their closure does not trigger contraction.",
+        "C": "A rise in extracellular calcium is not what slow waves trigger.",
+        "D": "Secretin is a hormone, not the trigger for smooth muscle contraction.",
+        "E": "Hyperpolarisation would make contraction less likely, not trigger it."
+      }
     },
     {
       "id": "dq-phys-gi-008",
@@ -888,7 +900,7 @@
         },
         {
           "label": "E",
-          "text": "the swallowing centre at the start of each swallow"
+          "text": "the medullary swallowing centre at the start of each swallow"
         }
       ],
       "correctAnswer": "D",
@@ -1161,7 +1173,13 @@
       "why": "Gastrin comes from antral G cells and is triggered by vagal activity, luminal peptides and gastric distension.",
       "topicId": "gi-stomach",
       "subtopic": "Gastric hormones",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "B": "Chief cells of the fundus secrete pepsinogen, not gastrin.",
+        "C": "Parietal cells secrete acid and intrinsic factor, not gastrin.",
+        "D": "D cells secrete somatostatin, which inhibits gastrin release.",
+        "E": "S cells in the duodenum secrete secretin, not gastrin."
+      }
     },
     {
       "id": "dq-phys-gi-032",
@@ -1220,7 +1238,7 @@
         },
         {
           "label": "D",
-          "text": "cephalic vagal reflex"
+          "text": "the cephalic-phase vagal reflex from the brain"
         },
         {
           "label": "E",
@@ -1991,7 +2009,13 @@
       "why": "Salivary amylase begins starch breakdown but is inactivated by gastric acid; pancreatic amylase completes it in the duodenum.",
       "topicId": "gi-intestine",
       "subtopic": "Carbohydrate digestion",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "Salivary amylase is secreted in useful amounts, not just traces.",
+        "B": "Salivary amylase works best near neutral pH, not below pH 2.",
+        "D": "It is inactivated by gastric acid before reaching trypsin.",
+        "E": "Salivary amylase can act on cooked starch; that is not the reason."
+      }
     },
     {
       "id": "dq-phys-gi-054",
@@ -2593,7 +2617,13 @@
       "why": "Cl- enters the cell via the basolateral Na+-K+-2Cl- carrier and exits apically through CFTR, drawing Na+ and water into the lumen.",
       "topicId": "gi-intestine",
       "subtopic": "Intestinal secretion",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Water follows salt osmotically; it is not the driving force itself.",
+        "B": "Brunner's glands secrete bicarbonate mucus, not the crypt fluid drive.",
+        "C": "Potassium secretion is not the main driver of crypt fluid secretion.",
+        "E": "Sodium absorption takes fluid out of the lumen; it does not drive secretion."
+      }
     },
     {
       "id": "dq-phys-gi-070",

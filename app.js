@@ -151,6 +151,7 @@
       location.replace(y && yearById(y) && yearById(y).status === 'live' ? '#/' + y : '#/home');
       return;
     }
+    if (r.year && (!yearById(r.year) || yearById(r.year).status !== 'live')) { location.replace('#/home'); return; } // years marked 'soon' (e.g. HB1 while its content is rebuilt) cannot be opened
     S.route = r;
     if (r.year && (r.view === 'year' || r.view === 'sem')) store.set('dq.year', r.year);
     if (r.course) {
@@ -321,7 +322,8 @@
   /* ---------- saved quizzes (one per course) ---------- */
   const saveKey = ck => 'dq.save.' + ck;
   function persistAttempt() { const a = S.attempt; if (a && !a.finished) { a.savedAt = Date.now(); store.set(saveKey(a.courseKey), a); } }
-  function savedAttempts() { return store.keys('dq.save.').map(k => store.get(k, null)).filter(a => a && a.qids && !a.finished); }
+  function savedAttempts() { return store.keys('dq.save.').map(k => store.get(k, null)).filter(a => a && a.qids && !a.finished && yearLive((a.courseKey || '').split(/[./]/)[0])); }
+  function yearLive(id) { const y = yearById(id); return !!y && y.status === 'live'; }
   function resumeCards(filterKey) {
     const list = savedAttempts().filter(a => !filterKey || a.courseKey === filterKey);
     return list.map(a => {

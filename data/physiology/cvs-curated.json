@@ -337,7 +337,13 @@
       "why": "In diastole the AV (mitral and tricuspid) valves are open and the semilunar valves closed, allowing filling.",
       "topicId": "cardiac-cycle",
       "subtopic": "Cardiac cycle",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "The aortic and pulmonary valves are closed in diastole, so not all are open.",
+        "B": "The mitral and tricuspid valves open in diastole to fill the ventricles.",
+        "C": "The aortic valve is closed in diastole, so this pair is wrong.",
+        "E": "The aortic and pulmonary valves close at the start of diastole."
+      }
     },
     {
       "id": "dq-phys-cvs-010",
@@ -1068,7 +1074,7 @@
       "options": [
         {
           "label": "A",
-          "text": "a first-degree heart block"
+          "text": "a first-degree atrioventricular block"
         },
         {
           "label": "B",
@@ -1509,7 +1515,13 @@
       "why": "In heart block the atrium contracts against a closed tricuspid valve, producing a giant 'a' wave.",
       "topicId": "pulses",
       "subtopic": "JVP",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Tricuspid incompetence gives a giant v wave, not a giant a wave.",
+        "B": "Aortic stenosis affects the left heart and does not give a giant a wave.",
+        "C": "Mitral stenosis does not directly cause a giant a wave in the neck veins.",
+        "D": "In atrial fibrillation there is no a wave at all, as the atria do not contract."
+      }
     },
     {
       "id": "dq-phys-cvs-041",
@@ -1731,7 +1743,13 @@
       "why": "Exercise causes vasodilatation in active muscle, lowering peripheral resistance and afterload.",
       "topicId": "cardiac-output",
       "subtopic": "Control",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "B": "Increased blood viscosity would raise resistance and afterload.",
+        "C": "Rising aortic pressure would increase, not decrease, afterload.",
+        "D": "Venoconstriction increases venous return (preload), not reduces afterload.",
+        "E": "Heart rate rises in exercise; reflex bradycardia does not occur."
+      }
     },
     {
       "id": "dq-phys-cvs-047",
@@ -1782,7 +1800,7 @@
         },
         {
           "label": "B",
-          "text": "pulmonary artery pressure"
+          "text": "pulmonary artery pressure gradient"
         },
         {
           "label": "C",
@@ -1877,7 +1895,13 @@
       "why": "Peripheral venous pressure is ~12-18 mmHg, falling to about 4-6 mmHg (CVP) at the right atrium.",
       "topicId": "venous-return",
       "subtopic": "Venous return",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "12-18 mmHg is far above normal central venous pressure.",
+        "B": "25 mmHg is far above normal central venous pressure.",
+        "C": "0 mmHg is lower than the normal resting value of about 4-6 mmHg.",
+        "D": "40 mmHg is far above normal central venous pressure."
+      }
     },
     {
       "id": "dq-phys-cvs-051",
@@ -2206,7 +2230,7 @@
         },
         {
           "label": "E",
-          "text": "resistance of the vessel"
+          "text": "resistance offered by the vessel"
         }
       ],
       "correctAnswer": "D",
@@ -2692,7 +2716,7 @@
         },
         {
           "label": "C",
-          "text": "the average of systolic and diastolic pressure"
+          "text": "the simple arithmetic average of systolic and diastolic pressure"
         },
         {
           "label": "D",
@@ -2973,7 +2997,13 @@
       "why": "Sympathetic vasodilator fibres (to muscle and liver) release acetylcholine - they are cholinergic.",
       "topicId": "neural-humoral",
       "subtopic": "Neural control",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "These fibres release acetylcholine, not a peptide transmitter.",
+        "B": "These fibres release acetylcholine, not a purine such as ATP.",
+        "C": "These fibres release acetylcholine, not histamine.",
+        "E": "Most sympathetic fibres are adrenergic; these unusual ones are cholinergic."
+      }
     },
     {
       "id": "dq-phys-cvs-080",
@@ -3150,7 +3180,7 @@
         },
         {
           "label": "E",
-          "text": "vagus nerve"
+          "text": "vagus nerve via its cardiac branches"
         }
       ],
       "correctAnswer": "D",
@@ -3260,7 +3290,7 @@
         },
         {
           "label": "D",
-          "text": "hypertension with tachycardia"
+          "text": "hypertension with a reflex tachycardia"
         },
         {
           "label": "E",
@@ -3309,7 +3339,13 @@
       "why": "Hypoxia and hypercapnia directly excite the vasomotor centre, raising sympathetic output.",
       "topicId": "reflexes",
       "subtopic": "Chemical control",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "Cortical inhibition would reduce, not stimulate, the vasomotor centre.",
+        "B": "Lung inflation reflexly inhibits the vasomotor centre.",
+        "D": "A rise in arterial oxygen does not stimulate the vasomotor centre.",
+        "E": "Alkalosis does not directly stimulate the vasomotor centre."
+      }
     },
     {
       "id": "dq-phys-cvs-089",
@@ -3417,7 +3453,13 @@
       "why": "Positive g drives blood footward, reducing cerebral perfusion so that vision fails and consciousness is lost.",
       "topicId": "gravity",
       "subtopic": "Acceleration",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "B": "Positive G lowers, rather than raises, arterial pressure at head level.",
+        "C": "Blood pools in the legs, so head veins are not congested.",
+        "D": "Intracranial pressure falls rather than rises with +Gz.",
+        "E": "Pulmonary oedema is not the cause of visual black-out."
+      }
     },
     {
       "id": "dq-phys-cvs-092",
@@ -3905,7 +3947,13 @@
       "why": "About 85% of filtered fluid is reabsorbed by capillaries and roughly 15% is returned via lymph.",
       "topicId": "microcirculation",
       "subtopic": "Starling forces",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "About 85% of filtered fluid is reabsorbed by the capillaries, not the lymphatics.",
+        "B": "1% is too little; the lymphatics return about 15%.",
+        "C": "Not all filtered fluid returns via lymph; most is reabsorbed directly.",
+        "E": "50% is too much; the lymphatics return only about 15% of it."
+      }
     },
     {
       "id": "dq-phys-cvs-105",
@@ -4051,7 +4099,13 @@
       "why": "Lymph drains into the venous system at the subclavian veins (right and left).",
       "topicId": "lymphatics",
       "subtopic": "Lymphatics",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "Lymph does not drain into the hepatic portal system.",
+        "B": "Lymph does not drain into the pulmonary veins at any point.",
+        "D": "Lymph does not drain directly into the inferior vena cava.",
+        "E": "Lymph joins the venous blood before the right atrium, at the neck veins."
+      }
     },
     {
       "id": "dq-phys-cvs-109",
@@ -4152,7 +4206,7 @@
         },
         {
           "label": "E",
-          "text": "the coronary sinus ostium"
+          "text": "the coronary sinus ostium in the right atrium"
         }
       ],
       "correctAnswer": "A",
@@ -4235,7 +4289,13 @@
       "why": "Flow is adequate at rest but inadequate on exertion once a vessel is ~75% occluded, causing angina.",
       "topicId": "coronary",
       "subtopic": "Coronary artery disease",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "A 50% narrowing does not usually limit flow enough to cause angina.",
+        "B": "At 90% narrowing angina may occur even at rest, not only on exertion.",
+        "D": "A 25% narrowing does not limit coronary flow enough to cause angina.",
+        "E": "A 10% narrowing has no real effect on coronary flow."
+      }
     },
     {
       "id": "dq-phys-cvs-114",
@@ -4647,7 +4707,13 @@
       "why": "The lungs act as a blood reservoir; lying down adds about 400 ml to the pulmonary circulation.",
       "topicId": "pulmonary",
       "subtopic": "Pulmonary circulation",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Blood volume in the lungs changes with posture; it is not unchanged.",
+        "B": "Lung blood volume does not fall near zero on lying down.",
+        "C": "Lung blood volume rises by about 400 ml; it does not double.",
+        "E": "Lung blood volume rises, rather than falls, on lying down."
+      }
     },
     {
       "id": "dq-phys-cvs-125",
@@ -4668,7 +4734,7 @@
         },
         {
           "label": "D",
-          "text": "gastroduodenal artery"
+          "text": "inferior pancreaticoduodenal artery"
         },
         {
           "label": "E",

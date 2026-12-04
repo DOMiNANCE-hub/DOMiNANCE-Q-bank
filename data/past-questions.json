@@ -527,7 +527,7 @@
             "B": "Normal laminar arterial flow does not make audible sounds.",
             "C": "There are no sounds to accentuate; the cuff creates them.",
             "D": "Wall vibration happens, but it is driven by turbulent flow through the narrowing.",
-            "E": "Turbulence explains the method."
+            "E": "There is a simple explanation: turbulence under the cuff makes the sounds."
           },
           "topicId": "blood-pressure",
           "subtopic": "Blood pressure measurement",
@@ -757,7 +757,7 @@
             "A": "Plasma oncotic pressure (mainly albumin) pulls fluid back into capillaries.",
             "B": "A positive tissue fluid (interstitial hydrostatic) pressure pushes against filtration.",
             "D": "In this question's Starling framework, lymphatic and tissue-side pressure is counted as opposing filtration.",
-            "E": "C is clearly an exception."
+            "E": "Capillary hydrostatic pressure clearly favours filtration, so 'all' is wrong."
           },
           "topicId": "microcirculation",
           "subtopic": "Starling forces and filtration",
@@ -948,7 +948,7 @@
           "why": "Capillaries are arranged in vast numbers in parallel, so their combined cross-sectional area is huge (about 1000 times that of the aorta). Resistances in parallel add as reciprocals, so total resistance stays low and flow velocity is slow, which helps exchange.",
           "notes": {
             "A": "Capillaries do lack valves, but that does not explain low resistance.",
-            "C": "Vessels in series add resistance.",
+            "C": "Vessels in series add their resistances together, increasing resistance.",
             "D": "Precapillary sphincters open and close at different times, not all together.",
             "E": "The whole cardiac output passes through the capillaries."
           },
@@ -1413,9 +1413,10 @@
           "correctAnswer": "A",
           "why": "Contractility (inotropy) is the strength of contraction independent of preload and heart rate. If output rises with heart rate and LV end-diastolic pressure (a preload index) unchanged, stroke volume must have risen through stronger contraction, i.e. higher contractility.",
           "notes": {
-            "B": "That is a chronotropic effect.",
-            "C": "That is the Frank-Starling (preload) effect.",
-            "D": "Increased contractility shifts the curve up and to the LEFT (more force at the same length)."
+            "B": "A rise in output from a faster heart rate is a chronotropic, not inotropic, effect.",
+            "C": "A rise in output from greater filling is the Frank-Starling (preload) effect.",
+            "D": "Increased contractility shifts the curve up and to the LEFT (more force at the same length).",
+            "E": "Option A correctly defines increased contractility, so 'none' is wrong."
           },
           "topicId": "cardiac-output",
           "subtopic": "Contractility and inotropy",
@@ -1603,10 +1604,10 @@
           "correctAnswer": "B",
           "why": "When P waves and QRS complexes have no fixed relationship (AV dissociation), atrial impulses are not reaching the ventricles. This is complete (third-degree) heart block from failure of AV conduction, and the ventricles are driven by an escape pacemaker.",
           "notes": {
-            "A": "Early repolarisation changes the ST segment.",
+            "A": "Early repolarisation changes the ST segment; it does not separate P from QRS.",
             "C": "SA depression slows or removes P waves but keeps P-QRS linkage.",
             "D": "Slowed AV conduction lengthens the PR interval (first-degree block) but every P is still followed by a QRS.",
-            "E": "LBBB widens the QRS but P-QRS linkage is kept."
+            "E": "Left bundle branch block widens the QRS but keeps the P-QRS link."
           },
           "topicId": "ecg",
           "subtopic": "Rhythm disorders and heart block",
@@ -1984,8 +1985,8 @@
           "correctAnswer": "B",
           "why": "No P waves with normal, narrow QRS complexes means the ventricles are activated normally through the His-Purkinje system from above, but the atria are not driving them. This is a junctional (AV nodal) rhythm, usually at 40-60 beats/min; retrograde P waves may be hidden in the QRS.",
           "notes": {
-            "A": "SA node rhythm produces visible P waves.",
-            "C": "A His bundle focus is possible but less common.",
+            "A": "A rhythm from the SA node produces visible P waves before each QRS.",
+            "C": "A His bundle focus is possible but less common than an AV nodal rhythm.",
             "D": "Purkinje or ventricular foci produce wide, bizarre QRS complexes.",
             "E": "Purkinje or ventricular foci produce wide, bizarre QRS complexes."
           },
@@ -2542,7 +2543,7 @@
             "A": "Rapid contraction alone is tachycardia, which may still be regular.",
             "C": "Valve disorders are structural and are not arrhythmias in themselves.",
             "D": "Valve disorders are structural and are not arrhythmias in themselves.",
-            "E": "A regular beat is normal rhythm."
+            "E": "A regular heartbeat is normal rhythm, the opposite of an arrhythmia."
           },
           "topicId": "ecg",
           "subtopic": "Rhythm disorders and heart block",
@@ -3045,7 +3046,10 @@
           "correctAnswer": "E",
           "why": "After haemorrhage, falling venous return lowers cardiac output (C). Baroreceptor-driven sympathetic activity constricts veins to mobilise stored blood (A) and constricts skin vessels, causing pallor and coldness (B). So E (a, b and c) is the best answer.",
           "notes": {
-            "D": "Splenic contraction is an important reservoir response in animals such as dogs and horses but contributes little in humans."
+            "D": "Splenic contraction is an important reservoir response in animals such as dogs and horses but contributes little in humans.",
+            "A": "Statement a is true: veins constrict to return more blood to the heart.",
+            "B": "Statement b is true: skin blood flow falls as skin vessels constrict.",
+            "C": "Statement c is true: cardiac output falls as venous return drops."
           },
           "topicId": "shock",
           "subtopic": "Haemorrhagic and hypovolaemic shock",
@@ -3386,7 +3390,7 @@
           "correctAnswer": "D",
           "why": "Mean arterial pressure is the time-weighted average (integral) of pressure over one cardiac cycle. It is the pressure that drives flow and is about diastolic + one third of pulse pressure.",
           "notes": {
-            "A": "Pulse pressure is systolic minus diastolic.",
+            "A": "Pulse pressure is systolic minus diastolic pressure, not the integral.",
             "B": "Systolic and diastolic pressures are the peak and trough, not the average.",
             "C": "Systolic and diastolic pressures are the peak and trough, not the average.",
             "E": "Because diastole is longer, MAP is closer to diastolic than systolic pressure."
@@ -3957,8 +3961,8 @@
           "correctAnswer": "B",
           "why": "Absent P waves with normal QRS and T waves mean the ventricles are activated normally through the His-Purkinje system but the atria are not driving them. This is a junctional (AV nodal) rhythm at about 40-60/min; retrograde P waves may be hidden in the QRS.",
           "notes": {
-            "A": "An SA pacemaker produces P waves.",
-            "C": "A His focus is possible but less typical.",
+            "A": "A pacemaker in the SA node would produce visible P waves.",
+            "C": "A focus in the bundle of His is possible but less typical than the AV node.",
             "D": "Purkinje or ventricular foci produce wide, abnormal QRS complexes.",
             "E": "Purkinje or ventricular foci produce wide, abnormal QRS complexes."
           },
@@ -4035,8 +4039,8 @@
           "notes": {
             "A": "Systolic and diastolic values affect firing, but the regulated variable is mean pressure.",
             "B": "Systolic and diastolic values affect firing, but the regulated variable is mean pressure.",
-            "C": "PCO2 and pO2 are sensed by chemoreceptors.",
-            "E": "PCO2 and pO2 are sensed by chemoreceptors."
+            "C": "Blood pCO2 is sensed by chemoreceptors, not baroreceptors.",
+            "E": "Blood pO2 is sensed by chemoreceptors, not baroreceptors."
           },
           "topicId": "reflexes",
           "subtopic": "Arterial baroreceptor reflex",
@@ -4116,7 +4120,8 @@
           },
           "topicId": "ecg",
           "subtopic": "ECG leads and electrode placement",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lockOrder": true
         },
         {
           "id": "set-03-A-039",
@@ -4148,9 +4153,9 @@
           "why": "In exercise, metabolic vasodilation in the large active muscle mass greatly lowers total peripheral resistance, even though vessels constrict in gut, kidney and inactive tissue.",
           "notes": {
             "A": "Stroke volume rises (more venous return and contractility).",
-            "C": "Systolic pressure rises.",
-            "D": "Heart rate rises.",
-            "E": "Muscle blood flow rises many-fold."
+            "C": "Systolic blood pressure rises during exercise, so it does increase.",
+            "D": "Heart rate rises during exercise, so it does increase.",
+            "E": "Muscle blood flow rises many times over during exercise."
           },
           "topicId": "local-regulation",
           "subtopic": "Metabolic vasodilation and hyperaemia",
@@ -4531,7 +4536,7 @@
           "notes": {
             "B": "The cells keep their own membranes; only ions and small molecules pass through gap junctions, with no continuous cytoplasm.",
             "C": "Pacemaking belongs to specialised conducting tissue.",
-            "D": "The junctions ALLOW ion flow.",
+            "D": "The gap junctions between cells allow, rather than impede, ion flow.",
             "E": "The heart obeys the all-or-none law, so a threshold stimulus excites all fibres."
           },
           "topicId": "cardiac-muscle",
@@ -5032,7 +5037,8 @@
           },
           "topicId": "ecg",
           "subtopic": "ECG leads and electrode placement",
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "lockOrder": true
         },
         {
           "id": "set-03-A-064",
@@ -5178,10 +5184,10 @@
           "correctAnswer": "B",
           "why": "In the classical classification of the electrical axis (alpha angle), the 'indifferent' (intermediate, normal) position is about +30 to +60 degrees.",
           "notes": {
-            "A": "+60 to +90 is the vertical position.",
+            "A": "+60 to +90 degrees is the vertical axis position, not indifferent.",
             "D": "+30 to -30 includes the horizontal position and the start of left deviation.",
-            "E": "Beyond -30 is left axis deviation.",
-            "C": "'from -90 upward' is not a defined normal type."
+            "E": "An axis beyond -30 degrees is left axis deviation.",
+            "C": "'From -90 degrees upward' is not a defined normal axis type."
           },
           "topicId": "ecg",
           "subtopic": "Electrical axis",
@@ -6095,7 +6101,7 @@
           "correctAnswer": "B",
           "why": "Bathmotropy means excitability. Sympathetic stimulation (noradrenaline at beta1 receptors) increases excitability, a positive bathmotropic effect, along with positive chrono-, ino- and dromotropic effects.",
           "notes": {
-            "A": "Vagal stimulation is negatively bathmotropic.",
+            "A": "Vagal stimulation lowers excitability, a negative bathmotropic effect.",
             "C": "Atropine and vagotomy only REMOVE vagal inhibition rather than directly stimulating the heart.",
             "D": "Atropine and vagotomy only REMOVE vagal inhibition rather than directly stimulating the heart.",
             "E": "Raised K+ depolarises cells and inactivates Na+ channels, reducing excitability."
@@ -6364,7 +6370,7 @@
             "A": "The threefold wall difference applies to the VENTRICLES (LV vs RV); the atrial walls are similar.",
             "B": "Excitation starts at the SA node in the RIGHT atrium.",
             "C": "The fibrous skeleton blocks direct atrial-ventricular muscle conduction, so the only route is through the AV node and His bundle.",
-            "D": "Atrial systole comes before ventricular systole."
+            "D": "Atrial systole comes before ventricular systole, not at the same time."
           },
           "topicId": "cv-introduction",
           "subtopic": "Heart chambers and valves",
@@ -6554,7 +6560,7 @@
           "notes": {
             "A": "Sympathetic outflow to exercising muscle actually rises, but local metabolites override it (functional sympatholysis).",
             "B": "Capillaries have no smooth muscle; arterioles and precapillary sphincters relax.",
-            "C": "Arterial pressure rises.",
+            "C": "Arterial pressure rises during exercise; it does not fall.",
             "E": "The muscle pump and venous valves keep venous pressure in exercising limbs low."
           },
           "topicId": "local-regulation",
@@ -6858,10 +6864,10 @@
           "correctAnswer": "D",
           "why": "Arterioles are the main resistance vessels. Their smooth-muscle tone creates the largest pressure drop in the circulation, sets total peripheral resistance (the afterload against which the ventricles eject) and controls flow into capillary beds.",
           "notes": {
-            "A": "Exchange is a capillary function.",
-            "B": "Veins hold most of the blood.",
+            "A": "Exchange between plasma and tissues is a capillary function.",
+            "B": "Veins, not arterioles, hold the larger part of the blood volume.",
             "C": "Smoothing of pressure fluctuations is mainly done by the elastic arteries (Windkessel effect).",
-            "E": "Veins are the blood reservoirs."
+            "E": "Veins, not arterioles, act as reservoirs of blood from the capillaries."
           },
           "topicId": "hemodynamics",
           "subtopic": "Functional classes of blood vessels",
@@ -6899,7 +6905,7 @@
           "notes": {
             "B": "Lower resistance can raise stroke volume briefly, but stroke volume cannot stay above venous return; A is the main intrinsic mechanism.",
             "C": "Falling blood volume reduces filling and stroke volume.",
-            "D": "Lower RV output reduces LV filling.",
+            "D": "Lower right ventricular output reduces left ventricular filling and stroke volume.",
             "E": "Venodilation pools blood and reduces venous return."
           },
           "topicId": "cardiac-output",

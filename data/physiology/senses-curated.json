@@ -212,7 +212,7 @@
         },
         {
           "label": "D",
-          "text": "postganglionic sympathetic fibres"
+          "text": "postganglionic sympathetic efferent fibres"
         },
         {
           "label": "E",
@@ -337,7 +337,13 @@
       "why": "The cornea provides roughly 80% of refractive power; the adjustable lens provides about 20%.",
       "topicId": "sen-eye",
       "subtopic": "Refraction",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "The vitreous humour adds little refraction to the eye.",
+        "B": "The aqueous humour adds little refraction to the eye.",
+        "C": "The retina detects light; it does not bend (refract) it.",
+        "E": "The lens adds focusing power but much less than the cornea."
+      }
     },
     {
       "id": "dq-phys-senses-010",
@@ -384,7 +390,7 @@
       "options": [
         {
           "label": "A",
-          "text": "contracts, the zonules relax and the lens becomes more rounded"
+          "text": "contracts, the zonules slacken, the lens rounds up"
         },
         {
           "label": "B",
@@ -445,7 +451,13 @@
       "why": "Presbyopia is the declining near focus of age, corrected with reading or bifocal lenses.",
       "topicId": "sen-eye",
       "subtopic": "Accommodation",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "Glaucoma is raised eye pressure damaging the optic nerve.",
+        "C": "Myopia is short sight, where the eyeball is too long.",
+        "D": "Hypermetropia is long sight, where the eye is too short.",
+        "E": "Astigmatism is uneven curvature of the cornea or lens."
+      }
     },
     {
       "id": "dq-phys-senses-013",
@@ -652,7 +664,7 @@
         },
         {
           "label": "C",
-          "text": "are far more sensitive and mediate night (scotopic) vision"
+          "text": "are far more sensitive and serve night vision"
         },
         {
           "label": "D",
@@ -1009,7 +1021,13 @@
       "why": "Cones adapt first; full dark adaptation is largely reached by ~20 minutes but rods keep improving for hours.",
       "topicId": "sen-eye",
       "subtopic": "Adaptation",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Bleaching of pigment happens in light; dark adaptation takes much longer.",
+        "C": "Cone adaptation is quick but limited; full adaptation takes longer.",
+        "D": "Pupil dilation helps only a little; it is not the main mechanism.",
+        "E": "Cones finish adapting early; rods take the longest."
+      }
     },
     {
       "id": "dq-phys-senses-028",
@@ -1459,7 +1477,13 @@
       "why": "When aqueous outflow cannot keep up with production, intraocular pressure rises and damages the optic nerve.",
       "topicId": "sen-eye",
       "subtopic": "Aqueous humour",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "A stiffening lens causes presbyopia, not glaucoma.",
+        "B": "Failure to regenerate rhodopsin causes night blindness.",
+        "C": "Uneven corneal curvature causes astigmatism, not glaucoma.",
+        "E": "Vitreous does not leak out in glaucoma; aqueous builds up."
+      }
     },
     {
       "id": "dq-phys-senses-040",
@@ -1605,7 +1629,13 @@
       "why": "The stapedius and tensor tympani stiffen the ossicular chain to reduce transmission of loud sounds.",
       "topicId": "sen-ear",
       "subtopic": "Middle ear",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Buccinator and masseter are face and jaw muscles, not ear muscles.",
+        "B": "Levator palpebrae and superior tarsal lift the eyelid.",
+        "D": "Orbicularis oculi and frontalis are muscles of facial expression.",
+        "E": "Cricothyroid and thyroarytenoid are muscles of the larynx."
+      }
     },
     {
       "id": "dq-phys-senses-044",
@@ -2397,7 +2427,13 @@
       "why": "Tonic transmitter release gives a resting discharge that rises or falls as the hair bundle bends toward or away from the kinocilium.",
       "topicId": "sen-ear",
       "subtopic": "Vestibular",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Vestibular hair cells fire in every head position, not only upright.",
+        "B": "Transmitter release falls, rather than rises, with hyperpolarisation.",
+        "C": "Hair cells make graded potentials; afferent nerves fire action potentials.",
+        "E": "They are never silent: they fire at a steady baseline rate."
+      }
     },
     {
       "id": "dq-phys-senses-065",
@@ -2406,7 +2442,7 @@
       "options": [
         {
           "label": "A",
-          "text": "the vestibulospinal tract"
+          "text": "the lateral vestibulospinal tract"
         },
         {
           "label": "B",
@@ -2840,7 +2876,7 @@
         },
         {
           "label": "E",
-          "text": "the nasopharyngeal floor"
+          "text": "the floor of the nasopharynx near the tube"
         }
       ],
       "correctAnswer": "A",
@@ -3037,7 +3073,13 @@
       "why": "Taste cells live only about 250 hours (~10 days) and are continually replaced from basal (type IV) cells.",
       "topicId": "sen-chem",
       "subtopic": "Taste cells",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "B": "Taste cells are replaced throughout life, not permanent.",
+        "C": "Taste cells are replaced about every 10 days, not once in adulthood.",
+        "D": "Taste cells regenerate readily from basal cells after damage.",
+        "E": "Taste cells are among the shortest-lived, not the longest-lived."
+      }
     }
   ]
 }

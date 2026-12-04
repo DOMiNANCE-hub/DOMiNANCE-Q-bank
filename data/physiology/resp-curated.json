@@ -10,7 +10,7 @@
       "options": [
         {
           "label": "A",
-          "text": "inspired by maximal effort over and above a normal tidal inspiration"
+          "text": "inspired with maximal effort beyond a normal tidal breath"
         },
         {
           "label": "B",
@@ -489,7 +489,13 @@
       "why": "Replacement surfactant plus corticosteroids are used; the slide also notes antenatal corticosteroids promote maturation.",
       "topicId": "resp-mech",
       "subtopic": "Surfactant",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "Prolonged 100% oxygen damages the lungs and eyes of premature babies.",
+        "B": "Hyperbaric oxygen does not treat surfactant deficiency.",
+        "D": "A bronchodilator alone does not replace missing surfactant.",
+        "E": "Atropine reduces secretions but does not replace surfactant."
+      }
     },
     {
       "id": "dq-phys-resp-014",
@@ -673,7 +679,13 @@
       "why": "The distensible pulmonary veins can hoard blood; posture changes move about 400 ml in or out of this reservoir.",
       "topicId": "resp-mech",
       "subtopic": "Pulmonary circulation",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "Pulmonary veins are low-resistance vessels, not a throttle.",
+        "B": "Surfactant comes from type II alveolar cells, not the pulmonary veins.",
+        "D": "Pulmonary veins carry blood, not lymph, so they are not lymphatic channels.",
+        "E": "Gas exchange occurs in the alveolar capillaries, not the pulmonary veins."
+      }
     },
     {
       "id": "dq-phys-resp-019",
@@ -743,7 +755,13 @@
       "why": "Lying on the good lung puts it in the dependent position where ventilation and perfusion are best.",
       "topicId": "resp-mech",
       "subtopic": "Ventilation distribution",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "Lying on the diseased side sends more blood to the diseased lung.",
+        "B": "Lying flat does not favour perfusion of the good lung.",
+        "C": "A head-down position is not the advice given for one diseased lung.",
+        "D": "Sitting upright does not favour the good lung over the diseased one."
+      }
     },
     {
       "id": "dq-phys-resp-021",
@@ -866,7 +884,7 @@
       "options": [
         {
           "label": "A",
-          "text": "continuous tonic contraction of their smooth muscle"
+          "text": "continuous tonic contraction of the smooth muscle in their walls"
         },
         {
           "label": "B",
@@ -1573,7 +1591,13 @@
       "why": "Carboxyhaemoglobin is bright red, so the skin looks cherry-red and cyanosis is absent despite tissue hypoxia.",
       "topicId": "resp-gas",
       "subtopic": "Carbon monoxide",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "CO poisoning is not true anaemia; haemoglobin levels are normal.",
+        "C": "Cyanosis needs deoxygenated haemoglobin; carboxyhaemoglobin is red.",
+        "D": "Bluish nail beds are cyanosis, which is not typical of CO poisoning.",
+        "E": "Jaundice comes from haemolysis or liver disease, not CO poisoning."
+      }
     },
     {
       "id": "dq-phys-resp-043",
@@ -1643,7 +1667,13 @@
       "why": "Both gases are fat soluble and diffuse directly through the membrane rather than through water.",
       "topicId": "resp-gas",
       "subtopic": "Diffusion",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "Gases do not need to dissolve in a water layer first; they cross as lipids.",
+        "B": "Oxygen and CO2 do not need protein channels; they pass through lipid directly.",
+        "C": "Surfactant lowers surface tension; it does not carry gases across.",
+        "E": "Gases cross by passive diffusion; they are not actively pumped."
+      }
     },
     {
       "id": "dq-phys-resp-045",
@@ -1675,7 +1705,13 @@
       "why": "CO2's high solubility gives it a greater diffusing capacity despite its small partial-pressure gradient.",
       "topicId": "resp-gas",
       "subtopic": "Diffusion",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "CO2 is actually a larger molecule than oxygen, not smaller.",
+        "B": "Bicarbonate carriage in blood does not explain diffusion across the membrane.",
+        "C": "The CO2 pressure gradient is much smaller than the oxygen gradient.",
+        "D": "Membrane thickness affects both gases; CO2 is not exempt."
+      }
     },
     {
       "id": "dq-phys-resp-046",
@@ -1745,7 +1781,13 @@
       "why": "V/Q → ∞ means ventilation without perfusion (dead space); gas stays like inspired air (≈149 mmHg O2, ≈0 CO2).",
       "topicId": "resp-gas",
       "subtopic": "V/Q matching",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Alveolar gas is not just residual-volume gas; it matches inspired air.",
+        "C": "Gas like mixed venous blood goes with a V/Q of zero (a shunt), not infinity.",
+        "D": "O2 and CO2 pressures are not equal; O2 is high and CO2 very low.",
+        "E": "With no blood flow, no exchange occurs, so the gas stays like inspired air."
+      }
     },
     {
       "id": "dq-phys-resp-048",
@@ -1777,7 +1819,13 @@
       "why": "At the apex ventilation exceeds perfusion, so PO2 is high and flow low — conditions the tubercle bacillus favours.",
       "topicId": "resp-gas",
       "subtopic": "V/Q matching",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Blood flow is least, not greatest, at the apex when upright.",
+        "B": "Airway cartilage does not explain tuberculosis at the apex.",
+        "D": "Surfactant production is not greatest at the apex.",
+        "E": "Intrapleural pressure is most negative at the apex, not least."
+      }
     },
     {
       "id": "dq-phys-resp-049",
@@ -2220,7 +2268,7 @@
         },
         {
           "label": "E",
-          "text": "glossopharyngeal nerve (cranial IX)"
+          "text": "glossopharyngeal nerve (IX)"
         }
       ],
       "correctAnswer": "E",
@@ -2379,7 +2427,13 @@
       "why": "Hypoxic hyperventilation blows off CO2; the hypocapnia opposes the drive, so only a very low PO2 overrides it.",
       "topicId": "resp-control",
       "subtopic": "O2 responses",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "The carotid bodies do not fatigue within a few seconds.",
+        "B": "The curve shift is not the reason the ventilatory response is weak.",
+        "C": "Low oxygen does not directly excite the pneumotaxic centre.",
+        "E": "Arterial oxygen does not return to normal at once."
+      }
     },
     {
       "id": "dq-phys-resp-065",
@@ -2400,7 +2454,7 @@
         },
         {
           "label": "D",
-          "text": "shift the oxygen curve far to the right"
+          "text": "shift the oxygen dissociation curve far to the right"
         },
         {
           "label": "E",
@@ -2411,7 +2465,13 @@
       "why": "When the CO2 response is blunted, hypoxia is the main stimulus; abolishing it with high O2 can depress breathing.",
       "topicId": "resp-control",
       "subtopic": "O2 therapy",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Oxygen does not cause an immediate respiratory alkalosis here.",
+        "B": "Bronchospasm from cold gas is not the main danger described.",
+        "C": "Oxygen therapy cannot cause carbon monoxide poisoning.",
+        "D": "Oxygen does not shift the dissociation curve far to the right."
+      }
     },
     {
       "id": "dq-phys-resp-066",
@@ -2785,7 +2845,13 @@
       "why": "EPO rises with hypoxia and increases haemoglobin over 2–3 days, a key part of acclimatization.",
       "topicId": "resp-env",
       "subtopic": "Altitude",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "2,3-DPG rises within hours, independently of erythropoietin.",
+        "B": "Erythropoietin does not act on the respiratory centre.",
+        "C": "Erythropoietin has no effect on airway smooth muscle.",
+        "D": "Erythropoietin does not reduce plasma volume acutely."
+      }
     },
     {
       "id": "dq-phys-resp-076",
@@ -2817,7 +2883,13 @@
       "why": "Hypoxic arteriolar dilatation raises capillary pressure, leaking fluid into brain and lung — cerebral and pulmonary oedema.",
       "topicId": "resp-env",
       "subtopic": "Altitude",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "B": "Bronchospasm and wheeze are not the result described.",
+        "C": "Methaemoglobinaemia is not caused by high altitude.",
+        "D": "Decompression bubbles affect divers, not climbers at altitude.",
+        "E": "Haemolysis of red cells is not a feature of mountain sickness."
+      }
     },
     {
       "id": "dq-phys-resp-077",
@@ -3077,7 +3149,13 @@
       "why": "Hypotonic fresh water is absorbed into the circulation and lyses red cells; sea water instead draws plasma into the lungs.",
       "topicId": "resp-env",
       "subtopic": "Drowning",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Nitrogen narcosis affects deep divers breathing gas under pressure.",
+        "B": "Carbon monoxide poisoning comes from smoke, not drowning.",
+        "D": "Plasma loss into the lungs is typical of salt-water drowning.",
+        "E": "Decompression sickness comes from rapid ascent after diving."
+      }
     },
     {
       "id": "dq-phys-resp-084",
@@ -3147,7 +3225,13 @@
       "why": "Asphyxia strongly drives respiration and sympathetic output, raising BP, heart rate and catecholamines before eventual collapse.",
       "topicId": "resp-env",
       "subtopic": "Asphyxia",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "Early asphyxia raises, not lowers, blood pressure and heart rate.",
+        "B": "Asphyxia causes acidosis from CO2 build-up, not alkalosis.",
+        "C": "Chemoreceptors are strongly stimulated, not switched off.",
+        "D": "Circulating catecholamines rise, not fall, early in asphyxia."
+      }
     }
   ]
 }

@@ -147,7 +147,13 @@
       "why": "Touch and smell adapt rapidly (phasic); lung-inflation, BP and temperature receptors adapt slowly (tonic).",
       "topicId": "cns-sensory",
       "subtopic": "Sensory coding",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Touch and smell are not pain or position receptors.",
+        "B": "Smell is chemoreceptive but touch is not, so this does not fit the pairing.",
+        "C": "These receptors are not electromagnetic or thermal.",
+        "E": "This reverses the two groups: touch and smell adapt rapidly."
+      }
     },
     {
       "id": "dq-phys-cns-005",
@@ -802,7 +808,7 @@
       "options": [
         {
           "label": "A",
-          "text": "apraxia"
+          "text": "ideomotor apraxia"
         },
         {
           "label": "B",
@@ -1129,7 +1135,13 @@
       "why": "Ascending tracts carry sensory information to the brain; descending (motor) tracts start with a brain part (e.g. cortico-).",
       "topicId": "cns-spinal",
       "subtopic": "Spinal tracts",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "Ascending tracts carry sensory, not motor, information.",
+        "B": "Ascending 'spino-' tracts are sensory, not autonomic.",
+        "C": "Ascending tracts are classed as sensory, not inhibitory.",
+        "D": "Reflexes are local circuits; ascending tracts carry sensation upward."
+      }
     },
     {
       "id": "dq-phys-cns-031",
@@ -1351,7 +1363,13 @@
       "why": "Spinal shock depresses all reflexes below the cut for ~2 weeks; spasticity and hyperreflexia follow.",
       "topicId": "cns-spinal",
       "subtopic": "Cord lesions",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "B": "Reflexes are depressed at first (spinal shock), not exaggerated at once.",
+        "C": "Reflexes are clearly affected after transection, not unchanged.",
+        "D": "Reflexes return after spinal shock, so they are not lost permanently.",
+        "E": "Reflexes are absent or depressed at first, not normal but slowed."
+      }
     },
     {
       "id": "dq-phys-cns-037",
@@ -1725,7 +1743,13 @@
       "why": "The crossed lateral corticospinal tract controls contralateral limb muscles; the uncrossed anterior tract handles axial/trunk muscles.",
       "topicId": "cns-motor",
       "subtopic": "Descending pathways",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "B": "Axial and trunk muscles are controlled mainly by the anterior tract.",
+        "C": "Autonomic functions are not the role of the corticospinal tract.",
+        "D": "The face is controlled by the corticobulbar tract, not corticospinal.",
+        "E": "The lateral tract controls the opposite limbs, not both sides of the trunk."
+      }
     },
     {
       "id": "dq-phys-cns-047",
@@ -1757,7 +1781,13 @@
       "why": "UMN lesions give spastic paralysis, brisk reflexes and little wasting; LMN lesions give flaccid paralysis with atrophy and fibrillation.",
       "topicId": "cns-motor",
       "subtopic": "Motor lesions",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "Loss of pain and temperature only is a sensory tract lesion.",
+        "C": "Flaccid paralysis with wasting and fibrillations is a lower motor neuron lesion.",
+        "D": "Intention tremor and past-pointing are cerebellar signs.",
+        "E": "Resting tremor and cogwheel rigidity are signs of Parkinson disease."
+      }
     },
     {
       "id": "dq-phys-cns-048",
@@ -2169,7 +2199,13 @@
       "why": "Spinocerebellar neurons conduct very rapidly, telling the cerebellum what motor signals have arrived at the cord.",
       "topicId": "cns-cerebellum",
       "subtopic": "Cerebellar pathways",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "The vestibulocerebellar tract carries balance signals, not motor feedback.",
+        "B": "The rubrospinal tract is a motor output tract, not cerebellar input.",
+        "D": "The corticopontocerebellar pathway carries the motor plan, not feedback.",
+        "E": "The olivocerebellar tract is not the fastest feedback pathway described."
+      }
     },
     {
       "id": "dq-phys-cns-059",
@@ -2619,7 +2655,13 @@
       "why": "The nigrostriatal dopamine projection is inhibitory; its loss causes Parkinson's disease.",
       "topicId": "cns-basal",
       "subtopic": "Basal ganglia transmitters",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "A": "The lecture describes the nigrostriatal dopamine projection as inhibitory.",
+        "B": "These nigrostriatal fibres release dopamine, not acetylcholine.",
+        "C": "These nigrostriatal fibres release dopamine, not noradrenaline.",
+        "D": "These nigrostriatal fibres release dopamine, not glutamate."
+      }
     },
     {
       "id": "dq-phys-cns-071",
@@ -2651,7 +2693,13 @@
       "why": "Cortical input to the striatum is excitatory and cholinergic (ACh); dopamine and GABA pathways are inhibitory.",
       "topicId": "cns-basal",
       "subtopic": "Basal ganglia transmitters",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "notes": {
+        "B": "Dopamine comes from the substantia nigra, not the cortex.",
+        "C": "GABA is an inhibitory transmitter within the basal ganglia.",
+        "D": "Glycine is an inhibitory transmitter, mainly in the spinal cord.",
+        "E": "Noradrenaline is not the cortical transmitter named for this pathway."
+      }
     },
     {
       "id": "dq-phys-cns-072",
@@ -2683,7 +2731,13 @@
       "why": "The basal ganglia act like brakes, suppressing unwanted movement so posture and voluntary action are balanced.",
       "topicId": "cns-basal",
       "subtopic": "Basal ganglia function",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "The basal ganglia are not simple reflex centres for movement.",
+        "C": "Most basal ganglia output is inhibitory, not excitatory.",
+        "D": "The basal ganglia control movement; they are not purely sensory.",
+        "E": "The basal ganglia are not mainly autonomic centres."
+      }
     },
     {
       "id": "dq-phys-cns-073",
@@ -3513,7 +3567,13 @@
       "why": "The tentorium cerebelli is a fold of the meninges; 'infratentorial' means in the hindbrain or brainstem.",
       "topicId": "cns-brain",
       "subtopic": "Meninges",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "notes": {
+        "A": "The basal ganglia are deep grey matter, not a dural fold.",
+        "B": "The corpus callosum joins the hemispheres; it is not a dural fold.",
+        "C": "The reticular formation is a brainstem network, not a membrane.",
+        "E": "The ventricles are fluid spaces, not a membrane fold."
+      }
     },
     {
       "id": "dq-phys-cns-095",
@@ -3606,7 +3666,7 @@
         },
         {
           "label": "C",
-          "text": "skeletal muscle"
+          "text": "skeletal muscle fibres"
         },
         {
           "label": "D",
