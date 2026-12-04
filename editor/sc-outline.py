@@ -307,6 +307,17 @@ ST += [
    T("b", "Name the small space between ii and iii", ("Ventricle (sinus) of the larynx", "A recess on each side between the vestibular and vocal folds. Its upward pouch is the saccule, whose glands keep the vocal folds moist."), ["ventricle of the larynx", "laryngeal ventricle", "sinus of the larynx", "laryngeal sinus", "ventricle"])]),
 ]
 
+
+# ---------- 2026 virtual gross practical session 4 (Anatomy practical session 6): blood supply of the trunk and lower limb ----------
+VG.update({"s4-": "Virtual Gross 4 (Practical 6: blood supply of the trunk and lower limb)"})
+ST += [
+ ("OL53", "s4-D", "ll", "cadaver", "Front of the thighs: main vessels", [
+   S("i", L("i"), ("Femoral artery", "In the femoral triangle the femoral artery lies between the femoral nerve (lateral) and the femoral vein (medial): remember NAVY from lateral to medial (Nerve, Artery, Vein, Y-fronts). It begins at the midinguinal point as the continuation of the external iliac artery."), ["femoral artery", "common femoral artery", "superficial femoral artery"]),
+   S("ii", L("ii"), ("Great saphenous vein", "The longest vein in the body. It starts in front of the medial malleolus, climbs the medial side of the leg and thigh in the superficial fascia, and ends in the femoral vein at the saphenous opening, 3-4 cm below and lateral to the pubic tubercle. It is used for bypass grafts and is the vein that becomes varicose."), ["great saphenous vein", "long saphenous vein", "saphenous vein", "great saphenous"]),
+   T("b", "Where does i become the popliteal artery?", ("At the adductor hiatus (opening in adductor magnus)", "The femoral artery leaves the femoral triangle, runs in the adductor canal under sartorius, then passes through the adductor hiatus into the popliteal fossa."), ["adductor hiatus", "hiatus in adductor magnus", "opening in adductor magnus", "adductor magnus hiatus"]),
+   T("c", "Name the large branch that i gives off about 4 cm below the inguinal ligament to supply the thigh muscles", ("Profunda femoris (deep femoral) artery", "It runs deep, behind adductor longus, and gives the medial and lateral circumflex femoral arteries and the perforating arteries."), ["profunda femoris", "profunda femoris artery", "deep femoral artery", "deep artery of the thigh"])]),
+]
+
 # Image MCQ options: first is the right answer (the app shuffles); right answer never the longest
 OPTS = {
  "Inferior mediastinum": ["Inferior mediastinum", "Superior mediastinum", "Anterior mediastinum", "Posterior mediastinum", "Thoracic inlet"],
@@ -402,6 +413,8 @@ OPTS = {
  "Left ventricle_": None,
 }
 OPTS.update({
+ "Femoral artery": ["Femoral artery", "Femoral vein", "Femoral nerve", "Great saphenous vein", "Profunda femoris artery"],
+ "Great saphenous vein": ["Great saphenous vein", "Femoral vein", "Small saphenous vein", "Femoral artery", "Obturator nerve"],
  "Left phrenic nerve": ["Left phrenic nerve", "Left vagus nerve", "Left recurrent laryngeal nerve", "Left sympathetic trunk", "Thoracic duct"],
  "Left dome of the diaphragm": ["Left dome of the diaphragm", "Right dome of the diaphragm", "Central tendon of diaphragm", "Fibrous pericardium (cut)", "Left crus of the diaphragm"],
  "Central tendon of the diaphragm": ["Central tendon of the diaphragm", "Right crus of the diaphragm (cut)", "Median arcuate ligament (aortic)", "Fibrous pericardium (base)", "Left dome of the diaphragm"],
