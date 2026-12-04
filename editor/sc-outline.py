@@ -494,6 +494,13 @@ def images(src):
         out[key] = d
     return out
 
+# "By practical" sets: one per outline, in teaching order (station field "prac"; the old combined sets stay in "set")
+PRAC = {"vg1": ("pr-vg1", "Virtual Gross 1: mediastinum and pericardium"), "vg2": ("pr-vg2", "Virtual Gross 2: the heart"),
+        "vg3": ("pr-vg3", "Virtual Gross 3: vessels of the head, neck and upper limb"), "s4": ("pr-vg4", "Virtual Gross 4: vessels of the trunk and lower limb"),
+        "s10": ("pr-s10", "Session 10: thoracic wall, nose, pharynx and larynx"), "vg7": ("pr-vg7", "Session 11 (Virtual Gross 7): trachea, pleura and lungs"),
+        "s15": ("pr-s15", "Session 15: mouth to anal canal"), "s16": ("pr-s16", "Session 16: abdominal walls and peritoneum")}
+PRAC_SETS = [{"id": v[0], "title": v[1], "prac": True} for v in PRAC.values()]
+
 def stations(order0=0):
     import glob
     from PIL import Image
@@ -505,7 +512,7 @@ def stations(order0=0):
         if os.path.exists(os.path.join(R, p14)): im.update(src2x=p14, w2x=Image.open(os.path.join(R, p14)).size[0])
         im["alt"] = "Specimen from the lecturers' %s outline, with the lecturers' labels" % VG[key[:3]].split(' (')[0]
         im["credit"] = {"by": "KNUST Anatomy lecturers' virtual practical outline", "lic": "used with permission", "url": "", "note": "cropped; labels as set"}
-        res.append({"id": "GP-" + sid, "spec": spec, "system": sysid, "set": "gset-2" if key[:3] in ("vg1", "vg2", "vg3", "vg7") else "gset-3", "order": order0 + i, "title": "Station %d" % (i + 1),
+        res.append({"prac": PRAC[key.split("-")[0]][0], "id": "GP-" + sid, "spec": spec, "system": sysid, "set": "gset-2" if key[:3] in ("vg1", "vg2", "vg3", "vg7") else "gset-3", "order": order0 + i, "title": "Station %d" % (i + 1),
                     "lead": VG[key[:3]].split(": ")[0].rstrip(")") + "), specimen " + key.split("-", 1)[1] + ".", "image": im, "pointers": [], "questions": qs, "name": name})
     return res
 

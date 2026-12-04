@@ -10677,11 +10677,291 @@
    ]
   },
   {
+   "id": "MM-20",
+   "spec": "model",
+   "system": "thorax",
+   "set": "mset-1",
+   "order": 38,
+   "title": "Lungs and larynx model",
+   "view": "Seen from the front. The body's right is on your left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Lungs, heart and larynx from the front (model)",
+   "image": {
+    "src": "img/sc/mast-ob-lungs2-900.webp",
+    "w": 500,
+    "h": 775,
+    "src2x": "img/sc/mast-ob-lungs2-1400.webp",
+    "w2x": 500,
+    "alt": "Model of both lungs from the front with the heart between them, the trachea and larynx above and the diaphragm below",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "lic": "used with permission",
+     "url": "",
+     "note": "labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Horizontal fissure",
+     "opts": [
+      "Horizontal fissure",
+      "Middle lobe of the right lung",
+      "Upper lobe of the right lung",
+      "Diaphragm",
+      "Oblique fissure"
+     ],
+     "explain": "The horizontal fissure is found only in the right lung. It separates the upper lobe from the middle lobe.",
+     "pins": [
+      {
+       "x": 0.26,
+       "y": 0.733,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Its surface marking runs along which costal cartilage?",
+     "answer": "4th costal cartilage",
+     "opts": [
+      "4th costal cartilage",
+      "2nd costal cartilage",
+      "6th costal cartilage",
+      "8th costal cartilage",
+      "1st costal cartilage"
+     ],
+     "explain": "The horizontal fissure runs from the oblique fissure in the midaxillary line forward along the 4th rib and 4th costal cartilage to the sternum.",
+     "pins": [
+      {
+       "x": 0.26,
+       "y": 0.733,
+       "c": "red"
+      }
+     ],
+     "about": "Horizontal fissure"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Middle lobe of the right lung",
+     "opts": [
+      "Middle lobe of the right lung",
+      "Horizontal fissure",
+      "Diaphragm",
+      "Upper lobe of the right lung",
+      "Lower lobe of the right lung"
+     ],
+     "explain": "The middle lobe lies between the horizontal and oblique fissures. Only the right lung has one; the lingula of the left lung is its partner.",
+     "pins": [
+      {
+       "x": 0.28,
+       "y": 0.79,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Where on the chest wall do you mainly listen to it?",
+     "answer": "Front of the right chest, below the 4th rib",
+     "opts": [
+      "Front of the right chest, below the 4th rib",
+      "Back of the right chest, below the scapula",
+      "Right axilla, above the 4th rib",
+      "Above the right clavicle",
+      "Right back, at the level of T2"
+     ],
+     "explain": "The middle lobe lies mainly in front, so you listen to it on the front of the right chest below the 4th rib. The lower lobes are heard mainly from the back.",
+     "pins": [
+      {
+       "x": 0.28,
+       "y": 0.79,
+       "c": "red"
+      }
+     ],
+     "about": "Middle lobe of the right lung"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Cardiac notch",
+     "opts": [
+      "Cardiac notch",
+      "Upper lobe of the left lung",
+      "Middle lobe of the right lung",
+      "Horizontal fissure",
+      "Cardiac impression"
+     ],
+     "explain": "The cardiac notch is the deep dent in the front border of the left lung, where the heart pushes out to the left.",
+     "pins": [
+      {
+       "x": 0.654,
+       "y": 0.723,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "What is the tongue-like part of the lung just below this notch called?",
+     "answer": "Lingula",
+     "opts": [
+      "Lingula",
+      "Middle lobe",
+      "Apex",
+      "Cardiac impression",
+      "Azygos lobe"
+     ],
+     "explain": "Below the cardiac notch, the upper lobe of the left lung sends a thin tongue forward over the heart, the lingula. It matches the middle lobe of the right lung.",
+     "pins": [
+      {
+       "x": 0.654,
+       "y": 0.723,
+       "c": "red"
+      }
+     ],
+     "about": "Cardiac notch"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Trachea",
+     "opts": [
+      "Trachea",
+      "Thyroid cartilage",
+      "Upper lobe of the right lung",
+      "Upper lobe of the left lung",
+      "Oesophagus"
+     ],
+     "explain": "The trachea runs from the cricoid cartilage (C6) down to the carina at the level of the sternal angle (T4/T5), held open by C-shaped rings of cartilage.",
+     "pins": [
+      {
+       "x": 0.44,
+       "y": 0.338,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which main bronchus is shorter, wider and more vertical?",
+     "answer": "Right main bronchus",
+     "opts": [
+      "Right main bronchus",
+      "Left main bronchus",
+      "Both are the same",
+      "The eparterial bronchus only",
+      "The lingular bronchus"
+     ],
+     "explain": "The right main bronchus is shorter, wider and more vertical, so inhaled objects usually go into the right lung.",
+     "pins": [
+      {
+       "x": 0.44,
+       "y": 0.338,
+       "c": "red"
+      }
+     ],
+     "about": "Trachea"
+    },
+    {
+     "k": "p5",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Diaphragm",
+     "opts": [
+      "Diaphragm",
+      "Middle lobe of the right lung",
+      "Horizontal fissure",
+      "Upper lobe of the right lung",
+      "Pericardium"
+     ],
+     "explain": "The dome-shaped diaphragm forms the floor of the thorax. Both lungs rest on it.",
+     "pins": [
+      {
+       "x": 0.31,
+       "y": 0.923,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p5a",
+     "type": "short",
+     "text": "Which nerve is its only motor supply?",
+     "answer": "Phrenic nerve (C3, C4, C5)",
+     "opts": [
+      "Phrenic nerve (C3, C4, C5)",
+      "Vagus nerve",
+      "Lower intercostal nerves",
+      "Accessory nerve",
+      "Sympathetic trunk"
+     ],
+     "explain": "Only the phrenic nerves (C3, C4, C5) move the diaphragm. \"C3, 4, 5 keeps the diaphragm alive.\"",
+     "pins": [
+      {
+       "x": 0.31,
+       "y": 0.923,
+       "c": "red"
+      }
+     ],
+     "about": "Diaphragm"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Upper lobe of the right lung | Upper lobe of the left lung | Thyroid cartilage",
+     "opts": [
+      "Upper lobe of the right lung | Upper lobe of the left lung | Thyroid cartilage",
+      "Thyroid cartilage | Upper lobe of the left lung | Upper lobe of the right lung",
+      "Upper lobe of the right lung | Thyroid cartilage | Upper lobe of the left lung",
+      "Upper lobe of the right lung | Thyroid cartilage | Horizontal fissure",
+      "Thyroid cartilage | Upper lobe of the left lung | Trachea"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The upper lobe of the right lung lies above the horizontal fissure and reaches up to the apex.. Green: The left lung has only two lobes. The upper lobe forms most of its front surface and includes the lingula.. Yellow: The thyroid cartilage is the largest cartilage of the larynx. Its two plates meet in front to form the laryngeal prominence (Adam's apple)..",
+     "pins": [
+      {
+       "x": 0.21,
+       "y": 0.58,
+       "c": "red"
+      },
+      {
+       "x": 0.768,
+       "y": 0.58,
+       "c": "green"
+      },
+      {
+       "x": 0.46,
+       "y": 0.123,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "MP-05",
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 38,
+   "order": 39,
    "title": "Scapula",
    "view": "Seen from behind. The shoulder end is at the top left.",
    "replaces": [
@@ -10970,7 +11250,7 @@
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 39,
+   "order": 40,
    "title": "Humerus",
    "view": "Seen from behind. The shoulder end is at the top left, the elbow end at the bottom right.",
    "replaces": [
@@ -11323,7 +11603,7 @@
    "spec": "bone",
    "system": "ll",
    "set": "mset-1",
-   "order": 40,
+   "order": 41,
    "title": "Femur",
    "view": "Seen from behind. The hip end is on the right, the knee end on the left.",
    "replaces": [
@@ -11697,7 +11977,7 @@
    "spec": "bone",
    "system": "hn",
    "set": "mset-1",
-   "order": 41,
+   "order": 42,
    "title": "Skull: internal base",
    "view": "Seen from above, skull cap removed. The face end is on the right.",
    "replaces": [
@@ -11986,7 +12266,7 @@
    "spec": "bone",
    "system": "back",
    "set": "mset-1",
-   "order": 42,
+   "order": 43,
    "title": "Vertebra",
    "view": "Seen end-on. The front of the bone is at the top.",
    "replaces": [
@@ -12210,7 +12490,7 @@
    "spec": "bone",
    "system": "back",
    "set": "mset-1",
-   "order": 43,
+   "order": 44,
    "title": "Vertebra",
    "view": "Seen from the side. The front is on the right; the bone is upside down, so the spine points up.",
    "replaces": [
@@ -12455,7 +12735,7 @@
    "spec": "bone",
    "system": "abdpel",
    "set": "mset-1",
-   "order": 44,
+   "order": 45,
    "title": "Sacrum",
    "view": "Seen from the front (pelvic surface). The top of the bone is at the top.",
    "replaces": [
@@ -12636,7 +12916,7 @@
    "spec": "bone",
    "system": "hn",
    "set": "mset-1",
-   "order": 45,
+   "order": 46,
    "title": "Skull: front of the cranial floor",
    "view": "Close-up seen from above. The front of the skull is at the top right.",
    "replaces": [
@@ -12861,7 +13141,7 @@
    "spec": "bone",
    "system": "hn",
    "set": "mset-1",
-   "order": 46,
+   "order": 47,
    "title": "Newborn skull",
    "view": "Seen from the front and above. The face is at the bottom.",
    "replaces": [
@@ -13014,7 +13294,7 @@
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 47,
+   "order": 48,
    "title": "Clavicle",
    "view": "Two right clavicles. Top: seen from above; bottom: from below.",
    "replaces": [
@@ -13195,7 +13475,7 @@
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 48,
+   "order": 49,
    "title": "Scapula",
    "view": "The top of the bone seen from above.",
    "replaces": [
@@ -13333,7 +13613,7 @@
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 49,
+   "order": 50,
    "title": "Ulna",
    "view": "Upper ends. Left: seen from the side; middle and right: from the front.",
    "replaces": [
@@ -13514,7 +13794,7 @@
    "spec": "bone",
    "system": "ll",
    "set": "mset-1",
-   "order": 50,
+   "order": 51,
    "title": "Fibula",
    "view": "Top: seen from the front; bottom: from behind. The knee end is on the left.",
    "replaces": [
@@ -13674,7 +13954,7 @@
    "spec": "bone",
    "system": "ll",
    "set": "mset-1",
-   "order": 51,
+   "order": 52,
    "title": "Patella",
    "view": "Three patellae seen from behind. The upper border is at the top.",
    "replaces": [
@@ -13812,7 +14092,7 @@
    "spec": "bone",
    "system": "ll",
    "set": "mset-1",
-   "order": 52,
+   "order": 53,
    "title": "Tibia",
    "view": "Lower end seen from the front.",
    "replaces": [

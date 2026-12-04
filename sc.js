@@ -35,7 +35,7 @@
     { id: 'cvslymph', title: 'Cardiovascular and lymphoid', emo: '🫀', members: ['cvs', 'lymph'] },
     { id: 'basic', title: 'Basic tissues', emo: '🧫', members: ['epi', 'ct', 'muscle', 'nerve'] }];
   const grpOf = id => GROUPS.find(g => g.id === id);
-  const inScope = (st, scope, id) => scope === 'set' ? st.set === id : scope === 'grps' ? (grpOf(id) || { members: [] }).members.indexOf(st.system) >= 0 : st.system === id;
+  const inScope = (st, scope, id) => scope === 'set' ? (st.set === id || st.prac === id) : scope === 'grps' ? (grpOf(id) || { members: [] }).members.indexOf(st.system) >= 0 : st.system === id;
   const scopeTitle = (d, scope, id) => scope === 'set' ? ((d.sets || []).find(x => x.id === id) || {}).title : scope === 'grps' ? (grpOf(id) || {}).title : ((d.systems || []).find(x => x.id === id) || {}).title;
 
   /* ---------- data ---------- */
@@ -529,8 +529,10 @@
   }
   function vColl(r, d) {
     const coll = r.sc[0], count = {}, setCount = {};
-    d.stations.forEach(s => { count[s.system] = (count[s.system] || 0) + 1; if (s.set) setCount[s.set] = (setCount[s.set] || 0) + 1; });
-    const sets = (d.sets || []).filter(x => setCount[x.id]).map(x => row(base(r) + '/' + coll + '/set/' + x.id, I.folders, x.title, setCount[x.id] + ' stations')).join('');
+    d.stations.forEach(s => { count[s.system] = (count[s.system] || 0) + 1; [s.set, s.prac].forEach(k => { if (k) setCount[k] = (setCount[k] || 0) + 1; }); });
+    const setRow = x => row(base(r) + '/' + coll + '/set/' + x.id, I.folders, x.title, setCount[x.id] + ' station' + (setCount[x.id] === 1 ? '' : 's'));
+    const sets = (d.sets || []).filter(x => setCount[x.id] && !x.prac).map(setRow).join('');
+    const pracs = (d.sets || []).filter(x => setCount[x.id] && x.prac).map(setRow).join(''); // one row per lecturers' practical outline
     const n = c => c + ' station' + (c === 1 ? '' : 's');
     const groups = (coll === 'past' || coll === 'originals') ? GROUPS.filter(g => g.members.filter(m => count[m]).length > 1) : [];
     const grouped = new Set(); groups.forEach(g => g.members.forEach(m => grouped.add(m)));
@@ -538,7 +540,7 @@
       .concat((d.systems || []).filter(x => count[x.id] && !grouped.has(x.id)).map(x => row(base(r) + '/' + coll + '/sys/' + x.id, D.emo(x.emo || '🔬'), x.title, n(count[x.id])))).join('');
     return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: COLL[coll], href: base(r) + '/' + coll }]) + '<h1>' + COLL[coll] + '</h1>' +
       (d.stations.length ? '' : '<p class="empty">Stations are being checked and will appear here soon.</p>') +
-      (sets ? '<h2>Full sets</h2><div class="list cols">' + sets + '</div>' : '') + (sys ? '<h2>By system</h2><div class="list cols">' + sys + '</div>' : ''));
+      (sets ? '<h2>Full sets</h2><div class="list cols">' + sets + '</div>' : '') + (pracs ? '<h2>By practical</h2><div class="list cols">' + pracs + '</div>' : '') + (sys ? '<h2>By system</h2><div class="list cols">' + sys + '</div>' : ''));
   }
   function vGroup(r, d) { // a broad system: all of it, or one subtopic
     const coll = r.sc[0], g = grpOf(r.sc[2]) || { title: r.sc[2], members: [] }, count = {};
