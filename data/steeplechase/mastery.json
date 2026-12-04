@@ -10204,11 +10204,403 @@
    ]
   },
   {
+   "id": "MM-18",
+   "spec": "model",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 36,
+   "title": "Stomach model",
+   "view": "Front wall peeled back. The oesophagus is at the top, the duodenum on the left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Stomach: wall layers and regions (model)",
+   "image": {
+    "src": "img/sc/mast-ob-stomach-900.webp",
+    "w": 900,
+    "h": 683,
+    "src2x": "img/sc/mast-ob-stomach-1400.webp",
+    "w2x": 1280,
+    "alt": "Model of the stomach with the front wall partly peeled back to show its muscle layers and the folds inside, the oesophagus at the top and the duodenum on the left",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "lic": "used with permission",
+     "url": "",
+     "note": "labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Cardia",
+     "opts": [
+      "Cardia",
+      "Oesophagus",
+      "Fundus",
+      "Rugae",
+      "Pyloric antrum"
+     ],
+     "explain": "The cardia is the region around the opening of the oesophagus into the stomach.",
+     "pins": [
+      {
+       "x": 0.64,
+       "y": 0.276,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "What mainly stops acid flowing back up into the oesophagus here?",
+     "answer": "The lower oesophageal sphincter mechanism",
+     "opts": [
+      "The lower oesophageal sphincter mechanism",
+      "The pyloric sphincter closing tightly",
+      "The upper oesophageal sphincter muscle",
+      "The rugae folding shut over the cardiac opening",
+      "The greater omentum pressing upwards"
+     ],
+     "explain": "There is no thick anatomical sphincter at the cardia. A \"physiological\" lower oesophageal sphincter (smooth muscle tone, the right crus of the diaphragm and the sharp angle of entry) stops reflux. When it fails you get heartburn (GORD).",
+     "pins": [
+      {
+       "x": 0.64,
+       "y": 0.276,
+       "c": "red"
+      }
+     ],
+     "about": "Cardia"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Muscularis externa",
+     "opts": [
+      "Muscularis externa",
+      "Body of the stomach",
+      "Pyloric antrum",
+      "Rugae",
+      "Mucosa"
+     ],
+     "explain": "The front wall is peeled back to show the muscularis externa, the thick muscle coat of the stomach.",
+     "pins": [
+      {
+       "x": 0.61,
+       "y": 0.66,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which muscle layer does the stomach have that the rest of the gut lacks?",
+     "answer": "An inner oblique layer",
+     "opts": [
+      "An inner oblique layer",
+      "An outer longitudinal layer",
+      "A middle circular layer",
+      "A muscularis mucosae",
+      "A skeletal muscle layer"
+     ],
+     "explain": "Most of the gut has two muscle layers: inner circular and outer longitudinal. The stomach adds an innermost oblique layer, which helps it churn food.",
+     "pins": [
+      {
+       "x": 0.61,
+       "y": 0.66,
+       "c": "red"
+      }
+     ],
+     "about": "Muscularis externa"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Fundus | Oesophagus | Rugae | Body of the stomach",
+     "opts": [
+      "Fundus | Oesophagus | Rugae | Body of the stomach",
+      "Fundus | Body of the stomach | Rugae | Oesophagus",
+      "Fundus | Rugae | Oesophagus | Body of the stomach",
+      "Fundus | Duodenum | Rugae | Body of the stomach",
+      "Muscularis externa | Oesophagus | Rugae | Body of the stomach"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The fundus is the dome of the stomach, above the level where the oesophagus enters.. Green: The oesophagus enters the stomach at the cardia, just below the diaphragm.. Yellow: Rugae are folds of the stomach lining. They flatten out as the stomach fills.. Blue: The body is the large main part of the stomach, between the fundus and the pyloric antrum. Most acid-secreting (parietal) cells are here..",
+     "pins": [
+      {
+       "x": 0.84,
+       "y": 0.247,
+       "c": "red"
+      },
+      {
+       "x": 0.602,
+       "y": 0.098,
+       "c": "green"
+      },
+      {
+       "x": 0.82,
+       "y": 0.463,
+       "c": "yellow"
+      },
+      {
+       "x": 0.86,
+       "y": 0.7,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Pyloric antrum | Pyloric sphincter | Duodenum",
+     "opts": [
+      "Pyloric antrum | Pyloric sphincter | Duodenum",
+      "Duodenum | Pyloric sphincter | Pyloric antrum",
+      "Pyloric sphincter | Pyloric antrum | Duodenum",
+      "Duodenum | Pyloric sphincter | Rugae",
+      "Cardia | Pyloric antrum | Duodenum"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The pyloric antrum is the wide first part of the pyloric region. It grinds food and holds G cells that make gastrin.. Green: The pyloric sphincter is a true sphincter of thick circular muscle. It controls emptying into the duodenum.. Yellow: The duodenum is the first part of the small intestine, starting at the pylorus..",
+     "pins": [
+      {
+       "x": 0.336,
+       "y": 0.731,
+       "c": "red"
+      },
+      {
+       "x": 0.205,
+       "y": 0.592,
+       "c": "green"
+      },
+      {
+       "x": 0.105,
+       "y": 0.664,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MM-19",
+   "spec": "model",
+   "system": "abdpel",
+   "set": "mset-1",
+   "order": 37,
+   "title": "Abdominal vessels model",
+   "view": "Seen from the front. The body's right is on your left: liver top left, spleen top right.",
+   "replaces": [],
+   "lead": "",
+   "name": "Abdominal aorta and its branches (model)",
+   "image": {
+    "src": "img/sc/mast-ob-aorta-900.webp",
+    "w": 550,
+    "h": 648,
+    "src2x": "img/sc/mast-ob-aorta-1400.webp",
+    "w2x": 550,
+    "alt": "Vascular model of the abdomen with red arteries and blue veins, the liver and spleen at the top and the left kidney on the right",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "lic": "used with permission",
+     "url": "",
+     "note": "labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Coeliac trunk",
+     "opts": [
+      "Coeliac trunk",
+      "Abdominal aorta",
+      "Hepatic artery",
+      "Splenic artery",
+      "Superior mesenteric artery"
+     ],
+     "explain": "The coeliac trunk is the first unpaired branch of the abdominal aorta, at T12. It supplies the foregut.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.177,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which three branches does it give?",
+     "answer": "Left gastric, splenic, common hepatic",
+     "opts": [
+      "Left gastric, splenic, common hepatic",
+      "Right gastric, splenic, cystic",
+      "Left gastric, renal, gonadal",
+      "Splenic, superior mesenteric, hepatic",
+      "Common hepatic, middle colic, splenic"
+     ],
+     "explain": "The coeliac trunk splits almost at once into the left gastric, splenic and common hepatic arteries. They supply the stomach, liver, gallbladder, spleen, pancreas and first half of the duodenum.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.177,
+       "c": "red"
+      }
+     ],
+     "about": "Coeliac trunk"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Superior mesenteric artery",
+     "opts": [
+      "Superior mesenteric artery",
+      "Inferior mesenteric artery",
+      "Renal artery",
+      "Hepatic artery",
+      "Coeliac trunk"
+     ],
+     "explain": "The superior mesenteric artery leaves the aorta at L1, just below the coeliac trunk. It supplies the midgut.",
+     "pins": [
+      {
+       "x": 0.451,
+       "y": 0.417,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which vein is squeezed between it and the aorta in \"nutcracker syndrome\"?",
+     "answer": "Left renal vein",
+     "opts": [
+      "Left renal vein",
+      "Right renal vein",
+      "Inferior vena cava",
+      "Splenic vein",
+      "Portal vein"
+     ],
+     "explain": "The left renal vein crosses in front of the aorta, just under the superior mesenteric artery. If the angle between them is narrow, the vein can be squeezed.",
+     "pins": [
+      {
+       "x": 0.451,
+       "y": 0.417,
+       "c": "red"
+      }
+     ],
+     "about": "Superior mesenteric artery"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Inferior mesenteric artery | Splenic artery | Renal artery | Hepatic artery",
+     "opts": [
+      "Inferior mesenteric artery | Splenic artery | Renal artery | Hepatic artery",
+      "Inferior mesenteric artery | Renal artery | Splenic artery | Hepatic artery",
+      "Hepatic artery | Splenic artery | Renal artery | Inferior mesenteric artery",
+      "Coeliac trunk | Splenic artery | Renal artery | Hepatic artery",
+      "Left kidney | Splenic artery | Inferior mesenteric artery | Hepatic artery"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The inferior mesenteric artery leaves the aorta at L3. It supplies the hindgut: the last third of the transverse colon down to the upper rectum.. Green: The splenic artery runs a wavy course to the left along the top of the pancreas to reach the spleen.. Yellow: The renal arteries leave the sides of the aorta at about L1–L2 to supply the kidneys.. Blue: The hepatic artery runs to the right towards the liver..",
+     "pins": [
+      {
+       "x": 0.564,
+       "y": 0.528,
+       "c": "red"
+      },
+      {
+       "x": 0.727,
+       "y": 0.265,
+       "c": "green"
+      },
+      {
+       "x": 0.655,
+       "y": 0.378,
+       "c": "yellow"
+      },
+      {
+       "x": 0.282,
+       "y": 0.255,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green, yellow and blue pins",
+     "answer": "Abdominal aorta | Common iliac artery | Spleen | Left kidney",
+     "opts": [
+      "Abdominal aorta | Common iliac artery | Spleen | Left kidney",
+      "Common iliac artery | Abdominal aorta | Spleen | Left kidney",
+      "Abdominal aorta | Left kidney | Spleen | Common iliac artery",
+      "Coeliac trunk | Common iliac artery | Spleen | Left kidney",
+      "Hepatic artery | Spleen | Common iliac artery | Left kidney"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+     ],
+     "explain": "Red: The abdominal aorta enters through the aortic hiatus at T12 and divides at L4.. Green: The aorta divides into the two common iliac arteries at L4, at about the level of the umbilicus.. Yellow: The spleen lies in the left upper abdomen under ribs 9 to 11.. Blue: The kidneys lie on the posterior abdominal wall. The left kidney sits a little higher than the right..",
+     "pins": [
+      {
+       "x": 0.564,
+       "y": 0.093,
+       "c": "red"
+      },
+      {
+       "x": 0.409,
+       "y": 0.744,
+       "c": "green"
+      },
+      {
+       "x": 0.873,
+       "y": 0.185,
+       "c": "yellow"
+      },
+      {
+       "x": 0.764,
+       "y": 0.51,
+       "c": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "MP-05",
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 36,
+   "order": 38,
    "title": "Scapula",
    "view": "Seen from behind. The shoulder end is at the top left.",
    "replaces": [
@@ -10497,7 +10889,7 @@
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 37,
+   "order": 39,
    "title": "Humerus",
    "view": "Seen from behind. The shoulder end is at the top left, the elbow end at the bottom right.",
    "replaces": [
@@ -10850,7 +11242,7 @@
    "spec": "bone",
    "system": "ll",
    "set": "mset-1",
-   "order": 38,
+   "order": 40,
    "title": "Femur",
    "view": "Seen from behind. The hip end is on the right, the knee end on the left.",
    "replaces": [
@@ -11224,7 +11616,7 @@
    "spec": "bone",
    "system": "hn",
    "set": "mset-1",
-   "order": 39,
+   "order": 41,
    "title": "Skull: internal base",
    "view": "Seen from above, skull cap removed. The face end is on the right.",
    "replaces": [
@@ -11513,7 +11905,7 @@
    "spec": "bone",
    "system": "back",
    "set": "mset-1",
-   "order": 40,
+   "order": 42,
    "title": "Vertebra",
    "view": "Seen end-on. The front of the bone is at the top.",
    "replaces": [
@@ -11737,7 +12129,7 @@
    "spec": "bone",
    "system": "back",
    "set": "mset-1",
-   "order": 41,
+   "order": 43,
    "title": "Vertebra",
    "view": "Seen from the side. The front is on the right; the bone is upside down, so the spine points up.",
    "replaces": [
@@ -11982,7 +12374,7 @@
    "spec": "bone",
    "system": "abdpel",
    "set": "mset-1",
-   "order": 42,
+   "order": 44,
    "title": "Sacrum",
    "view": "Seen from the front (pelvic surface). The top of the bone is at the top.",
    "replaces": [
@@ -12163,7 +12555,7 @@
    "spec": "bone",
    "system": "hn",
    "set": "mset-1",
-   "order": 43,
+   "order": 45,
    "title": "Skull: front of the cranial floor",
    "view": "Close-up seen from above. The front of the skull is at the top right.",
    "replaces": [
@@ -12388,7 +12780,7 @@
    "spec": "bone",
    "system": "hn",
    "set": "mset-1",
-   "order": 44,
+   "order": 46,
    "title": "Newborn skull",
    "view": "Seen from the front and above. The face is at the bottom.",
    "replaces": [
@@ -12541,7 +12933,7 @@
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 45,
+   "order": 47,
    "title": "Clavicle",
    "view": "Two right clavicles. Top: seen from above; bottom: from below. The sternal end is on the left.",
    "replaces": [
@@ -12722,7 +13114,7 @@
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 46,
+   "order": 48,
    "title": "Scapula",
    "view": "The top of the bone seen from above.",
    "replaces": [
@@ -12860,7 +13252,7 @@
    "spec": "bone",
    "system": "ul",
    "set": "mset-1",
-   "order": 47,
+   "order": 49,
    "title": "Ulna",
    "view": "Upper ends. Left: seen from the side; middle and right: from the front.",
    "replaces": [
@@ -13041,7 +13433,7 @@
    "spec": "bone",
    "system": "ll",
    "set": "mset-1",
-   "order": 48,
+   "order": 50,
    "title": "Fibula",
    "view": "Top: seen from the front; bottom: from behind. The knee end is on the left.",
    "replaces": [
@@ -13201,7 +13593,7 @@
    "spec": "bone",
    "system": "ll",
    "set": "mset-1",
-   "order": 49,
+   "order": 51,
    "title": "Patella",
    "view": "Three patellae seen from behind. The upper border is at the top.",
    "replaces": [
@@ -13339,7 +13731,7 @@
    "spec": "bone",
    "system": "ll",
    "set": "mset-1",
-   "order": 50,
+   "order": 52,
    "title": "Tibia",
    "view": "Lower end seen from the front.",
    "replaces": [
