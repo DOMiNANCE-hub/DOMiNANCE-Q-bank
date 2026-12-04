@@ -2951,10 +2951,548 @@
    "name": "Larynx: joints, spaces and the inlet"
   },
   {
+   "id": "TH-resp-19",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 45,
+   "title": "Station 19",
+   "lead": "A young woman has tingling down the inner side of her arm and a weak hand grip. An X-ray shows an extra rib in her neck.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the boundaries of the superior thoracic aperture",
+     "type": "points",
+     "points": [
+      "Body of T1 (behind)",
+      "First ribs and their costal cartilages (sides)",
+      "Upper border of the manubrium (in front)"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Body of T1 (behind); First ribs and their costal cartilages (sides); Upper border of the manubrium (in front)",
+     "explain": "It slopes down and forwards, so the apex of the lung and pleura rise above it into the neck."
+    },
+    {
+     "k": "b",
+     "text": "Name the boundaries of the inferior thoracic aperture",
+     "type": "points",
+     "points": [
+      "Body of T12 (behind)",
+      "11th and 12th ribs",
+      "Costal margin (costal cartilages of ribs 7-10)",
+      "Xiphisternal joint (in front)"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Body of T12 (behind); 11th and 12th ribs; Costal margin (costal cartilages of ribs 7-10); Xiphisternal joint (in front)",
+     "explain": "It is much wider than the upper aperture and is closed by the diaphragm."
+    },
+    {
+     "k": "c",
+     "text": "Clinicians call the superior aperture by another name. What is it?",
+     "type": "short",
+     "answer": "Thoracic outlet",
+     "accept": [
+      "thoracic outlet",
+      "outlet"
+     ],
+     "explain": "Anatomists call it the thoracic inlet, but surgeons call it the thoracic outlet because the brachial plexus and subclavian vessels pass out through it to the arm.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the condition",
+     "type": "short",
+     "answer": "Thoracic outlet syndrome (from a cervical rib)",
+     "accept": [
+      "thoracic outlet syndrome",
+      "cervical rib syndrome",
+      "cervical rib"
+     ],
+     "explain": "A cervical rib from C7 narrows the space, pressing on the lower trunk of the brachial plexus (C8, T1) and the subclavian artery: tingling on the inner side of the forearm and wasting of the small hand muscles.",
+     "marks": 1
+    }
+   ],
+   "name": "Thoracic apertures"
+  },
+  {
+   "id": "TH-resp-20",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 46,
+   "title": "Station 20",
+   "lead": "A boxer's nose has been broken many times. One side of his nose is always blocked.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the parts that form the nasal septum",
+     "type": "points",
+     "points": [
+      "Perpendicular plate of the ethmoid",
+      "Vomer",
+      "Septal cartilage",
+      "Nasal crests of the maxilla and palatine bones"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Perpendicular plate of the ethmoid; Vomer; Septal cartilage; Nasal crests of the maxilla and palatine bones",
+     "explain": "The bony back part is ethmoid above and vomer below; the front part is septal cartilage."
+    },
+    {
+     "k": "b",
+     "text": "Name his likely problem",
+     "type": "short",
+     "answer": "Deviated nasal septum",
+     "accept": [
+      "deviated nasal septum",
+      "deviated septum",
+      "dns",
+      "septal deviation"
+     ],
+     "explain": "The septum bends to one side and narrows that nasal cavity. It may be corrected by septoplasty.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the bones forming the roof of the nasal cavity",
+     "type": "points",
+     "points": [
+      "Nasal and frontal bones (front)",
+      "Cribriform plate of the ethmoid (middle)",
+      "Body of the sphenoid (back)"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Nasal and frontal bones (front); Cribriform plate of the ethmoid (middle); Body of the sphenoid (back)",
+     "explain": "The cribriform plate is thin and lets the olfactory nerves through. A fracture here can leak CSF from the nose (CSF rhinorrhoea) and cause loss of smell."
+    },
+    {
+     "k": "d",
+     "text": "What forms the floor of the nasal cavity?",
+     "type": "short",
+     "answer": "The hard palate: palatine processes of the maxillae and horizontal plates of the palatine bones",
+     "accept": [
+      "hard palate",
+      "palatine process of maxilla and horizontal plate of palatine",
+      "palate"
+     ],
+     "explain": "The floor of the nose is the roof of the mouth. It is wider than the roof of the nose.",
+     "marks": 1
+    }
+   ],
+   "name": "Nasal septum, roof and floor"
+  },
+  {
+   "id": "TH-resp-21",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 47,
+   "title": "Station 21",
+   "lead": "A 5-year-old boy snores, breathes through his mouth and keeps getting ear infections. His doctor looks into the back of his nose.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the enlarged lymphoid mass in the roof of his nasopharynx",
+     "type": "short",
+     "answer": "Pharyngeal tonsil (adenoids)",
+     "accept": [
+      "adenoids",
+      "pharyngeal tonsil",
+      "adenoid",
+      "nasopharyngeal tonsil"
+     ],
+     "explain": "Enlarged adenoids block the choanae (mouth breathing, snoring, a nasal voice) and the openings of the auditory tubes.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the rounded ridge above and behind the opening of the auditory tube on the side wall of the nasopharynx",
+     "type": "short",
+     "answer": "Torus tubarius",
+     "accept": [
+      "torus tubarius",
+      "tubal elevation"
+     ],
+     "explain": "It is the end of the tubal cartilage seen under the mucosa. The small tubal tonsil lies around the opening.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the vertical fold running down from the back of this ridge, and the muscle inside it",
+     "type": "short",
+     "answer": "Salpingopharyngeal fold, containing salpingopharyngeus",
+     "accept": [
+      "salpingopharyngeal fold",
+      "salpingopharyngeus",
+      "salpingopharyngeal fold and salpingopharyngeus"
+     ],
+     "explain": "Salpingopharyngeus runs from the tubal cartilage down into the pharyngeal wall; it raises the pharynx in swallowing and helps open the tube.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the deep recess behind the ridge",
+     "type": "short",
+     "answer": "Pharyngeal recess (fossa of Rosenmüller)",
+     "accept": [
+      "pharyngeal recess",
+      "fossa of rosenmuller",
+      "fossa of rosenmüller",
+      "rosenmuller fossa"
+     ],
+     "explain": "It is the commonest site of nasopharyngeal cancer, which may first show as a neck lump or a blocked ear on one side.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Explain why children get more middle ear infections than adults",
+     "type": "short",
+     "answer": "Their auditory tube is shorter, wider and more horizontal",
+     "accept": [
+      "shorter wider and more horizontal",
+      "short wide horizontal",
+      "shorter and more horizontal"
+     ],
+     "explain": "Germs from the nasopharynx climb up into the middle ear easily, and enlarged adenoids can block the tube, trapping fluid.",
+     "marks": 1
+    }
+   ],
+   "name": "Nasopharynx and the auditory tube"
+  },
+  {
+   "id": "TH-resp-22",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 48,
+   "title": "Station 22",
+   "lead": "A teenager has a high fever, a very sore throat and difficulty swallowing. Her tonsils are red and swollen, with yellow spots of pus on them.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the parts of Waldeyer's ring",
+     "type": "points",
+     "points": [
+      "Pharyngeal tonsil (adenoid)",
+      "Tubal tonsils",
+      "Palatine tonsils",
+      "Lingual tonsil"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Pharyngeal tonsil (adenoid); Tubal tonsils; Palatine tonsils; Lingual tonsil",
+     "explain": "This ring of lymphoid tissue surrounds the entrance to the air and food passages, guarding against germs breathed in or swallowed."
+    },
+    {
+     "k": "b",
+     "text": "Between which two folds does each palatine tonsil lie?",
+     "type": "short",
+     "answer": "Between the palatoglossal arch (in front) and the palatopharyngeal arch (behind)",
+     "accept": [
+      "palatoglossal and palatopharyngeal arches",
+      "palatoglossal and palatopharyngeal folds",
+      "palatoglossal arch and palatopharyngeal arch"
+     ],
+     "explain": "The hollow between them is the tonsillar fossa (tonsillar bed).",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name her condition, with pus seen in the crypts of the tonsil",
+     "type": "short",
+     "answer": "Acute follicular tonsillitis",
+     "accept": [
+      "acute follicular tonsillitis",
+      "follicular tonsillitis",
+      "acute tonsillitis"
+     ],
+     "explain": "Acute tonsillitis is infection of the palatine tonsils (often streptococcal). In the follicular type, pus fills the crypts and shows as yellow spots on the surface.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "After tonsillectomy, she has pain in her ear. Which nerve, supplying the tonsil bed, explains this?",
+     "type": "short",
+     "answer": "Glossopharyngeal nerve (CN IX)",
+     "accept": [
+      "glossopharyngeal nerve",
+      "glossopharyngeal",
+      "cn ix",
+      "9th cranial nerve"
+     ],
+     "explain": "CN IX also supplies the middle ear through its tympanic branch, so pain from the tonsil bed is felt in the ear (referred pain).",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Pus spreads around the tonsil and pushes the uvula to the other side. Name this complication",
+     "type": "short",
+     "answer": "Peritonsillar abscess (quinsy)",
+     "accept": [
+      "quinsy",
+      "peritonsillar abscess"
+     ],
+     "explain": "Pus collects between the tonsil and the superior constrictor. The patient cannot open the mouth fully (trismus) and has a 'hot potato' voice.",
+     "marks": 1
+    }
+   ],
+   "name": "Waldeyer's ring and tonsillitis"
+  },
+  {
+   "id": "TH-resp-23",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 49,
+   "title": "Station 23",
+   "lead": "An elderly man regurgitates undigested food hours after eating, has bad breath and a gurgling swelling in the side of his neck.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the three constrictor muscles of the pharynx",
+     "type": "points",
+     "points": [
+      "Superior constrictor",
+      "Middle constrictor",
+      "Inferior constrictor (thyropharyngeus and cricopharyngeus)"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Superior constrictor; Middle constrictor; Inferior constrictor (thyropharyngeus and cricopharyngeus)",
+     "explain": "They overlap like three stacked flower pots, each fitting inside the one below. They are supplied by the pharyngeal plexus (vagus)."
+    },
+    {
+     "k": "b",
+     "text": "Name the weak area at the back of the pharynx, between the two parts of the inferior constrictor",
+     "type": "short",
+     "answer": "Killian's dehiscence",
+     "accept": [
+      "killian's dehiscence",
+      "killians dehiscence",
+      "killian dehiscence",
+      "killian's triangle"
+     ],
+     "explain": "It is the gap between the oblique thyropharyngeus above and the horizontal cricopharyngeus below.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name his condition",
+     "type": "short",
+     "answer": "Pharyngeal pouch (Zenker's diverticulum)",
+     "accept": [
+      "pharyngeal pouch",
+      "zenker's diverticulum",
+      "zenkers diverticulum",
+      "pharyngeal diverticulum"
+     ],
+     "explain": "If cricopharyngeus does not relax when he swallows, the pressure pushes the mucosa out through Killian's dehiscence, usually to the left. Food collects in the pouch and comes back later.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the space behind the pharynx, in front of the prevertebral fascia, through which infection can spread down into the mediastinum",
+     "type": "short",
+     "answer": "Retropharyngeal space",
+     "accept": [
+      "retropharyngeal space",
+      "retropharyngeal"
+     ],
+     "explain": "It runs from the skull base into the superior mediastinum. A retropharyngeal abscess in a child can block the airway.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Name the space on each side of the pharynx that contains the carotid sheath",
+     "type": "short",
+     "answer": "Parapharyngeal (lateral pharyngeal) space",
+     "accept": [
+      "parapharyngeal space",
+      "lateral pharyngeal space",
+      "pharyngomaxillary space"
+     ],
+     "explain": "Infection here (e.g. from the tonsils or teeth) can spread to the carotid sheath and its vessels.",
+     "marks": 1
+    }
+   ],
+   "name": "Pharyngeal pouch and spaces around the pharynx"
+  },
+  {
+   "id": "TH-resp-24",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 50,
+   "title": "Station 24",
+   "lead": "A man chokes on a piece of meat at dinner. It sticks above his vocal cords and he cannot breathe. A doctor makes an opening in the front of his neck.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which membrane is cut to make the emergency airway?",
+     "type": "short",
+     "answer": "Cricothyroid membrane (median cricothyroid ligament)",
+     "accept": [
+      "cricothyroid membrane",
+      "cricothyroid ligament",
+      "median cricothyroid ligament",
+      "conus elasticus"
+     ],
+     "explain": "It lies in the midline between the thyroid and cricoid cartilages, just under the skin, with few vessels. This is a cricothyrotomy.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "The vocal ligament is the free upper edge of which membrane?",
+     "type": "short",
+     "answer": "The conus elasticus (cricovocal membrane)",
+     "accept": [
+      "conus elasticus",
+      "cricovocal membrane",
+      "cricothyroid membrane"
+     ],
+     "explain": "It rises from the upper border of the cricoid cartilage. Above the ventricle, the quadrangular membrane runs from the epiglottis to the arytenoids, and its free lower edge is the vestibular ligament.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "To which two cartilages is each vocal cord attached?",
+     "type": "short",
+     "answer": "The thyroid cartilage (back of the angle, in front) and the vocal process of the arytenoid (behind)",
+     "accept": [
+      "thyroid and arytenoid",
+      "thyroid cartilage and arytenoid cartilage",
+      "arytenoid and thyroid"
+     ],
+     "explain": "Moving the arytenoids moves the back ends of the cords, opening and closing the glottis.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which laryngeal cartilages are hyaline and which are elastic?",
+     "type": "points",
+     "points": [
+      "Hyaline: thyroid, cricoid and most of the arytenoids",
+      "Elastic: epiglottis, corniculate, cuneiform and the vocal processes of the arytenoids"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Hyaline: thyroid, cricoid and most of the arytenoids; Elastic: epiglottis, corniculate, cuneiform and the vocal processes of the arytenoids",
+     "explain": "Hyaline cartilage can calcify with age and show on X-rays; elastic cartilage does not."
+    },
+    {
+     "k": "e",
+     "text": "Why is the laryngeal prominence (Adam's apple) larger in men?",
+     "type": "short",
+     "answer": "The two thyroid laminae meet at a sharper angle (about 90 degrees in men, about 120 in women)",
+     "accept": [
+      "sharper angle",
+      "angle of 90 degrees",
+      "laminae meet at a more acute angle",
+      "the angle is more acute"
+     ],
+     "explain": "Testosterone at puberty makes the larynx grow and the angle sharpen, so the vocal cords lengthen and the voice deepens.",
+     "marks": 1
+    }
+   ],
+   "name": "Larynx: membranes, cartilages and an emergency airway"
+  },
+  {
+   "id": "TH-resp-25",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 51,
+   "title": "Station 25",
+   "lead": "A singer warms up: she opens her cords to breathe in, closes them to hum, and raises the pitch of her voice.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which muscle is the only abductor (opener) of the vocal cords?",
+     "type": "short",
+     "answer": "Posterior cricoarytenoid",
+     "accept": [
+      "posterior cricoarytenoid",
+      "posterior cricoarytenoid muscle"
+     ],
+     "explain": "It rotates the arytenoids outward. If it is paralysed on both sides, the cords cannot open and the airway is at risk.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name two muscles that adduct (close) the vocal cords",
+     "type": "points",
+     "points": [
+      "Lateral cricoarytenoid",
+      "Transverse arytenoid",
+      "Oblique arytenoid"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Lateral cricoarytenoid; Transverse arytenoid; Oblique arytenoid",
+     "explain": "Lateral cricoarytenoid rotates the arytenoids inward; the arytenoid muscles pull the two arytenoids together."
+    },
+    {
+     "k": "c",
+     "text": "Which muscle tenses the cords and raises the pitch?",
+     "type": "short",
+     "answer": "Cricothyroid",
+     "accept": [
+      "cricothyroid",
+      "cricothyroid muscle"
+     ],
+     "explain": "It tilts the thyroid cartilage forward on the cricoid, stretching the cords. It is the only intrinsic muscle supplied by the external laryngeal nerve.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which muscle relaxes the cords, and what are its fibres next to the vocal ligament called?",
+     "type": "short",
+     "answer": "Thyroarytenoid; its innermost fibres are the vocalis",
+     "accept": [
+      "thyroarytenoid and vocalis",
+      "thyroarytenoid",
+      "vocalis"
+     ],
+     "explain": "Thyroarytenoid pulls the arytenoids forward and shortens the cords; vocalis fine-tunes the tension along the cord.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Name a muscle that closes the laryngeal inlet and one that opens it",
+     "type": "points",
+     "points": [
+      "Close: aryepiglottic and oblique arytenoid",
+      "Open: thyroepiglottic"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Close: aryepiglottic and oblique arytenoid; Open: thyroepiglottic",
+     "explain": "Closing the inlet in swallowing keeps food out of the airway."
+    },
+    {
+     "k": "f",
+     "text": "Which nerve supplies all the other intrinsic muscles of the larynx?",
+     "type": "short",
+     "answer": "Recurrent laryngeal nerve",
+     "accept": [
+      "recurrent laryngeal nerve",
+      "recurrent laryngeal",
+      "inferior laryngeal nerve"
+     ],
+     "explain": "It supplies all intrinsic muscles except cricothyroid. Damage (e.g. in thyroid surgery) causes a hoarse voice; damage on both sides can block the airway.",
+     "marks": 1
+    }
+   ],
+   "name": "Larynx: who does what"
+  },
+  {
    "id": "TH-abd-01",
    "system": "abd",
    "set": "tset-all",
-   "order": 45,
+   "order": 52,
    "title": "Station 1",
    "lead": "Imagine cutting through the abdominal wall at the flank, from the skin down to the peritoneum.",
    "pointers": [],
@@ -3014,7 +3552,7 @@
    "id": "TH-abd-02",
    "system": "abd",
    "set": "tset-all",
-   "order": 46,
+   "order": 53,
    "title": "Station 2",
    "lead": "Picture two cross-sections through rectus abdominis: one above the umbilicus and one well below it, near the pubis.",
    "pointers": [],
@@ -3076,7 +3614,7 @@
    "id": "TH-abd-03",
    "system": "abd",
    "set": "tset-all",
-   "order": 47,
+   "order": 54,
    "title": "Station 3",
    "lead": "A man falls astride a metal bar and tears his spongy urethra. Urine leaks into the scrotum, penis and lower abdominal wall, but not into the thighs.",
    "pointers": [],
@@ -3129,7 +3667,7 @@
    "id": "TH-abd-04",
    "system": "abd",
    "set": "tset-all",
-   "order": 48,
+   "order": 55,
    "title": "Station 4",
    "lead": "Imagine the inguinal canal: an oblique passage about 4 cm long running down and medially above the medial half of the inguinal ligament.",
    "pointers": [],
@@ -3180,7 +3718,7 @@
    "id": "TH-abd-05",
    "system": "abd",
    "set": "tset-all",
-   "order": 49,
+   "order": 56,
    "title": "Station 5",
    "lead": "Two men have groin hernias. In one, the sac comes through the deep ring and down the canal. In the other, it pushes straight forward through the back wall of the canal.",
    "pointers": [],
@@ -3244,7 +3782,7 @@
    "id": "TH-abd-06",
    "system": "abd",
    "set": "tset-all",
-   "order": 50,
+   "order": 57,
    "title": "Station 6",
    "lead": "Picture the posterior abdominal wall after all the organs have been removed, with the lumbar vertebrae in the midline.",
    "pointers": [],
@@ -3299,7 +3837,7 @@
    "id": "TH-abd-07",
    "system": "abd",
    "set": "tset-all",
-   "order": 51,
+   "order": 58,
    "title": "Station 7",
    "lead": "Imagine opening the front of the abdomen. A fatty apron hangs down from the stomach over the coils of intestine. Lifting the liver shows a thinner sheet running from the liver to the stomach.",
    "pointers": [],
@@ -3363,7 +3901,7 @@
    "id": "TH-abd-08",
    "system": "abd",
    "set": "tset-all",
-   "order": 52,
+   "order": 59,
    "title": "Station 8",
    "lead": "Slip your index finger behind the free right edge of the lesser omentum. It passes through an opening into a space behind the stomach.",
    "pointers": [],
@@ -3430,7 +3968,7 @@
    "id": "TH-abd-09",
    "system": "abd",
    "set": "tset-all",
-   "order": 53,
+   "order": 60,
    "title": "Station 9",
    "lead": "Imagine the closed space behind the stomach, and the organs lying behind it on which the stomach rests.",
    "pointers": [],
@@ -3482,7 +4020,7 @@
    "id": "TH-abd-10",
    "system": "abd",
    "set": "tset-all",
-   "order": 54,
+   "order": 61,
    "title": "Station 10",
    "lead": "Picture the J-shaped stomach from the front, from where the oesophagus enters to where it joins the duodenum.",
    "pointers": [],
@@ -3548,7 +4086,7 @@
    "id": "TH-abd-11",
    "system": "abd",
    "set": "tset-all",
-   "order": 55,
+   "order": 62,
    "title": "Station 11",
    "lead": "Trace the C-shaped duodenum as it curves around the head of the pancreas, from the pylorus to where it joins the jejunum.",
    "pointers": [],
@@ -3620,7 +4158,7 @@
    "id": "TH-abd-12",
    "system": "abd",
    "set": "tset-all",
-   "order": 56,
+   "order": 63,
    "title": "Station 12",
    "lead": "At an operation you hold two loops of small bowel: one taken from the upper left of the abdomen, the other from the lower right.",
    "pointers": [],
@@ -3675,7 +4213,7 @@
    "id": "TH-abd-13",
    "system": "abd",
    "set": "tset-all",
-   "order": 57,
+   "order": 64,
    "title": "Station 13",
    "lead": "At an operation you must tell large bowel from small bowel at a glance.",
    "pointers": [],
@@ -3742,7 +4280,7 @@
    "id": "TH-abd-14",
    "system": "abd",
    "set": "tset-all",
-   "order": 58,
+   "order": 65,
    "title": "Station 14",
    "lead": "A 19-year-old man has pain that started around his navel and, hours later, moved to the right iliac fossa.",
    "pointers": [],
@@ -3806,7 +4344,7 @@
    "id": "TH-abd-15",
    "system": "abd",
    "set": "tset-all",
-   "order": 59,
+   "order": 66,
    "title": "Station 15",
    "lead": "Picture the liver from below and behind (its visceral surface). The fissures and fossae on it form a letter H.",
    "pointers": [],
@@ -3869,7 +4407,7 @@
    "id": "TH-abd-16",
    "system": "abd",
    "set": "tset-all",
-   "order": 60,
+   "order": 67,
    "title": "Station 16",
    "lead": "Imagine the porta hepatis, the 'doorway' on the visceral surface where structures enter and leave the liver.",
    "pointers": [],
@@ -3937,7 +4475,7 @@
    "id": "TH-abd-17",
    "system": "abd",
    "set": "tset-all",
-   "order": 61,
+   "order": 68,
    "title": "Station 17",
    "lead": "A man with cirrhosis vomits blood. He has a swollen abdomen and swollen veins spreading out from his navel.",
    "pointers": [],
@@ -4002,7 +4540,7 @@
    "id": "TH-abd-18",
    "system": "abd",
    "set": "tset-all",
-   "order": 62,
+   "order": 69,
    "title": "Station 18",
    "lead": "A 40-year-old woman has pain under her right ribs after fatty meals. A surgeon plans to remove her gallbladder.",
    "pointers": [],
@@ -4067,7 +4605,7 @@
    "id": "TH-abd-19",
    "system": "abd",
    "set": "tset-all",
-   "order": 63,
+   "order": 70,
    "title": "Station 19",
    "lead": "Picture the pancreas lying across the posterior abdominal wall behind the stomach, stretching from the curve of the duodenum to the spleen.",
    "pointers": [],
@@ -4134,7 +4672,7 @@
    "id": "TH-abd-20",
    "system": "abd",
    "set": "tset-all",
-   "order": 64,
+   "order": 71,
    "title": "Station 20",
    "lead": "Picture the spleen tucked under the left ribs at the back, against the diaphragm, behind the stomach.",
    "pointers": [],
@@ -4202,7 +4740,7 @@
    "id": "TH-abd-21",
    "system": "abd",
    "set": "tset-all",
-   "order": 65,
+   "order": 72,
    "title": "Station 21",
    "lead": "A patient is in bed on his back after a perforated appendix. Over the next week pus spreads up the right side of his abdomen.",
    "pointers": [],
@@ -4256,7 +4794,7 @@
    "id": "TH-abd-22",
    "system": "abd",
    "set": "tset-all",
-   "order": 66,
+   "order": 73,
    "title": "Station 22",
    "lead": "Follow the superior and inferior mesenteric arteries out to the bowel they supply.",
    "pointers": [],
@@ -4311,7 +4849,7 @@
    "id": "TH-abd-23",
    "system": "abd",
    "set": "tset-all",
-   "order": 67,
+   "order": 74,
    "title": "Station 23",
    "lead": "Imagine the internal iliac artery dividing near the upper border of the greater sciatic foramen into a short posterior division and a longer anterior division.",
    "pointers": [],
@@ -4377,7 +4915,7 @@
    "id": "TH-abd-24",
    "system": "abd",
    "set": "tset-all",
-   "order": 68,
+   "order": 75,
    "title": "Station 24",
    "lead": "A doctor examining a patient's abdomen divides the front wall into nine regions with two vertical and two horizontal lines, then records where the pain is.",
    "pointers": [],
@@ -4470,7 +5008,7 @@
    "id": "TH-abd-25",
    "system": "abd",
    "set": "tset-all",
-   "order": 69,
+   "order": 76,
    "title": "Station 25",
    "lead": "A surgeon chooses where to cut the abdominal wall. The guiding rules: follow Langer's lines where possible, and split muscles rather than cut them.",
    "pointers": [],
@@ -4553,7 +5091,7 @@
    "id": "TH-abd-26",
    "system": "abd",
    "set": "tset-all",
-   "order": 70,
+   "order": 77,
    "title": "Station 26",
    "lead": "Looking at the back of the lower anterior abdominal wall from inside, the peritoneum is raised into five folds that run up towards the umbilicus.",
    "pointers": [],
@@ -4634,7 +5172,7 @@
    "id": "TH-abd-27",
    "system": "abd",
    "set": "tset-all",
-   "order": 71,
+   "order": 78,
    "title": "Station 27",
    "lead": "A man has a burst appendix. At first his pain is vague around the navel; later it is sharp and exactly over the right iliac fossa.",
    "pointers": [],
@@ -4714,7 +5252,7 @@
    "id": "TH-abd-28",
    "system": "abd",
    "set": "tset-all",
-   "order": 72,
+   "order": 79,
    "title": "Station 28",
    "lead": "A woman with liver cirrhosis has a swollen abdomen full of fluid. Weeks later she becomes very ill with fever and a rigid, tender abdomen.",
    "pointers": [],
@@ -4788,7 +5326,7 @@
    "id": "TH-abd-29",
    "system": "abd",
    "set": "tset-all",
-   "order": 73,
+   "order": 80,
    "title": "Station 29",
    "lead": "A man has burning pain behind the sternum after meals, worse when he lies down. A camera test shows part of his stomach above the diaphragm.",
    "pointers": [],
@@ -4871,7 +5409,7 @@
    "id": "TH-abd-30",
    "system": "abd",
    "set": "tset-all",
-   "order": 74,
+   "order": 81,
    "title": "Station 30",
    "lead": "A 4-week-old boy vomits forcefully after every feed. The vomit has no bile. An olive-sized lump is felt in the upper abdomen.",
    "pointers": [],
@@ -4952,7 +5490,7 @@
    "id": "TH-abd-31",
    "system": "abd",
    "set": "tset-all",
-   "order": 75,
+   "order": 82,
    "title": "Station 31",
    "lead": "A man has bright red bleeding when he passes stool but no pain. Another has a very painful lump at the anal margin.",
    "pointers": [],
@@ -5036,7 +5574,7 @@
    "id": "TH-hn-01",
    "system": "hn",
    "set": "tset-all",
-   "order": 76,
+   "order": 83,
    "title": "Station 1",
    "lead": "You ask a patient to stick out his tongue. It goes out, but points to the left. On the left side it looks wasted and wrinkled.",
    "pointers": [],
@@ -5101,7 +5639,7 @@
    "id": "TH-hn-02",
    "system": "hn",
    "set": "tset-all",
-   "order": 77,
+   "order": 84,
    "title": "Station 2",
    "lead": "Picture the upper surface of the tongue. A V-shaped groove points backwards, dividing the front two-thirds from the back third. A small pit sits at the point of the V, and a row of large round bumps lies just in front of the groove.",
    "pointers": [],
@@ -5166,7 +5704,7 @@
    "id": "TH-hn-03",
    "system": "hn",
    "set": "tset-all",
-   "order": 78,
+   "order": 85,
    "title": "Station 3",
    "lead": "A man who smokes and chews tobacco has a small ulcerated cancer on his tongue. The surgeon examines the neck for spread.",
    "pointers": [],
@@ -5230,7 +5768,7 @@
    "id": "TH-hn-04",
    "system": "hn",
    "set": "tset-all",
-   "order": 79,
+   "order": 86,
    "title": "Station 4",
    "lead": "Picture the roof of the mouth: a hard bony front part and a soft, moving back part that ends in the uvula. You ask the patient to say 'aah'.",
    "pointers": [],
@@ -5294,7 +5832,7 @@
    "id": "TH-hn-05",
    "system": "hn",
    "set": "tset-all",
-   "order": 80,
+   "order": 87,
    "title": "Station 5",
    "lead": "Imagine the floor of the mouth seen from below: a sheet of muscle slung between the two halves of the mandible, joining in a midline seam to the hyoid bone.",
    "pointers": [],
@@ -5357,7 +5895,7 @@
    "id": "TH-hn-06",
    "system": "hn",
    "set": "tset-all",
-   "order": 81,
+   "order": 88,
    "title": "Station 6",
    "lead": "A man complains of a painful swelling under his jaw that comes on every time he eats and goes away slowly afterwards.",
    "pointers": [],
@@ -5412,7 +5950,7 @@
    "id": "TH-hn-07",
    "system": "hn",
    "set": "tset-all",
-   "order": 82,
+   "order": 89,
    "title": "Station 7",
    "lead": "Imagine the side of the neck split by sternocleidomastoid running from the mastoid process down to the sternum and clavicle. Look at the area in front of the muscle.",
    "pointers": [],
@@ -5465,7 +6003,7 @@
    "id": "TH-hn-08",
    "system": "hn",
    "set": "tset-all",
-   "order": 83,
+   "order": 90,
    "title": "Station 8",
    "lead": "Imagine opening the tube of fascia that runs down each side of the neck, beside the trachea and pharynx.",
    "pointers": [],
@@ -5518,7 +6056,7 @@
    "id": "TH-hn-09",
    "system": "hn",
    "set": "tset-all",
-   "order": 84,
+   "order": 91,
    "title": "Station 9",
    "lead": "A woman has a smooth swelling in the front of her neck. When she swallows, the swelling moves up.",
    "pointers": [],
@@ -5585,7 +6123,7 @@
    "id": "TH-hn-10",
    "system": "hn",
    "set": "tset-all",
-   "order": 85,
+   "order": 92,
    "title": "Station 10",
    "lead": "Run your finger down the midline of the neck from the chin to the sternum, feeling the landmarks one by one.",
    "pointers": [],
@@ -5653,7 +6191,7 @@
    "id": "TH-hn-11",
    "system": "hn",
    "set": "tset-all",
-   "order": 86,
+   "order": 93,
    "title": "Station 11",
    "lead": "Picture the thin ribbon-like muscles lying in front of the thyroid gland and larynx, below the hyoid.",
    "pointers": [],
@@ -5707,7 +6245,7 @@
    "id": "TH-hn-12",
    "system": "hn",
    "set": "tset-all",
-   "order": 87,
+   "order": 94,
    "title": "Station 12",
    "lead": "Imagine a muscle with two bellies joined by a round tendon. The tendon is held to the hyoid bone by a sling of fascia, and passes through a split in another small muscle.",
    "pointers": [],
@@ -5754,7 +6292,7 @@
    "id": "TH-hn-13",
    "system": "hn",
    "set": "tset-all",
-   "order": 88,
+   "order": 95,
    "title": "Station 13",
    "lead": "A child is brought to the clinic because she cannot stick her tongue out past her lower teeth. Her tongue looks heart-shaped when she tries.",
    "pointers": [],
@@ -5835,7 +6373,7 @@
    "id": "TH-hn-14",
    "system": "hn",
    "set": "tset-all",
-   "order": 89,
+   "order": 96,
    "title": "Station 14",
    "lead": "A man has a swelling in front of his ear. After an operation to remove it, he cannot close his eye or smile on that side.",
    "pointers": [],
@@ -5905,7 +6443,7 @@
    "id": "TH-osteo-01",
    "system": "osteo",
    "set": "tset-all",
-   "order": 90,
+   "order": 97,
    "title": "Station 1",
    "lead": "Imagine the femur of a 10-year-old sawn in half lengthwise, showing a long shaft, two wide ends, and a thin line of cartilage near each end.",
    "pointers": [],
@@ -5970,7 +6508,7 @@
    "id": "TH-osteo-02",
    "system": "osteo",
    "set": "tset-all",
-   "order": 91,
+   "order": 98,
    "title": "Station 2",
    "lead": "On a tray you have a femur, a carpal bone, a parietal bone, a vertebra and a patella.",
    "pointers": [],
@@ -6024,7 +6562,7 @@
    "id": "TH-osteo-03",
    "system": "osteo",
    "set": "tset-all",
-   "order": 92,
+   "order": 99,
    "title": "Station 3",
    "lead": "Think about how bones are formed before birth and during growth.",
    "pointers": [],
@@ -6091,7 +6629,7 @@
    "id": "TH-osteo-04",
    "system": "osteo",
    "set": "tset-all",
-   "order": 93,
+   "order": 100,
    "title": "Station 4",
    "lead": "Pick up a typical rib, such as the 6th, and turn it in your hand from its back end to its front end.",
    "pointers": [],
@@ -6164,7 +6702,7 @@
    "id": "TH-osteo-05",
    "system": "osteo",
    "set": "tset-all",
-   "order": 94,
+   "order": 101,
    "title": "Station 5",
    "lead": "You are handed a short, broad, flat rib, very strongly curved, with a small sharp bump on its inner border.",
    "pointers": [],
@@ -6230,7 +6768,7 @@
    "id": "TH-osteo-06",
    "system": "osteo",
    "set": "tset-all",
-   "order": 95,
+   "order": 102,
    "title": "Station 6",
    "lead": "Picture the sternum from the front, from the notch at its top to the small tip at its bottom.",
    "pointers": [],
@@ -6296,7 +6834,7 @@
    "id": "TH-osteo-07",
    "system": "osteo",
    "set": "tset-all",
-   "order": 96,
+   "order": 103,
    "title": "Station 7",
    "lead": "Three vertebrae lie on the table. The first has a hole in each transverse process. The second has small round facets on the sides of its body. The third has a large kidney-shaped body and a short, square spine.",
    "pointers": [],
@@ -6367,7 +6905,7 @@
    "id": "TH-osteo-08",
    "system": "osteo",
    "set": "tset-all",
-   "order": 97,
+   "order": 104,
    "title": "Station 8",
    "lead": "Two pelves lie side by side. One has a wide, round inlet and a wide angle beneath the pubic symphysis. The other has a heart-shaped inlet and a narrow angle.",
    "pointers": [],
@@ -6436,7 +6974,7 @@
    "id": "TH-osteo-09",
    "system": "osteo",
    "set": "tset-all",
-   "order": 98,
+   "order": 105,
    "title": "Station 9",
    "lead": "Think of places where a nerve lies directly against a bone of the upper limb, so that it is at risk when that bone breaks.",
    "pointers": [],
@@ -6489,7 +7027,7 @@
    "id": "TH-osteo-10",
    "system": "osteo",
    "set": "tset-all",
-   "order": 99,
+   "order": 106,
    "title": "Station 10",
    "lead": "Think of the bones of the lower limb that have nerves or vessels close against them, and the injuries that put those structures at risk.",
    "pointers": [],
@@ -6543,7 +7081,7 @@
    "id": "TH-osteo-11",
    "system": "osteo",
    "set": "tset-all",
-   "order": 100,
+   "order": 107,
    "title": "Station 11",
    "lead": "Imagine looking down on the floor of the middle cranial fossa, at the openings in and around the greater wing of the sphenoid.",
    "pointers": [],

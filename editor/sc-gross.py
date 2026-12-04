@@ -89,5 +89,5 @@ for i,(sid,p,sys_,name,lead,qs) in enumerate(ST):
 import importlib.util as _u
 _sp=_u.spec_from_file_location('sc_outline',os.path.join(R,'editor','sc-outline.py')); _ol=_u.module_from_spec(_sp); _sp.loader.exec_module(_ol)
 out+=_ol.stations(len(out))
-json.dump({"note":"Gross anatomy past stations, from the Obeng Gross Practicals photos, plus specimens from the lecturers' virtual practical outlines (editor/sc-outline.py). Built by editor/sc-gross.py. Question cards are cropped or wiped out of the photos.","systems":SYS,"sets":[{"id":"gset-1","title":"Past Set 1"},{"id":"gset-2","title":"Practical outlines: Virtual Gross 1, 2, 3 & 7"},{"id":"gset-3","title":"Practical outlines: sessions 15 & 16 (digestive system)"}],"stations":out},open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
+json.dump({"note":"Gross anatomy past stations, from the Obeng Gross Practicals photos, plus specimens from the lecturers' virtual practical outlines (editor/sc-outline.py). Built by editor/sc-gross.py. Question cards are cropped or wiped out of the photos.","systems":SYS,"sets":[{"id":"gset-1","title":"Past Set 1"},{"id":"gset-2","title":"Practical outlines: Virtual Gross 1, 2, 3 & 7"},{"id":"gset-3","title":"Practical outlines: sessions 10, 15 & 16"}],"stations":out},open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
 print(len(out),'stations')

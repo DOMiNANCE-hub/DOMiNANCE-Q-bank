@@ -263,6 +263,50 @@ ST += [
    T("d", "Which muscle slings round the back of the anorectal junction to keep the angle between rectum and anal canal?", ("Puborectalis", "The part of levator ani that loops behind the junction and pulls it forward, making the 80-degree anorectal angle. This helps hold faeces in."), ["puborectalis", "puborectalis muscle", "levator ani"])]),
 ]
 
+
+# ---------- 2026 virtual gross practical session 10: thoracic wall, nose, pharynx and larynx ----------
+VG.update({"s10": "Practical session 10 (respiratory system: thoracic wall, nose, pharynx and larynx)"})
+ST += [
+ ("OL46", "s10-F", "thorax", "cadaver", "Diaphragm from above", [
+   S("I", L("I"), ("Left phrenic nerve", "It runs down over the pericardium, in front of the lung root, to the diaphragm. It is the only motor nerve of the diaphragm (C3, C4, C5) and also carries pain from the central part of the diaphragm, felt at the shoulder tip."), ["left phrenic nerve", "phrenic nerve", "phrenic", "left phrenic"]),
+   S("II", L("II"), ("Left dome of the diaphragm", "The diaphragm rises as two domes. The right dome is higher (it reaches the 5th rib) because the liver lies under it; the left dome reaches the 5th intercostal space."), ["left dome of the diaphragm", "left dome", "left cupola", "dome of diaphragm", "left hemidiaphragm"]),
+   S("IV", L("IV"), ("Central tendon of the diaphragm", "The muscle fibres from the sternum, ribs and lumbar vertebrae all insert into this flat, three-leaved tendon. The fibrous pericardium is fused to it, and the IVC passes through it at T8."), ["central tendon", "central tendon of the diaphragm", "central tendon of diaphragm"]),
+   P("b", "Name the three large openings of the diaphragm with their vertebral levels", ["Caval opening (IVC, right phrenic nerve branches): T8", "Oesophageal hiatus (oesophagus, vagal trunks): T10", "Aortic hiatus (aorta, thoracic duct, azygos vein): T12"], 3, "Remember 'I 8 10 eggs at 12': IVC at T8, oesophagus at T10, aorta at T12. The caval opening is in the tendon, so breathing in widens it and helps blood return; the oesophageal hiatus is in muscle (right crus), which pinches it.")]),
+ ("OL47", "s10-H", "hn", "cadaver", "Nose and nasal cavity: midline section", [
+   S("ii", L("ii"), ("Naris (nostril)", "The anterior opening of the nasal cavity, one on each side of the columella."), ["naris", "nostril", "anterior naris", "nares", "anterior nasal aperture"]),
+   S("i", L("i"), ("Nasal vestibule", "The skin-lined space just inside the nostril, inside the ala. It has hairs (vibrissae) and sebaceous glands that trap dust, and it is a common site of boils."), ["vestibule", "nasal vestibule", "vestibule of the nose"]),
+   S("iii", L("iii"), ("Choana (posterior nasal aperture)", "The opening at the back of each nasal cavity into the nasopharynx. Each choana is bounded by the vomer medially, the medial pterygoid plate laterally, the sphenoid above and the horizontal plate of the palatine bone below."), ["choana", "choanae", "posterior nasal aperture", "posterior naris", "posterior nares"]),
+   T("b", "Name the bones and cartilage that form the nasal septum", ("Perpendicular plate of the ethmoid and the vomer (bone), with the septal cartilage in front", "Small parts are also formed by the nasal crests of the maxilla and palatine bones. A deviated septum is common and can block one side of the nose."), ["perpendicular plate of ethmoid and vomer", "ethmoid and vomer", "vomer and ethmoid", "septal cartilage", "perpendicular plate of ethmoid, vomer and septal cartilage"])]),
+ ("OL48", "s10-I", "hn", "cadaver", "Lateral wall of the nasal cavity: conchae", [
+   S("iv", L("iv"), ("Superior concha", "The smallest and highest of the three curled shelves on the lateral wall. It is part of the ethmoid bone."), ["superior concha", "superior turbinate", "superior nasal concha"]),
+   S("v", L("v"), ("Middle concha", "Also part of the ethmoid. It hides the openings of the frontal, maxillary and anterior ethmoidal sinuses in the middle meatus below it."), ["middle concha", "middle turbinate", "middle nasal concha"]),
+   S("vi", L("vi"), ("Inferior concha", "The largest concha, a separate bone. Its swollen mucosa warms and moistens the air, and in a cold it blocks the nose."), ["inferior concha", "inferior turbinate", "inferior nasal concha"]),
+   S("i", L("i"), ("Superior meatus", "The passage under the superior concha. The posterior ethmoidal air cells open here."), ["superior meatus", "superior nasal meatus"]),
+   S("ii", L("ii"), ("Middle meatus", "The passage under the middle concha. The frontal, maxillary and anterior ethmoidal sinuses drain into its curved groove, the hiatus semilunaris."), ["middle meatus", "middle nasal meatus"]),
+   S("iii", L("iii"), ("Inferior meatus", "The passage under the inferior concha. Only the nasolacrimal duct opens here, so tears drain into the nose when you cry."), ["inferior meatus", "inferior nasal meatus"])]),
+ ("OL49", "s10-L", "hn", "cadaver", "Lateral nasal wall and nasopharynx", [
+   S("iii", L("iii"), ("Frontal sinus", "The air space in the frontal bone above the orbit. It drains through the frontonasal duct into the middle meatus (hiatus semilunaris)."), ["frontal sinus", "frontal air sinus"]),
+   S("iv", L("iv"), ("Sphenoidal sinus", "The air space in the body of the sphenoid, under the pituitary gland. It opens into the sphenoethmoidal recess above the superior concha. Surgeons reach the pituitary through it."), ["sphenoidal sinus", "sphenoid sinus", "sphenoid air sinus"]),
+   S("t", "On the side wall of the nasopharynx, behind the inferior concha, is the opening of the auditory tube. Name the rounded ridge of cartilage that curves over and behind this opening", ("Torus tubarius", "The torus tubarius is the end of the cartilage of the auditory tube raised under the mucosa. From its back edge the salpingopharyngeal fold runs down, and behind it lies the pharyngeal recess (fossa of Rosenmüller)."), ["torus tubarius", "tubal elevation", "torus tubarius (tubal elevation)"]),
+   T("b", "Name the lymphoid mass in the roof and back wall of the nasopharynx, at v", ("Pharyngeal tonsil (adenoids when enlarged)", "In children it can enlarge, block the choanae (mouth breathing, snoring) and the auditory tube openings, causing middle ear infections."), ["pharyngeal tonsil", "adenoid", "adenoids", "nasopharyngeal tonsil"]),
+   T("c", "Name the deep recess behind the torus, a common site of nasopharyngeal cancer", ("Pharyngeal recess (fossa of Rosenmüller)", "Cancer here is often silent at first; it may show as a lump in the neck or a blocked ear on one side."), ["pharyngeal recess", "fossa of rosenmuller", "fossa of rosenmüller", "rosenmuller fossa"])]),
+ ("OL50", "s10-J", "hn", "cadaver", "Lateral nasal wall, conchae removed", [
+   S("vi", L("vi"), ("Opening of the auditory (Eustachian) tube", "The opening lies on the side wall of the nasopharynx about 1 cm behind the inferior concha, ringed above and behind by the torus tubarius. The tube links the nasopharynx to the middle ear and equalises the pressure."), ["opening of auditory tube", "pharyngeal opening of auditory tube", "auditory tube", "eustachian tube", "opening of eustachian tube", "pharyngotympanic tube", "opening of the pharyngotympanic tube"]),
+   T("b", "Explain why middle ear infections are commoner in children", ("Their auditory tube is shorter, wider and more horizontal", "Germs from the throat climb into the middle ear more easily; enlarged adenoids can also block the opening."), ["shorter wider and more horizontal", "short wide horizontal", "shorter and more horizontal", "shorter, wider, more horizontal"])]),
+ ("OL51", "s10-M", "hn", "cadaver", "Pharynx opened from behind", [
+   S("i", L("i"), ("Choanae", "The two posterior openings of the nasal cavities, separated by the back edge of the septum (vomer). Through them the nasal cavity opens into the nasopharynx."), ["choanae", "choana", "posterior nasal apertures", "posterior nares"]),
+   S("ii", L("ii"), ("Soft palate (back surface)", "Seen from behind, the soft palate hangs from the hard palate. In swallowing it rises and meets the back wall of the pharynx to close off the nasopharynx."), ["soft palate", "back of soft palate", "posterior surface of soft palate", "velum"]),
+   S("iv", L("iv"), ("Uvula", "The small finger of muscle (musculus uvulae) hanging from the middle of the soft palate. If one vagus nerve is cut, the uvula is pulled to the healthy side when the patient says 'aah'."), ["uvula"]),
+   S("iii", L("iii"), ("Epiglottis", "The leaf-shaped elastic cartilage behind the tongue at the top of the laryngeal inlet. It folds back over the inlet when you swallow."), ["epiglottis"]),
+   S("vi", L("vi"), ("Piriform recess (fossa)", "A gutter on each side of the laryngeal inlet, between the aryepiglottic fold and the thyroid cartilage. Fish bones lodge here, and the internal laryngeal nerve runs under its mucosa."), ["piriform recess", "piriform fossa", "pyriform fossa", "pyriform recess", "piriform sinus"]),
+   P("b", "Name the three parts of the pharynx and the level that ends each", ["Nasopharynx: down to the soft palate", "Oropharynx: from the soft palate to the upper edge of the epiglottis", "Laryngopharynx: from the epiglottis to the lower border of the cricoid (C6)"], 3, "The pharynx is about 12-15 cm long, from the base of the skull to C6, where it continues as the oesophagus.")]),
+ ("OL52", "s10-T", "hn", "cadaver", "Interior of the larynx", [
+   S("i", L("i"), ("Epiglottis", "The leaf of elastic cartilage at the top of the larynx. It forms the front wall of the laryngeal inlet."), ["epiglottis"]),
+   S("ii", L("ii"), ("Vestibular fold (false vocal cord)", "The upper, thicker fold. It covers the vestibular ligament, the free lower edge of the quadrangular membrane. The gap between the two vestibular folds is the rima vestibuli."), ["vestibular fold", "false vocal cord", "false vocal fold", "ventricular fold", "vestibular folds"]),
+   S("iii", L("iii"), ("Vocal fold (true vocal cord)", "The lower, sharper fold covering the vocal ligament (the free upper edge of the conus elasticus). It runs from the back of the thyroid cartilage to the vocal process of the arytenoid. The gap between the two folds is the rima glottidis."), ["vocal fold", "true vocal cord", "vocal cord", "true vocal fold", "vocal folds"]),
+   T("b", "Name the small space between ii and iii", ("Ventricle (sinus) of the larynx", "A recess on each side between the vestibular and vocal folds. Its upward pouch is the saccule, whose glands keep the vocal folds moist."), ["ventricle of the larynx", "laryngeal ventricle", "sinus of the larynx", "laryngeal sinus", "ventricle"])]),
+]
+
 # Image MCQ options: first is the right answer (the app shuffles); right answer never the longest
 OPTS = {
  "Inferior mediastinum": ["Inferior mediastinum", "Superior mediastinum", "Anterior mediastinum", "Posterior mediastinum", "Thoracic inlet"],
@@ -334,15 +378,15 @@ OPTS = {
  "External carotid artery": ["External carotid artery", "Internal carotid artery", "Common carotid artery", "Facial artery", "Lingual artery"],
  "Subclavian artery": ["Subclavian artery", "Subclavian vein", "Axillary artery", "Vertebral artery", "Common carotid artery"],
  "Right subclavian vein": ["Right subclavian vein", "Right internal jugular vein", "Right brachiocephalic vein", "Right subclavian artery", "External jugular vein"],
- "Tracheal bifurcation (carina)": ["Tracheal bifurcation (carina)", "Right main bronchus", "Arch of the aorta", "Oesophagus", "Left pulmonary artery and vein"],
+ "Tracheal bifurcation (carina)": ["Tracheal bifurcation (carina)", "Right main bronchus (origin)", "Arch of the aorta", "Oesophagus", "Left pulmonary artery and vein"],
  "Left main (primary) bronchus": ["Left main bronchus", "Right main bronchus", "Left pulmonary artery", "Oesophagus", "Descending aorta"],
- "Cervical pleura (cupula)": ["Cervical pleura (cupula)", "Costal pleura", "Mediastinal pleura", "Diaphragmatic pleura", "Costodiaphragmatic recess"],
+ "Cervical pleura (cupula)": ["Cervical pleura (cupula)", "Costal pleura (upper part)", "Mediastinal pleura", "Diaphragmatic pleura", "Costodiaphragmatic recess"],
  "Costodiaphragmatic recess": ["Costodiaphragmatic recess", "Costomediastinal recess", "Oblique fissure", "Cardiac notch", "Cervical pleura"],
  "Left lung": ["Left lung", "Right lung", "Left lower lobe", "Right upper lobe", "Right middle lobe"],
  "Left pulmonary artery_": None,
  "Left main bronchus": ["Left main bronchus", "Left pulmonary artery", "Left pulmonary vein", "Right main bronchus", "Eparterial bronchus"],
  "Pulmonary veins": ["Pulmonary veins", "Pulmonary artery", "Main bronchus", "Bronchial arteries", "Lymph nodes"],
- "Bronchi (eparterial and hyparterial)": ["Bronchi (epi- and hyparterial)", "Pulmonary artery branches", "Pulmonary veins", "Bronchial arteries", "Bronchopulmonary lymph nodes"],
+ "Bronchi (eparterial and hyparterial)": ["Bronchi (epi- and hyparterial)", "Pulmonary artery branches", "Pulmonary veins (upper and lower)", "Bronchial arteries", "Bronchopulmonary lymph nodes"],
  "Right pulmonary artery (branches)": ["Right pulmonary artery", "Pulmonary veins", "Right main bronchus", "Right superior pulmonary vein", "Azygos vein"],
  "Superior (upper) lobe": ["Superior lobe", "Middle lobe", "Inferior lobe", "Lingula", "Apex"],
  "Oblique fissure": ["Oblique fissure", "Horizontal fissure", "Cardiac notch", "Hilum", "Pulmonary ligament"],
@@ -358,6 +402,29 @@ OPTS = {
  "Left ventricle_": None,
 }
 OPTS.update({
+ "Left phrenic nerve": ["Left phrenic nerve", "Left vagus nerve", "Left recurrent laryngeal nerve", "Left sympathetic trunk", "Thoracic duct"],
+ "Left dome of the diaphragm": ["Left dome of the diaphragm", "Right dome of the diaphragm", "Central tendon of diaphragm", "Fibrous pericardium (cut)", "Left crus of the diaphragm"],
+ "Central tendon of the diaphragm": ["Central tendon of the diaphragm", "Right crus of the diaphragm (cut)", "Median arcuate ligament (aortic)", "Fibrous pericardium (base)", "Left dome of the diaphragm"],
+ "Naris (nostril)": ["Naris (nostril)", "Choana (posterior aperture)", "Nasal vestibule", "Limen nasi", "Nasolacrimal opening"],
+ "Nasal vestibule": ["Nasal vestibule", "Naris (nostril)", "Atrium of middle meatus", "Inferior meatus", "Limen nasi"],
+ "Choana (posterior nasal aperture)": ["Choana (posterior nasal aperture)", "Sphenoethmoidal recess (opening)", "Opening of the auditory tube", "Pharyngeal recess (Rosenmüller)", "Naris (anterior nasal aperture)"],
+ "Superior concha": ["Superior concha", "Middle concha", "Inferior concha", "Superior meatus", "Ethmoidal bulla"],
+ "Middle concha": ["Middle concha", "Superior concha", "Inferior concha", "Middle meatus", "Ethmoidal bulla"],
+ "Inferior concha": ["Inferior concha", "Middle concha", "Superior concha", "Inferior meatus", "Torus tubarius"],
+ "Superior meatus": ["Superior meatus", "Middle meatus", "Inferior meatus", "Sphenoethmoidal recess", "Superior concha"],
+ "Middle meatus": ["Middle meatus", "Superior meatus", "Inferior meatus", "Hiatus semilunaris", "Middle concha"],
+ "Inferior meatus": ["Inferior meatus", "Middle meatus", "Superior meatus", "Nasopharynx", "Inferior concha"],
+ "Frontal sinus": ["Frontal sinus", "Sphenoidal sinus", "Ethmoidal air cells", "Maxillary sinus", "Anterior cranial fossa"],
+ "Sphenoidal sinus": ["Sphenoidal sinus", "Frontal sinus", "Ethmoidal air cells", "Maxillary sinus", "Hypophyseal fossa"],
+ "Torus tubarius": ["Torus tubarius", "Salpingopharyngeal fold", "Torus levatorius", "Pharyngeal recess", "Palatopharyngeal arch"],
+ "Opening of the auditory (Eustachian) tube": ["Opening of the auditory (Eustachian) tube", "Opening of the sphenoidal sinus into its recess", "Opening of the nasolacrimal duct (inferior meatus)", "Pharyngeal recess (fossa of Rosenmüller)", "Choana (posterior nasal aperture)"],
+ "Choanae": ["Choanae", "Nares", "Piriform recesses", "Pharyngeal recesses", "Valleculae"],
+ "Soft palate (back surface)": ["Soft palate (back surface)", "Pharyngeal tonsil (adenoid)", "Posterior border of the vomer", "Dorsum of the tongue (back)", "Torus tubarius (cartilage)"],
+ "Uvula": ["Uvula", "Epiglottis", "Palatine tonsil", "Corniculate cartilage", "Median glossoepiglottic fold"],
+ "Epiglottis": ["Epiglottis", "Uvula", "Soft palate", "Thyroid cartilage", "Arytenoid cartilage"],
+ "Piriform recess (fossa)": ["Piriform recess (fossa)", "Vallecula (epiglottic)", "Laryngeal ventricle (sinus)", "Pharyngeal recess", "Aryepiglottic fold"],
+ "Vestibular fold (false vocal cord)": ["Vestibular fold (false vocal cord)", "Vocal fold (true vocal cord)", "Aryepiglottic fold (inlet edge)", "Ventricle of the larynx (laryngeal sinus)", "Conus elasticus (cricovocal)"],
+ "Vocal fold (true vocal cord)": ["Vocal fold (true vocal cord)", "Vestibular fold (false vocal cord)", "Aryepiglottic fold (inlet edge)", "Ventricle of the larynx (sinus)", "Quadrangular membrane (edge)"],
  "Koch's triangle": ["Koch's triangle", "Triangle of Hesselbach", "Fossa ovalis", "Sinus venarum", "Tendon of Todaro"],
  "Membranous part of the interventricular septum": ["Membranous part of the interventricular septum", "Muscular part of the interventricular septum", "Septomarginal trabecula (moderator band)", "Aortic vestibule of the left ventricle", "Supraventricular crest (crista supraventricularis)"],
  "External oblique": ["External oblique", "Internal oblique", "Transversus abdominis", "Rectus abdominis", "Serratus anterior"],
