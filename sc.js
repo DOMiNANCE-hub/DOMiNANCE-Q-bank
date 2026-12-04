@@ -82,7 +82,9 @@
   // 'exact' | 'close' (one slip in a long word, still counts) | false
   function check(q, input) {
     const v = norm(input); if (!v) return false;
-    const ok = [q.answer].concat(q.accept || []).map(norm).filter(Boolean);
+    // also take the main phrase before a comma or semicolon ("Right 2nd intercostal space, at the edge of the sternum")
+    const all = [q.answer].concat(q.accept || []), heads = all.map(a => String(a || '').split(/[,;]/)[0]).filter(h => h.trim().split(/\s+/).length >= 2);
+    const ok = all.concat(heads).map(norm).filter(Boolean);
     if (ok.includes(v)) return 'exact';
     return ok.some(a => a.length >= 8 && lev1(a, v)) ? 'close' : false;
   }

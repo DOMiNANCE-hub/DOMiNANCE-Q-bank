@@ -47,7 +47,7 @@ ST = [
  "Imagine the side of the neck split by sternocleidomastoid running from the mastoid process down to the sternum and clavicle. Look at the area in front of the muscle.",
  [P("a", "State the boundaries of this triangle", ["In front: the midline of the neck", "Behind: the anterior border of sternocleidomastoid", "Above: the lower border of the mandible"], 3, "Its apex is at the jugular notch of the sternum. The posterior triangle lies behind sternocleidomastoid."),
   P("b", "Name its four smaller triangles", ["Submental", "Submandibular (digastric)", "Carotid", "Muscular"], 4, "The digastric and the superior belly of omohyoid divide the anterior triangle into these four. The submental triangle is single and crosses the midline."),
-  S("c", "In which of these is the carotid pulse best felt?", "Carotid triangle", "The carotid triangle is bounded by sternocleidomastoid, the posterior belly of digastric and the superior belly of omohyoid. The common carotid divides here, at the upper border of the thyroid cartilage (C4).", ["carotid triangle", "carotid"])]),
+  S("c", "In which of these do you feel the neck pulse used in adult basic life support?", "Carotid triangle", "The carotid triangle is bounded by sternocleidomastoid, the posterior belly of digastric and the superior belly of omohyoid. The common carotid divides here, at the upper border of the thyroid cartilage (C4).", ["carotid triangle", "carotid"])]),
 
 ("Carotid sheath",
  "Imagine opening the tube of fascia that runs down each side of the neck, beside the trachea and pharynx.",

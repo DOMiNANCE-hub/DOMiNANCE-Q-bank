@@ -59,7 +59,7 @@ ST = [
 
 ("Roots of the lungs",
  "Picture the medial surfaces of both lungs laid side by side, looking at the hilum of each.",
- [S("a", "In which lung does a bronchus lie above the pulmonary artery in the hilum?", "Right lung", "The right upper lobe bronchus branches off before the main bronchus enters the hilum, so it lies above the pulmonary artery (the 'eparterial' bronchus). This helps you side a lung.", ["right lung", "right"]),
+ [S("a", "In which lung does a bronchus lie at the very top of the hilum?", "Right lung", "The right upper lobe bronchus branches off before the main bronchus enters the hilum, so it lies above the pulmonary artery (the 'eparterial' bronchus). This helps you side a lung.", ["right lung", "right"]),
   S("b", "In the left hilum, which structure lies highest?", "Pulmonary artery", "In the left hilum, the pulmonary artery is highest, the bronchus is behind and below it, and the pulmonary veins are lowest and in front.", ["pulmonary artery", "left pulmonary artery"]),
   S("c", "Which structures lie lowest in both hila?", "Inferior pulmonary veins", "The pulmonary veins lie in front and below in both hila; the inferior pulmonary vein is the lowest structure, sitting at the top of the pulmonary ligament.", ["inferior pulmonary veins", "pulmonary veins", "inferior pulmonary vein"]),
   P("d", "Name three impressions on the medial surface of the left lung", ["Cardiac impression (deep)", "Arch of the aorta", "Descending aorta", "Left subclavian artery", "Oesophagus (near the lower end)"], 3, "On the right lung the impressions are of the SVC, azygos vein, right atrium, oesophagus and IVC. The deeper cardiac impression on the left is because two-thirds of the heart lies left of the midline.")]),
@@ -68,8 +68,8 @@ ST = [
  "Picture the right lung from its lateral side, with two fissures dividing it into three lobes.",
  [P("a", "Trace the oblique fissure on the chest wall", ["Behind: about the level of the T3/T4 spinous processes", "In front: the 6th costal cartilage"], 2, "The oblique fissure follows roughly the line of the 6th rib. Raising the arm above the head brings the medial border of the scapula roughly along it."),
   S("b", "Which costal cartilage does the horizontal fissure follow?", "4th costal cartilage", "From the sternum it runs along the 4th costal cartilage and rib to meet the oblique fissure in the midaxillary line.", ["4th costal cartilage", "fourth costal cartilage", "4th rib", "fourth rib"]),
-  S("c", "Which lobe of the right lung do you mainly hear at the front of the chest below the 4th costal cartilage?", "Middle lobe", "The middle lobe faces the front of the chest; the lower lobe faces mainly backwards. So listen at the back for lower lobe pneumonia, and at the front for middle lobe disease.", ["middle lobe", "right middle lobe", "middle"]),
-  S("d", "What part of the left lung matches the right middle lobe?", "Lingula", "The lingula is the tongue-like lower part of the left upper lobe, below the cardiac notch. The left lung has no horizontal fissure.", ["lingula"])]),
+  S("c", "Which lobe of the right lung do you mainly hear at the front of the chest, below the horizontal fissure?", "Middle lobe", "The middle lobe faces the front of the chest; the lower lobe faces mainly backwards. So listen at the back for lower lobe pneumonia, and at the front for middle lobe disease.", ["middle lobe", "right middle lobe", "middle"]),
+  S("d", "What part of the left lung matches the lobe in your answer to (c)?", "Lingula", "The lingula is the tongue-like lower part of the left upper lobe, below the cardiac notch. The left lung has no horizontal fissure.", ["lingula"])]),
 
 ("Bronchopulmonary segments",
  "A surgeon plans to remove just one diseased part of a lung lobe, leaving the rest of the lobe working.",

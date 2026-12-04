@@ -66,7 +66,7 @@ ST = [
 ("Liver: blood supply and segments",
  "Imagine the porta hepatis, the 'doorway' on the visceral surface where structures enter and leave the liver.",
  [P("a", "Name three structures at the porta hepatis", ["Portal vein", "Right and left branches of the hepatic artery", "Right and left hepatic ducts", "Lymph vessels and nerves"], 3, "Catch: the hepatic veins do NOT pass through the porta; they leave from the back of the liver straight into the IVC."),
-  S("b", "About what share of the liver's blood comes from the portal vein?", "About 75%", "About 75% of the blood comes from the portal vein and 25% from the hepatic artery. But the artery supplies about half the oxygen.", ["75%", "75", "three quarters", "about 75%", "70-80%", "75 percent"]),
+  S("b", "About what share of the liver's blood comes from its venous (not arterial) inflow?", "About 75%", "About 75% of the blood comes from the portal vein and 25% from the hepatic artery. But the artery supplies about half the oxygen.", ["75%", "75", "three quarters", "about 75%", "70-80%", "75 percent"]),
   S("c", "Name the line dividing the functional right and left liver", "Cantlie's line", "Cantlie's line runs from the gallbladder fossa to the IVC. It follows the middle hepatic vein, not the falciform ligament, so the functional left liver is smaller than the anatomical one suggests.", ["cantlies line", "cantlie line", "cantlie's line"]),
   S("d", "How many functional (Couinaud) segments does the liver have?", "Eight", "Each segment has its own branch of portal vein, hepatic artery and bile duct, so a surgeon can remove one segment alone. The caudate lobe is segment I.", ["eight", "8"])]),
 
@@ -85,10 +85,10 @@ ST = [
   S("d", "Name the pouch at the neck of the gallbladder where stones often lodge", "Hartmann's pouch", "A stone stuck here blocks the cystic duct, causing biliary colic or cholecystitis.", ["hartmanns pouch", "hartmann pouch", "hartmann's pouch"])]),
 
 ("Pancreas",
- "Picture the pancreas lying across the posterior abdominal wall behind the stomach, its head in the curve of the duodenum and its tail reaching towards the spleen.",
+ "Picture the pancreas lying across the posterior abdominal wall behind the stomach, stretching from the curve of the duodenum to the spleen.",
  [P("a", "Name its parts", ["Head", "Uncinate process", "Neck", "Body", "Tail"], 4, "It is retroperitoneal except for the tail, which runs in the splenorenal ligament to the hilum of the spleen."),
-  S("b", "Which vessels pass between the uncinate process and the neck?", "Superior mesenteric artery and vein", "The uncinate process hooks behind the SMV and SMA; the neck lies in front of them, with the portal vein forming behind it.", ["superior mesenteric vessels", "superior mesenteric artery and vein", "sma and smv", "superior mesenteric vein and artery"]),
-  P("c", "A man has painless, worsening jaundice from cancer of the head of the pancreas. Explain why", ["The lower part of the common bile duct runs through (or behind) the head of the pancreas", "The tumour squeezes it shut, so bile backs up into the blood"], 2, "The gallbladder may become large and easily felt (Courvoisier's law), unlike in stone disease, where it is scarred and shrunken."),
+  S("b", "Which two large vessels emerge between the hook-like lowest part of the gland and the narrow part above it?", "Superior mesenteric artery and vein", "The uncinate process hooks behind the SMV and SMA; the neck lies in front of them, with the portal vein forming behind it.", ["superior mesenteric vessels", "superior mesenteric artery and vein", "sma and smv", "superior mesenteric vein and artery"]),
+  P("c", "A man has painless, worsening jaundice from cancer in the part of the pancreas that sits in the curve of the duodenum. Explain why", ["The lower part of the common bile duct runs through (or behind) the head of the pancreas", "The tumour squeezes it shut, so bile backs up into the blood"], 2, "The gallbladder may become large and easily felt (Courvoisier's law), unlike in stone disease, where it is scarred and shrunken."),
   S("d", "Which part is at risk when the spleen is removed?", "Tail", "The tail lies in the splenorenal ligament with the splenic vessels, close to the hilum of the spleen, so it can be injured when they are tied.", ["tail", "tail of pancreas"])]),
 
 ("Spleen",

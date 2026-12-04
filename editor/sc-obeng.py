@@ -320,14 +320,14 @@ def items(part, fu):
 
 META = {
  'MM-09': dict(title='Liver model', view='Seen from the front and above. The body\'s right is on your left.'),
- 'MM-10': dict(title='Liver model, underside', view='Seen from below. The right lobe is on your right.'),
+ 'MM-10': dict(title='Liver model, underside', view='Seen from below (the surface that faces the gut).'),
  'MM-11': dict(title='Torso model: large intestine', view='Seen from the front, small intestine removed. The body\'s right is on your left.'),
  'MM-12': dict(title='Torso model: great vessels', view='Seen from the front, chest wall removed. The body\'s right is on your left.'),
  'MM-13': dict(title='Heart model', view='Seen from the front. The body\'s right is on your left.'),
- 'MM-14': dict(title='Right lung model', view='Cut to show the inside. The apex is at the top, the trachea on the right.'),
+ 'MM-14': dict(title='Right lung model', view='Cut to show the inside, standing upright.'),
  'MM-15': dict(title='Larynx model', view='Seen from the front. The hyoid bone is at the top.'),
  'MM-16': dict(title='Heart model, opened', view='Ventricles opened. The right side of the heart is on your right.'),
- 'MM-17': dict(title='Bile duct and pancreas model', view='Seen from the front. The gallbladder is at the top, the duodenum at the bottom left.'),
- 'MM-18': dict(title='Stomach model', view='Front wall peeled back. The oesophagus is at the top, the duodenum on the left.'),
- 'MM-19': dict(title='Abdominal vessels model', view='Seen from the front. The body\'s right is on your left: liver top left, spleen top right.'),
+ 'MM-17': dict(title='Bile duct and pancreas model', view='Seen from the front, standing upright.'),
+ 'MM-18': dict(title='Stomach model', view='Front wall peeled back. The inlet is at the top, the outlet on the left.'),
+ 'MM-19': dict(title='Abdominal vessels model', view='Seen from the front. The body\'s right is on your left.'),
 }

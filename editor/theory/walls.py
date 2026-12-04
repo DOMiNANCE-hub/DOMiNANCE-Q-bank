@@ -31,7 +31,7 @@ ST = [
 ("Layers of the anterolateral abdominal wall",
  "Imagine cutting through the abdominal wall at the flank, from the skin down to the peritoneum.",
  [P("a", "List the layers in order from outside in", ["Skin", "Superficial fascia: fatty (Camper's) then membranous (Scarpa's)", "External oblique", "Internal oblique", "Transversus abdominis", "Transversalis fascia", "Extraperitoneal fat", "Parietal peritoneum"], 6, "A useful set for any abdominal incision. In the midline there is no muscle: just the linea alba between the skin layers and the transversalis fascia."),
-  S("b", "Which way do the external oblique fibres run?", "Downwards and medially", "Like hands in your front pockets. Internal oblique runs at right angles to it (upwards and medially) and transversus runs across.", ["downwards and medially", "down and medially", "inferomedially", "downwards and forwards", "downward and medial"]),
+  S("b", "Which way do the fibres of the outermost muscle layer run?", "Downwards and medially", "Like hands in your front pockets. Internal oblique runs at right angles to it (upwards and medially) and transversus runs across.", ["downwards and medially", "down and medially", "inferomedially", "downwards and forwards", "downward and medial"]),
   S("c", "Between which two layers do the main nerves and vessels of the wall run?", "Internal oblique and transversus abdominis", "This is the neurovascular plane, matching the intercostal space. It is the target for a TAP (transversus abdominis plane) block to numb the wall.", ["internal oblique and transversus abdominis", "transversus abdominis and internal oblique", "internal oblique and transversus", "between internal oblique and transversus abdominis"])]),
 
 ("Rectus sheath",

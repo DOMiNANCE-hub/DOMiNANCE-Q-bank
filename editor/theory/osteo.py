@@ -39,8 +39,8 @@ ST = [
 ("Sternum",
  "Picture the sternum from the front, from the notch at its top to the small tip at its bottom.",
  [P("a", "Name its three parts", ["Manubrium", "Body", "Xiphoid process"], 3, "The manubrium lies at T3–T4, the body at T5–T9 and the xiphoid at T9 to T10."),
-  S("b", "Which costal cartilage joins at the manubriosternal joint?", "2nd costal cartilage", "So the sternal angle is the starting point for counting ribs. The 1st cartilage joins the manubrium alone and is hard to feel under the clavicle.", ["2nd costal cartilage", "second costal cartilage", "2nd", "second", "2nd rib"]),
-  S("c", "Which bone joins the notch at each side of the top of the manubrium?", "Clavicle", "The clavicular notches form the sternoclavicular joints, the only bony joint between the upper limb and the trunk.", ["clavicle", "collar bone"]),
+  S("b", "Which costal cartilage joins the sternum at the sternal angle?", "2nd costal cartilage", "So the sternal angle is the starting point for counting ribs. The 1st cartilage joins the manubrium alone and is hard to feel under the clavicle.", ["2nd costal cartilage", "second costal cartilage", "2nd", "second", "2nd rib"]),
+  S("c", "Which bone joins the notch at each side of the top part of the sternum?", "Clavicle", "The clavicular notches form the sternoclavicular joints, the only bony joint between the upper limb and the trunk.", ["clavicle", "collar bone"]),
   S("d", "At what vertebral level is the xiphisternal joint?", "T9", "The xiphisternal joint lies at T9, at the level of the lower border of the heart and the upper surface of the liver.", ["t9", "ninth thoracic", "9th thoracic"])]),
 
 ("Vertebrae by region",

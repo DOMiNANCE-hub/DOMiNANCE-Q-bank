@@ -9,7 +9,16 @@
  },
  "DOM-ORIG-6-608": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-6-608-MCQ01": {
+    "options": {
+     "A": "A thin endothelium lining a wide, irregular lumen",
+     "C": "Surrounding loose connective tissue with fat cells",
+     "D": "Numerous erythrocytes packed in the lumen"
+    }
+   }
+  }
  },
  "DOM-ORIG-6-609": {
   "ok": true,
@@ -17,7 +26,16 @@
  },
  "DOM-ORIG-4-82": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-4-82-MCQ01": {
+    "options": {
+     "B": "Orcein staining",
+     "C": "Sudan black staining",
+     "D": "Alcian blue at pH 2.5"
+    }
+   }
+  }
  },
  "DOM-ORIG-4-90": {
   "ok": true,
@@ -53,11 +71,25 @@
     }
    }
   },
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-4-703-Q04": {
+    "text": "Which cells provide the principal source of regenerating fibres in this tissue?"
+   }
+  }
  },
  "DOM-ORIG-4-706": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-4-706-MCQ01": {
+    "options": {
+     "A": "Anchorage of actin filaments to the cell membrane",
+     "B": "Production of ATP by mitochondria in the cell",
+     "D": "Binding of calcium to troponin C on thin filaments"
+    }
+   }
+  }
  },
  "DOM-ORIG-3-1": {
   "ok": true,
@@ -83,7 +115,27 @@
  },
  "DOM-ORIG-2-333": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-2-333-Q02": {
+    "text": "Give two positive microscopic features that support your identification."
+   },
+   "DOM-ORIG-2-333-Q03": {
+    "text": "Which epidermal layer is distinct in this specimen but usually not distinct in skin elsewhere?"
+   },
+   "DOM-ORIG-2-333-Q04": {
+    "text": "Name the gland type abundant in the dermis of this specimen."
+   }
+  },
+  "mcq": {
+   "DOM-ORIG-2-333-MCQ01": {
+    "options": {
+     "A": "Coiled eccrine sweat glands deep in the dermis",
+     "B": "Eccrine ducts spiralling through the epidermis",
+     "D": "Prominent epidermal ridges and dermal papillae"
+    }
+   }
+  }
  },
  "DOM-ORIG-2-334": {
   "ok": true,
@@ -95,7 +147,15 @@
  },
  "DOM-ORIG-2-303": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-2-303-MCQ01": {
+    "options": {
+     "A": "Gastric inhibitory peptide",
+     "C": "Vasoactive intestinal peptide"
+    }
+   }
+  }
  },
  "DOM-ORIG-2-320B": {
   "ok": true,
@@ -117,15 +177,39 @@
  },
  "DOM-ORIG-2-343": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-2-343-MCQ01": {
+    "options": {
+     "A": "Mostly mucous endpieces with scarce striated ducts",
+     "B": "Mostly serous acini, some mucous units, striated ducts",
+     "C": "Colloid-filled follicles surrounded by capillaries",
+     "D": "Purely serous acini with centroacinar cells, no ducts"
+    }
+   }
+  }
  },
  "DOM-ORIG-2-352": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-2-352-MCQ01": {
+    "options": {
+     "A": "Directly into the sinusoidal blood around hepatocytes",
+     "B": "Same direction as blood, toward the central vein",
+     "D": "From the central vein back to the hepatocytes"
+    }
+   }
+  }
  },
  "DOM-ORIG-17B-138": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-17B-138-Q04": {
+    "text": "Name the longitudinal smooth-muscle bands characteristic of this part of the gut."
+   }
+  }
  },
  "DOM-ORIG-17B-88": {
   "ok": true,
@@ -161,7 +245,16 @@
  },
  "DOM-ORIG-17B-125A": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-17B-125A-MCQ01": {
+    "options": {
+     "B": "Surface mucus",
+     "C": "Gastrin from G cells",
+     "D": "Pepsinogen from chief cells"
+    }
+   }
+  }
  },
  "DOM-ORIG-17B-127": {
   "ok": true,
@@ -177,7 +270,16 @@
     }
    }
   },
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-17B-127-MCQ01": {
+    "options": {
+     "B": "Finger-like villi covered by enterocytes",
+     "C": "Simple columnar epithelium of mucus-secreting cells",
+     "D": "Gastric pits leading into tubular glands"
+    }
+   }
+  }
  },
  "DOM-ORIG-17B-132": {
   "ok": true,
@@ -198,10 +300,10 @@
   "mcq": {
    "DOM-ORIG-15C-11-MCQ01": {
     "options": {
-     "A": "Glands present in every filiform papilla",
-     "B": "Lamina propria found only in filiform papillae",
+     "A": "Serous glands present beneath every filiform papilla",
+     "B": "Lamina propria core found only in filiform papillae",
      "C": "Broad rounded profile versus pointed keratinised tip",
-     "D": "Skeletal muscle found only in fungiform papillae"
+     "D": "Skeletal muscle core found only in fungiform papillae"
     }
    }
   },
@@ -209,11 +311,23 @@
  },
  "DOM-ORIG-15C-12": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-15C-12-MCQ01": {
+    "options": {
+     "C": "Glossopharyngeal nerve"
+    }
+   }
+  }
  },
  "DOM-ORIG-15C-4": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-15C-4-Q03": {
+    "text": "State the usual location of these papillae on the tongue."
+   }
+  }
  },
  "DOM-ORIG-15C-7A": {
   "ok": true,
@@ -269,16 +383,25 @@
  },
  "DOM-ORIG-12B-527": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-12B-527-MCQ01": {
+    "options": {
+     "A": "Simple cuboidal epithelium lining the airway",
+     "B": "Smooth muscle present in the airway wall",
+     "D": "Absence of hyaline cartilage plates in the wall"
+    }
+   }
+  }
  },
  "DOM-ORIG-PRACTICAL1-143": {
   "ok": true,
   "mcq": {
    "DOM-ORIG-PRACTICAL1-143-MCQ01": {
     "options": {
-     "A": "Respiratory epithelium lining the lumen",
-     "B": "Seromucous glands in the submucosa",
-     "C": "Cartilage composed of hyaline matrix",
+     "A": "Ciliated respiratory epithelium lining the lumen",
+     "B": "Seromucous glands scattered in the submucosa",
+     "C": "Cartilage made of hyaline matrix with lacunae",
      "D": "Separate cartilage plates within lung tissue"
     }
    }
@@ -298,14 +421,19 @@
   "mcq": {
    "DOM-ORIG-PRACTICAL1-146A-MCQ01": {
     "options": {
-     "A": "Afferent lymphatics entering the cortex",
-     "B": "Medullary cords alternating with sinuses",
-     "C": "Subcapsular sinus over secondary follicles",
+     "A": "Afferent lymphatics piercing the capsule into the cortex",
+     "B": "Medullary cords alternating with medullary sinuses",
+     "C": "Subcapsular sinus over secondary lymphoid follicles",
      "D": "Lobules of dark cortex and pale medulla, no follicles"
     }
    }
   },
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-PRACTICAL1-146A-Q04": {
+    "text": "What is the principal function of this organ?"
+   }
+  }
  },
  "DOM-ORIG-3-24": {
   "ok": true,
@@ -320,10 +448,10 @@
   "mcq": {
    "DOM-ORIG-2-306-MCQ01": {
     "options": {
-     "A": "A zona pellucida around the oocyte",
+     "A": "A thick zona pellucida surrounding the oocyte",
      "B": "A fluid-filled cavity among granulosa cells",
-     "C": "A primary oocyte at the follicle centre",
-     "D": "Several layers of granulosa cells"
+     "C": "A primary oocyte arrested at the follicle centre",
+     "D": "Several layers of cuboidal granulosa cells"
     }
    }
   },
@@ -343,16 +471,25 @@
  },
  "DOM-ORIG-2-312": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-2-312-MCQ01": {
+    "options": {
+     "A": "Seminiferous tubules lined by stratified germinal epithelium",
+     "B": "A single, highly folded mucosa around one lumen",
+     "C": "Many glands in fibromuscular stroma, corpora amylacea"
+    }
+   }
+  }
  },
  "DOM-ORIG-2-327": {
   "ok": true,
   "mcq": {
    "DOM-ORIG-2-327-MCQ01": {
     "options": {
-     "A": "Smooth muscle present within the wall",
-     "B": "Lamina propria beneath the epithelium",
-     "C": "Urothelium lining the luminal surface",
+     "A": "Smooth muscle cells present throughout the wall",
+     "B": "A loose lamina propria beneath the epithelium",
+     "C": "Urothelium with umbrella cells lining the lumen",
      "D": "Interlacing thick muscle bundles, layers unclear"
     }
    }
@@ -361,7 +498,15 @@
  },
  "DOM-ORIG-2-345": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-2-345-Q03": {
+    "text": "State the usual muscle-layer arrangement in the upper two thirds of this tube."
+   },
+   "DOM-ORIG-2-345-Q04": {
+    "text": "How are the contents propelled along this tube?"
+   }
+  }
  },
  "DOM-ORIG-18D-219": {
   "ok": true,
@@ -389,7 +534,15 @@
  },
  "DOM-ORIG-4-87": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-4-87-Q03": {
+    "text": "What type of collagen predominates in the matrix of this tissue?"
+   },
+   "DOM-ORIG-4-87-Q04": {
+    "text": "Relate the arrangement of collagen to the function of this tissue."
+   }
+  }
  },
  "DOM-ORIG-4-89": {
   "ok": true,
@@ -397,15 +550,47 @@
  },
  "DOM-ORIG-4-91": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-4-91-Q04": {
+    "text": "What structure normally surrounds this tissue and supplies it with nutrients by diffusion?"
+   }
+  },
+  "mcq": {
+   "DOM-ORIG-4-91-MCQ01": {
+    "options": {
+     "A": "An avascular, firm extracellular matrix",
+     "C": "Type II collagen fibrils in the matrix",
+     "D": "Chondrocytes sitting in isolated lacunae"
+    }
+   }
+  }
  },
  "DOM-ORIG-3-11": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-3-11-MCQ01": {
+    "options": {
+     "A": "A basement membrane beneath the basal layer",
+     "B": "Mitotically active cells in the basal layer",
+     "D": "Multiple layers of flattened epithelial cells"
+    }
+   }
+  }
  },
  "DOM-ORIG-4-8": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-4-8-MCQ01": {
+    "options": {
+     "A": "Anucleate keratinised squamous cells at the surface",
+     "B": "Dense hyaline cartilage surrounded by perichondrium",
+     "C": "Straight, narrow glands lined by mitotic epithelial cells"
+    }
+   }
+  }
  },
  "DOM-ORIG-3-20": {
   "ok": true,
@@ -417,7 +602,12 @@
  },
  "DOM-ORIG-PRACTICAL1-138": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-PRACTICAL1-138-Q04": {
+    "text": "What epithelial type normally lines this duct?"
+   }
+  }
  },
  "DOM-ORIG-17B-98B": {
   "ok": true,
@@ -425,11 +615,29 @@
  },
  "DOM-ORIG-17D-195": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-17D-195-MCQ01": {
+    "options": {
+     "B": "Synthesis of the mucin stored in the secretory cells",
+     "C": "Release of salivary amylase directly into the blood",
+     "D": "Reabsorption of sodium from fluid in the striated ducts"
+    }
+   }
+  }
  },
  "DOM-ORIG-17D-194": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-17D-194-MCQ01": {
+    "options": {
+     "A": "They are made of contractile myoepithelial cells",
+     "B": "Their crescent shape may be a fixation artefact",
+     "D": "They are groups of endocrine cells only"
+    }
+   }
+  }
  },
  "DOM-ORIG-17D-197": {
   "ok": true,
@@ -437,7 +645,12 @@
  },
  "DOM-ORIG-17D-212": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-17D-212-Q04": {
+    "text": "Which structures form the three corners of this unit?"
+   }
+  }
  },
  "DOM-ORIG-17D-214": {
   "ok": true,
@@ -449,7 +662,15 @@
  },
  "DOM-ORIG-18D-218": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-18D-218-Q03": {
+    "text": "Name the three principal cellular components of the apparatus at the vascular pole of the renal corpuscle."
+   },
+   "DOM-ORIG-18D-218-Q04": {
+    "text": "Which enzyme does this apparatus release when renal perfusion pressure falls?"
+   }
+  }
  },
  "DOM-ORIG-2-322": {
   "ok": true,
@@ -457,7 +678,16 @@
  },
  "DOM-ORIG-COMP-001": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-COMP-001-MCQ01": {
+    "options": {
+     "B": "A continuous endothelial lining at the lumen of B",
+     "C": "Collagen fibres present in the adventitia of A",
+     "D": "Smooth muscle cells present in the media of A"
+    }
+   }
+  }
  },
  "DOM-ORIG-COMP-002": {
   "ok": true,
@@ -473,7 +703,16 @@
  },
  "DOM-ORIG-COMP-005": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-COMP-005-MCQ01": {
+    "options": {
+     "B": "Sarcomeres containing actin and myosin filaments",
+     "C": "Strongly eosinophilic cytoplasm in every fibre",
+     "D": "Regular cross-striations along the fibres"
+    }
+   }
+  }
  },
  "DOM-ORIG-COMP-006": {
   "ok": true,
@@ -541,17 +780,26 @@
  },
  "DOM-ORIG-COMP-013": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-COMP-013-MCQ01": {
+    "options": {
+     "B": "A subcapsular sinus under the capsule",
+     "C": "Secondary lymphoid follicles in the cortex",
+     "D": "Medullary cords alternating with sinuses"
+    }
+   }
+  }
  },
  "DOM-ORIG-COMP-014": {
   "ok": true,
   "mcq": {
    "DOM-ORIG-COMP-014-MCQ01": {
     "options": {
-     "A": "Pseudostratified columnar epithelial lining",
+     "A": "Pseudostratified columnar epithelium lining it",
      "B": "Thick three-layered muscle around a narrow lumen",
      "C": "Stereocilia projecting from principal cells",
-     "D": "Spermatozoa accumulated within the lumen"
+     "D": "Large numbers of spermatozoa within the lumen"
     }
    }
   },
@@ -566,9 +814,9 @@
   "mcq": {
    "DOM-ORIG-COMP-016-MCQ01": {
     "options": {
-     "A": "Urothelium with superficial umbrella cells",
+     "A": "Urothelium with large superficial umbrella cells",
      "B": "Smooth muscle present throughout the wall",
-     "C": "A connective tissue lamina propria",
+     "C": "A loose connective tissue lamina propria",
      "D": "Thick interlacing bundles with indistinct layers"
     }
    }
@@ -585,7 +833,15 @@
  },
  "DOM-ORIG-THEORY-ENDO-01": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-THEORY-ENDO-01-MCQ01": {
+    "options": {
+     "A": "A rich network of fenestrated capillaries",
+     "B": "A thin connective tissue capsule sending in septa"
+    }
+   }
+  }
  },
  "DOM-ORIG-THEORY-ENDO-02": {
   "ok": true,
@@ -636,8 +892,8 @@
   "mcq": {
    "DOM-ORIG-THEORY-MREP-01-MCQ01": {
     "options": {
-     "A": "Deeply folded mucosa around one shared lumen",
-     "B": "Corpora amylacea in glands set in fibromuscular stroma",
+     "A": "Deeply folded mucosa around one large shared lumen",
+     "B": "Corpora amylacea in glands in fibromuscular stroma",
      "C": "Secretory columnar epithelium lining the folds",
      "D": "A smooth muscle wall around the glandular tissue"
     }
@@ -667,7 +923,15 @@
  },
  "DOM-ORIG-4-93": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-4-93-MCQ01": {
+    "options": {
+     "C": "Resorption cavity",
+     "D": "Interstitial canaliculus"
+    }
+   }
+  }
  },
  "DOM-ORIG-18D-250": {
   "ok": true,
@@ -742,10 +1006,10 @@
   "mcq": {
    "DOM-ORIG-4-M67B-MCQ01": {
     "options": {
-     "A": "Elongated eosinophilic contractile cells",
+     "A": "Elongated, eosinophilic contractile cells",
      "B": "Spindle cells, central nuclei, no striations",
-     "C": "Actin and myosin filaments in the cells",
-     "D": "Connective tissue separating the bundles"
+     "C": "Actin and myosin filaments inside the cells",
+     "D": "Connective tissue septa separating the bundles"
     }
    }
   },
@@ -757,7 +1021,15 @@
  },
  "DOM-ORIG-17D-199": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-17D-199-MCQ01": {
+    "options": {
+     "A": "Kupffer cell in the sinusoid",
+     "B": "Cholangiocyte of the bile ductule"
+    }
+   }
+  }
  },
  "DOM-ORIG-17B-140": {
   "ok": true,
@@ -802,7 +1074,12 @@
  },
  "DOM-ORIG-18D-228C": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-18D-228C-Q02": {
+    "text": "Compare the two epithelial layers (parietal and visceral) that surround the capillary tuft."
+   }
+  }
  },
  "DOM-ORIG-10B-21": {
   "ok": true,
@@ -830,7 +1107,16 @@
  },
  "DOM-ORIG-3-17": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-3-17-MCQ01": {
+    "options": {
+     "A": "Smooth muscle in the muscularis externa",
+     "B": "Loose connective tissue in the submucosa",
+     "C": "Longitudinal mucosal folds narrowing the lumen"
+    }
+   }
+  }
  },
  "DOM-ORIG-3-13": {
   "ok": true,
@@ -852,16 +1138,23 @@
  },
  "DOM-ORIG-4-707": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-4-707-MCQ01": {
+    "options": {
+     "C": "Actin filaments anchor to dense bodies and membrane dense plaques"
+    }
+   }
+  }
  },
  "DOM-ORIG-6-606": {
   "ok": true,
   "mcq": {
    "DOM-ORIG-6-606-MCQ01": {
     "options": {
-     "A": "An endothelial lining at the lumen",
-     "B": "Adventitial collagen outside the media",
-     "C": "Smooth muscle cells within the media",
+     "A": "An endothelial lining with a basal lamina at the lumen",
+     "B": "Adventitial collagen fibres outside the media",
+     "C": "Smooth muscle cells arranged within the media",
      "D": "One internal elastic lamina, not many lamellae"
     }
    }
@@ -877,10 +1170,10 @@
   "mcq": {
    "DOM-ORIG-17F-92D-MCQ01": {
     "options": {
-     "A": "A lymphoid nodule proves the ileum",
+     "A": "A lymphoid nodule in the mucosa proves the ileum",
      "B": "Brunner glands in the submucosa favour duodenum",
-     "C": "Goblet cells in the lining prove colon",
-     "D": "Villi on the mucosa prove the jejunum"
+     "C": "Goblet cells in the epithelial lining prove colon",
+     "D": "Long finger-like villi on the mucosa prove jejunum"
     }
    }
   },
@@ -892,7 +1185,15 @@
  },
  "DOM-ORIG-15C-1E": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-15C-1E-MCQ01": {
+    "options": {
+     "A": "Smooth muscle is arranged in layers to propel contents",
+     "D": "Intrinsic fibres run in several planes to change shape"
+    }
+   }
+  }
  },
  "DOM-ORIG-10B-14": {
   "ok": true,
@@ -900,7 +1201,7 @@
    "DOM-ORIG-10B-14-MCQ01": {
     "options": {
      "A": "Outer wall is too far from luminal blood for diffusion",
-     "B": "Aortic endothelium cannot transport any nutrients",
+     "B": "Aortic endothelium cannot transport any nutrients inward",
      "C": "The aortic wall contains no smooth muscle cells",
      "D": "Arterial blood carries no oxygen to the wall cells"
     }
@@ -947,8 +1248,8 @@
   "mcq": {
    "DOM-ORIG-4-95-MCQ01": {
     "options": {
-     "A": "Concentric mineralised lamellae in osteons",
-     "B": "Parallel bundles of type I collagen alone",
+     "A": "Concentric mineralised lamellae arranged in osteons",
+     "B": "Parallel bundles of type I collagen and nothing else",
      "C": "A dense network of vessels in the matrix",
      "D": "Hydrated proteoglycans held by collagen fibrils"
     }
@@ -962,7 +1263,15 @@
  },
  "DOM-ORIG-6-601": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-6-601-MCQ01": {
+    "options": {
+     "A": "Many concentric elastic lamellae spread throughout a thick media",
+     "B": "A single prominent internal elastic lamina; media mostly smooth muscle"
+    }
+   }
+  }
  },
  "DOM-ORIG-17B-204": {
   "ok": true,
@@ -970,11 +1279,28 @@
  },
  "DOM-ORIG-17B-126": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-17B-126-MCQ01": {
+    "options": {
+     "A": "Pepsinogen and gastric lipase from chief cells",
+     "B": "Gastrin and histamine from endocrine cells",
+     "C": "Surface mucus and salivary amylase"
+    }
+   }
+  }
  },
  "DOM-ORIG-17D-192": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-17D-192-MCQ01": {
+    "options": {
+     "A": "Mostly mucous secretory units with poorly developed striated ducts",
+     "B": "Entirely serous acini with long, prominent striated ducts"
+    }
+   }
+  }
  },
  "DOM-ORIG-17D-198": {
   "ok": true,
@@ -994,11 +1320,24 @@
  },
  "DOM-ORIG-17B-85": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-17B-85-MCQ01": {
+    "options": {
+     "A": "Ileum, confirmed by the single lymphoid nodule present",
+     "D": "Duodenum, confirmed by the presence of the villi"
+    }
+   }
+  }
  },
  "DOM-ORIG-17F-84B": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-17F-84B-Q03": {
+    "text": "Explain why mucus-secreting cells are so numerous in the colon."
+   }
+  }
  },
  "DOM-ORIG-GAP-CV-01": {
   "ok": true,
@@ -1020,7 +1359,16 @@
  },
  "DOM-ORIG-GAP-CV-03": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-GAP-CV-03-MCQ01": {
+    "options": {
+     "A": "Two capillary beds joined in series by a portal vein",
+     "B": "A blind-ending endothelial tube that drains tissue fluid",
+     "D": "A direct artery-to-vein channel bypassing the capillary bed"
+    }
+   }
+  }
  },
  "DOM-ORIG-GAP-LY-01": {
   "ok": true,
@@ -1046,7 +1394,16 @@
  },
  "DOM-ORIG-GAP-ORAL-01": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-GAP-ORAL-01-MCQ01": {
+    "options": {
+     "A": "Dental pulp tissue",
+     "B": "Gingival epithelium",
+     "C": "Dentinoenamel junction"
+    }
+   }
+  }
  },
  "DOM-ORIG-GAP-GI-01": {
   "ok": true,
@@ -1054,7 +1411,16 @@
  },
  "DOM-ORIG-GAP-GLAND-01": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-GAP-GLAND-01-MCQ01": {
+    "options": {
+     "A": "Apical zymogen granules in acinar cells",
+     "C": "Lobules bounded by connective tissue septa",
+     "D": "Centroacinar cells sitting at the acinar lumen"
+    }
+   }
+  }
  },
  "DOM-ORIG-GAP-MR-01": {
   "ok": true,
@@ -1069,9 +1435,9 @@
   "mcq": {
    "DOM-ORIG-GAP-FR-02-MCQ01": {
     "options": {
-     "A": "Many secretory alveoli with luminal material, little stroma",
-     "B": "Prominent follicles filled with pink colloid",
-     "C": "Glands with corpora amylacea in fibromuscular stroma",
+     "A": "Many alveoli full of secretion, with little stroma",
+     "B": "Prominent follicles filled with pink colloid material",
+     "C": "Glands with corpora amylacea in a fibromuscular stroma",
      "D": "Mainly ducts with few developed alveoli and much fat"
     }
    }
@@ -1080,11 +1446,33 @@
  },
  "DOM-ORIG-GAP-FR-03": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "q": {
+   "DOM-ORIG-GAP-FR-03-Q03": {
+    "text": "Give two functions of the outer, multinucleated layer of trophoblast."
+   }
+  },
+  "mcq": {
+   "DOM-ORIG-GAP-FR-03-MCQ01": {
+    "options": {
+     "A": "Fetal capillary lumen within the villous core",
+     "C": "Cytoplasm of the syncytiotrophoblast layer",
+     "D": "Cytotrophoblast cells beneath the syncytium"
+    }
+   }
+  }
  },
  "DOM-ORIG-GAP-EN-01": {
   "ok": true,
-  "mcq_ok": true
+  "mcq_ok": true,
+  "mcq": {
+   "DOM-ORIG-GAP-EN-01-MCQ01": {
+    "options": {
+     "C": "Tall follicular cells with scalloped colloid at the edges",
+     "D": "Herring bodies in the axons of the posterior pituitary"
+    }
+   }
+  }
  },
  "DOM-ORIG-GAP-EN-02": {
   "ok": true,
