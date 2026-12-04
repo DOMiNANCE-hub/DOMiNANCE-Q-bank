@@ -1,0 +1,6 @@
+# Builder scripts, notes and docs are only needed in the repo, not on the live site.
+# Keeping them out makes every deployment smaller (Vercel free plan: 10 GB deployment storage).
+editor/
+docs/
+HANDOFF-*.md
+README.md
