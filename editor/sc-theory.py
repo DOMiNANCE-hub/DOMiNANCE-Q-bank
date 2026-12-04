@@ -13,7 +13,7 @@ SYSTEMS = [
  {"id": "osteo", "title": "Osteology", "emo": "🦴"},
 ]
 # content files are written by topic as taught; each station is filed under the body system it belongs to
-FILES = ["cvs", "resp", "oral", "walls", "abd", "osteo"]
+FILES = ["cvs", "resp", "oral", "walls", "abd", "osteo", "outlines"]
 HOME = {"oral": "hn", "walls": None}
 WALLS = {"Layers of an intercostal space": "cvs", "Intercostal nerves and dermatomes": "cvs", "Internal thoracic artery": "cvs",
          "Diaphragm: openings and nerves": "resp"}  # the rest of the walls file is abdominal wall: digestive
@@ -25,7 +25,7 @@ def main():
         spec = importlib.util.spec_from_file_location('t_' + fname, f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
         for name, lead, qs in m.ST:
             for q in qs: assert q['k'] and q['text'] and q['explain'], (name, q)
-            sysid = WALLS.get(name, 'abd') if fname == 'walls' else HOME.get(fname, fname)
+            sysid = m.SYSMAP[name] if hasattr(m, 'SYSMAP') else WALLS.get(name, 'abd') if fname == 'walls' else HOME.get(fname, fname)
             n[sysid] = n.get(sysid, 0) + 1
             st.append({"id": "TH-%s-%02d" % (sysid, n[sysid]), "system": sysid, "set": "tset-all", "order": len(st),
                        "title": "Station %d" % n[sysid], "lead": lead, "pointers": [], "questions": qs, "name": name})

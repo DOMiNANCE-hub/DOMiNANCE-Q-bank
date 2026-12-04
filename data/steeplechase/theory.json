@@ -1148,10 +1148,642 @@
    "name": "Internal thoracic artery"
   },
   {
+   "id": "TH-cvs-19",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 18,
+   "title": "Station 19",
+   "lead": "A man has a large collection of fluid around his heart. His neck veins are full, his blood pressure is low and his heart sounds are faint.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name a collection of fluid in the pericardial cavity",
+     "type": "short",
+     "answer": "Pericardial effusion",
+     "accept": [
+      "pericardial effusion",
+      "effusion"
+     ],
+     "explain": "Normally the pericardial cavity holds only about 20-50 mL of serous fluid. More than that is a pericardial effusion.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "If the fluid builds up so fast that the heart can no longer fill, what is it called?",
+     "type": "short",
+     "answer": "Cardiac tamponade",
+     "accept": [
+      "cardiac tamponade",
+      "tamponade",
+      "pericardial tamponade"
+     ],
+     "explain": "The fibrous pericardium cannot stretch quickly, so the fluid squeezes the heart. Low blood pressure, raised neck veins and muffled heart sounds (Beck's triad) follow.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "A needle is pushed up and back from the angle between the xiphoid process and the left costal margin to drain the fluid. Name this entry point",
+     "type": "short",
+     "answer": "Larrey's point (left xiphocostal angle)",
+     "accept": [
+      "larrey's point",
+      "larreys point",
+      "larrey point",
+      "xiphisternal angle",
+      "left xiphocostal angle",
+      "subxiphoid",
+      "xiphocostal angle"
+     ],
+     "explain": "Going in below the xiphoid keeps the needle away from the pleura, the lungs and the internal thoracic artery.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "In the parasternal approach (left 5th or 6th intercostal space beside the sternum), name two structures the needle must avoid",
+     "type": "points",
+     "points": [
+      "Internal thoracic artery (about 1 cm from the edge of the sternum)",
+      "Pleura and lung",
+      "Anterior intercostal vessels"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Internal thoracic artery (about 1 cm from the edge of the sternum); Pleura and lung; Anterior intercostal vessels",
+     "explain": "Keep close to the edge of the sternum, in the area left bare by the cardiac notch of the left lung, but not so close that you hit the internal thoracic artery."
+    },
+    {
+     "k": "e",
+     "text": "In pericarditis the two layers become rough and rub together as the heart beats. What is heard with a stethoscope?",
+     "type": "short",
+     "answer": "Pericardial friction rub",
+     "accept": [
+      "pericardial rub",
+      "friction rub",
+      "pericardial friction rub",
+      "rub"
+     ],
+     "explain": "A scratchy sound, like leather rubbing on leather, heard best at the left sternal border with the patient leaning forward.",
+     "marks": 1
+    }
+   ],
+   "name": "Pericardial effusion and pericardial tap"
+  },
+  {
+   "id": "TH-cvs-20",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 19,
+   "title": "Station 20",
+   "lead": "A boy swallows a fish bone that pierces his oesophagus in the chest. Two days later he has a high fever and severe pain behind the sternum.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name an infection of the mediastinum",
+     "type": "short",
+     "answer": "Mediastinitis",
+     "accept": [
+      "mediastinitis"
+     ],
+     "explain": "Infection spreads easily through the loose connective tissue of the mediastinum. It is dangerous because it lies around the heart and great vessels.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Through which space can an infection in the neck spread down into the posterior mediastinum?",
+     "type": "short",
+     "answer": "Retropharyngeal space",
+     "accept": [
+      "retropharyngeal space",
+      "retropharyngeal",
+      "danger space"
+     ],
+     "explain": "The retropharyngeal space, behind the pharynx and oesophagus, runs straight down into the superior and posterior mediastinum.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Air under pressure in the right pleural cavity pushes the heart and trachea to the left. Name this",
+     "type": "short",
+     "answer": "Mediastinal shift",
+     "accept": [
+      "mediastinal shift",
+      "shift of the mediastinum"
+     ],
+     "explain": "The mediastinum is movable, so pressure or collapse on one side moves it. Look for the trachea moved away from a tension pneumothorax, or towards a collapsed lung.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which structures in the mediastinum are most easily kinked by this shift, cutting the blood returning to the heart?",
+     "type": "short",
+     "answer": "The venae cavae (great veins)",
+     "accept": [
+      "venae cavae",
+      "great veins",
+      "superior vena cava",
+      "inferior vena cava",
+      "svc",
+      "ivc",
+      "vena cava"
+     ],
+     "explain": "The thin-walled venae cavae kink easily, so venous return and blood pressure fall. This is why a tension pneumothorax kills quickly.",
+     "marks": 1
+    }
+   ],
+   "name": "Mediastinitis and mediastinal shift"
+  },
+  {
+   "id": "TH-cvs-21",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 20,
+   "title": "Station 21",
+   "lead": "A woman has crushing chest pain whenever she walks uphill. Her doctors want to see her coronary arteries and open a narrowed one.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "A thin tube is passed from the femoral or radial artery up to the root of the aorta, and dye is injected into each coronary opening. Name this test",
+     "type": "short",
+     "answer": "Coronary angiography (cardiac catheterisation)",
+     "accept": [
+      "coronary angiography",
+      "angiography",
+      "cardiac catheterisation",
+      "cardiac catheterization",
+      "coronary angiogram"
+     ],
+     "explain": "X-ray pictures then show where an artery is narrowed or blocked.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "A balloon is passed into the narrowed part and blown up, often leaving a small metal mesh tube (stent). Name the procedure",
+     "type": "short",
+     "answer": "Angioplasty (percutaneous coronary intervention, PCI)",
+     "accept": [
+      "angioplasty",
+      "pci",
+      "percutaneous coronary intervention",
+      "balloon angioplasty",
+      "coronary angioplasty",
+      "stenting",
+      "coronary stenting"
+     ],
+     "explain": "Also called balloon angioplasty or coronary artery balloon dilation.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "If several arteries are blocked, a surgeon joins a new vessel from the aorta to the artery beyond the block. Name the operation",
+     "type": "short",
+     "answer": "Coronary artery bypass graft (CABG)",
+     "accept": [
+      "coronary artery bypass graft",
+      "cabg",
+      "bypass graft",
+      "coronary bypass",
+      "coronary artery bypass grafting"
+     ],
+     "explain": "Blood is sent round the blockage through the graft.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name two vessels used as the graft",
+     "type": "points",
+     "points": [
+      "Internal thoracic (mammary) artery",
+      "Great saphenous vein",
+      "Radial artery"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Internal thoracic (mammary) artery; Great saphenous vein; Radial artery",
+     "explain": "The left internal thoracic artery joined to the LAD stays open longest. A length of great saphenous vein is reversed so its valves do not block the flow."
+    }
+   ],
+   "name": "Coronary angiography, angioplasty and bypass"
+  },
+  {
+   "id": "TH-cvs-22",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 21,
+   "title": "Station 22",
+   "lead": "Imagine the axillary artery running from the outer border of the first rib to the lower border of teres major. Pectoralis minor crosses in front of its middle part and divides it into three parts.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the only branch of the first part",
+     "type": "short",
+     "answer": "Superior thoracic artery",
+     "accept": [
+      "superior thoracic artery",
+      "superior thoracic"
+     ],
+     "explain": "First part: one branch. Second part: two. Third part: three.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the two branches of the second part",
+     "type": "points",
+     "points": [
+      "Thoracoacromial artery",
+      "Lateral thoracic artery"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Thoracoacromial artery; Lateral thoracic artery",
+     "explain": "The thoracoacromial trunk pierces the clavipectoral fascia and gives pectoral, deltoid, acromial and clavicular branches. The lateral thoracic artery follows pectoralis minor down and supplies the side of the breast."
+    },
+    {
+     "k": "c",
+     "text": "Name the three branches of the third part",
+     "type": "points",
+     "points": [
+      "Subscapular artery",
+      "Anterior circumflex humeral artery",
+      "Posterior circumflex humeral artery"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Subscapular artery; Anterior circumflex humeral artery; Posterior circumflex humeral artery",
+     "explain": "The subscapular artery is the largest branch; it gives the circumflex scapular and thoracodorsal arteries."
+    },
+    {
+     "k": "d",
+     "text": "Which branch runs with the axillary nerve through the quadrangular space, around the surgical neck of the humerus?",
+     "type": "short",
+     "answer": "Posterior circumflex humeral artery",
+     "accept": [
+      "posterior circumflex humeral artery",
+      "posterior circumflex humeral"
+     ],
+     "explain": "A fracture of the surgical neck can injure both the artery and the axillary nerve.",
+     "marks": 1
+    }
+   ],
+   "name": "Arteries of the axilla"
+  },
+  {
+   "id": "TH-cvs-23",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 22,
+   "title": "Station 23",
+   "lead": "The brachial artery ends in front of the elbow, at the level of the neck of the radius, by dividing in two.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name its two end branches",
+     "type": "points",
+     "points": [
+      "Radial artery",
+      "Ulnar artery"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Radial artery; Ulnar artery",
+     "explain": "The radial pulse is felt lateral to the tendon of flexor carpi radialis at the wrist."
+    },
+    {
+     "k": "b",
+     "text": "Which branch of the ulnar artery divides into the anterior and posterior interosseous arteries?",
+     "type": "short",
+     "answer": "Common interosseous artery",
+     "accept": [
+      "common interosseous artery",
+      "common interosseous"
+     ],
+     "explain": "It arises just below the elbow and divides at the upper border of the interosseous membrane.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which recurrent artery runs up the lateral side of the forearm to join the network of arteries around the elbow?",
+     "type": "short",
+     "answer": "Radial recurrent artery",
+     "accept": [
+      "radial recurrent artery",
+      "radial recurrent"
+     ],
+     "explain": "Recurrent branches from the radial and ulnar arteries join the collateral branches of the brachial artery, so blood can still reach the forearm if the brachial artery is blocked.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which artery forms most of the superficial palmar arch?",
+     "type": "short",
+     "answer": "Ulnar artery",
+     "accept": [
+      "ulnar artery",
+      "ulnar",
+      "superficial branch of ulnar artery"
+     ],
+     "explain": "The superficial arch is mainly the ulnar artery, completed by a small branch of the radial artery. It lies level with the outstretched thumb.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Which artery forms most of the deep palmar arch?",
+     "type": "short",
+     "answer": "Radial artery",
+     "accept": [
+      "radial artery",
+      "radial",
+      "deep branch of radial artery"
+     ],
+     "explain": "The deep arch is mainly the radial artery, completed by the deep branch of the ulnar. It lies about 1 cm above the superficial arch.",
+     "marks": 1
+    },
+    {
+     "k": "f",
+     "text": "Name the two arteries in the palm that go to the thumb and the index finger",
+     "type": "points",
+     "points": [
+      "Princeps pollicis artery",
+      "Radialis indicis artery"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Princeps pollicis artery; Radialis indicis artery",
+     "explain": "Princeps pollicis supplies the thumb; radialis indicis runs along the radial side of the index finger."
+    }
+   ],
+   "name": "Arteries of the forearm and hand"
+  },
+  {
+   "id": "TH-cvs-24",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 23,
+   "title": "Station 24",
+   "lead": "A tourniquet is tied round a student's arm before blood is taken. Veins stand out on the back of the hand and the front of the elbow.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the network on the back of the hand where the main superficial veins begin",
+     "type": "short",
+     "answer": "Dorsal venous arch (network)",
+     "accept": [
+      "dorsal venous arch",
+      "dorsal venous network",
+      "dorsal venous arch of hand",
+      "dorsal venous network of hand"
+     ],
+     "explain": "Its lateral end continues as the cephalic vein, its medial end as the basilic vein.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which vein runs up the lateral (thumb) side, through the deltopectoral groove, to end in the axillary vein?",
+     "type": "short",
+     "answer": "Cephalic vein",
+     "accept": [
+      "cephalic vein",
+      "cephalic"
+     ],
+     "explain": "It pierces the clavipectoral fascia to join the axillary vein.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which vein runs up the medial side and joins the brachial veins to form the axillary vein?",
+     "type": "short",
+     "answer": "Basilic vein",
+     "accept": [
+      "basilic vein",
+      "basilic"
+     ],
+     "explain": "It pierces the deep fascia in the middle of the arm and becomes the axillary vein at the lower border of teres major.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Which vein crosses the front of the elbow, joining the two, and is the usual site for taking blood?",
+     "type": "short",
+     "answer": "Median cubital vein",
+     "accept": [
+      "median cubital vein",
+      "median cubital"
+     ],
+     "explain": "It lies on the bicipital aponeurosis, which protects the brachial artery and median nerve underneath.",
+     "marks": 1
+    }
+   ],
+   "name": "Superficial veins of the upper limb"
+  },
+  {
+   "id": "TH-cvs-25",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 24,
+   "title": "Station 25",
+   "lead": "The femoral artery passes through an opening in adductor magnus and becomes the popliteal artery behind the knee.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the opening in adductor magnus",
+     "type": "short",
+     "answer": "Adductor hiatus",
+     "accept": [
+      "adductor hiatus",
+      "hiatus in adductor magnus"
+     ],
+     "explain": "At the adductor hiatus the femoral artery and vein become the popliteal vessels.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which branch of the femoral artery, given just before this opening, joins the network around the knee?",
+     "type": "short",
+     "answer": "Descending genicular artery",
+     "accept": [
+      "descending genicular artery",
+      "descending genicular"
+     ],
+     "explain": "It arises in the adductor canal.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the genicular branches of the popliteal artery",
+     "type": "points",
+     "points": [
+      "Superior medial and superior lateral genicular",
+      "Middle genicular",
+      "Inferior medial and inferior lateral genicular"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Superior medial and superior lateral genicular; Middle genicular; Inferior medial and inferior lateral genicular",
+     "explain": "Five genicular branches join the descending genicular and recurrent tibial branches to keep blood flowing round the knee when it bends."
+    },
+    {
+     "k": "d",
+     "text": "Name the two end branches of the popliteal artery",
+     "type": "points",
+     "points": [
+      "Anterior tibial artery",
+      "Posterior tibial artery"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Anterior tibial artery; Posterior tibial artery",
+     "explain": "The anterior tibial passes through the interosseous membrane and becomes the dorsalis pedis at the ankle. The posterior tibial gives the fibular artery and ends as the medial and lateral plantar arteries."
+    }
+   ],
+   "name": "Arteries around the knee"
+  },
+  {
+   "id": "TH-cvs-26",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 25,
+   "title": "Station 26",
+   "lead": "Imagine stripping the chest wall from the inside after the lungs and pleura have been removed.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the three layers of intercostal muscle, from outside in",
+     "type": "points",
+     "points": [
+      "External intercostal",
+      "Internal intercostal",
+      "Innermost intercostal"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "External intercostal; Internal intercostal; Innermost intercostal",
+     "explain": "External fibres run down and forward (hands in pockets). Internal fibres run at right angles to them."
+    },
+    {
+     "k": "b",
+     "text": "Between which two layers do the intercostal nerve and vessels run?",
+     "type": "short",
+     "answer": "Internal and innermost intercostals",
+     "accept": [
+      "internal and innermost intercostals",
+      "between internal and innermost intercostal",
+      "internal and innermost"
+     ],
+     "explain": "They lie in the costal groove, between the internal and innermost layers, in the order vein, artery, nerve from above down.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the three muscles of the deepest layer",
+     "type": "points",
+     "points": [
+      "Innermost intercostals",
+      "Subcostal muscles (subcostales)",
+      "Transversus thoracis"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Innermost intercostals; Subcostal muscles (subcostales); Transversus thoracis",
+     "explain": "Subcostales lie at the back near the angles of the lower ribs; transversus thoracis lies at the front, behind the lower sternum and costal cartilages 2-6."
+    },
+    {
+     "k": "d",
+     "text": "Which small muscles run from the transverse processes of C7-T11 to the rib below and help raise the ribs?",
+     "type": "short",
+     "answer": "Levatores costarum",
+     "accept": [
+      "levatores costarum",
+      "levator costae",
+      "levatores costae"
+     ],
+     "explain": "They lie at the back, beside the vertebral column, and are supplied by the posterior rami.",
+     "marks": 1
+    }
+   ],
+   "name": "Muscles of the thoracic wall"
+  },
+  {
+   "id": "TH-cvs-27",
+   "system": "cvs",
+   "set": "tset-all",
+   "order": 26,
+   "title": "Station 27",
+   "lead": "Imagine moving round the thoracic cage from the sternum to the vertebral column and sorting each joint by type.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Only one of the sternocostal joints is not synovial. Which one?",
+     "type": "short",
+     "answer": "The first (between the 1st costal cartilage and the manubrium)",
+     "accept": [
+      "first",
+      "1st",
+      "first sternocostal joint",
+      "1st sternocostal joint",
+      "first sternochondral joint",
+      "the first"
+     ],
+     "explain": "The first costal cartilage is joined straight to the manubrium by cartilage, giving stability. Sternocostal joints 2-7 are synovial.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "What type of joint joins the bodies of the thoracic vertebrae (with the disc between them)?",
+     "type": "short",
+     "answer": "Secondary cartilaginous joint (symphysis)",
+     "accept": [
+      "secondary cartilaginous joint",
+      "symphysis",
+      "secondary cartilaginous",
+      "symphyses"
+     ],
+     "explain": "Symphyses have fibrocartilage between hyaline cartilage plates and lie in the midline.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name two synovial joints of the thoracic cage",
+     "type": "points",
+     "points": [
+      "Costovertebral joints (heads of the ribs)",
+      "Costotransverse joints",
+      "Sternocostal joints of ribs 2-7",
+      "Interchondral joints (between costal cartilages 6-9)"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Costovertebral joints (heads of the ribs); Costotransverse joints; Sternocostal joints of ribs 2-7; Interchondral joints (between costal cartilages 6-9)",
+     "explain": "These allow the small gliding movements that raise the ribs in breathing."
+    },
+    {
+     "k": "d",
+     "text": "What type of joint joins a rib to its costal cartilage (costochondral joint)?",
+     "type": "short",
+     "answer": "Primary cartilaginous joint (synchondrosis)",
+     "accept": [
+      "primary cartilaginous joint",
+      "synchondrosis",
+      "primary cartilaginous"
+     ],
+     "explain": "The bone of the rib is continuous with its hyaline costal cartilage, with no movement.",
+     "marks": 1
+    }
+   ],
+   "name": "Joints of the thoracic cage"
+  },
+  {
    "id": "TH-resp-01",
    "system": "resp",
    "set": "tset-all",
-   "order": 18,
+   "order": 27,
    "title": "Station 1",
    "lead": "Imagine the nose split in the midline with the septum removed, so you look at the lateral wall of one nasal cavity. Three curled shelves of bone hang into the cavity, each roofing a passage beneath it.",
    "pointers": [],
@@ -1214,7 +1846,7 @@
    "id": "TH-resp-02",
    "system": "resp",
    "set": "tset-all",
-   "order": 19,
+   "order": 28,
    "title": "Station 2",
    "lead": "A 10-year-old boy has a nosebleed after picking his nose. The bleeding comes from a small area at the front of the lower nasal septum.",
    "pointers": [],
@@ -1270,7 +1902,7 @@
    "id": "TH-resp-03",
    "system": "resp",
    "set": "tset-all",
-   "order": 20,
+   "order": 29,
    "title": "Station 3",
    "lead": "Picture the largest of the paranasal sinuses, filling the body of the maxilla beneath the orbit and lateral to the nasal cavity.",
    "pointers": [],
@@ -1339,7 +1971,7 @@
    "id": "TH-resp-04",
    "system": "resp",
    "set": "tset-all",
-   "order": 21,
+   "order": 30,
    "title": "Station 4",
    "lead": "Run your finger down the front of the neck from the chin. You feel a V-shaped notch above a prominence, then a soft gap, then a firm ring, then the rings of the windpipe.",
    "pointers": [],
@@ -1403,7 +2035,7 @@
    "id": "TH-resp-05",
    "system": "resp",
    "set": "tset-all",
-   "order": 22,
+   "order": 31,
    "title": "Station 5",
    "lead": "Imagine looking down the larynx with a mirror while the patient takes a deep breath, then says 'eee'.",
    "pointers": [],
@@ -1464,7 +2096,7 @@
    "id": "TH-resp-06",
    "system": "resp",
    "set": "tset-all",
-   "order": 23,
+   "order": 32,
    "title": "Station 6",
    "lead": "Through a laryngoscope you see two pearly-white folds meeting in a V at the front, with two thicker pink folds above and lateral to them.",
    "pointers": [],
@@ -1531,7 +2163,7 @@
    "id": "TH-resp-07",
    "system": "resp",
    "set": "tset-all",
-   "order": 24,
+   "order": 33,
    "title": "Station 7",
    "lead": "Follow the trachea from its start below the larynx, down the neck and into the chest to where it divides.",
    "pointers": [],
@@ -1597,7 +2229,7 @@
    "id": "TH-resp-08",
    "system": "resp",
    "set": "tset-all",
-   "order": 25,
+   "order": 34,
    "title": "Station 8",
    "lead": "A child inhales a peanut. It drops down the trachea and lodges in one of the main bronchi.",
    "pointers": [],
@@ -1664,7 +2296,7 @@
    "id": "TH-resp-09",
    "system": "resp",
    "set": "tset-all",
-   "order": 26,
+   "order": 35,
    "title": "Station 9",
    "lead": "Picture the medial surfaces of both lungs laid side by side, looking at the hilum of each.",
    "pointers": [],
@@ -1729,7 +2361,7 @@
    "id": "TH-resp-10",
    "system": "resp",
    "set": "tset-all",
-   "order": 27,
+   "order": 36,
    "title": "Station 10",
    "lead": "Picture the right lung from its lateral side, with two fissures dividing it into three lobes.",
    "pointers": [],
@@ -1792,7 +2424,7 @@
    "id": "TH-resp-11",
    "system": "resp",
    "set": "tset-all",
-   "order": 28,
+   "order": 37,
    "title": "Station 11",
    "lead": "A surgeon plans to remove just one diseased part of a lung lobe, leaving the rest of the lobe working.",
    "pointers": [],
@@ -1844,7 +2476,7 @@
    "id": "TH-resp-12",
    "system": "resp",
    "set": "tset-all",
-   "order": 29,
+   "order": 38,
    "title": "Station 12",
    "lead": "Imagine the pleural cavity at the bottom of the chest, extending lower than the edge of the lung during quiet breathing.",
    "pointers": [],
@@ -1912,7 +2544,7 @@
    "id": "TH-resp-13",
    "system": "resp",
    "set": "tset-all",
-   "order": 30,
+   "order": 39,
    "title": "Station 13",
    "lead": "Picture the dome of the pleura and the apex of the lung rising out of the chest into the root of the neck, behind the medial third of the clavicle.",
    "pointers": [],
@@ -1983,7 +2615,7 @@
    "id": "TH-resp-14",
    "system": "resp",
    "set": "tset-all",
-   "order": 31,
+   "order": 40,
    "title": "Station 14",
    "lead": "Picture the two separate blood supplies of the lung: one that carries blood through the lungs to be oxygenated, and one that feeds the lung's own tissues.",
    "pointers": [],
@@ -2048,7 +2680,7 @@
    "id": "TH-resp-15",
    "system": "resp",
    "set": "tset-all",
-   "order": 32,
+   "order": 41,
    "title": "Station 15",
    "lead": "Picture the diaphragm as a dome seen from above, with three large openings for the structures passing between chest and abdomen.",
    "pointers": [],
@@ -2113,10 +2745,216 @@
    "name": "Diaphragm: openings and nerves"
   },
   {
+   "id": "TH-resp-16",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 42,
+   "title": "Station 16",
+   "lead": "A young man is stabbed in the side of the chest. Air gets into his pleural cavity and the lung on that side collapses.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name air in the pleural cavity",
+     "type": "short",
+     "answer": "Pneumothorax",
+     "accept": [
+      "pneumothorax"
+     ],
+     "explain": "Once air breaks the seal between the pleural layers, the lung's own elastic recoil makes it collapse.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "The wound acts as a one-way valve: air gets in with each breath but cannot get out, so the pressure keeps rising. Name the condition",
+     "type": "short",
+     "answer": "Tension pneumothorax",
+     "accept": [
+      "tension pneumothorax"
+     ],
+     "explain": "This is an emergency: the rising pressure pushes the mediastinum across and kinks the great veins.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "State two signs of this emergency",
+     "type": "points",
+     "points": [
+      "Trachea pushed to the opposite side",
+      "No breath sounds and a hyper-resonant chest on the injured side",
+      "Falling blood pressure with distended neck veins",
+      "Severe breathlessness and a fast heart rate"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Trachea pushed to the opposite side; No breath sounds and a hyper-resonant chest on the injured side; Falling blood pressure with distended neck veins; Severe breathlessness and a fast heart rate",
+     "explain": "Treat on clinical signs; do not wait for an X-ray."
+    },
+    {
+     "k": "d",
+     "text": "Where is a needle put in quickly to let the air out?",
+     "type": "short",
+     "answer": "2nd intercostal space in the midclavicular line (or the 4th/5th space in front of the midaxillary line)",
+     "accept": [
+      "2nd intercostal space midclavicular line",
+      "second intercostal space midclavicular line",
+      "2nd intercostal space",
+      "second intercostal space",
+      "5th intercostal space midaxillary line",
+      "4th intercostal space"
+     ],
+     "explain": "Then a chest drain is put in, in the safe triangle of the axilla.",
+     "marks": 1
+    }
+   ],
+   "name": "Pneumothorax and tension pneumothorax"
+  },
+  {
+   "id": "TH-resp-17",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 43,
+   "title": "Station 17",
+   "lead": "A woman with pneumonia has sharp chest pain on breathing in. A week later the bottom of her chest is dull when tapped, and the breath sounds there are faint.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name inflammation of the pleura that gives sharp pain on breathing",
+     "type": "short",
+     "answer": "Pleurisy (pleuritis)",
+     "accept": [
+      "pleurisy",
+      "pleuritis"
+     ],
+     "explain": "The rough, inflamed layers rub as the lung moves, so pain comes with each breath, and a pleural rub may be heard.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Why is this pain sharp and easy to point to?",
+     "type": "short",
+     "answer": "The parietal pleura has a somatic nerve supply (intercostal and phrenic nerves)",
+     "accept": [
+      "parietal pleura has somatic nerves",
+      "somatic nerve supply",
+      "intercostal nerves",
+      "somatic innervation",
+      "supplied by intercostal nerves"
+     ],
+     "explain": "The visceral pleura has only autonomic nerves and feels no pain. Pain from the central diaphragmatic pleura (phrenic nerve) is felt at the shoulder tip.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name fluid collecting in the pleural cavity",
+     "type": "short",
+     "answer": "Pleural effusion",
+     "accept": [
+      "pleural effusion",
+      "effusion"
+     ],
+     "explain": "Fluid settles first in the costodiaphragmatic recess, blunting the costophrenic angle on an upright chest X-ray.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "To drain it (thoracocentesis), where is the needle put, and why?",
+     "type": "points",
+     "points": [
+      "Below the top of the fluid, usually the 7th-9th intercostal space in the midaxillary or posterior scapular line",
+      "Just above the upper border of the rib below, to avoid the intercostal vein, artery and nerve in the costal groove"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Below the top of the fluid, usually the 7th-9th intercostal space in the midaxillary or posterior scapular line; Just above the upper border of the rib below, to avoid the intercostal vein, artery and nerve in the costal groove",
+     "explain": "Remember VAN: vein, artery, nerve, from above down, under the rib above."
+    }
+   ],
+   "name": "Pleurisy, pleural effusion and pleural tap"
+  },
+  {
+   "id": "TH-resp-18",
+   "system": "resp",
+   "set": "tset-all",
+   "order": 44,
+   "title": "Station 18",
+   "lead": "Imagine looking down into the larynx from above, through the inlet.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the two pairs of synovial joints of the larynx",
+     "type": "points",
+     "points": [
+      "Cricothyroid joints",
+      "Cricoarytenoid joints"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Cricothyroid joints; Cricoarytenoid joints",
+     "explain": "At the cricothyroid joints the thyroid cartilage tilts forward to tense the cords; at the cricoarytenoid joints the arytenoids glide and rotate to open and close the glottis."
+    },
+    {
+     "k": "b",
+     "text": "Name the gap between the two vestibular (false) folds",
+     "type": "short",
+     "answer": "Rima vestibuli",
+     "accept": [
+      "rima vestibuli",
+      "rima vestibule"
+     ],
+     "explain": "It lies above the laryngeal ventricle and is wider than the rima glottidis below.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the gap between the two vocal (true) folds",
+     "type": "short",
+     "answer": "Rima glottidis",
+     "accept": [
+      "rima glottidis",
+      "glottis",
+      "rima glottides"
+     ],
+     "explain": "The narrowest part of the larynx in adults. Posterior cricoarytenoid is the only muscle that opens it.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name two muscles that help close the laryngeal inlet when you swallow",
+     "type": "points",
+     "points": [
+      "Oblique arytenoid",
+      "Aryepiglotticus",
+      "Transverse arytenoid"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Oblique arytenoid; Aryepiglotticus; Transverse arytenoid",
+     "explain": "The oblique arytenoids continue into the aryepiglottic folds as aryepiglotticus and pull them together like a purse string. Thyroepiglotticus widens the inlet."
+    },
+    {
+     "k": "e",
+     "text": "Name the two structures that pierce the thyrohyoid membrane",
+     "type": "points",
+     "points": [
+      "Internal laryngeal nerve",
+      "Superior laryngeal artery (and vein)"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Internal laryngeal nerve; Superior laryngeal artery (and vein)",
+     "explain": "The internal laryngeal nerve (from the superior laryngeal branch of the vagus) carries sensation from the larynx above the vocal folds. The superior laryngeal artery comes from the superior thyroid artery."
+    }
+   ],
+   "name": "Larynx: joints, spaces and the inlet"
+  },
+  {
    "id": "TH-abd-01",
    "system": "abd",
    "set": "tset-all",
-   "order": 33,
+   "order": 45,
    "title": "Station 1",
    "lead": "Imagine cutting through the abdominal wall at the flank, from the skin down to the peritoneum.",
    "pointers": [],
@@ -2176,7 +3014,7 @@
    "id": "TH-abd-02",
    "system": "abd",
    "set": "tset-all",
-   "order": 34,
+   "order": 46,
    "title": "Station 2",
    "lead": "Picture two cross-sections through rectus abdominis: one above the umbilicus and one well below it, near the pubis.",
    "pointers": [],
@@ -2238,7 +3076,7 @@
    "id": "TH-abd-03",
    "system": "abd",
    "set": "tset-all",
-   "order": 35,
+   "order": 47,
    "title": "Station 3",
    "lead": "A man falls astride a metal bar and tears his spongy urethra. Urine leaks into the scrotum, penis and lower abdominal wall, but not into the thighs.",
    "pointers": [],
@@ -2291,7 +3129,7 @@
    "id": "TH-abd-04",
    "system": "abd",
    "set": "tset-all",
-   "order": 36,
+   "order": 48,
    "title": "Station 4",
    "lead": "Imagine the inguinal canal: an oblique passage about 4 cm long running down and medially above the medial half of the inguinal ligament.",
    "pointers": [],
@@ -2342,7 +3180,7 @@
    "id": "TH-abd-05",
    "system": "abd",
    "set": "tset-all",
-   "order": 37,
+   "order": 49,
    "title": "Station 5",
    "lead": "Two men have groin hernias. In one, the sac comes through the deep ring and down the canal. In the other, it pushes straight forward through the back wall of the canal.",
    "pointers": [],
@@ -2406,7 +3244,7 @@
    "id": "TH-abd-06",
    "system": "abd",
    "set": "tset-all",
-   "order": 38,
+   "order": 50,
    "title": "Station 6",
    "lead": "Picture the posterior abdominal wall after all the organs have been removed, with the lumbar vertebrae in the midline.",
    "pointers": [],
@@ -2461,7 +3299,7 @@
    "id": "TH-abd-07",
    "system": "abd",
    "set": "tset-all",
-   "order": 39,
+   "order": 51,
    "title": "Station 7",
    "lead": "Imagine opening the front of the abdomen. A fatty apron hangs down from the stomach over the coils of intestine. Lifting the liver shows a thinner sheet running from the liver to the stomach.",
    "pointers": [],
@@ -2525,7 +3363,7 @@
    "id": "TH-abd-08",
    "system": "abd",
    "set": "tset-all",
-   "order": 40,
+   "order": 52,
    "title": "Station 8",
    "lead": "Slip your index finger behind the free right edge of the lesser omentum. It passes through an opening into a space behind the stomach.",
    "pointers": [],
@@ -2592,7 +3430,7 @@
    "id": "TH-abd-09",
    "system": "abd",
    "set": "tset-all",
-   "order": 41,
+   "order": 53,
    "title": "Station 9",
    "lead": "Imagine the closed space behind the stomach, and the organs lying behind it on which the stomach rests.",
    "pointers": [],
@@ -2644,7 +3482,7 @@
    "id": "TH-abd-10",
    "system": "abd",
    "set": "tset-all",
-   "order": 42,
+   "order": 54,
    "title": "Station 10",
    "lead": "Picture the J-shaped stomach from the front, from where the oesophagus enters to where it joins the duodenum.",
    "pointers": [],
@@ -2710,7 +3548,7 @@
    "id": "TH-abd-11",
    "system": "abd",
    "set": "tset-all",
-   "order": 43,
+   "order": 55,
    "title": "Station 11",
    "lead": "Trace the C-shaped duodenum as it curves around the head of the pancreas, from the pylorus to where it joins the jejunum.",
    "pointers": [],
@@ -2782,7 +3620,7 @@
    "id": "TH-abd-12",
    "system": "abd",
    "set": "tset-all",
-   "order": 44,
+   "order": 56,
    "title": "Station 12",
    "lead": "At an operation you hold two loops of small bowel: one taken from the upper left of the abdomen, the other from the lower right.",
    "pointers": [],
@@ -2837,7 +3675,7 @@
    "id": "TH-abd-13",
    "system": "abd",
    "set": "tset-all",
-   "order": 45,
+   "order": 57,
    "title": "Station 13",
    "lead": "At an operation you must tell large bowel from small bowel at a glance.",
    "pointers": [],
@@ -2904,7 +3742,7 @@
    "id": "TH-abd-14",
    "system": "abd",
    "set": "tset-all",
-   "order": 46,
+   "order": 58,
    "title": "Station 14",
    "lead": "A 19-year-old man has pain that started around his navel and, hours later, moved to the right iliac fossa.",
    "pointers": [],
@@ -2968,7 +3806,7 @@
    "id": "TH-abd-15",
    "system": "abd",
    "set": "tset-all",
-   "order": 47,
+   "order": 59,
    "title": "Station 15",
    "lead": "Picture the liver from below and behind (its visceral surface). The fissures and fossae on it form a letter H.",
    "pointers": [],
@@ -3031,7 +3869,7 @@
    "id": "TH-abd-16",
    "system": "abd",
    "set": "tset-all",
-   "order": 48,
+   "order": 60,
    "title": "Station 16",
    "lead": "Imagine the porta hepatis, the 'doorway' on the visceral surface where structures enter and leave the liver.",
    "pointers": [],
@@ -3099,7 +3937,7 @@
    "id": "TH-abd-17",
    "system": "abd",
    "set": "tset-all",
-   "order": 49,
+   "order": 61,
    "title": "Station 17",
    "lead": "A man with cirrhosis vomits blood. He has a swollen abdomen and swollen veins spreading out from his navel.",
    "pointers": [],
@@ -3164,7 +4002,7 @@
    "id": "TH-abd-18",
    "system": "abd",
    "set": "tset-all",
-   "order": 50,
+   "order": 62,
    "title": "Station 18",
    "lead": "A 40-year-old woman has pain under her right ribs after fatty meals. A surgeon plans to remove her gallbladder.",
    "pointers": [],
@@ -3229,7 +4067,7 @@
    "id": "TH-abd-19",
    "system": "abd",
    "set": "tset-all",
-   "order": 51,
+   "order": 63,
    "title": "Station 19",
    "lead": "Picture the pancreas lying across the posterior abdominal wall behind the stomach, stretching from the curve of the duodenum to the spleen.",
    "pointers": [],
@@ -3296,7 +4134,7 @@
    "id": "TH-abd-20",
    "system": "abd",
    "set": "tset-all",
-   "order": 52,
+   "order": 64,
    "title": "Station 20",
    "lead": "Picture the spleen tucked under the left ribs at the back, against the diaphragm, behind the stomach.",
    "pointers": [],
@@ -3364,7 +4202,7 @@
    "id": "TH-abd-21",
    "system": "abd",
    "set": "tset-all",
-   "order": 53,
+   "order": 65,
    "title": "Station 21",
    "lead": "A patient is in bed on his back after a perforated appendix. Over the next week pus spreads up the right side of his abdomen.",
    "pointers": [],
@@ -3418,7 +4256,7 @@
    "id": "TH-abd-22",
    "system": "abd",
    "set": "tset-all",
-   "order": 54,
+   "order": 66,
    "title": "Station 22",
    "lead": "Follow the superior and inferior mesenteric arteries out to the bowel they supply.",
    "pointers": [],
@@ -3470,10 +4308,76 @@
    "name": "Mesenteric arteries"
   },
   {
+   "id": "TH-abd-23",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 67,
+   "title": "Station 23",
+   "lead": "Imagine the internal iliac artery dividing near the upper border of the greater sciatic foramen into a short posterior division and a longer anterior division.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the three branches of the posterior division",
+     "type": "points",
+     "points": [
+      "Iliolumbar artery",
+      "Lateral sacral arteries",
+      "Superior gluteal artery"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Iliolumbar artery; Lateral sacral arteries; Superior gluteal artery",
+     "explain": "All three are parietal (body wall) branches. The superior gluteal artery is the largest and leaves above piriformis."
+    },
+    {
+     "k": "b",
+     "text": "Which is the largest branch of the anterior division, leaving the pelvis below piriformis?",
+     "type": "short",
+     "answer": "Inferior gluteal artery",
+     "accept": [
+      "inferior gluteal artery",
+      "inferior gluteal"
+     ],
+     "explain": "The anterior division gives the visceral branches (vesical, uterine, middle rectal) plus the obturator, inferior gluteal and internal pudendal arteries.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which end branch passes below piriformis, round the ischial spine and through the pudendal canal to supply the perineum?",
+     "type": "short",
+     "answer": "Internal pudendal artery",
+     "accept": [
+      "internal pudendal artery",
+      "internal pudendal"
+     ],
+     "explain": "It runs in the pudendal canal in the lateral wall of the ischioanal fossa, with the pudendal nerve.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name two branches of that end artery",
+     "type": "points",
+     "points": [
+      "Inferior rectal artery",
+      "Perineal artery",
+      "Artery of the bulb",
+      "Dorsal artery of the penis (or clitoris)",
+      "Deep artery of the penis (or clitoris)"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Inferior rectal artery; Perineal artery; Artery of the bulb; Dorsal artery of the penis (or clitoris); Deep artery of the penis (or clitoris)",
+     "explain": "The deep arteries supply the erectile tissue; the dorsal arteries supply the skin and glans."
+    }
+   ],
+   "name": "Branches of the internal iliac artery"
+  },
+  {
    "id": "TH-hn-01",
    "system": "hn",
    "set": "tset-all",
-   "order": 55,
+   "order": 68,
    "title": "Station 1",
    "lead": "You ask a patient to stick out his tongue. It goes out, but points to the left. On the left side it looks wasted and wrinkled.",
    "pointers": [],
@@ -3538,7 +4442,7 @@
    "id": "TH-hn-02",
    "system": "hn",
    "set": "tset-all",
-   "order": 56,
+   "order": 69,
    "title": "Station 2",
    "lead": "Picture the upper surface of the tongue. A V-shaped groove points backwards, dividing the front two-thirds from the back third. A small pit sits at the point of the V, and a row of large round bumps lies just in front of the groove.",
    "pointers": [],
@@ -3603,7 +4507,7 @@
    "id": "TH-hn-03",
    "system": "hn",
    "set": "tset-all",
-   "order": 57,
+   "order": 70,
    "title": "Station 3",
    "lead": "A man who smokes and chews tobacco has a small ulcerated cancer on his tongue. The surgeon examines the neck for spread.",
    "pointers": [],
@@ -3667,7 +4571,7 @@
    "id": "TH-hn-04",
    "system": "hn",
    "set": "tset-all",
-   "order": 58,
+   "order": 71,
    "title": "Station 4",
    "lead": "Picture the roof of the mouth: a hard bony front part and a soft, moving back part that ends in the uvula. You ask the patient to say 'aah'.",
    "pointers": [],
@@ -3731,7 +4635,7 @@
    "id": "TH-hn-05",
    "system": "hn",
    "set": "tset-all",
-   "order": 59,
+   "order": 72,
    "title": "Station 5",
    "lead": "Imagine the floor of the mouth seen from below: a sheet of muscle slung between the two halves of the mandible, joining in a midline seam to the hyoid bone.",
    "pointers": [],
@@ -3794,7 +4698,7 @@
    "id": "TH-hn-06",
    "system": "hn",
    "set": "tset-all",
-   "order": 60,
+   "order": 73,
    "title": "Station 6",
    "lead": "A man complains of a painful swelling under his jaw that comes on every time he eats and goes away slowly afterwards.",
    "pointers": [],
@@ -3849,7 +4753,7 @@
    "id": "TH-hn-07",
    "system": "hn",
    "set": "tset-all",
-   "order": 61,
+   "order": 74,
    "title": "Station 7",
    "lead": "Imagine the side of the neck split by sternocleidomastoid running from the mastoid process down to the sternum and clavicle. Look at the area in front of the muscle.",
    "pointers": [],
@@ -3902,7 +4806,7 @@
    "id": "TH-hn-08",
    "system": "hn",
    "set": "tset-all",
-   "order": 62,
+   "order": 75,
    "title": "Station 8",
    "lead": "Imagine opening the tube of fascia that runs down each side of the neck, beside the trachea and pharynx.",
    "pointers": [],
@@ -3955,7 +4859,7 @@
    "id": "TH-hn-09",
    "system": "hn",
    "set": "tset-all",
-   "order": 63,
+   "order": 76,
    "title": "Station 9",
    "lead": "A woman has a smooth swelling in the front of her neck. When she swallows, the swelling moves up.",
    "pointers": [],
@@ -4022,7 +4926,7 @@
    "id": "TH-hn-10",
    "system": "hn",
    "set": "tset-all",
-   "order": 64,
+   "order": 77,
    "title": "Station 10",
    "lead": "Run your finger down the midline of the neck from the chin to the sternum, feeling the landmarks one by one.",
    "pointers": [],
@@ -4090,7 +4994,7 @@
    "id": "TH-hn-11",
    "system": "hn",
    "set": "tset-all",
-   "order": 65,
+   "order": 78,
    "title": "Station 11",
    "lead": "Picture the thin ribbon-like muscles lying in front of the thyroid gland and larynx, below the hyoid.",
    "pointers": [],
@@ -4144,7 +5048,7 @@
    "id": "TH-hn-12",
    "system": "hn",
    "set": "tset-all",
-   "order": 66,
+   "order": 79,
    "title": "Station 12",
    "lead": "Imagine a muscle with two bellies joined by a round tendon. The tendon is held to the hyoid bone by a sling of fascia, and passes through a split in another small muscle.",
    "pointers": [],
@@ -4191,7 +5095,7 @@
    "id": "TH-osteo-01",
    "system": "osteo",
    "set": "tset-all",
-   "order": 67,
+   "order": 80,
    "title": "Station 1",
    "lead": "Imagine the femur of a 10-year-old sawn in half lengthwise, showing a long shaft, two wide ends, and a thin line of cartilage near each end.",
    "pointers": [],
@@ -4256,7 +5160,7 @@
    "id": "TH-osteo-02",
    "system": "osteo",
    "set": "tset-all",
-   "order": 68,
+   "order": 81,
    "title": "Station 2",
    "lead": "On a tray you have a femur, a carpal bone, a parietal bone, a vertebra and a patella.",
    "pointers": [],
@@ -4310,7 +5214,7 @@
    "id": "TH-osteo-03",
    "system": "osteo",
    "set": "tset-all",
-   "order": 69,
+   "order": 82,
    "title": "Station 3",
    "lead": "Think about how bones are formed before birth and during growth.",
    "pointers": [],
@@ -4377,7 +5281,7 @@
    "id": "TH-osteo-04",
    "system": "osteo",
    "set": "tset-all",
-   "order": 70,
+   "order": 83,
    "title": "Station 4",
    "lead": "Pick up a typical rib, such as the 6th, and turn it in your hand from its back end to its front end.",
    "pointers": [],
@@ -4450,7 +5354,7 @@
    "id": "TH-osteo-05",
    "system": "osteo",
    "set": "tset-all",
-   "order": 71,
+   "order": 84,
    "title": "Station 5",
    "lead": "You are handed a short, broad, flat rib, very strongly curved, with a small sharp bump on its inner border.",
    "pointers": [],
@@ -4516,7 +5420,7 @@
    "id": "TH-osteo-06",
    "system": "osteo",
    "set": "tset-all",
-   "order": 72,
+   "order": 85,
    "title": "Station 6",
    "lead": "Picture the sternum from the front, from the notch at its top to the small tip at its bottom.",
    "pointers": [],
@@ -4582,7 +5486,7 @@
    "id": "TH-osteo-07",
    "system": "osteo",
    "set": "tset-all",
-   "order": 73,
+   "order": 86,
    "title": "Station 7",
    "lead": "Three vertebrae lie on the table. The first has a hole in each transverse process. The second has small round facets on the sides of its body. The third has a large kidney-shaped body and a short, square spine.",
    "pointers": [],
@@ -4653,7 +5557,7 @@
    "id": "TH-osteo-08",
    "system": "osteo",
    "set": "tset-all",
-   "order": 74,
+   "order": 87,
    "title": "Station 8",
    "lead": "Two pelves lie side by side. One has a wide, round inlet and a wide angle beneath the pubic symphysis. The other has a heart-shaped inlet and a narrow angle.",
    "pointers": [],
@@ -4722,7 +5626,7 @@
    "id": "TH-osteo-09",
    "system": "osteo",
    "set": "tset-all",
-   "order": 75,
+   "order": 88,
    "title": "Station 9",
    "lead": "Think of places where a nerve lies directly against a bone of the upper limb, so that it is at risk when that bone breaks.",
    "pointers": [],
@@ -4775,7 +5679,7 @@
    "id": "TH-osteo-10",
    "system": "osteo",
    "set": "tset-all",
-   "order": 76,
+   "order": 89,
    "title": "Station 10",
    "lead": "Think of the bones of the lower limb that have nerves or vessels close against them, and the injuries that put those structures at risk.",
    "pointers": [],
@@ -4829,7 +5733,7 @@
    "id": "TH-osteo-11",
    "system": "osteo",
    "set": "tset-all",
-   "order": 77,
+   "order": 90,
    "title": "Station 11",
    "lead": "Imagine looking down on the floor of the middle cranial fossa, at the openings in and around the greater wing of the sphenoid.",
    "pointers": [],
