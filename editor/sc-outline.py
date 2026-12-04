@@ -106,7 +106,7 @@ ST = [
    S("iii", L("iii"), ("Musculi pectinati (pectinate muscles)", "Comb-like muscle ridges in the auricle and the front wall of the right atrium."), ["musculi pectinati", "pectinate muscles", "pectinate muscle"]),
    S("iv", L("iv"), ("Opening of the IVC (with its valve)", "The IVC opens into the lower part of the atrium, guarded by the rudimentary Eustachian valve, which in the fetus directed blood towards the foramen ovale."), ["opening of the inferior vena cava", "opening of ivc", "inferior vena cava", "ivc", "valve of the ivc", "eustachian valve", "valve of the inferior vena cava"]),
    S("v", L("v"), ("Opening of the coronary sinus (with its valve)", "Between the IVC opening and the tricuspid orifice, guarded by the thin Thebesian valve."), ["opening of the coronary sinus", "coronary sinus", "valve of the coronary sinus", "thebesian valve", "coronary sinus opening"]),
-   T("f", "The AV node lies in a small triangle in the floor of this chamber, between structure v, the tricuspid ring and the tendon of Todaro. Name the triangle", ("Koch's triangle", "Surgeons avoid this area to protect the AV node."), ["koch's triangle", "kochs triangle", "triangle of koch", "koch triangle"])]),
+   S("f", "The AV node lies in a small triangle in the floor of this chamber, between structure v, the tricuspid ring and the tendon of Todaro. Name the triangle", ("Koch's triangle", "Its three sides are the opening of the coronary sinus (v) at the base, the attachment of the septal cusp of the tricuspid valve in front, and the tendon of Todaro behind. The AV node sits at its apex, so surgeons avoid this area."), ["koch's triangle", "kochs triangle", "triangle of koch", "koch triangle"])]),
  ("OL18", "vg2-G", "thorax", "cadaver", "Right ventricle opened", [
    S("vi", L("vi"), ("Anterior cusp of the tricuspid valve", "The largest cusp of the right atrioventricular (tricuspid) valve."), ["anterior cusp of tricuspid valve", "tricuspid valve", "anterior cusp", "cusp of tricuspid valve", "right atrioventricular valve"]),
    S("vii", L("vii"), ("Chordae tendineae", "Tendinous cords tying the valve cusps to the papillary muscles, so the cusps cannot flip back into the atrium."), ["chordae tendineae", "tendinous cords", "chorda tendinea"]),
@@ -116,7 +116,8 @@ ST = [
  ("OL19", "vg2-H", "thorax", "cadaver", "Left ventricle opened", [
    S("a", "Which chamber of the heart has been opened here?", ("Left ventricle", "A very thick wall (about three times the right ventricle) and two big papillary muscles mark the left ventricle."), ["left ventricle"]),
    S("xii", L("xii"), ("Papillary muscle", "The left ventricle has two large papillary muscles (anterior and posterior) holding the mitral valve cusps through chordae tendineae."), ["papillary muscle", "anterior papillary muscle", "posterior papillary muscle"]),
-   S("xiv", L("xiv"), ("Trabeculae carneae", "Muscular ridges on the inner wall; in the left ventricle they are fine and dense, especially near the apex."), ["trabeculae carneae", "trabecula carnea"])]),
+   S("xiv", L("xiv"), ("Trabeculae carneae", "Muscular ridges on the inner wall; in the left ventricle they are fine and dense, especially near the apex."), ["trabeculae carneae", "trabecula carnea"]),
+   S("m", "Just below the aortic valve cusps, the top of the wall between the two ventricles is thin and fibrous, not muscular. Name this part of the septum", ("Membranous part of the interventricular septum", "Most of the septum is thick muscle, but its small upper part, just under the right and posterior aortic cusps, is a thin fibrous membrane. It develops last, from the endocardial cushions and the conus ridges, which is why most ventricular septal defects (VSDs) are found here."), ["membranous part of the interventricular septum", "membranous part", "membranous septum", "membranous interventricular septum", "pars membranacea"])]),
  ("OL20", "vg2-K", "thorax", "model", "Great vessels and the conus arteriosus", [
    S("i", L("i"), ("Brachiocephalic trunk", "The first branch of the arch of the aorta."), ["brachiocephalic trunk", "brachiocephalic artery", "innominate artery"]),
    S("ii", L("ii"), ("Left subclavian artery", "The last branch of the arch."), ["left subclavian artery", "left subclavian", "subclavian artery"]),
@@ -189,6 +190,77 @@ ST = [
    S("X", L("X"), ("Groove for the arch of the azygos vein", "The azygos vein arches forward over the root of the right lung to join the SVC."), ["groove for azygos vein", "azygos groove", "groove for arch of azygos", "arch of azygos vein", "groove for the azygos vein", "azygos vein"]),
    S("VI", L("VI"), ("Cardiac impression", "Made by the right atrium; it is shallower than on the left lung."), ["cardiac impression"]),
    T("c", "Name one structure grooving the right lung but not the left", ("Superior vena cava (or azygos vein, or IVC)", "Right lung: SVC, azygos arch, IVC and oesophagus. Left lung: arch and descending aorta, left subclavian artery and left brachiocephalic vein."), ["superior vena cava", "svc", "azygos vein", "azygos", "inferior vena cava", "ivc"])]),
+]
+
+
+# ---------- 2026 HB virtual practical sessions 15 and 16: digestive system ----------
+VG.update({"s15": "Practical session 15 (digestive system: mouth to anal canal)", "s16": "Practical session 16 (digestive system: abdominal walls and peritoneum)"})
+ST += [
+ ("OL34", "s16-IV", "abdpel", "cadaver", "Anterior abdominal wall: front view", [
+   S("a", L("a"), ("External oblique", "The outermost of the three flat muscles of the side wall. Its fleshy fibres run downwards and forwards, the way your fingers point when your hands are in your front pockets."), ["external oblique", "external oblique muscle", "obliquus externus abdominis", "external abdominal oblique"]),
+   S("b", L("b"), ("Aponeurosis of the external oblique", "In front, the external oblique turns into a flat sheet of tendon (an aponeurosis). It passes in front of rectus abdominis as part of the anterior rectus sheath, and its thick lower edge is the inguinal ligament."), ["aponeurosis of external oblique", "external oblique aponeurosis", "aponeurosis of the external oblique", "external oblique"]),
+   S("c", L("c"), ("Rectus abdominis", "The long strap muscle on each side of the midline, seen here with the front of its sheath cut away. It runs from the pubic crest and symphysis up to the xiphoid process and the 5th–7th costal cartilages, and bends the trunk forwards."), ["rectus abdominis", "rectus abdominis muscle", "rectus"]),
+   S("d", L("d"), ("Tendinous intersection", "A band of tendon crossing the muscle, usually three of them: at the xiphoid, at the umbilicus and halfway between. They are stuck to the front wall of the sheath, which gives the 'six-pack' look."), ["tendinous intersection", "tendinous intersections", "intersectio tendinea"]),
+   S("e", L("e"), ("Umbilicus", "The navel lies in the linea alba at about the L3/L4 disc. Its skin is supplied by the T10 spinal nerve, which is why early appendix pain is felt around it."), ["umbilicus", "navel", "umbilical ring"]),
+   T("f", "Which spinal nerve supplies the skin at e?", ("T10", "The T10 dermatome passes around the trunk at the level of the umbilicus. T7 supplies the skin over the xiphoid and L1 the skin over the pubis."), ["t10", "tenth thoracic", "10th thoracic nerve", "t10 nerve"])]),
+ ("OL35", "s16-V", "abdpel", "cadaver", "Rectus sheath opened", [
+   S("b", L("b"), ("Anterior layer of the rectus sheath", "On the intact side the muscle is still covered by the front wall of its sheath. Above the arcuate line this wall is made by the external oblique aponeurosis and the front half of the internal oblique aponeurosis."), ["anterior layer of rectus sheath", "anterior rectus sheath", "anterior wall of rectus sheath", "anterior lamina of rectus sheath", "rectus sheath"]),
+   S("c", L("c"), ("Linea alba", "The white midline seam where the aponeuroses of both sides interlace, running from the xiphoid process to the pubic symphysis. It has few vessels, so a midline incision through it bleeds little."), ["linea alba"]),
+   S("d", L("d"), ("Posterior layer of the rectus sheath", "With the muscle turned down, the back wall of the sheath is seen. Above the arcuate line it is made by the back half of the internal oblique aponeurosis and the transversus abdominis aponeurosis."), ["posterior layer of rectus sheath", "posterior rectus sheath", "posterior wall of rectus sheath", "posterior lamina of rectus sheath"]),
+   S("e", L("e"), ("Inferior epigastric vessels", "A branch of the external iliac artery (with its vein) that enters the sheath at the arcuate line and climbs behind the muscle to join the superior epigastric. It marks the medial edge of the deep inguinal ring."), ["inferior epigastric vessels", "inferior epigastric artery", "inferior epigastric artery and vein", "inferior epigastric vein", "inferior epigastric"]),
+   S("f", L("f"), ("Rectus abdominis (cut and turned down)", "The muscle has been cut across and folded down over the thigh to open the sheath."), ["rectus abdominis", "rectus abdominis muscle", "reflected rectus abdominis", "rectus"]),
+   T("g", "Lower down, the back wall of the sheath ends in a curved free edge, below which the muscle lies straight on transversalis fascia. Name this edge", ("Arcuate line", "It lies about a third of the way from the umbilicus to the pubis. Below it all three aponeuroses pass in front of the muscle."), ["arcuate line", "linea semicircularis", "semicircular line", "arcuate line of douglas", "line of douglas"])]),
+ ("OL36", "s16-VII", "abdpel", "cadaver", "Inguinal region (male)", [
+   S("a", L("a"), ("Aponeurosis of the external oblique", "The tendon sheet of the external oblique covers the lower abdomen. Its rolled-under lower edge is the inguinal ligament, from the anterior superior iliac spine to the pubic tubercle."), ["aponeurosis of external oblique", "external oblique aponeurosis", "aponeurosis of the external oblique", "external oblique"]),
+   S("b", L("b"), ("Superficial inguinal ring", "A triangular gap in the external oblique aponeurosis, just above and lateral to the pubic tubercle. It is the outer end of the inguinal canal."), ["superficial inguinal ring", "external inguinal ring", "superficial ring"]),
+   S("c", L("c"), ("Spermatic cord", "The cord comes out through the superficial ring and runs down into the scrotum. It holds the ductus deferens, testicular artery, pampiniform plexus of veins, lymph vessels and nerves."), ["spermatic cord", "cord"]),
+   T("d", "Which nerve leaves through b, lying on the cord, to supply the skin of the upper inner thigh and the front of the scrotum?", ("Ilioinguinal nerve", "It comes from L1, runs through the inguinal canal (outside the spermatic fascia) and comes out of the superficial ring. It can be caught in a hernia repair, causing numbness or pain."), ["ilioinguinal nerve", "ilioinguinal"])]),
+ ("OL37", "s16-IX", "abdpel", "cadaver", "Posterior abdominal wall: muscles", [
+   S("i", L("i"), ("Quadratus lumborum", "A flat four-sided muscle lateral to psoas. It runs from the iliac crest up to the 12th rib and the lumbar transverse processes, holds the 12th rib down when you breathe in and bends the trunk to the side."), ["quadratus lumborum", "quadratus lumborum muscle"]),
+   S("ii", L("ii"), ("Iliacus", "It fills the iliac fossa, then joins psoas major as iliopsoas, which inserts into the lesser trochanter of the femur. It is the main flexor of the hip and is supplied by the femoral nerve."), ["iliacus", "iliacus muscle", "iliopsoas"]),
+   S("iii", L("iii"), ("Diaphragm (posterior part)", "The upper part of the back wall is formed by the diaphragm, arching over the kidney and the upper ends of psoas and quadratus lumborum (under the medial and lateral arcuate ligaments)."), ["diaphragm", "diaphragm posterior part", "costal part of diaphragm", "lumbar part of diaphragm"]),
+   S("v", L("v"), ("Psoas major", "The thick muscle beside the lumbar vertebrae, from the bodies and transverse processes of T12–L5 down to the lesser trochanter. The lumbar plexus forms inside it; a psoas abscess can track down to the groin."), ["psoas major", "psoas", "psoas major muscle"]),
+   T("b", "Which nerve pierces and then runs down on the front of v?", ("Genitofemoral nerve", "It is the only nerve that comes out through the front of psoas (L1, L2). Its genital branch supplies cremaster and its femoral branch the skin over the femoral triangle."), ["genitofemoral nerve", "genitofemoral"])]),
+ ("OL38", "s16-X", "abdpel", "cadaver", "Abdomen opened: before moving anything", [
+   S("b", L("b"), ("Falciform ligament", "A sickle-shaped fold of peritoneum joining the liver to the front abdominal wall and diaphragm. It separates the right and left lobes on the front of the liver."), ["falciform ligament", "falciform"]),
+   S("c", L("c"), ("Greater omentum", "The fatty apron hanging from the greater curvature of the stomach over the coils of bowel. It moves to wall off an infection, so it is called the 'policeman of the abdomen'."), ["greater omentum", "omentum", "gastrocolic omentum"]),
+   T("d", "Name the cord in the free lower edge of b, and say what it is the remnant of", ("Ligamentum teres (round ligament of the liver): the remnant of the left umbilical vein", "In the fetus the left umbilical vein carried oxygen-rich blood from the placenta to the liver. In portal hypertension it can open up again (caput medusae around the umbilicus)."), ["ligamentum teres", "round ligament of the liver", "ligamentum teres hepatis", "left umbilical vein", "round ligament"])]),
+ ("OL39", "s15-B", "hn", "cadaver", "Tongue: muscles from the side", [
+   S("i", L("i"), ("Superior longitudinal muscle", "The intrinsic layer just under the mucosa of the dorsum. It shortens the tongue and curls the tip and sides upwards."), ["superior longitudinal muscle", "superior longitudinal", "superior longitudinal muscle of the tongue"]),
+   P("b", "Name the four intrinsic muscles of the tongue", ["Superior longitudinal", "Inferior longitudinal", "Transverse", "Vertical"], 4, "Intrinsic muscles lie wholly inside the tongue and change its shape. The extrinsic muscles (genioglossus, hyoglossus, styloglossus, palatoglossus) attach to bone or the palate and change its position."),
+   T("c", "Which nerve supplies all of these?", ("Hypoglossal nerve (CN XII)", "CN XII supplies all intrinsic and extrinsic tongue muscles except palatoglossus, which is supplied by the vagus through the pharyngeal plexus."), ["hypoglossal nerve", "hypoglossal", "cn xii", "12th cranial nerve", "cranial nerve xii"])]),
+ ("OL40", "s15-D", "hn", "cadaver", "Midline section: mouth and tongue", [
+   S("i", L("i"), ("Hard palate", "The bony front two-thirds of the roof of the mouth: palatine processes of the maxillae in front, horizontal plates of the palatine bones behind."), ["hard palate", "palate"]),
+   S("iii", L("iii"), ("Genioglossus", "The fan-shaped extrinsic muscle from the genial tubercle of the mandible into the whole tongue. It pulls the tongue forwards (sticks it out) and stops it falling back to block the airway."), ["genioglossus", "genioglossus muscle"]),
+   S("iv", L("iv"), ("Geniohyoid", "A small strap below genioglossus, from the lower genial tubercle to the hyoid body. It pulls the hyoid up and forwards. Its nerve is C1 carried by the hypoglossal nerve."), ["geniohyoid", "geniohyoid muscle"]),
+   S("v", L("v"), ("Soft palate", "The movable back third of the roof of the mouth, ending in the uvula. It rises in swallowing and speech to close off the nasopharynx."), ["soft palate", "velum", "palatine velum"]),
+   S("viii", L("viii"), ("Mylohyoid", "The muscle sheet forming the floor of the mouth, from the mylohyoid line of the mandible to the hyoid. It is supplied by the nerve to mylohyoid (from V3)."), ["mylohyoid", "mylohyoid muscle", "floor of the mouth"]),
+   T("b", "When an unconscious patient lies on the back, which muscle (iii) relaxes and lets the tongue fall back against the pharynx?", ("Genioglossus", "That is why the jaw is thrust forward in first aid: it pulls the genioglossus and the tongue forward and opens the airway."), ["genioglossus"])]),
+ ("OL41", "s15-F", "abdpel", "cadaver", "Ileocaecal region", [
+   S("i", L("i"), ("Ascending colon", "It climbs from the caecum to the right colic (hepatic) flexure. It is retroperitoneal and shows taeniae, haustra and fatty tags (appendices epiploicae)."), ["ascending colon", "right colon"]),
+   S("ii", L("ii"), ("Terminal ileum", "The last part of the small intestine, entering the large bowel at the ileocaecal junction. Vitamin B12 and bile salts are absorbed here."), ["terminal ileum", "ileum", "terminal part of ileum"]),
+   S("iii", L("iii"), ("Caecum", "The blind pouch of large bowel below the ileocaecal junction, in the right iliac fossa. The three taeniae meet at the base of the appendix on its back."), ["caecum", "cecum"]),
+   S("iv", L("iv"), ("Vermiform appendix", "A narrow worm-like tube from the back of the caecum, with its own small mesentery (mesoappendix) carrying the appendicular artery from the ileocolic artery."), ["vermiform appendix", "appendix"]),
+   T("b", "Name the surface marking of the base of iv", ("McBurney's point", "One third of the way along a line from the right anterior superior iliac spine to the umbilicus. Tenderness here is a classic sign of appendicitis."), ["mcburney's point", "mcburneys point", "mcburney point", "mc burney's point"])]),
+ ("OL42", "s15-G", "abdpel", "cadaver", "Greater omentum lifted", [
+   S("i", L("i"), ("Transverse colon", "With the greater omentum lifted, the sacculated transverse colon is seen. It hangs on the transverse mesocolon and is the most movable part of the colon."), ["transverse colon"]),
+   S("iv", L("iv"), ("Small intestine (coils of jejunum and ileum)", "The coils hang on the mesentery, whose root runs from the duodenojejunal flexure (upper left) to the ileocaecal junction (lower right)."), ["small intestine", "small bowel", "jejunum", "ileum", "jejunum and ileum", "coils of small intestine"]),
+   T("b", "Name the fatty apron being lifted with the probe", ("Greater omentum", "It hangs from the greater curvature of the stomach and folds back up to the transverse colon."), ["greater omentum", "omentum", "gastrocolic omentum"])]),
+ ("OL43", "s15-H", "abdpel", "cadaver", "Large intestine in place", [
+   S("i", L("i"), ("Transverse colon", "It runs across the abdomen from the hepatic to the splenic flexure, hanging on the transverse mesocolon."), ["transverse colon"]),
+   S("ii", L("ii"), ("Left colic (splenic) flexure", "The bend between transverse and descending colon, under the spleen. It lies higher than the right (hepatic) flexure."), ["left colic flexure", "splenic flexure", "left flexure"]),
+   S("iii", L("iii"), ("Descending colon", "It runs down the left side from the splenic flexure to the pelvic brim. Like the ascending colon, it is retroperitoneal."), ["descending colon", "left colon"]),
+   S("iv", L("iv"), ("Sigmoid colon", "The S-shaped loop from the pelvic brim to the rectum (at S3). It has its own mesentery, the sigmoid mesocolon, so it can twist (volvulus)."), ["sigmoid colon", "pelvic colon", "sigmoid"]),
+   T("b", "Name the peritoneal fold that ties ii to the diaphragm and closes off the top of the left paracolic gutter", ("Phrenicocolic ligament", "It also supports the lower pole of the spleen. Because of it, fluid in the left paracolic gutter cannot easily spread up to the spleen."), ["phrenicocolic ligament", "phrenico-colic ligament"])]),
+ ("OL44", "s15-I", "abdpel", "cadaver", "Free edge of the lesser omentum", [
+   S("a", "The three labelled structures run together in the free right edge of the lesser omentum. Name this part of the lesser omentum", ("Hepatoduodenal ligament", "The lesser omentum runs from the liver to the lesser curvature (hepatogastric ligament) and to the first part of the duodenum (hepatoduodenal ligament). Its right edge is free."), ["hepatoduodenal ligament", "free edge of the lesser omentum", "free border of lesser omentum"]),
+   P("b", "Name its three main contents", ["Bile duct (in front, on the right)", "Hepatic artery proper (in front, on the left)", "Portal vein (behind both)"], 3, "Remember 'DAV' from right to left: Duct, Artery, Vein, with the vein lying behind. Lymph nodes and nerves also run here."),
+   T("c", "Name the opening that lies just behind this free edge", ("Omental (epiploic) foramen of Winslow", "It leads from the greater sac into the lesser sac. Pinching the free edge between finger and thumb here (Pringle manoeuvre) stops bleeding from the liver."), ["omental foramen", "epiploic foramen", "foramen of winslow", "aditus to the lesser sac"])]),
+ ("OL45", "s15-K", "abdpel", "cadaver", "Anal canal: sagittal section", [
+   S("a", "Name the wavy dashed line drawn across the lining of the canal", ("Pectinate (dentate) line", "It runs along the bases of the anal columns, where the anal valves are. It marks the junction of the endoderm-derived upper canal and the ectoderm-derived lower canal."), ["pectinate line", "dentate line", "pectinate", "dentate"]),
+   S("b", "Name the vertical folds of mucosa just above this line", ("Anal columns", "There are 6–10 anal columns (of Morgagni), each holding a branch of the superior rectal artery and vein. Their lower ends are joined by the anal valves."), ["anal columns", "columns of morgagni", "rectal columns", "anal column"]),
+   P("c", "State three differences between the canal above and below this line", ["Above: visceral nerves, so painless; below: somatic (inferior rectal) nerves, so painful", "Above: superior rectal artery and vein (portal); below: inferior rectal artery and vein (systemic)", "Above: lymph to internal iliac nodes; below: lymph to superficial inguinal nodes", "Above: columnar epithelium; below: stratified squamous"], 3, "That is why internal haemorrhoids (above) are painless and bleed, but external ones (below) are painful, and why a cancer below the line spreads to the groin nodes."),
+   T("d", "Which muscle slings round the back of the anorectal junction to keep the angle between rectum and anal canal?", ("Puborectalis", "The part of levator ani that loops behind the junction and pulls it forward, making the 80-degree anorectal angle. This helps hold faeces in."), ["puborectalis", "puborectalis muscle", "levator ani"])]),
 ]
 
 # Image MCQ options: first is the right answer (the app shuffles); right answer never the longest
@@ -285,6 +357,44 @@ OPTS = {
  "Groove for the arch of the azygos vein": ["Groove for azygos arch", "Groove for arch of aorta", "Groove for SVC", "Groove for oesophagus", "Groove for IVC"],
  "Left ventricle_": None,
 }
+OPTS.update({
+ "Koch's triangle": ["Koch's triangle", "Triangle of Hesselbach", "Fossa ovalis", "Sinus venarum", "Tendon of Todaro"],
+ "Membranous part of the interventricular septum": ["Membranous part of the interventricular septum", "Muscular part of the interventricular septum", "Septomarginal trabecula (moderator band)", "Aortic vestibule of the left ventricle", "Supraventricular crest (crista supraventricularis)"],
+ "External oblique": ["External oblique", "Internal oblique", "Transversus abdominis", "Rectus abdominis", "Serratus anterior"],
+ "Aponeurosis of the external oblique": ["Aponeurosis of the external oblique", "Anterior layer of the rectus sheath", "Aponeurosis of the internal oblique", "Transversalis fascia", "Membranous (Scarpa's) fascia"],
+ "Rectus abdominis": ["Rectus abdominis", "External oblique", "Pyramidalis", "Transversus abdominis", "Internal oblique"],
+ "Tendinous intersection": ["Tendinous intersection", "Arcuate line of the sheath", "Linea semilunaris", "Linea alba", "Anterior cutaneous nerve"],
+ "Umbilicus": ["Umbilicus", "Superficial inguinal ring", "Xiphoid process", "Pubic tubercle", "Linea alba"],
+ "Anterior layer of the rectus sheath": ["Anterior layer of the rectus sheath", "Posterior layer of the rectus sheath", "Aponeurosis of the external oblique", "Transversalis fascia", "Membranous (Scarpa's) fascia"],
+ "Linea alba": ["Linea alba", "Linea semilunaris", "Arcuate line", "Tendinous intersection", "Median umbilical fold"],
+ "Posterior layer of the rectus sheath": ["Posterior layer of the rectus sheath", "Anterior layer of the rectus sheath", "Transversalis fascia", "Parietal peritoneum", "Aponeurosis of the internal oblique"],
+ "Inferior epigastric vessels": ["Inferior epigastric vessels", "Superior epigastric vessels", "Superficial epigastric vessels", "Deep circumflex iliac vessels", "Musculophrenic vessels"],
+ "Rectus abdominis (cut and turned down)": ["Rectus abdominis (turned down)", "External oblique (turned down)", "Sartorius", "Pyramidalis", "Internal oblique (turned down)"],
+ "Superficial inguinal ring": ["Superficial inguinal ring", "Deep inguinal ring", "Saphenous opening (fossa ovalis)", "Conjoint tendon (falx inguinalis)", "Inguinal triangle"],
+ "Greater omentum": ["Greater omentum", "Lesser omentum", "Transverse mesocolon", "Mesentery of the small intestine", "Falciform ligament"],
+ "Spermatic cord": ["Spermatic cord", "Round ligament of the uterus", "Ilioinguinal nerve", "Great saphenous vein", "Inguinal ligament"],
+ "Quadratus lumborum": ["Quadratus lumborum", "Psoas major", "Iliacus", "Transversus abdominis", "Erector spinae"],
+ "Iliacus": ["Iliacus", "Psoas major", "Quadratus lumborum", "Gluteus medius", "Obturator internus"],
+ "Diaphragm (posterior part)": ["Diaphragm (posterior part)", "Quadratus lumborum (upper part)", "Transversus abdominis (aponeurosis)", "Psoas major (upper end)", "Serratus posterior inferior"],
+ "Psoas major": ["Psoas major", "Quadratus lumborum", "Iliacus", "Psoas minor", "Erector spinae"],
+ "Superior longitudinal muscle": ["Superior longitudinal muscle", "Inferior longitudinal muscle", "Transverse muscle of tongue", "Vertical muscle of tongue", "Genioglossus"],
+ "Hard palate": ["Hard palate", "Soft palate", "Nasal septum", "Inferior nasal concha", "Floor of the nasal cavity"],
+ "Genioglossus": ["Genioglossus", "Geniohyoid", "Hyoglossus", "Mylohyoid", "Styloglossus"],
+ "Geniohyoid": ["Geniohyoid", "Genioglossus", "Mylohyoid", "Anterior belly of digastric", "Hyoglossus"],
+ "Soft palate": ["Soft palate", "Hard palate", "Palatine tonsil", "Epiglottis", "Uvula"],
+ "Mylohyoid": ["Mylohyoid", "Geniohyoid", "Genioglossus", "Anterior belly of digastric", "Platysma"],
+ "Ascending colon": ["Ascending colon", "Descending colon", "Caecum", "Terminal ileum", "Transverse colon"],
+ "Terminal ileum": ["Terminal ileum", "Appendix", "Jejunum", "Ascending colon", "Sigmoid colon"],
+ "Caecum": ["Caecum", "Ascending colon", "Terminal ileum", "Sigmoid colon", "Urinary bladder"],
+ "Vermiform appendix": ["Vermiform appendix", "Terminal ileum", "Meckel's diverticulum", "Right ureter", "Ileocolic artery"],
+ "Small intestine (coils of jejunum and ileum)": ["Small intestine (jejunum and ileum)", "Transverse colon and its mesentery", "Sigmoid colon and mesocolon", "Greater omentum (folded back)", "Ascending and descending colon"],
+ "Left colic (splenic) flexure": ["Left colic (splenic) flexure", "Right colic (hepatic) flexure", "Duodenojejunal flexure", "Sigmoid colon", "Descending colon"],
+ "Descending colon": ["Descending colon", "Ascending colon", "Sigmoid colon", "Transverse colon", "Jejunum"],
+ "Sigmoid colon": ["Sigmoid colon", "Descending colon", "Caecum", "Ileum", "Rectum"],
+ "Hepatoduodenal ligament": ["Hepatoduodenal ligament", "Hepatogastric ligament", "Gastrosplenic ligament", "Falciform ligament", "Splenorenal ligament"],
+ "Pectinate (dentate) line": ["Pectinate (dentate) line", "Anorectal junction (ring)", "White line (of Hilton)", "Anal verge", "Transverse rectal fold"],
+ "Anal columns": ["Anal columns", "Anal valves", "Anal sinuses", "Transverse rectal folds", "Anal glands"],
+})
 OPTS = {k: v for k, v in OPTS.items() if v}
 # the same answer text can appear in other gross files: these keep their existing options
 SHARED = {"Superior vena cava", "Trachea", "Chordae tendineae", "Papillary muscle", "Right atrium", "Left ventricle", "Right ventricle", "Left atrium", "Oesophagus", "Azygos vein"}
@@ -293,6 +403,7 @@ def images(src):
     from PIL import Image
     out = {}
     for sid, key, *_ in ST:
+        if not os.path.exists(os.path.join(src, key + '.jpg')): continue
         im = Image.open(os.path.join(src, key + '.jpg')).convert('RGB'); d = {}
         for Lg in (900, 1400):
             if Lg == 1400 and max(im.size) < 1200: continue
@@ -314,8 +425,8 @@ def stations(order0=0):
         if os.path.exists(os.path.join(R, p14)): im.update(src2x=p14, w2x=Image.open(os.path.join(R, p14)).size[0])
         im["alt"] = "Specimen from the lecturers' %s outline, with the lecturers' labels" % VG[key[:3]].split(' (')[0]
         im["credit"] = {"by": "KNUST Anatomy lecturers' virtual practical outline", "lic": "used with permission", "url": "", "note": "cropped; labels as set"}
-        res.append({"id": "GP-" + sid, "spec": spec, "system": sysid, "set": "gset-2", "order": order0 + i, "title": "Station %d" % (i + 1),
-                    "lead": VG[key[:3]].split(": ")[0] + "), specimen " + key[-1] + ".", "image": im, "pointers": [], "questions": qs, "name": name})
+        res.append({"id": "GP-" + sid, "spec": spec, "system": sysid, "set": "gset-2" if key[:3] in ("vg1", "vg2", "vg3", "vg7") else "gset-3", "order": order0 + i, "title": "Station %d" % (i + 1),
+                    "lead": VG[key[:3]].split(": ")[0].rstrip(")") + "), specimen " + key.split("-", 1)[1] + ".", "image": im, "pointers": [], "questions": qs, "name": name})
     return res
 
 if __name__ == '__main__':

@@ -4374,10 +4374,669 @@
    "name": "Branches of the internal iliac artery"
   },
   {
+   "id": "TH-abd-24",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 68,
+   "title": "Station 24",
+   "lead": "A doctor examining a patient's abdomen divides the front wall into nine regions with two vertical and two horizontal lines, then records where the pain is.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the two horizontal planes used for the nine regions",
+     "type": "short",
+     "answer": "Subcostal plane (above) and transtubercular plane (below)",
+     "accept": [
+      "subcostal and transtubercular",
+      "subcostal plane and transtubercular plane",
+      "subcostal and intertubercular",
+      "transpyloric and interspinous"
+     ],
+     "explain": "The subcostal plane passes through the lowest points of the costal margins (10th costal cartilages, L3). The transtubercular plane joins the tubercles of the iliac crests (L5). Some books use the transpyloric and interspinous planes instead.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "What are the two vertical lines?",
+     "type": "short",
+     "answer": "Right and left midclavicular lines",
+     "accept": [
+      "midclavicular lines",
+      "midclavicular",
+      "right and left midclavicular lines",
+      "lateral lines",
+      "mid-clavicular lines"
+     ],
+     "explain": "Each runs from the midpoint of the clavicle down to the midinguinal point (halfway between the anterior superior iliac spine and the pubic symphysis).",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the nine regions",
+     "type": "points",
+     "points": [
+      "Right and left hypochondrium",
+      "Epigastric",
+      "Right and left lumbar (flank)",
+      "Umbilical",
+      "Right and left inguinal (iliac)",
+      "Hypogastric (suprapubic)"
+     ],
+     "need": 6,
+     "marks": 6,
+     "answer": "Right and left hypochondrium; Epigastric; Right and left lumbar (flank); Umbilical; Right and left inguinal (iliac); Hypogastric (suprapubic)",
+     "explain": "Top row: right hypochondrium, epigastric, left hypochondrium. Middle row: right lumbar, umbilical, left lumbar. Bottom row: right inguinal, hypogastric, left inguinal."
+    },
+    {
+     "k": "d",
+     "text": "What is the clinical value of dividing the abdomen like this?",
+     "type": "short",
+     "answer": "It lets you describe exactly where pain, tenderness or a lump is and think of the organs beneath that region",
+     "accept": [
+      "to locate pain",
+      "to describe the site of pain",
+      "to know the organs underneath",
+      "localisation",
+      "localization",
+      "to locate organs"
+     ],
+     "explain": "For example, pain in the right inguinal region suggests the appendix, and pain in the right hypochondrium suggests the gallbladder. It also lets doctors record and compare findings clearly.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "The transpyloric plane lies halfway between the jugular notch and the pubic symphysis, at L1. Name four structures it crosses",
+     "type": "points",
+     "points": [
+      "Pylorus of the stomach",
+      "Neck of the pancreas",
+      "Duodenojejunal flexure",
+      "Fundus of the gallbladder (tip of the 9th costal cartilage)",
+      "Hila of the kidneys",
+      "Origin of the superior mesenteric artery",
+      "Hilum of the spleen",
+      "End of the spinal cord (conus medullaris, L1/L2)"
+     ],
+     "need": 4,
+     "marks": 4,
+     "answer": "Pylorus of the stomach; Neck of the pancreas; Duodenojejunal flexure; Fundus of the gallbladder (tip of the 9th costal cartilage); Hila of the kidneys; Origin of the superior mesenteric artery; Hilum of the spleen; End of the spinal cord (conus medullaris, L1/L2)",
+     "explain": "It passes through the tips of the 9th costal cartilages. Many important organs lie on it, which makes it a useful landmark."
+    }
+   ],
+   "name": "Regions and planes of the abdomen"
+  },
+  {
+   "id": "TH-abd-25",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 69,
+   "title": "Station 25",
+   "lead": "A surgeon chooses where to cut the abdominal wall. The guiding rules: follow Langer's lines where possible, and split muscles rather than cut them.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the incision through the linea alba, used for most emergency operations",
+     "type": "short",
+     "answer": "Midline (median) incision",
+     "accept": [
+      "midline incision",
+      "median incision",
+      "midline laparotomy",
+      "midline"
+     ],
+     "explain": "Advantages: quick, almost bloodless, no muscle or nerve is cut, and it can be lengthened to reach the whole abdomen. Disadvantage: the linea alba heals with a weaker scar, so incisional hernia is more common.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the vertical incision 2-3 cm from the midline, through the anterior rectus sheath, with the rectus muscle pushed aside",
+     "type": "short",
+     "answer": "Paramedian incision",
+     "accept": [
+      "paramedian incision",
+      "paramedian"
+     ],
+     "explain": "The muscle slides back over the cut and protects it, so the wound is strong. But it takes longer, and the intercostal nerves entering the sheath from the side may be stretched.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the oblique muscle-splitting incision at McBurney's point used for appendicectomy",
+     "type": "short",
+     "answer": "Gridiron (McBurney's) incision; the transverse version in a skin crease is the Lanz incision",
+     "accept": [
+      "gridiron incision",
+      "mcburney's incision",
+      "mcburney incision",
+      "lanz incision",
+      "gridiron",
+      "lanz"
+     ],
+     "explain": "Each muscle is split along its fibres, so the wound is strong and heals well. But it gives limited access if the problem turns out to be elsewhere.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the incision parallel to the right costal margin used for gallbladder surgery",
+     "type": "short",
+     "answer": "Right subcostal (Kocher's) incision",
+     "accept": [
+      "kocher's incision",
+      "kocher incision",
+      "right subcostal incision",
+      "subcostal incision",
+      "kocher's",
+      "kochers incision"
+     ],
+     "explain": "Good access to the gallbladder and liver. It cuts the rectus and may damage the 8th and 9th intercostal nerves. Done on both sides it becomes a chevron (rooftop) incision, and with an upward midline cut a 'Mercedes-Benz' incision.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Name the curved transverse incision just above the pubis, used for caesarean section",
+     "type": "short",
+     "answer": "Pfannenstiel incision",
+     "accept": [
+      "pfannenstiel incision",
+      "pfannenstiel",
+      "bikini incision"
+     ],
+     "explain": "It lies in a skin crease below the 'bikini line', so the scar is hidden and strong. The rectus muscles are separated in the midline, not cut. Access to the upper abdomen is poor.",
+     "marks": 1
+    }
+   ],
+   "name": "Abdominal incisions"
+  },
+  {
+   "id": "TH-abd-26",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 70,
+   "title": "Station 26",
+   "lead": "Looking at the back of the lower anterior abdominal wall from inside, the peritoneum is raised into five folds that run up towards the umbilicus.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "The single fold in the midline covers the median umbilical ligament. What is this ligament the remnant of?",
+     "type": "short",
+     "answer": "The urachus (from the allantois)",
+     "accept": [
+      "urachus",
+      "allantois",
+      "obliterated urachus"
+     ],
+     "explain": "In the fetus the urachus joins the top of the bladder to the umbilicus. If it stays open, urine can leak from the umbilicus (patent urachus).",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "On each side of it, the medial umbilical fold covers the medial umbilical ligament. What is it the remnant of?",
+     "type": "short",
+     "answer": "The obliterated umbilical artery",
+     "accept": [
+      "umbilical artery",
+      "obliterated umbilical artery",
+      "umbilical arteries",
+      "obliterated umbilical arteries"
+     ],
+     "explain": "The two umbilical arteries carried blood from the fetus to the placenta. After birth their far parts close to form these ligaments; the near parts stay open as the superior vesical arteries.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "What lies inside each lateral umbilical fold?",
+     "type": "short",
+     "answer": "The inferior epigastric vessels",
+     "accept": [
+      "inferior epigastric vessels",
+      "inferior epigastric artery",
+      "inferior epigastric artery and vein"
+     ],
+     "explain": "Unlike the other folds, it holds living vessels. It is the landmark that separates direct from indirect inguinal hernias.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "The lateral inguinal fossa lies lateral to the lateral umbilical fold. Which opening lies in it, and which hernia starts there?",
+     "type": "short",
+     "answer": "The deep inguinal ring; an indirect inguinal hernia",
+     "accept": [
+      "deep inguinal ring",
+      "indirect inguinal hernia",
+      "deep ring",
+      "indirect hernia"
+     ],
+     "explain": "The indirect hernia enters the deep ring lateral to the inferior epigastric vessels and follows the canal, often into the scrotum.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "The medial inguinal fossa, between the medial and lateral umbilical folds, matches which triangle and which hernia?",
+     "type": "short",
+     "answer": "The inguinal (Hesselbach's) triangle; a direct inguinal hernia",
+     "accept": [
+      "inguinal triangle",
+      "hesselbach's triangle",
+      "direct inguinal hernia",
+      "hesselbach triangle",
+      "direct hernia"
+     ],
+     "explain": "A direct hernia pushes straight through the weak back wall of the canal medial to the inferior epigastric vessels. It is acquired (older men), while the indirect type is usually congenital (patent processus vaginalis) and is the commonest.",
+     "marks": 1
+    }
+   ],
+   "name": "Folds and fossae inside the lower abdominal wall"
+  },
+  {
+   "id": "TH-abd-27",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 71,
+   "title": "Station 27",
+   "lead": "A man has a burst appendix. At first his pain is vague around the navel; later it is sharp and exactly over the right iliac fossa.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which layer of peritoneum gives the vague early pain, and what nerves supply it?",
+     "type": "short",
+     "answer": "Visceral peritoneum: autonomic (visceral afferent) nerves, so the pain is dull and poorly localised",
+     "accept": [
+      "visceral peritoneum",
+      "visceral",
+      "autonomic nerves",
+      "visceral afferents"
+     ],
+     "explain": "Visceral peritoneum has the same nerve supply as the organ it covers. It feels stretch and chemical irritation, not cut or touch, and the pain is referred to the midline dermatome of that gut segment (T10 for the appendix).",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which layer gives the later sharp, well-localised pain, and what supplies it?",
+     "type": "short",
+     "answer": "Parietal peritoneum: somatic nerves (lower intercostal, subcostal, iliohypogastric, ilioinguinal; phrenic under the diaphragm)",
+     "accept": [
+      "parietal peritoneum",
+      "parietal",
+      "somatic nerves",
+      "intercostal nerves"
+     ],
+     "explain": "Parietal peritoneum shares the nerves of the body wall, so pain is sharp and felt exactly where it is irritated, with guarding of the muscles above it.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Give two intraperitoneal and two retroperitoneal organs",
+     "type": "points",
+     "points": [
+      "Intraperitoneal: stomach, 1st part of duodenum, jejunum, ileum, transverse and sigmoid colon, liver, spleen",
+      "Retroperitoneal: kidneys, ureters, suprarenals, aorta, IVC, 2nd-4th parts of duodenum, pancreas (except the tail), ascending and descending colon"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Intraperitoneal: stomach, 1st part of duodenum, jejunum, ileum, transverse and sigmoid colon, liver, spleen; Retroperitoneal: kidneys, ureters, suprarenals, aorta, IVC, 2nd-4th parts of duodenum, pancreas (except the tail), ascending and descending colon",
+     "explain": "Intraperitoneal organs are almost wholly wrapped in peritoneum and usually hang on a mesentery; retroperitoneal organs lie behind the peritoneum with only their front covered."
+    },
+    {
+     "k": "d",
+     "text": "What is the difference between primary and secondary retroperitoneal organs? Give one example of each",
+     "type": "short",
+     "answer": "Primary: always behind the peritoneum (e.g. kidney); secondary: began with a mesentery, then were pressed against the back wall and lost it (e.g. pancreas, ascending colon, 2nd-4th parts of duodenum)",
+     "accept": [
+      "primary develop behind peritoneum secondary lost mesentery",
+      "kidney and pancreas",
+      "kidney; pancreas",
+      "kidney, ascending colon"
+     ],
+     "explain": "Secondary retroperitoneal organs fused to the back wall during development, so their mesentery disappeared.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "The infracolic space is split by the root of the mesentery into right and left parts. Which part opens freely into the pelvis?",
+     "type": "short",
+     "answer": "The left infracolic compartment",
+     "accept": [
+      "left infracolic compartment",
+      "left infracolic",
+      "left infracolic space"
+     ],
+     "explain": "The root of the mesentery runs from upper left to lower right, so the right space is closed below, while the left space opens down into the pelvis. Fluid in the left space drains into the pelvis.",
+     "marks": 1
+    }
+   ],
+   "name": "Peritoneum: nerves, organs and compartments"
+  },
+  {
+   "id": "TH-abd-28",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 72,
+   "title": "Station 28",
+   "lead": "A woman with liver cirrhosis has a swollen abdomen full of fluid. Weeks later she becomes very ill with fever and a rigid, tender abdomen.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name free fluid in the peritoneal cavity",
+     "type": "short",
+     "answer": "Ascites",
+     "accept": [
+      "ascites"
+     ],
+     "explain": "Common causes are cirrhosis (portal hypertension and low albumin), heart failure, cancer and infection.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name the procedure in which a needle is passed through the abdominal wall to drain it",
+     "type": "short",
+     "answer": "Abdominal paracentesis",
+     "accept": [
+      "paracentesis",
+      "abdominal paracentesis",
+      "ascitic tap",
+      "abdominal tap"
+     ],
+     "explain": "It is done in the flank lateral to the rectus sheath (to avoid the inferior epigastric artery) or in the midline below the umbilicus, after emptying the bladder.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name inflammation of the peritoneum",
+     "type": "short",
+     "answer": "Peritonitis",
+     "accept": [
+      "peritonitis"
+     ],
+     "explain": "It may come from a burst organ (appendix, ulcer) or from infected ascites. The abdomen becomes rigid, tender and silent, and the patient lies still because moving hurts.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "After this infection, pus collects under the diaphragm. Name it",
+     "type": "short",
+     "answer": "Subphrenic abscess",
+     "accept": [
+      "subphrenic abscess",
+      "subdiaphragmatic abscess"
+     ],
+     "explain": "Pus is drawn up into the subphrenic and hepatorenal spaces because these are the lowest spaces of the upper abdomen when lying flat, and breathing sucks fluid upwards.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "A tube with a one-way valve carries ascitic fluid under the skin into the internal jugular vein. Name it",
+     "type": "short",
+     "answer": "Peritoneovenous (Denver or LeVeen) shunt",
+     "accept": [
+      "peritoneovenous shunt",
+      "denver shunt",
+      "leveen shunt",
+      "peritoneo-venous shunt"
+     ],
+     "explain": "It returns the fluid to the circulation. A different shunt, the ventriculoperitoneal shunt, drains extra CSF from the brain into the peritoneal cavity in hydrocephalus.",
+     "marks": 1
+    }
+   ],
+   "name": "Ascites, peritonitis and abscesses"
+  },
+  {
+   "id": "TH-abd-29",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 73,
+   "title": "Station 29",
+   "lead": "A man has burning pain behind the sternum after meals, worse when he lies down. A camera test shows part of his stomach above the diaphragm.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "At what vertebral level does the oesophagus begin, and where does it pass through the diaphragm?",
+     "type": "short",
+     "answer": "It begins at C6 (lower border of the cricoid) and passes through the diaphragm at T10",
+     "accept": [
+      "c6 and t10",
+      "c6; t10",
+      "c6, t10"
+     ],
+     "explain": "It is about 25 cm long. Its cardiac end (gastro-oesophageal junction) lies at T11, about 40 cm from the incisor teeth: a useful figure when passing a tube or scope.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Name two other structures passing through the oesophageal hiatus",
+     "type": "points",
+     "points": [
+      "Anterior and posterior vagal trunks",
+      "Oesophageal branches of the left gastric artery and vein",
+      "Lymph vessels"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "Anterior and posterior vagal trunks; Oesophageal branches of the left gastric artery and vein; Lymph vessels",
+     "explain": "The left vagus forms the anterior vagal trunk on the front surface and the right vagus forms the posterior trunk on the back surface, because the gut rotates during development."
+    },
+    {
+     "k": "c",
+     "text": "Name three factors that stop stomach contents going back up",
+     "type": "points",
+     "points": [
+      "Right crus of the diaphragm acting as a pinch-cock",
+      "Acute angle of His where the oesophagus joins the stomach",
+      "Lower oesophageal sphincter (physiological)",
+      "Positive pressure on the abdominal oesophagus",
+      "Mucosal folds (rosette) at the junction"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Right crus of the diaphragm acting as a pinch-cock; Acute angle of His where the oesophagus joins the stomach; Lower oesophageal sphincter (physiological); Positive pressure on the abdominal oesophagus; Mucosal folds (rosette) at the junction",
+     "explain": "When these fail, acid refluxes and causes heartburn (gastro-oesophageal reflux disease)."
+    },
+    {
+     "k": "d",
+     "text": "Name the condition where part of the stomach slides up through the oesophageal hiatus into the thorax",
+     "type": "short",
+     "answer": "Hiatal (hiatus) hernia",
+     "accept": [
+      "hiatal hernia",
+      "hiatus hernia",
+      "sliding hiatus hernia"
+     ],
+     "explain": "The sliding type (the junction slides up) is the commonest. The rolling (paraoesophageal) type pushes the fundus up beside a normal junction.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "After years of reflux, the lining of the lower oesophagus changes from squamous to columnar. Name this",
+     "type": "short",
+     "answer": "Barrett's oesophagus",
+     "accept": [
+      "barrett's oesophagus",
+      "barretts oesophagus",
+      "barrett oesophagus",
+      "barrett's esophagus",
+      "barrett esophagus"
+     ],
+     "explain": "This metaplasia is a protective change against acid, but it can lead to adenocarcinoma of the oesophagus.",
+     "marks": 1
+    }
+   ],
+   "name": "Oesophagus: levels, hiatus and reflux"
+  },
+  {
+   "id": "TH-abd-30",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 74,
+   "title": "Station 30",
+   "lead": "A 4-week-old boy vomits forcefully after every feed. The vomit has no bile. An olive-sized lump is felt in the upper abdomen.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the condition",
+     "type": "short",
+     "answer": "Infantile hypertrophic pyloric stenosis",
+     "accept": [
+      "pyloric stenosis",
+      "hypertrophic pyloric stenosis",
+      "infantile hypertrophic pyloric stenosis"
+     ],
+     "explain": "The circular muscle of the pyloric sphincter thickens and blocks the outflow of the stomach. The vomit has no bile because the block is above the opening of the bile duct.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which muscle layer is thickened?",
+     "type": "short",
+     "answer": "The circular muscle of the pylorus (pyloric sphincter)",
+     "accept": [
+      "circular muscle",
+      "pyloric sphincter",
+      "circular layer",
+      "circular smooth muscle"
+     ],
+     "explain": "It is treated by pyloromyotomy: the thickened muscle is split down to the mucosa without opening it.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which structure lies in the concavity of the C-shaped duodenum?",
+     "type": "short",
+     "answer": "The head of the pancreas",
+     "accept": [
+      "head of pancreas",
+      "head of the pancreas",
+      "pancreas"
+     ],
+     "explain": "The duodenum curves round the head of the pancreas, so a cancer of the head can block the duodenum or the bile duct.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "A band of muscle and fibrous tissue holds up the duodenojejunal flexure from the right crus of the diaphragm. Name it",
+     "type": "short",
+     "answer": "Suspensory ligament of the duodenum (ligament of Treitz)",
+     "accept": [
+      "ligament of treitz",
+      "suspensory ligament of the duodenum",
+      "suspensory muscle of the duodenum",
+      "treitz"
+     ],
+     "explain": "Its contraction widens the angle of the flexure so contents can pass.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "What is its clinical importance?",
+     "type": "short",
+     "answer": "It marks the boundary between upper and lower GI bleeding, and is the landmark used to find the start of the jejunum (and to check for malrotation)",
+     "accept": [
+      "upper and lower gi bleeding",
+      "landmark for jejunum",
+      "divides upper and lower gi tract",
+      "boundary between upper and lower gastrointestinal tract",
+      "malrotation"
+     ],
+     "explain": "Bleeding above it (e.g. duodenal ulcer) is 'upper GI' and gives black stools; bleeding below it is 'lower GI'. Surgeons follow the bowel from this point.",
+     "marks": 1
+    }
+   ],
+   "name": "Projectile vomiting in a baby; the duodenojejunal flexure"
+  },
+  {
+   "id": "TH-abd-31",
+   "system": "abd",
+   "set": "tset-all",
+   "order": 75,
+   "title": "Station 31",
+   "lead": "A man has bright red bleeding when he passes stool but no pain. Another has a very painful lump at the anal margin.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the three arteries of the rectum and anal canal and where each comes from",
+     "type": "points",
+     "points": [
+      "Superior rectal artery: from the inferior mesenteric artery",
+      "Middle rectal artery: from the internal iliac artery",
+      "Inferior rectal artery: from the internal pudendal artery"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Superior rectal artery: from the inferior mesenteric artery; Middle rectal artery: from the internal iliac artery; Inferior rectal artery: from the internal pudendal artery",
+     "explain": "The superior rectal artery supplies down to the pectinate line; the inferior rectal artery supplies below it."
+    },
+    {
+     "k": "b",
+     "text": "Into which venous system does the superior rectal vein drain?",
+     "type": "short",
+     "answer": "The portal system (via the inferior mesenteric vein)",
+     "accept": [
+      "portal",
+      "portal system",
+      "portal vein",
+      "inferior mesenteric vein",
+      "hepatic portal system"
+     ],
+     "explain": "The middle and inferior rectal veins drain to the systemic veins (internal iliac and internal pudendal). The anal canal is therefore a site where portal and systemic veins meet.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "The first man's bleeding is painless. Where do his swollen veins lie, and why is there no pain?",
+     "type": "short",
+     "answer": "Internal haemorrhoids, above the pectinate line, where the lining has only visceral (autonomic) nerves",
+     "accept": [
+      "internal haemorrhoids",
+      "internal hemorrhoids",
+      "above the pectinate line",
+      "internal piles"
+     ],
+     "explain": "Internal haemorrhoids are enlarged anal cushions with branches of the superior rectal vein. They bleed bright red blood but do not hurt.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "The second man's painful lump lies below the pectinate line. Name it and the nerve carrying the pain",
+     "type": "short",
+     "answer": "External haemorrhoid (perianal haematoma); the inferior rectal nerve (from the pudendal nerve)",
+     "accept": [
+      "external haemorrhoid",
+      "external hemorrhoid",
+      "inferior rectal nerve",
+      "pudendal nerve",
+      "perianal haematoma"
+     ],
+     "explain": "Below the pectinate line the skin has somatic nerves, so these lumps are very painful.",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Which lymph nodes would a cancer below the pectinate line spread to first?",
+     "type": "short",
+     "answer": "Superficial inguinal nodes",
+     "accept": [
+      "superficial inguinal nodes",
+      "inguinal nodes",
+      "superficial inguinal lymph nodes",
+      "inguinal lymph nodes"
+     ],
+     "explain": "Above the line, lymph goes to the internal iliac and inferior mesenteric nodes, so a swelling in the groin points to a cancer of the lower anal canal.",
+     "marks": 1
+    }
+   ],
+   "name": "Rectum and anal canal: blood supply and haemorrhoids"
+  },
+  {
    "id": "TH-hn-01",
    "system": "hn",
    "set": "tset-all",
-   "order": 68,
+   "order": 76,
    "title": "Station 1",
    "lead": "You ask a patient to stick out his tongue. It goes out, but points to the left. On the left side it looks wasted and wrinkled.",
    "pointers": [],
@@ -4442,7 +5101,7 @@
    "id": "TH-hn-02",
    "system": "hn",
    "set": "tset-all",
-   "order": 69,
+   "order": 77,
    "title": "Station 2",
    "lead": "Picture the upper surface of the tongue. A V-shaped groove points backwards, dividing the front two-thirds from the back third. A small pit sits at the point of the V, and a row of large round bumps lies just in front of the groove.",
    "pointers": [],
@@ -4507,7 +5166,7 @@
    "id": "TH-hn-03",
    "system": "hn",
    "set": "tset-all",
-   "order": 70,
+   "order": 78,
    "title": "Station 3",
    "lead": "A man who smokes and chews tobacco has a small ulcerated cancer on his tongue. The surgeon examines the neck for spread.",
    "pointers": [],
@@ -4571,7 +5230,7 @@
    "id": "TH-hn-04",
    "system": "hn",
    "set": "tset-all",
-   "order": 71,
+   "order": 79,
    "title": "Station 4",
    "lead": "Picture the roof of the mouth: a hard bony front part and a soft, moving back part that ends in the uvula. You ask the patient to say 'aah'.",
    "pointers": [],
@@ -4635,7 +5294,7 @@
    "id": "TH-hn-05",
    "system": "hn",
    "set": "tset-all",
-   "order": 72,
+   "order": 80,
    "title": "Station 5",
    "lead": "Imagine the floor of the mouth seen from below: a sheet of muscle slung between the two halves of the mandible, joining in a midline seam to the hyoid bone.",
    "pointers": [],
@@ -4698,7 +5357,7 @@
    "id": "TH-hn-06",
    "system": "hn",
    "set": "tset-all",
-   "order": 73,
+   "order": 81,
    "title": "Station 6",
    "lead": "A man complains of a painful swelling under his jaw that comes on every time he eats and goes away slowly afterwards.",
    "pointers": [],
@@ -4753,7 +5412,7 @@
    "id": "TH-hn-07",
    "system": "hn",
    "set": "tset-all",
-   "order": 74,
+   "order": 82,
    "title": "Station 7",
    "lead": "Imagine the side of the neck split by sternocleidomastoid running from the mastoid process down to the sternum and clavicle. Look at the area in front of the muscle.",
    "pointers": [],
@@ -4806,7 +5465,7 @@
    "id": "TH-hn-08",
    "system": "hn",
    "set": "tset-all",
-   "order": 75,
+   "order": 83,
    "title": "Station 8",
    "lead": "Imagine opening the tube of fascia that runs down each side of the neck, beside the trachea and pharynx.",
    "pointers": [],
@@ -4859,7 +5518,7 @@
    "id": "TH-hn-09",
    "system": "hn",
    "set": "tset-all",
-   "order": 76,
+   "order": 84,
    "title": "Station 9",
    "lead": "A woman has a smooth swelling in the front of her neck. When she swallows, the swelling moves up.",
    "pointers": [],
@@ -4926,7 +5585,7 @@
    "id": "TH-hn-10",
    "system": "hn",
    "set": "tset-all",
-   "order": 77,
+   "order": 85,
    "title": "Station 10",
    "lead": "Run your finger down the midline of the neck from the chin to the sternum, feeling the landmarks one by one.",
    "pointers": [],
@@ -4994,7 +5653,7 @@
    "id": "TH-hn-11",
    "system": "hn",
    "set": "tset-all",
-   "order": 78,
+   "order": 86,
    "title": "Station 11",
    "lead": "Picture the thin ribbon-like muscles lying in front of the thyroid gland and larynx, below the hyoid.",
    "pointers": [],
@@ -5048,7 +5707,7 @@
    "id": "TH-hn-12",
    "system": "hn",
    "set": "tset-all",
-   "order": 79,
+   "order": 87,
    "title": "Station 12",
    "lead": "Imagine a muscle with two bellies joined by a round tendon. The tendon is held to the hyoid bone by a sling of fascia, and passes through a split in another small muscle.",
    "pointers": [],
@@ -5092,10 +5751,161 @@
    "name": "Digastric"
   },
   {
+   "id": "TH-hn-13",
+   "system": "hn",
+   "set": "tset-all",
+   "order": 88,
+   "title": "Station 13",
+   "lead": "A child is brought to the clinic because she cannot stick her tongue out past her lower teeth. Her tongue looks heart-shaped when she tries.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Name the slit-like space between the lips and cheeks outside and the teeth and gums inside",
+     "type": "short",
+     "answer": "Oral vestibule",
+     "accept": [
+      "vestibule",
+      "oral vestibule",
+      "vestibule of the mouth"
+     ],
+     "explain": "The vestibule leads into the oral cavity proper. When the teeth are clenched, the two still connect through the gap behind the last molars (retromolar space), through which a tube can feed a patient whose jaws are wired.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Where does the parotid duct open into the mouth?",
+     "type": "short",
+     "answer": "Into the vestibule on the cheek, opposite the upper second molar tooth (parotid papilla)",
+     "accept": [
+      "opposite the upper second molar",
+      "upper second molar",
+      "parotid papilla",
+      "opposite the maxillary second molar",
+      "opposite upper 2nd molar"
+     ],
+     "explain": "The duct runs forward across the masseter, turns in at its front edge and pierces the buccinator to reach this papilla.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Name the opening at the back of the oral cavity proper that leads into the oropharynx, bounded by the palatoglossal arches",
+     "type": "short",
+     "answer": "Oropharyngeal isthmus (isthmus of the fauces)",
+     "accept": [
+      "oropharyngeal isthmus",
+      "isthmus of the fauces",
+      "isthmus of fauces",
+      "faucial isthmus",
+      "fauces"
+     ],
+     "explain": "The palatoglossal arch is the front fold (palatoglossus muscle). The palatopharyngeal arch is the back fold (palatopharyngeus). The palatine tonsil sits between them.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Name the child's condition",
+     "type": "short",
+     "answer": "Ankyloglossia (tongue-tie)",
+     "accept": [
+      "ankyloglossia",
+      "tongue tie",
+      "tongue-tie"
+     ],
+     "explain": "The lingual frenulum is too short or attached too near the tip, so the tongue cannot move freely. Feeding or speech may be affected; it is treated by cutting the frenulum (frenotomy).",
+     "marks": 1
+    },
+    {
+     "k": "e",
+     "text": "Name the small pit at the apex of the V-shaped sulcus on the tongue, and say what it marks",
+     "type": "short",
+     "answer": "Foramen caecum: the site where the thyroglossal duct began (origin of the thyroid gland)",
+     "accept": [
+      "foramen caecum",
+      "foramen cecum",
+      "thyroglossal duct"
+     ],
+     "explain": "The thyroid grows down from here in the embryo. A remnant of the duct can form a thyroglossal cyst in the midline of the neck that moves up when the tongue is stuck out.",
+     "marks": 1
+    }
+   ],
+   "name": "Mouth: vestibule and oral cavity proper"
+  },
+  {
+   "id": "TH-hn-14",
+   "system": "hn",
+   "set": "tset-all",
+   "order": 89,
+   "title": "Station 14",
+   "lead": "A man has a swelling in front of his ear. After an operation to remove it, he cannot close his eye or smile on that side.",
+   "pointers": [],
+   "questions": [
+    {
+     "k": "a",
+     "text": "Which cranial nerve passes through the parotid gland and was damaged?",
+     "type": "short",
+     "answer": "Facial nerve (CN VII)",
+     "accept": [
+      "facial nerve",
+      "facial",
+      "cn vii",
+      "7th cranial nerve",
+      "cranial nerve vii"
+     ],
+     "explain": "The facial nerve enters the back of the gland and divides inside it into its five branches (temporal, zygomatic, buccal, marginal mandibular, cervical). It does not supply the gland.",
+     "marks": 1
+    },
+    {
+     "k": "b",
+     "text": "Which nerve carries the secretomotor fibres to the parotid?",
+     "type": "short",
+     "answer": "Glossopharyngeal nerve (CN IX), via the otic ganglion and the auriculotemporal nerve",
+     "accept": [
+      "glossopharyngeal nerve",
+      "glossopharyngeal",
+      "cn ix",
+      "auriculotemporal nerve",
+      "otic ganglion"
+     ],
+     "explain": "The fibres leave CN IX in the lesser petrosal nerve, synapse in the otic ganglion and reach the gland with the auriculotemporal nerve.",
+     "marks": 1
+    },
+    {
+     "k": "c",
+     "text": "Which muscle does the parotid duct cross, and which muscle does it pierce?",
+     "type": "short",
+     "answer": "It crosses the masseter and pierces the buccinator",
+     "accept": [
+      "masseter and buccinator",
+      "crosses masseter pierces buccinator",
+      "masseter; buccinator",
+      "buccinator"
+     ],
+     "explain": "The duct can be felt by rolling a finger over the front of the clenched masseter.",
+     "marks": 1
+    },
+    {
+     "k": "d",
+     "text": "Compare the three paired major salivary glands: name each and its type of secretion",
+     "type": "points",
+     "points": [
+      "Parotid: purely serous",
+      "Submandibular: mixed, mostly serous",
+      "Sublingual: mixed, mostly mucous"
+     ],
+     "need": 3,
+     "marks": 3,
+     "answer": "Parotid: purely serous; Submandibular: mixed, mostly serous; Sublingual: mixed, mostly mucous",
+     "explain": "The parotid is the largest; the submandibular gives most of the resting saliva; the sublingual is the smallest and opens through many small ducts on the sublingual fold."
+    }
+   ],
+   "name": "Parotid gland and duct"
+  },
+  {
    "id": "TH-osteo-01",
    "system": "osteo",
    "set": "tset-all",
-   "order": 80,
+   "order": 90,
    "title": "Station 1",
    "lead": "Imagine the femur of a 10-year-old sawn in half lengthwise, showing a long shaft, two wide ends, and a thin line of cartilage near each end.",
    "pointers": [],
@@ -5160,7 +5970,7 @@
    "id": "TH-osteo-02",
    "system": "osteo",
    "set": "tset-all",
-   "order": 81,
+   "order": 91,
    "title": "Station 2",
    "lead": "On a tray you have a femur, a carpal bone, a parietal bone, a vertebra and a patella.",
    "pointers": [],
@@ -5214,7 +6024,7 @@
    "id": "TH-osteo-03",
    "system": "osteo",
    "set": "tset-all",
-   "order": 82,
+   "order": 92,
    "title": "Station 3",
    "lead": "Think about how bones are formed before birth and during growth.",
    "pointers": [],
@@ -5281,7 +6091,7 @@
    "id": "TH-osteo-04",
    "system": "osteo",
    "set": "tset-all",
-   "order": 83,
+   "order": 93,
    "title": "Station 4",
    "lead": "Pick up a typical rib, such as the 6th, and turn it in your hand from its back end to its front end.",
    "pointers": [],
@@ -5354,7 +6164,7 @@
    "id": "TH-osteo-05",
    "system": "osteo",
    "set": "tset-all",
-   "order": 84,
+   "order": 94,
    "title": "Station 5",
    "lead": "You are handed a short, broad, flat rib, very strongly curved, with a small sharp bump on its inner border.",
    "pointers": [],
@@ -5420,7 +6230,7 @@
    "id": "TH-osteo-06",
    "system": "osteo",
    "set": "tset-all",
-   "order": 85,
+   "order": 95,
    "title": "Station 6",
    "lead": "Picture the sternum from the front, from the notch at its top to the small tip at its bottom.",
    "pointers": [],
@@ -5486,7 +6296,7 @@
    "id": "TH-osteo-07",
    "system": "osteo",
    "set": "tset-all",
-   "order": 86,
+   "order": 96,
    "title": "Station 7",
    "lead": "Three vertebrae lie on the table. The first has a hole in each transverse process. The second has small round facets on the sides of its body. The third has a large kidney-shaped body and a short, square spine.",
    "pointers": [],
@@ -5557,7 +6367,7 @@
    "id": "TH-osteo-08",
    "system": "osteo",
    "set": "tset-all",
-   "order": 87,
+   "order": 97,
    "title": "Station 8",
    "lead": "Two pelves lie side by side. One has a wide, round inlet and a wide angle beneath the pubic symphysis. The other has a heart-shaped inlet and a narrow angle.",
    "pointers": [],
@@ -5626,7 +6436,7 @@
    "id": "TH-osteo-09",
    "system": "osteo",
    "set": "tset-all",
-   "order": 88,
+   "order": 98,
    "title": "Station 9",
    "lead": "Think of places where a nerve lies directly against a bone of the upper limb, so that it is at risk when that bone breaks.",
    "pointers": [],
@@ -5679,7 +6489,7 @@
    "id": "TH-osteo-10",
    "system": "osteo",
    "set": "tset-all",
-   "order": 89,
+   "order": 99,
    "title": "Station 10",
    "lead": "Think of the bones of the lower limb that have nerves or vessels close against them, and the injuries that put those structures at risk.",
    "pointers": [],
@@ -5733,7 +6543,7 @@
    "id": "TH-osteo-11",
    "system": "osteo",
    "set": "tset-all",
-   "order": 90,
+   "order": 100,
    "title": "Station 11",
    "lead": "Imagine looking down on the floor of the middle cranial fossa, at the openings in and around the greater wing of the sphenoid.",
    "pointers": [],
