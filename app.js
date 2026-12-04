@@ -1169,7 +1169,9 @@
 
   /* ---------- boot ---------- */
   applyTheme();
-  Promise.all([getJSON('data/catalog.json'), getJSON('data/comments.json').catch(() => ({}))]).then(([cat, com]) => {
-    S.catalog = cat; S.comments = com; route();
+  // Agent DMC's lines are not needed to draw the first screen, so they load alongside without holding it up
+  S.comments = {}; getJSON('data/comments.json').then(com => { S.comments = com; }, () => {});
+  getJSON('data/catalog.json').then(cat => {
+    S.catalog = cat; route();
   }).catch(() => { $app.innerHTML = '<div class="wrap"><p class="banner">The question bank could not load. Check your connection and refresh.</p></div>'; });
 })();
