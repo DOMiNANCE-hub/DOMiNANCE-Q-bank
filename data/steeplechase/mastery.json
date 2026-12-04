@@ -12025,7 +12025,7 @@
     {
      "k": "p1a",
      "type": "short",
-     "text": "Which of these passes through it?",
+     "text": "Which of these passes through the foramen magnum?",
      "answer": "Vertebral arteries",
      "opts": [
       "Vertebral arteries",
@@ -14201,6 +14201,919 @@
       }
      ],
      "about": "Inferior articular surface"
+    }
+   ]
+  },
+  {
+   "id": "MP-20",
+   "spec": "bone",
+   "system": "hn",
+   "set": "mset-1",
+   "order": 54,
+   "title": "Skull",
+   "view": "Seen from the front, mandible removed. The skull's right is on your left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Skull: front view",
+   "image": {
+    "src": "img/sc/mast-x08-900.webp",
+    "w": 675,
+    "h": 900,
+    "src2x": "img/sc/mast-x08-1400.webp",
+    "w2x": 1050,
+    "alt": "A skull seen from the front, without the mandible, with the orbits, the nasal opening and the upper teeth",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Cranium_-_splanchnocranium_(anterior_view)_2.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Frontal bone",
+     "opts": [
+      "Frontal bone",
+      "Nasal bone",
+      "Frontal process of maxilla",
+      "Supraorbital margin",
+      "Parietal bone"
+     ],
+     "explain": "The frontal bone forms the forehead and the upper rims of the orbits.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.3,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Name the smooth midline area just above the root of the nose, between the eyebrows",
+     "answer": "Glabella",
+     "opts": [
+      "Glabella",
+      "Nasion",
+      "Bregma",
+      "Inion",
+      "Pterion"
+     ],
+     "explain": "The glabella is the smooth bump between the eyebrows. The nasion, just below it, is where the frontal and nasal bones meet.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.3,
+       "c": "red"
+      }
+     ],
+     "about": "Frontal bone"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Supraorbital margin",
+     "opts": [
+      "Supraorbital margin",
+      "Frontal process of maxilla",
+      "Infraorbital foramen",
+      "Zygomatic bone",
+      "Infraorbital margin"
+     ],
+     "explain": "The supraorbital margin is the curved upper rim of the orbit, made by the frontal bone.",
+     "pins": [
+      {
+       "x": 0.27,
+       "y": 0.395,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "Which nerve leaves through a notch or foramen on this margin to supply the forehead?",
+     "answer": "Supraorbital nerve (from V1)",
+     "opts": [
+      "Supraorbital nerve (from V1)",
+      "Infraorbital nerve (from V2)",
+      "Zygomaticofacial nerve",
+      "Facial nerve, temporal branch",
+      "Mental nerve (from V3)"
+     ],
+     "explain": "The supraorbital nerve, a branch of the ophthalmic division (V1), comes out through the supraorbital notch or foramen and supplies the forehead and scalp.",
+     "pins": [
+      {
+       "x": 0.27,
+       "y": 0.395,
+       "c": "red"
+      }
+     ],
+     "about": "Supraorbital margin"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Zygomatic bone",
+     "opts": [
+      "Zygomatic bone",
+      "Orbit",
+      "Maxilla",
+      "Infraorbital foramen",
+      "Greater wing of the sphenoid"
+     ],
+     "explain": "The zygomatic (cheek) bone forms the prominence of the cheek and the lower and outer rim of the orbit.",
+     "pins": [
+      {
+       "x": 0.19,
+       "y": 0.59,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Its temporal process joins which process to form the zygomatic arch?",
+     "answer": "Zygomatic process of the temporal bone",
+     "opts": [
+      "Zygomatic process of the temporal bone",
+      "Zygomatic process of the frontal bone",
+      "Styloid process of the temporal bone",
+      "Mastoid process",
+      "Coronoid process of the mandible"
+     ],
+     "explain": "The zygomatic arch is made by the temporal process of the zygomatic bone in front and the zygomatic process of the temporal bone behind.",
+     "pins": [
+      {
+       "x": 0.19,
+       "y": 0.59,
+       "c": "red"
+      }
+     ],
+     "about": "Zygomatic bone"
+    },
+    {
+     "k": "p4",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Infraorbital foramen",
+     "opts": [
+      "Infraorbital foramen",
+      "Maxilla",
+      "Frontal process of maxilla",
+      "Piriform (anterior nasal) aperture",
+      "Supraorbital foramen"
+     ],
+     "explain": "The infraorbital foramen opens on the front of the maxilla, about 1 cm below the lower rim of the orbit.",
+     "pins": [
+      {
+       "x": 0.36,
+       "y": 0.575,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p4a",
+     "type": "short",
+     "text": "Which nerve comes out through this foramen below the orbit?",
+     "answer": "Infraorbital nerve (from V2)",
+     "opts": [
+      "Infraorbital nerve (from V2)",
+      "Supraorbital nerve (from V1)",
+      "Mental nerve (from V3)",
+      "Facial nerve",
+      "Buccal nerve"
+     ],
+     "explain": "The infraorbital nerve, the end of the maxillary nerve (V2), supplies the lower eyelid, side of the nose, cheek and upper lip. Dentists block it here.",
+     "pins": [
+      {
+       "x": 0.36,
+       "y": 0.575,
+       "c": "red"
+      }
+     ],
+     "about": "Infraorbital foramen"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Orbit | Nasal bone | Frontal process of maxilla",
+     "opts": [
+      "Orbit | Nasal bone | Frontal process of maxilla",
+      "Orbit | Frontal process of maxilla | Nasal bone",
+      "Nasal bone | Orbit | Frontal process of maxilla",
+      "Orbit | Nasal bone | Maxilla",
+      "Orbit | Supraorbital margin | Frontal process of maxilla"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The orbit is the bony socket for the eye, shaped like a four-sided pyramid with its apex pointing back.. Green: The two small nasal bones form the bridge of the nose. They are often broken in a blow to the face.. Yellow: The frontal process of the maxilla runs up beside the nasal bone to meet the frontal bone, forming the inner rim of the orbit..",
+     "pins": [
+      {
+       "x": 0.25,
+       "y": 0.48,
+       "c": "red"
+      },
+      {
+       "x": 0.52,
+       "y": 0.47,
+       "c": "green"
+      },
+      {
+       "x": 0.43,
+       "y": 0.48,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Maxilla | Piriform (anterior nasal) aperture | Alveolar process of maxilla",
+     "opts": [
+      "Maxilla | Piriform (anterior nasal) aperture | Alveolar process of maxilla",
+      "Piriform (anterior nasal) aperture | Maxilla | Alveolar process of maxilla",
+      "Alveolar process of maxilla | Piriform (anterior nasal) aperture | Maxilla",
+      "Nasal bone | Piriform (anterior nasal) aperture | Alveolar process of maxilla",
+      "Maxilla | Frontal bone | Piriform (anterior nasal) aperture"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The maxilla forms the upper jaw, the floor of the orbit, part of the side of the nose and holds the upper teeth. Its body contains the maxillary sinus.. Green: The pear-shaped anterior nasal aperture is the bony opening of the nose, bounded by the nasal bones and the maxillae.. Yellow: The alveolar process is the ridge of the maxilla that holds the sockets of the upper teeth..",
+     "pins": [
+      {
+       "x": 0.32,
+       "y": 0.645,
+       "c": "red"
+      },
+      {
+       "x": 0.49,
+       "y": 0.63,
+       "c": "green"
+      },
+      {
+       "x": 0.4,
+       "y": 0.745,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MP-21",
+   "spec": "bone",
+   "system": "hn",
+   "set": "mset-1",
+   "order": 55,
+   "title": "Skull",
+   "view": "Seen from below. The face is on the left, the back of the skull on the right.",
+   "replaces": [],
+   "lead": "",
+   "name": "Skull: from below",
+   "image": {
+    "src": "img/sc/mast-x06-900.webp",
+    "w": 900,
+    "h": 698,
+    "src2x": "img/sc/mast-x06-1400.webp",
+    "w2x": 1400,
+    "alt": "A damaged skull seen from below, with a large opening at the back and the upper teeth at the other end",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Cranium_-_inferior_view.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Foramen magnum",
+     "opts": [
+      "Foramen magnum",
+      "Occipital condyle",
+      "Basilar part of the occipital bone",
+      "Squamous part of the occipital bone",
+      "Jugular foramen"
+     ],
+     "explain": "The foramen magnum is the large opening in the occipital bone where the brainstem joins the spinal cord.",
+     "pins": [
+      {
+       "x": 0.66,
+       "y": 0.5,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which of these passes through the foramen magnum?",
+     "answer": "Vertebral arteries",
+     "opts": [
+      "Vertebral arteries",
+      "Internal jugular vein",
+      "Internal carotid artery",
+      "Hypoglossal nerve",
+      "Glossopharyngeal nerve"
+     ],
+     "explain": "The medulla (with its meninges), the vertebral arteries, the spinal roots of the accessory nerve and the anterior and posterior spinal arteries pass through the foramen magnum. The internal jugular vein and CN IX leave through the jugular foramen; CN XII through the hypoglossal canal.",
+     "pins": [
+      {
+       "x": 0.66,
+       "y": 0.5,
+       "c": "red"
+      }
+     ],
+     "about": "Foramen magnum"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Occipital condyle",
+     "opts": [
+      "Occipital condyle",
+      "Foramen magnum",
+      "Basilar part of the occipital bone",
+      "Squamous part of the occipital bone",
+      "Mastoid process"
+     ],
+     "explain": "The occipital condyles are the two smooth, curved knobs beside the front half of the foramen magnum.",
+     "pins": [
+      {
+       "x": 0.61,
+       "y": 0.385,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "With which bone do they form a joint?",
+     "answer": "Atlas (C1)",
+     "opts": [
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Mandible",
+      "Temporal bone",
+      "Hyoid bone"
+     ],
+     "explain": "The condyles sit on the superior articular facets of the atlas at the atlanto-occipital joints, which allow the nodding (\"yes\") movement.",
+     "pins": [
+      {
+       "x": 0.61,
+       "y": 0.385,
+       "c": "red"
+      }
+     ],
+     "about": "Occipital condyle"
+    },
+    {
+     "k": "p3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Zygomatic arch",
+     "opts": [
+      "Zygomatic arch",
+      "Occipital condyle",
+      "Basilar part of the occipital bone",
+      "Alveolar process of maxilla",
+      "Mastoid process"
+     ],
+     "explain": "The zygomatic arch is the bony bridge on the side of the skull, made by the zygomatic and temporal bones.",
+     "pins": [
+      {
+       "x": 0.36,
+       "y": 0.18,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p3a",
+     "type": "short",
+     "text": "Which muscle arises from its lower border?",
+     "answer": "Masseter",
+     "opts": [
+      "Masseter",
+      "Temporalis",
+      "Lateral pterygoid",
+      "Buccinator",
+      "Medial pterygoid"
+     ],
+     "explain": "The masseter arises from the lower border of the zygomatic arch and inserts on the outer surface of the ramus of the mandible.",
+     "pins": [
+      {
+       "x": 0.36,
+       "y": 0.18,
+       "c": "red"
+      }
+     ],
+     "about": "Zygomatic arch"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Basilar part of the occipital bone | Squamous part of the occipital bone | Alveolar process of maxilla",
+     "opts": [
+      "Basilar part of the occipital bone | Squamous part of the occipital bone | Alveolar process of maxilla",
+      "Alveolar process of maxilla | Squamous part of the occipital bone | Basilar part of the occipital bone",
+      "Squamous part of the occipital bone | Basilar part of the occipital bone | Alveolar process of maxilla",
+      "Basilar part of the occipital bone | Zygomatic arch | Alveolar process of maxilla",
+      "Zygomatic arch | Basilar part of the occipital bone | Alveolar process of maxilla"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The basilar part is the thick bar of the occipital bone running forward from the foramen magnum to join the body of the sphenoid. The pharynx is attached to its underside.. Green: The squamous part is the large curved plate of the occipital bone behind the foramen magnum. The external occipital protuberance is on it.. Yellow: The alveolar process carries the sockets of the upper teeth, seen here as the jagged edge at the front of the skull..",
+     "pins": [
+      {
+       "x": 0.52,
+       "y": 0.48,
+       "c": "red"
+      },
+      {
+       "x": 0.8,
+       "y": 0.45,
+       "c": "green"
+      },
+      {
+       "x": 0.15,
+       "y": 0.47,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MP-22",
+   "spec": "bone",
+   "system": "thorax",
+   "set": "mset-1",
+   "order": 56,
+   "title": "Rib",
+   "view": "Seen from above. The back end of the rib is at the top left.",
+   "replaces": [],
+   "lead": "",
+   "name": "First rib: from above",
+   "image": {
+    "src": "img/sc/mast-x02c-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-x02c-1400.webp",
+    "w2x": 1400,
+    "alt": "A short, broad, flat curved rib seen from above, with a knob at one end",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Costa_-_dex_(first_thoracic).jpg",
+     "note": "resized; handwriting on the tag removed; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Head",
+     "opts": [
+      "Head",
+      "Neck",
+      "Tubercle",
+      "Scalene tubercle",
+      "Anterior (costal) end"
+     ],
+     "explain": "The head of the first rib is small and round with a single facet, which joins the body of T1 only.",
+     "pins": [
+      {
+       "x": 0.32,
+       "y": 0.27,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Why does it have only one facet on its head?",
+     "answer": "It joins only the body of T1",
+     "opts": [
+      "It joins only the body of T1",
+      "It does not join a vertebra at all",
+      "It joins the transverse process only",
+      "It joins C7 and T1 equally",
+      "It joins the sternum instead"
+     ],
+     "explain": "Most ribs join two vertebral bodies, so their heads have two facets. Ribs 1, 10, 11 and 12 join only their own vertebra, so they have a single facet.",
+     "pins": [
+      {
+       "x": 0.32,
+       "y": 0.27,
+       "c": "red"
+      }
+     ],
+     "about": "Head"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Scalene tubercle",
+     "opts": [
+      "Scalene tubercle",
+      "Anterior (costal) end",
+      "Head",
+      "Neck",
+      "Tubercle"
+     ],
+     "explain": "The scalene tubercle is a small bump on the inner border of the first rib, where scalenus anterior is inserted.",
+     "pins": [
+      {
+       "x": 0.7,
+       "y": 0.4,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "What lies in front of it and what lies behind it?",
+     "answer": "Subclavian vein in front, subclavian artery behind",
+     "opts": [
+      "Subclavian vein in front, subclavian artery behind",
+      "Subclavian artery in front, subclavian vein behind",
+      "Phrenic nerve in front, vagus behind",
+      "Internal jugular vein in front, carotid behind",
+      "Brachial plexus in front, vein behind"
+     ],
+     "explain": "The subclavian vein runs in a groove in front of scalenus anterior and the scalene tubercle; the subclavian artery and the lower trunk of the brachial plexus run in the groove behind it.",
+     "pins": [
+      {
+       "x": 0.7,
+       "y": 0.4,
+       "c": "red"
+      }
+     ],
+     "about": "Scalene tubercle"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Neck | Tubercle | Anterior (costal) end",
+     "opts": [
+      "Neck | Tubercle | Anterior (costal) end",
+      "Tubercle | Neck | Anterior (costal) end",
+      "Anterior (costal) end | Tubercle | Neck",
+      "Neck | Head | Anterior (costal) end",
+      "Neck | Tubercle | Scalene tubercle"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The neck is the narrow part between the head and the tubercle.. Green: The tubercle is the bump at the junction of the neck and shaft. Its facet joins the transverse process of T1.. Yellow: The broad front end joins the first costal cartilage, which joins the manubrium..",
+     "pins": [
+      {
+       "x": 0.28,
+       "y": 0.36,
+       "c": "red"
+      },
+      {
+       "x": 0.18,
+       "y": 0.43,
+       "c": "green"
+      },
+      {
+       "x": 0.82,
+       "y": 0.49,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MP-23",
+   "spec": "bone",
+   "system": "back",
+   "set": "mset-1",
+   "order": 57,
+   "title": "Vertebra",
+   "view": "Seen from below. The front of the bone is at the bottom.",
+   "replaces": [],
+   "lead": "",
+   "name": "Thoracic vertebra: from below",
+   "image": {
+    "src": "img/sc/mast-x15-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-x15-1400.webp",
+    "w2x": 1400,
+    "alt": "A vertebra seen from below, with a round opening, a long spine and two side processes",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Vertebra_-_thoracicae_(from_below).jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Lamina",
+     "opts": [
+      "Lamina",
+      "Inferior articular process",
+      "Vertebral foramen",
+      "Spinous process",
+      "Pedicle"
+     ],
+     "explain": "The laminae are the flat plates that join behind the vertebral foramen to form the spinous process.",
+     "pins": [
+      {
+       "x": 0.41,
+       "y": 0.39,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Which operation removes these plates to relieve pressure on the spinal cord?",
+     "answer": "Laminectomy",
+     "opts": [
+      "Laminectomy",
+      "Discectomy",
+      "Spinal fusion",
+      "Vertebroplasty",
+      "Foraminotomy"
+     ],
+     "explain": "In a laminectomy the laminae (and often the spine) are removed to open the vertebral canal.",
+     "pins": [
+      {
+       "x": 0.41,
+       "y": 0.39,
+       "c": "red"
+      }
+     ],
+     "about": "Lamina"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Body | Vertebral foramen | Spinous process",
+     "opts": [
+      "Body | Vertebral foramen | Spinous process",
+      "Body | Spinous process | Vertebral foramen",
+      "Vertebral foramen | Body | Spinous process",
+      "Body | Vertebral foramen | Inferior articular process",
+      "Spinous process | Pedicle | Body"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The body is the weight-bearing block at the front. In a thoracic vertebra it is heart-shaped.. Green: The vertebral foramen holds the spinal cord. In thoracic vertebrae it is small and round.. Yellow: The spinous process points backwards and steeply downwards in the thoracic region..",
+     "pins": [
+      {
+       "x": 0.47,
+       "y": 0.7,
+       "c": "red"
+      },
+      {
+       "x": 0.45,
+       "y": 0.52,
+       "c": "green"
+      },
+      {
+       "x": 0.48,
+       "y": 0.22,
+       "c": "yellow"
+      }
+     ]
+    },
+    {
+     "k": "m2",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Inferior articular process | Transverse process | Pedicle",
+     "opts": [
+      "Inferior articular process | Transverse process | Pedicle",
+      "Transverse process | Inferior articular process | Pedicle",
+      "Inferior articular process | Pedicle | Transverse process",
+      "Lamina | Transverse process | Pedicle",
+      "Inferior articular process | Body | Transverse process"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The inferior articular processes carry facets that face forwards and join the superior articular facets of the vertebra below.. Green: The transverse processes project to the sides. In T1-T10 they carry a facet for the tubercle of a rib.. Yellow: The pedicles are the short stout bars that join the arch to the body. The notches above and below them form the intervertebral foramina..",
+     "pins": [
+      {
+       "x": 0.35,
+       "y": 0.51,
+       "c": "red"
+      },
+      {
+       "x": 0.24,
+       "y": 0.59,
+       "c": "green"
+      },
+      {
+       "x": 0.37,
+       "y": 0.61,
+       "c": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MP-24",
+   "spec": "bone",
+   "system": "ll",
+   "set": "mset-1",
+   "order": 58,
+   "title": "Knee bones",
+   "view": "Seen from the front, with the knee straightened. The thigh is on the left.",
+   "replaces": [],
+   "lead": "",
+   "name": "Knee: bones from the front",
+   "image": {
+    "src": "img/sc/mast-x00-900.webp",
+    "w": 900,
+    "h": 675,
+    "src2x": "img/sc/mast-x00-1400.webp",
+    "w2x": 1400,
+    "alt": "The bones of a knee laid out from the front: a long bone on each side with a small flat bone in front of the joint",
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Articulatio_genus_-_frontal.jpg",
+     "note": "resized; pins added in the app"
+    }
+   },
+   "pointers": [],
+   "questions": [
+    {
+     "k": "p1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Patella",
+     "opts": [
+      "Patella",
+      "Condyle of the femur",
+      "Condyle of the tibia",
+      "Femur",
+      "Medial condyle of femur"
+     ],
+     "explain": "The patella (kneecap) is the largest sesamoid bone, lying in the tendon of quadriceps femoris in front of the knee.",
+     "pins": [
+      {
+       "x": 0.47,
+       "y": 0.5,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p1a",
+     "type": "short",
+     "text": "Into which bump is the patellar ligament inserted?",
+     "answer": "Tibial tuberosity",
+     "opts": [
+      "Tibial tuberosity",
+      "Gerdy's tubercle",
+      "Adductor tubercle",
+      "Head of the fibula",
+      "Medial epicondyle"
+     ],
+     "explain": "The patellar ligament runs from the apex of the patella to the tibial tuberosity. Tapping it gives the knee jerk (L3, L4).",
+     "pins": [
+      {
+       "x": 0.47,
+       "y": 0.5,
+       "c": "red"
+      }
+     ],
+     "about": "Patella"
+    },
+    {
+     "k": "p2",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Condyle of the femur",
+     "opts": [
+      "Condyle of the femur",
+      "Patella",
+      "Condyle of the tibia",
+      "Tibia",
+      "Tibial tuberosity"
+     ],
+     "explain": "The rounded femoral condyles sit on the flat tibial condyles at the knee joint.",
+     "pins": [
+      {
+       "x": 0.43,
+       "y": 0.63,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "p2a",
+     "type": "short",
+     "text": "What type of joint is the knee?",
+     "answer": "Synovial modified hinge joint",
+     "opts": [
+      "Synovial modified hinge joint",
+      "Synovial ball-and-socket joint",
+      "Fibrous joint (syndesmosis)",
+      "Secondary cartilaginous joint",
+      "Synovial pivot joint"
+     ],
+     "explain": "The knee is a synovial joint that mainly bends and straightens like a hinge, with a little rotation, so it is called a modified hinge joint.",
+     "pins": [
+      {
+       "x": 0.43,
+       "y": 0.63,
+       "c": "red"
+      }
+     ],
+     "about": "Condyle of the femur"
+    },
+    {
+     "k": "m1",
+     "type": "short",
+     "text": "Identify the structures at the red, green and yellow pins",
+     "answer": "Femur | Tibia | Condyle of the tibia",
+     "opts": [
+      "Femur | Tibia | Condyle of the tibia",
+      "Femur | Condyle of the tibia | Tibia",
+      "Tibia | Femur | Condyle of the tibia",
+      "Femur | Patella | Condyle of the tibia",
+      "Condyle of the femur | Femur | Condyle of the tibia"
+     ],
+     "multi": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "explain": "Red: The femur is the bone of the thigh, the longest and strongest bone in the body.. Green: The tibia is the large weight-bearing bone of the leg; it joins the femur at the knee.. Yellow: The upper end of the tibia has two condyles whose flat tops (the tibial plateau) carry the menisci..",
+     "pins": [
+      {
+       "x": 0.15,
+       "y": 0.52,
+       "c": "red"
+      },
+      {
+       "x": 0.8,
+       "y": 0.46,
+       "c": "green"
+      },
+      {
+       "x": 0.57,
+       "y": 0.62,
+       "c": "yellow"
+      }
+     ]
     }
    ]
   }
