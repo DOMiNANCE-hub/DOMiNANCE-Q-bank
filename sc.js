@@ -515,9 +515,10 @@
       return D.wrap(head + '<p class="lead">See the bone, model or specimen, then pick the right answer. A quick way to cover a lot.</p>' + resume +
         specTabs + '<div class="h2row"><h2>Choose topics</h2><button class="linkbtn" data-a="scmqall">' + (allOn ? 'Clear' : 'Select all') + '</button></div>' +
         (ready ? (folders ? '<div class="folders">' + folders + '</div>' : '<p class="empty">No ' + (P.spec === 'cadaver' ? 'cadaveric' : P.spec) + ' questions yet. More are being added.</p>') : '<p class="hint">Loading topics…</p>') +
-        '<div class="setup"><div class="field"><span class="lbl">Stations from</span>' + seg('mqsrc', [['all', 'All'], ['mastery', 'Label every part'], ['grossorig', 'DOMiNANCE Originals'], ['gross', 'Past stations']], P.src) + '</div>' +
-        '<div class="field"><span class="lbl">Order</span>' + seg('mqorder', [['mix', 'Shuffled'], ['set', 'In order']], P.order) + '</div></div>' +
         '<button class="btn primary big" data-a="scmqstart"' + (qn ? '' : ' disabled') + '>' + I.play + (qn ? 'Start ' + qn + ' questions · ' + pool.length + ' images' : P.sys.length ? 'No questions here yet' : 'Choose at least one topic') + '</button>' +
+        '<div class="scopts' + (SC.moreOpen ? ' open' : '') + '"><button class="scmorebtn" data-a="scmore" aria-expanded="' + !!SC.moreOpen + '"><span><b>More options</b><small>' + esc(({ all: 'All photo sets', mastery: 'Label every part only', grossorig: 'DOMiNANCE Originals only', gross: 'Past stations only' })[P.src] + ' · ' + (P.order === 'set' ? 'In order' : 'Shuffled')) + '</small></span><span class="chev" aria-hidden="true">' + (SC.moreOpen ? '▴' : '▾') + '</span></button>' +
+        (SC.moreOpen ? '<div class="setup"><div class="field"><span class="lbl">Questions from</span>' + seg('mqsrc', [['all', 'All'], ['mastery', 'Label every part'], ['grossorig', 'DOMiNANCE Originals'], ['gross', 'Past stations']], P.src) + '<p class="hint">Label every part: one photo, every structure pinned in turn.</p></div>' +
+        '<div class="field"><span class="lbl">Order</span>' + seg('mqorder', [['mix', 'Shuffled'], ['set', 'In order']], P.order) + '</div></div>' : '') + '</div>' +
         ''); }
     if (tab === 'gross') return D.wrap(head + '<p class="lead">Spot stations on bones, models and cadaveric specimens, as in the gross anatomy practical.</p>' + resume +
       '<div class="list">' + deckRow + row(base(r) + '/gross', I.archive, 'Past stations', COLL_SUB.gross) +
@@ -571,17 +572,21 @@
     const ex = s.mode === 'exam' && !isDeck;
     const timerOpts = [['off', 'Off'], ['1', '1 min'], ['2', '2 min'], ['3', '3 min'], ['5', '5 min'], ['custom', 'Custom']].filter(o => !(ex && o[0] === 'off'));
     const counts = [['all', 'All ' + n]].concat([5, 10, 20].filter(c => c < n).map(c => [String(c), String(c)]));
+    const tLabel = s.timer === 'off' && !ex ? 'No timer' : s.timer === 'custom' ? s.timerMin + ' min per station' : ((ex && s.timer === 'off' ? '3' : s.timer) + ' min per station');
+    const sumBits = [r.mcq ? 'Multiple choice' : (s.answer === 'type' ? 'Type answers' : 'Flashcard')].concat(ex || r.mcq ? [] : [s.show === 'all' ? 'All answers at once' : 'One answer at a time']).concat([tLabel]).concat(counts.length > 1 ? [s.count === 'all' ? 'All ' + n + ' stations' : s.count + ' stations'] : []);
+    const more = (r.mcq ? '' : '<div class="field"><span class="lbl">Answering</span>' + seg('answer', [['reveal', 'Flashcard'], ['type', 'Type one-word answers']], s.answer === 'mcq' ? 'reveal' : s.answer) + '</div>') +
+      (ex || r.mcq ? '' : '<div class="field"><span class="lbl">Show answers</span>' + seg('show', [['each', 'One question at a time'], ['all', 'All at once']], s.show) + '</div>') +
+      '<div class="field"><span class="lbl">Time per station</span>' + seg('timer', timerOpts, ex && s.timer === 'off' ? '3' : s.timer) +
+      (s.timer === 'custom' ? '<div class="scrow"><input type="number" class="sccustom" min="0.5" max="30" step="0.5" value="' + esc(s.timerMin) + '" aria-label="Minutes per station"><span>minutes</span></div>' : '') + '</div>' +
+      (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, s.count) + '</div>' : '');
     return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }].concat(isDeck ? [] : [{ label: COLL[coll], href: base(r) + '/' + coll }]).concat([{ label: title || id, href: location.hash }])) +
       '<h1>' + esc(title || id) + '</h1><p class="lead">' + n + ' station' + (n === 1 ? '' : 's') + (scope === 'set' && coll !== 'theory' ? ' · in exam order' : ' · shuffled') + (r.mcq ? ' · multiple choice' : '') + '</p><div class="setup">' +
       (isDeck ? '<div class="field"><span class="lbl">Stations</span>' + seg('deckwhich', [['due', 'Due now (' + deckKeys('due').length + ')'], ['all', 'All saved (' + deckKeys('all').length + ')']], id) + '</div>' : '') +
       (both ? '<div class="field"><span class="lbl">Stations</span>' + seg('kind', [['img', 'With specimen photo (' + nImg + ')'], ['text', 'Without photo (' + nTxt + ')'], ['all', 'Both (' + pool.length + ')']], s.kind) + '<p class="hint">Stations whose photo we do not have are kept apart, so you practise like the real exam.</p></div>' : '') +
       (isDeck ? '' : '<div class="field"><span class="lbl">Mode</span>' + seg('mode', [['practice', 'Practice'], ['exam', 'Exam']], s.mode) + '<p class="hint">' + (ex ? 'Timed, moves on by itself, no going back. See answers and rate yourself at the end.' : 'See the answer after each station and rate yourself.') + '</p></div>') +
-      (r.mcq ? '' : '<div class="field"><span class="lbl">Answering</span>' + seg('answer', [['reveal', 'Flashcard'], ['type', 'Type one-word answers']], s.answer === 'mcq' ? 'reveal' : s.answer) + '</div>') +
-      (ex || r.mcq ? '' : '<div class="field"><span class="lbl">Show answers</span>' + seg('show', [['each', 'One question at a time'], ['all', 'All at once']], s.show) + '</div>') +
-      '<div class="field"><span class="lbl">Time per station</span>' + seg('timer', timerOpts, ex && s.timer === 'off' ? '3' : s.timer) +
-      (s.timer === 'custom' ? '<div class="scrow"><input type="number" class="sccustom" min="0.5" max="30" step="0.5" value="' + esc(s.timerMin) + '" aria-label="Minutes per station"><span>minutes</span></div>' : '') + '</div>' +
-      (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, s.count) + '</div>' : '') +
       '</div><button class="btn primary big" data-a="scstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start</button>' +
+      '<div class="scopts' + (SC.moreOpen ? ' open' : '') + '"><button class="scmorebtn" data-a="scmore" aria-expanded="' + !!SC.moreOpen + '"><span><b>More options</b><small>' + esc(sumBits.join(' · ')) + '</small></span><span class="chev" aria-hidden="true">' + (SC.moreOpen ? '▴' : '▾') + '</span></button>' +
+      (SC.moreOpen ? '<div class="setup">' + more + '</div>' : '') + '</div>' +
       (isDeck && deckKeys('all').length ? '<p class="center"><button class="linkbtn" data-a="scclearDeck">Empty the review list</button></p>' : ''));
   }
 
@@ -691,6 +696,7 @@
     click(act, el) {
       const R = SC.run;
       switch (act) {
+        case 'scmore': SC.moreOpen = !SC.moreOpen; D.render(); break;
         case 'scset': { if (/^mq/.test(el.dataset.f)) { const P = mqPicker(); P[el.dataset.f.slice(2)] = el.dataset.v; store.set(MQSEL, P); D.render(); break; }
           if (el.dataset.f === 'deckwhich') { D.go(base(D.route()) + '/deck/all/' + el.dataset.v); break; } const s = getSetup(); s[el.dataset.f] = el.dataset.v; if (el.dataset.f === 'mode') s.timer = s.mode === 'exam' ? (s.timer === 'off' ? '3' : s.timer) : 'off'; store.set(SETUP, s); D.render(); break; }
         case 'scstart': {
