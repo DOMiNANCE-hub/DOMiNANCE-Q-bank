@@ -279,9 +279,14 @@
   function pool(data, coll, topicIds) { const set = new Set(topicIds); return data[coll].filter(q => set.has(q.topic)); }
 
   /* ---------- shared chrome ---------- */
+  // This is a convenience flag, not authorization. The reports API validates ADMIN_KEY.
+  function adminUnlocked() { try { return localStorage.getItem('dq.adminVerified') === '1' && !!localStorage.getItem('dq.adminKey'); } catch { return false; } }
+  function syncAdminShortcut() { const el = document.getElementById('adminShortcut'); if (el) { el.hidden = !adminUnlocked(); el.style.display = el.hidden ? 'none' : ''; } }
+  function openAdminReports() { location.assign('./reports.html'); }
+  function adminMenuAvailable() { return !!S.route && !['quiz','sc'].includes(S.route.view) && !S.sheet; }
   function topbar() {
     const dark = store.get('dq.theme', 'light') === 'dark';
-    return '<header class="topbar"><a class="brand" href="#/home" aria-label="DOMiNANCE Q Bank home"><span class="word">DOM<i>i</i>NANCE</span><span class="qb">Q BANK</span></a>' +
+    return '<header class="topbar"><a class="brand" href="#/home" style="-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" aria-label="DOMiNANCE Q Bank home"><span class="word">DOM<i>i</i>NANCE</span><span class="qb">Q BANK</span></a>' +
       '<button class="iconbtn" data-a="theme" aria-label="Switch to ' + (dark ? 'light' : 'dark') + ' theme">' + (dark ? I.sun : I.moon) + '</button></header>';
   }
   function crumbs(items) {
@@ -344,7 +349,7 @@
     }).join('');
     return wrap(topbar() + '<section class="hero"><h1>Study, Practise, <span>Excel.</span></h1><p class="lead">Past questions and DOMiNANCE Originals, sorted by topic, with every answer explained.</p></section>' +
       resumeCards() + '<h2>Choose your year</h2><div class="years">' + years + '</div>' +
-      (window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">📲</span><span><b>Install the DQB app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : '') + '<p class="foot"><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>', true);
+      (window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">📲</span><span><b>Install the DQB app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : '') + '<p class="foot" id="adminShortcut"' + (adminUnlocked() ? '' : ' hidden style="display:none"') + '><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>', true);
   }
 
   /* ---------- emoji icons for courses, systems and topics ---------- */
@@ -961,6 +966,29 @@
     }
     const sheet = document.querySelector('.sheet'); if (sheet) { const f = sheet.querySelector('input,button.primary,button'); if (f) f.focus(); }
   }
+
+  /* ---------- discreet administrator access ---------- */
+  let adminHold = null, adminPointer = null, adminX = 0, adminY = 0;
+  function cancelAdminHold() { if (adminHold !== null) clearTimeout(adminHold); adminHold = null; adminPointer = null; }
+  document.addEventListener('pointerdown', e => {
+    cancelAdminHold();
+    if (!adminMenuAvailable() || !e.isPrimary || e.button !== 0 || !e.target.closest('.brand')) return;
+    adminPointer = e.pointerId; adminX = e.clientX; adminY = e.clientY;
+    adminHold = setTimeout(() => { cancelAdminHold(); if (adminMenuAvailable()) openAdminReports(); }, 3000);
+  }, { passive: true });
+  document.addEventListener('pointermove', e => { if (adminPointer === e.pointerId && Math.hypot(e.clientX-adminX,e.clientY-adminY) > 12) cancelAdminHold(); }, { passive: true });
+  ['pointerup','pointercancel','scroll','dragstart'].forEach(ev => document.addEventListener(ev, cancelAdminHold, true));
+  document.addEventListener('contextmenu', e => { if (e.target.closest('.brand') && adminMenuAvailable()) e.preventDefault(); });
+  window.addEventListener('blur', cancelAdminHold);
+  window.addEventListener('pageshow', syncAdminShortcut);
+  window.addEventListener('storage', e => { if (!e.key || ['dq.adminKey','dq.adminVerified'].includes(e.key)) syncAdminShortcut(); });
+  document.addEventListener('keydown', e => {
+    if (!adminMenuAvailable() || e.repeat || e.isComposing || e.target?.closest?.('input,textarea,select,[contenteditable]')) return;
+    // Some desktop browsers reserve Ctrl+Shift+D for bookmarks. Alt+Shift+D is the alternative.
+    if (e.shiftKey && !e.metaKey && ((e.ctrlKey && !e.altKey) || (e.altKey && !e.ctrlKey)) && e.code === 'KeyD') {
+      e.preventDefault(); e.stopImmediatePropagation(); openAdminReports();
+    }
+  }, true);
 
   /* ---------- events ---------- */
   let lpT = 0, lpFired = false;
