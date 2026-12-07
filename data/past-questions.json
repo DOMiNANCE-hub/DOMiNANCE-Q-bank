@@ -582,7 +582,7 @@
             },
             {
               "label": "B",
-              "text": "is the volume of blood the heart pumps to either the pulmonary circulation or the peripheral circulation"
+              "text": "is the volume of blood pumped by either ventricle into its circulation per minute"
             },
             {
               "label": "C",
@@ -603,12 +603,40 @@
             "A": "Work or energy transfer per minute describes power. Output here measures volume per time rather than energy per time.",
             "C": "Opening the aorta would change pressures and circulatory conditions, so the resulting bleeding rate cannot define normal cardiac output.",
             "D": "Cardiac output applies at rest and during exercise. The total volume also needs a specified time interval.",
-            "E": "The volume delivered by one ventricle to its circulation per minute gives the definition represented among the choices."
+            "E": "Option B explicitly describes volume per minute, the definition of cardiac output."
           },
           "topicId": "cardiac-output",
           "subtopic": "Cardiac output calculation and determinants",
           "difficulty": "easy",
-          "lockOrder": true
+          "lockOrder": true,
+          "editorCorrection": {
+            "originalStem": "Which statement is the best description for cardiac output? The cardiac output",
+            "originalOptions": [
+              {
+                "label": "A",
+                "text": "is the work done by the heart in pumping out blood in a minute"
+              },
+              {
+                "label": "B",
+                "text": "is the volume of blood the heart pumps to either the pulmonary circulation or the peripheral circulation"
+              },
+              {
+                "label": "C",
+                "text": "of an animal will equal all the blood that will come out of its cut aorta in a minute"
+              },
+              {
+                "label": "D",
+                "text": "equals the total blood volume pumped out by a ventricle in an individual exercising"
+              },
+              {
+                "label": "E",
+                "text": "is none of the above"
+              }
+            ],
+            "originalAnswer": "B",
+            "reason": "Added the missing time interval to the intended answer to distinguish cardiac output from stroke volume.",
+            "date": "2026-12-07"
+          }
         },
         {
           "id": "set-01-B-005",
