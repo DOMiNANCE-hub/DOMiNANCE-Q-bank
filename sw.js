@@ -1,7 +1,7 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant start, even on slow data), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v151';
+const CACHE = 'dq-v152';
 const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
@@ -75,7 +75,7 @@ function netFirst(req, c) {
 }
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.endsWith('reports.html')) return;
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.endsWith('reports.html') || (url.pathname.startsWith('/data/') && url.searchParams.has('reportReview'))) return;
   // Photos go straight to the network (browser HTTP cache handles repeats); intercepting them broke loading on protected previews.
   if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) return;
     // Everything (page, app code, catalog, questions) opens from the saved copy at once and is refreshed in the
