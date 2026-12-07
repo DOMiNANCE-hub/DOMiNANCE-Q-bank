@@ -7809,7 +7809,7 @@
       "Longitudinal oesophageal muscle",
       "Posterior cricoarytenoid"
      ],
-     "explain": "Trachealis, a band of smooth muscle, joins the ends of the rings at the back. It lets the oesophagus in front of it bulge forward when food passes.",
+     "explain": "Trachealis, a band of smooth muscle, joins the ends of the rings at the back. Its membranous posterior wall allows the oesophagus, which lies behind the trachea, to expand during swallowing.",
      "pins": [
       {
        "x": 0.4868,
@@ -7831,7 +7831,7 @@
       "Inferior horn of thyroid cartilage",
       "Greater horn of hyoid"
      ],
-     "explain": "The superior horn rises from the back edge of the thyroid lamina towards the hyoid.",
+     "explain": "The pin lies on the superior horn, continuous with the thyroid cartilage below. Triticeal cartilage is a small separate nodule within the lateral thyrohyoid ligament above the superior horn, between it and the greater horn of the hyoid.",
      "pins": [
       {
        "x": 0.1579,
@@ -9392,7 +9392,7 @@
       "Upper lobe",
       "Upper lobe of the right lung"
      ],
-     "explain": "Only the right lung has a middle lobe. It lies between the horizontal and oblique fissures.",
+     "explain": "The model represents the right lung (GPI Anatomicals model 3100). Its middle lobe lies between the horizontal and oblique fissures; the left lung has no middle lobe.",
      "pins": [
       {
        "x": 0.192,
@@ -9470,15 +9470,15 @@
      "k": "p3",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Right main bronchus",
+     "answer": "Left main bronchus",
      "opts": [
-      "Right main bronchus",
+      "Left main bronchus",
       "Trachea",
       "Pulmonary vein",
       "Pulmonary artery",
-      "Left main bronchus"
+      "Right main bronchus"
      ],
-     "explain": "The right main bronchus is wider, shorter and more vertical than the left.",
+     "explain": "The open bronchial branch projects towards the absent left lung. It is the left main bronchus, not the bronchus supplying the right lung displayed here.",
      "pins": [
       {
        "x": 0.828,
@@ -9490,7 +9490,7 @@
     {
      "k": "p3a",
      "type": "short",
-     "text": "So an inhaled foreign body most often lodges in…",
+     "text": "Which main bronchus more commonly receives aspirated foreign bodies in adults?",
      "answer": "The right main bronchus",
      "opts": [
       "The right main bronchus",
@@ -9499,7 +9499,7 @@
       "The oesophagus",
       "The larynx"
      ],
-     "explain": "Because the right main bronchus is wider and more in line with the trachea, inhaled objects usually fall into it and into the right lower lobe.",
+     "explain": "The right main bronchus is usually wider, shorter and more vertical than the left. The left main bronchus is the branch pinned here.",
      "pins": [
       {
        "x": 0.828,
@@ -9507,7 +9507,7 @@
        "c": "red"
       }
      ],
-     "about": "Right main bronchus"
+     "about": "Left main bronchus"
     },
     {
      "k": "p4",
@@ -9882,7 +9882,7 @@
    "set": "mset-1",
    "order": 34,
    "title": "Heart model, opened",
-   "view": "Ventricles opened. The right side of the heart is on your right.",
+   "view": "Anterior view with ventricles opened. The right side of the heart is on your left.",
    "replaces": [],
    "lead": "",
    "name": "Heart opened: inside the ventricles (model)",
@@ -9906,15 +9906,15 @@
      "k": "p1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Tricuspid valve",
+     "answer": "Mitral valve",
      "opts": [
-      "Tricuspid valve",
+      "Mitral valve",
       "Chordae tendineae",
       "Right atrium",
       "Pulmonary valve",
-      "Mitral valve"
+      "Tricuspid valve"
      ],
-     "explain": "The tricuspid valve lies between the right atrium and right ventricle. It has three cusps.",
+     "explain": "The mitral (bicuspid) valve lies between the left atrium and left ventricle. The left ventricle has the thicker muscular wall and is on the viewer's right in this anterior view.",
      "pins": [
       {
        "x": 0.745,
@@ -9927,15 +9927,15 @@
      "k": "p1a",
      "type": "short",
      "text": "Where do you best listen to it?",
-     "answer": "Lower left sternal border, 4th–5th space",
+     "answer": "5th left space, mid-clavicular line",
      "opts": [
-      "Lower left sternal border, 4th–5th space",
+      "5th left space, mid-clavicular line",
       "2nd right intercostal space, by the sternum",
       "2nd left intercostal space, by the sternum",
-      "5th left space, mid-clavicular line",
+      "Lower left sternal border, 4th–5th space",
       "Over the right clavicle, near the sternum"
      ],
-     "explain": "The tricuspid area is at the lower left edge of the sternum (4th–5th space). Aortic: 2nd right space. Pulmonary: 2nd left space. Mitral: the apex.",
+     "explain": "The mitral area is at the apex, in the left fifth intercostal space at the midclavicular line. The tricuspid area is at the lower left sternal border.",
      "pins": [
       {
        "x": 0.745,
@@ -9943,21 +9943,21 @@
        "c": "red"
       }
      ],
-     "about": "Tricuspid valve"
+     "about": "Mitral valve"
     },
     {
      "k": "p1b",
      "type": "short",
-     "text": "In the right atrium, the AV node lies in a triangle bounded by the septal cusp of this valve, the opening of the coronary sinus and the tendon of Todaro. Name it",
-     "answer": "Koch's triangle",
+     "text": "Which papillary muscle supporting this valve is more vulnerable to ischaemic rupture?",
+     "answer": "Posteromedial papillary muscle",
      "opts": [
-      "Koch's triangle",
-      "Triangle of Hesselbach",
-      "Calot's triangle",
-      "Sinus venarum",
-      "Fossa ovalis"
+      "Posteromedial papillary muscle",
+      "Anterolateral papillary muscle",
+      "Anterior right ventricular papillary muscle",
+      "Septal right ventricular papillary muscle",
+      "No difference in vulnerability"
      ],
-     "explain": "Koch's triangle lies on the septal wall of the right atrium. The AV node sits at its apex, so surgeons working on the tricuspid valve avoid it to prevent heart block.",
+     "explain": "The posteromedial papillary muscle usually has a single arterial supply, commonly via the posterior descending artery; the anterolateral muscle usually has dual supply.",
      "pins": [
       {
        "x": 0.745,
@@ -9965,7 +9965,7 @@
        "c": "red"
       }
      ],
-     "about": "Tricuspid valve"
+     "about": "Mitral valve"
     },
     {
      "k": "p2",
@@ -10057,20 +10057,20 @@
      "k": "m1",
      "type": "short",
      "text": "Identify the structures at the red, green and yellow pins",
-     "answer": "Chordae tendineae | Pulmonary valve | Trabeculae carneae",
+     "answer": "Chordae tendineae | Aortic valve | Trabeculae carneae",
      "opts": [
-      "Chordae tendineae | Pulmonary valve | Trabeculae carneae",
-      "Pulmonary valve | Chordae tendineae | Trabeculae carneae",
-      "Trabeculae carneae | Pulmonary valve | Chordae tendineae",
-      "Pulmonary valve | Chordae tendineae | Right atrium",
-      "Chordae tendineae | Pulmonary valve | Interventricular septum"
+      "Chordae tendineae | Aortic valve | Trabeculae carneae",
+      "Aortic valve | Chordae tendineae | Trabeculae carneae",
+      "Trabeculae carneae | Aortic valve | Chordae tendineae",
+      "Aortic valve | Chordae tendineae | Right atrium",
+      "Chordae tendineae | Aortic valve | Interventricular septum"
      ],
      "multi": [
       "red",
       "green",
       "yellow"
      ],
-     "explain": "Red: Chordae tendineae are thin cords that tie the valve cusps to the papillary muscles. They stop the cusps flipping back into the atrium.. Green: The pulmonary (semilunar) valve guards the exit from the right ventricle. It has no chordae.. Yellow: Trabeculae carneae are the irregular muscle ridges lining the inside of the ventricles..",
+     "explain": "Red: Chordae tendineae connect the valve cusps to papillary muscles and prevent prolapse during systole. Green: The aortic semilunar valve guards the exit from the left ventricle into the aorta. It has no chordae tendineae. Yellow: Trabeculae carneae are irregular muscle ridges lining the ventricles.",
      "pins": [
       {
        "x": 0.804,
@@ -10093,20 +10093,20 @@
      "k": "m2",
      "type": "short",
      "text": "Identify the structures at the red, green and yellow pins",
-     "answer": "Mitral valve | Right atrium | Left atrium",
+     "answer": "Tricuspid valve | Left atrium | Right atrium",
      "opts": [
-      "Mitral valve | Right atrium | Left atrium",
-      "Right atrium | Mitral valve | Left atrium",
-      "Mitral valve | Left atrium | Right atrium",
-      "Trabeculae carneae | Right atrium | Mitral valve",
-      "Left atrium | Trabeculae carneae | Mitral valve"
+      "Tricuspid valve | Left atrium | Right atrium",
+      "Left atrium | Tricuspid valve | Right atrium",
+      "Tricuspid valve | Right atrium | Left atrium",
+      "Trabeculae carneae | Left atrium | Tricuspid valve",
+      "Right atrium | Trabeculae carneae | Tricuspid valve"
      ],
      "multi": [
       "red",
       "green",
       "yellow"
      ],
-     "explain": "Red: The mitral (bicuspid) valve lies between the left atrium and left ventricle. It has two cusps.. Green: The right atrium receives blood from the venae cavae and the coronary sinus.. Yellow: The left atrium receives oxygen-rich blood from the pulmonary veins..",
+     "explain": "Red: The tricuspid valve lies between the right atrium and right ventricle; on this anterior view it is on the viewer's left. Green: The left atrium receives oxygenated blood from the pulmonary veins. Yellow: The right atrium receives blood from the venae cavae and coronary sinus.",
      "pins": [
       {
        "x": 0.294,
