@@ -240,7 +240,6 @@ EDITED = {"w09": "specimen label removed", "w18": "specimen label removed", "w25
 # so the bone surface stays visible and students can switch to the plain photo.
 # Shapes come from the painting specs used before (normalised coordinates).
 MARKS = {}
-NUMBERED_POINTERS = {"M09": [{"l":"30","x":0.18571428571428572,"y":0.31511254019292606,"lx":0.025714285714285714,"ly":0.2572347266881029},{"l":"20","x":0.5285714285714286,"y":0.7095391211146839,"lx":0.38285714285714284,"ly":0.6784565916398714},{"l":"21","x":0.8864285714285715,"y":0.677384780278671,"lx":0.7242857142857143,"ly":0.6613076098606645},{"l":"80","x":0.19071428571428573,"y":0.5112540192926045,"lx":0.022857142857142857,"ly":0.5401929260450161},{"l":"19","x":0.18928571428571428,"y":0.6345123258306538,"lx":0.022857142857142857,"ly":0.7341907824222936},{"l":"9","x":0.8792857142857143,"y":0.28938906752411575,"lx":0.7264285714285714,"ly":0.1639871382636656}]}
 # a red needle pin on stations that ask about one small spot (fractions of the photo)
 PINS = {"O04": [{"x": 0.56, "y": 0.55, "c": "red"}], "O05": [{"x": 0.61, "y": 0.675, "c": "red"}], "O13": [{"x": 0.45, "y": 0.45, "c": "red"}], "O18": [{"x": 0.48, "y": 0.7, "c": "red"}], "O21": [{"x": 0.31, "y": 0.76, "c": "red"}]}
 
@@ -287,7 +286,7 @@ def main():
             by, extra = (rest[0], rest[1]) if len(rest) >= 2 else ("MAKY.OREL", "")
             note = 'resized' + ('; ' + EDITED[key] if key in EDITED else '') + ('; areas marked in the app' if key in MARKS else '') + ('; ' + extra if extra else '')
             im['credit'] = {"by": by, "lic": lic, "url": C + f.replace(' ', '_'), "note": note}
-            st.append({"id": "GO-" + sid, "spec": "model" if sid.startswith("M") else "bone", "system": sysid, "set": setid, "order": len(st), "title": "Station %d" % (i + 1), "lead": "The original numeric labels are reinforced with high-contrast numbered markers. Zoom the image if needed." if sid == "M09" else "", "image": im, "pointers": NUMBERED_POINTERS.get(sid, []), **({"pins": PINS[sid]} if sid in PINS else {}), "marks": MARKS.get(key, []), "questions": qs, "name": name})
+            st.append({"id": "GO-" + sid, "spec": "model" if sid.startswith("M") else "bone", "system": sysid, "set": setid, "order": len(st), "title": "Station %d" % (i + 1), "lead": "", "image": im, "pointers": [], **({"pins": PINS[sid]} if sid in PINS else {}), "marks": MARKS.get(key, []), "questions": qs, "name": name})
     d = {"note": "DOMiNANCE Originals for the gross steeplechase, on openly licensed real-bone photos by MAKY.OREL (Wikimedia Commons). Some stations have areas outlined by the app (station marks). Built by editor/sc-gross-orig.py.",
          "systems": json.load(open(os.path.join(R, 'data/steeplechase/gross.json')))['systems'],
          "sets": [{"id": "oset-1", "title": "Originals Set 1: bones"}, {"id": "oset-2", "title": "Originals Set 2: marked areas"}, {"id": "oset-3", "title": "Originals Set 3: models"}], "stations": st}
