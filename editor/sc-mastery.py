@@ -943,7 +943,7 @@ ITEMS += [
         [fu('Which muscle lies in this wall?', ['Trachealis', 'Inferior constrictor', 'Cricopharyngeus', 'Longitudinal oesophageal muscle', 'Posterior cricoarytenoid'],
             "Trachealis, a band of smooth muscle, joins the ends of the rings at the back. Its membranous posterior wall allows the oesophagus, which lies behind the trachea, to expand during swallowing.")]),
    part('Superior horn of thyroid cartilage', 100, 160, ['Greater horn of hyoid', 'Inferior horn of thyroid cartilage', 'Arytenoid cartilage', 'Epiglottis'],
-        "The pin lies on the superior horn, continuous with the thyroid cartilage below. Triticeal cartilage is a small separate nodule within the lateral thyrohyoid ligament above the superior horn, between it and the greater horn of the hyoid.",
+        'The superior horn rises from the back edge of the thyroid lamina towards the hyoid.',
         [fu('Which ligament joins it to the greater horn of the hyoid?', ['Lateral thyrohyoid ligament', 'Hyoepiglottic ligament', 'Cricothyroid ligament', 'Stylohyoid ligament', 'Median thyrohyoid ligament'],
             'The lateral thyrohyoid ligament is the thickened back edge of the thyrohyoid membrane. It often holds a tiny triticeous cartilage.')]),
    part('Epiglottis', 210, 120, ['Arytenoid cartilage', 'Hyoid bone', 'Thyroid cartilage', 'Cuneiform cartilage'],
