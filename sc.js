@@ -79,15 +79,16 @@
     }
     return e + (a.length - i) + (b.length - j) <= 1;
   }
-  // 'exact' | 'close' (one slip in a long word, still counts) | false
+  // 'close' means a possible spelling difference, not automatic credit.
   function check(q, input) {
-    const v = norm(input); if (!v) return false;
-    // also take the main phrase before a comma or semicolon ("Right 2nd intercostal space, at the edge of the sternum")
-    const all = [q.answer].concat(q.accept || []), heads = all.map(a => String(a || '').split(/[,;]/)[0]).filter(h => h.trim().split(/\s+/).length >= 2);
-    const ok = all.concat(heads).map(norm).filter(Boolean);
+    const full = s => norm(String(s || '').replace(/[()]/g, ' '));
+    const v = full(input); if (!v) return false;
+    const all = [q.answer].concat(q.accept || []);
+    const ok = all.flatMap(a => [full(a), norm(a)]).filter(Boolean);
     if (ok.includes(v)) return 'exact';
-    return ok.some(a => a.length >= 8 && lev1(a, v)) ? 'close' : false;
+    return ok.some(a => a.length >= 8 && !/\d/.test(a + v) && lev1(a, v)) ? 'close' : false;
   }
+  const credited = res => res === 'exact' || res === 'self';
   const typable = q => q.type === 'short';
   /* ---------- multiple-choice mode: options built from the answers of other stations of the same kind ---------- */
   // hand-written options (data/steeplechase/mcqopts.json), keyed by the answer text; the first one is right
@@ -176,7 +177,7 @@
   const secs = R => Math.round(60 * (R.settings.timer === 'custom' ? +R.settings.timerMin || 2 : R.settings.timer === 'off' ? 2 : +R.settings.timer));
   function suggest(s, R) { // pre-selected rating in Type mode, from the auto-checked answers
     const qs = s.questions.filter(typable); if (!qs.length || (R.settings.answer !== 'type' && !mcqMode(R))) return null;
-    const right = qs.filter(q => (R.typed[keyOf(s) + ':' + q.k] || {}).res).length;
+    const right = qs.filter(q => credited((R.typed[keyOf(s) + ':' + q.k] || {}).res)).length;
     return right === qs.length ? 'got' : right ? 'partly' : 'dk';
   }
   function rate(key, val) {
@@ -210,7 +211,7 @@
     if (R.idx + step >= R.keys.length) return finish();
     R.idx = Math.max(0, R.idx + step); R.left = null; save(); D.render(); window.scrollTo(0, 0);
   }
-  function markTyped(k, s) { s.questions.filter(typable).forEach(q => { const t = SC.run.typed[k + ':' + q.k]; if (t && t.text && t.res !== 'self' && !t.mcq) t.res = check(q, t.text); }); }
+  function markTyped(k, s) { s.questions.filter(typable).forEach(q => { const t = SC.run.typed[k + ':' + q.k]; if (t && t.res !== 'self' && !t.mcq) t.res = check(q, t.text); }); }
   function reveal() {
     const R = SC.run, s = cur(); commitTyped(); stopTimer();
     markTyped(keyOf(s), s); R.shown[R.idx] = true; save(); keepScroll(D.render);
@@ -219,7 +220,7 @@
   function revealOne(k) { // one part (a, b, c...) at a time; once every part is open, the station counts as answered
     const R = SC.run, s = cur(); commitTyped(); R.qshown = R.qshown || {};
     const t = R.typed[keyOf(s) + ':' + k], q = s.questions.find(x => x.k === k);
-    if (t && t.text && t.res !== 'self' && !t.mcq && q && typable(q)) t.res = check(q, t.text);
+    if (t && t.res !== 'self' && !t.mcq && q && typable(q)) t.res = check(q, t.text);
     R.qshown[R.idx + ':' + k] = true;
     if (s.questions.every(x => R.qshown[R.idx + ':' + x.k])) return reveal();
     save(); keepScroll(D.render);
@@ -233,27 +234,31 @@
     }
     SC.last = R; SC.run = null; store.del(SAVE);
     const c = { dk: 0, partly: 0, got: 0 }; Object.values(R.rating).forEach(v => c[rateOf(v)]++);
-    const n = Object.keys(R.rating).length, pct = n ? Math.round(c.got / n * 100) : 0, ck = R.route.year + '/' + R.route.course;
+    const n = new Set(R.keys).size, pct = n ? Math.round(c.got / n * 100) : 0, ck = R.route.year + '/' + R.route.course;
     const hist = store.get('dq.sc.hist.' + ck, []); hist.unshift({ pct, label: R.label, coll: R.coll, n, at: Date.now() }); store.set('dq.sc.hist.' + ck, hist.slice(0, 20));
     R.counts = c; R.pct = pct; D.go('#/sc/results');
   }
   function recount(L) { const c = { dk: 0, partly: 0, got: 0 }; Object.values(L.rating).forEach(v => c[rateOf(v)]++); L.counts = c; }
   function commitTyped() {
     const R = SC.run; if (!R) return;
-    document.querySelectorAll('.scin').forEach(inp => { const k = inp.dataset.key; R.typed[k] = Object.assign(R.typed[k] || {}, { text: inp.value }); });
+    document.querySelectorAll('.scin').forEach(inp => { const k = inp.dataset.key, prev = R.typed[k] || {}; if (prev.text !== inp.value) R.typed[k] = { text: inp.value }; });
   }
 
   /* ---------- image stage ---------- */
+  function pointersSvg(s, w, h) {
+    const r = Math.max(w, h) / 60;
+    return (s.pointers || []).map(p => {
+      const x = p.x * w, y = p.y * h, lx = (p.lx != null ? p.lx : Math.min(.95, p.x + .08)) * w, ly = (p.ly != null ? p.ly : Math.max(.05, p.y - .08)) * h;
+      return '<g class="scp"><line x1="' + lx + '" y1="' + ly + '" x2="' + x + '" y2="' + y + '" stroke-width="' + r / 4 + '"/><circle cx="' + x + '" cy="' + y + '" r="' + r / 3.2 + '"/>' +
+        '<circle class="lab" cx="' + lx + '" cy="' + ly + '" r="' + r + '" stroke-width="' + r / 6 + '"/><text x="' + lx + '" y="' + ly + '" font-size="' + r * 1.15 + '">' + esc(p.l) + '</text></g>';
+    }).join('');
+  }
   function figure(s, big) {
     const im = s.image; if (!im) return '';
     // "Plain photo" is for a quick look at one photo: a new photo always shows its pins and marks again
     if (SC.noMarks && SC.noMarksKey !== keyOf(s)) { SC.noMarks = false; document.body.classList.remove('nomarks'); }
     const w = im.w, h = im.h, r = Math.max(w, h) / 60, pq = overlay(s, w, h);
-    const pts = pq + (s.pointers || []).map(p => {
-      const x = p.x * w, y = p.y * h, lx = (p.lx != null ? p.lx : Math.min(.95, p.x + .08)) * w, ly = (p.ly != null ? p.ly : Math.max(.05, p.y - .08)) * h;
-      return '<g class="scp"><line x1="' + lx + '" y1="' + ly + '" x2="' + x + '" y2="' + y + '" stroke-width="' + r / 4 + '"/><circle cx="' + x + '" cy="' + y + '" r="' + r / 3.2 + '"/>' +
-        '<circle class="lab" cx="' + lx + '" cy="' + ly + '" r="' + r + '" stroke-width="' + r / 6 + '"/><text x="' + lx + '" y="' + ly + '" font-size="' + r * 1.15 + '">' + esc(p.l) + '</text></g>';
-    }).join('');
+    const pts = pq + pointersSvg(s, w, h);
     const srcset = im.src2x ? ' srcset="' + esc(im.src) + ' ' + w + 'w, ' + esc(im.src2x) + ' ' + (im.w2x || w * 2) + 'w" sizes="(min-width: 900px) 58vw, 100vw"' : '';
     const pic = '<div class="scpic" style="aspect-ratio:' + w + '/' + h + (big ? '' : ';width:min(100%,calc(75% * ' + (w / h).toFixed(4) + '))') + '"><img src="' + esc(im.src) + '"' + srcset + ' width="' + w + '" height="' + h + '" alt="' + esc(im.alt || 'Photomicrograph') + '" decoding="async" onload="this.parentNode.classList.add(\'ok\')" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.removeAttribute(\'srcset\');this.src=this.src.split(\'?\')[0]+\'?r=\'+Date.now()}else this.parentNode.classList.add(\'err\')"><span class="imgload" aria-hidden="true"><span class="spin"></span></span><button class="imgerr" data-a="scimgretry">Image didn\'t load. Tap to retry</button><svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + pts + '</svg></div>';
     const c = im.credit, site = c && c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.site || (/wikimedia/.test(c.url) ? 'Wikimedia Commons' : 'source')) + '</a>, ' : '';
@@ -292,8 +297,8 @@
     let mine = '';
     if (R.settings.answer === 'type' && typable(q)) {
       const res = t && t.res, txt = t && t.text;
-      mine = '<p class="mine ' + (res ? 'good' : 'bad') + '">' + (res ? I.check : I.x) + '<span>' + (txt ? esc(txt) : '<i>No answer typed</i>') + '</span>' + (res === 'close' ? '<small>Almost: check the spelling</small>' : '') +
-        (!res && txt ? '<button class="linkbtn" data-a="sccount" data-key="' + esc(k + ':' + q.k) + '">Means the same? Count it</button>' : '') + '</p>';
+      mine = '<p class="mine ' + (credited(res) ? 'good' : 'bad') + '">' + (credited(res) ? I.check : I.x) + '<span>' + (txt ? esc(txt) : '<i>No answer typed</i>') + '</span>' + (res === 'close' ? '<small>Possible spelling difference — compare with the key</small>' : '') +
+        (!credited(res) && txt ? '<button class="linkbtn" data-a="sccount" data-key="' + esc(k + ':' + q.k) + '">Means the same? Count it</button>' : '') + '</p>';
     }
     const many = q.type === 'points' && q.points && q.points.length, need = q.need || 0, split = many && q.ranked && need && need < q.points.length;
     const li = arr => '<ul class="pts">' + arr.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
@@ -402,7 +407,7 @@
     const R = SC.run; save(); const { s } = mqCur(R), w = document.querySelector('.mqrun');
     if (!w || w.dataset.st !== keyOf(s)) { D.render(); window.scrollTo(0, 0); return; }
     w.querySelector('.mqtop').outerHTML = mqTop(R); w.querySelector('.scright').innerHTML = mqPane(R); w.querySelector('.mqnav').outerHTML = mqNav(R);
-    const svg = w.querySelector('.scstage svg'); if (svg && s.image) svg.innerHTML = overlay(s, s.image.w, s.image.h); // move the pins, keep the photo
+    const svg = w.querySelector('.scstage svg'); if (svg && s.image) svg.innerHTML = overlay(s, s.image.w, s.image.h) + pointersSvg(s, s.image.w, s.image.h); // move the pins, keep the photo
     const el = w.querySelector('.scright'), left = w.querySelector('.scleft'), lb = left && innerWidth < 900 ? left.getBoundingClientRect().bottom : 0, top = el.getBoundingClientRect().top;
     if (top < lb || top > innerHeight * 0.75) window.scrollBy(0, top - lb - 6);
   }
@@ -431,7 +436,7 @@
   function mqFinish() { // each image is rated from its picks, so weak ones land in the Review list
     const R = SC.run, by = {};
     R.flat.forEach((x, i) => { const b = by[x[0]] = by[x[0]] || [0, 0, 0]; b[0]++; const t = mqT(R, i); if (t) { b[1]++; if (t.res) b[2]++; } });
-    Object.keys(by).forEach(i => { const [n, done, got] = by[i]; if (done) { R.shown[i] = true; rate(R.keys[i], got === n ? 'got' : got ? 'partly' : 'dk'); } });
+    Object.keys(by).forEach(i => { const [n, done, got] = by[i]; if (done) { R.shown[i] = true; if (!R.only) rate(R.keys[i], got === n ? 'got' : got ? 'partly' : 'dk'); } });
     const right = R.flat.filter((x, i) => (mqT(R, i) || {}).res).length; R.mqScore = [right, R.flat.length];
     snd('finish'); finish();
   }
@@ -451,27 +456,27 @@
   // results: how many you knew, then every station with your rating; tap one to look at its answers again
   function vResults() {
     if (SC.last.mqScore) return vResultsMcq();
-    const R = SC.last, c = R.counts, back = D.baseHash(R.route, 'course') + '/sc', n = c.dk + c.partly + c.got, miss = c.dk + c.partly;
+    const R = SC.last, c = R.counts, back = D.baseHash(R.route, 'course') + '/sc', n = new Set(R.keys).size, unrated = n - c.dk - c.partly - c.got, miss = n - c.got;
     const bar = RATE.map(([v, t, cl]) => c[v] ? '<span class="' + cl + '" style="flex:' + c[v] + '"></span>' : '').join('');
-    const uniq = R.keys.filter((k, i) => R.keys.indexOf(k) === i && (R.rating[k] || R.shown[i]));
+    const uniq = [...new Set(R.keys)];
     const rows = uniq.map((k, i) => { const st = byKey(k), r = rateOf(R.rating[k]), lab = r ? RATE.find(x => x[0] === r) : null;
       return '<button class="resrow" data-a="screview" data-i="' + R.keys.indexOf(k) + '"><span class="rn">' + (i + 1) + '</span><span class="rt">' + esc((st && (st.name || st.title)) || 'Station') + '</span><span class="rc ' + (lab ? lab[2] : 'none') + '">' + (lab ? lab[1] : 'Not rated') + '</span></button>'; }).join('');
     if (!R.cheered) { R.cheered = 1; if (D.confetti && n && c.got === n) D.confetti(60); }
     return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">STEEPLECHASE · ' + esc(R.label) + '</span><b>' + c.got + '<small> of ' + n + '</small></b><span>stations you knew</span>' +
-      '<div class="ratebar">' + bar + '</div><div class="ratekey">' + RATE.map(([v, t, cl]) => '<span class="' + cl + '">' + t + ' <b>' + c[v] + '</b></span>').join('') + '</div></section>' +
-      '<div class="acts-col">' + (miss ? '<button class="btn primary" data-a="scmissed">Go over the ' + miss + ' you missed</button>' : '') + '<button class="btn' + (miss ? '' : ' primary') + '" data-a="scretry">Go again</button><a class="btn" href="' + back + '">Done</a></div>' +
-      (miss ? '<p class="hint center">Missed stations are also in your Review list, and come back when they are due.</p>' : '') +
+      '<div class="ratebar">' + bar + '</div><div class="ratekey">' + RATE.map(([v, t, cl]) => '<span class="' + cl + '">' + t + ' <b>' + c[v] + '</b></span>').join('') + (unrated ? '<span>Not rated <b>' + unrated + '</b></span>' : '') + '</div></section>' +
+      '<div class="acts-col">' + (miss ? '<button class="btn primary" data-a="scmissed">Go over the ' + miss + ' not yet mastered</button>' : '') + '<button class="btn' + (miss ? '' : ' primary') + '" data-a="scretry">Go again</button><a class="btn" href="' + back + '">Done</a></div>' +
+      (miss ? '<p class="hint center">Rated weak stations are in your Review list. Unrated stations are included when you retry.</p>' : '') +
       '<h2>Your stations</h2><p class="hint">Tap one to see its answers again.</p><div class="reslist">' + rows + '</div>');
   }
 
   function vResultsMcq() {
     const R = SC.last, [right, n] = R.mqScore, pct = n ? Math.round(right / n * 100) : 0, back = D.baseHash(R.route, 'course') + '/sc/mcq';
-    const wrong = n - right, flagged = Object.keys(R.flags || {}).length;
+    const wrong = n - right, skipped = R.flat.filter((x, i) => !mqT(R, i)).length, flagged = Object.keys(R.flags || {}).length;
     if (!R.cheered) { R.cheered = 1; if (D.confetti) { if (pct === 100) D.confetti(70); else if (pct >= 80) D.confetti(40); } }
     const byImg = R.keys.map((k, i) => { const qs = R.flat.filter(x => x[0] === i); if (!qs.length) return ''; const s = byKey(k), got = qs.filter(x => (R.typed[k + ':' + x[1]] || {}).res).length;
       return '<div class="hi"><b>' + got + '/' + qs.length + '</b><span>Image ' + (i + 1) + (s && s.name ? ': ' + esc(s.name) : '') + '</span></div>'; }).join('');
-    return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">IMAGE MCQs</span><b>' + pct + '%</b><span>' + right + ' of ' + n + ' correct · ' + esc(R.label) + '</span></section>' +
-      (wrong ? '<p class="hint center">' + (R.keys.some(k => !/^mastery\|/.test(k)) ? 'Images you didn\'t get fully right are in your Review list. ' : '') + 'Use Retry to go over the ones you missed.</p>' : '<p class="hint center">Every question right. Well done!</p>') +
+    return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">IMAGE MCQs</span><b>' + pct + '%</b><span>' + right + ' of ' + n + ' correct · ' + (wrong - skipped) + ' wrong · ' + skipped + ' skipped · ' + esc(R.label) + '</span></section>' +
+      (wrong ? '<p class="hint center">' + (!R.only && R.keys.some(k => !/^mastery\|/.test(k)) ? 'Images you didn\'t get fully right are in your Review list. ' : '') + 'Use Retry to go over the ones you missed.</p>' : '<p class="hint center">Every question right. Well done!</p>') +
       '<div class="acts-col">' + (wrong ? '<button class="btn primary" data-a="scmqretry">Retry the ' + wrong + ' wrong or skipped</button>' : '') + '<button class="btn" data-a="scretry">Go again, all questions</button><a class="btn" href="' + back + '">Done</a></div>' +
       '<h2>By image</h2><div class="history">' + byImg + '</div>' + (flagged ? '<p class="hint">You flagged ' + flagged + ' question' + (flagged === 1 ? '' : 's') + ' during this session.</p>' : ''));
   }
@@ -703,12 +708,12 @@
         case 'scset': { if (/^mq/.test(el.dataset.f)) { const P = mqPicker(); P[el.dataset.f.slice(2)] = el.dataset.v; store.set(MQSEL, P); D.render(); break; }
           if (el.dataset.f === 'deckwhich') { D.go(base(D.route()) + '/deck/all/' + el.dataset.v); break; } const s = getSetup(); s[el.dataset.f] = el.dataset.v; if (el.dataset.f === 'mode') s.timer = s.mode === 'exam' ? (s.timer === 'off' ? '2' : s.timer) : 'off'; store.set(SETUP, s); D.render(); break; }
         case 'scstart': {
-          const r = D.route(), s = getSetup(), c = document.querySelector('.sccustom'); if (c) s.timerMin = +c.value || 2;
+          const r = D.route(), s = getSetup(), c = document.querySelector('.sccustom'); if (c) s.timerMin = Math.min(30, Math.max(0.5, Number(c.value) || 2));
           if (r.sc[0] === 'deck') s.mode = 'practice';
           if (s.mode === 'exam' && s.timer === 'off') s.timer = '2';
           store.set(SETUP, Object.assign(getSetup(), { timerMin: s.timerMin }));
           const run = Object.assign({}, s, mcqRoute(r).mcq ? { answer: 'mcq', mode: 'practice', timer: 'off', kind: 'img' } : { answer: s.answer === 'mcq' ? 'reveal' : s.answer });
-          SC.run = newRun(r, el.dataset.scope, el.dataset.id, run); save(); D.go('#/sc/run'); break;
+          const next = newRun(r, el.dataset.scope, el.dataset.id, run); if (!next.keys.length) { D.toast('No stations match these settings. Choose another topic or mode.'); break; } SC.run = next; save(); D.go('#/sc/run'); break;
         }
         case 'scresume': SC.run = store.get(SAVE, null); if (SC.run && SC.run.v === 2) D.go('#/sc/run'); else { SC.run = null; store.del(SAVE); D.render(); } break;
         case 'sctab': store.set(TAB, el.dataset.v); D.go(D.baseHash(D.route(), 'course') + '/sc' + (el.dataset.v === 'mcq' ? '/mcq' : '')); break;
@@ -771,7 +776,7 @@
         case 'scimgretry': { const pic = el.closest('.scpic'), img = pic && pic.querySelector('img'); if (img) { pic.classList.remove('err'); const u = img.src; img.removeAttribute('srcset'); img.src = ''; img.src = u + (u.includes('?') ? '&' : '?') + 'r=' + Date.now(); } break; }
         case 'sclearn': loadLearn().then(openLearn); break;
         case 'scretry': { const L = SC.last, uniq = L.keys.filter((k, i) => L.keys.indexOf(k) === i);
-          SC.run = Object.assign({}, L, { flat: null, pos: 0, flags: {}, streak: 0, mqScore: null, cheered: 0, keys: L.settings.mode === 'exam' || L.mqScore ? uniq : D.shuffle(uniq), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, qshown: {}, left: null, reviewing: false, mcqAns: {}, mcqOpen: null, started: Date.now() }); save(); D.go('#/sc/run'); break; }
+          SC.run = Object.assign({}, L, { flat: null, only: null, seed: null, pos: 0, flags: {}, streak: 0, mqScore: null, cheered: 0, keys: L.settings.mode === 'exam' || L.mqScore ? uniq : D.shuffle(uniq), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, qshown: {}, left: null, reviewing: false, mcqAns: {}, mcqOpen: null, started: Date.now() }); save(); D.go('#/sc/run'); break; }
       }
     },
     keydown(e) {
@@ -801,6 +806,6 @@
       if (ins[i + 1]) ins[i + 1].focus(); else { const b = document.querySelector('[data-a="screveal"],[data-a="scnext"]'); if (b) b.click(); }
     },
     stop: stopTimer,
-    _check: check, _norm: norm
+    _check: check, _norm: norm, _credited: credited, _pointersSvg: pointersSvg
   };
 })();
