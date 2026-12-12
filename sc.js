@@ -59,15 +59,15 @@
     if (sub[0] === 'deck') return ['past', 'originals', 'gross', 'grossorig', 'theory', 'mastery'];
     if (COLL_SUB[sub[0]]) return [sub[0]];
     return []; };
-  const loadAll = () => Promise.all([load('past'), load('originals'), load('gross'), load('grossorig'), load('theory'), load('mastery')]);
   const learnOf = s => (typeof s.learn === 'string' ? (SC.learn || {})[s.learn] : s.learn) || null;
   const byKey = key => { const [c, id] = String(key).split('|'); return SC.data[c] && SC.data[c].byId[id]; };
   const keyOf = s => s.coll + '|' + s.id;
 
   /* ---------- answer checking (typed one-word answers only) ---------- */
+  // Only regular plurals. Removing every final s corrupts humerus, glans and psoas.
   const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
     .replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').replace(/\b(the|a|an|of|its|is|are)\b/g, ' ')
-    .replace(/(\w{4,})s\b/g, '$1').replace(/ae/g, 'e').replace(/oe/g, 'e').replace(/(\w{3,})re\b/g, '$1er')
+    .replace(/\b(cell|gland|duct|fibre|fiber|vein|nerve|vessel|lobule|follicle|muscle|tendon|rib|layer|space|disc|disk|cusp|valve|ligament|cartilage|tubule|neuron|plate|tract|node|bone|joint|segment|root|horn|ring|border|canal|column|lobe|strand|cord|bundle|nodule|organ)s\b/g, '$1').replace(/ae/g, 'e').replace(/oe/g, 'e').replace(/(\w{3,})re\b/g, '$1er')
     .replace(/\s+/g, ' ').trim();
   function lev1(a, b) {
     if (Math.abs(a.length - b.length) > 1) return false;
@@ -92,19 +92,25 @@
   const typable = q => q.type === 'short';
   /* ---------- multiple-choice mode: options built from the answers of other stations of the same kind ---------- */
   // hand-written options (data/steeplechase/mcqopts.json), keyed by the answer text; the first one is right
-  const optsLib = () => SC.opts || {};
-  const loadOpts = () => SC.opts ? Promise.resolve(SC.opts) : (SC.optsP = SC.optsP || D.getJSON('data/steeplechase/mcqopts.json').then(o => { SC.opts = {}; Object.keys(o).forEach(k => SC.opts[norm(k)] = o[k]); return SC.opts; }, () => (SC.opts = {})));
+  // Parentheses can identify a different organ, end of a bone or surface.
+  const loadOpts = () => SC.opts ? Promise.resolve(SC.opts) : (SC.optsP = SC.optsP ||
+    D.getJSON('data/steeplechase/mcqopts.json').then(o => (SC.opts = o), error => {
+      SC.optsP = null;
+      throw error;
+    }));
+  const choicesFor = q => q.opts || (SC.opts || {})[q.answer];
   const seeded = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; };
   function optionsFor(s, q) { // the options for this question: a fresh order each session, kept while the session lasts; null if none were written
-    const o = q.opts || optsLib()[norm(q.answer)]; if (!o) return null;
+    const o = choicesFor(q); if (!o) return null;
     const R = SC.run || SC.last; if (R && !R.seed) R.seed = Math.random().toString(36).slice(2, 8); // set once per session, saved with it
+    if (q.reverse) return q.display;
     const seed = (R && R.seed) || 'x';
     s._opts = s._opts && s._opts._seed === seed ? s._opts : { _seed: seed }; if (s._opts[q.k]) return s._opts[q.k];
     const rnd = seeded(seed + ':' + s.id + ':' + q.k), opts = o.slice();
     for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
     return (s._opts[q.k] = opts);
   }
-  const rightOpt = q => (q.opts || optsLib()[norm(q.answer)] || [])[0];
+  const rightOpt = q => (choicesFor(q) || [])[0];
   // coloured pins drawn over the photo for the current question (one stored photo serves every part)
   const PINC = { red: '#ef4444', green: '#22c55e', yellow: '#facc15', blue: '#3b82f6', purple: '#a855f7', orange: '#f97316' };
   // needle pins: a fine tip on the structure, a thin needle, and the coloured head out on clear space,
@@ -131,7 +137,8 @@
       return '<g class="mpin"><line x1="' + x + '" y1="' + y + '" x2="' + hx + '" y2="' + hy + '" stroke="rgba(0,0,0,.6)" stroke-width="' + r * .5 + '" stroke-linecap="round"/>' +
         '<line x1="' + x + '" y1="' + y + '" x2="' + hx + '" y2="' + hy + '" stroke="#fff" stroke-width="' + r * .24 + '" stroke-linecap="round"/>' +
         '<circle cx="' + x + '" cy="' + y + '" r="' + r * .26 + '" fill="#fff" stroke="#000" stroke-width="' + r * .1 + '"/>' +
-        '<circle cx="' + hx + '" cy="' + hy + '" r="' + r + '" fill="' + c + '" stroke="#fff" stroke-width="' + r * .3 + '"/></g>';
+        '<circle cx="' + hx + '" cy="' + hy + '" r="' + r + '" fill="' + c + '" stroke="#fff" stroke-width="' + r * .3 + '"/>' +
+        (p.letter ? '<text x="' + hx + '" y="' + (hy + r*.47) + '" text-anchor="middle" fill="white" font-weight="bold" font-size="' + r*1.4 + '">' + p.letter + '</text>' : '') + '</g>';
     });
     return out.join('');
   }
@@ -151,6 +158,9 @@
   const mcqable = (s, q) => typable(q) && !q.nomcq && !!optionsFor(s, q);
 
   /* ---------- run state ---------- */
+  function canStart() {
+    return !store.get(SAVE, null) || window.confirm('Replace your unfinished steeplechase? Cancel to keep it and resume from the dashboard.');
+  }
   function newRun(r, scope, id, st) {
     let list;
     if (r.sc[0] === 'deck') list = D.shuffle(deckKeys(id).map(byKey).filter(Boolean));
@@ -181,35 +191,62 @@
     return right === qs.length ? 'got' : right ? 'partly' : 'dk';
   }
   function rate(key, val) {
-    const R = SC.run; R.rating[key] = val;
+    const R = SC.run, previous = R.rating[key]; R.rating[key] = val;
     // a station you didn't know comes back once at the end of this session
     if (val === 'dk' && !R.requeued[key] && !exam(R) && !R.reviewing && !mcqMode(R)) { R.requeued[key] = 1; R.keys.push(key); }
     if (/^mastery\|/.test(key)) return; // label-every-part sets are MCQ-only, so they stay out of the flashcard deck
     const dk = deck(), old = dk[key] || {}, now = Date.now(), day = 864e5;
+    // A same-session retry or review must not advance the spaced schedule twice.
+    if (previous && (previous === val || val === 'got')) return;
+    const mastered = store.get(MASTERED, {});
+    if (mastered[key]) { delete mastered[key]; store.set(MASTERED, mastered); }
     if (val === 'got') {
       const streak = (old.streak || 0) + 1;
       if (streak > GOT_DAYS.length) { delete dk[key]; const m = store.get(MASTERED, {}); m[key] = now; store.set(MASTERED, m); }
       else dk[key] = { r: val, due: now + GOT_DAYS[streak - 1] * day, n: (old.n || 0) + 1, streak };
-    } else dk[key] = { r: val, due: now + (val === 'dk' ? 0.8 * day : 2 * day), n: (old.n || 0) + 1, streak: 0 };
+    } else dk[key] = { r: val, due: now + (val === 'dk' ? day : 2 * day), n: (old.n || 0) + 1, streak: 0 };
     store.set(DECK, dk);
   }
 
   /* ---------- timer ---------- */
   function stopTimer() { clearInterval(SC.timer); SC.timer = 0; }
   function startTimer() {
-    stopTimer(); const R = SC.run; if (!R || !timed(R) || R.shown[R.idx]) return;
+    stopTimer(); const R = SC.run;
+    if (R && R.minutes && mcqMode(R)) {
+      if (!R.until) { R.until = Date.now() + R.minutes * 60000; save(); }
+      const tick = () => {
+        const left = Math.max(0, Math.ceil((R.until - Date.now()) / 1000));
+        const el = document.getElementById('scquick');
+        if (el) el.textContent = D.fmtTime(left);
+        if (!left) {
+          stopTimer();
+          document.querySelectorAll('.sczoom,.scexitov,.screpov').forEach(el => el.remove());
+          mqFinish();
+        }
+      };
+      SC.timer = setInterval(tick, 1000); tick(); return;
+    }
+    if (!R || !timed(R) || R.shown[R.idx]) return;
     if (R.left == null) R.left = secs(R);
+    if (exam(R) && R.deadline && Date.now() >= R.deadline) {
+      const step = 1 + Math.floor((Date.now() - R.deadline) / (secs(R)*1000));
+      return go(step, R.deadline + step*secs(R)*1000);
+    }
+    if (!R.deadline) { R.deadline = Date.now() + R.left * 1000; save(); }
     SC.timer = setInterval(() => {
-      R.left--; const el = document.getElementById('sctime');
+      R.left = Math.max(0, Math.ceil((R.deadline - Date.now()) / 1000)); const el = document.getElementById('sctime');
       if (el) { el.textContent = D.fmtTime(Math.max(0, R.left)); el.classList.toggle('low', R.left <= 15); }
       if (R.left % 5 === 0) save();
-      if (R.left <= 0) { stopTimer(); commitTyped(); if (exam(R)) { D.toast(R.idx < R.keys.length - 1 ? 'Time! Next station' : 'Time! Finished'); go(1); } else reveal(); }
+      if (R.left <= 0) { stopTimer(); commitTyped();
+        document.querySelectorAll('.sczoom,.scexitov,.screpov').forEach(el => el.remove());
+        if (exam(R)) { D.toast(R.idx < R.keys.length - 1 ? 'Time! Next station' : 'Time! Finished'); const step = 1 + Math.floor((Date.now()-R.deadline)/(secs(R)*1000));
+          go(step, R.deadline + step*secs(R)*1000); } else reveal(); }
     }, 1000);
   }
-  function go(step) {
+  function go(step, deadline = null) {
     const R = SC.run; commitTyped();
     if (R.idx + step >= R.keys.length) return finish();
-    R.idx = Math.max(0, R.idx + step); R.left = null; save(); D.render(); window.scrollTo(0, 0);
+    R.idx = Math.max(0, R.idx + step); R.left = deadline ? Math.ceil((deadline-Date.now())/1000) : null; R.deadline = deadline; save(); D.render(); window.scrollTo(0, 0);
   }
   function markTyped(k, s) { s.questions.filter(typable).forEach(q => { const t = SC.run.typed[k + ':' + q.k]; if (t && t.res !== 'self' && !t.mcq) t.res = check(q, t.text); }); }
   function reveal() {
@@ -234,14 +271,21 @@
     }
     SC.last = R; SC.run = null; store.del(SAVE);
     const c = { dk: 0, partly: 0, got: 0 }; Object.values(R.rating).forEach(v => c[rateOf(v)]++);
-    const n = new Set(R.keys).size, pct = n ? Math.round(c.got / n * 100) : 0, ck = R.route.year + '/' + R.route.course;
+    const n = new Set(R.keys).size, pct = R.mqScore ? Math.round(100 * R.mqScore[0] / R.mqScore[1]) : n ? Math.round(c.got / n * 100) : 0, ck = R.route.year + '/' + R.route.course;
     const hist = store.get('dq.sc.hist.' + ck, []); hist.unshift({ pct, label: R.label, coll: R.coll, n, at: Date.now() }); store.set('dq.sc.hist.' + ck, hist.slice(0, 20));
     R.counts = c; R.pct = pct; D.go('#/sc/results');
   }
-  function recount(L) { const c = { dk: 0, partly: 0, got: 0 }; Object.values(L.rating).forEach(v => c[rateOf(v)]++); L.counts = c; }
+  function recount(L) { const c = { dk: 0, partly: 0, got: 0 }; Object.values(L.rating).forEach(v => c[rateOf(v)]++); L.counts = c; L.pct = Math.round(100 * c.got / new Set(L.keys).size); }
   function commitTyped() {
     const R = SC.run; if (!R) return;
     document.querySelectorAll('.scin').forEach(inp => { const k = inp.dataset.key, prev = R.typed[k] || {}; if (prev.text !== inp.value) R.typed[k] = { text: inp.value }; });
+  }
+
+  // Inputs can be lost before a navigation event on a suspended phone.
+  if (typeof document !== 'undefined') {
+    document.addEventListener('input', e => {
+      if (SC.run && e.target.matches('input.scin')) { commitTyped(); save(); }
+    });
   }
 
   /* ---------- image stage ---------- */
@@ -259,7 +303,7 @@
     if (SC.noMarks && SC.noMarksKey !== keyOf(s)) { SC.noMarks = false; document.body.classList.remove('nomarks'); }
     const w = im.w, h = im.h, r = Math.max(w, h) / 60, pq = overlay(s, w, h);
     const pts = pq + pointersSvg(s, w, h);
-    const srcset = im.src2x ? ' srcset="' + esc(im.src) + ' ' + w + 'w, ' + esc(im.src2x) + ' ' + (im.w2x || w * 2) + 'w" sizes="(min-width: 900px) 58vw, 100vw"' : '';
+    const srcset = im.src2x && navigator.onLine !== false && !navigator.connection?.saveData ? ' srcset="' + esc(im.src) + ' ' + w + 'w, ' + esc(im.src2x) + ' ' + (im.w2x || w * 2) + 'w" sizes="(min-width: 900px) 58vw, 100vw"' : '';
     const pic = '<div class="scpic" style="aspect-ratio:' + w + '/' + h + (big ? '' : ';width:min(100%,calc(75% * ' + (w / h).toFixed(4) + '))') + '"><img src="' + esc(im.src) + '"' + srcset + ' width="' + w + '" height="' + h + '" alt="' + esc(im.alt || 'Photomicrograph') + '" decoding="async" onload="this.parentNode.classList.add(\'ok\')" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.removeAttribute(\'srcset\');this.src=this.src.split(\'?\')[0]+\'?r=\'+Date.now()}else this.parentNode.classList.add(\'err\')"><span class="imgload" aria-hidden="true"><span class="spin"></span></span><button class="imgerr" data-a="scimgretry">Image didn\'t load. Tap to retry</button><svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + pts + '</svg></div>';
     const c = im.credit, site = c && c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.site || (/wikimedia/.test(c.url) ? 'Wikimedia Commons' : 'source')) + '</a>, ' : '';
     const cr = c ? '<p class="sccredit">Photo: ' + esc(c.by) + ', ' + site + esc(c.lic) + (c.note ? ', edited' : '') + '</p>' : '';
@@ -273,7 +317,7 @@
     if (!s || s.coll !== 'past' || !s.learn || !SC.data.originals) return null;
     return SC.data.originals.stations.find(o => o.image && o.learn === s.learn) || null;
   }
-  function prefetch() { const R = SC.run, n = byKey(R.keys[R.idx + 1] || ''); if (n && n.image) { const i = new Image(); i.decoding = 'async'; i.src = (n.image.src2x && innerWidth * (devicePixelRatio || 1) > n.image.w) ? n.image.src2x : n.image.src; } }
+  function prefetch() { if (navigator.connection?.saveData || !navigator.onLine) return; const R = SC.run, n = byKey(R.keys[R.idx + 1] || ''); if (n && n.image) { const i = new Image(); i.decoding = 'async'; i.src = (n.image.src2x && innerWidth * (devicePixelRatio || 1) > n.image.w) ? n.image.src2x : n.image.src; } }
 
   /* ---------- station views ---------- */
   // a station note (e.g. "part (ii) was left out") is small print; a theory station's description is the station itself
@@ -305,7 +349,7 @@
     const body = split ? '<p class="ptsh">Key features</p>' + li(q.points.slice(0, need)) + '<p class="ptsh sub">Also accepted</p>' + li(q.points.slice(need)) + '<small class="any">Any ' + need + ' of these</small>'
       : many ? li(q.points) + (need && need < q.points.length ? '<small class="any">Any ' + need + ' of these</small>' : '')
       : '<p class="ans">' + esc(q.answer || '') + '</p>';
-    return '<div class="sca">' + mine + body + '</div>';
+    return '<div class="sca">' + mine + body + (q.explain ? '<details><summary>Why?</summary><p>' + esc(q.explain) + '</p></details>' : '') + '</div>';
   }
   // one list of parts: each part shows its question, then its answer once opened
   function partsHtml(s, R) {
@@ -365,6 +409,42 @@
     }).join('') + '</div>';
   }
   /* ---------- multiple-choice run: works like the quiz area. One question at a time; the image stays put while its questions last ---------- */
+  const STRUCTURES = 'dq.sc.structures.v1';
+  const recallHidden = R => R.recall && R.openPos !== R.pos;
+  const identification = q => /^p[0-9]+$/.test(q.k) && q.pins?.length === 1 && !q.multi;
+  const structureName = q => q.about || (identification(q) ? q.answer : '');
+  function recordStructure(s, q, ok) {
+    const name = structureName(q);
+    if (!name || s.coll !== 'mastery') return;
+    const scores = store.get(STRUCTURES, {}), key = name.toLowerCase();
+    const entry = scores[key] || { name, attempts: 0, right: 0, streak: 0 };
+    entry.attempts++;
+    if (ok) entry.right++;
+    entry.streak = ok ? entry.streak + 1 : 0;
+    scores[key] = entry;
+    store.set(STRUCTURES, scores);
+  }
+  function drillParts(s, mode, scores) {
+    if (mode === 'compare') return s.questions.filter(q => q.multi);
+    const parts = s.questions.filter(identification);
+    if (mode === 'weak') return parts.filter(q => {
+      const value = scores[q.answer.toLowerCase()];
+      return value && value.right < value.attempts && value.streak < 2;
+    });
+    return parts.length >= 2 ? parts : [];
+  }
+  // Use the existing coordinates. Grade the selected marker, never a guessed pixel radius.
+  function locate(s, q, seed) {
+    const rnd = seeded(seed + s.id + q.k);
+    const mix = list => list.map(item => [rnd(), item]).sort((a,b) => a[0]-b[0]).map(pair => pair[1]);
+    const others = mix(s.questions.filter(p => identification(p) && p !== q && p.answer !== q.answer));
+    const choices = mix([q, ...others.slice(0, 3)]);
+    const display = choices.map((_, i) => 'Pin ' + LET[i]);
+    const answer = display[choices.indexOf(q)];
+    return { ...q, reverse: true, display, about: q.answer, text: 'Locate the named structure: ' + q.answer,
+      pins: choices.map((part,i) => ({ ...part.pins[0], c: '#103c72', letter: LET[i] })),
+      answer, opts: [answer], explain: q.explain + ' ' + choices.map((part,i) => LET[i] + ' · ' + part.answer).join(' / ') };
+  }
   const mqList = s => s.questions.filter(q => mcqable(s, q));
   const LET = 'ABCDE', snd = k => D.snd && D.snd.play(k);
   function mqFlat(R) { // every question of the session, in order: [station index, part]
@@ -372,7 +452,8 @@
     R.flags = R.flags || {};
     return R.flat;
   }
-  const mqCur = R => { const f = mqFlat(R)[R.pos] || R.flat[0]; R.idx = f[0]; const s = byKey(R.keys[f[0]]), q = s.questions.find(x => x.k === f[1]); SC.pinQ = { key: keyOf(s), q }; return { s, q }; };
+  const mqCur = R => { const f = mqFlat(R)[R.pos] || R.flat[0]; R.idx = f[0]; const s = byKey(R.keys[f[0]]), q = s.questions.find(x => x.k === f[1]); const active = R.drill === 'locate' ? locate(s, q, R.seed) : q;
+    SC.pinQ = { key: keyOf(s), q: active }; return { s, q: active }; };
   const mqT = (R, i) => { const f = R.flat[i]; return R.typed[R.keys[f[0]] + ':' + f[1]]; };
   function mqTop(R) {
     const n = mqFlat(R).length, f = R.flat[R.pos], first = R.flat.findIndex(x => x[0] === f[0]), inImg = R.flat.filter(x => x[0] === f[0]).length;
@@ -381,17 +462,22 @@
       (D.snd ? '<button class="iconbtn" data-a="scsound" aria-pressed="' + D.snd.on() + '" aria-label="' + (D.snd.on() ? 'Turn sound off' : 'Turn sound on') + '">' + (D.snd.on() ? I.soundOn : I.soundOff) + '</button>' : '') +
       '<button class="iconbtn" data-a="scmqgrid" aria-label="Question navigator">' + I.grid + '</button><button class="iconbtn flagbtn" data-a="scmqflag" aria-pressed="' + !!R.flags[R.pos] + '" aria-label="' + (R.flags[R.pos] ? 'Remove flag' : 'Flag for review') + '">' + I.star + '</button></div>' +
       '<div class="progress" aria-hidden="true"><div style="width:' + Math.round((R.pos + 1) / n * 100) + '%"></div></div>' +
-      '<p class="mqsub">Image ' + (f[0] + 1) + ' of ' + R.keys.length + (inImg > 1 ? ' · question ' + (R.pos - first + 1) + ' of ' + inImg + ' on this image' : '') + '</p></div>';
+      '<p class="mqsub">' + (R.minutes ? '<b id="scquick">' + D.fmtTime(Math.max(0,Math.ceil((R.until-Date.now())/1000) || R.minutes*60)) + '</b> · ' : '') + 'Image ' + (f[0] + 1) + ' of ' + R.keys.length + (inImg > 1 ? ' · question ' + (R.pos - first + 1) + ' of ' + inImg + ' on this image' : '') + '</p></div>';
   }
   function mqPane(R) {
     const { s, q } = mqCur(R), t = mqT(R, R.pos), right = rightOpt(q);
-    const opts = optionsFor(s, q).map((x, j) => t
+    const opts = !t && recallHidden(R)
+      ? '<button class="btn primary" data-a="scoptions">Show options</button>'
+      : optionsFor(s, q).map((x, j) => t
       ? '<div class="opt' + (x === right ? ' right' : x === t.text ? ' wrong' : '') + '"><b>' + LET[j] + '</b><span>' + optText(q, x) + '</span>' + (x === right ? I.check : x === t.text ? I.x : '') + '</div>'
       : '<button class="opt" data-a="scpick" data-k="' + esc(q.k) + '" data-i="' + j + '"><b>' + LET[j] + '</b><span>' + optText(q, x) + '</span></button>').join('');
     const fb = t ? '<div class="mqfb ' + (t.res ? 'good' : 'bad') + '" aria-live="polite"><b>' + (t.res ? 'Correct.' : q.multi ? 'Not quite. The right list is marked in green.' : 'Not quite. The answer is ' + esc(right) + '.') + '</b>' +
       (!q.multi && norm(right) !== norm(q.answer) ? '<p>Full answer: ' + esc(q.answer) + '</p>' : '') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '') + '</div>' : '';
+    const contrast = t && !t.res && !q.multi && !q.reverse && s.coll === 'mastery'
+      ? s.questions.find(part => identification(part) && part.answer === t.text) : null;
     const firstOfImg = R.flat.findIndex(x => x[0] === R.flat[R.pos][0]) === R.pos;
-    return (s.view ? '<p class="mqview">' + esc(s.view) + '</p>' : firstOfImg ? lead(s) : '') + (q.about ? '<p class="mqabout"><i style="background:' + PINC.red + '"></i>Red pin: ' + esc(q.about) + '</p>' : '') + '<p class="mqq">' + esc(q.text) + '</p><div class="scopts' + (t ? ' done' : '') + '" role="group" aria-label="Options">' + opts + '</div>' + fb + reportLink(s, q);
+    return (s.view ? '<p class="mqview">' + esc(s.view) + '</p>' : firstOfImg ? lead(s) : '') + (q.about && !q.reverse ? '<p class="mqabout"><i style="background:' + PINC.red + '"></i>Red pin: ' + esc(q.about) + '</p>' : '') + '<p class="mqq">' + esc(q.text) + '</p><div class="scopts' + (t ? ' done' : '') + '" role="group" aria-label="Options">' + opts + '</div>' + fb +
+      (contrast ? '<p class="mqfb"><b>Compare with ' + esc(contrast.answer) + '</b> ' + esc(contrast.explain) + '</p>' : '') + reportLink(s, q);
   }
   function mqNav(R) {
     const last = R.pos === R.flat.length - 1, t = mqT(R, R.pos), nextImg = !last && R.flat[R.pos + 1][0] !== R.flat[R.pos][0];
@@ -399,12 +485,13 @@
       '<button class="btn' + (t || last ? ' primary' : '') + '" data-a="scmqnext">' + (last ? 'Finish' : (nextImg ? 'Next image' : 'Next') + ' <span class="bi">' + I.arrowR + '</span>') + '</button></div>';
   }
   function vRunMcq() {
-    const R = SC.run, { s } = mqCur(R);
-    const kbd = '<p class="kbd sckbd" aria-hidden="true"><kbd>A</kbd>–<kbd>E</kbd> choose · <kbd>Enter</kbd> next · <kbd>←</kbd><kbd>→</kbd> move · <kbd>Z</kbd> zoom</p>';
+    const R = SC.run, { s, q } = mqCur(R);
+    const kbd = '<p class="kbd sckbd" aria-hidden="true"><kbd>A</kbd>–<kbd>' + LET[optionsFor(s, q).length-1] + '</kbd> choose · <kbd>Enter</kbd> next · <kbd>←</kbd><kbd>→</kbd> move · <kbd>Z</kbd> zoom</p>';
     return '<div class="wrap scwrap mqrun" id="main" data-st="' + esc(keyOf(s)) + '">' + mqTop(R) + '<div class="scgrid"><div class="scleft">' + figure(s) + '</div><div class="scright">' + mqPane(R) + '</div></div>' + mqNav(R) + kbd + '</div>';
   }
   function mqShow() { // same image: change only the question area; new image: redraw the page
-    const R = SC.run; save(); const { s } = mqCur(R), w = document.querySelector('.mqrun');
+    const R = SC.run, { s } = mqCur(R), w = document.querySelector('.mqrun');
+    save();
     if (!w || w.dataset.st !== keyOf(s)) { D.render(); window.scrollTo(0, 0); return; }
     w.querySelector('.mqtop').outerHTML = mqTop(R); w.querySelector('.scright').innerHTML = mqPane(R); w.querySelector('.mqnav').outerHTML = mqNav(R);
     const svg = w.querySelector('.scstage svg'); if (svg && s.image) svg.innerHTML = overlay(s, s.image.w, s.image.h) + pointersSvg(s, s.image.w, s.image.h); // move the pins, keep the photo
@@ -413,8 +500,10 @@
   }
   function mqPick(i) {
     const R = SC.run, { s, q } = mqCur(R), k = keyOf(s) + ':' + q.k; if (R.typed[k]) return;
-    const o = optionsFor(s, q)[i], ok = o === rightOpt(q);
+    const o = optionsFor(s, q)[i]; if (!o || recallHidden(R)) return;
+    const ok = o === rightOpt(q);
     R.typed[k] = { text: o, res: ok ? 'exact' : false, mcq: 1 };
+    recordStructure(s, q, ok);
     R.streak = ok ? (R.streak || 0) + 1 : 0;
     snd(ok ? ([3, 5, 10, 15, 20].indexOf(R.streak) >= 0 ? 'streak' : 'ok') : 'no');
     mqShow();
@@ -428,15 +517,24 @@
     R.pos = Math.max(0, Math.min(n - 1, R.pos + step)); snd('tap'); mqShow();
   }
   function mqFinishAsk() {
-    const R = SC.run, miss = R.flat.map((x, i) => mqT(R, i) ? null : i).filter(i => i !== null);
+    const R = SC.run; if (R.minutes && R.flat.some((x,i) => mqT(R,i))) return mqFinish();
+    const miss = R.flat.map((x, i) => mqT(R, i) ? null : i).filter(i => i !== null);
     if (!miss.length) return mqFinish();
     sheet('overlay scexitov', 'Questions not answered', '<div class="sheet" data-stop="1"><h3>' + miss.length + ' question' + (miss.length === 1 ? '' : 's') + ' not answered</h3><p>Tap a number to go back to it, or finish now. Unanswered questions count as wrong.</p><div class="grid">' +
       miss.map(i => '<button class="dot" data-a="scmqjump" data-p="' + i + '">' + (i + 1) + '</button>').join('') + '</div><div class="acts"><button class="btn" data-a="scmqjump" data-p="' + miss[0] + '">Go to first</button><button class="btn primary" data-a="scmqdone">Finish anyway</button></div></div>');
   }
   function mqFinish() { // each image is rated from its picks, so weak ones land in the Review list
     const R = SC.run, by = {};
+    if (R.minutes && !R.flat.some((x,i) => mqT(R,i))) {
+      stopTimer(); SC.run = null; store.del(SAVE); D.go(D.baseHash(R.route,'course') + '/sc/mcq'); D.toast('No answers submitted.'); return;
+    }
+    if (R.minutes) {
+      const included = R.flat.map((x,i) => !!mqT(R,i));
+      R.flat = R.flat.filter((x,i) => included[i]);
+      R.flags = Object.fromEntries(Object.keys(R.flags).filter(i => included[i]).map(i => [included.slice(0,+i).filter(Boolean).length,true]));
+    }
     R.flat.forEach((x, i) => { const b = by[x[0]] = by[x[0]] || [0, 0, 0]; b[0]++; const t = mqT(R, i); if (t) { b[1]++; if (t.res) b[2]++; } });
-    Object.keys(by).forEach(i => { const [n, done, got] = by[i]; if (done) { R.shown[i] = true; if (!R.only) rate(R.keys[i], got === n ? 'got' : got ? 'partly' : 'dk'); } });
+    Object.keys(by).forEach(i => { const [n, done, got] = by[i]; if (done) { R.shown[i] = true; if (!R.only && !R.drill && !R.minutes) rate(R.keys[i], got === n ? 'got' : got ? 'partly' : 'dk'); } });
     const right = R.flat.filter((x, i) => (mqT(R, i) || {}).res).length; R.mqScore = [right, R.flat.length];
     snd('finish'); finish();
   }
@@ -476,7 +574,7 @@
     const byImg = R.keys.map((k, i) => { const qs = R.flat.filter(x => x[0] === i); if (!qs.length) return ''; const s = byKey(k), got = qs.filter(x => (R.typed[k + ':' + x[1]] || {}).res).length;
       return '<div class="hi"><b>' + got + '/' + qs.length + '</b><span>Image ' + (i + 1) + (s && s.name ? ': ' + esc(s.name) : '') + '</span></div>'; }).join('');
     return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">IMAGE MCQs</span><b>' + pct + '%</b><span>' + right + ' of ' + n + ' correct · ' + (wrong - skipped) + ' wrong · ' + skipped + ' skipped · ' + esc(R.label) + '</span></section>' +
-      (wrong ? '<p class="hint center">' + (!R.only && R.keys.some(k => !/^mastery\|/.test(k)) ? 'Images you didn\'t get fully right are in your Review list. ' : '') + 'Use Retry to go over the ones you missed.</p>' : '<p class="hint center">Every question right. Well done!</p>') +
+      (wrong ? '<p class="hint center">' + (!R.only && !R.drill && !R.minutes && R.keys.some(k => !/^mastery\|/.test(k)) ? 'Images you didn\'t get fully right are in your Review list. ' : '') + 'Use Retry to go over the ones you missed.</p>' : '<p class="hint center">Every question right. Well done!</p>') +
       '<div class="acts-col">' + (wrong ? '<button class="btn primary" data-a="scmqretry">Retry the ' + wrong + ' wrong or skipped</button>' : '') + '<button class="btn" data-a="scretry">Go again, all questions</button><a class="btn" href="' + back + '">Done</a></div>' +
       '<h2>By image</h2><div class="history">' + byImg + '</div>' + (flagged ? '<p class="hint">You flagged ' + flagged + ' question' + (flagged === 1 ? '' : 's') + ' during this session.</p>' : ''));
   }
@@ -494,6 +592,63 @@
     const gone = new Set(cs.indexOf('mastery') >= 0 ? (((SC.data.mastery || {}).stations) || []).reduce((a, x) => a.concat(x.replaces || []), []) : []);
     return cs.reduce((a, c) => a.concat(((SC.data[c] || {}).stations || [])
       .filter(st => st.image && !gone.has(st.id) && (st.spec || 'bone') === P.spec && P.sys.indexOf(st.system) >= 0 && mqList(st).length).sort((x, y) => (x.order || 0) - (y.order || 0))), []); };
+  function drillMenu(P, pool) {
+    const scores = store.get(STRUCTURES, {});
+    const available = pool.filter(s => s.coll === 'mastery');
+    const actions = [['locate','Locate a structure'], ['compare','Compare pins'], ['weak','Review weak structures']];
+    const rows = actions.map(([mode, label]) => {
+      const count = available.reduce((n,s) => n + drillParts(s, mode, scores).length, 0);
+      return count ? '<button class="btn small" data-a="scmqstart" data-drill="' + mode + '">' + label + ' · ' + count + '</button>' : '';
+    }).join('');
+    const stats = Object.values(scores).sort((a,b) => a.streak-b.streak || a.name.localeCompare(b.name));
+    return '<details class="scdrills"' + (P.minutes > 0 || P.recall === 'yes' ? ' open' : '') + '><summary>Revision tools</summary>' +
+      '<div class="field"><span class="lbl">Session length in minutes</span>' +
+      seg('mqminutes', ['0','5','10','15','30'].map(n => [n,n === '0' ? 'Open' : n]), String(P.minutes || 0)) + (Number(P.minutes) ? '<p class="hint">Only attempted questions count. Time keeps running if you leave.</p>' : '') + '</div>' +
+      '<div class="field"><span class="lbl">Options</span>' + seg('mqrecall', [['no','Show immediately'],['yes','Recall first']], P.recall || 'no') + '</div>' +
+      (rows ? '<p class="hint">Label every part · selected regions</p><div class="scactions">' + rows + '</div>' : '') +
+      (stats.length ? '<details><summary>Structure progress · ' + stats.length + '</summary><p class="hint">Correct attempts across all regions. Two consecutive correct attempts clear a weak structure.</p><ul>' +
+        stats.map(t => '<li>' + esc(t.name) + ' · ' + t.right + '/' + t.attempts + (t.streak >= 2 ? ' ✓' : '') + '</li>').join('') + '</ul></details>' : '') +
+      downloadButton(pool) + '</details>';
+  }
+
+  function downloadButton(pool) {
+    const photos = new Set(pool.filter(s => s.image).map(s => s.image.src));
+    if (!photos.size || !('caches' in window) || !navigator.serviceWorker ||
+        !['localhost','127.0.0.1','dominance-q-bank.vercel.app'].includes(location.hostname)) return '';
+    return '<button class="btn small" data-a="scdownload">Save topic offline · ' + photos.size + ' photos</button><p class="hint" role="status"></p>';
+  }
+
+  async function downloadTopic(button) {
+    const r = D.route(); mcqRoute(r);
+    const [coll,scope,id] = r.sc;
+    const pool = r.mcq ? mqPool(mqPicker()) : SC.data[coll].stations.filter(s => inScope(s,scope,id));
+    const status = button.nextElementSibling;
+    button.disabled = true;
+    try {
+      const worker = navigator.serviceWorker.controller;
+      if (!worker) throw Error('Reload once online to enable offline saving.');
+      const urls = [...new Set(pool.filter(s => s.image).map(s => s.image.src))];
+      const collections = new Set(pool.map(s => s.coll));
+      if (r.mcq) ['gross','grossorig','mastery'].forEach(c => collections.add(c));
+      collections.add('mcqopts'); collections.add('learn');
+      const items = [...Array.from(collections,c => 'data/steeplechase/' + c + '.json'), ...urls];
+      let completed = 0;
+      for (const path of items) {
+        status.textContent = 'Saving ' + (completed+1) + ' of ' + items.length;
+        const channel = new MessageChannel();
+        await new Promise((resolve,reject) => {
+          const fail = () => reject(Error('Download incomplete. Reconnect or free storage and try again.'));
+          const timeout = setTimeout(fail, 30000);
+          channel.port1.onmessage = e => { clearTimeout(timeout); channel.port1.close(); e.data ? resolve() : fail(); };
+          worker.postMessage({ type: 'SAVE_TOPIC_ITEM', path }, [channel.port2]);
+        });
+        completed++;
+      }
+      status.textContent = 'Saved on this device · ' + urls.length + ' photos. Refresh downloads after an app update.';
+    } catch (error) { status.textContent = error.message; }
+    finally { button.disabled = false; }
+  }
+
   function vHome(r) {
     const saved = store.get(SAVE, null), due = deckKeys('due').length, total = deckKeys('all').length;
     const resume = saved && saved.v === 2 ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(saved.label) + '</span><span class="s">' + (saved.flat ? 'Image MCQs · question ' + (saved.pos + 1) + ' of ' + saved.flat.length : 'Station ' + (saved.idx + 1) + ' of ' + saved.keys.length) + '</span></div><button class="btn small" data-a="scdiscard">Discard</button><button class="btn primary small" data-a="scresume">' + I.play + 'Resume</button></div>' : '';
@@ -508,7 +663,11 @@
       return D.wrap(head + '<p class="lead">Gross anatomy stations without pictures. Each one describes the specimen in words: picture it, then answer as you would at the station.</p>' + resume +
       '<div class="list">' + deckRow + row(base(r) + '/theory/set/tset-all', I.folders, 'All topics, mixed', td ? td.stations.length + ' stations' : 'Loading…') + sysRows + '</div>'); }
     if (tab === 'mcq') {
-      const ready = SC.data.gross && SC.data.grossorig && SC.data.mastery && SC.opts; if (!ready) loadAll().then(() => D.render(), () => {});
+      const ready = SC.data.gross && SC.data.grossorig && SC.data.mastery && SC.opts;
+      if (!ready && !SC.loadFailed) Promise.all(['gross','grossorig','mastery'].map(load)).then(() => D.render(), () => {
+        SC.loadFailed = true;
+        D.render();
+      });
       const P = mqPicker(), pool = ready ? mqPool(P) : [], qn = pool.reduce((a, x) => a + mqList(x).length, 0);
       const sys = ready ? SC.data.grossorig.systems : [];
       const cnt = id => ready ? mqPool(Object.assign({}, P, { sys: [id] })).reduce((a, x) => a + mqList(x).length, 0) : 0;
@@ -517,10 +676,11 @@
       const specN = v => ready ? mqPool(Object.assign({}, P, { spec: v, sys: sys.map(x => x.id) })).reduce((a, x) => a + mqList(x).length, 0) : 0;
       const specTabs = '<div class="seg sctabs mqspec" role="tablist" aria-label="Specimen type">' + [['bone', 'Bones'], ['model', 'Models'], ['cadaver', 'Cadaveric']].map(([v, l]) =>
         '<button role="tab" data-a="scset" data-f="mqspec" data-v="' + v + '" aria-selected="' + (P.spec === v) + '" aria-pressed="' + (P.spec === v) + '">' + l + (ready ? '<small>' + specN(v) + ' questions</small>' : '') + '</button>').join('') + '</div>';
-      return D.wrap(head + '<p class="lead">See the bone, model or specimen, then pick the right answer. A quick way to cover a lot.</p>' + resume +
+      return D.wrap(head + '<p class="lead">Choose a specimen and regions to practise.</p>' + resume +
         specTabs + '<div class="h2row"><h2>Choose topics</h2><button class="linkbtn" data-a="scmqall">' + (allOn ? 'Clear' : 'Select all') + '</button></div>' +
-        (ready ? (folders ? '<div class="folders">' + folders + '</div>' : '<p class="empty">No ' + (P.spec === 'cadaver' ? 'cadaveric' : P.spec) + ' questions yet. More are being added.</p>') : '<p class="hint">Loading topics…</p>') +
-        '<button class="btn primary big" data-a="scmqstart"' + (qn ? '' : ' disabled') + '>' + I.play + (qn ? 'Start ' + qn + ' questions · ' + pool.length + ' images' : P.sys.length ? 'No questions here yet' : 'Choose at least one topic') + '</button>' +
+        (ready ? (folders ? '<div class="folders scregions">' + folders + '</div>' : '<p class="empty">No ' + (P.spec === 'cadaver' ? 'cadaveric' : P.spec) + ' questions yet. More are being added.</p>') : SC.loadFailed ? '<button class="btn" data-a="scfetch">Topics unavailable · Retry</button>' : '<p class="hint">Loading topics…</p>') +
+        (ready && pool.length ? drillMenu(P, pool) : '') +
+        '<button class="btn primary big" data-a="scmqstart"' + (qn ? '' : ' disabled') + '>' + I.play + (qn ? P.minutes > 0 ? 'Start ' + P.minutes + ' min revision' : 'Start ' + qn + ' questions · ' + pool.length + ' images' : P.sys.length ? 'No questions here yet' : 'Choose at least one topic') + '</button>' +
         '<div class="scopts' + (SC.moreOpen ? ' open' : '') + '"><button class="scmorebtn" data-a="scmore" aria-expanded="' + !!SC.moreOpen + '"><span><b>More options</b><small>' + esc(({ all: 'All photo sets', mastery: 'Label every part only', grossorig: 'DOMiNANCE Originals only', gross: 'Past stations only' })[P.src] + ' · ' + (P.order === 'set' ? 'In order' : 'Shuffled')) + '</small></span><span class="chev" aria-hidden="true">' + (SC.moreOpen ? '▴' : '▾') + '</span></button>' +
         (SC.moreOpen ? '<div class="setup"><div class="field"><span class="lbl">Questions from</span>' + seg('mqsrc', [['all', 'All'], ['mastery', 'Label every part'], ['grossorig', 'DOMiNANCE Originals'], ['gross', 'Past stations']], P.src) + '<p class="hint">Label every part: one photo, every structure pinned in turn.</p></div>' +
         '<div class="field"><span class="lbl">Order</span>' + seg('mqorder', [['mix', 'Shuffled'], ['set', 'In order']], P.order) + '</div></div>' : '') + '</div>' +
@@ -564,7 +724,7 @@
       return '<div class="resrow static"><span class="rt">' + esc(st.name || st.title) + '<small>' + esc(COLL[st.coll] || '') + '</small></span><span class="rc ' + lab[2] + '">' + lab[1] + '</span><span class="rw' + (dk[k].due <= now ? ' now' : '') + '">' + when(dk[k].due) + '</span></div>'; }).join('');
     const nMast = Object.keys(store.get(MASTERED, {})).length;
     return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: 'Review', href: location.hash }]) + '<h1>Review</h1>' +
-      '<p class="lead">Stations you rate come back here at the right time: <b>Didn\'t know</b> at the end of the session and tomorrow, <b>Partly</b> in 2 days, <b>Knew it</b> in 4 days, then less and less often. Knowing a station three reviews in a row takes it off the list.</p>' +
+      '<p class="lead">Stations you rate come back here at the right time: <b>Didn\'t know</b> at the end of the session and tomorrow, <b>Partly</b> in 2 days, <b>Knew it</b> in 4 days, then less and less often. After the first correct rating, knowing a station on three successive reviews takes it off the list.</p>' +
       (keys.length ? '<button class="btn primary big" data-a="scdeckstart" data-v="due"' + (due.length ? '' : ' disabled') + '>' + I.play + (due.length ? 'Review ' + due.length + ' due now' : 'Nothing due right now') + '</button>' +
         (keys.length > due.length ? '<button class="btn big" data-a="scdeckstart" data-v="all">Practise all ' + keys.length + ' anyway</button>' : '') +
         '<h2>In your list</h2><div class="reslist">' + rows + '</div>' + (nMast ? '<p class="hint">' + nMast + ' station' + (nMast === 1 ? '' : 's') + ' mastered and taken off the list.</p>' : '') +
@@ -584,7 +744,7 @@
     const more = (r.mcq ? '' : '<div class="field"><span class="lbl">Answering</span>' + seg('answer', [['reveal', 'Flashcard'], ['type', 'Type one-word answers']], s.answer === 'mcq' ? 'reveal' : s.answer) + '</div>') +
       (ex || r.mcq ? '' : '<div class="field"><span class="lbl">Show answers</span>' + seg('show', [['each', 'One question at a time'], ['all', 'All at once']], s.show) + '</div>') +
       '<div class="field"><span class="lbl">Time per station</span>' + seg('timer', timerOpts, ex && s.timer === 'off' ? '2' : s.timer) +
-      (ex ? '<p class="schint">The real exam gives 3–4 min a station. Practising at 2 min builds speed.</p>' : '') +
+      (ex ? '<p class="schint">Choose the time specified for your practical. The exam clock continues if you leave or reload.</p>' : '') +
       (s.timer === 'custom' ? '<div class="scrow"><input type="number" class="sccustom" min="0.5" max="30" step="0.5" value="' + esc(s.timerMin) + '" aria-label="Minutes per station"><span>minutes</span></div>' : '') + '</div>' +
       (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, s.count) + '</div>' : '');
     return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }].concat(isDeck ? [] : [{ label: COLL[coll], href: base(r) + '/' + coll }]).concat([{ label: title || id, href: location.hash }])) +
@@ -595,6 +755,7 @@
       '</div><button class="btn primary big" data-a="scstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start</button>' +
       '<div class="scopts' + (SC.moreOpen ? ' open' : '') + '"><button class="scmorebtn" data-a="scmore" aria-expanded="' + !!SC.moreOpen + '"><span><b>More options</b><small>' + esc(sumBits.join(' · ')) + '</small></span><span class="chev" aria-hidden="true">' + (SC.moreOpen ? '▴' : '▾') + '</span></button>' +
       (SC.moreOpen ? '<div class="setup">' + more + '</div>' : '') + '</div>' +
+      (!isDeck ? downloadButton(pool) : '') +
       (isDeck && deckKeys('all').length ? '<p class="center"><button class="linkbtn" data-a="scclearDeck">Empty the review list</button></p>' : ''));
   }
 
@@ -623,11 +784,12 @@
     if (reported()[rid(s, q)]) { z.remove(); D.toast('You already reported this. Thanks, we\'re on it.'); return; }
     btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Sending…'; err.hidden = true;
     const t = SC.run && SC.run.typed[keyOf(s) + ':' + q.k], dsys = ((SC.data[s.coll] || {}).systems || []).find(x => x.id === s.system);
+    const reverse = SC.run?.drill === 'locate' ? mqCur(SC.run).q : null;
     const body = { qid: rid(s, q), reason: REASONS[+pick.dataset.i], note: (z.querySelector('#scrnote').value || '').trim() + (t && t.mcq ? ' [picked: ' + t.text + ']' : ''),
-      course: 'Steeplechase · ' + (COLL[s.coll] || s.coll), topic: (dsys ? dsys.title + ' › ' : '') + s.id + ' part ' + q.k, stem: (q.text + ' → ' + (q.answer || (q.points || []).join('; '))).slice(0, 400), collection: ('sc-' + s.coll).slice(0, 20), page: location.href, website: '' };
+      course: 'Steeplechase · ' + (COLL[s.coll] || s.coll), topic: (dsys ? dsys.title + ' › ' : '') + s.id + ' part ' + q.k, stem: (reverse ? reverse.text + ' → ' + reverse.answer + ' ' + reverse.explain : q.text + ' → ' + (q.answer || (q.points || []).join('; '))).slice(0, 400), collection: ('sc-' + s.coll).slice(0, 20), page: location.href, website: '' };
     try {
       const r = await fetch('/api/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      if (!r.ok) throw new Error(r.status === 503 ? 'Reporting isn\'t switched on yet. Please try again later.' : 'Couldn\'t send. Please try again.');
+      if (!r.ok || !(await r.json()).ok) throw new Error(r.status === 503 ? 'Reporting isn\'t switched on yet. Please try again later.' : 'Couldn\'t send. Please try again.');
       const m = reported(); m[body.qid] = Date.now(); store.set('dq.reported', m);
       z.remove(); D.toast('🕶️ Agent DMC: Report received. We\'re on it.');
     } catch (e) { btn.removeAttribute('aria-disabled'); btn.textContent = 'Send report'; err.hidden = false; err.textContent = e && e.message && !/fetch/i.test(e.message) ? e.message : 'Couldn\'t send. Check your connection and try again.'; }
@@ -640,12 +802,15 @@
   /* ---------- zoom and learn more ---------- */
   function sheet(cls, label, inner) {
     const z = document.createElement('div'); z.className = cls; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', label); z.innerHTML = inner;
-    const close = () => { z.remove(); document.removeEventListener('keydown', onKey); }, onKey = e => { if (e.key === 'Escape') close(); };
+    const close = () => { z.dispatchEvent(new Event('closing')); z.remove(); document.removeEventListener('keydown', onKey); }, onKey = e => { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', onKey); z.addEventListener('click', e => { if (e.target === z || e.target.closest('[data-close]')) close(); });
     document.body.appendChild(z); const f = z.querySelector('[data-close]'); if (f) f.focus(); return z;
   }
   function openZoom(other) {
     const st = other || cur(), im = st.image; if (!im) return;
+    const pins = (pinSource(st) || {}).pins || [];
+    const prior = SC.viewport && SC.viewport.src === im.src ? SC.viewport : null;
+    const signature = JSON.stringify(pins);
     const z = sheet('sczoom', 'Enlarged image', '<div class="zbar"><span class="zt">' + esc(other ? 'Clear photo of the same specimen' : st.title || '') + '</span><span class="zlv" aria-live="polite">100%</span><button class="iconbtn" data-z="-" aria-label="Zoom out">−</button><button class="iconbtn" data-z="0" aria-label="Fit to screen">Fit</button><button class="iconbtn" data-z="+" aria-label="Zoom in">+</button><button class="iconbtn" data-close aria-label="Close">' + I.x + '</button></div><div class="zpane"><div class="zin">' + figure(st, true) + '</div></div><p class="zhelp">Pinch or use + and − to zoom · drag to move · double-tap to zoom in</p>');
     const pane = z.querySelector('.zpane'), zin = z.querySelector('.zin'), lv = z.querySelector('.zlv');
     const ratio = im.w / im.h, fit = () => Math.min(pane.clientWidth, pane.clientHeight * ratio);
@@ -660,7 +825,27 @@
       pane.scrollLeft = fx * W + zin.offsetLeft - px; pane.scrollTop = fy * H + zin.offsetTop - py;
       lv.textContent = Math.round(level * 100) + '%';
     };
-    set(1);
+    const bounds = field => {
+      const values = pins.map(p => p[field]);
+      return [Math.min(...values), Math.max(...values)];
+    };
+    const [x0,x1] = bounds('x'), [y0,y1] = bounds('y');
+    const focus = () => {
+      const scale = pins.length ? Math.min(2.5, 1 / (.36 + Math.max(x1-x0, y1-y0))) : 1;
+      set(prior ? prior.level : scale);
+      const same = prior && prior.signature === signature;
+      const x = same ? prior.x : pins.length ? (x0+x1)/2 : .5;
+      const y = same ? prior.y : pins.length ? (y0+y1)/2 : .5;
+      pane.scrollLeft = zin.offsetLeft + x * zin.offsetWidth - pane.clientWidth/2;
+      pane.scrollTop = zin.offsetTop + y * zin.offsetHeight - pane.clientHeight/2;
+    };
+    focus();
+    const remember = () => {
+      SC.viewport = { src: im.src, signature, level,
+        x: (pane.scrollLeft + pane.clientWidth/2 - zin.offsetLeft) / zin.offsetWidth,
+        y: (pane.scrollTop + pane.clientHeight/2 - zin.offsetTop) / zin.offsetHeight };
+    };
+    z.addEventListener('closing', remember);
     z.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; const d = b.dataset.z; set(d === '0' ? 1 : level * (d === '+' ? 1.5 : 1 / 1.5)); });
     pane.addEventListener('wheel', e => { e.preventDefault(); const r = pane.getBoundingClientRect(); set(level * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
     // drag to pan (mouse), pinch to zoom (touch)
@@ -674,6 +859,7 @@
     const onKey = e => { if (!document.body.contains(z)) return document.removeEventListener('keydown', onKey); if (e.key === '+' || e.key === '=') set(level * 1.5); else if (e.key === '-') set(level / 1.5); else if (e.key === '0') set(1); };
     document.addEventListener('keydown', onKey);
     const onResize = () => { if (!document.body.contains(z)) return removeEventListener('resize', onResize); set(level); }; addEventListener('resize', onResize);
+    z.addEventListener('closing', () => { document.removeEventListener('keydown', onKey); removeEventListener('resize', onResize); });
   }
   function openLearn() {
     const s = cur(), L = learnOf(s) || {};
@@ -690,8 +876,20 @@
       stopTimer(); mcqRoute(r);
       const sub = r.sc || [];
       if (r.scTop === 'run' && !SC.run) { const s = store.get(SAVE, null); if (s && s.v === 2) SC.run = s; } // reopened after a reload: carry on where they were
-      await Promise.all(collsFor(r).map(load));
-      if (r.scTop === 'run') return SC.run ? vRun() : null;
+      const collections = collsFor(r);
+      await Promise.all(collections.map(load));
+      if (r.scTop === 'run' && collections.includes('past')) await load('originals').catch(() => {});
+      if (r.scTop === 'run') {
+        const R = SC.run;
+        if (!R) return null;
+        if (!byKey(R.keys[R.idx]) || R.keys.some(k => !byKey(k)) ||
+            (mcqMode(R) && (!mqFlat(R).length || !R.flat[R.pos] ||
+              R.flat.some(([i,k]) => !byKey(R.keys[i])?.questions.some(q => q.k === k && choicesFor(q)))))) {
+          stopTimer();
+          return D.wrap('<p class="banner">This saved session contains unavailable questions. Your progress is still saved. Reconnect and reload, or discard this session on the dashboard.</p><a class="btn" href="' + D.baseHash(R.route,'course') + '/sc">Steeplechase</a>');
+        }
+        return vRun();
+      }
       if (r.scTop === 'results') return SC.last ? vResults() : null;
       if (!sub[0]) return vHome(r);
       if (sub[0] === 'deck') return vDeck(r);
@@ -699,11 +897,13 @@
       if (sub[1] === 'grp') return vGroup(r, SC.data[sub[0]]);
       return vColl(r, SC.data[COLL_SUB[sub[0]] ? sub[0] : 'past']);
     },
-    after(r) { if (r.scTop === 'run' && SC.run) { startTimer(); prefetch(); }
-      const idle = window.requestIdleCallback || (f => setTimeout(f, 400)); idle(() => { loadAll().catch(() => {}); loadLearn().catch(() => {}); }); },
+    after(r) { if (r.scTop === 'run' && SC.run && document.querySelector('.scwrap')) { prefetch(); startTimer(); }
+      if (r.scTop === 'run' && SC.run && !mcqMode(SC.run)) loadLearn().catch(() => {}); },
     click(act, el) {
       const R = SC.run;
       switch (act) {
+        case 'scfetch': SC.loadFailed = false; D.render(); break;
+        case 'scdownload': downloadTopic(el); break;
         case 'scmore': SC.moreOpen = !SC.moreOpen; D.render(); break;
         case 'scset': { if (/^mq/.test(el.dataset.f)) { const P = mqPicker(); P[el.dataset.f.slice(2)] = el.dataset.v; store.set(MQSEL, P); D.render(); break; }
           if (el.dataset.f === 'deckwhich') { D.go(base(D.route()) + '/deck/all/' + el.dataset.v); break; } const s = getSetup(); s[el.dataset.f] = el.dataset.v; if (el.dataset.f === 'mode') s.timer = s.mode === 'exam' ? (s.timer === 'off' ? '2' : s.timer) : 'off'; store.set(SETUP, s); D.render(); break; }
@@ -713,11 +913,11 @@
           if (s.mode === 'exam' && s.timer === 'off') s.timer = '2';
           store.set(SETUP, Object.assign(getSetup(), { timerMin: s.timerMin }));
           const run = Object.assign({}, s, mcqRoute(r).mcq ? { answer: 'mcq', mode: 'practice', timer: 'off', kind: 'img' } : { answer: s.answer === 'mcq' ? 'reveal' : s.answer });
-          const next = newRun(r, el.dataset.scope, el.dataset.id, run); if (!next.keys.length) { D.toast('No stations match these settings. Choose another topic or mode.'); break; } SC.run = next; save(); D.go('#/sc/run'); break;
+          const next = newRun(r, el.dataset.scope, el.dataset.id, run); if (!next.keys.length) { D.toast('No stations match these settings. Choose another topic or mode.'); break; } if (!canStart()) break; SC.run = next; save(); D.go('#/sc/run'); break;
         }
         case 'scresume': SC.run = store.get(SAVE, null); if (SC.run && SC.run.v === 2) D.go('#/sc/run'); else { SC.run = null; store.del(SAVE); D.render(); } break;
         case 'sctab': store.set(TAB, el.dataset.v); D.go(D.baseHash(D.route(), 'course') + '/sc' + (el.dataset.v === 'mcq' ? '/mcq' : '')); break;
-        case 'scdiscard': store.del(SAVE); D.toast('Saved session discarded'); D.render(); break;
+        case 'scdiscard': SC.run = null; store.del(SAVE); D.toast('Saved session discarded'); D.render(); break;
         case 'screveal': reveal(); requestAnimationFrame(() => { const b = document.querySelector('.ratebox'); if (b && b.getBoundingClientRect().bottom > innerHeight - 80) b.scrollIntoView({ block: 'end', behavior: reduceMo() ? 'auto' : 'smooth' }); }); break;
         case 'scrate': rate(R.keys[R.idx], el.dataset.v); if (R.reviewing && R.reviewOne) { save(); keepScroll(D.render); break; } go(1); break;
         case 'scnext': go(1); break;
@@ -729,16 +929,24 @@
         case 'scbackres': finish(); break;
         case 'scmissed': { const L = SC.last, uniq = L.keys.filter((k, i) => L.keys.indexOf(k) === i && rateOf(L.rating[k]) !== 'got');
           if (!uniq.length) break;
-          SC.run = Object.assign({}, L, { keys: uniq, idx: 0, typed: {}, seed: null, shown: {}, rating: {}, requeued: {}, qshown: {}, left: null, reviewing: false, reviewOne: false, cheered: 0, mcqAns: {}, mcqOpen: null, started: Date.now(), label: 'Missed: ' + L.label.replace(/^Missed: /, '') }); save(); D.go('#/sc/run'); break; }
+          SC.run = Object.assign({}, L, { keys: uniq, idx: 0, typed: {}, seed: null, shown: {}, rating: {}, requeued: {}, qshown: {}, left: null, deadline: null, reviewing: false, reviewOne: false, cheered: 0, mcqAns: {}, mcqOpen: null, started: Date.now(), label: 'Missed: ' + L.label.replace(/^Missed: /, '') }); save(); D.go('#/sc/run'); break; }
+        case 'scoptions': R.openPos = R.pos; mqShow(); break;
         case 'scmqnext': mqGo(1); break;
         case 'scmarks': { SC.noMarks = !SC.noMarks; SC.noMarksKey = SC.noMarks ? el.dataset.key : null; document.body.classList.toggle('nomarks', SC.noMarks); document.querySelectorAll('.markbtn').forEach(b => { b.setAttribute('aria-pressed', SC.noMarks); b.textContent = SC.noMarks ? 'Show marks' : 'Plain photo'; }); break; }
         case 'scmqsys': { const P = mqPicker(), i = P.sys.indexOf(el.dataset.v); if (i >= 0) P.sys.splice(i, 1); else P.sys.push(el.dataset.v); store.set(MQSEL, P); D.render(); break; }
         case 'scmqall': { const P = mqPicker(), all = SC.data.grossorig.systems.map(x => x.id).filter(id => mqPool(Object.assign({}, P, { sys: [id] })).length); P.sys = P.sys.length >= all.length ? [] : all; store.set(MQSEL, P); D.render(); break; }
-        case 'scmqstart': { const r = D.route(), P = mqPicker(), list = mqPool(P), sys = SC.data.grossorig.systems.filter(x => P.sys.indexOf(x.id) >= 0).map(x => x.title);
-          if (!list.length) break;
-          SC.run = { v: 2, route: { year: r.year, sem: r.sem, course: r.course }, coll: 'mcq', label: ({ bone: 'Bones', model: 'Models', cadaver: 'Cadaveric' }[P.spec] || 'Image MCQs') + ': ' + (sys.length >= 6 ? 'all regions' : sys.join(', ')),
+        case 'scmqstart': { const r = D.route(), P = mqPicker(), drill = el.dataset.drill;
+          const scores = store.get(STRUCTURES, {});
+          const list = mqPool(P).filter(s => !drill || (s.coll === 'mastery' && drillParts(s, drill, scores).length)), sys = SC.data.grossorig.systems.filter(x => P.sys.indexOf(x.id) >= 0).map(x => x.title);
+          if (!list.length || !canStart()) break;
+          SC.run = { v: 2, route: { year: r.year, sem: r.sem, course: r.course }, coll: 'mcq', drill, recall: P.recall === 'yes', minutes: Number(P.minutes) || 0,
+            seed: Math.random().toString(36).slice(2), label: ({ bone: 'Bones', model: 'Models', cadaver: 'Cadaveric' }[P.spec] || 'Image MCQs') + ': ' + (sys.length >= 6 ? 'all regions' : sys.join(', ')),
             settings: Object.assign(getSetup(), { answer: 'mcq', mode: 'practice', timer: 'off', kind: 'img', count: 'all' }),
             keys: (P.order === 'mix' ? D.shuffle(list) : list).map(keyOf), idx: 0, typed: {}, shown: {}, qshown: {}, rating: {}, requeued: {}, left: null, started: Date.now() };
+          if (drill) SC.run.only = Object.fromEntries(list.map(s => [keyOf(s), drillParts(s, drill, scores).map(q => q.k)]));
+          SC.run.initialOnly = SC.run.only;
+          SC.run.initialKeys = SC.run.keys;
+          mqFlat(SC.run);
           save(); D.go('#/sc/run'); break; }
         case 'scmqprev': if (SC.run.pos > 0) mqGo(-1); break;
         case 'scmqgrid': mqGrid(); break;
@@ -749,15 +957,15 @@
         case 'scmqretry': { const L = SC.last, only = {}, keys = [];
           L.flat.forEach(x => { const key = L.keys[x[0]], t = L.typed[key + ':' + x[1]]; if (t && t.res) return; if (!only[key]) { only[key] = []; keys.push(key); } only[key].push(x[1]); });
           if (!keys.length) break;
-          SC.run = Object.assign({}, L, { keys, only, flat: null, pos: 0, idx: 0, typed: {}, seed: null, shown: {}, rating: {}, requeued: {}, flags: {}, streak: 0, mqScore: null, started: Date.now(), label: 'Retry: ' + L.label.replace(/^Retry: /, '') }); save(); D.go('#/sc/run'); break; }
+          SC.run = Object.assign({}, L, { keys, only, flat: null, pos: 0, idx: 0, typed: {}, seed: Math.random().toString(36).slice(2), openPos: null, until: null, shown: {}, rating: {}, requeued: {}, flags: {}, streak: 0, mqScore: null, started: Date.now(), label: 'Retry: ' + L.label.replace(/^Retry: /, '') }); save(); D.go('#/sc/run'); break; }
         case 'screport': reportSheet(el.dataset.key, el.dataset.k); break;
         case 'screason': el.parentNode.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === el))); break;
         case 'scpart': { el.parentNode.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === el))); el.closest('.screpov').dataset.k = el.dataset.v; break; }
         case 'scrsend': sendReport(el.closest('.screpov')); break;
-        case 'scjump': { const o = el.closest('.overlay'); if (o) o.remove(); commitTyped(); R.idx = +el.dataset.i; R.left = null; save(); D.render(); scrollTo(0, 0); break; }
+        case 'scjump': { const o = el.closest('.overlay'); if (o) o.remove(); commitTyped(); R.idx = +el.dataset.i; R.left = null; R.deadline = null; save(); D.render(); scrollTo(0, 0); break; }
         case 'sccount': { const t = R.typed[el.dataset.key]; if (t) t.res = 'self'; save(); D.render(); break; }
         case 'scexit': commitTyped(); save(); exitSheet(); break;
-        case 'scleave': { const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); commitTyped(); save(); stopTimer(); D.go(D.baseHash(R.route, 'course') + '/sc'); D.toast('Progress saved. Resume it from Steeplechase'); break; }
+        case 'scleave': { if (!exam(R)) R.deadline = null; const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); commitTyped(); save(); stopTimer(); D.go(D.baseHash(R.route, 'course') + '/sc'); D.toast('Progress saved. Resume it from Steeplechase'); break; }
         case 'scend': { const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); if (mcqMode(SC.run)) mqFinish(); else finish(); break; }
         case 'scq': revealOne(el.dataset.k); break;
         case 'scpick': { if (mcqMode(SC.run)) { mqPick(+el.dataset.i); break; }
@@ -769,24 +977,32 @@
         case 'scclearhist': { const r = D.route(); if (confirm('Clear your recent Steeplechase sessions?')) { store.del('dq.sc.hist.' + r.year + '/' + r.course); D.toast('Recent sessions cleared'); D.render(); } break; }
         case 'scclearDeck': if (confirm('Empty the review list? All stations and their review dates will be removed.')) { store.del(DECK); store.del(MASTERED); D.toast('Review list emptied'); D.go(base(D.route())); } break;
         case 'scdeckstart': { const r = D.route(), st = Object.assign(getSetup(), { mode: 'practice', timer: 'off', count: 'all', kind: 'all', answer: getSetup().answer === 'mcq' ? 'reveal' : getSetup().answer });
-          r.sc = ['deck', 'all', el.dataset.v]; SC.run = newRun(r, 'all', el.dataset.v, st); SC.run.label = 'Review'; if (!SC.run.keys.length) break; save(); D.go('#/sc/run'); break; }
-        case 'scmcq': R.mcqOpen = R.keys[R.idx]; D.render(); break;
-        case 'scmcqpick': R.mcqAns = R.mcqAns || {}; R.mcqAns[R.keys[R.idx] + ':' + el.dataset.q] = el.dataset.k; D.render(); break;
+          const next = newRun({ ...r, sc: ['deck'] }, 'all', el.dataset.v, st);
+          if (!next.keys.length || !canStart()) break;
+          SC.run = next; SC.run.label = 'Review'; save(); D.go('#/sc/run'); break; }
+        case 'scmcq': R.mcqOpen = R.keys[R.idx]; save(); D.render(); break;
+        case 'scmcqpick': R.mcqAns = R.mcqAns || {}; R.mcqAns[R.keys[R.idx] + ':' + el.dataset.q] = el.dataset.k; save(); D.render(); break;
         case 'sczoom': openZoom(); break;
         case 'scimgretry': { const pic = el.closest('.scpic'), img = pic && pic.querySelector('img'); if (img) { pic.classList.remove('err'); const u = img.src; img.removeAttribute('srcset'); img.src = ''; img.src = u + (u.includes('?') ? '&' : '?') + 'r=' + Date.now(); } break; }
         case 'sclearn': loadLearn().then(openLearn); break;
         case 'scretry': { const L = SC.last, uniq = L.keys.filter((k, i) => L.keys.indexOf(k) === i);
-          SC.run = Object.assign({}, L, { flat: null, only: null, seed: null, pos: 0, flags: {}, streak: 0, mqScore: null, cheered: 0, keys: L.settings.mode === 'exam' || L.mqScore ? uniq : D.shuffle(uniq), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, qshown: {}, left: null, reviewing: false, mcqAns: {}, mcqOpen: null, started: Date.now() }); save(); D.go('#/sc/run'); break; }
+          SC.run = Object.assign({}, L, { flat: null, only: L.initialOnly, seed: Math.random().toString(36).slice(2), openPos: null, until: null, pos: 0, flags: {}, streak: 0, mqScore: null, cheered: 0, keys: L.initialKeys || (L.settings.mode === 'exam' || L.mqScore ? uniq : D.shuffle(uniq)), idx: 0, typed: {}, shown: {}, rating: {}, requeued: {}, qshown: {}, left: null, deadline: null, reviewing: false, mcqAns: {}, mcqOpen: null, started: Date.now() }); save(); D.go('#/sc/run'); break; }
       }
     },
     keydown(e) {
       const inField = e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+      if (document.querySelector('[role=dialog]')) return;
       if (!inField && SC.run && document.getElementById('main') && document.querySelector('.scwrap') && !document.querySelector('.sczoom,.sclearn,.scexitov') && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const q = sel => { const b = document.querySelector(sel); if (b) { e.preventDefault(); b.click(); return true; } return false; };
         const k = e.key;
+        if ((k === 'Enter' || k === ' ') && e.target.matches('[data-a=sczoom]')) {
+          e.preventDefault(); openZoom(); return;
+        }
+        if ((k === 'Enter' || k === ' ') && e.target.matches('button,a')) return;
         if (document.querySelector('.mqrun')) {
           const n = '12345'.indexOf(k) >= 0 ? +k : 'abcde'.indexOf(k.toLowerCase()) + 1;
           if (k.length === 1 && n > 0) { if (q('.scopts:not(.done) .opt:nth-child(' + n + ')')) return; }
+          if ((k === 'Enter' || k === ' ') && q('[data-a=scoptions]')) return;
           if (k === 'Enter' || k === 'ArrowRight') { if (q('[data-a="scmqnext"]')) return; }
           if (k === 'ArrowLeft') { if (q('[data-a="scmqprev"]:not([aria-disabled])')) return; e.preventDefault(); return; }
           if (k === 'z' || k === 'Z') { if (q('[data-a="sczoom"]')) return; }
@@ -806,6 +1022,7 @@
       if (ins[i + 1]) ins[i + 1].focus(); else { const b = document.querySelector('[data-a="screveal"],[data-a="scnext"]'); if (b) b.click(); }
     },
     stop: stopTimer,
+    _load: load, _choicesFor: choicesFor, _locate: locate, _drillParts: drillParts,
     _check: check, _norm: norm, _credited: credited, _pointersSvg: pointersSvg
   };
 })();

@@ -14,7 +14,12 @@
   const fmtTime = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; };
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {
+      if (!this.warned && (k === 'dq.sc.run' || k.startsWith('dq.save.'))) {
+        this.warned = true;
+        toast('Progress could not be saved. Check browser storage before leaving.');
+      }
+    } },
     del(k) { try { localStorage.removeItem(k); } catch (e) { } },
     keys(prefix) { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) out.push(k); } } catch (e) { } return out; }
   };
@@ -187,7 +192,12 @@
     if (!S_loading[key]) S_loading[key] = loadCourse(key, course, low).finally(() => { delete S_loading[key]; });
     return S_loading[key];
   }
+  function conserveData() {
+    const c = navigator.connection;
+    return c && (c.saveData || /^(slow-)?2g$/.test(c.effectiveType));
+  }
   function prefetchCourses(r) {
+    if (conserveData()) return;
     const year = yearById(r.year); if (!year) return;
     const sems = r.sem ? [(year.semesters || []).find(s => s.id === r.sem)] : (year.semesters ? [] : [null]);
     // warm the cache quietly, one course at a time and at low priority, so a tap opens instantly
@@ -634,7 +644,7 @@
     sh.sending = true; sh.err = ''; render();
     try {
       const r = await fetch('/api/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      if (!r.ok) throw new Error(r.status === 503 ? 'Reporting isn\'t switched on yet. Please try again later.' : 'Couldn\'t send. Please try again.');
+      if (!r.ok || !(await r.json()).ok) throw new Error(r.status === 503 ? 'Reporting isn\'t switched on yet. Please try again later.' : 'Couldn\'t send. Please try again.');
       const m = reported(); m[sh.id] = Date.now(); store.set('dq.reported', m);
       S.sheet = null; render(); toast('🕶️ Agent DMC: Report received. We\'re on it.');
     } catch (e) { sh.sending = false; sh.err = e && e.message && !/fetch/i.test(e.message) ? e.message : 'Couldn\'t send. Check your connection and try again.'; render(); }
@@ -1130,7 +1140,7 @@
       reg.update().catch(() => {});
       setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
       // once the page has settled, let the worker fetch the rest of the bank for offline use
-      const warm = () => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ type: 'WARM' })).catch(() => {});
+      const warm = () => !conserveData() && navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ type: 'WARM' })).catch(() => {});
       setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 8000 }) : warm()), 6000);
     }).catch(() => {});
   });
