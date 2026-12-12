@@ -1,0 +1,75 @@
+"""Read-only structural audit. Run from the repository root with Pillow."""
+from pathlib import Path
+import ast
+import json
+import csv
+from collections import Counter
+from PIL import Image
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding='utf8'))
+
+def resources(obj):
+    if isinstance(obj, list):
+        for item in obj:
+            yield from resources(item)
+    if isinstance(obj, dict):
+        for key,value in obj.items():
+            if key in ('past','curated') and isinstance(value,list):
+                yield from value
+            else:
+                yield from resources(value)
+
+bank = sorted(set(resources(load('data/catalog.json'))))
+counts = Counter()
+for file in bank:
+    data = load(file)
+    questions = data.get('questions',[]) + [q for s in data.get('sets',[]) for q in s['questions']]
+    assert len({q['id'] for q in questions}) == len(questions), file
+    for q in questions:
+        labels = [o.get('label',chr(65+i)) if isinstance(o,dict) else chr(65+i) for i,o in enumerate(q['options'])]
+        assert len(set(labels))==len(labels)>1 and q['stem'].strip(), (file,q['id'])
+        if q.get('type')=='true-false':
+            assert all(q['answerByOption'].get(k) in ('T','F') for k in labels), (file,q['id'])
+            counts['true/false']+=1
+        else:
+            assert q.get('correctAnswer',q.get('answer')) in labels, (file,q['id'])
+            counts['single best']+=1
+print(len(bank),'catalog question files',counts)
+records = list(csv.DictReader(open('editor/sc-source/master_identifications_v4.csv',encoding='utf8')))
+pending = {r['folder']+'/'+r['file'] for r in records if r['final_verification_status'].startswith(('Unresolved','Needs adjudication'))}
+print(len(pending),'reference rows awaiting adjudication or identification')
+all_images, primary, tips = set(), set(), set()
+spec = next(ast.literal_eval(n.value) for n in ast.parse(Path('editor/tools/model-pins.py').read_text()).body
+            if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='SPEC')
+for coll in ['past','originals','gross','grossorig','mastery','theory']:
+    stations = load('data/steeplechase/'+coll+'.json')['stations']
+    print(coll,len(stations),'stations',sum(len(s['questions']) for s in stations),'parts',
+          sum(bool(s.get('hidden')) for s in stations),'hidden')
+    for s in stations:
+        im = s.get('image')
+        if not im:
+            continue
+        primary.add(im['src'])
+        if not s.get('hidden') and im.get('key','').startswith('orig/'):
+            assert im['key'][5:] not in pending,s['id']
+        for name in ['src','src2x']:
+            if not im.get(name):
+                continue
+            with Image.open(im[name]) as photo:
+                photo.load()
+                w,h=photo.size
+                assert abs(w/h/(im['w']/im['h'])-1)<.005,im[name]
+                if name=='src':
+                    assert (w,h)==(im['w'],im['h']), im[name]
+            all_images.add(im[name])
+        for row in [s]+s['questions']:
+            for pin in row.get('pins',[]):
+                tips.add((im['src'],pin['x'],pin['y']))
+        if s['id'] in spec:
+            for q in s['questions']:
+                c,x,y,text=spec[s['id']][2][q['k']]
+                assert text==q['text'],(s['id'],q['k'])
+                if c:
+                    assert q['pins']==[dict(x=x,y=y,c=c)],(s['id'],q['k'])
+print(len(primary),'primary images',len(all_images),'files with variants',len(tips),'distinct photo/coordinate combinations')

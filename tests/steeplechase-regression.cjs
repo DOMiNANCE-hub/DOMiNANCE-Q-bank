@@ -75,3 +75,107 @@ for (const [q,input,expected] of cases) test(input, () => assert.equal(sc._check
 test('a near match needs manual confirmation', () => { assert.equal(sc._credited('close'),false); assert.equal(sc._credited('self'),true); });
 test('static pointer renderer preserves label and tip', () => { const s=sc._pointersSvg({pointers:[{x:.2,y:.3,l:'A'}]},900,600); assert.match(s,/class="scp"/); assert.match(s,/>A<\/text>/); });
 test('service worker syntax', () => new vm.Script(fs.readFileSync('sw.js','utf8')));
+
+const read = name => JSON.parse(fs.readFileSync('data/steeplechase/' + name + '.json'));
+const library = read('mcqopts');
+const collections = ['gross','grossorig','mastery','past','originals','theory'];
+const stations = collections.flatMap(name => read(name).stations);
+const byId = new Map(stations.map(s => [s.id,s]));
+const part = (id,k) => byId.get(id).questions.find(q => q.k === k);
+
+test('station and question identity, visible answer coverage and linked keys', () => {
+  assert.equal(byId.size, stations.length);
+  for (const s of stations) {
+    assert.equal(new Set(s.questions.map(q => q.k)).size, s.questions.length, s.id);
+    if (s.hidden) continue;
+    for (const q of s.questions) {
+      assert.ok(q.text && (q.answer || q.points?.length), s.id + q.k);
+      if (q.type === 'short') assert.equal(sc._check(q,q.answer),'exact',s.id+q.k);
+      if (q.opts) assert.equal(new Set(q.opts).size,q.opts.length,s.id+q.k);
+      if (q.multi) {
+        assert.equal(q.pins.length,q.multi.length);
+        assert.deepEqual(q.pins.map(p => p.c),q.multi);
+        for (const option of q.opts) assert.equal(option.split(' | ').length,q.pins.length);
+      }
+    }
+    for (const linked of s.mcq || []) {
+      assert.equal(linked.options.filter(o => o.k === linked.answer).length,1,s.id);
+      assert.ok(linked.why,s.id);
+    }
+  }
+});
+
+test('every stored photo and pin, including repeats and hidden records', () => {
+  for (const s of stations) {
+    if (s.image) for (const file of [s.image.src,s.image.src2x].filter(Boolean)) {
+      assert.ok(fs.statSync(file).size > 0,file);
+    }
+    for (const row of [s,...s.questions]) for (const p of row.pins || []) {
+      assert.ok(s.image,s.id);
+      for (const k of ['x','y','hx','hy']) {
+        if (k.startsWith('h') && p[k] == null) continue;
+        assert.ok(Number.isFinite(p[k]) && p[k]>=0 && p[k]<=1,s.id+' '+k);
+      }
+      if (row !== s && s.pins) assert.ok(s.pins.some(t => t.c===p.c && t.x===p.x && t.y===p.y),s.id);
+    }
+  }
+});
+test('fibular head and neck stay at the knee end in every related question', () => {
+  for (const q of byId.get('MP-17').questions) {
+    const x = q.pins[0].x;
+    assert.ok(q.k.startsWith('p3') ? x<.2 : x>.8);
+  }
+});
+test('compound answers require both requested elements', () => {
+  for (const [id,k,bad,good] of [
+    ['GP-OL23','c','baroreceptor','carotid sinus baroreceptor'],
+    ['GO-M07','a','tricuspid','tricuspid valve 3 cusps'],
+    ['GO-M03','e','cricoid','cricoid C6'],
+    ['GP-OL38','d','left umbilical vein','ligamentum teres left umbilical vein'],
+    ['GP-OL47','b','vomer and ethmoid','perpendicular plate of ethmoid vomer septal cartilage'],
+    ['GP-G03','b','biceps tendon','long head of biceps tendon'],
+    ['GP-OL09','c','pericardial cavity','serous fluid'],
+    ['GP-OL45','d','levator ani','puborectalis']
+  ]) {
+    assert.equal(sc._credited(sc._check(part(id,k),bad)),false,id);
+    assert.equal(sc._check(part(id,k),good),'exact',id);
+  }
+});
+test('answer library keeps organ-specific options separate', async () => {
+  const w = {DQ:{...window.DQ, getJSON: async path => JSON.parse(fs.readFileSync(path))}};
+  vm.runInNewContext(fs.readFileSync('sc.js','utf8'),{window:w});
+  await w.DQSC._load('gross');
+  for (const [name,options] of Object.entries(library)) {
+    assert.equal(new Set(options).size,options.length,name);
+    assert.deepEqual(w.DQSC._choicesFor({answer:name}),options);
+  }
+  assert.equal(w.DQSC._choicesFor(part('GP-OL13','vi'))[0],library['Diaphragmatic (inferior) surface'][0]);
+});
+test('reverse drills keep the correct pin, do not mutate the station and restore the same letter', () => {
+  for (const s of read('mastery').stations) {
+    const before = JSON.stringify(s);
+    const pool = sc._drillParts(s,'locate',{});
+    for (const q of pool) {
+      const r = sc._locate(s,q,'test');
+      assert.equal(r.answer,sc._locate(s,q,'test').answer);
+      assert.ok(r.display.length>=2 && r.display.length<=4);
+      const selected = r.pins[r.display.indexOf(r.answer)];
+      assert.equal(selected.x,q.pins[0].x);
+      assert.equal(selected.y,q.pins[0].y);
+    }
+    assert.equal(JSON.stringify(s),before);
+  }
+});
+test('weak structures graduate after two correct responses', () => {
+  const s=byId.get('MP-17'), entry={attempts:3,right:2,streak:1};
+  const scores={'head of the fibula':entry};
+  assert.equal(sc._drillParts(s,'weak',scores).length,1);
+  entry.streak=2;
+  assert.equal(sc._drillParts(s,'weak',scores).length,0);
+});
+test('anatomical singulars ending in s retain the final letter', () => {
+  for (const word of ['Humerus','Glans penis','Psoas major','Ductus deferens']) {
+    assert.equal(sc._credited(sc._check({answer:word},word.replace(/s\b/,''))),false,word);
+  }
+  assert.equal(sc._check({answer:'Goblet cells'},'Goblet cell'),'exact');
+});

@@ -1,0 +1,227 @@
+"""Run from repository root with Python Playwright and Chromium installed."""
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from shutil import which
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+class Quiet(SimpleHTTPRequestHandler):
+    version = ''
+
+    def do_GET(self):
+        if self.path == '/sw.js':
+            data = Path('sw.js').read_text()
+            if self.version:
+                data = data.replace('dq-v156','dq-v156-' + self.version)
+            body = data.encode()
+            self.send_response(200)
+            self.send_header('Content-Type','text/javascript')
+            self.send_header('Content-Length',str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        else:
+            super().do_GET()
+
+    def log_message(self, *_):
+        pass
+
+server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
+Thread(target=server.serve_forever, daemon=True).start()
+url = f'http://127.0.0.1:{server.server_port}/#/'
+sc = url + 'hb2/anatomy/sc/'
+
+def check(browser, width):
+    ctx = browser.new_context(viewport={'width':width,'height':812},
+                              is_mobile=width<500, has_touch=width<500,
+                              device_scale_factor=3 if width<500 else 1)
+    p = ctx.new_page()
+    errors = []
+    p.on('pageerror', lambda e: errors.append(str(e)))
+    p.set_default_timeout(5000)
+    def sel(css):
+        return p.locator(css).first
+    def action(name):
+        sel('[data-a="'+name+'"]').click()
+    def fits():
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), p.url
+    def saved():
+        return p.evaluate("JSON.parse(localStorage.getItem('dq.sc.run'))")
+    def reset():
+        p.evaluate('localStorage.clear()')
+        p.goto('about:blank')
+    p.goto(sc+'mcq')
+    p.wait_for_function('!!navigator.serviceWorker.controller')
+    sel('.scdrills summary').click()
+    fits()
+    sel('[data-f=mqrecall][data-v=yes]').click()
+    sel('[data-f=mqminutes][data-v="5"]').click()
+    sel('[data-drill=locate]').click()
+    expect(sel('#scquick')).to_be_visible()
+    expect(sel('[data-a=scpick]')).to_have_count(0)
+    p.keyboard.press('a')
+    assert not saved()['typed']
+    p.keyboard.press('Enter')
+    expect(sel('[data-a=scpick]')).to_be_visible()
+    fits()
+    lettered = p.locator('.scstage .mpin text').all_text_contents()
+    assert len(lettered) in [2,3,4]
+    p.keyboard.press('z')
+    sel('[data-z="+"]').click()
+    zoom = sel('.zlv').inner_text()
+    p.keyboard.press('Escape')
+    action('sczoom')
+    expect(sel('.zlv')).to_have_text(zoom)
+    p.keyboard.press('Escape')
+    p.keyboard.press('a')
+    expect(sel('.mqfb')).to_be_visible()
+    assert len(saved()['typed']) == 1
+    assert p.evaluate("Object.values(JSON.parse(localStorage['dq.sc.structures.v1']))[0].attempts")==1
+    action('scmqflag')
+    action('scmqnext')
+    p.reload()
+    expect(sel('.pos')).to_contain_text('2 of')
+    assert saved()['flags']['0']
+    action('scmqprev')
+    expect(sel('.mqfb')).to_be_visible()
+    assert p.locator('.scstage .mpin text').all_text_contents()==lettered
+    action('screport')
+    action('scrsend')
+    expect(sel('.inline-err')).to_be_visible()
+    action('screason')
+    p.route('**/api/report',lambda route: route.fulfill(status=503,body='{}'))
+    action('scrsend')
+    expect(sel('.inline-err')).to_contain_text('later')
+    p.route('**/api/report',lambda route: route.fulfill(json={'ok':True}))
+    action('scrsend')
+    expect(sel('.screpov')).to_have_count(0)
+    action('scexit')
+    action('scend')
+    expect(sel('.scresult')).to_contain_text('of 1 correct')
+    action('scretry')
+    expect(sel('[data-a=scoptions]')).to_be_visible()
+    assert not saved()['typed']
+    print(width,'recall, reverse, timed score, zoom, restore, reports, retry')
+    reset()
+    p.goto(sc+'mcq')
+    sel('.scdrills summary').click()
+    sel('[data-drill=compare]').click()
+    expect(sel('.mlist')).to_be_visible()
+    assert p.locator('.scstage .mpin').count()>=3
+    action('scpick')
+    action('scmqnext')
+    action('scexit')
+    action('scend')
+    action('scmqretry')
+    expect(sel('.mqrun')).to_be_visible()
+    assert saved()['only'] and not saved()['typed']
+    print(width,'comparison and partial retry')
+    reset()
+    p.goto(sc+'gross/set/gset-1')
+    action('scmore')
+    sel('[data-f=answer][data-v=type]').click()
+    action('scstart')
+    sel('.scin').fill('draft answer')
+    p.reload()
+    expect(sel('.scin')).to_have_value('draft answer')
+    action('screveal')
+    expect(sel('.mine')).to_contain_text('draft answer')
+    sel('[data-a=scrate][data-v=dk]').click()
+    expect(sel('.pos')).to_contain_text('2 of')
+    assert saved()['requeued']
+    assert p.evaluate("Object.keys(JSON.parse(localStorage['dq.sc.deck'])).length")==1
+    action('scexit')
+    action('scleave')
+    action('scresume')
+    expect(sel('.pos')).to_contain_text('2 of')
+    fits()
+    print(width,'typing, reload, spaced repetition, resume')
+    reset()
+    p.goto(sc+'gross/set/gset-1')
+    sel('[data-f=mode][data-v=exam]').click()
+    action('scstart')
+    expect(sel('#sctime')).to_be_visible()
+    assert not p.locator('[data-a=scprev],[data-a=screveal],.sca').count()
+    p.evaluate("""let r=JSON.parse(localStorage['dq.sc.run']); r.deadline=Date.now()-121000;
+        localStorage['dq.sc.run']=JSON.stringify(r)""")
+    p.reload()
+    expect(sel('.pos')).to_contain_text('3 of')
+    action('scexit')
+    action('scend')
+    expect(sel('.pos')).to_contain_text('Review')
+    expect(sel('.sca')).to_be_visible()
+    print(width,'exam wall clock, forward-only, delayed feedback')
+    reset()
+    p.goto(sc+'grossorig/set/oset-3')
+    action('scdownload')
+    expect(sel('[data-a=scdownload]+p')).to_contain_text('Saved on this device',timeout=15000)
+    ctx.set_offline(True)
+    p.reload()
+    action('scstart')
+    expect(sel('.scpic.ok')).to_be_visible()
+    action('screveal')
+    expect(sel('.sca')).to_be_visible()
+    p.reload()
+    expect(sel('.scpic.ok')).to_be_visible()
+    expect(sel('.sca')).to_be_visible()
+    fits()
+    print(width,'offline cold start, specimen, flashcards and restore')
+    ctx.set_offline(False)
+    reset()
+    if width == 360:
+        p.goto(sc+'gross/set/gset-1')
+        action('scstart')
+        expect(sel('.strun')).to_be_visible()
+        before = saved()
+        # Simulate a new shell release while in a station. The active session must survive.
+        Quiet.version = 'test-update'
+        p.evaluate("""async () => {
+          const reg = await navigator.serviceWorker.getRegistration();
+          const changed = new Promise(ok => navigator.serviceWorker.addEventListener('controllerchange',()=>ok(true),{once:true}));
+          await reg.update();
+          return Promise.race([changed,new Promise((_,fail)=>setTimeout(()=>fail(Error('update timed out')),12000))]);
+        }""")
+        expect(sel('.strun')).to_be_visible()
+        assert saved()['keys']==before['keys']
+        p.reload()
+        expect(sel('.strun')).to_be_visible()
+        assert saved()['keys']==before['keys']
+        reset()
+        print(width,'worker activation during station and saved progress')
+    for mode in ['check','tap','end']:
+        p.goto(url+'hb2/anatomy/curated')
+        sel('a.folder.sys').click()
+        action('topic')
+        action('continue')
+        sel('[data-a=count][data-v=custom]').click()
+        sel('#custom').fill('1')
+        if mode=='end':
+            sel('[data-a=marking][data-v=end]').click()
+        else:
+            sel(f'[data-a=markOn][data-v={mode}]').click()
+        action('start')
+        sel('[data-a=pick],[data-a=tf]').wait_for()
+        if p.locator('[data-a=pick]').count():
+            action('pick')
+        else:
+            for opt in p.locator('[data-a=tf][data-v=T]').all():
+                opt.click()
+        if mode=='check':
+            action('check')
+        if mode=='end':
+            assert not p.locator('.feedback').count()
+        action('finish')
+        expect(sel('.score')).to_be_visible()
+        action('review')
+        p.wait_for_url('**/#/review')
+        fits()
+        reset()
+    print(width,'general quiz check, tap, submit and review')
+    assert not errors, errors
+    ctx.close()
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=which('chromium'))
+    for width in (360,1280):
+        check(browser, width)
+    browser.close()
+server.shutdown()
