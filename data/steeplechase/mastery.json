@@ -80,11 +80,11 @@
       "Sacroiliac joint",
       "Arcuate line"
      ],
-     "explain": "The iliac crest is the long curved upper border of the ilium. You can feel it along your side between the ribs and the hip.",
+     "explain": "Trace the curved superior rim of the ilium. The crest runs from the anterior to the posterior superior iliac spine. The broad hollow below the rim on the medial surface is the iliac fossa.",
      "pins": [
       {
        "x": 0.18,
-       "y": 0.09,
+       "y": 0.101,
        "c": "red"
       }
      ]
@@ -101,11 +101,11 @@
       "T12",
       "S1"
      ],
-     "explain": "This is the supracristal plane, at the L4 spinous process (or the L3/L4 gap). Doctors use it to find the right gap for a lumbar puncture, below the end of the spinal cord at L1/L2.",
+     "explain": "The intercristal line usually crosses the L4 spinous process or the L4/L5 interspace. Its level varies. Distinguish the landmark from the usual adult lumbar puncture sites, L3/L4 or L4/L5, below the typical L1/L2 level of the conus medullaris.",
      "pins": [
       {
        "x": 0.18,
-       "y": 0.09,
+       "y": 0.101,
        "c": "red"
       }
      ],
@@ -1364,8 +1364,8 @@
      "explain": "The angle is the corner where the back edge of the ramus meets the lower border of the body.",
      "pins": [
       {
-       "x": 0.355,
-       "y": 0.68,
+       "x": 0.362,
+       "y": 0.671,
        "c": "red"
       }
      ]
@@ -1385,8 +1385,8 @@
      "explain": "The stylomandibular ligament runs from the styloid process to the angle and back of the ramus. It is a thickening of the deep cervical fascia.",
      "pins": [
       {
-       "x": 0.355,
-       "y": 0.68,
+       "x": 0.362,
+       "y": 0.671,
        "c": "red"
       }
      ],
@@ -3510,7 +3510,7 @@
    "set": "mset-1",
    "order": 8,
    "title": "Body section",
-   "view": "Horizontal section seen from below. The front is at the top; the body's left is on your left.",
+   "view": "Transverse section. Anterior is at the top; the body's left is on your left.",
    "replaces": [],
    "lead": "",
    "name": "Cross-section at the oesophageal hiatus",
@@ -3710,7 +3710,7 @@
    "set": "mset-1",
    "order": 9,
    "title": "Body section",
-   "view": "Horizontal section seen from below. The front is at the top; the body's left is on your left.",
+   "view": "Transverse section. Anterior is at the top; the body's left is on your left.",
    "replaces": [],
    "lead": "",
    "name": "Cross-section of the thorax at heart level",
@@ -11522,7 +11522,7 @@
       "Medial epicondyle",
       "Capitulum"
      ],
-     "explain": "The lateral epicondyle is the smaller bump on the outer side of the lower end.",
+     "explain": "Follow the shaft to the smaller projection on the side opposite the humeral head. The larger medial epicondyle is on the same side as the head and has a groove for the ulnar nerve behind it.",
      "pins": [
       {
        "x": 0.8349,
@@ -11639,7 +11639,7 @@
       "Intertrochanteric crest",
       "Greater trochanter"
      ],
-     "explain": "The head is the smooth ball at the upper end. It fits the acetabulum of the hip bone.",
+     "explain": "Find the smooth, rounded articular surface facing medially into the acetabulum. The greater trochanter is the rough lateral projection across the narrow neck.",
      "pins": [
       {
        "x": 0.8599,
@@ -11651,7 +11651,7 @@
     {
      "k": "p1a",
      "type": "short",
-     "text": "Which artery, in the ligament of the head, matters most in children?",
+     "text": "Which vessel runs in the ligament of the femoral head and can contribute to its blood supply in children?",
      "answer": "Artery of the ligamentum teres",
      "opts": [
       "Artery of the ligamentum teres",
@@ -13796,7 +13796,7 @@
    "set": "mset-1",
    "order": 51,
    "title": "Fibula",
-   "view": "Top: seen from the front; bottom: from behind. The knee end is on the left.",
+   "view": "Top: seen from the front; bottom: from behind. The knee end is on the right.",
    "replaces": [
     "GO-O22"
    ],
@@ -13830,10 +13830,10 @@
       "Medial malleolus",
       "Tibial tuberosity"
      ],
-     "explain": "The head is the knob at the upper end of the fibula, below the knee.",
+     "explain": "At the knee end on the right, find the irregular expanded head with a projecting apex. The neck narrows immediately beside it. The flatter, elongated end on the left is the lateral malleolus.",
      "pins": [
       {
-       "x": 0.09,
+       "x": 0.897,
        "y": 0.67,
        "c": "red"
       }
@@ -13854,7 +13854,7 @@
      "explain": "The tendon of biceps femoris (a hamstring) inserts on the head of the fibula, together with the lateral collateral ligament of the knee.",
      "pins": [
       {
-       "x": 0.09,
+       "x": 0.897,
        "y": 0.67,
        "c": "red"
       }
@@ -13873,11 +13873,11 @@
       "Interosseous border",
       "Malleolar fossa"
      ],
-     "explain": "The neck is the narrow part just below the head.",
+     "explain": "Look for the constriction immediately distal to the head, between the expanded knee end and the long shaft. The common fibular nerve is superficial here.",
      "pins": [
       {
-       "x": 0.17,
-       "y": 0.68,
+       "x": 0.824,
+       "y": 0.665,
        "c": "red"
       }
      ]
@@ -13897,8 +13897,8 @@
      "explain": "The common fibular (peroneal) nerve winds round the neck of the fibula, just under the skin. Pressure here paralyses the muscles that lift the foot, so the foot drops and the toes drag.",
      "pins": [
       {
-       "x": 0.17,
-       "y": 0.68,
+       "x": 0.824,
+       "y": 0.665,
        "c": "red"
       }
      ],
@@ -13919,8 +13919,8 @@
      "explain": "The lateral malleolus is the flat lower end of the fibula, forming the bump on the outside of the ankle.",
      "pins": [
       {
-       "x": 0.9,
-       "y": 0.67,
+       "x": 0.112,
+       "y": 0.698,
        "c": "red"
       }
      ]
@@ -13940,8 +13940,8 @@
      "explain": "Turning the foot inwards (inversion) most often tears the anterior talofibular ligament, part of the lateral ligament of the ankle. The deltoid ligament is on the medial side.",
      "pins": [
       {
-       "x": 0.9,
-       "y": 0.67,
+       "x": 0.112,
+       "y": 0.698,
        "c": "red"
       }
      ],
