@@ -46,6 +46,78 @@ BY_ID = {
 NAME_OK = re.compile(r"^Name (this structure|the (area painted|projection at|long rough ridge at|region outlined|large opening in the floor|opening labelled|small space between|large red vessel|orange, lobulated organ|large diamond-shaped gap|rounded ridge|smooth midline area|shelf on its medial|deep recess behind|lymphoid mass)|the dilatation)")
 NOT_ID = re.compile(r"reason|function|suppl|clinical|vertebral level|lung unit|related to|and (state|give|name)", re.I)
 COLOURS = ["red", "blue", "green"]
+OPTS = json.load(open(SRC("mcqopts"), encoding="utf-8"))
+
+# Misspellings students commonly make: y/i in Greek words, doubled or single letters, ph/f,
+# swapped ie/ei, vowel slips in endings, two letters swapped. British/American variants (ae/e, oe/e)
+# are never used, because both spellings are correct.
+RULES = [
+    # double or single letter first: the slip that catches students most
+    (r"([lrstpmcnfg])\1", r"\1"), (r"(?<=[aeiou])([lrtnpscmg])(?=[aeiou])", r"\1\1"),
+    (r"y(?=[nr]x|oid|al)", "i"), (r"(?<=[^aeiou])y", "i"), (r"ph", "f"),
+    (r"ie", "ei"), (r"ei", "ie"), (r"eal\b", "ial"), (r"ial\b", "eal"), (r"ior\b", "ier"),
+    (r"ous\b", "us"), (r"oid\b", "iod"), (r"cle\b", "cal"), (r"icle\b", "ical"), (r"ary\b", "ery"),
+    (r"(?<=[a-z])um\b", "om"), (r"ch(?=[aeiou])", "c"), (r"sc(?=[aeiou])", "s"), (r"x\b", "xs"),
+]
+
+
+def norm(t):
+    return re.sub(r"[^a-z0-9]+", " ", t.lower().replace("(", " ").replace(")", " ")).strip()
+
+
+def misspell(text, avoid, n):
+    """Up to n plausible misspellings of text, none equal to an accepted spelling."""
+    words = sorted(set(re.findall(r"[A-Za-z]{5,}", text)), key=len, reverse=True)
+    out = []
+    for w in words:  # every double/single slip in every word comes first
+        for pat, rep in RULES[:2]:
+            for m in re.finditer(pat, w, flags=re.I):
+                nw = w[:m.start()] + m.expand(rep) + w[m.end():]
+                cand = re.sub(r"\b" + re.escape(w) + r"\b", nw, text, count=1)
+                if nw.lower() != w.lower() and norm(cand) not in avoid and cand not in out:
+                    out.append(cand)
+                if len(out) >= n:
+                    return out
+    for w in words:
+        for pat, rep in RULES:
+            for m in re.finditer(pat, w, flags=re.I):
+                nw = w[:m.start()] + m.expand(rep) + w[m.end():]
+                if nw.lower() == w.lower():
+                    continue
+                cand = re.sub(r"\b" + re.escape(w) + r"\b", nw, text, count=1)
+                if norm(cand) in avoid or cand in out:
+                    continue
+                out.append(cand)
+                break
+            if len(out) >= n:
+                return out
+    if len(out) < n:  # last resort: swap two middle letters of the longest word
+        for w in words:
+            i = len(w) // 2
+            nw = w[:i - 1] + w[i] + w[i - 1] + w[i + 1:]
+            cand = re.sub(r"\b" + re.escape(w) + r"\b", nw, text, count=1)
+            if nw != w and norm(cand) not in avoid and cand not in out:
+                out.append(cand)
+            if len(out) >= n:
+                break
+    return out[:n]
+
+
+def mock_opts(q):
+    """Six options: the answer, two distractors, two misspellings of the answer and one of a distractor."""
+    base = q.get("opts") or OPTS.get(q["answer"])
+    if not base or q.get("type") != "short":
+        return None
+    right, dis = base[0], [d for d in base[1:]]
+    avoid = {norm(x) for x in [right, q["answer"]] + list(q.get("accept") or [])} | {norm(d) for d in dis}
+    wrong_right = misspell(right, avoid, 2)
+    wrong_dis = misspell(dis[0], avoid | {norm(x) for x in wrong_right}, 1) if dis else []
+    opts = [right] + dis[:max(2, 5 - len(wrong_right) - len(wrong_dis))] + wrong_right + wrong_dis
+    seen, uniq = set(), []
+    for o in opts:
+        if o not in seen:
+            seen.add(o); uniq.append(o)
+    return uniq[:6]
 
 
 def is_id(q):
@@ -113,6 +185,10 @@ for coll in ["gross", "grossorig", "mastery"]:
                 m["pins"] = pins
             else:
                 newq = [dict(q) for q in g]
+            for nq in newq:
+                o = mock_opts(nq)
+                if o:
+                    nq["opts"] = o
             m["questions"] = newq
             stations.append(m)
 

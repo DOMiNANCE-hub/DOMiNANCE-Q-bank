@@ -350,8 +350,8 @@
     let mine = '';
     if (R.settings.answer === 'type' && typable(q)) {
       const res = t && t.res, txt = t && t.text;
-      mine = '<p class="mine ' + (credited(res) ? 'good' : 'bad') + '">' + (credited(res) ? I.check : I.x) + '<span>' + (txt ? esc(txt) : '<i>No answer typed</i>') + '</span>' + (res === 'close' ? '<small>Possible spelling difference — compare with the key</small>' : '') +
-        (!credited(res) && txt ? '<button class="linkbtn" data-a="sccount" data-key="' + esc(k + ':' + q.k) + '">Means the same? Count it</button>' : '') + '</p>';
+      mine = '<p class="mine ' + (credited(res) ? 'good' : 'bad') + '">' + (credited(res) ? I.check : I.x) + '<span>' + (txt ? esc(txt) : '<i>No answer typed</i>') + '</span>' + (res === 'close' ? '<small>' + (s.coll === 'mock' ? 'Misspelt: spelling counts at the steeplechase' : 'Possible spelling difference — compare with the key') + '</small>' : '') +
+        (!credited(res) && txt && !(s.coll === 'mock' && res === 'close') ? '<button class="linkbtn" data-a="sccount" data-key="' + esc(k + ':' + q.k) + '">Means the same? Count it</button>' : '') + '</p>';
     }
     const many = q.type === 'points' && q.points && q.points.length, need = q.need || 0, split = many && q.ranked && need && need < q.points.length;
     const li = arr => '<ul class="pts">' + arr.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
@@ -455,7 +455,7 @@
       answer, opts: [answer], explain: q.explain + ' ' + choices.map((part,i) => LET[i] + ' · ' + part.answer).join(' / ') };
   }
   const mqList = s => s.questions.filter(q => mcqable(s, q));
-  const LET = 'ABCDE', snd = k => D.snd && D.snd.play(k);
+  const LET = 'ABCDEF', snd = k => D.snd && D.snd.play(k);
   function mqFlat(R) { // every question of the session, in order: [station index, part]
     if (R.flat && !R.flatOk) { R.flat = R.flat.filter(f => { const s = byKey(R.keys[f[0]]); return s && s.questions.some(x => x.k === f[1]); }); R.flatOk = true; if (!R.flat.length) R.flat = null; }
     if (!R.flat) { R.flat = []; R.keys.forEach((key, i) => { const s = byKey(key); if (s) mqList(s).filter(q => !R.only || (R.only[key] || []).indexOf(q.k) >= 0).forEach(q => R.flat.push([i, q.k])); }); R.pos = R.pos || 0; }
@@ -772,7 +772,7 @@
 
   // HB2 mock: always timed and forward-only; the answering style sets the time per station
   function vMockSetup(r, s, pool, title, scope, id) {
-    const ans = MOCK_SECS[s.answer] ? s.answer : 'reveal', n = pool.length, sec = MOCK_SECS[ans];
+    const ans = MOCK_SECS[s.answer] ? s.answer : 'reveal', n = pool.length, sec = MOCK_SECS[ans], own = s.mockPace === 'own';
     const nPast = pool.filter(x => /^Past/.test(x.tag)).length;
     const counts = [['all', 'All ' + n]].concat([10, 20, 30, 40].filter(c => c < n).map(c => [String(c), String(c)]));
     const cnt = s.count === 'all' || +s.count >= n ? n : +s.count;
@@ -781,9 +781,10 @@
       '<h1>' + esc(title || id) + '</h1><p class="lead">' + n + ' station' + (n === 1 ? '' : 's') + ' · shuffled · ' + nPast + ' past, ' + (n - nPast) + ' DOMiNANCE Originals</p>' +
       '<p class="hint">Identify each pinned or labelled structure, up to three a station. No functions, supplies or clinical questions. Each station shows whether it is a past station or one of ours.</p><div class="setup">' +
       '<div class="field"><span class="lbl">Answering</span>' + seg('answer', [['type', 'Type answers'], ['reveal', 'Flashcard'], ['mcq', 'Multiple choice']], ans) +
-      '<p class="schint">' + (ans === 'type' ? '2 minutes per station. Moves on by itself, no going back; answers at the end.' : ans === 'mcq' ? '50 seconds per station, as one clock for the whole mock (' + tot + ' min for ' + cnt + ' stations). Only attempted questions count.' : '50 seconds per station. Say or write your answers, then see them all and rate yourself at the end.') + '</p></div>' +
+      '<p class="schint">' + (own ? 'Your own pace: no clock, go back and forth freely, see the answers after each station.' : ans === 'type' ? '2 minutes per station. Moves on by itself, no going back; answers at the end.' : ans === 'mcq' ? '50 seconds per station, as one clock for the whole mock (' + tot + ' min for ' + cnt + ' stations). Only attempted questions count.' : '50 seconds per station. Say or write your answers, then see them all and rate yourself at the end.') + '</p></div>' +
+      '<div class="field"><span class="lbl">Pace</span>' + seg('mockPace', [['timed', 'Timed, like the exam'], ['own', 'My own pace']], own ? 'own' : 'timed') + '</div>' +
       (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, counts.some(c => c[0] === String(s.count)) ? s.count : 'all') + '</div>' : '') +
-      '</div><button class="btn primary big" data-a="scmockstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start mock · ' + tot + ' min</button>' + downloadButton(pool));
+      '</div><button class="btn primary big" data-a="scmockstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start mock' + (own ? '' : ' · ' + tot + ' min') + '</button>' + downloadButton(pool));
   }
 
   /* ---------- pop-ups: leave warning, zoom and learn more ---------- */
@@ -943,17 +944,17 @@
           const next = newRun(r, el.dataset.scope, el.dataset.id, run); if (!next.keys.length) { D.toast('No stations match these settings. Choose another topic or mode.'); break; } if (!canStart()) break; SC.run = next; save(); D.go('#/sc/run'); break;
         }
         case 'scmockstart': {
-          const r = D.route(), s = getSetup(), ans = MOCK_SECS[s.answer] ? s.answer : 'reveal';
+          const r = D.route(), s = getSetup(), ans = MOCK_SECS[s.answer] ? s.answer : 'reveal', own = s.mockPace === 'own';
           const count = s.count === 'all' ? 'all' : String(s.count);
           if (ans === 'mcq') {
             const d = SC.data.mock; let list = D.shuffle(d.stations.filter(x => inScope(x, el.dataset.scope, el.dataset.id) && mqList(x).length));
             if (count !== 'all') list = list.slice(0, +count);
             if (!list.length || !canStart()) break;
-            SC.run = { v: 2, route: { year: r.year, sem: r.sem, course: r.course }, coll: 'mcq', minutes: list.length * MOCK_SECS.mcq / 60, seed: Math.random().toString(36).slice(2), label: 'HB2 Mock: ' + (scopeTitle(d, el.dataset.scope, el.dataset.id) || 'mock'),
+            SC.run = { v: 2, route: { year: r.year, sem: r.sem, course: r.course }, coll: 'mcq', minutes: own ? 0 : list.length * MOCK_SECS.mcq / 60, seed: Math.random().toString(36).slice(2), label: 'HB2 Mock: ' + (scopeTitle(d, el.dataset.scope, el.dataset.id) || 'mock'),
               settings: Object.assign(getSetup(), { answer: 'mcq', mode: 'practice', timer: 'off', kind: 'img', count: 'all' }), keys: list.map(keyOf), idx: 0, typed: {}, shown: {}, qshown: {}, rating: {}, requeued: {}, left: null, started: Date.now() };
             mqFlat(SC.run); save(); D.go('#/sc/run'); break;
           }
-          const run = Object.assign({}, s, { mode: 'exam', answer: ans, timer: 'custom', timerMin: MOCK_SECS[ans] / 60, show: 'all', kind: 'img', count });
+          const run = Object.assign({}, s, own ? { mode: 'practice', answer: ans, timer: 'off', show: 'all', kind: 'img', count } : { mode: 'exam', answer: ans, timer: 'custom', timerMin: MOCK_SECS[ans] / 60, show: 'all', kind: 'img', count });
           const next = newRun(r, el.dataset.scope, el.dataset.id, run); if (!next.keys.length) { D.toast('No stations match these settings.'); break; } if (!canStart()) break;
           next.label = 'HB2 Mock: ' + next.label; SC.run = next; save(); D.go('#/sc/run'); break;
         }
@@ -1042,7 +1043,7 @@
         }
         if ((k === 'Enter' || k === ' ') && e.target.matches('button,a')) return;
         if (document.querySelector('.mqrun')) {
-          const n = '12345'.indexOf(k) >= 0 ? +k : 'abcde'.indexOf(k.toLowerCase()) + 1;
+          const n = '123456'.indexOf(k) >= 0 ? +k : 'abcdef'.indexOf(k.toLowerCase()) + 1;
           if (k.length === 1 && n > 0) { if (q('.scopts:not(.done) .opt:nth-child(' + n + ')')) return; }
           if ((k === 'Enter' || k === ' ') && q('[data-a=scoptions]')) return;
           if (k === 'Enter' || k === 'ArrowRight') { if (q('[data-a="scmqnext"]')) return; }

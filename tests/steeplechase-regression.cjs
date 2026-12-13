@@ -302,3 +302,19 @@ test('HB2 mock: identification only, at most three structures a station, no dige
   assert.match(js, /MOCK_SECS = \{ type: 120, reveal: 50, mcq: 50 \}/);
   assert.ok(fs.readFileSync('sw.js', 'utf8').includes('./data/steeplechase/mock.json'));
 });
+
+test('HB2 mock MCQs: misspelt versions of the answer sit beside it, never an accepted spelling', () => {
+  const m = read('mock'), n = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  let withMiss = 0;
+  for (const s of m.stations) for (const q of s.questions) {
+    if (!q.opts) continue;
+    assert.ok(q.opts.length <= 6 && new Set(q.opts).size === q.opts.length, s.id);
+    const ok = new Set([q.answer, q.opts[0]].concat(q.accept || []).map(n));
+    q.opts.slice(1).forEach(o => assert.ok(!ok.has(n(o)), s.id + ' ' + o));
+    if (q.opts.slice(1).some(o => o.length === q.opts[0].length || Math.abs(o.length - q.opts[0].length) <= 2 && o[0] === q.opts[0][0])) withMiss++;
+  }
+  assert.ok(withMiss > 300, 'most mock MCQs carry a misspelt answer: ' + withMiss);
+  const js = fs.readFileSync('sc.js', 'utf8');
+  assert.ok(js.includes("const LET = 'ABCDEF'"));
+  assert.ok(js.includes("s.coll === 'mock' && res === 'close'"), 'a near-miss spelling is not creditable in the mock');
+});
