@@ -72,4 +72,13 @@ Every answer key in `data/biochem/sem1-past.json` (285) and `data/biochem/sem2-p
 
 PR 1 (April 2021 PASCO restoration) was compared question by question with main: all 385 questions it touches already have the same stem, options and key on main (added on 2 Dec), so it is superseded.
 
-Next unreviewed: Biochemistry curated and topic sets, then physiology, in file order.
+## Physiology past questions: full key read (13 Dec 2026)
+
+Every answer key in the seven physiology past files was read against Guyton and Hall and Ganong: `cns-past` (43), `endocrine-past` (53), `repro-past` (22), `gi-past` (130), `renal-past` (108), `resp-past` (108) and `senses-past` (61). Wording and keys of past questions are not changed. Two items are held from new quizzes and listed in `regular-bank-findings.csv` for a lecturer decision:
+
+- phy-renal-344: its key says haemoglobin buffers more than bicarbonate, which contradicts phy-renal-411 (bicarbonate is the most significant blood buffer).
+- phy-senses-496: single-best, but both aqueous humour (keyed) and vitreous humour are intraocular fluid.
+
+Looked at and left as they are: phy-renal-402 (the isotonic-loss reasoning in the note is defensible) and phy-senses-507 (mitral cells as the bulb's integrating output neurons is standard teaching).
+
+Next unreviewed: Biochemistry curated and topic sets, then physiology curated and topic sets, in file order.
