@@ -26,7 +26,8 @@
   const deck = () => store.get(DECK, {});
   const dueIds = () => { const d = deck(), now = Date.now(); return Object.keys(d).filter(k => d[k].due <= now); };
   // a saved station whose collection is loaded but which no longer exists (hidden or removed) is not counted
-  const live = k => { const c = String(k).split('|')[0]; return !SC.data[c] || !!byKey(k); };
+  const facultyHolds = new Set(['MC-01', 'MC-02', 'MC-03', 'MC-04', 'MC-05', 'MC-06', 'MC-14', 'MM-07', 'MM-16', 'MP-01', 'MP-03', 'MP-17', 'GO-M05', 'GO-M07', 'GP-OL08', 'GP-OL12', 'GP-OL24', 'PQ-OBENG-P7', 'PQ-GYASI-P14', 'PQ-GYASI-P27', 'PQ-BINDER-07']);
+  const live = k => { const [c,id] = String(k).split('|'); return !facultyHolds.has(id) && (!SC.data[c] || !!byKey(k)); };
   const deckKeys = which => (which === 'all' ? Object.keys(deck()) : dueIds()).filter(live);
   // broad systems for the microanatomy collections: open one to see its subtopics before setup
   const GROUPS = [
@@ -44,6 +45,8 @@
     return Promise.all([D.getJSON('data/steeplechase/' + coll + '.json'), /gross|mastery/.test(coll) ? loadOpts() : null]).then(([d]) => {
       d.stations = (d.stations || []).filter(s => !s.hidden);
       d.byId = {}; d.stations.forEach(s => { s.coll = coll; d.byId[s.id] = s; });
+      // Keep historical attempts readable in byId while excluding faculty holds from new pools.
+      d.stations = d.stations.filter(s => !facultyHolds.has(s.id));
       // features that turn up in many stations (e.g. 'fibrous capsule') are generic: list the distinctive ones first
       const key = t => String(t).toLowerCase().replace(/\([^)]*\)/g, '').replace(/[^a-z]+/g, ' ').trim(), freq = {};
       d.stations.forEach(s => s.questions.forEach(q => (q.points || []).forEach(t => { const k = key(t); freq[k] = (freq[k] || 0) + 1; })));

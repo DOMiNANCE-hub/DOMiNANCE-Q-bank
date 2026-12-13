@@ -2,7 +2,7 @@
 
 ## Review status
 
-This is a draft for engineering and faculty review. It builds on PR #4 at `734a357`, with `main` at `43f0d1f`. Review the incremental diff against #4. Keep production unchanged until the open anatomy checks and release tests are resolved.
+This is a draft for engineering and faculty review. It builds on PR #4 at `734a357`, with `main` at `43f0d1f`. Review the incremental diff against #4. For release, exclude unresolved items from fresh pools while retaining historical records.
 
 The static site uses hash routes and local storage in `app.js`. The on-demand `sc.js` module handles practical stations, progress and station reports. `sw.js` controls the offline shell and cached responses. The Vercel handlers in `api/` handle reports. Source definitions in `editor/` feed JSON under `data/steeplechase/`. Some rebuilds need external source photographs and masks. We edited the corresponding sources and generated records together without rebuilding unrelated assets.
 
@@ -95,3 +95,7 @@ Run `node tests/mcq-grading.cjs` from the repository root. Across 37 catalog fil
 | ana-gpq-74 C | Decide whether to replace absolute inability with impaired IP extension. Position of the MCP joints affects the deficit. |
 | ana-gpq-156 D | Check the intended scope of the posterior relations of the whole pancreas versus the head. The current false key for contact with both renal veins remains disputed. |
 | ana-gpq-147 C | Confirm the convention for counting liver surfaces. The two main surfaces and traditional five descriptive surfaces use different classifications. |
+
+## Release safeguards
+
+The 21 faculty-check station IDs in the CSV are excluded from fresh station pools and the review deck. The four questions in the table above are excluded from new course selections and regular retries. The original records remain accessible to previously saved attempts, which may still contain disputed items. The 39 previously hidden stations remain hidden. Remove entries from the corresponding facultyHolds set in sc.js or app.js only after adjudication, and update the CSV and regression coverage together.

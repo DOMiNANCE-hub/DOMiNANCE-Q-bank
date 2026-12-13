@@ -247,9 +247,12 @@
     [...data.past, ...data.curated].forEach(q => { const g = toGroup[q.sys + '|' + q.topic]; if (g) { q.topic0 = q.topic; q.topic = g.id; } });
     data.byId = {};
     [...data.past, ...data.curated].forEach(q => { data.byId[q.id] = q; });
+    // Keep historical attempts readable in byId while excluding faculty holds from new pools.
+    data.past = data.past.filter(q => !facultyHolds.has(q.id));
     S.cache[key] = data;
     return data;
   }
+  const facultyHolds = new Set(['ana-gpq-23', 'ana-gpq-74', 'ana-gpq-156', 'ana-gpq-147']);
   function normPast(q, sys) {
     const tf = q.type === 'true-false';
     return {
@@ -932,8 +935,8 @@
   }
   function retryWrong() {
     const L = S.last, a = L.a, d = dataForAttempt(a);
-    const ids = a.qids.filter(id => !grade(d.byId[id], a.ans[id]).correct);
-    if (!ids.length) { toast('Nothing to retry. Perfect score!'); return; }
+    const ids = a.qids.filter(id => !facultyHolds.has(id) && !grade(d.byId[id], a.ans[id]).correct);
+    if (!ids.length) { toast('No eligible questions to retry.'); return; }
     const r = Object.assign({}, a.route); S.route = Object.assign({ view: 'setup' }, r);
     const st = Object.assign(getSetup(), { marking: a.settings.marking, markOn: a.settings.markOn, xpo: a.settings.xpo, timer: a.settings.timer === 'off' ? 'off' : 'auto' });
     beginAttempt(buildAttempt(r, shuffle(ids), st, 'Retry: ' + a.label));

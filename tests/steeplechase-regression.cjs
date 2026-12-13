@@ -179,3 +179,18 @@ test('anatomical singulars ending in s retain the final letter', () => {
   }
   assert.equal(sc._check({answer:'Goblet cells'},'Goblet cell'),'exact');
 });
+test('faculty holds stay available for saved runs and out of new station pools', async () => {
+  const w = {DQ:{...window.DQ, getJSON: async path => JSON.parse(fs.readFileSync(path))}};
+  vm.runInNewContext(fs.readFileSync('sc.js','utf8'),{window:w});
+  const held = fs.readFileSync('docs/steeplechase-review.csv','utf8').split('\n')
+    .filter(row=>row.startsWith('Faculty check,')).map(row=>row.split(',')[1]);
+  const seen = [];
+  for (const coll of ['past','gross','grossorig','mastery']) {
+    const d = await w.DQSC._load(coll);
+    for (const id of held) if (d.byId[id]) {
+      seen.push(id);
+      assert.ok(!d.stations.some(s=>s.id===id),id);
+    }
+  }
+  assert.deepEqual(seen.sort(),held.sort());
+});
