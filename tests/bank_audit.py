@@ -73,3 +73,39 @@ for coll in ['past','originals','gross','grossorig','mastery','theory']:
                 if c:
                     assert q['pins']==[dict(x=x,y=y,c=c)],(s['id'],q['k'])
 print(len(primary),'primary images',len(all_images),'files with variants',len(tips),'distinct photo/coordinate combinations')
+
+# Past questions keep the examiners' wording. These four were rewritten during the 7 Dec report review and restored on 13 Dec.
+sem1 = {q['id']: q for s in load('data/biochem/sem1-past.json')['sets'] for q in s['questions']}
+assert sem1['bio-057']['stem'].startswith('The following anti-oxidants remove free radicals by directly reacting with them catalytically:')
+assert [o['text'] for o in sem1['bio-057']['options']][0] == 'I only'
+assert sem1['bio-908']['stem'].startswith('Acetyl CoAs are covalently linked to acyl carrier proteins during synthesis')
+assert sem1['bio-393']['stem'].startswith('Inhibition of HMG-CoA reductase may not be the most desirable method')
+assert sem1['bio-092']['stem'].startswith('The following groups of amino acids are purely glycogenic:')
+app = Path('app.js').read_text(encoding='utf8')
+for qid in ('bio-025', 'bio-057', 'bio-908', 'ana-ms15-39', 'ana-ms15-56', 'ana-osa-98', 'ana-gpq-169', 'ana-mic-sa-j-39'):
+    assert f"'{qid}'" in app.split('const facultyHolds')[1].split(';')[0], qid
+print('past-question wording checks passed')
+
+# HB1 set-01-B-004 option B must keep the examiners' wording (rewritten on 7 Dec, restored 13 Dec).
+_hb1 = json.loads((Path(__file__).resolve().parent.parent / 'data' / 'past-questions.json').read_text(encoding='utf-8'))
+_q = next(q for s in _hb1['sets'] for q in s['questions'] if q['id'] == 'set-01-B-004')
+assert _q['options'][1]['text'] == 'is the volume of blood the heart pumps to either the pulmonary circulation or the peripheral circulation', 'set-01-B-004 option B reworded'
+print('HB1 wording check passed')
+
+# Curated micro items aligned with standard texts on 13 Dec: no competing correct option.
+_mc = {q['id']: q for q in load('data/anatomy/micro-curated.json')['questions']}
+assert _mc['dq-m-mo4']['answerByOption']['D'] == 'F'
+_m12 = _mc['dq-m-moh12']
+assert next(o['text'] for o in _m12['options'] if o['label'] == _m12['correctAnswer']) == 'attached gingiva', 'moh12 must not key alveolar mucosa (contradicts mo4)'
+assert "Bowman's glands" not in [o['text'] for o in _mc['dq-m-mrh11']['options']], 'mrh11 has two defensible answers if Bowman glands is offered'
+print('micro curated consistency checks passed')
+
+# Embryo curated items fixed on 13 Dec so that only one option is defensible.
+_ec = {q['id']: q for q in load('data/anatomy/embryo-curated.json')['questions']}
+_txt = lambda q, l: next(o['text'] for o in q['options'] if o['label'] == l)
+assert _txt(_ec['dq-embryo-genital-029'], 'C') == 'the processus closes first on the right'
+assert _txt(_ec['dq-embryo-g-075'], 'E') != 'attachment of the embryo to the oviduct'
+assert 'not fully differentiated' in _ec['dq-embryo-genital-022']['stem']
+assert 'sufficient for a premature baby' in _ec['dq-embryo-resp-010']['stem']
+assert _ec['dq-embryo-gi-005']['stem'].startswith('Isolated oesophageal stenosis')
+print('embryo curated consistency checks passed')

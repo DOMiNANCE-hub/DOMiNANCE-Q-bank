@@ -2,6 +2,7 @@
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from shutil import which
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -12,7 +13,7 @@ class Quiet(SimpleHTTPRequestHandler):
         if self.path == '/sw.js':
             data = Path('sw.js').read_text()
             if self.version:
-                data = data.replace('dq-v156','dq-v156-' + self.version)
+                data = re.sub(r"(const CACHE = ')([^']+)'", lambda m: m.group(1) + m.group(2) + '-' + self.version + "'", data, count=1)
             body = data.encode()
             self.send_response(200)
             self.send_header('Content-Type','text/javascript')
@@ -254,7 +255,7 @@ def check(browser, width):
     ctx.close()
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=which('chromium'))
+    browser = pw.chromium.launch(executable_path=which('chromium') or which('chromium-browser') or which('google-chrome'))
     for width in (360,1280):
         check(browser, width)
     browser.close()

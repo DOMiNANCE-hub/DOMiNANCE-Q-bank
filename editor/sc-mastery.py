@@ -39,7 +39,7 @@ ITEMS = [
         'Trace the curved superior rim of the ilium. The crest runs from the anterior to the posterior superior iliac spine. The broad hollow below the rim on the medial surface is the iliac fossa.',
         [fu('A line joining the highest points of the two iliac crests crosses the vertebral column at which level?', ['L4', 'L1', 'L2', 'T12', 'S1'],
             'The intercristal line usually crosses the L4 spinous process or the L4/L5 interspace. Its level varies. Distinguish the landmark from the usual adult lumbar puncture sites, L3/L4 or L4/L5, below the typical L1/L2 level of the conus medullaris.')]),
-   part('Anterior superior iliac spine', .13, .42, ['Anterior inferior iliac spine (AIIS)', 'Iliopubic eminence', 'Tubercle of the iliac crest', 'Posterior superior iliac spine (PSIS)'],
+   part('Anterior superior iliac spine', .045, .11, ['Anterior inferior iliac spine (AIIS)', 'Iliopubic eminence', 'Tubercle of the iliac crest', 'Posterior superior iliac spine (PSIS)'],
         'The anterior superior iliac spine (ASIS) is the front end of the iliac crest. It is easy to feel at the front of the hip.',
         [fu('Which ligament stretches from this point to the pubic tubercle?', ['Inguinal ligament', 'Lacunar ligament', 'Pectineal ligament', 'Iliolumbar ligament', 'Sacrotuberous ligament'],
             'The inguinal ligament is the rolled-under lower edge of the external oblique aponeurosis. It runs from the ASIS to the pubic tubercle and forms the floor of the inguinal canal.'),
