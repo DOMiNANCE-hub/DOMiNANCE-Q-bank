@@ -109,3 +109,14 @@ assert 'not fully differentiated' in _ec['dq-embryo-genital-022']['stem']
 assert 'sufficient for a premature baby' in _ec['dq-embryo-resp-010']['stem']
 assert _ec['dq-embryo-gi-005']['stem'].startswith('Isolated oesophageal stenosis')
 print('embryo curated consistency checks passed')
+
+# Physiology curated items corrected on 13 Dec 2026 (keys unchanged, wording aligned with standard texts).
+def _phys(f):
+    return {q['id']: q for q in load(f)['questions']}
+_r = _phys('data/physiology/resp-curated.json')['dq-phys-resp-045']
+assert '20 times' in _r['stem'] and '20%' not in _r['stem'], 'resp-045: CO2 diffuses ~20 times faster, not 20%'
+assert "Cannon 'a' waves" in _phys('data/physiology/cvs-curated.json')['dq-phys-cvs-040']['stem'], 'cvs-040: heart block gives cannon a waves'
+assert 'before respiratory compensation' in _phys('data/physiology/renal-curated.json')['dq-phys-renal-068']['stem'], 'renal-068: normal PaCO2 only before compensation'
+_c = _phys('data/physiology/cns-curated.json')['dq-phys-cns-071']
+assert next(o['text'] for o in _c['options'] if o['label'] == _c['correctAnswer']) == 'glutamate', 'cns-071: corticostriatal input is glutamatergic'
+print('physiology curated checks passed')
