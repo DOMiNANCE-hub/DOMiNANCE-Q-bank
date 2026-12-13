@@ -311,8 +311,8 @@
     const pts = pq + pointersSvg(s, w, h);
     const srcset = im.src2x && navigator.onLine !== false && !navigator.connection?.saveData ? ' srcset="' + esc(im.src) + ' ' + w + 'w, ' + esc(im.src2x) + ' ' + (im.w2x || w * 2) + 'w" sizes="(min-width: 900px) 58vw, 100vw"' : '';
     const pic = '<div class="scpic" style="aspect-ratio:' + w + '/' + h + (big ? '' : ';width:min(100%,calc(75% * ' + (w / h).toFixed(4) + '))') + '"><img src="' + esc(im.src) + '"' + srcset + ' width="' + w + '" height="' + h + '" alt="' + esc(im.alt || 'Photomicrograph') + '" decoding="async" onload="this.parentNode.classList.add(\'ok\')" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.removeAttribute(\'srcset\');this.src=this.src.split(\'?\')[0]+\'?r=\'+Date.now()}else this.parentNode.classList.add(\'err\')"><span class="imgload" aria-hidden="true"><span class="spin"></span></span><button class="imgerr" data-a="scimgretry">Image didn\'t load. Tap to retry</button><svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + pts + '</svg></div>';
-    const c = im.credit, site = c && c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.site || (/wikimedia/.test(c.url) ? 'Wikimedia Commons' : 'source')) + '</a>, ' : '';
-    const cr = c ? '<p class="sccredit">Photo: ' + esc(c.by) + ', ' + site + esc(c.lic) + (c.note ? ', edited' : '') + '</p>' : '';
+    // Photo credits are not shown during a quiz (they can give the answer away); they are listed on credits.html, linked from the home page.
+    const cr = '';
     if (big) return '<div class="scfig big">' + pic + cr + '</div>';
     // fixed-shape stage: every image, whatever its shape, sits centred on the same dark stage
     return '<div class="scstage" data-a="sczoom" role="button" tabindex="0" aria-label="Enlarge image">' + pic + '<span class="zhint">' + I.search + 'Zoom</span>' +
