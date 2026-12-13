@@ -85,3 +85,9 @@ app = Path('app.js').read_text(encoding='utf8')
 for qid in ('bio-025', 'bio-057', 'bio-908'):
     assert f"'{qid}'" in app.split('const facultyHolds')[1].split(';')[0], qid
 print('past-question wording checks passed')
+
+# HB1 set-01-B-004 option B must keep the examiners' wording (rewritten on 7 Dec, restored 13 Dec).
+_hb1 = json.loads((Path(__file__).resolve().parent.parent / 'data' / 'past-questions.json').read_text(encoding='utf-8'))
+_q = next(q for s in _hb1['sets'] for q in s['questions'] if q['id'] == 'set-01-B-004')
+assert _q['options'][1]['text'] == 'is the volume of blood the heart pumps to either the pulmonary circulation or the peripheral circulation', 'set-01-B-004 option B reworded'
+print('HB1 wording check passed')
