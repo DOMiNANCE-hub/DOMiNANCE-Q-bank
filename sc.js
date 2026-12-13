@@ -26,7 +26,7 @@
   const deck = () => store.get(DECK, {});
   const dueIds = () => { const d = deck(), now = Date.now(); return Object.keys(d).filter(k => d[k].due <= now); };
   // a saved station whose collection is loaded but which no longer exists (hidden or removed) is not counted
-  const facultyHolds = new Set(['MC-01', 'MC-02', 'MC-03', 'MC-04', 'MC-05', 'MC-06', 'MC-14', 'MM-07', 'MM-16', 'GP-OL24', 'PQ-OBENG-P7', 'PQ-GYASI-P14', 'PQ-GYASI-P27', 'PQ-BINDER-07']);
+  const facultyHolds = new Set(['MC-01', 'MC-02', 'MC-03', 'MC-04', 'MC-05', 'MC-06', 'MC-14', 'MM-07', 'MM-14', 'MM-16', 'GP-OL24', 'PQ-OBENG-P7', 'PQ-GYASI-P14', 'PQ-GYASI-P27', 'PQ-BINDER-07']);
   const live = k => { const [c,id] = String(k).split('|'); return !facultyHolds.has(id) && (!SC.data[c] || !!byKey(k)); };
   const deckKeys = which => (which === 'all' ? Object.keys(deck()) : dueIds()).filter(live);
   // broad systems for the microanatomy collections: open one to see its subtopics before setup
