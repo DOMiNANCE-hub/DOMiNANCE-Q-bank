@@ -113,3 +113,10 @@ The whole regular bank (anatomy, biochemistry, physiology; past and curated) has
 - Faculty holds and part holds in sc.js are respected, so no held pin appears. No new pins were placed: MC-04 still offers only sternohyoid and the inferior belly of omohyoid from the infrahyoid group (p4–p6 remain on hold).
 - Timing: 2 min a station when typing; 50 s a station for flashcard; MCQ runs on one clock of 50 s × stations.
 - Mock stations stay out of the spaced review list. To retire the mock, delete mock.json, its sw.js entry and the gross-tab row.
+
+### Lab photo stations (LAB-xx, 13 Dec 2026)
+
+Lab photos from the owner's Drive folder, cropped to the model (hands and background removed). Every name was confirmed by the project owner on the lab pin review page; Claude did not settle any identification alone.
+- Confirmed and used: skull front (frontal bone, glabella, right orbit), head and neck sagittal (frontal sinus, middle and inferior conchae, sphenoid sinus, hard palate, torus tubarius), thoracic cage (jugular notch, sternal angle, left costal margin, numbers 10–12 = manubrium, body of sternum, xiphoid), heart valves (aortic valve, conus artery), heart front (anterior interventricular artery), lungs model (trachea, right pulmonary vein), torso (right pectoralis major, central tendon, left serratus anterior), chest wall (left pectoralis minor, left innermost intercostal, left transversus thoracis), bronchial tree (annular ligament, posterior membranous wall, left segmental bronchus), torso neck (inferior thyroid vein, left common carotid, bronchus intermedius), torso right lung (right IJV, right pulmonary ligament).
+- Paired chest-wall muscles and the costal margin take the side rule (full marks with the side, half without). Bronchus intermedius is right-only, so no side is asked.
+- Held, not used: skull second set (pins not clear enough), yellow pin at the right hilum of the torso (sits over both the bronchus and a cut vessel), green pin on the lungs model, the photo of the heart with only the right coronary pin (same conus pin as the valves photo), the lab number 13 (rib count unconfirmed) and 14.

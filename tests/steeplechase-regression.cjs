@@ -289,12 +289,12 @@ test('HB2 mock: identification only, at most three structures a station, no dige
     assert.ok(s.questions.length >= 1 && s.questions.length <= 3, s.id);
     assert.ok(!holds.has(s.from), s.id);
     assert.equal(s.tag, s.src === 'gross' ? 'Past station' : 'DOMiNANCE Original', s.id);
-    const orig = src[s.src].stations.find(x => x.id === s.from);
-    assert.ok(orig && orig.prac !== 'pr-s15' && orig.prac !== 'pr-s16', s.id);
+    if (s.src !== 'lab') { const orig = src[s.src].stations.find(x => x.id === s.from);
+      assert.ok(orig && orig.prac !== 'pr-s15' && orig.prac !== 'pr-s16', s.id); }
     for (const q of s.questions) {
       assert.match(q.text, /^(\[?Identif|Name |Part labelled|Which chamber of the heart has been opened)/, s.id + ' ' + q.text);
       assert.doesNotMatch(q.text, /reason|function|suppl|clinical/i, s.id);
-      if (s.src === 'mastery') { assert.equal(q.pins.length, 1); assert.ok(q.text.endsWith(q.pins[0].c + ' pin'), s.id); }
+      if (s.src === 'mastery' || (s.src === 'lab' && q.pins)) { assert.equal(q.pins.length, 1); assert.ok(q.text.endsWith(q.pins[0].c + ' pin'), s.id); }
     }
     if (s.src === 'mastery') assert.equal(new Set(s.pins.map(p => p.c)).size, s.pins.length, s.id + ' one colour per pin');
   }
