@@ -560,9 +560,12 @@
   function displayMap(a, q) { const map = {}; (a.order[q.id] || q.opts.map(o => o.k)).forEach((k, i) => { map[k] = LET[i]; }); return map; }
   function remapExp(text, map) {
     if (!text) return '';
-    let t = text.replace(/(^|\n)([A-E]) (?=True|False|Disputed)/g, (m, p, l) => p + (map[l] || l) + ' ');
-    t = t.replace(/\bNot ([A-E](?:(?:, and |, | or | and )[A-E])*)(?=:)/g, (m, g) => 'Not ' + g.replace(/[A-E]/g, l => map[l] || l));
-    t = t.replace(/(^|[^A-Za-z])([A-E])(?= is (?:correct|the exception|the false statement|therefore correct|wrong|false|also correct|the intended answer|only partly true)\b)/g, (m, p, l) => p + (map[l] || l));
+    // Match the full group once so a permutation cannot remap a letter twice.
+    const labels = /\b[A-E](?:(?:, and |, | or | and )[A-E])*(?= (?:is (?:keyed )?|are )(?:true|correct|the exception|the false statement|therefore correct|wrong|false|also correct|the intended answer|only partly true)\b)|\b[A-E](?:(?:, and |, | or | and )[A-E])+(?= (?:true|false)\b)/g;
+    const translate = group => group.replace(/[A-E]/g, letter => map[letter] || letter);
+    let t = text.replace(labels, translate);
+    t = t.replace(/(^|\n)([A-E]) (?=True|False|Disputed)/g, (m, p, l) => p + (map[l] || l) + ' ');
+    t = t.replace(/\bNot ([A-E](?:(?:, and |, | or | and )[A-E])*)(?=:)/g, (m, g) => 'Not ' + translate(g));
     return t;
   }
   function tfWord(v) { return v === 'T' ? 'True' : 'False'; }

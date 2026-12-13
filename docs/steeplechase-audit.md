@@ -76,3 +76,22 @@ python tests/browser.py
 - 19 Node tests passed. The catalog check validated option references in 37 files containing 6,210 single-best and 554 true-false records. These are file counts before course visibility filtering.
 - Local Chromium passed at 360 × 812 with touch and 3× pixel density and at 1280 × 812. Coverage includes desktop and mobile layouts, keyboard input, zoom restoration, drills, timed scoring, retry, flag persistence, legacy v2, interrupted exams, review spacing, report error and recovery, theory, linked slide answers, offline launch and reload, plus Check, tap and end-of-quiz marking. The mobile worker upgrade test activated a new cache version during an active station and verified saved keys after reload.
 - Production access from this environment returned proxy HTTP 403. No live reports were submitted. Physical low-end Android, iOS, real storage pressure, installed PWA updates on a device and production report delivery remain release checks. The browser suite exercises representative sessions. Full item-by-item medical verification and external source regeneration are outstanding.
+
+## MCQ and true/false follow-up
+
+Run `node tests/mcq-grading.cjs` from the repository root. Across 37 catalog files the test exercises 6,210 single-best-answer and 554 true/false questions. It makes 161,185 grading checks using cyclic rotations where shuffling is allowed and both verdicts for each true/false statement. It also checks 917 image MCQ records across ten seeded shuffles each, including overlapping collections, and the feedback for every possible selection on 179 linked slide MCQs. These tests establish consistency with stored answers. Medical accuracy requires a separate review of each stem, image and choice, which remains incomplete.
+
+- `ana-ms15-25` B was marked false even though the displayed statement and note both identified the superior rectal vessels. The anal columns contain arterial branches and venous tributaries of these vessels. Corrected the mark to true, updated the note, explanation and editor record, and tested both verdicts.
+- `GO-M05` e and f accepted MCQ distractors as typed answers. The auricle is an appendage of the atrium. Require the left auricle for the flap and right atrium for the chamber. The new test checks every eligible image distractor against the typed marker.
+- `MP-01` p7a now specifies the anterior part of the sacroiliac joint. `MP-10` p2a asks about the arrangement of spinous processes. `MP-18` p1a identifies the lateral femoral trochlear ridge as the restraint. Updated both source and generated records.
+- Shuffled feedback could preserve original verdict letters for groups or keyed statements. Translate those letters together and test that ordinary prose stays intact.
+- Reconciled explanations for `ana-ms15-1` B (retromolar communication) and `ana-gpq-150` C (usual cystic duct insertion). No key changes on these items.
+
+### Faculty review of retained keys
+
+| Item | Issue to resolve |
+|---|---|
+| ana-gpq-23 B | Decide whether the variable lower limit of the nasopharynx should be tested as C1 or described by the soft palate. |
+| ana-gpq-74 C | Decide whether to replace absolute inability with impaired IP extension. Position of the MCP joints affects the deficit. |
+| ana-gpq-156 D | Check the intended scope of the posterior relations of the whole pancreas versus the head. The current false key for contact with both renal veins remains disputed. |
+| ana-gpq-147 C | Confirm the convention for counting liver surfaces. The two main surfaces and traditional five descriptive surfaces use different classifications. |
