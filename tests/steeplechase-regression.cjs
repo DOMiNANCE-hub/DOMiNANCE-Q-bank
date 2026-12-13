@@ -278,3 +278,57 @@ test('photo credits stay off quiz screens and are listed on credits.html', () =>
   // every credited photo has the fields the credits page prints
   for (const f of ['mastery', 'gross', 'grossorig']) JSON.stringify(read(f), (k, v) => { if (v && v.credit && v.src) assert.ok(v.credit.by && v.credit.lic, f + ' ' + v.src); return v; });
 });
+
+test('HB2 mock: identification only, at most three structures a station, no digestive, holds respected', () => {
+  const m = read('mock'), js = fs.readFileSync('sc.js', 'utf8');
+  const holds = new Set(js.match(/const facultyHolds = new Set\(\[(.*?)\]\)/)[1].match(/'([^']+)'/g).map(x => x.slice(1, -1)));
+  const src = Object.fromEntries(['gross', 'grossorig', 'mastery'].map(c => [c, read(c)]));
+  assert.ok(m.stations.length > 100);
+  for (const s of m.stations) {
+    assert.ok(['bones', 'resp', 'cvs', 'neck'].includes(s.system), s.id);
+    assert.ok(s.questions.length >= 1 && s.questions.length <= 3, s.id);
+    assert.ok(!holds.has(s.from), s.id);
+    assert.equal(s.tag, s.src === 'gross' ? 'Past station' : 'DOMiNANCE Original', s.id);
+    const orig = src[s.src].stations.find(x => x.id === s.from);
+    assert.ok(orig && orig.prac !== 'pr-s15' && orig.prac !== 'pr-s16', s.id);
+    for (const q of s.questions) {
+      assert.match(q.text, /^(\[?Identif|Name |Part labelled|Which chamber of the heart has been opened)/, s.id + ' ' + q.text);
+      assert.doesNotMatch(q.text, /reason|function|suppl|clinical/i, s.id);
+      if (s.src === 'mastery') { assert.equal(q.pins.length, 1); assert.ok(q.text.endsWith(q.pins[0].c + ' pin'), s.id); }
+    }
+    if (s.src === 'mastery') assert.equal(new Set(s.pins.map(p => p.c)).size, s.pins.length, s.id + ' one colour per pin');
+  }
+  // timings: 2 min typing, 50 s flashcard and MCQ
+  assert.match(js, /MOCK_SECS = \{ type: 120, reveal: 50, mcq: 50 \}/);
+  assert.ok(fs.readFileSync('sw.js', 'utf8').includes('./data/steeplechase/mock.json'));
+});
+
+test('HB2 mock MCQs: misspelt versions of the answer sit beside it, never an accepted spelling', () => {
+  const m = read('mock'), n = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  let withMiss = 0;
+  for (const s of m.stations) for (const q of s.questions) {
+    if (!q.opts) continue;
+    assert.ok(q.opts.length <= 6 && new Set(q.opts).size === q.opts.length, s.id);
+    const ok = new Set([q.answer, q.opts[0]].concat(q.accept || []).map(n));
+    q.opts.slice(1).forEach(o => assert.ok(!ok.has(n(o)), s.id + ' ' + o));
+    if (q.opts.slice(1).some(o => o.length === q.opts[0].length || Math.abs(o.length - q.opts[0].length) <= 2 && o[0] === q.opts[0][0])) withMiss++;
+  }
+  assert.ok(withMiss > 300, 'most mock MCQs carry a misspelt answer: ' + withMiss);
+  const js = fs.readFileSync('sc.js', 'utf8');
+  assert.ok(js.includes("const LET = 'ABCDEF'"));
+  assert.ok(js.includes("s.coll === 'mock' && (res === 'close' || res === 'half')"), 'a near-miss spelling is not creditable in the mock');
+});
+
+test('HB2 mock laterality: a paired structure without its side gets half; MCQs offer the other side', () => {
+  const m = read('mock'), qs = m.stations.flatMap(s => s.questions).filter(q => q.side);
+  assert.ok(qs.length >= 20);
+  for (const q of qs) {
+    assert.ok(q.half.length && q.half.every(h => !/\b(right|left)\b/.test(h)), q.answer);
+    assert.ok((q.accept || []).every(a => new RegExp('\\b' + q.side + '\\b', 'i').test(a)), q.answer + ': every full-mark spelling carries the side');
+    if (q.opts) assert.ok(q.opts.some(o => new RegExp('\\b' + (q.side === 'right' ? 'left' : 'right') + '\\b', 'i').test(o) && o.toLowerCase().replace(/^(left|right) /, '') === q.opts[0].toLowerCase().replace(/^(left|right) /, '')), q.answer + ': other side offered');
+  }
+  const js = fs.readFileSync('sc.js', 'utf8');
+  assert.ok(js.includes("return 'half'") && js.includes("res(q) === 'half' ? 0.5"));
+  // chambers and lobes are not laterality: no half marks there
+  assert.ok(!qs.some(q => /atrium|ventricle|auricle|lobe|coronary|border/i.test(q.answer)));
+});

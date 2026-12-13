@@ -712,3 +712,19 @@ body.nomarks .scpic svg{display:none}.mqview{margin:0 0 4px;font-size:12.5px;col
   .scregions .folder .tick{right:7px;height:17px;width:17px}
   .scregions .tick svg{width:11px;height:11px}
 }
+/* HB2 mock: which stations are past ones and which are ours */
+.sctag{display:inline-block;margin:0 0 6px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.sctag.past{background:var(--gold-tint);color:var(--text);border:1px solid var(--gold)}
+.sctag.orig{background:var(--panel2);color:var(--accent);border:1px solid var(--accent)}
+/* HB2 mock card: pops in, shakes, then keeps a gentle glow so it is seen first */
+.mockpop{display:block;position:relative;margin:10px 0 16px;padding:16px 18px;border-radius:var(--radius);text-decoration:none;color:var(--gold-ink);background:linear-gradient(135deg,var(--gold-solid),#ffdf8a);border:2px solid var(--gold-solid);box-shadow:0 10px 30px -10px rgba(246,196,83,.8);animation:mp-pop .5s cubic-bezier(.2,1.6,.4,1) both,mp-shake .6s .6s ease-in-out 2,mp-glow 1.6s 1.9s ease-in-out infinite}
+.mockpop .mp-badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#11265c;color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;animation:mp-blink 1s steps(2,start) infinite}
+.mockpop .mp-t{display:block;margin-top:6px;font-size:19px;font-weight:800}
+.mockpop .mp-s{display:block;margin-top:2px;font-size:13px;opacity:.85}
+.mockpop .mp-go{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-weight:800}
+.mockpop .mp-go svg{width:16px;height:16px}
+@keyframes mp-pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes mp-shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-2deg)}40%{transform:rotate(2deg)}60%{transform:rotate(-1.5deg)}80%{transform:rotate(1.5deg)}}
+@keyframes mp-glow{0%,100%{box-shadow:0 10px 30px -10px rgba(246,196,83,.8)}50%{box-shadow:0 0 0 6px rgba(246,196,83,.35),0 10px 30px -6px rgba(246,196,83,.95)}}
+@keyframes mp-blink{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.mockpop,.mockpop .mp-badge{animation:none}}

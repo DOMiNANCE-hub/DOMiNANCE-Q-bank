@@ -410,7 +410,9 @@
     if (y.semesters) {
       body = '<div class="list">' + y.semesters.map(s => '<a class="row" href="#/' + y.id + '/' + s.id + '"><span class="ico">' + I.cal + '</span><span class="txt"><span class="t">' + esc(s.title) + '</span><span class="s">' + ((s.courses || []).length ? (s.courses.length + ' course' + (s.courses.length === 1 ? '' : 's')) : 'Coming soon') + '</span></span><span class="chev">' + I.chev + '</span></a>').join('') + '</div>';
     } else body = courseRows(r, y.courses || []);
-    return wrap(topbar() + crumbs(trail(r, 'year')) + '<h1>' + esc(y.title) + ' · ' + esc(y.subtitle) + '</h1><p class="lead">' + (y.semesters ? 'Pick a semester.' : 'Pick a course.') + ' <button class="linkbtn" data-a="changeyear">Change year</button></p>' + resumeCards() + body);
+    // temporary: the HB2 steeplechase mock pops up first on the HB2 page
+    const mock = y.id === 'hb2' ? '<a class="mockpop" href="#/hb2/anatomy/sc/mock"><span class="mp-badge">NEW · Mock</span><span class="mp-t">Steeplechase mock is live</span><span class="mp-s">Identify the structures: bones, respiratory, heart and vessels, neck. Timed or at your own pace.</span><span class="mp-go">Start the mock ' + I.chev + '</span></a>' : '';
+    return wrap(topbar() + crumbs(trail(r, 'year')) + '<h1>' + esc(y.title) + ' · ' + esc(y.subtitle) + '</h1>' + mock + '<p class="lead">' + (y.semesters ? 'Pick a semester.' : 'Pick a course.') + ' <button class="linkbtn" data-a="changeyear">Change year</button></p>' + resumeCards() + body);
   }
   function viewSem(r) {
     const y = yearById(r.year), sem = y.semesters.find(s => s.id === r.sem);

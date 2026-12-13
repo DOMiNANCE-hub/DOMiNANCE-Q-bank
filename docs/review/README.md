@@ -103,3 +103,13 @@ All curated biochemistry items served to students were read: `sem1-curated` (831
 Lecture-specific facts (percentages, years, Ghana EPI 1978) were checked for plausibility only; they follow the KNUST slides.
 
 The whole regular bank (anatomy, biochemistry, physiology; past and curated) has now been read once. Remaining items for faculty are the 'Faculty decision' rows in `regular-bank-findings.csv`.
+
+## HB2 identification mock (temporary, Dec 2026)
+
+`data/steeplechase/mock.json` is built by `editor/sc-mock.py` from gross.json (tagged "Past station"), grossorig.json and mastery.json (tagged "DOMiNANCE Original").
+- Only identification questions are kept (identify / name the pinned, labelled, painted or outlined structure). Supply, function, attachment and clinical follow-ups are dropped.
+- Systems: every bone photo, respiratory (Virtual Gross 7, Session 10, airway/nasal/larynx models), heart and vessels (Virtual Gross 1–4, heart models), and the neck (MC-01, MC-04 infrahyoid). Digestive stations (Sessions 15–16) are out.
+- Each photo is split into stations of at most three structures. Label-every-part pins are recoloured red, blue and green so all three show at once.
+- Faculty holds and part holds in sc.js are respected, so no held pin appears. No new pins were placed: MC-04 still offers only sternohyoid and the inferior belly of omohyoid from the infrahyoid group (p4–p6 remain on hold).
+- Timing: 2 min a station when typing; 50 s a station for flashcard; MCQ runs on one clock of 50 s × stations.
+- Mock stations stay out of the spaced review list. To retire the mock, delete mock.json, its sw.js entry and the gross-tab row.
