@@ -362,7 +362,7 @@
     }).join('');
     return wrap(topbar() + '<section class="hero"><h1>Study, Practise, <span>Excel.</span></h1><p class="lead">Past questions and DOMiNANCE Originals, sorted by topic, with every answer explained.</p></section>' +
       resumeCards() + '<h2>Choose your year</h2><div class="years">' + years + '</div>' +
-      (window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">📲</span><span><b>Install the DQB app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : '') + '<p class="foot"><a href="./credits.html" style="color:inherit">Image credits and licences</a></p><p class="foot" id="adminShortcut"' + (adminUnlocked() ? '' : ' hidden style="display:none"') + '><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>', true);
+      (window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">📲</span><span><b>Install the DQB app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : '') + '<p class="foot" id="adminShortcut"' + (adminUnlocked() ? '' : ' hidden style="display:none"') + '><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>', true);
   }
 
   /* ---------- emoji icons for courses, systems and topics ---------- */
@@ -1188,7 +1188,7 @@
         : opera ? '<ol><li>Tap the <b>⋮</b> menu.</li><li>Tap <b>Add to</b>, then <b>Home screen</b>.</li></ol>'
         : '<ol><li>Tap the <b>⋮</b> menu at the top right of Chrome.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>, then <b>Install</b>).</li><li>If you see neither, the app may already be installed: look for DQB on your home screen.</li></ol>';
       const ov = document.createElement('div'); ov.className = 'dqi-ov';
-      ov.innerHTML = '<div class="dqi-sheet"><h3>Install the DQB app</h3>' + steps + '<button class="dqi-close">Got it</button></div>';
+      ov.innerHTML = '<div class="dqi-sheet"><h3>Install the DQB app</h3>' + steps + '<button class="dqi-close">Got it</button><p style="margin:12px 0 0;font-size:11px;opacity:.6;text-align:center"><a href="./credits.html" style="color:inherit">Image credits</a></p></div>';
       ov.addEventListener('click', ev => { if (ev.target === ov || ev.target.className === 'dqi-close') ov.remove(); });
       document.body.appendChild(ov);
     }
