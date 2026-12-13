@@ -1243,7 +1243,7 @@ ITEMS += [
         'The mandible is the lower jaw. At birth it is in two halves joined in the midline.'),
  ]),
  dict(id='MP-14', key='w13', src='img/w13.jpg', system='ul', spec='bone', name='Clavicle',
-      alt='Two right clavicles: the top one seen from above, the bottom one from below',
+      alt='Two right clavicles',
       credit={"by": "MAKY.OREL", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Clavicula_-_dex.jpg", "note": "resized; pins added in the app"},
       parts=[
    part('Sternal end', .84, .35, ['Acromial end', 'Conoid tubercle', 'Costal tuberosity', 'Middle third'],
@@ -1497,7 +1497,7 @@ META = {
  'MP-05': dict(title='Scapula', view='Seen from behind. The shoulder end is at the top left.', replaces=['GO-O10']),
  'MP-06': dict(title='Humerus', view='Seen from behind. The shoulder end is at the top left, the elbow end at the bottom right.', replaces=['GO-O13']),
  'MP-13': dict(title='Newborn skull', view='Seen from the front and above. The face is at the bottom.', replaces=['GO-O02']),
- 'MP-14': dict(title='Clavicle', view='Two right clavicles. Top: seen from above; bottom: from below.', replaces=['GO-O12']),
+ 'MP-14': dict(title='Clavicle', view='Two right clavicles.', replaces=['GO-O12']),
  'MP-15': dict(title='Scapula', view='The top of the bone seen from above.', replaces=['GO-O11']),
  'MP-16': dict(title='Ulna', view='Upper ends. Left: seen from the side; middle and right: from the front.', replaces=['GO-O16']),
  'MP-17': dict(title='Fibula', view='Top: seen from the front; bottom: from behind. The knee end is on the right.', replaces=['GO-O22']),
