@@ -313,7 +313,7 @@ test('HB2 mock MCQs: misspelt versions of the answer sit beside it, never an acc
     q.opts.slice(1).forEach(o => assert.ok(!ok.has(n(o)), s.id + ' ' + o));
     if (q.opts.slice(1).some(o => o.length === q.opts[0].length || Math.abs(o.length - q.opts[0].length) <= 2 && o[0] === q.opts[0][0])) withMiss++;
   }
-  assert.ok(withMiss > 300, 'most mock MCQs carry a misspelt answer: ' + withMiss);
+  assert.ok(withMiss > 250, 'most mock MCQs carry a misspelt answer: ' + withMiss);
   const js = fs.readFileSync('sc.js', 'utf8');
   assert.ok(js.includes("const LET = 'ABCDEF'"));
   assert.ok(js.includes("s.coll === 'mock' && (res === 'close' || res === 'half')"), 'a near-miss spelling is not creditable in the mock');
@@ -331,4 +331,19 @@ test('HB2 mock laterality: a paired structure without its side gets half; MCQs o
   assert.ok(js.includes("return 'half'") && js.includes("res(q) === 'half' ? 0.5"));
   // chambers and lobes are not laterality: no half marks there
   assert.ok(!qs.some(q => /atrium|ventricle|auricle|lobe|coronary|border/i.test(q.answer)));
+});
+
+test('HB2 mock: sides from the station itself, structure-specific misspellings, no "what passes" questions', () => {
+  const m = read('mock'), q = (id, a) => m.stations.filter(s => s.from === id).flatMap(s => s.questions).find(x => x.answer === a);
+  // MC-04 is "the right side of the neck"; MP-02 is "a left foot"; GP-G17 is the left clavicle
+  assert.ok(q('MC-04', 'Right sternohyoid') && q('MC-04', 'Right sternohyoid').half.includes('sternohyoid'));
+  assert.ok(q('MP-02', 'Left calcaneus') && q('GP-G17', 'Left clavicle'));
+  assert.ok(q('MP-02', 'Head of the talus'), 'parts of a bone keep no side');
+  assert.ok(!m.stations.some(s => s.questions.some(x => /passes/i.test(x.text))));
+  // misspellings chosen for the structure, with the classic real-word trap
+  const all = m.stations.flatMap(s => s.questions).filter(x => x.opts);
+  const has = t => all.some(x => x.opts.includes(t));
+  assert.ok(has('Nasopharnyx') && has('Olecrenon fossa') && has('Thyriod cartilage'));
+  // everyday words are never the misspelt part
+  assert.ok(!all.some(x => x.opts.some(o => /\b(lwoer|Frist|uppre)\b/.test(o))));
 });

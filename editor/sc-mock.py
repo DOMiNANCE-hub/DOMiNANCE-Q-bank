@@ -44,7 +44,7 @@ BY_ID = {
 }
 # "Name the ..." questions that ask only for the structure shown (not its supply, function or attachments)
 NAME_OK = re.compile(r"^Name (this structure|the (area painted|projection at|long rough ridge at|region outlined|large opening in the floor|opening labelled|small space between|large red vessel|orange, lobulated organ|large diamond-shaped gap|rounded ridge|smooth midline area|shelf on its medial|deep recess behind|lymphoid mass)|the dilatation)")
-NOT_ID = re.compile(r"reason|function|suppl|clinical|vertebral level|lung unit|related to|and (state|give|name)", re.I)
+NOT_ID = re.compile(r"reason|function|suppl|clinical|vertebral level|lung unit|related to|passes|and (state|give|name)", re.I)
 COLOURS = ["red", "blue", "green"]
 OPTS = json.load(open(SRC("mcqopts"), encoding="utf-8"))
 
@@ -61,18 +61,99 @@ RULES = [
 ]
 
 
+# Misspellings students actually make, chosen per structure. Checked so that none is an accepted
+# spelling (British or American) or a separate real term used as the answer elsewhere.
+# Some swap in a real word that means something else: ilium/ileum, malleus/malleolus are exam traps.
+CURATED = {
+    "sternocleidomastoid": ["sternocleidomastiod", "sternocliedomastoid", "sternocledomastoid"],
+    "sternohyoid": ["sternohyiod", "sternohioid"], "sternothyroid": ["sternothyriod", "sternothryoid"],
+    "omohyoid": ["omohyiod", "omohioid"], "thyrohyoid": ["thyrohyiod"], "hyoid": ["hyiod", "hioid"],
+    "pharynx": ["pharnyx", "pharynks"], "nasopharynx": ["nasopharnyx", "nasopharinx"], "oropharynx": ["oropharnyx"],
+    "laryngopharynx": ["laryngopharnyx", "larygopharynx"], "larynx": ["larnyx", "larinx"],
+    "trachea": ["trachae", "tracheae"], "diaphragm": ["diaphram", "diaphgram"], "epiglottis": ["epiglotis", "epiglottus"],
+    "arytenoid": ["arythenoid", "aretynoid"], "cricoid": ["cricold", "crycoid"], "thyroid": ["thyriod", "thryoid"],
+    "ethmoid": ["ethmiod", "ethmold"], "sphenoid": ["spheniod", "sphenold"], "mastoid": ["mastiod"], "styloid": ["styliod", "stiloid"],
+    "coronoid": ["coroniod", "coronid"], "coracoid": ["coracciod", "corocoid"], "odontoid": ["odontiod"], "cuboid": ["cubiod"],
+    "pterygoid": ["pterigoid", "ptyergoid"], "zygomatic": ["zygometic", "zygomatric"], "pterion": ["pterium", "pteryon"],
+    "acromion": ["acromian", "acromium"], "acromial": ["acromical", "acromeal"], "glenoid": ["glenioid", "glenoud"],
+    "tubercle": ["tubercule", "tubercal"], "tuberosity": ["tuberocity", "tuberousity"], "trochanter": ["trochantor", "trochantar"],
+    "malleolus": ["malleolous", "malleus"], "condyle": ["condile", "chondyle"], "epicondyle": ["epicondile", "epichondyle"],
+    "foramen": ["formen", "foramin"], "calcaneus": ["calcaneous", "calcanious"], "patella": ["patela", "pattela"],
+    "clavicle": ["clavical", "clavicule"], "sternum": ["sturnum"], "manubrium": ["manubruim", "manubreum"], "xiphoid": ["xyphoid", "xiphiod"],
+    "vertebra": ["vertibra", "vetebra"], "brachiocephalic": ["bracheocephalic", "brachiocefalic"], "subclavian": ["subclavean", "subclavien"],
+    "subclavius": ["subclavious", "subclavus"], "carotid": ["carotoid", "carrotid"], "jugular": ["juglar", "jugulor"], "azygos": ["azygous", "azygus"],
+    "hemiazygos": ["hemiazygous", "hemiazygus"], "pericardium": ["pericardum", "pericadium"], "ventricle": ["ventrical", "ventricule"],
+    "atrium": ["artium", "atruim"], "auricle": ["auracle", "auricule"], "papillary": ["pappilary", "papilary"],
+    "tendineae": ["tendinae", "tendinea"], "chordae": ["cordae", "chorda"], "carneae": ["carnae", "carnea"], "trabeculae": ["trabecullae", "trabeculea"],
+    "tricuspid": ["tricuspit", "tricuspic"], "mitral": ["mitrial", "mitrel"], "aorta": ["aotra", "aorter"], "aortic": ["aortric"],
+    "pulmonary": ["pulmunary", "pulmonory"], "coronary": ["coronery", "cornary"], "phrenic": ["frenic", "phrenik"],
+    "vagus": ["vagous", "vargus"], "laryngeal": ["laryngial", "larygeal"], "recurrent": ["recurent", "reccurent"],
+    "bronchus": ["bronchous", "bronchius"], "bronchi": ["bronchii"], "lingular": ["lingullar"], "pleura": ["plura", "pleural"],
+    "vestibule": ["vestible", "vestibul"], "vestibular": ["vestibullar", "vestibuler"], "choana": ["choanna", "chona"],
+    "concha": ["choncha", "conchea"], "tubarius": ["tubaris", "tubarious"], "auditory": ["auditary", "auditry"],
+    "palate": ["pallate", "palet"], "mandible": ["mandibule", "mandable"], "mandibular": ["mandibullar", "mandibuler"],
+    "maxilla": ["maxila", "maxillia"], "olecranon": ["olecrenon", "olecranum"], "trochlea": ["trochela", "trocklea"],
+    "trochlear": ["trochelar", "trocklear"], "capitulum": ["capitullum", "capitalum"], "humerus": ["humerous", "humorus"],
+    "acetabulum": ["acetebulum", "acetabullum"], "obturator": ["obturater", "obdurator"], "ischial": ["ischeal", "ishial"],
+    "ilium": ["ileum", "illium"], "iliac": ["illiac", "ileac"], "symphysis": ["symphisis", "symphysys"], "promontory": ["promontary", "promotory"],
+    "sacroiliac": ["sacroilliac", "sacroileac"], "aspera": ["asphera", "asperra"], "linea": ["linear"],
+    "sustentaculum": ["sustenaculum", "sustentaculam"], "talus": ["talas", "tallus"], "navicular": ["naviculer", "navicullar"],
+    "cuneiform": ["cunieform", "cuneifrom"], "metatarsal": ["metatarsel", "metatarsial"], "phalanx": ["phalynx", "phalange"],
+    "pedicle": ["pedical", "pedicule"], "spinous": ["spinus", "spinious"], "fontanelle": ["fontanele", "fontenelle"],
+    "cribriform": ["cribiform", "cribriforme"], "crista": ["christa"], "galli": ["gali", "gallie"], "sella": ["sela"],
+    "turcica": ["tursica", "turcia"], "magnum": ["magnam"], "petrous": ["petrus", "petreous"], "squamous": ["squamus", "squammous"],
+    "occipital": ["occipetal", "ocipital"], "parietal": ["parietel", "pariental"], "glabella": ["glabela", "glabbella"],
+    "infraorbital": ["infraorbitral", "infraorbitol"], "supraorbital": ["supraorbitral"], "hypophyseal": ["hypophysial", "hypophyseel"],
+    "fibula": ["fibulla", "fibbula"], "tibia": ["tibea"], "scapula": ["scarpula", "scapulla"], "infraspinous": ["infraspinus", "infraspinious"],
+    "supraspinous": ["supraspinus"], "intertubercular": ["intertubucular", "intertubercullar"], "bicipital": ["bicepital", "biciptal"],
+    "intercondylar": ["intercondilar", "interchondylar"], "intertrochanteric": ["intertrochantric", "intertrocanteric"],
+    "fissure": ["fisure", "fissue"], "horizontal": ["horizantal"], "oblique": ["obligue", "oblque"], "cardiac": ["cardic"],
+    "impression": ["impresion"], "esophagus": ["esophagous"], "oesophagus": ["oesophagous", "oesophagas"], "thoracic": ["thorasic", "thoraic"],
+    "splanchnic": ["splanchic", "splancnic"], "sympathetic": ["sympathatic"], "intercostal": ["intercoastal", "intercostel"],
+    "mediastinum": ["mediastenum", "mediastinium"], "innominate": ["inominate"], "pectinati": ["pectinatti", "pectinate"],
+    "terminalis": ["terminallis", "terminalus"], "ovalis": ["ovallis", "ovales"], "moderator": ["moderater"], "sinus": ["sinous"],
+    "cusp": ["cups"], "semilunar": ["semilunnar"], "septum": ["septem"], "infundibulum": ["infundibullum", "infundibulam"],
+    "conus": ["conous"], "arteriosus": ["arteriousus", "arteriosis"], "ligamentum": ["ligamantum"], "subpubic": ["subpubbic"],
+    "ischiopubic": ["ischeopubic"], "ramus": ["ramous", "rammus"], "sacral": ["sacrel"], "sacrum": ["sacrom"], "atlas": ["atlus"],
+    "lamina": ["lamnia"], "transverse": ["transvers", "tranverse"], "costal": ["costel", "coastal"], "facet": ["facette"],
+    "scalene": ["scalane", "scaline"],
+}
+CURATED_SKIP = {"facet", "cusp", "linea", "coastal"}  # too close to a real word in a way that is not a fair trap
+
+
+# everyday words are not where the trap is: misspell the anatomical term instead
+PLAIN = {"right", "left", "lower", "upper", "first", "second", "third", "fourth", "fifth", "opening", "gland", "groove",
+         "surface", "border", "angle", "process", "notch", "inferior", "superior", "anterior", "posterior", "medial", "lateral",
+         "middle", "greater", "lesser", "small", "large", "joint", "fossa", "fold", "nerve", "artery", "arteries", "vein", "veins",
+         "muscle", "bone", "branch", "branches", "trunk", "valve", "wall", "recess", "duct", "between", "into", "with"}
+
+
+def capfix(w, nw):
+    return nw[0].upper() + nw[1:] if w[0].isupper() else nw
+
+
 def norm(t):
     return re.sub(r"[^a-z0-9]+", " ", t.lower().replace("(", " ").replace(")", " ")).strip()
 
 
 def misspell(text, avoid, n):
     """Up to n plausible misspellings of text, none equal to an accepted spelling."""
-    words = sorted(set(w for w in re.findall(r"[A-Za-z]{5,}", text) if w.lower() not in ("right", "left")), key=len, reverse=True)
+    words = sorted(set(w for w in re.findall(r"[A-Za-z]{5,}", text) if w.lower() not in PLAIN), key=len, reverse=True)
     out = []
-    for w in words:  # every double/single slip in every word comes first
+    for w in words:  # the slips students really make for this structure come first
+        for alt in CURATED.get(w.lower(), []):
+            if w.lower() in CURATED_SKIP:
+                continue
+            nw = alt.capitalize() if w[0].isupper() else alt
+            cand = re.sub(r"\b" + re.escape(w) + r"\b", nw, text, count=1)
+            if norm(cand) not in avoid and cand not in out:
+                out.append(cand)
+            if len(out) >= n:
+                return out
+    for w in words:  # then every double/single slip in every word
         for pat, rep in RULES[:2]:
             for m in re.finditer(pat, w, flags=re.I):
-                nw = w[:m.start()] + m.expand(rep) + w[m.end():]
+                nw = capfix(w, w[:m.start()] + m.expand(rep) + w[m.end():])
                 cand = re.sub(r"\b" + re.escape(w) + r"\b", nw, text, count=1)
                 if nw.lower() != w.lower() and norm(cand) not in avoid and cand not in out:
                     out.append(cand)
@@ -81,7 +162,7 @@ def misspell(text, avoid, n):
     for w in words:
         for pat, rep in RULES:
             for m in re.finditer(pat, w, flags=re.I):
-                nw = w[:m.start()] + m.expand(rep) + w[m.end():]
+                nw = capfix(w, w[:m.start()] + m.expand(rep) + w[m.end():])
                 if nw.lower() == w.lower():
                     continue
                 cand = re.sub(r"\b" + re.escape(w) + r"\b", nw, text, count=1)
@@ -92,7 +173,7 @@ def misspell(text, avoid, n):
             if len(out) >= n:
                 return out
     if len(out) < n:  # last resort: swap two middle letters of the longest word
-        for w in words:
+        for w in [x for x in words if len(x) >= 7]:
             i = len(w) // 2
             nw = w[:i - 1] + w[i] + w[i - 1] + w[i + 1:]
             cand = re.sub(r"\b" + re.escape(w) + r"\b", nw, text, count=1)
@@ -123,6 +204,27 @@ def lateral(q):
     q["accept"] = [x for x in keep if x != a]
     q["half"] = sorted({x.lower() for x in half if x})
     q["side"] = side
+
+
+# stations whose side is known: stated in the station's own view text, or confirmed by the project owner (GP-G17).
+# Only whole paired structures take the side (a muscle, a whole bone); parts of a bone do not.
+STATION_SIDE = {
+    "MC-04": ("right", None),  # "The right side of the neck"
+    "MP-02": ("left", {"Talus", "Calcaneus", "Navicular", "Cuboid", "Medial cuneiform", "Second metatarsal", "Fifth metatarsal"}),  # "A left foot"
+    "GP-G17": ("left", {"Clavicle", "Subclavius"}),  # left clavicle from below, confirmed in the project thread
+}
+
+
+def sided(q, side, opts):
+    """Put the station's side into the key: with it, full marks; without it, half."""
+    lc = lambda t: t[0].lower() + t[1:] if t[:2] != t[:2].upper() else t
+    orig = q["answer"]
+    q["answer"] = side.capitalize() + " " + lc(orig)
+    q["half"] = sorted({x.lower() for x in [orig] + list(q.get("accept") or [])})
+    q["accept"] = [side + " " + x.lower() for x in [orig] + list(q.get("accept") or [])]
+    q["side"] = side
+    if opts:
+        q["opts"] = [side.capitalize() + " " + lc(o) for o in opts]
 
 
 def opposite(t):
@@ -220,7 +322,11 @@ for coll in ["gross", "grossorig", "mastery"]:
             else:
                 newq = [dict(q) for q in g]
             for nq in newq:
-                lateral(nq)
+                ss = STATION_SIDE.get(s["id"])
+                if ss and (ss[1] is None or nq["answer"] in ss[1]) and not SIDE.search(nq["answer"]):
+                    sided(nq, ss[0], nq.get("opts") or OPTS.get(nq["answer"]))
+                else:
+                    lateral(nq)
                 o = mock_opts(nq)
                 if o:
                     nq["opts"] = o
