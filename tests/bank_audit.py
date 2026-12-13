@@ -120,3 +120,18 @@ assert 'before respiratory compensation' in _phys('data/physiology/renal-curated
 _c = _phys('data/physiology/cns-curated.json')['dq-phys-cns-071']
 assert next(o['text'] for o in _c['options'] if o['label'] == _c['correctAnswer']) == 'glutamate', 'cns-071: corticostriatal input is glutamatergic'
 print('physiology curated checks passed')
+
+# Biochemistry curated items corrected on 13 Dec 2026 (keys unchanged).
+_s2 = {}
+def _walk(x):
+    if isinstance(x, list):
+        for y in x: _walk(y)
+    elif isinstance(x, dict):
+        if 'stem' in x and 'id' in x: _s2[x['id']] = x
+        else:
+            for v in x.values(): _walk(v)
+_walk(load('data/biochem/sem2-curated.json'))
+_n = _s2['dq-bio-nuc-077']
+assert next(o['text'] for o in _n['options'] if o['label'] == _n['correctAnswer']) == 'Three proteins, two of them multifunctional', 'nuc-077: DHODH is monofunctional'
+assert 'ermatoparaxis' not in Path('data/biochem/collagen-curated.json').read_text(encoding='utf8'), 'dermatosparaxis misspelt'
+print('biochemistry curated checks passed')
