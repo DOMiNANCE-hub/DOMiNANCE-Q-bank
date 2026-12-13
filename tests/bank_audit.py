@@ -73,3 +73,15 @@ for coll in ['past','originals','gross','grossorig','mastery','theory']:
                 if c:
                     assert q['pins']==[dict(x=x,y=y,c=c)],(s['id'],q['k'])
 print(len(primary),'primary images',len(all_images),'files with variants',len(tips),'distinct photo/coordinate combinations')
+
+# Past questions keep the examiners' wording. These four were rewritten during the 7 Dec report review and restored on 13 Dec.
+sem1 = {q['id']: q for s in load('data/biochem/sem1-past.json')['sets'] for q in s['questions']}
+assert sem1['bio-057']['stem'].startswith('The following anti-oxidants remove free radicals by directly reacting with them catalytically:')
+assert [o['text'] for o in sem1['bio-057']['options']][0] == 'I only'
+assert sem1['bio-908']['stem'].startswith('Acetyl CoAs are covalently linked to acyl carrier proteins during synthesis')
+assert sem1['bio-393']['stem'].startswith('Inhibition of HMG-CoA reductase may not be the most desirable method')
+assert sem1['bio-092']['stem'].startswith('The following groups of amino acids are purely glycogenic:')
+app = Path('app.js').read_text(encoding='utf8')
+for qid in ('bio-025', 'bio-057', 'bio-908'):
+    assert f"'{qid}'" in app.split('const facultyHolds')[1].split(';')[0], qid
+print('past-question wording checks passed')

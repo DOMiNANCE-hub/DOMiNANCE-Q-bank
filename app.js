@@ -252,7 +252,7 @@
     S.cache[key] = data;
     return data;
   }
-  const facultyHolds = new Set(['ana-gpq-23', 'ana-gpq-74', 'ana-gpq-156', 'ana-gpq-147']);
+  const facultyHolds = new Set(['ana-gpq-23', 'ana-gpq-74', 'ana-gpq-156', 'ana-gpq-147', 'bio-025', 'bio-057', 'bio-908']);
   function normPast(q, sys) {
     const tf = q.type === 'true-false';
     return {
