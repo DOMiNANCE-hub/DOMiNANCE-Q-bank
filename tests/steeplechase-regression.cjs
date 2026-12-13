@@ -199,3 +199,20 @@ test('faculty holds stay available for saved runs and out of new station pools',
   }
   assert.deepEqual(seen.sort(),held.sort());
 });
+test('part holds keep unverified pins out while the verified parts stay live', async () => {
+  const w = {DQ:{...window.DQ, getJSON: async path => JSON.parse(fs.readFileSync(path))}};
+  vm.runInNewContext(fs.readFileSync('sc.js','utf8'),{window:w});
+  const d = await w.DQSC._load('mastery');
+  const ks = id => d.stations.find(s => s.id === id).questions.map(q => q.k);
+  const want = {
+    'MC-01': {live: ['p2', 'p5', 'p6', 'p8', 'p9', 'p10', 'p10a', 'p11', 'p12'], gone: ['p1', 'p1a', 'p3', 'p3a', 'p4', 'p4a', 'p7', 'p7a']},
+    'MC-04': {live: ['p1', 'p2', 'p3', 'p3a'], gone: ['p4', 'p4a', 'p4b', 'p5', 'p6', 'm1']},
+    'MC-05': {live: ['p2', 'p2a', 'p3', 'p3a'], gone: ['p1', 'p1a', 'm1']},
+  };
+  for (const [id, {live, gone}] of Object.entries(want)) {
+    for (const k of live) assert.ok(ks(id).includes(k), id + ' ' + k);
+    for (const k of gone) assert.ok(!ks(id).includes(k), id + ' ' + k);
+  }
+  const rows = fs.readFileSync('docs/steeplechase-review.csv','utf8').split('\n').filter(r => r.startsWith('Partly released after review,')).map(r => r.split(',')[1]);
+  assert.deepEqual(rows.sort(), Object.keys(want).sort());
+});

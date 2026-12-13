@@ -26,7 +26,8 @@
   const deck = () => store.get(DECK, {});
   const dueIds = () => { const d = deck(), now = Date.now(); return Object.keys(d).filter(k => d[k].due <= now); };
   // a saved station whose collection is loaded but which no longer exists (hidden or removed) is not counted
-  const facultyHolds = new Set(['MC-01', 'MC-02', 'MC-03', 'MC-04', 'MC-05', 'MC-06', 'MC-14', 'MM-07', 'MM-14', 'MM-16', 'GP-OL24', 'PQ-OBENG-P7', 'PQ-GYASI-P14', 'PQ-GYASI-P27', 'PQ-BINDER-07']);
+  const facultyHolds = new Set(['MC-02', 'MC-03', 'MC-06', 'MC-14', 'MM-07', 'MM-14', 'MM-16', 'GP-OL24', 'PQ-OBENG-P7', 'PQ-GYASI-P14', 'PQ-GYASI-P27', 'PQ-BINDER-07']);
+  const partHolds = { 'MC-01': ['p1', 'p3', 'p4', 'p7'], 'MC-04': ['p4', 'p5', 'p6', 'm1'], 'MC-05': ['p1', 'm1'] };
   const live = k => { const [c,id] = String(k).split('|'); return !facultyHolds.has(id) && (!SC.data[c] || !!byKey(k)); };
   const deckKeys = which => (which === 'all' ? Object.keys(deck()) : dueIds()).filter(live);
   // broad systems for the microanatomy collections: open one to see its subtopics before setup
@@ -47,6 +48,8 @@
       d.byId = {}; d.stations.forEach(s => { s.coll = coll; d.byId[s.id] = s; });
       // Keep historical attempts readable in byId while excluding faculty holds from new pools.
       d.stations = d.stations.filter(s => !facultyHolds.has(s.id));
+      // Part holds: unverified pins (and their follow-ups) are removed; the rest of the station stays live.
+      d.stations.forEach(s => { const h = partHolds[s.id]; if (h) s.questions = s.questions.filter(q => h.indexOf(String(q.k).replace(/^(p\d+)[a-z]$/, '$1')) < 0); });
       // features that turn up in many stations (e.g. 'fibrous capsule') are generic: list the distinctive ones first
       const key = t => String(t).toLowerCase().replace(/\([^)]*\)/g, '').replace(/[^a-z]+/g, ' ').trim(), freq = {};
       d.stations.forEach(s => s.questions.forEach(q => (q.points || []).forEach(t => { const k = key(t); freq[k] = (freq[k] || 0) + 1; })));
@@ -451,6 +454,7 @@
   const mqList = s => s.questions.filter(q => mcqable(s, q));
   const LET = 'ABCDE', snd = k => D.snd && D.snd.play(k);
   function mqFlat(R) { // every question of the session, in order: [station index, part]
+    if (R.flat && !R.flatOk) { R.flat = R.flat.filter(f => { const s = byKey(R.keys[f[0]]); return s && s.questions.some(x => x.k === f[1]); }); R.flatOk = true; if (!R.flat.length) R.flat = null; }
     if (!R.flat) { R.flat = []; R.keys.forEach((key, i) => { const s = byKey(key); if (s) mqList(s).filter(q => !R.only || (R.only[key] || []).indexOf(q.k) >= 0).forEach(q => R.flat.push([i, q.k])); }); R.pos = R.pos || 0; }
     R.flags = R.flags || {};
     return R.flat;
