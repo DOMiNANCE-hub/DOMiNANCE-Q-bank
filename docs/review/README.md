@@ -46,6 +46,17 @@ Biochemistry (sem1 curated, sem2 past and curated, topic sets) and physiology (a
 
 ## Tests run
 
-`node tests/steeplechase-regression.cjs` (22 pass), `node tests/mcq-grading.cjs` (5 pass), `python tests/bank_audit.py` (pass), `python tests/browser.py` (pass at 360 px and 1280 px, Chrome), `git diff --check` (clean).
+`node tests/steeplechase-regression.cjs` (23 pass), `node tests/mcq-grading.cjs` (5 pass), `python tests/bank_audit.py` (pass), `python tests/browser.py` (pass at 360 px and 1280 px, Chrome), `git diff --check` (clean).
 
 Device limits: headless Chrome only; no real iPhone or Android device, no slow-network throttling beyond the suite's offline cold start.
+
+## Steeplechase sweep (13 Dec 2026)
+
+A second pass over every Steeplechase collection after PR 6 merged. Ledger rows are in `docs/steeplechase-review.csv` with reviewer "Claude sweep 13 Dec 2026". This is a visual and consistency review, not faculty sign-off.
+
+- **Mastery (52 live stations):** every pin rendered and checked. Fixed MM-04 (view is from behind; duodenum pin moved off the pancreatic head) and MM-05 (common iliac pin moved below the bifurcation). Part held: MC-07 p5, MM-09 p3, MM-13 p1 and m3.
+- **Gross past (75):** keys consistent with the photos except GP-G08 a, where the S tag sits at the prostate below the bladder. Part held, key not rewritten (past question).
+- **Gross originals (41):** GO-M10 put on faculty hold because its printed numbers cannot be read. GO-M09 numbers are faint but readable. GO-O05 and GO-H01 share a photo but ask different things, so both stay.
+- **Histology (past and originals):** every image reviewed against its questions on contact sheets; no wrong identification found. DOM-ORIG-17D-214 shows printed labels, but asks for supporting features only, so it stays.
+- **Redundancy:** hidden PQ-GYASI-11-P80, PQ-GYASI-5, PQ-GYASI-P1, PQ-BINDER-01 and PQ-BINDER-07 (same photo and questions as another station). Dropped repeated questions from DOM-ORIG-PRACTICAL1-D5C, DOM-ORIG-18D-224 and DOM-ORIG-17B-140. Other shared photos ask different questions and stay.
+- Saved progress is kept: hidden stations and dropped questions are skipped, not reset. Service worker cache bumped to dq-v158.

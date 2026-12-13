@@ -447,7 +447,9 @@
     "approved": true
    }
   },
-  "name": "Sublingual gland"
+  "name": "Sublingual gland",
+  "hide": true,
+  "sweep_note": "Same photo as PQ-GYASI-P24 (sublingual gland), whose first two questions are identical to this station. Hidden in the Steeplechase sweep as redundant."
  },
  "PQ-GYASI-P24": {
   "q": {
@@ -693,7 +695,9 @@
     "drop": true
    }
   },
-  "lead": "Parts (d) and (e) of the original asked which part of the oesophagus is shown and why. That can't be settled from this picture, so they are left out."
+  "lead": "Parts (d) and (e) of the original asked which part of the oesophagus is shown and why. That can't be settled from this picture, so they are left out.",
+  "hide": true,
+  "sweep_note": "Same photo as PQ-GYASI-P13 (oesophagus), which asks the identification and the same features and system. Hidden in the Steeplechase sweep as redundant."
  },
  "PQ-BINDER-01": {
   "image": "exam/PQ-BINDER-01",
@@ -726,7 +730,9 @@
   },
   "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
   "learn": "testis",
-  "name": "Testis and mediastinum testis"
+  "name": "Testis and mediastinum testis",
+  "hide": true,
+  "sweep_note": "Same binder page (112) as PQ-BINDER-12, and its only question (d) is the same as PQ-BINDER-12 d. Hidden in the Steeplechase sweep as redundant."
  },
  "PQ-BINDER-02": {
   "image": "exam/PQ-BINDER-02",
@@ -1061,7 +1067,9 @@
    }
   },
   "lead": "Parts of this station asked you to name labelled structures. Those letters cannot be read reliably on the surviving exam photo, so those parts are left out.",
-  "learn": "seminal-vesicle"
+  "learn": "seminal-vesicle",
+  "hide": true,
+  "sweep_note": "Same binder page (seminal vesicle) as PQ-BINDER-18, whose questions d and e are the same as g and h here. Hidden in the Steeplechase sweep as redundant."
  },
  "PQ-BINDER-08": {
   "image": "exam/PQ-BINDER-08"
@@ -2904,7 +2912,9 @@
   "name": "Skeletal muscle"
  },
  "PQ-GYASI-11-P80": {
-  "name": "Skeletal muscle"
+  "name": "Skeletal muscle",
+  "hide": true,
+  "sweep_note": "Duplicate of PQ-GYASI-13: same photo, same three questions and answers. Hidden in the Steeplechase sweep to remove the repeat."
  },
  "PQ-RECALL-30": {
   "name": "Testis"

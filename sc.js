@@ -26,8 +26,8 @@
   const deck = () => store.get(DECK, {});
   const dueIds = () => { const d = deck(), now = Date.now(); return Object.keys(d).filter(k => d[k].due <= now); };
   // a saved station whose collection is loaded but which no longer exists (hidden or removed) is not counted
-  const facultyHolds = new Set(['MC-02', 'MC-03', 'MC-06', 'MC-14', 'MM-07', 'MM-14', 'MM-16', 'GP-OL24', 'PQ-OBENG-P7', 'PQ-GYASI-P14', 'PQ-GYASI-P27', 'PQ-BINDER-07']);
-  const partHolds = { 'MC-01': ['p1', 'p3', 'p4', 'p7'], 'MC-04': ['p4', 'p5', 'p6', 'm1'], 'MC-05': ['p1', 'm1'] };
+  const facultyHolds = new Set(['MC-02', 'MC-03', 'MC-06', 'MC-14', 'MM-07', 'MM-14', 'MM-16', 'GP-OL24', 'PQ-OBENG-P7', 'PQ-GYASI-P14', 'PQ-GYASI-P27', 'PQ-BINDER-07', 'GO-M10']);
+  const partHolds = { 'MC-01': ['p1', 'p3', 'p4', 'p7'], 'MC-04': ['p4', 'p5', 'p6', 'm1'], 'MC-05': ['p1', 'm1'], 'MC-07': ['p5'], 'MM-09': ['p3'], 'MM-13': ['p1', 'm3'], 'GP-G08': ['a'] };
   const live = k => { const [c,id] = String(k).split('|'); return !facultyHolds.has(id) && (!SC.data[c] || !!byKey(k)); };
   const deckKeys = which => (which === 'all' ? Object.keys(deck()) : dueIds()).filter(live);
   // broad systems for the microanatomy collections: open one to see its subtopics before setup
