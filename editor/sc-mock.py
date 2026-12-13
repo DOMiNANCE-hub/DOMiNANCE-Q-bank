@@ -67,7 +67,7 @@ def norm(t):
 
 def misspell(text, avoid, n):
     """Up to n plausible misspellings of text, none equal to an accepted spelling."""
-    words = sorted(set(re.findall(r"[A-Za-z]{5,}", text)), key=len, reverse=True)
+    words = sorted(set(w for w in re.findall(r"[A-Za-z]{5,}", text) if w.lower() not in ("right", "left")), key=len, reverse=True)
     out = []
     for w in words:  # every double/single slip in every word comes first
         for pat, rep in RULES[:2]:
@@ -103,12 +103,46 @@ def misspell(text, avoid, n):
     return out[:n]
 
 
+# paired structures: naming one without its side earns half a mark; the side is part of the answer
+PAIRED = re.compile(r"\b(lung|main bronchus|main \(primary\) bronchus|brachiocephalic vein|common carotid|subclavian|vagus|phrenic|recurrent laryngeal|pulmonary artery|pulmonary vein|internal jugular|external jugular|dome of the diaphragm)\b", re.I)
+SIDE = re.compile(r"\b(right|left)\b\s*", re.I)
+
+
+def lateral(q):
+    """For a paired structure with its side in the key: side-less names move from accept to half."""
+    a = q["answer"]
+    m = SIDE.search(a)
+    if not m or not PAIRED.search(a) or re.search(r"lobe|fissure", a, re.I):
+        return
+    side = m.group(1).lower()
+    keep, half = [], []
+    for x in [a] + list(q.get("accept") or []):
+        (keep if re.search(r"\b" + side + r"\b", x, re.I) else half).append(x)
+    base = re.sub(r"\s+", " ", SIDE.sub("", re.sub(r"\([^)]*\)", "", a))).strip()
+    half.append(base)
+    q["accept"] = [x for x in keep if x != a]
+    q["half"] = sorted({x.lower() for x in half if x})
+    q["side"] = side
+
+
+def opposite(t):
+    def swap(m):
+        w = m.group(1)
+        o = "left" if w.lower() == "right" else "right"
+        return (o.capitalize() if w[0].isupper() else o) + m.group(0)[len(w):]
+    return SIDE.sub(swap, t, count=1)
+
+
 def mock_opts(q):
     """Six options: the answer, two distractors, two misspellings of the answer and one of a distractor."""
     base = q.get("opts") or OPTS.get(q["answer"])
     if not base or q.get("type") != "short":
         return None
     right, dis = base[0], [d for d in base[1:]]
+    if q.get("side"):  # the same structure on the other side is always one of the options
+        opp = opposite(right)
+        if opp != right:
+            dis = [opp] + [d for d in dis if d != opp]
     avoid = {norm(x) for x in [right, q["answer"]] + list(q.get("accept") or [])} | {norm(d) for d in dis}
     wrong_right = misspell(right, avoid, 2)
     wrong_dis = misspell(dis[0], avoid | {norm(x) for x in wrong_right}, 1) if dis else []
@@ -186,6 +220,7 @@ for coll in ["gross", "grossorig", "mastery"]:
             else:
                 newq = [dict(q) for q in g]
             for nq in newq:
+                lateral(nq)
                 o = mock_opts(nq)
                 if o:
                     nq["opts"] = o

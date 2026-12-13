@@ -316,5 +316,19 @@ test('HB2 mock MCQs: misspelt versions of the answer sit beside it, never an acc
   assert.ok(withMiss > 300, 'most mock MCQs carry a misspelt answer: ' + withMiss);
   const js = fs.readFileSync('sc.js', 'utf8');
   assert.ok(js.includes("const LET = 'ABCDEF'"));
-  assert.ok(js.includes("s.coll === 'mock' && res === 'close'"), 'a near-miss spelling is not creditable in the mock');
+  assert.ok(js.includes("s.coll === 'mock' && (res === 'close' || res === 'half')"), 'a near-miss spelling is not creditable in the mock');
+});
+
+test('HB2 mock laterality: a paired structure without its side gets half; MCQs offer the other side', () => {
+  const m = read('mock'), qs = m.stations.flatMap(s => s.questions).filter(q => q.side);
+  assert.ok(qs.length >= 20);
+  for (const q of qs) {
+    assert.ok(q.half.length && q.half.every(h => !/\b(right|left)\b/.test(h)), q.answer);
+    assert.ok((q.accept || []).every(a => new RegExp('\\b' + q.side + '\\b', 'i').test(a)), q.answer + ': every full-mark spelling carries the side');
+    if (q.opts) assert.ok(q.opts.some(o => new RegExp('\\b' + (q.side === 'right' ? 'left' : 'right') + '\\b', 'i').test(o) && o.toLowerCase().replace(/^(left|right) /, '') === q.opts[0].toLowerCase().replace(/^(left|right) /, '')), q.answer + ': other side offered');
+  }
+  const js = fs.readFileSync('sc.js', 'utf8');
+  assert.ok(js.includes("return 'half'") && js.includes("res(q) === 'half' ? 0.5"));
+  // chambers and lobes are not laterality: no half marks there
+  assert.ok(!qs.some(q => /atrium|ventricle|auricle|lobe|coronary|border/i.test(q.answer)));
 });

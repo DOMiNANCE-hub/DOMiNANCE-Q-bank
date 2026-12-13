@@ -112,13 +112,16 @@
      ],
      "explain": "Three lobes separated by two fissures identify the right lung. Siding: the medial surface faces the heart and the hilum lies on it.",
      "marks": 1,
+     "half": [
+      "lung"
+     ],
+     "side": "right",
      "opts": [
       "Right lung",
       "Left lung",
       "Right lobe of liver",
       "Left upper lobe",
-      "Right lower lobe",
-      "Rgiht lung"
+      "Right lower lobe"
      ]
     }
    ],
@@ -165,6 +168,10 @@
      ],
      "explain": "Formed behind the right sternoclavicular joint by the right internal jugular and right subclavian veins. It runs almost straight down.",
      "marks": 1,
+     "half": [
+      "brachiocephalic vein"
+     ],
+     "side": "right",
      "opts": [
       "Right brachiocephalic vein",
       "Left brachiocephalic vein",
@@ -186,6 +193,10 @@
      ],
      "explain": "Formed behind the left sternoclavicular joint. It crosses obliquely to the right, behind the manubrium and in front of the arch branches, to join its partner.",
      "marks": 1,
+     "half": [
+      "brachiocephalic vein"
+     ],
+     "side": "left",
      "opts": [
       "Left brachiocephalic vein",
       "Right brachiocephalic vein",
@@ -293,11 +304,11 @@
      "answer": "Right common carotid artery",
      "opts": [
       "Right common carotid artery",
+      "Left common carotid artery",
       "Recurrent laryngeal nerve",
-      "Right vagus nerve",
       "Right common carrotid artery",
       "Right common carottid artery",
-      "Recurent laryngeal nerve"
+      "Left common carrotid artery"
      ],
      "explain": "The right common carotid artery runs up the neck beside the trachea and larynx.",
      "pins": [
@@ -306,7 +317,12 @@
        "y": 0.4091,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": [],
+     "half": [
+      "common carotid artery"
+     ],
+     "side": "right"
     },
     {
      "k": "3",
@@ -315,11 +331,11 @@
      "answer": "Left common carotid artery",
      "opts": [
       "Left common carotid artery",
+      "Right common carotid artery",
       "Left vagus nerve",
-      "Trachea",
       "Left common carrotid artery",
       "Left common carottid artery",
-      "Left vaggus nerve"
+      "Right common carrotid artery"
      ],
      "explain": "The left common carotid artery runs up beside the trachea on the left.",
      "pins": [
@@ -328,7 +344,12 @@
        "y": 0.4045,
        "c": "green"
       }
-     ]
+     ],
+     "accept": [],
+     "half": [
+      "common carotid artery"
+     ],
+     "side": "left"
     }
    ],
    "order": 4
@@ -493,9 +514,9 @@
       "Diaphragm",
       "Middle lobe of the right lung",
       "Horizontal fissure",
+      "Upper lobe of the right lung",
       "Diafragm",
-      "Diahpragm",
-      "Middle lobe of the rgiht lung"
+      "Diahpragm"
      ],
      "explain": "The dome-shaped diaphragm forms the floor of the thorax. Both lungs rest on it.",
      "pins": [
@@ -837,6 +858,10 @@
      ],
      "explain": "Longer, narrower and more horizontal than the right; it passes under the arch of the aorta.",
      "marks": 1,
+     "half": [
+      "main bronchus"
+     ],
+     "side": "left",
      "opts": [
       "Left main bronchus",
       "Right main bronchus",
@@ -973,11 +998,11 @@
      "answer": "Right brachiocephalic vein",
      "opts": [
       "Right brachiocephalic vein",
+      "Left brachiocephalic vein",
       "Brachiocephalic trunk",
-      "Superior vena cava",
       "Right brachioccephalic vein",
       "Right brachiocephallic vein",
-      "Brachioccephalic trunk"
+      "Left brachioccephalic vein"
      ],
      "explain": "The right brachiocephalic vein is short and runs almost straight down to join the left one.",
      "pins": [
@@ -986,7 +1011,12 @@
        "y": 0.6591,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": [],
+     "half": [
+      "brachiocephalic vein"
+     ],
+     "side": "right"
     },
     {
      "k": "3",
@@ -995,11 +1025,11 @@
      "answer": "Left brachiocephalic vein",
      "opts": [
       "Left brachiocephalic vein",
+      "Right brachiocephalic vein",
       "Arch of the aorta",
-      "Brachiocephalic trunk",
       "Left brachioccephalic vein",
       "Left brachiocephallic vein",
-      "Arch of the arota"
+      "Right brachioccephalic vein"
      ],
      "explain": "The left brachiocephalic vein is long. It crosses from left to right in front of the branches of the arch of the aorta.",
      "pins": [
@@ -1008,7 +1038,12 @@
        "y": 0.6742,
        "c": "green"
       }
-     ]
+     ],
+     "accept": [],
+     "half": [
+      "brachiocephalic vein"
+     ],
+     "side": "left"
     }
    ],
    "order": 12
@@ -1129,9 +1164,9 @@
       "Horizontal fissure",
       "Middle lobe of the right lung",
       "Upper lobe of the right lung",
+      "Diaphragm",
       "Horrizontal fissure",
-      "Horizontal fisure",
-      "Middle lobe of the rgiht lung"
+      "Horizontal fisure"
      ],
      "explain": "The horizontal fissure is found only in the right lung. It separates the upper lobe from the middle lobe.",
      "pins": [
@@ -1152,7 +1187,7 @@
       "Horizontal fissure",
       "Diaphragm",
       "Upper lobe of the right lung",
-      "Middle lobe of the rgiht lung",
+      "Lower lobe of the right lung",
       "Horrizontal fissure"
      ],
      "explain": "The middle lobe lies between the horizontal and oblique fissures. Only the right lung has one; the lingula of the left lung is its partner.",
@@ -1264,11 +1299,11 @@
      "answer": "Left brachiocephalic vein",
      "opts": [
       "Left brachiocephalic vein",
+      "Right brachiocephalic vein",
       "Arch of the aorta",
-      "Left subclavian vein",
       "Left brachioccephalic vein",
       "Left brachiocephallic vein",
-      "Arch of the arota"
+      "Right brachioccephalic vein"
      ],
      "explain": "The left brachiocephalic vein is long and crosses to the right in front of the arch branches. It joins the right one to form the superior vena cava.",
      "pins": [
@@ -1277,7 +1312,12 @@
        "y": 0.414,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": [],
+     "half": [
+      "brachiocephalic vein"
+     ],
+     "side": "left"
     },
     {
      "k": "3",
@@ -1299,7 +1339,12 @@
        "y": 0.319,
        "c": "green"
       }
-     ]
+     ],
+     "accept": [],
+     "half": [
+      "common carotid artery"
+     ],
+     "side": "right"
     }
    ],
    "order": 15
@@ -1564,19 +1609,22 @@
      "answer": "Right vagus nerve",
      "accept": [
       "right vagus nerve",
-      "right vagus",
-      "vagus nerve",
-      "vagus"
+      "right vagus"
      ],
      "explain": "It comes down from the carotid sheath, crosses in front of the right subclavian artery (giving the right recurrent laryngeal nerve, which hooks under that artery) and runs down on the right side of the trachea.",
      "marks": 1,
+     "half": [
+      "vagus",
+      "vagus nerve"
+     ],
+     "side": "right",
      "opts": [
       "Right vagus nerve",
+      "Left vagus nerve",
       "Right phrenic nerve",
-      "Right sympathetic trunk",
       "Right vaggus nerve",
-      "Right vagus nreve",
-      "Right phrennic nerve"
+      "Right vgaus nerve",
+      "Left vaggus nerve"
      ]
     }
    ],
@@ -1948,18 +1996,21 @@
      "answer": "Left common carotid artery",
      "accept": [
       "left common carotid artery",
-      "left common carotid",
-      "common carotid artery"
+      "left common carotid"
      ],
      "explain": "The second branch of the arch. Unlike the right one, it begins in the thorax, so it has a thoracic and a cervical part.",
      "marks": 1,
+     "half": [
+      "common carotid artery"
+     ],
+     "side": "left",
      "opts": [
       "Left common carotid artery",
+      "Right common carotid artery",
       "Left subclavian artery",
-      "Brachiocephalic trunk",
       "Left common carrotid artery",
       "Left common carottid artery",
-      "Left subclavian arteri"
+      "Right common carrotid artery"
      ]
     },
     {
@@ -1969,18 +2020,21 @@
      "answer": "Left subclavian artery",
      "accept": [
       "left subclavian artery",
-      "left subclavian",
-      "subclavian artery"
+      "left subclavian"
      ],
      "explain": "The third branch of the arch, lying behind and lateral to the left common carotid.",
      "marks": 1,
+     "half": [
+      "subclavian artery"
+     ],
+     "side": "left",
      "opts": [
       "Left subclavian artery",
+      "Right subclavian artery",
       "Left common carotid artery",
-      "Brachiocephalic trunk",
       "Left subclavian arteri",
       "Left subcalvian artery",
-      "Left common carrotid artery"
+      "Right subclavian arteri"
      ]
     },
     {
@@ -1990,19 +2044,22 @@
      "answer": "Left vagus nerve",
      "accept": [
       "left vagus nerve",
-      "left vagus",
-      "vagus nerve",
-      "vagus"
+      "left vagus"
      ],
      "explain": "It descends across the left side of the arch of the aorta, behind the phrenic nerve, and gives off the left recurrent laryngeal nerve below the arch.",
      "marks": 1,
+     "half": [
+      "vagus",
+      "vagus nerve"
+     ],
+     "side": "left",
      "opts": [
       "Left vagus nerve",
+      "Right vagus nerve",
       "Left phrenic nerve",
-      "Left recurrent laryngeal nerve",
       "Left vaggus nerve",
-      "Left vagus nreve",
-      "Left phrennic nerve"
+      "Left vgaus nerve",
+      "Right vaggus nerve"
      ]
     }
    ],
@@ -2428,11 +2485,14 @@
      "type": "short",
      "answer": "Left pulmonary artery",
      "accept": [
-      "left pulmonary artery",
-      "pulmonary artery"
+      "left pulmonary artery"
      ],
      "explain": "The highest structure at the left hilum.",
      "marks": 1,
+     "half": [
+      "pulmonary artery"
+     ],
+     "side": "left",
      "opts": [
       "Left pulmonary artery",
       "Right pulmonary artery",
@@ -2449,20 +2509,23 @@
      "answer": "Left main bronchus",
      "accept": [
       "left main bronchus",
-      "main bronchus",
       "left principal bronchus",
-      "bronchus",
       "left primary bronchus"
      ],
      "explain": "It lies behind and below the artery; its wall contains cartilage.",
      "marks": 1,
+     "half": [
+      "bronchus",
+      "main bronchus"
+     ],
+     "side": "left",
      "opts": [
       "Left main bronchus",
+      "Right main bronchus",
       "Left pulmonary artery",
-      "Left pulmonary vein",
       "Left main broncus",
       "Left main brocnhus",
-      "Left pulmonnary artery"
+      "Right main broncus"
      ]
     },
     {
@@ -2547,18 +2610,21 @@
      "answer": "Left recurrent laryngeal nerve",
      "accept": [
       "left recurrent laryngeal nerve",
-      "recurrent laryngeal nerve",
       "left recurrent laryngeal"
      ],
      "explain": "The branch of the left vagus that hooks under the arch, behind the ligamentum arteriosum, and climbs back up in the groove between the trachea and oesophagus. An aortic aneurysm or a tumour here can cause hoarseness.",
      "marks": 1,
+     "half": [
+      "recurrent laryngeal nerve"
+     ],
+     "side": "left",
      "opts": [
       "Left recurrent laryngeal nerve",
+      "Right recurrent laryngeal nerve",
       "Left superior laryngeal nerve",
-      "Left cardiac branch of vagus",
       "Left recurent laryngeal nerve",
       "Left reccurrent laryngeal nerve",
-      "Left supperior laryngeal nerve"
+      "Right recurent laryngeal nerve"
      ]
     },
     {
@@ -2568,18 +2634,21 @@
      "answer": "Left phrenic nerve",
      "accept": [
       "left phrenic nerve",
-      "phrenic nerve",
       "left phrenic"
      ],
      "explain": "It runs down more laterally and in front, across the arch, then over the pericardium in front of the lung root to the diaphragm. The vagus passes behind the lung root; the phrenic passes in front.",
      "marks": 1,
+     "half": [
+      "phrenic nerve"
+     ],
+     "side": "left",
      "opts": [
       "Left phrenic nerve",
+      "Right phrenic nerve",
       "Left vagus nerve",
-      "Left recurrent laryngeal nerve",
       "Left phrennic nerve",
       "Left frenic nerve",
-      "Left vaggus nerve"
+      "Right phrennic nerve"
      ]
     }
    ],
@@ -2976,19 +3045,22 @@
      "type": "short",
      "answer": "Right pulmonary artery (branches)",
      "accept": [
-      "right pulmonary artery",
-      "pulmonary artery",
-      "branches of pulmonary artery"
+      "right pulmonary artery"
      ],
      "explain": "The artery lies in front of the main bronchus and below the eparterial bronchus.",
      "marks": 1,
+     "half": [
+      "branches of pulmonary artery",
+      "pulmonary artery"
+     ],
+     "side": "right",
      "opts": [
       "Right pulmonary artery",
+      "Left pulmonary artery",
       "Pulmonary veins",
-      "Right main bronchus",
       "Right pulmonnary artery",
       "Right pulmonari artery",
-      "Pulmonnary veins"
+      "Left pulmonnary artery"
      ]
     },
     {
@@ -3258,11 +3330,11 @@
      "answer": "Right main bronchus",
      "opts": [
       "Right main bronchus",
+      "Left main bronchus",
       "Right middle lobe bronchus",
-      "Right upper lobe bronchus",
       "Right main broncus",
       "Right main brocnhus",
-      "Right middle lobe broncus"
+      "Left main broncus"
      ],
      "explain": "The right main bronchus runs down from the carina to the right lung.",
      "pins": [
@@ -3271,7 +3343,12 @@
        "y": 0.675,
        "c": "red"
       }
-     ]
+     ],
+     "accept": [],
+     "half": [
+      "main bronchus"
+     ],
+     "side": "right"
     },
     {
      "k": "2",
@@ -3293,7 +3370,12 @@
        "y": 0.695,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": [],
+     "half": [
+      "main bronchus"
+     ],
+     "side": "left"
     },
     {
      "k": "3",
@@ -3637,18 +3719,21 @@
      "answer": "Left phrenic nerve",
      "accept": [
       "left phrenic nerve",
-      "phrenic nerve",
       "left phrenic"
      ],
      "explain": "It runs down on the pericardium in front of the root of the left lung, to supply the diaphragm (C3, C4, C5). It also carries pain fibres from the pericardium, so pericarditis can cause shoulder-tip pain.",
      "marks": 1,
+     "half": [
+      "phrenic nerve"
+     ],
+     "side": "left",
      "opts": [
       "Left phrenic nerve",
+      "Right phrenic nerve",
       "Left vagus nerve",
-      "Left recurrent laryngeal nerve",
       "Left phrennic nerve",
       "Left frenic nerve",
-      "Left vaggus nerve"
+      "Right phrennic nerve"
      ]
     },
     {
@@ -5035,7 +5120,6 @@
      "answer": "Right pulmonary vein",
      "accept": [
       "right pulmonary vein",
-      "pulmonary vein",
       "right pulmonary veins"
      ],
      "explain": "Two pulmonary veins from each lung bring oxygenated blood to the left atrium, so the model colours them red.",
@@ -5047,6 +5131,10 @@
        "c": "green"
       }
      ],
+     "half": [
+      "pulmonary vein"
+     ],
+     "side": "right",
      "opts": [
       "Right pulmonary vein",
       "Left pulmonary vein",
@@ -6279,19 +6367,22 @@
      "answer": "Left phrenic nerve",
      "accept": [
       "left phrenic nerve",
-      "phrenic nerve",
-      "phrenic",
       "left phrenic"
      ],
      "explain": "It runs down over the pericardium, in front of the lung root, to the diaphragm. It is the only motor nerve of the diaphragm (C3, C4, C5) and also carries pain from the central part of the diaphragm, felt at the shoulder tip.",
      "marks": 1,
+     "half": [
+      "phrenic",
+      "phrenic nerve"
+     ],
+     "side": "left",
      "opts": [
       "Left phrenic nerve",
+      "Right phrenic nerve",
       "Left vagus nerve",
-      "Left recurrent laryngeal nerve",
       "Left phrennic nerve",
       "Left frenic nerve",
-      "Left vaggus nerve"
+      "Right phrennic nerve"
      ]
     },
     {
@@ -6303,11 +6394,15 @@
       "left dome of the diaphragm",
       "left dome",
       "left cupola",
-      "dome of diaphragm",
       "left hemidiaphragm"
      ],
      "explain": "The diaphragm rises as two domes. The right dome is higher (it reaches the 5th rib) because the liver lies under it; the left dome reaches the 5th intercostal space.",
      "marks": 1,
+     "half": [
+      "dome of diaphragm",
+      "dome of the diaphragm"
+     ],
+     "side": "left",
      "opts": [
       "Left dome of the diaphragm",
       "Right dome of the diaphragm",
@@ -6403,8 +6498,8 @@
       "Right border",
       "Left border",
       "Inferior border",
+      "Apex",
       "Right bodrer",
-      "Rgiht border",
       "Left bodrer"
      ]
     },
@@ -7191,18 +7286,21 @@
      "type": "short",
      "answer": "Right subclavian vein",
      "accept": [
-      "right subclavian vein",
-      "subclavian vein"
+      "right subclavian vein"
      ],
      "explain": "The continuation of the axillary vein from the outer border of the first rib. It lies in front of scalenus anterior, unlike the artery.",
      "marks": 1,
+     "half": [
+      "subclavian vein"
+     ],
+     "side": "right",
      "opts": [
       "Right subclavian vein",
+      "Left subclavian vein",
       "Right internal jugular vein",
       "Right brachiocephalic vein",
       "Right subcalvian vein",
-      "Rgiht subclavian vein",
-      "Right internal juggular vein"
+      "Left subcalvian vein"
      ]
     }
    ],
@@ -7766,8 +7864,8 @@
       "Inferior alveolar nerve",
       "Lingual nerve",
       "Auriculotemporal nerve",
-      "Inferrior alveolar nerve",
       "Inferior alveollar nerve",
+      "Inferrior alveolar nerve",
       "Lignual nerve"
      ]
     }
@@ -8126,19 +8224,22 @@
      "answer": "Left common carotid artery",
      "accept": [
       "left common carotid artery",
-      "common carotid artery",
-      "left common carotid",
-      "common carotid"
+      "left common carotid"
      ],
      "explain": "The medial vessel in the carotid sheath. The left one begins in the thorax from the arch; the right one from the brachiocephalic trunk.",
      "marks": 1,
+     "half": [
+      "common carotid",
+      "common carotid artery"
+     ],
+     "side": "left",
      "opts": [
       "Left common carotid artery",
+      "Right common carotid artery",
       "Left subclavian artery",
-      "Brachiocephalic trunk",
       "Left common carrotid artery",
       "Left common carottid artery",
-      "Left subclavian arteri"
+      "Right common carrotid artery"
      ]
     },
     {
@@ -8158,7 +8259,7 @@
       "Phrenic nerve",
       "Sympathetic trunk",
       "Vaggus nerve",
-      "Vagus nreve",
+      "Vgaus nerve",
       "Phrennic nerve"
      ]
     },
@@ -9001,7 +9102,7 @@
       "Sphenopalatine foramen",
       "Choana (posterrior nasal aperture)",
       "Choana (posterior nasal apperture)",
-      "Naris (anterrior nasal aperture)"
+      "Naris (anterior nasal apperture)"
      ]
     }
    ],
@@ -9499,6 +9600,10 @@
      ],
      "explain": "Shorter than the right one; it passes in front of the descending aorta to the left lung.",
      "marks": 1,
+     "half": [
+      "pulmonary artery"
+     ],
+     "side": "left",
      "opts": [
       "Left pulmonary artery",
       "Right pulmonary artery",
@@ -9922,14 +10027,17 @@
      "answer": "Left main (primary) bronchus",
      "accept": [
       "left main bronchus",
-      "primary bronchus",
-      "main bronchus",
       "left primary bronchus",
-      "left principal bronchus",
-      "principal bronchus"
+      "left principal bronchus"
      ],
      "explain": "C is one of the two main bronchi formed when the trachea divides, here the one going to the lung on the right of the photo, which is the patient's left lung.",
      "marks": 1,
+     "half": [
+      "main bronchus",
+      "primary bronchus",
+      "principal bronchus"
+     ],
+     "side": "left",
      "opts": [
       "Left main bronchus",
       "Right main bronchus",
@@ -10018,18 +10126,21 @@
      "answer": "Left subclavian artery",
      "accept": [
       "left subclavian artery",
-      "left subclavian",
-      "subclavian artery"
+      "left subclavian"
      ],
      "explain": "The last branch of the arch.",
      "marks": 1,
+     "half": [
+      "subclavian artery"
+     ],
+     "side": "left",
      "opts": [
       "Left subclavian artery",
+      "Right subclavian artery",
       "Left common carotid artery",
-      "Brachiocephalic trunk",
       "Left subclavian arteri",
       "Left subcalvian artery",
-      "Left common carrotid artery"
+      "Right subclavian arteri"
      ]
     },
     {
@@ -10436,8 +10547,8 @@
       "Vocal fold (true vocal cord)",
       "Vestibular fold (false vocal cord)",
       "Aryepiglottic fold (inlet edge)",
-      "Vocal fold (true voccal cord)",
       "Voccal fold (true vocal cord)",
+      "Vocal fold (true voccal cord)",
       "Vestibullar fold (false vocal cord)"
      ]
     },
@@ -10673,7 +10784,7 @@
       "Aryepiglottic fold (inlet edge)",
       "Vestibullar fold (false vocal cord)",
       "Vestibular fold (false voccal cord)",
-      "Vocal fold (true voccal cord)"
+      "Voccal fold (true vocal cord)"
      ]
     }
    ],
@@ -11119,8 +11230,8 @@
       "Bifid spinous process",
       "Lamina",
       "Vertebral foramen",
+      "Bifid spinnous process",
       "Bifid spinous proces",
-      "Bifid spinous proccess",
       "Lammina"
      ],
      "explain": "The spinous process points backwards and is split into two at its tip (bifid).",
@@ -13898,7 +14009,7 @@
       "Condylar process: temporalis",
       "Coronoid process: temporralis",
       "Coronoid process: temporallis",
-      "Coronoid process: maseter"
+      "Corronoid process: masseter"
      ]
     }
    ],
