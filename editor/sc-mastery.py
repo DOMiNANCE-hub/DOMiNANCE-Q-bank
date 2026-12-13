@@ -1246,11 +1246,11 @@ ITEMS += [
       alt='Two right clavicles: the top one seen from above, the bottom one from below',
       credit={"by": "MAKY.OREL", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Clavicula_-_dex.jpg", "note": "resized; pins added in the app"},
       parts=[
-   part('Sternal end', .15, .40, ['Acromial end', 'Conoid tubercle', 'Costal tuberosity', 'Middle third'],
+   part('Sternal end', .84, .35, ['Acromial end', 'Conoid tubercle', 'Costal tuberosity', 'Middle third'],
         'The sternal (medial) end is the thick, rounded end that joins the manubrium.',
         [fu('What type of joint does it form with the manubrium?', ['Synovial saddle joint', 'Synovial plane joint', 'Primary cartilaginous joint', 'Fibrous syndesmosis', 'Synovial pivot joint'],
             'The sternoclavicular joint is a synovial saddle joint with an articular disc inside. It is the only bony joint between the upper limb and the trunk.')]),
-   part('Acromial end', .84, .35, ['Sternal end', 'Conoid tubercle', 'Costal tuberosity', 'Middle third'],
+   part('Acromial end', .15, .40, ['Sternal end', 'Conoid tubercle', 'Costal tuberosity', 'Middle third'],
         'The acromial (lateral) end is the flat end that joins the acromion of the scapula.'),
    part('Conoid tubercle', .70, .60, ['Costal tuberosity', 'Deltoid tubercle', 'Sternal end', 'Subclavian groove'],
         'The conoid tubercle is a rough bump on the underside near the lateral end.',

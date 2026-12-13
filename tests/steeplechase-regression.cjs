@@ -261,3 +261,11 @@ test('steeplechase sweep: new part holds, corrected pins and hidden duplicates',
   assert.equal(n('DOM-ORIG-17B-140'), 1);
   assert.deepEqual(ids('Questions dropped as duplicate'), ['DOM-ORIG-17B-140', 'DOM-ORIG-18D-224', 'DOM-ORIG-PRACTICAL1-D5C']);
 });
+test('MP-14 clavicle: sternal pin on the thick right end, acromial pin on the flat left end', () => {
+  const m = JSON.parse(fs.readFileSync('data/steeplechase/mastery.json'));
+  const q = k => m.stations.find(s => s.id === 'MP-14').questions.find(x => x.k === k);
+  for (const k of ['p1', 'p1a']) assert.ok(q(k).pins[0].x > 0.8, k);
+  assert.equal(q('p1').answer, 'Sternal end');
+  assert.ok(q('p2').pins[0].x < 0.2);
+  assert.equal(q('p2').answer, 'Acromial end');
+});
