@@ -13,12 +13,12 @@ OUT = os.path.join(R, 'data/steeplechase/grossorig.json')
 # station: (cleaned photo, alt, view note, {question key: (pin colour, x, y, new text)})
 SPEC = {
  'GO-M05': ('r05f', 'A heart model seen from the front, with coloured pins', {
-   'a': ('red', .82, .46, 'Identify the chamber at the red pin'),
+   'a': ('red', 0.87, 0.475, 'Identify the chamber at the red pin'),
    'b': ('green', .19, .15, 'Identify the vessel at the green pin'),
    'c': ('yellow', .36, .055, 'Identify the vessel at the yellow pin, the first branch of the arch'),
-   'd': ('blue', .47, .20, 'Identify the vessel at the blue pin'),
+   'd': ('blue', 0.54, 0.235, 'Identify the vessel at the blue pin'),
    'e': ('purple', .66, .27, 'Identify the ear-like flap at the purple pin'),
-   'f': ('orange', .12, .36, 'Identify the chamber at the orange pin')}),
+   'f': ('orange', 0.095, 0.44, 'Identify the chamber at the orange pin')}),
  'GO-M06': ('r05b', 'A heart model seen from behind, with coloured pins', {
    'a': ('red', .42, .50, 'Identify the chamber at the red pin'),
    'b': ('green', .91, .47, 'Identify the vessel at the green pin, entering the red-pinned chamber'),
@@ -26,10 +26,10 @@ SPEC = {
    'd': ('blue', .36, .28, 'Identify the vessel at the blue pin'),
    'e': (None, 0, 0, 'Which tube of the posterior mediastinum lies directly behind the red-pinned chamber?')}),
  'GO-M07': ('r07c', 'A heart model opened to show the valves, from the front and from the front left, with coloured pins', {
-   'a': ('red', .115, .53, 'Identify the valve at the red pin, and say how many cusps it has'),
+   'a': ('red', 0.11, 0.497, 'Identify the valve at the red pin, and say how many cusps it has'),
    'b': ('green', .145, .37, 'Identify the valve at the green pin'),
-   'c': ('yellow', .73, .45, 'Identify the valve at the yellow pin'),
-   'd': ('blue', .745, .53, 'Identify the white cords at the blue pin'),
+   'c': ('yellow', 0.69, 0.42, 'Identify the valve at the yellow pin'),
+   'd': ('blue', 0.728, 0.466, 'Identify the white cords at the blue pin'),
    'e': ('purple', .742, .60, 'Identify the muscle at the purple pin'),
    'f': ('orange', .66, .50, 'Identify the valve at the orange pin'),
    'g': (None, 0, 0, 'Just below the orange-pinned valve, the top of the wall between the two ventricles is thin and fibrous instead of muscular. Name this part of the septum'),
