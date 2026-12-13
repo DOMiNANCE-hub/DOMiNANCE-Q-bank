@@ -362,7 +362,7 @@
     }).join('');
     return wrap(topbar() + '<section class="hero"><h1>Study, Practise, <span>Excel.</span></h1><p class="lead">Past questions and DOMiNANCE Originals, sorted by topic, with every answer explained.</p></section>' +
       resumeCards() + '<h2>Choose your year</h2><div class="years">' + years + '</div>' +
-      (window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">📲</span><span><b>Install the DQB app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : '') + '<p class="foot" id="adminShortcut"' + (adminUnlocked() ? '' : ' hidden style="display:none"') + '><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>', true);
+      (window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">📲</span><span><b>Install the DQB app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : '') + '<p class="foot"><a href="./credits.html" style="color:inherit">Image credits and licences</a></p><p class="foot" id="adminShortcut"' + (adminUnlocked() ? '' : ' hidden style="display:none"') + '><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>', true);
   }
 
   /* ---------- emoji icons for courses, systems and topics ---------- */

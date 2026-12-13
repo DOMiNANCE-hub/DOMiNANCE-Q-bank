@@ -269,3 +269,12 @@ test('MP-14 clavicle: sternal pin on the thick right end, acromial pin on the fl
   assert.ok(q('p2').pins[0].x < 0.2);
   assert.equal(q('p2').answer, 'Acromial end');
 });
+
+test('photo credits stay off quiz screens and are listed on credits.html', () => {
+  assert.ok(!fs.readFileSync('sc.js', 'utf8').includes('class="sccredit"'), 'credit line must not render beside quiz photos');
+  const page = fs.readFileSync('credits.html', 'utf8');
+  for (const f of ['mastery', 'gross', 'grossorig']) assert.ok(page.includes('data/steeplechase/' + f + '.json'), f);
+  assert.ok(fs.readFileSync('app.js', 'utf8').includes('./credits.html'), 'home page links the credits page');
+  // every credited photo has the fields the credits page prints
+  for (const f of ['mastery', 'gross', 'grossorig']) JSON.stringify(read(f), (k, v) => { if (v && v.credit && v.src) assert.ok(v.credit.by && v.credit.lic, f + ' ' + v.src); return v; });
+});

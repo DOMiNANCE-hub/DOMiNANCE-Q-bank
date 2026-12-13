@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Image credits · DOMiNANCE Q Bank</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#11265c;--panel:#20376c;--edge:#526696;--text:#f4f7ff;--muted:#c4d2f1;--gold:#f6c453}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif}main{max-width:850px;margin:auto;padding:18px 16px 60px}
+h1{font-size:26px;line-height:1.2;margin:12px 0 5px}h2{font-size:18px;margin:22px 0 6px}a{color:var(--gold)}.muted{color:var(--muted)}
+ul{list-style:none;padding:0;margin:0}li{border:1px solid var(--edge);background:var(--panel);border-radius:12px;padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}li small{display:block;color:var(--muted)}
+</style></head><body><main>
+<p><a href="./#/home">← Back to Q Bank</a></p>
+<h1>Image credits and licences</h1>
+<p class="muted">Credits are not shown beside the photos during a quiz, so they cannot give an answer away. Every photo used in the Steeplechase and practical sections is credited here. Photos marked "edited" were resized, cropped or had labels removed; pins and marks are drawn by the app.</p>
+<div id="out"><p class="muted">Loading…</p></div>
+</main>
+<script>
+(function () {
+  var files = ['data/steeplechase/mastery.json', 'data/steeplechase/gross.json', 'data/steeplechase/grossorig.json'];
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function walk(x, out) {
+    if (Array.isArray(x)) { x.forEach(function (y) { walk(y, out); }); return; }
+    if (x && typeof x === 'object') {
+      if (x.credit && x.src) out.push(x.credit);
+      Object.keys(x).forEach(function (k) { if (k !== 'credit') walk(x[k], out); });
+    }
+  }
+  Promise.all(files.map(function (f) { return fetch(f).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); })).then(function (all) {
+    var list = []; all.forEach(function (d) { if (d) walk(d, list); });
+    var seen = {}, groups = {};
+    list.forEach(function (c) {
+      var key = (c.url || '') + '|' + (c.by || '') + '|' + (c.lic || '');
+      if (seen[key]) return; seen[key] = 1;
+      (groups[c.lic || 'Other'] = groups[c.lic || 'Other'] || []).push(c);
+    });
+    var lics = Object.keys(groups).sort();
+    if (!lics.length) { document.getElementById('out').innerHTML = '<p class="muted">Credits could not be loaded. Check your connection and reload.</p>'; return; }
+    document.getElementById('out').innerHTML = lics.map(function (l) {
+      return '<h2>' + esc(l) + '</h2><ul>' + groups[l].map(function (c) {
+        var name = c.url ? decodeURIComponent((c.url.split('File:')[1] || c.url).replace(/_/g, ' ')) : '';
+        return '<li>' + esc(c.by) + (c.url ? ' · <a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.site || (/wikimedia/.test(c.url) ? 'Wikimedia Commons' : 'source')) + '</a>' : '') + (c.note ? ' · edited' : '') + (name ? '<small>' + esc(name) + '</small>' : '') + '</li>';
+      }).join('') + '</ul>';
+    }).join('');
+  });
+})();
+</script>
+</body></html>
