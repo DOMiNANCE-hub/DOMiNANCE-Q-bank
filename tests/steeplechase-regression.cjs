@@ -278,3 +278,27 @@ test('photo credits stay off quiz screens and are listed on credits.html', () =>
   // every credited photo has the fields the credits page prints
   for (const f of ['mastery', 'gross', 'grossorig']) JSON.stringify(read(f), (k, v) => { if (v && v.credit && v.src) assert.ok(v.credit.by && v.credit.lic, f + ' ' + v.src); return v; });
 });
+
+test('HB2 mock: identification only, at most three structures a station, no digestive, holds respected', () => {
+  const m = read('mock'), js = fs.readFileSync('sc.js', 'utf8');
+  const holds = new Set(js.match(/const facultyHolds = new Set\(\[(.*?)\]\)/)[1].match(/'([^']+)'/g).map(x => x.slice(1, -1)));
+  const src = Object.fromEntries(['gross', 'grossorig', 'mastery'].map(c => [c, read(c)]));
+  assert.ok(m.stations.length > 100);
+  for (const s of m.stations) {
+    assert.ok(['bones', 'resp', 'cvs', 'neck'].includes(s.system), s.id);
+    assert.ok(s.questions.length >= 1 && s.questions.length <= 3, s.id);
+    assert.ok(!holds.has(s.from), s.id);
+    assert.equal(s.tag, s.src === 'gross' ? 'Past station' : 'DOMiNANCE Original', s.id);
+    const orig = src[s.src].stations.find(x => x.id === s.from);
+    assert.ok(orig && orig.prac !== 'pr-s15' && orig.prac !== 'pr-s16', s.id);
+    for (const q of s.questions) {
+      assert.match(q.text, /^(\[?Identif|Name |Part labelled|Which chamber of the heart has been opened)/, s.id + ' ' + q.text);
+      assert.doesNotMatch(q.text, /reason|function|suppl|clinical/i, s.id);
+      if (s.src === 'mastery') { assert.equal(q.pins.length, 1); assert.ok(q.text.endsWith(q.pins[0].c + ' pin'), s.id); }
+    }
+    if (s.src === 'mastery') assert.equal(new Set(s.pins.map(p => p.c)).size, s.pins.length, s.id + ' one colour per pin');
+  }
+  // timings: 2 min typing, 50 s flashcard and MCQ
+  assert.match(js, /MOCK_SECS = \{ type: 120, reveal: 50, mcq: 50 \}/);
+  assert.ok(fs.readFileSync('sw.js', 'utf8').includes('./data/steeplechase/mock.json'));
+});

@@ -11,8 +11,10 @@
 (function () {
   'use strict';
   const D = window.DQ, esc = D.esc, store = D.store, I = D.I;
-  const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals', gross: 'Gross past stations', grossorig: 'Gross DOMiNANCE Originals', theory: 'Theory stations', mastery: 'Label every part', deck: 'Review' };
-  const COLL_SUB = { past: 'Stations from past steeplechases, as set', originals: 'Our own stations from the micrograph pool', gross: 'Bones, models and cadaveric specimens from past practicals', grossorig: 'Our own stations on bone photos and teaching models', theory: 'No pictures: picture it from the description', mastery: 'One photo, every part pinned in turn, with questions under each' };
+  const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals', gross: 'Gross past stations', grossorig: 'Gross DOMiNANCE Originals', theory: 'Theory stations', mastery: 'Label every part', mock: 'HB2 Mock', deck: 'Review' };
+  const COLL_SUB = { past: 'Stations from past steeplechases, as set', originals: 'Our own stations from the micrograph pool', gross: 'Bones, models and cadaveric specimens from past practicals', grossorig: 'Our own stations on bone photos and teaching models', theory: 'No pictures: picture it from the description', mastery: 'One photo, every part pinned in turn, with questions under each', mock: 'Identify the structures only: bones, respiratory, heart and vessels, neck. Timed' };
+  // HB2 mock: a timed identification walk. 2 min a station when typing; 50 s for flashcard or MCQ
+  const MOCK_SECS = { type: 120, reveal: 50, mcq: 50 };
   // Active recall: after each station you say how you did. "Didn't know" comes back later in the session and tomorrow,
   // "Partly" in 2 days, "Knew it" in 4, then 10, then 25 days. Knowing it three reviews in a row retires the station.
   const RATE = [['dk', "Didn't know", 'bad'], ['partly', 'Partly', 'warn'], ['got', 'Knew it', 'good']];
@@ -47,7 +49,7 @@
       d.stations = (d.stations || []).filter(s => !s.hidden);
       d.byId = {}; d.stations.forEach(s => { s.coll = coll; d.byId[s.id] = s; });
       // Keep historical attempts readable in byId while excluding faculty holds from new pools.
-      d.stations = d.stations.filter(s => !facultyHolds.has(s.id));
+      d.stations = d.stations.filter(s => !facultyHolds.has(s.id) && !facultyHolds.has(s.from));
       // Part holds: unverified pins (and their follow-ups) are removed; the rest of the station stays live.
       d.stations.forEach(s => { const h = partHolds[s.id]; if (h) s.questions = s.questions.filter(q => h.indexOf(String(q.k).replace(/^(p\d+)[a-z]$/, '$1')) < 0); });
       // features that turn up in many stations (e.g. 'fibrous capsule') are generic: list the distinctive ones first
@@ -173,7 +175,7 @@
     else {
       const d = SC.data[r.sc[0]];
       list = kindFilter(d.stations.filter(s => inScope(s, scope, id)), st.kind);
-      list = scope !== 'set' || r.sc[0] === 'theory' ? D.shuffle(list) : list.sort((a, b) => (a.order || 0) - (b.order || 0));
+      list = scope !== 'set' || r.sc[0] === 'theory' || r.sc[0] === 'mock' ? D.shuffle(list) : list.sort((a, b) => (a.order || 0) - (b.order || 0));
     }
     if (st.answer === 'mcq') list = list.filter(s => s.image && mqList(s).length);
     if (st.count !== 'all') list = list.slice(0, +st.count);
@@ -200,7 +202,7 @@
     const R = SC.run, previous = R.rating[key]; R.rating[key] = val;
     // a station you didn't know comes back once at the end of this session
     if (val === 'dk' && !R.requeued[key] && !exam(R) && !R.reviewing && !mcqMode(R)) { R.requeued[key] = 1; R.keys.push(key); }
-    if (/^mastery\|/.test(key)) return; // label-every-part sets are MCQ-only, so they stay out of the flashcard deck
+    if (/^(mastery|mock)\|/.test(key)) return; // label-every-part sets are MCQ-only, so they stay out of the flashcard deck
     const dk = deck(), old = dk[key] || {}, now = Date.now(), day = 864e5;
     // A same-session retry or review must not advance the spaced schedule twice.
     if (previous && (previous === val || val === 'got')) return;
@@ -338,7 +340,8 @@
     s._k = {}; ks.forEach((k, i) => { s._k[k] = gap && !refers ? seq(i) : k; });
     return s._k;
   }
-  const lead = s => s.lead ? (s.image ? '<p class="scnote">' + esc(s.lead) + '</p>' : '<p class="sclead">' + esc(s.lead) + '</p>') : '';
+  const tagOf = s => s.tag ? '<p class="sctag ' + (/^Past/.test(s.tag) ? 'past' : 'orig') + '">' + esc(s.tag) + '</p>' : '';
+  const lead = s => tagOf(s) + (s.lead ? (s.image ? '<p class="scnote">' + esc(s.lead) + '</p>' : '<p class="sclead">' + esc(s.lead) + '</p>') : '');
   const layout = (s, side) => s.image ? '<div class="scgrid"><div class="scleft">' + figure(s) + '</div><div class="scright">' + side + '</div></div>' : '<div class="sctext">' + side + '</div>';
   const qOpen = (R, q) => R.shown[R.idx] || (R.qshown && R.qshown[R.idx + ':' + q.k]);
   // the answer to one part, shown under its question
@@ -693,7 +696,7 @@
         '<div class="field"><span class="lbl">Order</span>' + seg('mqorder', [['mix', 'Shuffled'], ['set', 'In order']], P.order) + '</div></div>' : '') + '</div>' +
         ''); }
     if (tab === 'gross') return D.wrap(head + '<p class="lead">Spot stations on bones, models and cadaveric specimens, as in the gross anatomy practical.</p>' + resume +
-      '<div class="list">' + deckRow + row(base(r) + '/gross', I.archive, 'Past stations', COLL_SUB.gross) +
+      '<div class="list">' + row(base(r) + '/mock', I.play, 'HB2 Mock: identification', COLL_SUB.mock, ' due') + deckRow + row(base(r) + '/gross', I.archive, 'Past stations', COLL_SUB.gross) +
       row(base(r) + '/grossorig', I.spark, 'DOMiNANCE Originals', COLL_SUB.grossorig) + '</div>');
     return D.wrap(head + '<p class="lead">Photomicrograph stations, as in the practical exam.</p>' + resume +
       '<div class="list">' + deckRow + ['past', 'originals'].map(k => row(base(r) + '/' + k, k === 'past' ? I.archive : I.spark, COLL[k], COLL_SUB[k])).join('') + '</div>' +
@@ -743,6 +746,7 @@
     const pool = isDeck ? [] : d.stations.filter(x => inScope(x, scope, id)), nImg = pool.filter(x => x.image).length, nTxt = pool.length - nImg, both = nImg && nTxt;
     const n = isDeck ? deckKeys(id).filter(byKey).length : kindFilter(pool, s.kind).length;
     const title = isDeck ? 'Review list' : scopeTitle(d, scope, id);
+    if (coll === 'mock') return vMockSetup(r, s, pool, title, scope, id);
     const ex = s.mode === 'exam' && !isDeck;
     const timerOpts = [['off', 'Off'], ['1', '1 min'], ['2', '2 min'], ['3', '3 min'], ['5', '5 min'], ['custom', 'Custom']].filter(o => !(ex && o[0] === 'off'));
     const counts = [['all', 'All ' + n]].concat([5, 10, 20].filter(c => c < n).map(c => [String(c), String(c)]));
@@ -764,6 +768,22 @@
       (SC.moreOpen ? '<div class="setup">' + more + '</div>' : '') + '</div>' +
       (!isDeck ? downloadButton(pool) : '') +
       (isDeck && deckKeys('all').length ? '<p class="center"><button class="linkbtn" data-a="scclearDeck">Empty the review list</button></p>' : ''));
+  }
+
+  // HB2 mock: always timed and forward-only; the answering style sets the time per station
+  function vMockSetup(r, s, pool, title, scope, id) {
+    const ans = MOCK_SECS[s.answer] ? s.answer : 'reveal', n = pool.length, sec = MOCK_SECS[ans];
+    const nPast = pool.filter(x => /^Past/.test(x.tag)).length;
+    const counts = [['all', 'All ' + n]].concat([10, 20, 30, 40].filter(c => c < n).map(c => [String(c), String(c)]));
+    const cnt = s.count === 'all' || +s.count >= n ? n : +s.count;
+    const tot = Math.ceil(cnt * sec / 60);
+    return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: COLL.mock, href: base(r) + '/mock' }, { label: title || id, href: location.hash }]) +
+      '<h1>' + esc(title || id) + '</h1><p class="lead">' + n + ' station' + (n === 1 ? '' : 's') + ' · shuffled · ' + nPast + ' past, ' + (n - nPast) + ' DOMiNANCE Originals</p>' +
+      '<p class="hint">Identify each pinned or labelled structure, up to three a station. No functions, supplies or clinical questions. Each station shows whether it is a past station or one of ours.</p><div class="setup">' +
+      '<div class="field"><span class="lbl">Answering</span>' + seg('answer', [['type', 'Type answers'], ['reveal', 'Flashcard'], ['mcq', 'Multiple choice']], ans) +
+      '<p class="schint">' + (ans === 'type' ? '2 minutes per station. Moves on by itself, no going back; answers at the end.' : ans === 'mcq' ? '50 seconds per station, as one clock for the whole mock (' + tot + ' min for ' + cnt + ' stations). Only attempted questions count.' : '50 seconds per station. Say or write your answers, then see them all and rate yourself at the end.') + '</p></div>' +
+      (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, counts.some(c => c[0] === String(s.count)) ? s.count : 'all') + '</div>' : '') +
+      '</div><button class="btn primary big" data-a="scmockstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start mock · ' + tot + ' min</button>' + downloadButton(pool));
   }
 
   /* ---------- pop-ups: leave warning, zoom and learn more ---------- */
@@ -921,6 +941,21 @@
           store.set(SETUP, Object.assign(getSetup(), { timerMin: s.timerMin }));
           const run = Object.assign({}, s, mcqRoute(r).mcq ? { answer: 'mcq', mode: 'practice', timer: 'off', kind: 'img' } : { answer: s.answer === 'mcq' ? 'reveal' : s.answer });
           const next = newRun(r, el.dataset.scope, el.dataset.id, run); if (!next.keys.length) { D.toast('No stations match these settings. Choose another topic or mode.'); break; } if (!canStart()) break; SC.run = next; save(); D.go('#/sc/run'); break;
+        }
+        case 'scmockstart': {
+          const r = D.route(), s = getSetup(), ans = MOCK_SECS[s.answer] ? s.answer : 'reveal';
+          const count = s.count === 'all' ? 'all' : String(s.count);
+          if (ans === 'mcq') {
+            const d = SC.data.mock; let list = D.shuffle(d.stations.filter(x => inScope(x, el.dataset.scope, el.dataset.id) && mqList(x).length));
+            if (count !== 'all') list = list.slice(0, +count);
+            if (!list.length || !canStart()) break;
+            SC.run = { v: 2, route: { year: r.year, sem: r.sem, course: r.course }, coll: 'mcq', minutes: list.length * MOCK_SECS.mcq / 60, seed: Math.random().toString(36).slice(2), label: 'HB2 Mock: ' + (scopeTitle(d, el.dataset.scope, el.dataset.id) || 'mock'),
+              settings: Object.assign(getSetup(), { answer: 'mcq', mode: 'practice', timer: 'off', kind: 'img', count: 'all' }), keys: list.map(keyOf), idx: 0, typed: {}, shown: {}, qshown: {}, rating: {}, requeued: {}, left: null, started: Date.now() };
+            mqFlat(SC.run); save(); D.go('#/sc/run'); break;
+          }
+          const run = Object.assign({}, s, { mode: 'exam', answer: ans, timer: 'custom', timerMin: MOCK_SECS[ans] / 60, show: 'all', kind: 'img', count });
+          const next = newRun(r, el.dataset.scope, el.dataset.id, run); if (!next.keys.length) { D.toast('No stations match these settings.'); break; } if (!canStart()) break;
+          next.label = 'HB2 Mock: ' + next.label; SC.run = next; save(); D.go('#/sc/run'); break;
         }
         case 'scresume': SC.run = store.get(SAVE, null); if (SC.run && SC.run.v === 2) D.go('#/sc/run'); else { SC.run = null; store.del(SAVE); D.render(); } break;
         case 'sctab': store.set(TAB, el.dataset.v); D.go(D.baseHash(D.route(), 'course') + '/sc' + (el.dataset.v === 'mcq' ? '/mcq' : '')); break;

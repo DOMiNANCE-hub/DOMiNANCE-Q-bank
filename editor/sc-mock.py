@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Build data/steeplechase/mock.json: the temporary HB2 identification mock.
+
+It copies stations from gross.json (past stations), grossorig.json and mastery.json (DOMiNANCE Originals),
+keeps only the questions that ask the student to identify a pinned, labelled or outlined structure,
+and splits each photo into stations of at most three structures, as at the real steeplechase.
+Systems: bones (every bone photo), respiratory, heart and vessels, and the neck (infrahyoid muscles).
+No digestive system. Faculty holds and part holds in sc.js are respected.
+Nothing is written into the source files; the mock is rebuilt from them.
+
+Run: python3 editor/sc-mock.py"""
+import json, os, re
+
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = lambda c: os.path.join(R, 'data/steeplechase', c + '.json')
+OUT = SRC('mock')
+
+# holds, read from sc.js so the mock never shows a held station or pin
+js = open(os.path.join(R, 'sc.js'), encoding='utf-8').read()
+HOLDS = set(re.findall(r"'([^']+)'", re.search(r"const facultyHolds = new Set\(\[(.*?)\]\)", js).group(1)))
+PART = {k: re.findall(r"'([^']+)'", v) for k, v in re.findall(r"'([A-Z0-9-]+)': \[([^\]]*)\]", re.search(r"const partHolds = \{(.*?)\};", js).group(1))}
+
+SYSTEMS = [
+    {"id": "bones", "title": "Bones (osteology)", "emo": "🦴"},
+    {"id": "resp", "title": "Respiratory system", "emo": "🫁"},
+    {"id": "cvs", "title": "Heart and vessels", "emo": "🫀"},
+    {"id": "neck", "title": "Neck: infrahyoid region", "emo": "🧣"},
+]
+SETS = [
+    {"id": "mock-all", "title": "Full mock: all systems"},
+    {"id": "mock-past", "title": "Past stations only"},
+    {"id": "mock-orig", "title": "DOMiNANCE Originals only"},
+]
+
+# where each non-bone photo belongs; anything not listed (and not a bone) stays out of the mock
+PRAC = {"pr-vg1": "cvs", "pr-vg2": "cvs", "pr-vg3": "cvs", "pr-vg4": "cvs", "pr-vg7": "resp", "pr-s10": "resp"}
+BY_ID = {
+    "GP-G02": "resp",
+    "GO-M01": "resp", "GO-M02": "resp", "GO-M03": "resp", "GO-M04": "resp",
+    "GO-M05": "cvs", "GO-M06": "cvs", "GO-M07": "cvs",
+    "MM-01": "resp", "MM-02": "resp", "MM-06": "resp", "MM-07": "resp", "MM-14": "resp", "MM-15": "resp", "MM-20": "resp", "MC-10": "resp",
+    "MM-12": "cvs", "MM-13": "cvs", "MM-16": "cvs", "MC-06": "cvs", "MC-09": "cvs", "MC-15": "cvs",
+    "MC-01": "neck", "MC-04": "neck",
+}
+# "Name the ..." questions that ask only for the structure shown (not its supply, function or attachments)
+NAME_OK = re.compile(r"^Name (this structure|the (area painted|projection at|long rough ridge at|region outlined|large opening in the floor|opening labelled|small space between|large red vessel|orange, lobulated organ|large diamond-shaped gap|rounded ridge|smooth midline area|shelf on its medial|deep recess behind|lymphoid mass)|the dilatation)")
+NOT_ID = re.compile(r"reason|function|suppl|clinical|vertebral level|lung unit|related to|and (state|give|name)", re.I)
+COLOURS = ["red", "blue", "green"]
+
+
+def is_id(q):
+    t = q["text"]
+    if NOT_ID.search(t) or q.get("multi"):
+        return False
+    if re.match(r"^\[?Identif|^Part labelled", t) or NAME_OK.match(t) or t.startswith("Which chamber of the heart has been opened"):
+        return True
+    return False
+
+
+def chunks(qs):
+    n = -(-len(qs) // 3)
+    size, extra = divmod(len(qs), n)
+    out, i = [], 0
+    for j in range(n):
+        k = size + (1 if j < extra else 0)
+        out.append(qs[i:i + k]); i += k
+    return out
+
+
+def system_of(s):
+    if s["spec"] == "bone":
+        return "bones"
+    return BY_ID.get(s["id"]) or PRAC.get(s.get("prac"))
+
+
+stations = []
+for coll in ["gross", "grossorig", "mastery"]:
+    d = json.load(open(SRC(coll), encoding="utf-8"))
+    for s in d["stations"]:
+        if s.get("hidden") or s["id"] in HOLDS or not s.get("image"):
+            continue
+        sysid = system_of(s)
+        if not sysid:
+            continue
+        held = set(PART.get(s["id"], []))
+        qs = [q for q in s["questions"] if re.sub(r"^(p\d+)[a-z]$", r"\1", str(q["k"])) not in held and is_id(q)]
+        if coll == "mastery":  # every part is pinned by the app: keep the ones with exactly one pin
+            qs = [q for q in qs if len(q.get("pins") or []) == 1]
+        if not qs:
+            continue
+        past = coll == "gross"
+        groups = chunks(qs)
+        for gi, g in enumerate(groups):
+            m = {k: v for k, v in s.items() if k not in ("questions", "set", "order", "prac", "replaces", "coll")}
+            m["id"] = s["id"] + ("~" + str(gi + 1) if len(groups) > 1 else "")
+            m["from"] = s["id"]
+            m["src"] = coll
+            m["tag"] = "Past station" if past else "DOMiNANCE Original"
+            m["system"] = sysid
+            m["set"] = "mock-past" if past else "mock-orig"
+            m["prac"] = "mock-all"  # the second set slot: every station is also in the full mock
+            m["name"] = (s.get("name") or s["title"]) + (" (part " + str(gi + 1) + " of " + str(len(groups)) + ")" if len(groups) > 1 else "")
+            newq = []
+            if coll == "mastery":  # the app draws these pins: one colour per structure, all on the photo at once
+                pins = []
+                for qi, q in enumerate(g):
+                    p = dict(q["pins"][0]); p["c"] = COLOURS[qi]; pins.append(p)
+                    nq = {k: v for k, v in q.items() if k != "pins"}
+                    nq["k"] = str(qi + 1)
+                    nq["text"] = "Identify the structure at the " + COLOURS[qi] + " pin"
+                    nq["pins"] = [p]
+                    newq.append(nq)
+                m["pins"] = pins
+            else:
+                newq = [dict(q) for q in g]
+            m["questions"] = newq
+            stations.append(m)
+
+# a mixed running order: systems interleaved, past and original alternating, fixed so the full mock is the same each build
+by_sys = {x["id"]: [s for s in stations if s["system"] == x["id"]] for x in SYSTEMS}
+order, i = [], 0
+while any(by_sys.values()):
+    for sid in [x["id"] for x in SYSTEMS]:
+        if by_sys[sid]:
+            order.append(by_sys[sid].pop(0 if i % 2 == 0 else -1))
+    i += 1
+for n, s in enumerate(order, 1):
+    s["order"] = n
+    s["title"] = "Mock station " + str(n)
+
+out = {"note": "Temporary HB2 identification mock, built by editor/sc-mock.py from gross.json (past stations), grossorig.json and mastery.json (DOMiNANCE Originals). Identification only; at most three structures per station. Edit the source files, then rebuild.",
+       "systems": SYSTEMS, "sets": SETS, "stations": order}
+with open(OUT, "w", encoding="utf-8") as f:
+    json.dump(out, f, ensure_ascii=False, indent=1)
+    f.write("\n")
+from collections import Counter
+print(len(order), "stations", Counter(s["system"] for s in order), Counter(s["tag"] for s in order),
+      sum(len(s["questions"]) for s in order), "structures")

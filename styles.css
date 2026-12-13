@@ -712,3 +712,7 @@ body.nomarks .scpic svg{display:none}.mqview{margin:0 0 4px;font-size:12.5px;col
   .scregions .folder .tick{right:7px;height:17px;width:17px}
   .scregions .tick svg{width:11px;height:11px}
 }
+/* HB2 mock: which stations are past ones and which are ours */
+.sctag{display:inline-block;margin:0 0 6px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.sctag.past{background:var(--gold-tint);color:var(--text);border:1px solid var(--gold)}
+.sctag.orig{background:var(--panel2);color:var(--accent);border:1px solid var(--accent)}
