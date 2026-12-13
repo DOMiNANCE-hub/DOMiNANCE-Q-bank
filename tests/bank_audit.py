@@ -82,7 +82,7 @@ assert sem1['bio-908']['stem'].startswith('Acetyl CoAs are covalently linked to 
 assert sem1['bio-393']['stem'].startswith('Inhibition of HMG-CoA reductase may not be the most desirable method')
 assert sem1['bio-092']['stem'].startswith('The following groups of amino acids are purely glycogenic:')
 app = Path('app.js').read_text(encoding='utf8')
-for qid in ('bio-025', 'bio-057', 'bio-908', 'ana-ms15-39', 'ana-ms15-56', 'ana-osa-98', 'ana-gpq-169'):
+for qid in ('bio-025', 'bio-057', 'bio-908', 'ana-ms15-39', 'ana-ms15-56', 'ana-osa-98', 'ana-gpq-169', 'ana-mic-sa-j-39'):
     assert f"'{qid}'" in app.split('const facultyHolds')[1].split(';')[0], qid
 print('past-question wording checks passed')
 
@@ -91,3 +91,11 @@ _hb1 = json.loads((Path(__file__).resolve().parent.parent / 'data' / 'past-quest
 _q = next(q for s in _hb1['sets'] for q in s['questions'] if q['id'] == 'set-01-B-004')
 assert _q['options'][1]['text'] == 'is the volume of blood the heart pumps to either the pulmonary circulation or the peripheral circulation', 'set-01-B-004 option B reworded'
 print('HB1 wording check passed')
+
+# Curated micro items aligned with standard texts on 13 Dec: no competing correct option.
+_mc = {q['id']: q for q in load('data/anatomy/micro-curated.json')['questions']}
+assert _mc['dq-m-mo4']['answerByOption']['D'] == 'F'
+_m12 = _mc['dq-m-moh12']
+assert next(o['text'] for o in _m12['options'] if o['label'] == _m12['correctAnswer']) == 'attached gingiva', 'moh12 must not key alveolar mucosa (contradicts mo4)'
+assert "Bowman's glands" not in [o['text'] for o in _mc['dq-m-mrh11']['options']], 'mrh11 has two defensible answers if Bowman glands is offered'
+print('micro curated consistency checks passed')
