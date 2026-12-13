@@ -99,3 +99,13 @@ _m12 = _mc['dq-m-moh12']
 assert next(o['text'] for o in _m12['options'] if o['label'] == _m12['correctAnswer']) == 'attached gingiva', 'moh12 must not key alveolar mucosa (contradicts mo4)'
 assert "Bowman's glands" not in [o['text'] for o in _mc['dq-m-mrh11']['options']], 'mrh11 has two defensible answers if Bowman glands is offered'
 print('micro curated consistency checks passed')
+
+# Embryo curated items fixed on 13 Dec so that only one option is defensible.
+_ec = {q['id']: q for q in load('data/anatomy/embryo-curated.json')['questions']}
+_txt = lambda q, l: next(o['text'] for o in q['options'] if o['label'] == l)
+assert _txt(_ec['dq-embryo-genital-029'], 'C') == 'the processus closes first on the right'
+assert _txt(_ec['dq-embryo-g-075'], 'E') != 'attachment of the embryo to the oviduct'
+assert 'not fully differentiated' in _ec['dq-embryo-genital-022']['stem']
+assert 'sufficient for a premature baby' in _ec['dq-embryo-resp-010']['stem']
+assert _ec['dq-embryo-gi-005']['stem'].startswith('Isolated oesophageal stenosis')
+print('embryo curated consistency checks passed')
