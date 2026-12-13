@@ -187,8 +187,10 @@ test('anatomical singulars ending in s retain the final letter', () => {
 test('faculty holds stay available for saved runs and out of new station pools', async () => {
   const w = {DQ:{...window.DQ, getJSON: async path => JSON.parse(fs.readFileSync(path))}};
   vm.runInNewContext(fs.readFileSync('sc.js','utf8'),{window:w});
-  const held = fs.readFileSync('docs/steeplechase-review.csv','utf8').split('\n')
-    .filter(row=>row.startsWith('Faculty check,')).map(row=>row.split(',')[1]);
+  const csvRows = fs.readFileSync('docs/steeplechase-review.csv','utf8').split('\n');
+  // a held station later hidden as a duplicate is no longer loaded at all
+  const hiddenDup = new Set(csvRows.filter(row=>row.startsWith('Hidden as duplicate,')).map(row=>row.split(',')[1]));
+  const held = csvRows.filter(row=>row.startsWith('Faculty check,')).map(row=>row.split(',')[1]).filter(id=>!hiddenDup.has(id));
   const seen = [];
   for (const coll of ['past','gross','grossorig','mastery']) {
     const d = await w.DQSC._load(coll);
@@ -215,4 +217,47 @@ test('part holds keep unverified pins out while the verified parts stay live', a
   }
   const rows = fs.readFileSync('docs/steeplechase-review.csv','utf8').split('\n').filter(r => r.startsWith('Partly released after review,')).map(r => r.split(',')[1]);
   assert.deepEqual(rows.sort(), Object.keys(want).sort());
+});
+test('steeplechase sweep: new part holds, corrected pins and hidden duplicates', async () => {
+  const w = {DQ:{...window.DQ, getJSON: async path => JSON.parse(fs.readFileSync(path))}};
+  vm.runInNewContext(fs.readFileSync('sc.js','utf8'),{window:w});
+  const d = await w.DQSC._load('mastery');
+  const st = id => d.stations.find(s => s.id === id);
+  const ks = id => st(id).questions.map(q => q.k);
+  const want = {
+    'MC-07': {live: ['p1', 'p2', 'p3', 'p4', 'p6'], gone: ['p5', 'p5a']},
+    'MM-09': {live: ['p1', 'p2', 'm1'], gone: ['p3', 'p3a']},
+    'MM-13': {live: ['p2', 'p3', 'm1', 'm2'], gone: ['p1', 'p1a', 'm3']},
+  };
+  for (const [id, {live, gone}] of Object.entries(want)) {
+    for (const k of live) assert.ok(ks(id).includes(k), id + ' ' + k);
+    for (const k of gone) assert.ok(!ks(id).includes(k), id + ' ' + k);
+  }
+  const csv = fs.readFileSync('docs/steeplechase-review.csv','utf8').split('\n');
+  const ids = g => csv.filter(r => r.startsWith(g + ',')).map(r => r.split(',')[1]).sort();
+  assert.deepEqual(ids('Part held after sweep'), [...Object.keys(want), 'GP-G08'].sort());
+  // GP-G08 a (tag S keyed bladder) is held; b (urethra parts) stays
+  const g = await w.DQSC._load('gross');
+  const g08 = g.stations.find(s => s.id === 'GP-G08').questions.map(q => q.k);
+  assert.ok(!g08.includes('a') && g08.includes('b'), 'GP-G08 part hold');
+  // GO-M10 numbers are unreadable: whole station on faculty hold
+  assert.ok(ids('Faculty check').includes('GO-M10'));
+  // MM-04 is a posterior view; the duodenum pin sits on the duodenum, not the head of the pancreas
+  assert.match(st('MM-04').view, /from behind/);
+  const pin = (id, k, c) => st(id).questions.find(q => q.k === k).pins.find(p => p.c === c);
+  assert.ok(pin('MM-04', 'm1', 'blue').x > 0.9, 'MM-04 duodenum pin');
+  assert.ok(pin('MM-05', 'm1', 'yellow').y > 0.53, 'MM-05 common iliac pin below the bifurcation');
+  // redundant past stations stay in the file but are hidden
+  const past = JSON.parse(fs.readFileSync('data/steeplechase/past.json'));
+  const dup = ['PQ-GYASI-11-P80', 'PQ-GYASI-5', 'PQ-GYASI-P1', 'PQ-BINDER-01', 'PQ-BINDER-07'];
+  for (const id of dup) assert.ok(past.stations.find(s => s.id === id).hidden, id);
+  for (const id of ['PQ-GYASI-13', 'PQ-GYASI-P13', 'PQ-GYASI-P24', 'PQ-BINDER-12', 'PQ-BINDER-18']) assert.ok(!past.stations.find(s => s.id === id).hidden, id);
+  assert.deepEqual(ids('Hidden as duplicate'), dup.sort());
+  // repeated originals questions are dropped; the rest of each station stays
+  const orig = JSON.parse(fs.readFileSync('data/steeplechase/originals.json'));
+  const n = id => orig.stations.find(s => s.id === id).questions.length;
+  assert.equal(n('DOM-ORIG-PRACTICAL1-D5C'), 1);
+  assert.equal(n('DOM-ORIG-18D-224'), 2);
+  assert.equal(n('DOM-ORIG-17B-140'), 1);
+  assert.deepEqual(ids('Questions dropped as duplicate'), ['DOM-ORIG-17B-140', 'DOM-ORIG-18D-224', 'DOM-ORIG-PRACTICAL1-D5C']);
 });
