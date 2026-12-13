@@ -126,6 +126,11 @@ test('fibular head and neck stay at the knee end in every related question', () 
     assert.ok(q.k.startsWith('p3') ? x<.2 : x>.8);
   }
 });
+test('MP-01 ASIS pin sits on the anterior tip of the crest, not the AIIS below the notch', () => {
+  const qs = byId.get('MP-01').questions.filter(q => /^p2/.test(q.k));
+  assert.equal(qs.length, 3);
+  for (const q of qs) { assert.ok(q.pins[0].x < .08 && q.pins[0].y < .16, q.k); }
+});
 test('compound answers require both requested elements', () => {
   for (const [id,k,bad,good] of [
     ['GP-OL23','c','baroreceptor','carotid sinus baroreceptor'],
