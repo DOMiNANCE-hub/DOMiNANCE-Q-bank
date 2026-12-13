@@ -187,6 +187,40 @@ def check(browser, width):
         assert saved()['keys']==before['keys']
         reset()
         print(width,'worker activation during station and saved progress')
+    # Reopen a pre-upgrade v2 station with no deadline or drill metadata.
+    p.goto(sc+'gross/set/gset-1')
+    sel('[data-a=scstart]').wait_for()
+    p.evaluate("""localStorage.setItem('dq.sc.run',JSON.stringify({
+      v:2,route:{year:'hb2',course:'anatomy'},coll:'gross',label:'Legacy session',
+      settings:{mode:'practice',timer:'off',answer:'type',show:'all'},
+      keys:['gross|GP-OL23'],idx:0,typed:{'gross|GP-OL23:c':{text:'baroreceptor'}},
+      shown:{},rating:{},requeued:{},left:null,started:Date.now()
+    }))""")
+    p.goto(sc+'mcq')
+    action('scresume')
+    expect(sel('input[data-key="gross|GP-OL23:c"]')).to_have_value('baroreceptor')
+    action('screveal')
+    expect(sel('.scqs li:last-child .mine.bad')).to_be_visible()
+    action('scnext')
+    expect(sel('.scresult')).to_be_visible()
+    print(width,'legacy v2 and multipart marking')
+    reset()
+    p.goto(sc+'theory/set/tset-all')
+    action('scstart')
+    expect(sel('.sctext')).to_be_visible()
+    action('screveal')
+    expect(sel('.sca')).to_be_visible()
+    reset()
+    p.goto(sc+'originals/sys/cvs')
+    action('scstart')
+    action('screveal')
+    action('scmcq')
+    action('scmcqpick')
+    expect(sel('.scmcq .acard')).to_be_visible()
+    p.reload()
+    expect(sel('.scmcq .acard')).to_be_visible()
+    print(width,'theory and linked micrograph questions')
+    reset()
     for mode in ['check','tap','end']:
         p.goto(url+'hb2/anatomy/curated')
         sel('a.folder.sys').click()
