@@ -14,7 +14,12 @@
   const fmtTime = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; };
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {
+      if (!this.warned && (k === 'dq.sc.run' || k.startsWith('dq.save.'))) {
+        this.warned = true;
+        toast('Progress could not be saved. Check browser storage before leaving.');
+      }
+    } },
     del(k) { try { localStorage.removeItem(k); } catch (e) { } },
     keys(prefix) { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) out.push(k); } } catch (e) { } return out; }
   };
@@ -187,7 +192,12 @@
     if (!S_loading[key]) S_loading[key] = loadCourse(key, course, low).finally(() => { delete S_loading[key]; });
     return S_loading[key];
   }
+  function conserveData() {
+    const c = navigator.connection;
+    return c && (c.saveData || /^(slow-)?2g$/.test(c.effectiveType));
+  }
   function prefetchCourses(r) {
+    if (conserveData()) return;
     const year = yearById(r.year); if (!year) return;
     const sems = r.sem ? [(year.semesters || []).find(s => s.id === r.sem)] : (year.semesters ? [] : [null]);
     // warm the cache quietly, one course at a time and at low priority, so a tap opens instantly
@@ -237,9 +247,12 @@
     [...data.past, ...data.curated].forEach(q => { const g = toGroup[q.sys + '|' + q.topic]; if (g) { q.topic0 = q.topic; q.topic = g.id; } });
     data.byId = {};
     [...data.past, ...data.curated].forEach(q => { data.byId[q.id] = q; });
+    // Keep historical attempts readable in byId while excluding faculty holds from new pools.
+    data.past = data.past.filter(q => !facultyHolds.has(q.id));
     S.cache[key] = data;
     return data;
   }
+  const facultyHolds = new Set(['ana-gpq-23', 'ana-gpq-74', 'ana-gpq-156', 'ana-gpq-147']);
   function normPast(q, sys) {
     const tf = q.type === 'true-false';
     return {
@@ -550,9 +563,12 @@
   function displayMap(a, q) { const map = {}; (a.order[q.id] || q.opts.map(o => o.k)).forEach((k, i) => { map[k] = LET[i]; }); return map; }
   function remapExp(text, map) {
     if (!text) return '';
-    let t = text.replace(/(^|\n)([A-E]) (?=True|False|Disputed)/g, (m, p, l) => p + (map[l] || l) + ' ');
-    t = t.replace(/\bNot ([A-E](?:(?:, and |, | or | and )[A-E])*)(?=:)/g, (m, g) => 'Not ' + g.replace(/[A-E]/g, l => map[l] || l));
-    t = t.replace(/(^|[^A-Za-z])([A-E])(?= is (?:correct|the exception|the false statement|therefore correct|wrong|false|also correct|the intended answer|only partly true)\b)/g, (m, p, l) => p + (map[l] || l));
+    // Match the full group once so a permutation cannot remap a letter twice.
+    const labels = /\b[A-E](?:(?:, and |, | or | and )[A-E])*(?= (?:is (?:keyed )?|are )(?:true|correct|the exception|the false statement|therefore correct|wrong|false|also correct|the intended answer|only partly true)\b)|\b[A-E](?:(?:, and |, | or | and )[A-E])+(?= (?:true|false)\b)/g;
+    const translate = group => group.replace(/[A-E]/g, letter => map[letter] || letter);
+    let t = text.replace(labels, translate);
+    t = t.replace(/(^|\n)([A-E]) (?=True|False|Disputed)/g, (m, p, l) => p + (map[l] || l) + ' ');
+    t = t.replace(/\bNot ([A-E](?:(?:, and |, | or | and )[A-E])*)(?=:)/g, (m, g) => 'Not ' + translate(g));
     return t;
   }
   function tfWord(v) { return v === 'T' ? 'True' : 'False'; }
@@ -634,7 +650,7 @@
     sh.sending = true; sh.err = ''; render();
     try {
       const r = await fetch('/api/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      if (!r.ok) throw new Error(r.status === 503 ? 'Reporting isn\'t switched on yet. Please try again later.' : 'Couldn\'t send. Please try again.');
+      if (!r.ok || !(await r.json()).ok) throw new Error(r.status === 503 ? 'Reporting isn\'t switched on yet. Please try again later.' : 'Couldn\'t send. Please try again.');
       const m = reported(); m[sh.id] = Date.now(); store.set('dq.reported', m);
       S.sheet = null; render(); toast('🕶️ Agent DMC: Report received. We\'re on it.');
     } catch (e) { sh.sending = false; sh.err = e && e.message && !/fetch/i.test(e.message) ? e.message : 'Couldn\'t send. Check your connection and try again.'; render(); }
@@ -919,8 +935,8 @@
   }
   function retryWrong() {
     const L = S.last, a = L.a, d = dataForAttempt(a);
-    const ids = a.qids.filter(id => !grade(d.byId[id], a.ans[id]).correct);
-    if (!ids.length) { toast('Nothing to retry. Perfect score!'); return; }
+    const ids = a.qids.filter(id => !facultyHolds.has(id) && !grade(d.byId[id], a.ans[id]).correct);
+    if (!ids.length) { toast('No eligible questions to retry.'); return; }
     const r = Object.assign({}, a.route); S.route = Object.assign({ view: 'setup' }, r);
     const st = Object.assign(getSetup(), { marking: a.settings.marking, markOn: a.settings.markOn, xpo: a.settings.xpo, timer: a.settings.timer === 'off' ? 'off' : 'auto' });
     beginAttempt(buildAttempt(r, shuffle(ids), st, 'Retry: ' + a.label));
@@ -1130,7 +1146,7 @@
       reg.update().catch(() => {});
       setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
       // once the page has settled, let the worker fetch the rest of the bank for offline use
-      const warm = () => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ type: 'WARM' })).catch(() => {});
+      const warm = () => !conserveData() && navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ type: 'WARM' })).catch(() => {});
       setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 8000 }) : warm()), 6000);
     }).catch(() => {});
   });

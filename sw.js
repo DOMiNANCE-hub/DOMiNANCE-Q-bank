@@ -1,7 +1,8 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant start, even on slow data), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v155';
+const CACHE = 'dq-v156';
+const TOPICS = CACHE + '-topics';
 const IMAGE_CACHE = CACHE + '-images';
 const IMAGE_LIMIT = 240;
 const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json',
@@ -43,12 +44,16 @@ const DATA = [
 self.addEventListener('install', e => {
   self.skipWaiting();
   // only the app shell on install; the question files are warmed later, one at a time, when the page is idle
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
 });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dq-v') && k !== CACHE && k !== IMAGE_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dq-v') && k !== CACHE && k !== IMAGE_CACHE && k !== TOPICS).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 let warming = false;
 self.addEventListener('message', e => {
   if (!e.data) return;
+  if (e.data.type === 'SAVE_TOPIC_ITEM' && e.ports[0]) {
+    e.waitUntil(saveItem(e.data.path).then(() => e.ports[0].postMessage(true), () => e.ports[0].postMessage(false)));
+    return;
+  }
   if (e.data.type === 'SKIP_WAITING') self.skipWaiting();
   // the page asks for this a few seconds after it has finished loading: fetch the rest of the bank
   // for offline use, one file at a time so it never competes with what the student is opening
@@ -75,11 +80,26 @@ function netFirst(req, c) {
   return Promise.race([net, slow]).catch(() => saved.then(hit => hit || net))
     .catch(() => req.mode === 'navigate' ? caches.match('./index.html').then(r => r || Response.error()) : new Response('Unavailable offline', { status: 503 }));
 }
+function supportsPhotos() {
+  return ['dominance-q-bank.vercel.app', 'localhost', '127.0.0.1'].includes(location.hostname);
+}
+async function saveItem(path) {
+  if (!supportsPhotos() || !/^(img\/sc\/[a-zA-Z0-9_.-]+\.webp|data\/steeplechase\/[a-z]+\.json)$/.test(path)) throw Error('Invalid topic');
+  const photo = path.startsWith('img/');
+  const cache = await caches.open(photo ? TOPICS : CACHE);
+  const hit = await cache.match(path);
+  const valid = r => r && r.ok && !r.redirected && (r.headers.get('content-type') || '').startsWith(photo ? 'image/' : 'application/json');
+  if (valid(hit)) return;
+  const response = await fetch(path);
+  if (!valid(response)) throw Error('Invalid response');
+  await cache.put(path, response);
+}
+
 // Cache visited same-origin specimen images, not login HTML or redirects.
 async function specimenImage(req, url) {
   const c = await caches.open(IMAGE_CACHE);
   const key = url.origin + url.pathname;
-  const hit = await c.match(key);
+  const hit = await caches.match(key, {cacheName: TOPICS}) || await c.match(key);
   if (hit && !url.searchParams.has('r')) return hit;
   try {
     const r = await fetch(req);
@@ -98,7 +118,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.endsWith('reports.html') || (url.pathname.startsWith('/data/') && url.searchParams.has('reportReview'))) return;
   // Keep protected preview behavior unchanged; production can cache visited specimen images.
   if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) {
-    if (url.hostname === 'dominance-q-bank.vercel.app' && url.pathname.startsWith('/img/sc/')) e.respondWith(specimenImage(req, url));
+    if (supportsPhotos() && url.pathname.startsWith('/img/sc/')) e.respondWith(specimenImage(req, url));
+    else if (url.pathname.startsWith('/icons/')) e.respondWith(caches.open(CACHE).then(c => savedFirst(req,c)));
     return;
   }
     // Everything (page, app code, catalog, questions) opens from the saved copy at once and is refreshed in the

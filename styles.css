@@ -693,3 +693,22 @@ body.nomarks .scpic svg{display:none}.mqview{margin:0 0 4px;font-size:12.5px;col
 .scopts .setup{padding:0 16px 8px;margin:0}
 
 .schint { margin: 6px 0 0; font-size: 0.82rem; color: var(--muted); }
+
+/* Optional practice tools stay collapsed on small screens. */
+.scdrills{margin:12px 0;border:1px solid var(--edge2);border-radius:14px;padding:12px}
+.scdrills summary{cursor:pointer;font-weight:700;min-height:34px;display:flex;align-items:center;gap:8px}
+.scdrills summary::before{content:'+';color:#bb8c22}
+.scdrills[open]>summary::before,.scdrills details[open]>summary::before{content:'−'}
+.scdrills .field,.scdrills details,.scactions,[data-a=scdownload]{margin-top:12px}
+.scactions{display:flex;flex-wrap:wrap;gap:8px}
+.scdrills ul{max-height:35vh;overflow:auto}
+.scdrills li{padding:5px 0}
+.scactions button,[data-a=scdownload]{min-height:44px;white-space:normal}
+@media(max-width:700px){
+  .folders.scregions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .scregions .folder,.scregions .folder[aria-pressed=true]{min-height:68px;flex-direction:column;align-items:flex-start;justify-content:center;padding:9px 26px 9px 10px;gap:2px}
+  .scregions .folder .ft{flex:none;font-size:13px;overflow-wrap:anywhere}
+  .scregions .folder .fc{max-width:none;text-align:left;font-size:11px}
+  .scregions .folder .tick{right:7px;height:17px;width:17px}
+  .scregions .tick svg{width:11px;height:11px}
+}
