@@ -60,3 +60,16 @@ A second pass over every Steeplechase collection after PR 6 merged. Ledger rows 
 - **Histology (past and originals):** every image reviewed against its questions on contact sheets; no wrong identification found. DOM-ORIG-17D-214 shows printed labels, but asks for supporting features only, so it stays.
 - **Redundancy:** hidden PQ-GYASI-11-P80, PQ-GYASI-5, PQ-GYASI-P1, PQ-BINDER-01 and PQ-BINDER-07 (same photo and questions as another station). Dropped repeated questions from DOM-ORIG-PRACTICAL1-D5C, DOM-ORIG-18D-224 and DOM-ORIG-17B-140. Other shared photos ask different questions and stay.
 - Saved progress is kept: hidden stations and dropped questions are skipped, not reset. Service worker cache bumped to dq-v158.
+
+## Biochemistry past questions: full key read (13 Dec 2026)
+
+Every answer key in `data/biochem/sem1-past.json` (285) and `data/biochem/sem2-past.json` (105) was read against standard texts (Harper, Lippincott, Lehninger, Abbas). Wording and keys of past questions are not changed. Seven items are held from new quizzes and listed in `regular-bank-findings.csv` for a lecturer decision:
+
+- bio-215: statement III is false (UMP synthase has two activities), so the keyed E looks wrong.
+- bio-259: the reason is a true statement (redundancy), so B rather than the keyed C.
+- bio-029: two options are untrue.
+- bio-913 vs bio-053, bio-440 vs bio-354, bio-365 vs bio-428: pairs of keys in the bank that contradict each other.
+
+PR 1 (April 2021 PASCO restoration) was compared question by question with main: all 385 questions it touches already have the same stem, options and key on main (added on 2 Dec), so it is superseded.
+
+Next unreviewed: Biochemistry curated and topic sets, then physiology, in file order.
