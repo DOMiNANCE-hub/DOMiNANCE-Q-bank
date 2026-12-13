@@ -42,7 +42,7 @@ Automated checks over every live file: key in options, true/false keys complete,
 
 ### Not yet read item by item
 
-Biochemistry (sem1 curated, sem2 past and curated, topic sets) and physiology (all systems). Next unreviewed row: first item of `data/biochem/sem1-curated.json`, then `data/biochem/sem2-past.json`, then `data/physiology/*` in file order.
+Nothing left: biochemistry and physiology were read on 13 Dec 2026 (sections below). Topic files hold topic lists, not questions.
 
 ## Tests run
 
@@ -93,4 +93,13 @@ All 870 curated physiology items (cns, cvs, endocrine, gi, renal, repro, resp, s
 
 Noted, not changed: past item phy-senses-530 keys the old 'tongue map' (sweet at the tip), while curated dq-phys-senses-073 says the map is false. The past wording stays; the curated item reflects current evidence.
 
-Next unreviewed: Biochemistry curated sets, in file order.
+## Biochemistry curated questions: full key read (13 Dec 2026)
+
+All curated biochemistry items served to students were read: `sem1-curated` (831), `coag-mixed` (5), `sem2-curated` (511) and the nine small semester 2 files (355). The legacy `biochem-curated.json` (only used to show pre-semester attempts) was read too; 810 of its IDs are shared with the semester files. Two fixes, no answer letter moved:
+
+- dq-bio-nuc-077: the keyed text said 'Three multifunctional proteins'; DHODH is monofunctional. Now 'Three proteins, two of them multifunctional'.
+- dq-bio-coll-033/034: 'Dermatoparaxis' corrected to 'dermatosparaxis'.
+
+Lecture-specific facts (percentages, years, Ghana EPI 1978) were checked for plausibility only; they follow the KNUST slides.
+
+The whole regular bank (anatomy, biochemistry, physiology; past and curated) has now been read once. Remaining items for faculty are the 'Faculty decision' rows in `regular-bank-findings.csv`.
