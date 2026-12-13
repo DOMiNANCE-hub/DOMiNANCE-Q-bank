@@ -81,4 +81,16 @@ Every answer key in the seven physiology past files was read against Guyton and 
 
 Looked at and left as they are: phy-renal-402 (the isotonic-loss reasoning in the note is defensible) and phy-senses-507 (mitral cells as the bulb's integrating output neurons is standard teaching).
 
-Next unreviewed: Biochemistry curated and topic sets, then physiology curated and topic sets, in file order.
+## Physiology curated questions: full key read (13 Dec 2026)
+
+All 870 curated physiology items (cns, cvs, endocrine, gi, renal, repro, resp, senses) were read against Guyton and Hall, Ganong and Kandel. Curated items may be corrected. Five were fixed; no answer letter moved, so saved attempts grade the same:
+
+- dq-phys-resp-045: CO2 diffuses about 20 times faster than O2, not 20% faster.
+- dq-phys-cvs-040: heart block gives cannon 'a' waves; the stem asked for 'giant' a waves, which mitral stenosis with pulmonary hypertension can also give.
+- dq-phys-renal-068: 'normal PaCO2' holds only before respiratory compensation; the stem cited DKA, where PaCO2 is low.
+- dq-phys-gi-003: submucosal plexus is sparse, not wholly absent, in stomach and oesophagus.
+- dq-phys-cns-071: the cortical input to the striatum is glutamate, not acetylcholine (an error in older Guyton editions). The keyed option now reads 'glutamate'.
+
+Noted, not changed: past item phy-senses-530 keys the old 'tongue map' (sweet at the tip), while curated dq-phys-senses-073 says the map is false. The past wording stays; the curated item reflects current evidence.
+
+Next unreviewed: Biochemistry curated sets, in file order.
