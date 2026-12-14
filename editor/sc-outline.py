@@ -480,6 +480,9 @@ OPTS = {k: v for k, v in OPTS.items() if v}
 # the same answer text can appear in other gross files: these keep their existing options
 SHARED = {"Superior vena cava", "Trachea", "Chordae tendineae", "Papillary muscle", "Right atrium", "Left ventricle", "Right ventricle", "Left atrium", "Oesophagus", "Azygos vein"}
 
+# Labels cut off by the crop were repaired by hand in the served files: vg7-A (lower "i" -> "ii"),
+# vg2-D (third "ii" -> "iii"), vg2-F ("ii" added to the unlabelled line), vg1-L (stray "i" removed).
+# Rebuilding the images from the sources undoes those repairs: redo them after a rebuild.
 def images(src):
     from PIL import Image
     out = {}

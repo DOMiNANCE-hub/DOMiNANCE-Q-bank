@@ -322,6 +322,8 @@ PIN_AT = {
     ("MP-20", "Glabella"): {"x": .50, "y": .365},          # between the brows, above the root of the nose
     ("MM-01", "Opening of the auditory tube"): {"x": .632, "y": .322},
     ("MM-01", "Torus tubarius"): {"x": .633, "y": .299},     # the elevation above the opening
+    ("MM-13", "Brachiocephalic trunk"): {"x": .42, "y": .07},  # on the first branch, not the arch
+    ("MP-01", "Ischiopubic ramus"): {"x": .435, "y": .785},    # on the bar of bone, not its edge
 }
 
 stations = []
