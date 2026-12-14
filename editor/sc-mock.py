@@ -802,6 +802,19 @@ for rid in [r[0] for r in REGIONS] + [None]:
         dealt[k] += 1
     s["title"] = "Mock station " + str(n)
 
+# Trachea and tracheal cartilage name the right place but not the exact structure: half a mark either way
+# (owner, 14 Dec 2026; LAB-08 already worked this way).
+# Trachea and tracheal cartilage earn full marks for each other (owner, 14 Dec 2026).
+SAME_AS = {"trachea": ["tracheal cartilage", "tracheal cartilages", "tracheal ring", "tracheal rings", "cartilage of the trachea"],
+           "tracheal cartilage": ["trachea", "windpipe"]}
+for s in order:
+    for q in s["questions"]:
+        extra = SAME_AS.get(q["answer"].lower())
+        if extra:
+            q["accept"] = sorted({x.lower() for x in q.get("accept") or []} | set(extra))
+            if q.get("half"):
+                q["half"] = [h for h in q["half"] if h.lower() not in q["accept"]]
+
 # No orientation notes in the mock: as in the exam, working out the view and the sides is the student's job
 # (owner, 14 Dec 2026). Only instructions on what to answer stay. Practice mode keeps its notes.
 KEEP_VIEW = re.compile(r"^(Answer for|Only the (push )?pins count|Lab push pins?\.)")
