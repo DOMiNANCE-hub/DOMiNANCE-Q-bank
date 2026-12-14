@@ -285,7 +285,7 @@
       "Brachiocephalic trunk",
       "Trachae",
       "Tracheae",
-      "Recurent laryngeal nerve"
+      "Recurrent laryngial nerve"
      ],
      "explain": "The trachea is the windpipe, kept open by C-shaped rings of cartilage.",
      "pins": [
@@ -412,22 +412,22 @@
    "title": "Mock station 5"
   },
   {
-   "id": "LAB-15",
-   "from": "LAB-15",
+   "id": "LAB-HN13",
+   "from": "LAB-HN13",
    "src": "lab",
    "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
    "set": "mock-orig",
    "prac": "mock-all",
-   "name": "Torso: right lung and neck veins (lab model)",
-   "view": "Seen from the front. The body's right is on your left. Lab push pins.",
+   "name": "Head and neck: sagittal section (lab model)",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
    "image": {
-    "src": "img/sc/lab-torso-hilum-900.webp",
-    "w": 380,
-    "h": 900,
-    "alt": "Torso: right lung and neck veins (lab model)",
+    "src": "img/sc/lab-headneck-sag-900.webp",
+    "w": 350,
+    "h": 550,
+    "alt": "Head and neck: sagittal section (lab model)",
     "credit": {
      "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
@@ -441,73 +441,104 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Right internal jugular vein",
+     "answer": "Pharyngeal recess",
      "accept": [
-      "right internal jugular vein",
-      "right internal jugular",
-      "right ijv"
+      "pharyngeal recess",
+      "fossa of rosenmuller",
+      "fossa of rosenmüller",
+      "lateral pharyngeal recess"
      ],
      "opts": [
-      "Right internal jugular vein",
-      "Left internal jugular vein",
-      "Right external jugular vein",
-      "Right internal juglar vein",
-      "Right internal jugulor vein",
-      "Left internal juglar vein"
+      "Pharyngeal recess",
+      "Torus tubarius",
+      "Salpingopalatine fold",
+      "Pharingeal recess",
+      "Faryngeal recess",
+      "Torus tubaris"
      ],
      "marks": 1,
      "explain": "",
-     "half": [
-      "internal jugular vein"
-     ],
-     "side": "right"
+     "pins": [
+      {
+       "x": 0.735,
+       "y": 0.36,
+       "c": "red"
+      }
+     ]
     },
     {
      "k": "2",
      "type": "short",
-     "text": "Identify the structure at the green pin",
-     "answer": "Right pulmonary ligament",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Palatoglossal fold",
      "accept": [
-      "right pulmonary ligament",
-      "right pulmonary ligaments"
+      "palatoglossal fold",
+      "palatoglossal arch",
+      "anterior pillar of the fauces",
+      "anterior faucial pillar"
      ],
      "opts": [
-      "Right pulmonary ligament",
-      "Left pulmonary ligament",
-      "Right phrenic nerve",
-      "Right pulmunary ligament",
-      "Right pulmonory ligament",
-      "Left pulmunary ligament"
+      "Palatoglossal fold",
+      "Mylohyoid",
+      "Palatine tonsil",
+      "Palatoglosal fold",
+      "Pallatoglossal fold",
+      "Mylohioid"
      ],
      "marks": 1,
      "explain": "",
-     "half": [
-      "pulmonary ligament"
-     ],
-     "side": "right"
+     "pins": [
+      {
+       "x": 0.628,
+       "y": 0.559,
+       "c": "blue"
+      }
+     ]
     },
     {
      "k": "3",
      "type": "short",
-     "text": "Identify the structure at the yellow pin",
-     "answer": "Azygos vein",
+     "text": "Identify the structure at the green pin",
+     "answer": "Thyroid gland",
      "accept": [
-      "azygos vein",
-      "arch of the azygos vein",
-      "arch of azygos vein",
-      "azygos arch",
-      "vena azygos"
+      "thyroid gland",
+      "isthmus of the thyroid gland",
+      "thyroid"
      ],
      "opts": [
-      "Azygos vein",
-      "Hemiazygos vein",
-      "Right pulmonary artery",
-      "Azygous vein",
-      "Azygus vein",
-      "Hemiazygous vein"
+      "Thyroid gland",
+      "Tracheal cartilage",
+      "Arytenoid muscle",
+      "Thyriod gland",
+      "Thryoid gland",
+      "Tracheal cartillage"
      ],
      "marks": 1,
-     "explain": ""
+     "explain": "",
+     "pins": [
+      {
+       "x": 0.426,
+       "y": 0.964,
+       "c": "green"
+      }
+     ]
+    }
+   ],
+   "pins": [
+    {
+     "x": 0.735,
+     "y": 0.36,
+     "c": "red"
+    },
+    {
+     "x": 0.628,
+     "y": 0.559,
+     "c": "blue"
+    },
+    {
+     "x": 0.426,
+     "y": 0.964,
+     "c": "green"
     }
    ],
    "order": 6,
@@ -1157,22 +1188,22 @@
    "title": "Mock station 13"
   },
   {
-   "id": "LAB-13",
-   "from": "LAB-13",
+   "id": "LAB-HN12",
+   "from": "LAB-HN12",
    "src": "lab",
    "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
    "set": "mock-orig",
    "prac": "mock-all",
-   "name": "Bronchial tree (lab model)",
-   "view": "Trachea and bronchi seen from behind. Only the push pins count: the model's own coloured branches are not pins.",
+   "name": "Head and neck: sagittal section (lab model)",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
    "image": {
-    "src": "img/sc/lab-bronchial-tree-900.webp",
-    "w": 506,
-    "h": 900,
-    "alt": "Bronchial tree (lab model)",
+    "src": "img/sc/lab-headneck-sag-900.webp",
+    "w": 350,
+    "h": 550,
+    "alt": "Head and neck: sagittal section (lab model)",
     "credit": {
      "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
@@ -1185,80 +1216,103 @@
     {
      "k": "1",
      "type": "short",
-     "text": "Identify the structure at the green pin",
-     "answer": "Annular ligament of the trachea",
+     "text": "Identify the structure at the red pin",
+     "answer": "Torus tubarius",
      "accept": [
-      "annular ligament of the trachea",
-      "annular ligament",
-      "annular ligaments",
-      "anular ligament",
-      "anular ligament of the trachea"
+      "torus tubarius",
+      "tubal elevation",
+      "tubal torus"
      ],
      "opts": [
-      "Annular ligament of the trachea",
-      "Tracheal cartilage",
-      "Cricotracheal ligament",
-      "Annular ligament of the trachae",
-      "Annular ligament of the tracheae",
-      "Tracheal cartillage"
+      "Torus tubarius",
+      "Pharyngeal opening of the pharyngotympanic tube",
+      "Pharyngeal recess",
+      "Torus tubaris",
+      "Torus tubarious",
+      "Pharyngeal opening of the pharyngotympannic tube"
      ],
      "marks": 1,
-     "explain": ""
+     "explain": "",
+     "pins": [
+      {
+       "x": 0.661,
+       "y": 0.339,
+       "c": "red"
+      }
+     ]
     },
     {
      "k": "2",
      "type": "short",
-     "text": "Identify the structure at the yellow pin",
-     "answer": "Posterior membranous wall of the trachea",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Mylohyoid",
      "accept": [
-      "posterior membranous wall of the trachea",
-      "membranous wall of the trachea",
-      "membranous part of the trachea",
-      "posterior membranous part of the trachea",
-      "membranous wall"
+      "mylohyoid",
+      "mylohyoid muscle"
      ],
      "opts": [
-      "Posterior membranous wall of the trachea",
-      "Trachealis",
-      "Annular ligament of the trachea",
-      "Posterior membranous wall of the trachae",
-      "Posterior membranous wall of the tracheae",
-      "Tracheallis"
+      "Mylohyoid",
+      "Geniohyoid",
+      "Palatoglossal fold",
+      "Mylohioid",
+      "Milohyoid",
+      "Genniohyoid"
      ],
      "marks": 1,
      "explain": "",
-     "half": [
-      "trachealis",
-      "trachealis muscle"
+     "pins": [
+      {
+       "x": 0.265,
+       "y": 0.648,
+       "c": "blue"
+      }
      ]
     },
     {
      "k": "3",
      "type": "short",
-     "text": "Identify the structure at the red pin",
-     "answer": "Left segmental (tertiary) bronchus",
+     "text": "Identify the structure at the green pin",
+     "answer": "Tracheal cartilage",
      "accept": [
-      "left segmental bronchus",
-      "left tertiary bronchus",
-      "left segmental bronchi",
-      "left tertiary bronchi",
-      "left superior segmental bronchus",
-      "left segmental (tertiary) bronchus"
+      "tracheal cartilage",
+      "tracheal ring",
+      "cartilage of the trachea",
+      "tracheal cartilages"
      ],
      "opts": [
-      "Left segmental (tertiary) bronchus",
-      "Right segmental (tertiary) bronchus",
-      "Left lobar (secondary) bronchus",
-      "Left segmental (tertiary) bronchous",
-      "Left segmental (tertiary) bronchius",
-      "Right segmental (tertiary) bronchous"
+      "Tracheal cartilage",
+      "Arytenoid muscle",
+      "Thyroid gland",
+      "Tracheal cartillage",
+      "Tracheal cartilagge",
+      "Arythenoid muscle"
      ],
      "marks": 1,
      "explain": "",
-     "half": [
-      "segmental bronchus"
-     ],
-     "side": "left"
+     "pins": [
+      {
+       "x": 0.464,
+       "y": 0.96,
+       "c": "green"
+      }
+     ]
+    }
+   ],
+   "pins": [
+    {
+     "x": 0.661,
+     "y": 0.339,
+     "c": "red"
+    },
+    {
+     "x": 0.265,
+     "y": 0.648,
+     "c": "blue"
+    },
+    {
+     "x": 0.464,
+     "y": 0.96,
+     "c": "green"
     }
    ],
    "order": 14,
@@ -1495,7 +1549,7 @@
       "Mediastinal pleura",
       "Cervical plura (cupula)",
       "Cervical pleural (cupula)",
-      "Costel pleura (upper part)"
+      "Costal plura (upper part)"
      ]
     }
    ],
@@ -1702,22 +1756,22 @@
    "title": "Mock station 20"
   },
   {
-   "id": "LAB-12",
-   "from": "LAB-12",
+   "id": "LAB-HN11",
+   "from": "LAB-HN11",
    "src": "lab",
    "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
    "set": "mock-orig",
    "prac": "mock-all",
-   "name": "Chest wall cut away (lab model)",
-   "view": "Left chest wall, muscles shown layer by layer. Lab push pins.",
+   "name": "Head and neck: sagittal section (lab model)",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
    "image": {
-    "src": "img/sc/lab-chestwall-sec-900.webp",
-    "w": 672,
-    "h": 900,
-    "alt": "Chest wall cut away (lab model)",
+    "src": "img/sc/lab-headneck-sag-900.webp",
+    "w": 350,
+    "h": 550,
+    "alt": "Head and neck: sagittal section (lab model)",
     "credit": {
      "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
@@ -1730,77 +1784,109 @@
     {
      "k": "1",
      "type": "short",
-     "text": "Identify the structure at the yellow pin",
-     "answer": "Left pectoralis minor",
+     "text": "Identify the structure at the red pin",
+     "answer": "Pharyngeal opening of the pharyngotympanic tube",
      "accept": [
-      "left pectoralis minor",
-      "left pectoralis minor muscle"
+      "pharyngeal opening of the pharyngotympanic tube",
+      "pharyngotympanic tube opening",
+      "opening of the pharyngotympanic tube",
+      "pharyngeal opening of the auditory tube",
+      "opening of the auditory tube",
+      "opening of the eustachian tube",
+      "pharyngeal orifice of the auditory tube"
      ],
      "opts": [
-      "Left pectoralis minor",
-      "Right pectoralis minor",
-      "Left pectoralis major",
-      "Left pectorralis minor",
-      "Left pectorallis minor",
-      "Right pectorralis minor"
+      "Pharyngeal opening of the pharyngotympanic tube",
+      "Sphenoethmoidal recess",
+      "Torus tubarius",
+      "Pharyngeal opening of the pharyngotympannic tube",
+      "Pharyngeal opening of the pharingotympanic tube",
+      "Sphennoethmoidal recess"
      ],
      "marks": 1,
      "explain": "",
-     "half": [
-      "pectoralis minor"
-     ],
-     "side": "left"
+     "pins": [
+      {
+       "x": 0.667,
+       "y": 0.356,
+       "c": "red"
+      }
+     ]
     },
     {
      "k": "2",
      "type": "short",
-     "text": "Identify the structure at the red pin",
-     "answer": "Left innermost intercostal",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Geniohyoid",
      "accept": [
-      "left innermost intercostal",
-      "left innermost intercostal muscle",
-      "left innermost intercostals",
-      "left intercostalis intimus"
+      "geniohyoid",
+      "geniohyoid muscle"
      ],
      "opts": [
-      "Left innermost intercostal",
-      "Right innermost intercostal",
-      "Left internal intercostal",
-      "Left innermost intercoastal",
-      "Left innermost intercostel",
-      "Right innermost intercoastal"
+      "Geniohyoid",
+      "Genioglossus",
+      "Mylohyoid",
+      "Genniohyoid",
+      "Geniohioid",
+      "Genioglosus"
      ],
      "marks": 1,
      "explain": "",
-     "half": [
-      "innermost intercostal"
-     ],
-     "side": "left"
+     "pins": [
+      {
+       "x": 0.36,
+       "y": 0.636,
+       "c": "blue"
+      }
+     ]
     },
     {
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Left transversus thoracis",
+     "answer": "Arytenoid muscle",
      "accept": [
-      "left transversus thoracis",
-      "left transversus thoracis muscle",
-      "left sternocostalis"
+      "arytenoid muscle",
+      "arytenoid",
+      "arytenoideus",
+      "transverse arytenoid",
+      "interarytenoid muscle",
+      "transverse arytenoid muscle"
      ],
      "opts": [
-      "Left transversus thoracis",
-      "Right transversus thoracis",
-      "Left innermost intercostal",
-      "Left transversus thorracis",
-      "Left transversus thoraccis",
-      "Right transversus thorracis"
+      "Arytenoid muscle",
+      "Lamina of the cricoid cartilage",
+      "Tracheal cartilage",
+      "Arythenoid muscle",
+      "Aretynoid muscle",
+      "Lamina of the cricold cartilage"
      ],
      "marks": 1,
      "explain": "",
-     "half": [
-      "transversus thoracis"
-     ],
-     "side": "left"
+     "pins": [
+      {
+       "x": 0.63,
+       "y": 0.82,
+       "c": "green"
+      }
+     ]
+    }
+   ],
+   "pins": [
+    {
+     "x": 0.667,
+     "y": 0.356,
+     "c": "red"
+    },
+    {
+     "x": 0.36,
+     "y": 0.636,
+     "c": "blue"
+    },
+    {
+     "x": 0.63,
+     "y": 0.82,
+     "c": "green"
     }
    ],
    "order": 21,
@@ -2213,22 +2299,22 @@
    "title": "Mock station 26"
   },
   {
-   "id": "LAB-11",
-   "from": "LAB-11",
+   "id": "LAB-HN10",
+   "from": "LAB-HN10",
    "src": "lab",
    "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
    "set": "mock-orig",
    "prac": "mock-all",
-   "name": "Torso: chest and abdomen opened (lab model)",
-   "view": "Seen from the front. The body's right is on your left. Lab push pins.",
+   "name": "Head and neck: sagittal section (lab model)",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
    "image": {
-    "src": "img/sc/lab-torso-front-900.webp",
-    "w": 694,
-    "h": 900,
-    "alt": "Torso: chest and abdomen opened (lab model)",
+    "src": "img/sc/lab-headneck-sag-900.webp",
+    "w": 350,
+    "h": 550,
+    "alt": "Head and neck: sagittal section (lab model)",
     "credit": {
      "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
@@ -2242,70 +2328,102 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Right pectoralis major",
+     "answer": "Sphenoethmoidal recess",
      "accept": [
-      "right pectoralis major",
-      "right pectoralis major muscle"
+      "sphenoethmoidal recess",
+      "spheno-ethmoidal recess"
      ],
      "opts": [
-      "Right pectoralis major",
-      "Left pectoralis major",
-      "Right pectoralis minor",
-      "Right pectorralis major",
-      "Right pectorallis major",
-      "Left pectorralis major"
+      "Sphenoethmoidal recess",
+      "Inferior meatus",
+      "Pharyngeal opening of the pharyngotympanic tube",
+      "Sphennoethmoidal recess",
+      "Sfenoethmoidal recess",
+      "Inferior meattus"
      ],
      "marks": 1,
      "explain": "",
-     "half": [
-      "pectoralis major"
-     ],
-     "side": "right"
+     "pins": [
+      {
+       "x": 0.592,
+       "y": 0.21,
+       "c": "red"
+      }
+     ]
     },
     {
      "k": "2",
      "type": "short",
-     "text": "Identify the structure at the green pin",
-     "answer": "Central tendon of the diaphragm",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Genioglossus",
      "accept": [
-      "central tendon of the diaphragm",
-      "central tendon of diaphragm",
-      "central tendon"
+      "genioglossus",
+      "genioglossus muscle"
      ],
      "opts": [
-      "Central tendon of the diaphragm",
-      "Right dome of the diaphragm",
-      "Oesophageal hiatus",
-      "Central tendon of the diaphram",
-      "Central tendon of the diaphgram",
-      "Right dome of the diaphram"
+      "Genioglossus",
+      "Mandible",
+      "Geniohyoid",
+      "Genioglosus",
+      "Gennioglossus",
+      "Mandibule"
      ],
      "marks": 1,
-     "explain": ""
+     "explain": "",
+     "pins": [
+      {
+       "x": 0.42,
+       "y": 0.58,
+       "c": "blue"
+      }
+     ]
     },
     {
      "k": "3",
      "type": "short",
-     "text": "Identify the structure at the yellow pin",
-     "answer": "Left serratus anterior",
+     "text": "Identify the structure at the green pin",
+     "answer": "Lamina of the cricoid cartilage",
      "accept": [
-      "left serratus anterior",
-      "left serratus anterior muscle"
+      "lamina of the cricoid cartilage",
+      "cricoid lamina",
+      "lamina of cricoid",
+      "lamina of cricoid cartilage",
+      "posterior lamina of the cricoid cartilage"
      ],
      "opts": [
-      "Left serratus anterior",
-      "Right serratus anterior",
-      "Left external oblique",
-      "Left seratus anterior",
-      "Left serrattus anterior",
-      "Right seratus anterior"
+      "Lamina of the cricoid cartilage",
+      "Arch of the cricoid cartilage",
+      "Arytenoid muscle",
+      "Lamina of the cricold cartilage",
+      "Lamina of the crycoid cartilage",
+      "Arch of the cricold cartilage"
      ],
      "marks": 1,
      "explain": "",
-     "half": [
-      "serratus anterior"
-     ],
-     "side": "left"
+     "pins": [
+      {
+       "x": 0.63,
+       "y": 0.89,
+       "c": "green"
+      }
+     ]
+    }
+   ],
+   "pins": [
+    {
+     "x": 0.592,
+     "y": 0.21,
+     "c": "red"
+    },
+    {
+     "x": 0.42,
+     "y": 0.58,
+     "c": "blue"
+    },
+    {
+     "x": 0.63,
+     "y": 0.89,
+     "c": "green"
     }
    ],
    "order": 27,
@@ -2731,22 +2849,22 @@
    "order": 32
   },
   {
-   "id": "LAB-08",
-   "from": "LAB-08",
+   "id": "LAB-HN09",
+   "from": "LAB-HN09",
    "src": "lab",
    "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
    "set": "mock-orig",
    "prac": "mock-all",
-   "name": "Lungs and mediastinum (lab model)",
-   "view": "Seen from the front, heart removed. The body's right is on your left. Lab push pins.",
+   "name": "Head and neck: sagittal section (lab model)",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
    "image": {
-    "src": "img/sc/lab-lungs-front-900.webp",
-    "w": 495,
-    "h": 900,
-    "alt": "Lungs and mediastinum (lab model)",
+    "src": "img/sc/lab-headneck-sag-900.webp",
+    "w": 350,
+    "h": 550,
+    "alt": "Head and neck: sagittal section (lab model)",
     "credit": {
      "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
@@ -2759,52 +2877,104 @@
     {
      "k": "1",
      "type": "short",
-     "text": "Identify the structure at the yellow pin",
-     "answer": "Tracheal cartilage",
+     "text": "Identify the structure at the red pin",
+     "answer": "Inferior meatus",
      "accept": [
-      "tracheal cartilage",
-      "tracheal ring",
-      "cartilage of the trachea",
-      "tracheal cartilages",
-      "tracheal rings"
+      "inferior meatus",
+      "inferior nasal meatus"
      ],
      "opts": [
-      "Tracheal cartilage",
-      "Annular ligament of the trachea",
-      "Oesophagus",
-      "Tracheal cartillage",
-      "Tracheal cartilagge",
-      "Annular ligament of the trachae"
+      "Inferior meatus",
+      "Inferior nasal concha",
+      "Sphenoethmoidal recess",
+      "Middle meatus",
+      "Inferior meattus",
+      "Inferior nasal choncha"
      ],
      "marks": 1,
      "explain": "",
-     "half": [
-      "trachea"
+     "pins": [
+      {
+       "x": 0.45,
+       "y": 0.365,
+       "c": "red"
+      }
      ]
     },
     {
      "k": "2",
      "type": "short",
-     "text": "Identify the structure at the red pin",
-     "answer": "Right pulmonary vein",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Mandible",
      "accept": [
-      "right pulmonary vein",
-      "right pulmonary veins"
+      "mandible",
+      "body of the mandible",
+      "symphysis menti"
      ],
      "opts": [
-      "Right pulmonary vein",
-      "Left pulmonary vein",
-      "Right pulmonary artery",
-      "Right pulmunary vein",
-      "Right pulmonory vein",
-      "Left pulmunary vein"
+      "Mandible",
+      "Tongue",
+      "Genioglossus",
+      "Uvula",
+      "Mandibule",
+      "Mandable"
      ],
      "marks": 1,
      "explain": "",
-     "half": [
-      "pulmonary vein"
+     "pins": [
+      {
+       "x": 0.24,
+       "y": 0.57,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the green pin",
+     "answer": "Arch of the cricoid cartilage",
+     "accept": [
+      "arch of the cricoid cartilage",
+      "cricoid arch",
+      "arch of cricoid",
+      "arch of cricoid cartilage",
+      "anterior arch of the cricoid cartilage"
      ],
-     "side": "right"
+     "opts": [
+      "Arch of the cricoid cartilage",
+      "Vestibular fold",
+      "Lamina of the cricoid cartilage",
+      "Arch of the cricold cartilage",
+      "Arch of the crycoid cartilage",
+      "Vestibullar fold"
+     ],
+     "marks": 1,
+     "explain": "",
+     "pins": [
+      {
+       "x": 0.44,
+       "y": 0.91,
+       "c": "green"
+      }
+     ]
+    }
+   ],
+   "pins": [
+    {
+     "x": 0.45,
+     "y": 0.365,
+     "c": "red"
+    },
+    {
+     "x": 0.24,
+     "y": 0.57,
+     "c": "blue"
+    },
+    {
+     "x": 0.44,
+     "y": 0.91,
+     "c": "green"
     }
    ],
    "order": 33,
@@ -3213,8 +3383,8 @@
    "order": 38
   },
   {
-   "id": "LAB-04",
-   "from": "LAB-04",
+   "id": "LAB-HN08",
+   "from": "LAB-HN08",
    "src": "lab",
    "tag": "DOMiNANCE Original",
    "spec": "model",
@@ -3222,7 +3392,7 @@
    "set": "mock-orig",
    "prac": "mock-all",
    "name": "Head and neck: sagittal section (lab model)",
-   "view": "Cut in the midline. The face is on the left.",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
    "image": {
     "src": "img/sc/lab-headneck-sag-900.webp",
@@ -3242,26 +3412,26 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Sphenoid sinus",
+     "answer": "Inferior nasal concha",
      "accept": [
-      "sphenoid sinus",
-      "sphenoidal sinus",
-      "sphenoidal air sinus"
+      "inferior nasal concha",
+      "inferior concha",
+      "inferior turbinate"
      ],
      "opts": [
-      "Sphenoid sinus",
-      "Frontal sinus",
-      "Hypophyseal fossa",
-      "Spheniod sinus",
-      "Sphenold sinus",
-      "Frontal sinous"
+      "Inferior nasal concha",
+      "Middle meatus",
+      "Inferior meatus",
+      "Inferior nasal choncha",
+      "Inferior nasal conchea",
+      "Middle meattus"
      ],
      "marks": 1,
      "explain": "",
      "pins": [
       {
-       "x": 0.671,
-       "y": 0.222,
+       "x": 0.43,
+       "y": 0.325,
        "c": "red"
       }
      ]
@@ -3270,26 +3440,26 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Hard palate",
+     "answer": "Tongue",
      "accept": [
-      "hard palate",
-      "bony palate",
-      "palatine process of maxilla"
+      "tongue",
+      "body of the tongue",
+      "dorsum of the tongue"
      ],
      "opts": [
-      "Hard palate",
+      "Tongue",
+      "Uvula",
+      "Mandible",
       "Soft palate",
-      "Inferior nasal concha",
-      "Hard pallate",
-      "Hard palet",
-      "Soft pallate"
+      "Genioglossus",
+      "Uvulla"
      ],
      "marks": 1,
      "explain": "",
      "pins": [
       {
-       "x": 0.357,
-       "y": 0.382,
+       "x": 0.44,
+       "y": 0.473,
        "c": "blue"
       }
      ]
@@ -3298,26 +3468,28 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Torus tubarius",
+     "answer": "Vestibular fold",
      "accept": [
-      "torus tubarius",
-      "tubal elevation",
-      "tubal torus"
+      "vestibular fold",
+      "false vocal fold",
+      "false vocal cord",
+      "false fold",
+      "ventricular fold"
      ],
      "opts": [
-      "Torus tubarius",
-      "Pharyngeal opening of the auditory tube",
-      "Pharyngeal recess",
-      "Torus tubaris",
-      "Torus tubarious",
-      "Pharyngeal opening of the auditary tube"
+      "Vestibular fold",
+      "Thyroid cartilage",
+      "Arch of the cricoid cartilage",
+      "Vestibullar fold",
+      "Vestibuler fold",
+      "Thyriod cartilage"
      ],
      "marks": 1,
      "explain": "",
      "pins": [
       {
-       "x": 0.671,
-       "y": 0.345,
+       "x": 0.521,
+       "y": 0.782,
        "c": "green"
       }
      ]
@@ -3325,18 +3497,18 @@
    ],
    "pins": [
     {
-     "x": 0.671,
-     "y": 0.222,
+     "x": 0.43,
+     "y": 0.325,
      "c": "red"
     },
     {
-     "x": 0.357,
-     "y": 0.382,
+     "x": 0.44,
+     "y": 0.473,
      "c": "blue"
     },
     {
-     "x": 0.671,
-     "y": 0.345,
+     "x": 0.521,
+     "y": 0.782,
      "c": "green"
     }
    ],
@@ -3700,8 +3872,8 @@
    "order": 44
   },
   {
-   "id": "LAB-03",
-   "from": "LAB-03",
+   "id": "LAB-HN07",
+   "from": "LAB-HN07",
    "src": "lab",
    "tag": "DOMiNANCE Original",
    "spec": "model",
@@ -3709,7 +3881,7 @@
    "set": "mock-orig",
    "prac": "mock-all",
    "name": "Head and neck: sagittal section (lab model)",
-   "view": "Cut in the midline. The face is on the left.",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
    "image": {
     "src": "img/sc/lab-headneck-sag-900.webp",
@@ -3729,25 +3901,25 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Frontal sinus",
+     "answer": "Middle meatus",
      "accept": [
-      "frontal sinus",
-      "frontal air sinus"
+      "middle meatus",
+      "middle nasal meatus"
      ],
      "opts": [
-      "Frontal sinus",
-      "Sphenoid sinus",
-      "Ethmoidal air cells",
-      "Frontal sinous",
-      "Frontal sinnus",
-      "Spheniod sinus"
+      "Middle meatus",
+      "Middle nasal concha",
+      "Inferior nasal concha",
+      "Superior meatus",
+      "Middle meattus",
+      "Middle nasal choncha"
      ],
      "marks": 1,
      "explain": "",
      "pins": [
       {
-       "x": 0.343,
-       "y": 0.095,
+       "x": 0.52,
+       "y": 0.295,
        "c": "red"
       }
      ]
@@ -3756,26 +3928,25 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Middle nasal concha",
+     "answer": "Uvula",
      "accept": [
-      "middle concha",
-      "middle nasal concha",
-      "middle turbinate"
+      "uvula",
+      "palatine uvula"
      ],
      "opts": [
-      "Middle nasal concha",
-      "Inferior nasal concha",
-      "Superior nasal concha",
-      "Middle nasal choncha",
-      "Middle nasal conchea",
-      "Inferior nasal choncha"
+      "Uvula",
+      "Soft palate",
+      "Tongue",
+      "Hard palate",
+      "Uvulla",
+      "Soft pallate"
      ],
      "marks": 1,
      "explain": "",
      "pins": [
       {
-       "x": 0.5,
-       "y": 0.227,
+       "x": 0.673,
+       "y": 0.521,
        "c": "blue"
       }
      ]
@@ -3784,26 +3955,25 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Inferior nasal concha",
+     "answer": "Thyroid cartilage",
      "accept": [
-      "inferior concha",
-      "inferior nasal concha",
-      "inferior turbinate"
+      "thyroid cartilage",
+      "lamina of the thyroid cartilage"
      ],
      "opts": [
-      "Inferior nasal concha",
-      "Middle nasal concha",
-      "Inferior meatus",
-      "Inferior nasal choncha",
-      "Inferior nasal conchea",
-      "Middle nasal choncha"
+      "Thyroid cartilage",
+      "Epiglottis",
+      "Vestibular fold",
+      "Thyriod cartilage",
+      "Thryoid cartilage",
+      "Epiglotis"
      ],
      "marks": 1,
      "explain": "",
      "pins": [
       {
-       "x": 0.43,
-       "y": 0.325,
+       "x": 0.385,
+       "y": 0.79,
        "c": "green"
       }
      ]
@@ -3811,18 +3981,18 @@
    ],
    "pins": [
     {
-     "x": 0.343,
-     "y": 0.095,
+     "x": 0.52,
+     "y": 0.295,
      "c": "red"
     },
     {
-     "x": 0.5,
-     "y": 0.227,
+     "x": 0.673,
+     "y": 0.521,
      "c": "blue"
     },
     {
-     "x": 0.43,
-     "y": 0.325,
+     "x": 0.385,
+     "y": 0.79,
      "c": "green"
     }
    ],
@@ -4249,64 +4419,55 @@
    "order": 50
   },
   {
-   "id": "MM-20~2",
+   "id": "LAB-HN06",
+   "from": "LAB-HN06",
+   "src": "lab",
+   "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
-   "title": "Mock station 51",
-   "view": "Seen from the front. The body's right is on your left.",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "name": "Head and neck: sagittal section (lab model)",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
-   "name": "Lungs, heart and larynx from the front (model) (part 2 of 2)",
    "image": {
-    "src": "img/sc/mast-ob-lungs2-900.webp",
-    "w": 500,
-    "h": 775,
-    "src2x": "img/sc/mast-ob-lungs2-1400.webp",
-    "w2x": 500,
-    "alt": "Model of both lungs from the front with the heart between them, the trachea and larynx above and the diaphragm below",
+    "src": "img/sc/lab-headneck-sag-900.webp",
+    "w": 350,
+    "h": 550,
+    "alt": "Head and neck: sagittal section (lab model)",
     "credit": {
-     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
      "url": "",
-     "note": "labels removed, pins added in the app"
+     "note": "cropped"
     }
    },
    "pointers": [],
-   "from": "MM-20",
-   "src": "mastery",
-   "tag": "DOMiNANCE Original",
-   "set": "mock-orig",
-   "prac": "mock-all",
-   "pins": [
-    {
-     "x": 0.44,
-     "y": 0.338,
-     "c": "red"
-    },
-    {
-     "x": 0.31,
-     "y": 0.923,
-     "c": "blue"
-    }
-   ],
    "questions": [
     {
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Trachea",
-     "opts": [
-      "Trachea",
-      "Thyroid cartilage",
-      "Upper lobe of the right lung",
-      "Trachae",
-      "Tracheae",
-      "Thyriod cartilage"
+     "answer": "Middle nasal concha",
+     "accept": [
+      "middle nasal concha",
+      "middle concha",
+      "middle turbinate"
      ],
-     "explain": "The trachea runs from the cricoid cartilage (C6) down to the carina at the level of the sternal angle (T4/T5), held open by C-shaped rings of cartilage.",
+     "opts": [
+      "Middle nasal concha",
+      "Superior meatus",
+      "Middle meatus",
+      "Middle nasal choncha",
+      "Middle nasal conchea",
+      "Superior meattus"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.44,
-       "y": 0.338,
+       "x": 0.5,
+       "y": 0.227,
        "c": "red"
       }
      ]
@@ -4315,26 +4476,77 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Diaphragm",
-     "opts": [
-      "Diaphragm",
-      "Middle lobe of the right lung",
-      "Horizontal fissure",
-      "Upper lobe of the right lung",
-      "Diaphram",
-      "Diaphgram"
+     "answer": "Soft palate",
+     "accept": [
+      "soft palate",
+      "velum",
+      "velum palatinum"
      ],
-     "explain": "The dome-shaped diaphragm forms the floor of the thorax. Both lungs rest on it.",
+     "opts": [
+      "Soft palate",
+      "Hard palate",
+      "Uvula",
+      "Soft pallate",
+      "Soft palet",
+      "Hard pallate"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.31,
-       "y": 0.923,
+       "x": 0.61,
+       "y": 0.415,
        "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the green pin",
+     "answer": "Epiglottis",
+     "accept": [
+      "epiglottis",
+      "epiglottic cartilage"
+     ],
+     "opts": [
+      "Epiglottis",
+      "Hyoid bone",
+      "Thyroid cartilage",
+      "Epiglotis",
+      "Epiglottus",
+      "Hyiod bone"
+     ],
+     "marks": 1,
+     "explain": "",
+     "pins": [
+      {
+       "x": 0.577,
+       "y": 0.688,
+       "c": "green"
       }
      ]
     }
    ],
-   "order": 51
+   "pins": [
+    {
+     "x": 0.5,
+     "y": 0.227,
+     "c": "red"
+    },
+    {
+     "x": 0.61,
+     "y": 0.415,
+     "c": "blue"
+    },
+    {
+     "x": 0.577,
+     "y": 0.688,
+     "c": "green"
+    }
+   ],
+   "order": 51,
+   "title": "Mock station 51"
   },
   {
    "id": "MC-09~1",
@@ -4758,69 +4970,54 @@
    "order": 56
   },
   {
-   "id": "MM-20~1",
+   "id": "LAB-HN05",
+   "from": "LAB-HN05",
+   "src": "lab",
+   "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
-   "title": "Mock station 57",
-   "view": "Seen from the front. The body's right is on your left.",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "name": "Head and neck: sagittal section (lab model)",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
-   "name": "Lungs, heart and larynx from the front (model) (part 1 of 2)",
    "image": {
-    "src": "img/sc/mast-ob-lungs2-900.webp",
-    "w": 500,
-    "h": 775,
-    "src2x": "img/sc/mast-ob-lungs2-1400.webp",
-    "w2x": 500,
-    "alt": "Model of both lungs from the front with the heart between them, the trachea and larynx above and the diaphragm below",
+    "src": "img/sc/lab-headneck-sag-900.webp",
+    "w": 350,
+    "h": 550,
+    "alt": "Head and neck: sagittal section (lab model)",
     "credit": {
-     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
      "url": "",
-     "note": "labels removed, pins added in the app"
+     "note": "cropped"
     }
    },
    "pointers": [],
-   "from": "MM-20",
-   "src": "mastery",
-   "tag": "DOMiNANCE Original",
-   "set": "mock-orig",
-   "prac": "mock-all",
-   "pins": [
-    {
-     "x": 0.26,
-     "y": 0.733,
-     "c": "red"
-    },
-    {
-     "x": 0.28,
-     "y": 0.79,
-     "c": "blue"
-    },
-    {
-     "x": 0.654,
-     "y": 0.723,
-     "c": "green"
-    }
-   ],
    "questions": [
     {
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Horizontal fissure",
-     "opts": [
-      "Horizontal fissure",
-      "Middle lobe of the right lung",
-      "Upper lobe of the right lung",
-      "Diaphragm",
-      "Horizantal fissure",
-      "Horizontal fisure"
+     "answer": "Superior meatus",
+     "accept": [
+      "superior meatus",
+      "superior nasal meatus"
      ],
-     "explain": "The horizontal fissure is found only in the right lung. It separates the upper lobe from the middle lobe.",
+     "opts": [
+      "Superior meatus",
+      "Superior nasal concha",
+      "Middle nasal concha",
+      "Atrium of the nasal cavity",
+      "Superior meattus",
+      "Superior nasal choncha"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.26,
-       "y": 0.733,
+       "x": 0.6,
+       "y": 0.255,
        "c": "red"
       }
      ]
@@ -4829,20 +5026,25 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Middle lobe of the right lung",
-     "opts": [
-      "Middle lobe of the right lung",
-      "Horizontal fissure",
-      "Diaphragm",
-      "Upper lobe of the right lung",
-      "Lower lobe of the right lung",
-      "Horizantal fissure"
+     "answer": "Hard palate",
+     "accept": [
+      "hard palate",
+      "bony palate"
      ],
-     "explain": "The middle lobe lies between the horizontal and oblique fissures. Only the right lung has one; the lingula of the left lung is its partner.",
+     "opts": [
+      "Hard palate",
+      "Maxilla",
+      "Soft palate",
+      "Hard pallate",
+      "Hard palet",
+      "Maxila"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.28,
-       "y": 0.79,
+       "x": 0.384,
+       "y": 0.39,
        "c": "blue"
       }
      ]
@@ -4851,26 +5053,51 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Cardiac notch",
-     "opts": [
-      "Cardiac notch",
-      "Upper lobe of the left lung",
-      "Middle lobe of the right lung",
-      "Horizontal fissure",
-      "Cardic notch",
-      "Cadriac notch"
+     "answer": "Hyoid bone",
+     "accept": [
+      "hyoid bone",
+      "hyoid",
+      "body of the hyoid bone",
+      "body of hyoid"
      ],
-     "explain": "The cardiac notch is the deep dent in the front border of the left lung, where the heart pushes out to the left.",
+     "opts": [
+      "Hyoid bone",
+      "Vallecula",
+      "Epiglottis",
+      "Hyiod bone",
+      "Hioid bone",
+      "Valecula"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.654,
-       "y": 0.723,
+       "x": 0.43,
+       "y": 0.665,
        "c": "green"
       }
      ]
     }
    ],
-   "order": 57
+   "pins": [
+    {
+     "x": 0.6,
+     "y": 0.255,
+     "c": "red"
+    },
+    {
+     "x": 0.384,
+     "y": 0.39,
+     "c": "blue"
+    },
+    {
+     "x": 0.43,
+     "y": 0.665,
+     "c": "green"
+    }
+   ],
+   "order": 57,
+   "title": "Mock station 57"
   },
   {
    "id": "GO-M07~2",
@@ -5345,64 +5572,55 @@
    "order": 62
   },
   {
-   "id": "MM-15~2",
+   "id": "LAB-HN04",
+   "from": "LAB-HN04",
+   "src": "lab",
+   "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
-   "title": "Mock station 63",
-   "view": "Seen from the front. The hyoid bone is at the top.",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "name": "Head and neck: sagittal section (lab model)",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
-   "name": "Larynx and hyoid from the front (model) (part 2 of 2)",
    "image": {
-    "src": "img/sc/mast-ob-larynx-900.webp",
-    "w": 560,
-    "h": 720,
-    "src2x": "img/sc/mast-ob-larynx-1400.webp",
-    "w2x": 560,
-    "alt": "Model of the larynx seen from the front, with the hyoid bone at the top, the thyroid and cricoid cartilages, their muscles and the top of the trachea",
+    "src": "img/sc/lab-headneck-sag-900.webp",
+    "w": 350,
+    "h": 550,
+    "alt": "Head and neck: sagittal section (lab model)",
     "credit": {
-     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
      "url": "",
-     "note": "labels removed, pins added in the app"
+     "note": "cropped"
     }
    },
    "pointers": [],
-   "from": "MM-15",
-   "src": "mastery",
-   "tag": "DOMiNANCE Original",
-   "set": "mock-orig",
-   "prac": "mock-all",
-   "pins": [
-    {
-     "x": 0.5,
-     "y": 0.678,
-     "c": "red"
-    },
-    {
-     "x": 0.661,
-     "y": 0.653,
-     "c": "blue"
-    }
-   ],
    "questions": [
     {
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Median cricothyroid ligament",
-     "opts": [
-      "Median cricothyroid ligament",
-      "Cricotracheal ligament",
-      "Laryngeal prominence",
-      "Median criccothyroid ligament",
-      "Median cricothyroid liggament",
-      "Criccotracheal ligament"
+     "answer": "Superior nasal concha",
+     "accept": [
+      "superior nasal concha",
+      "superior concha",
+      "superior turbinate"
      ],
-     "explain": "The median cricothyroid ligament joins the thyroid cartilage above to the cricoid cartilage below, in the midline.",
+     "opts": [
+      "Superior nasal concha",
+      "Atrium of the nasal cavity",
+      "Superior meatus",
+      "Superior nasal choncha",
+      "Superior nasal conchea",
+      "Artium of the nasal cavity"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.5,
-       "y": 0.678,
+       "x": 0.533,
+       "y": 0.18,
        "c": "red"
       }
      ]
@@ -5411,26 +5629,77 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Cricothyroid muscle",
-     "opts": [
-      "Cricothyroid muscle",
-      "Cricotracheal ligament",
-      "Median cricothyroid ligament",
-      "Criccothyroid muscle",
-      "Cricothiroid muscle",
-      "Criccotracheal ligament"
+     "answer": "Maxilla",
+     "accept": [
+      "maxilla",
+      "maxillary bone"
      ],
-     "explain": "Cricothyroid is the only intrinsic muscle of the larynx on the outside. It tilts the thyroid forward and tenses the vocal folds.",
+     "opts": [
+      "Maxilla",
+      "Orbicularis oris",
+      "Hard palate",
+      "Maxila",
+      "Maxillia",
+      "Orbiccularis oris"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.661,
-       "y": 0.653,
+       "x": 0.24,
+       "y": 0.385,
        "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the green pin",
+     "answer": "Vallecula",
+     "accept": [
+      "vallecula",
+      "epiglottic vallecula",
+      "valleculae"
+     ],
+     "opts": [
+      "Vallecula",
+      "Lingual tonsil",
+      "Hyoid bone",
+      "Valecula",
+      "Valleccula",
+      "Lignual tonsil"
+     ],
+     "marks": 1,
+     "explain": "",
+     "pins": [
+      {
+       "x": 0.555,
+       "y": 0.65,
+       "c": "green"
       }
      ]
     }
    ],
-   "order": 63
+   "pins": [
+    {
+     "x": 0.533,
+     "y": 0.18,
+     "c": "red"
+    },
+    {
+     "x": 0.24,
+     "y": 0.385,
+     "c": "blue"
+    },
+    {
+     "x": 0.555,
+     "y": 0.65,
+     "c": "green"
+    }
+   ],
+   "order": 63,
+   "title": "Mock station 63"
   },
   {
    "id": "GO-M07~1",
@@ -5898,69 +6167,56 @@
    "order": 68
   },
   {
-   "id": "MM-15~1",
+   "id": "LAB-HN03",
+   "from": "LAB-HN03",
+   "src": "lab",
+   "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
-   "title": "Mock station 69",
-   "view": "Seen from the front. The hyoid bone is at the top.",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "name": "Head and neck: sagittal section (lab model)",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
-   "name": "Larynx and hyoid from the front (model) (part 1 of 2)",
    "image": {
-    "src": "img/sc/mast-ob-larynx-900.webp",
-    "w": 560,
-    "h": 720,
-    "src2x": "img/sc/mast-ob-larynx-1400.webp",
-    "w2x": 560,
-    "alt": "Model of the larynx seen from the front, with the hyoid bone at the top, the thyroid and cricoid cartilages, their muscles and the top of the trachea",
+    "src": "img/sc/lab-headneck-sag-900.webp",
+    "w": 350,
+    "h": 550,
+    "alt": "Head and neck: sagittal section (lab model)",
     "credit": {
-     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
      "url": "",
-     "note": "labels removed, pins added in the app"
+     "note": "cropped"
     }
    },
    "pointers": [],
-   "from": "MM-15",
-   "src": "mastery",
-   "tag": "DOMiNANCE Original",
-   "set": "mock-orig",
-   "prac": "mock-all",
-   "pins": [
-    {
-     "x": 0.4,
-     "y": 0.25,
-     "c": "red"
-    },
-    {
-     "x": 0.259,
-     "y": 0.378,
-     "c": "blue"
-    },
-    {
-     "x": 0.491,
-     "y": 0.59,
-     "c": "green"
-    }
-   ],
    "questions": [
     {
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Body of the hyoid",
-     "opts": [
-      "Body of the hyoid",
-      "Lesser horn of the hyoid",
-      "Epiglottis",
-      "Body of the hyiod",
-      "Body of the hioid",
-      "Lesser horn of the hyiod"
+     "answer": "Atrium of the nasal cavity",
+     "accept": [
+      "atrium of the nasal cavity",
+      "atrium",
+      "atrium of the middle meatus",
+      "nasal atrium"
      ],
-     "explain": "The body of the hyoid is the curved front bar of the bone. It sits at about C3 and is not joined to any other bone.",
+     "opts": [
+      "Atrium of the nasal cavity",
+      "Sphenoidal sinus",
+      "Superior nasal concha",
+      "Artium of the nasal cavity",
+      "Atruim of the nasal cavity",
+      "Sphenoidal sinous"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.4,
-       "y": 0.25,
+       "x": 0.3,
+       "y": 0.255,
        "c": "red"
       }
      ]
@@ -5969,20 +6225,25 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Thyrohyoid muscle",
-     "opts": [
-      "Thyrohyoid muscle",
-      "Lesser horn of the hyoid",
-      "Body of the hyoid",
-      "Thyrohyiod muscle",
-      "Thyrohioid muscle",
-      "Lesser horn of the hyiod"
+     "answer": "Orbicularis oris",
+     "accept": [
+      "orbicularis oris",
+      "orbicularis oris muscle"
      ],
-     "explain": "Thyrohyoid runs from the thyroid cartilage up to the hyoid.",
+     "opts": [
+      "Orbicularis oris",
+      "Salpingopharyngeal fold",
+      "Maxilla",
+      "Orbiccularis oris",
+      "Orbicullaris oris",
+      "Salpingopharingeal fold"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.259,
-       "y": 0.378,
+       "x": 0.155,
+       "y": 0.511,
        "c": "blue"
       }
      ]
@@ -5991,26 +6252,49 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Laryngeal prominence",
-     "opts": [
-      "Laryngeal prominence",
-      "Median cricothyroid ligament",
-      "Cricotracheal ligament",
-      "Laryngial prominence",
-      "Larygeal prominence",
-      "Median criccothyroid ligament"
+     "answer": "Lingual tonsil",
+     "accept": [
+      "lingual tonsil",
+      "lingual tonsils"
      ],
-     "explain": "The laryngeal prominence (Adam's apple) is where the two plates of the thyroid cartilage meet in front.",
+     "opts": [
+      "Lingual tonsil",
+      "Palatopharyngeal fold",
+      "Vallecula",
+      "Palatine tonsil",
+      "Lignual tonsil",
+      "Pallatopharyngeal fold"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.491,
-       "y": 0.59,
+       "x": 0.57,
+       "y": 0.6,
        "c": "green"
       }
      ]
     }
    ],
-   "order": 69
+   "pins": [
+    {
+     "x": 0.3,
+     "y": 0.255,
+     "c": "red"
+    },
+    {
+     "x": 0.155,
+     "y": 0.511,
+     "c": "blue"
+    },
+    {
+     "x": 0.57,
+     "y": 0.6,
+     "c": "green"
+    }
+   ],
+   "order": 69,
+   "title": "Mock station 69"
   },
   {
    "id": "GO-M06~2",
@@ -6492,64 +6776,55 @@
    "order": 74
   },
   {
-   "id": "MM-06~2",
+   "id": "LAB-HN02",
+   "from": "LAB-HN02",
+   "src": "lab",
+   "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
-   "title": "Mock station 75",
-   "view": "Seen from the front. The body's right is on your left.",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "name": "Head and neck: sagittal section (lab model)",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
-   "name": "Larynx, trachea and bronchial tree (model) (part 2 of 2)",
    "image": {
-    "src": "img/sc/mast-m06-900.webp",
-    "w": 502,
-    "h": 900,
-    "src2x": "img/sc/mast-m06-1400.webp",
-    "w2x": 670,
-    "alt": "Model of the larynx, trachea and bronchial tree, with coloured bronchi for the lobes and segments",
+    "src": "img/sc/lab-headneck-sag-900.webp",
+    "w": 350,
+    "h": 550,
+    "alt": "Head and neck: sagittal section (lab model)",
     "credit": {
-     "by": "photo supplied to DOMiNANCE",
+     "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
      "url": "",
-     "note": "bronchial tree 2.jpg; labels removed, pins added in the app"
+     "note": "cropped"
     }
    },
    "pointers": [],
-   "from": "MM-06",
-   "src": "mastery",
-   "tag": "DOMiNANCE Original",
-   "set": "mock-orig",
-   "prac": "mock-all",
-   "pins": [
-    {
-     "x": 0.8507,
-     "y": 0.795,
-     "c": "red"
-    },
-    {
-     "x": 0.4299,
-     "y": 0.47,
-     "c": "blue"
-    }
-   ],
    "questions": [
     {
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Lingular bronchus",
-     "opts": [
-      "Lingular bronchus",
-      "Left upper lobe bronchus",
-      "Left lower lobe bronchus",
-      "Lingullar bronchus",
-      "Lingular bronchous",
-      "Left upper lobe bronchous"
+     "answer": "Sphenoidal sinus",
+     "accept": [
+      "sphenoidal sinus",
+      "sphenoid sinus",
+      "sphenoidal air sinus"
      ],
-     "explain": "The lingular bronchi (yellow on the left) match the right middle lobe.",
+     "opts": [
+      "Sphenoidal sinus",
+      "Frontal sinus",
+      "Atrium of the nasal cavity",
+      "Sphenoidal sinous",
+      "Sphennoidal sinus",
+      "Frontal sinous"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.8507,
-       "y": 0.795,
+       "x": 0.69,
+       "y": 0.235,
        "c": "red"
       }
      ]
@@ -6558,26 +6833,78 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Trachea",
-     "opts": [
-      "Trachea",
-      "Cricoid cartilage",
-      "Right main bronchus",
-      "Trachae",
-      "Tracheae",
-      "Cricold cartilage"
+     "answer": "Salpingopharyngeal fold",
+     "accept": [
+      "salpingopharyngeal fold",
+      "salpingopharyngeal fold"
      ],
-     "explain": "The trachea runs from the cricoid cartilage to its division into the main bronchi.",
+     "opts": [
+      "Salpingopharyngeal fold",
+      "Salpingopalatine fold",
+      "Orbicularis oris",
+      "Salpingopharingeal fold",
+      "Salpingofaryngeal fold",
+      "Salpingoppalatine fold"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.4299,
-       "y": 0.47,
+       "x": 0.714,
+       "y": 0.388,
        "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the green pin",
+     "answer": "Palatopharyngeal fold",
+     "accept": [
+      "palatopharyngeal fold",
+      "palatopharyngeal arch",
+      "posterior pillar of the fauces",
+      "posterior faucial pillar"
+     ],
+     "opts": [
+      "Palatopharyngeal fold",
+      "Palatine tonsil",
+      "Lingual tonsil",
+      "Pallatopharyngeal fold",
+      "Palattopharyngeal fold",
+      "Pallatine tonsil"
+     ],
+     "marks": 1,
+     "explain": "",
+     "pins": [
+      {
+       "x": 0.688,
+       "y": 0.563,
+       "c": "green"
       }
      ]
     }
    ],
-   "order": 75
+   "pins": [
+    {
+     "x": 0.69,
+     "y": 0.235,
+     "c": "red"
+    },
+    {
+     "x": 0.714,
+     "y": 0.388,
+     "c": "blue"
+    },
+    {
+     "x": 0.688,
+     "y": 0.563,
+     "c": "green"
+    }
+   ],
+   "order": 75,
+   "title": "Mock station 75"
   },
   {
    "id": "GO-M06~1",
@@ -7021,129 +7348,133 @@
    "order": 80
   },
   {
-   "id": "MM-06~1",
+   "id": "LAB-HN01",
+   "from": "LAB-HN01",
+   "src": "lab",
+   "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
-   "title": "Mock station 81",
-   "view": "Seen from the front. The body's right is on your left.",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "name": "Head and neck: sagittal section (lab model)",
+   "view": "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.",
    "lead": "",
-   "name": "Larynx, trachea and bronchial tree (model) (part 1 of 2)",
    "image": {
-    "src": "img/sc/mast-m06-900.webp",
-    "w": 502,
-    "h": 900,
-    "src2x": "img/sc/mast-m06-1400.webp",
-    "w2x": 670,
-    "alt": "Model of the larynx, trachea and bronchial tree, with coloured bronchi for the lobes and segments",
+    "src": "img/sc/lab-headneck-sag-900.webp",
+    "w": 350,
+    "h": 550,
+    "alt": "Head and neck: sagittal section (lab model)",
     "credit": {
-     "by": "photo supplied to DOMiNANCE",
+     "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
      "url": "",
-     "note": "bronchial tree 2.jpg; labels removed, pins added in the app"
+     "note": "cropped"
     }
    },
    "pointers": [],
-   "from": "MM-06",
-   "src": "mastery",
-   "tag": "DOMiNANCE Original",
-   "set": "mock-orig",
-   "prac": "mock-all",
-   "pins": [
-    {
-     "x": 0.3313,
-     "y": 0.675,
-     "c": "red"
-    },
-    {
-     "x": 0.5463,
-     "y": 0.695,
-     "c": "blue"
-    },
-    {
-     "x": 0.2597,
-     "y": 0.77,
-     "c": "green"
-    }
-   ],
    "questions": [
     {
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Right main bronchus",
-     "opts": [
-      "Right main bronchus",
-      "Left main bronchus",
-      "Right middle lobe bronchus",
-      "Right main bronchous",
-      "Right main bronchius",
-      "Left main bronchous"
+     "answer": "Frontal sinus",
+     "accept": [
+      "frontal sinus",
+      "frontal air sinus"
      ],
-     "explain": "The right main bronchus runs down from the carina to the right lung.",
+     "opts": [
+      "Frontal sinus",
+      "Sphenoidal sinus",
+      "Atrium of the nasal cavity",
+      "Frontal sinous",
+      "Frontal sinnus",
+      "Sphenoidal sinous"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.3313,
-       "y": 0.675,
+       "x": 0.343,
+       "y": 0.095,
        "c": "red"
       }
-     ],
-     "accept": [],
-     "half": [
-      "main bronchus"
-     ],
-     "side": "right"
+     ]
     },
     {
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Left main bronchus",
-     "opts": [
-      "Left main bronchus",
-      "Right main bronchus",
-      "Trachea",
-      "Left main bronchous",
-      "Left main bronchius",
-      "Right main bronchous"
+     "answer": "Salpingopalatine fold",
+     "accept": [
+      "salpingopalatine fold",
+      "salpingopalatine fold"
      ],
-     "explain": "The left main bronchus is longer and runs more sideways to the left lung.",
+     "opts": [
+      "Salpingopalatine fold",
+      "Pharyngeal recess",
+      "Salpingopharyngeal fold",
+      "Salpingoppalatine fold",
+      "Salpingopallatine fold",
+      "Pharingeal recess"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.5463,
-       "y": 0.695,
+       "x": 0.637,
+       "y": 0.364,
        "c": "blue"
       }
-     ],
-     "accept": [],
-     "half": [
-      "main bronchus"
-     ],
-     "side": "left"
+     ]
     },
     {
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Right middle lobe bronchus",
-     "opts": [
-      "Right middle lobe bronchus",
-      "Right lower lobe bronchus",
-      "Right main bronchus",
-      "Right middle lobe bronchous",
-      "Right middle lobe bronchius",
-      "Right lower lobe bronchous"
+     "answer": "Palatine tonsil",
+     "accept": [
+      "palatine tonsil",
+      "faucial tonsil",
+      "tonsil"
      ],
-     "explain": "The middle lobe bronchus (yellow) leaves the front of the right bronchus below the upper lobe bronchus.",
+     "opts": [
+      "Palatine tonsil",
+      "Palatoglossal fold",
+      "Palatopharyngeal fold",
+      "Pallatine tonsil",
+      "Palattine tonsil",
+      "Palatoglosal fold"
+     ],
+     "marks": 1,
+     "explain": "",
      "pins": [
       {
-       "x": 0.2597,
-       "y": 0.77,
+       "x": 0.658,
+       "y": 0.576,
        "c": "green"
       }
      ]
     }
    ],
-   "order": 81
+   "pins": [
+    {
+     "x": 0.343,
+     "y": 0.095,
+     "c": "red"
+    },
+    {
+     "x": 0.637,
+     "y": 0.364,
+     "c": "blue"
+    },
+    {
+     "x": 0.658,
+     "y": 0.576,
+     "c": "green"
+    }
+   ],
+   "order": 81,
+   "title": "Mock station 81"
   },
   {
    "id": "GO-M05~2",
@@ -7588,119 +7919,106 @@
    "order": 86
   },
   {
-   "id": "MC-10",
-   "spec": "cadaver",
+   "id": "LAB-15",
+   "from": "LAB-15",
+   "src": "lab",
+   "tag": "DOMiNANCE Original",
+   "spec": "model",
    "system": "resp",
-   "title": "Mock station 87",
-   "view": "Seen from the front. The body's right is on your left.",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "name": "Torso: right lung and neck veins (lab model)",
+   "view": "Seen from the front. The body's right is on your left. Lab push pins.",
    "lead": "",
-   "name": "Larynx and upper trachea: dissection",
    "image": {
-    "src": "img/sc/mast-d10-900.webp",
-    "w": 630,
-    "h": 720,
-    "src2x": "img/sc/mast-d10-1400.webp",
-    "w2x": 630,
-    "alt": "Dissection of the front of the larynx and upper trachea between the strap muscles, with the thyroid lobes",
+    "src": "img/sc/lab-torso-hilum-900.webp",
+    "w": 380,
+    "h": 900,
+    "alt": "Torso: right lung and neck veins (lab model)",
     "credit": {
-     "by": "Anatomist90",
-     "lic": "CC BY-SA 3.0",
-     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
-     "note": "Larynx_detailed.jpg; labels removed, pins added in the app"
+     "by": "DOMiNANCE lab photo set",
+     "lic": "used with permission",
+     "url": "",
+     "note": "cropped"
     }
    },
    "pointers": [],
-   "from": "MC-10",
-   "src": "mastery",
-   "tag": "DOMiNANCE Original",
-   "set": "mock-orig",
-   "prac": "mock-all",
-   "pins": [
-    {
-     "x": 0.3571,
-     "y": 0.1458,
-     "c": "red"
-    },
-    {
-     "x": 0.3968,
-     "y": 0.5347,
-     "c": "blue"
-    },
-    {
-     "x": 0.6667,
-     "y": 0.7333,
-     "c": "green"
-    }
-   ],
    "questions": [
     {
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Thyroid cartilage",
-     "opts": [
-      "Thyroid cartilage",
-      "Cricothyroid ligament",
-      "Cricoid cartilage",
-      "Thyriod cartilage",
-      "Thryoid cartilage",
-      "Criccothyroid ligament"
+     "answer": "Right internal jugular vein",
+     "accept": [
+      "right internal jugular vein",
+      "right internal jugular",
+      "right ijv"
      ],
-     "explain": "The thyroid cartilage is the largest laryngeal cartilage. Its two plates meet in front at the laryngeal prominence.",
-     "pins": [
-      {
-       "x": 0.3571,
-       "y": 0.1458,
-       "c": "red"
-      }
-     ]
+     "opts": [
+      "Right internal jugular vein",
+      "Left internal jugular vein",
+      "Right external jugular vein",
+      "Right internal juglar vein",
+      "Right internal jugulor vein",
+      "Left internal juglar vein"
+     ],
+     "marks": 1,
+     "explain": "",
+     "half": [
+      "internal jugular vein"
+     ],
+     "side": "right"
     },
     {
      "k": "2",
      "type": "short",
-     "text": "Identify the structure at the blue pin",
-     "answer": "Cricoid cartilage",
-     "opts": [
-      "Cricoid cartilage",
-      "Cricotracheal ligament",
-      "Cricothyroid ligament",
-      "Cricold cartilage",
-      "Crycoid cartilage",
-      "Criccotracheal ligament"
+     "text": "Identify the structure at the green pin",
+     "answer": "Right pulmonary ligament",
+     "accept": [
+      "right pulmonary ligament",
+      "right pulmonary ligaments"
      ],
-     "explain": "The arch of the cricoid cartilage is the firm ring you feel just below the thyroid cartilage.",
-     "pins": [
-      {
-       "x": 0.3968,
-       "y": 0.5347,
-       "c": "blue"
-      }
-     ]
+     "opts": [
+      "Right pulmonary ligament",
+      "Left pulmonary ligament",
+      "Right phrenic nerve",
+      "Right pulmunary ligament",
+      "Right pulmonory ligament",
+      "Left pulmunary ligament"
+     ],
+     "marks": 1,
+     "explain": "",
+     "half": [
+      "pulmonary ligament"
+     ],
+     "side": "right"
     },
     {
      "k": "3",
      "type": "short",
-     "text": "Identify the structure at the green pin",
-     "answer": "Thyroid gland",
-     "opts": [
-      "Thyroid gland",
-      "Cricotracheal ligament",
-      "Trachea",
-      "Thyriod gland",
-      "Thryoid gland",
-      "Criccotracheal ligament"
+     "text": "Identify the structure at the yellow pin",
+     "answer": "Azygos vein",
+     "accept": [
+      "azygos vein",
+      "arch of the azygos vein",
+      "arch of azygos vein",
+      "azygos arch",
+      "vena azygos"
      ],
-     "explain": "The lobes of the thyroid gland lie on the sides of the larynx and trachea.",
-     "pins": [
-      {
-       "x": 0.6667,
-       "y": 0.7333,
-       "c": "green"
-      }
-     ]
+     "opts": [
+      "Azygos vein",
+      "Hemiazygos vein",
+      "Right pulmonary artery",
+      "Azygous vein",
+      "Azygus vein",
+      "Hemiazygous vein"
+     ],
+     "marks": 1,
+     "explain": ""
     }
    ],
-   "order": 87
+   "order": 87,
+   "title": "Mock station 87"
   },
   {
    "id": "GO-M05~1",
@@ -8153,92 +8471,112 @@
    "order": 92
   },
   {
-   "id": "MM-02~3",
+   "id": "LAB-13",
+   "from": "LAB-13",
+   "src": "lab",
+   "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
-   "title": "Mock station 93",
-   "view": "Cut surface of one half. The front of the larynx is on the right.",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "name": "Bronchial tree (lab model)",
+   "view": "Trachea and bronchi seen from behind. Only the push pins count: the model's own coloured branches are not pins.",
    "lead": "",
-   "name": "Larynx: cut in half (model) (part 3 of 3)",
    "image": {
-    "src": "img/sc/mast-m02-900.webp",
-    "w": 409,
+    "src": "img/sc/lab-bronchial-tree-900.webp",
+    "w": 506,
     "h": 900,
-    "src2x": "img/sc/mast-m02-1400.webp",
-    "w2x": 620,
-    "alt": "One half of a larynx model cut in the midline, seen from the cut surface, with the front on the right",
+    "alt": "Bronchial tree (lab model)",
     "credit": {
-     "by": "photo supplied to DOMiNANCE",
+     "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
      "url": "",
-     "note": "larynx sagittal.jpg; labels removed, pins added in the app"
+     "note": "cropped"
     }
    },
    "pointers": [],
-   "from": "MM-02",
-   "src": "mastery",
-   "tag": "DOMiNANCE Original",
-   "set": "mock-orig",
-   "prac": "mock-all",
-   "pins": [
-    {
-     "x": 0.2887,
-     "y": 0.3089,
-     "c": "red"
-    },
-    {
-     "x": 0.6113,
-     "y": 0.7337,
-     "c": "blue"
-    }
-   ],
    "questions": [
     {
      "k": "1",
      "type": "short",
-     "text": "Identify the structure at the red pin",
-     "answer": "Arytenoid muscle",
-     "opts": [
-      "Arytenoid muscle",
-      "Lamina of the cricoid cartilage",
-      "Vestibular fold",
-      "Arythenoid muscle",
-      "Aretynoid muscle",
-      "Lamina of the cricold cartilage"
+     "text": "Identify the structure at the green pin",
+     "answer": "Annular ligament of the trachea",
+     "accept": [
+      "annular ligament of the trachea",
+      "annular ligament",
+      "annular ligaments",
+      "anular ligament",
+      "anular ligament of the trachea"
      ],
-     "explain": "The arytenoid (interarytenoid) muscle joins the two arytenoid cartilages at the back and closes the back of the glottis.",
-     "pins": [
-      {
-       "x": 0.2887,
-       "y": 0.3089,
-       "c": "red"
-      }
-     ]
+     "opts": [
+      "Annular ligament of the trachea",
+      "Tracheal cartilage",
+      "Cricotracheal ligament",
+      "Annular ligament of the trachae",
+      "Annular ligament of the tracheae",
+      "Tracheal cartillage"
+     ],
+     "marks": 1,
+     "explain": ""
     },
     {
      "k": "2",
      "type": "short",
-     "text": "Identify the structure at the blue pin",
-     "answer": "Trachea",
-     "opts": [
-      "Trachea",
-      "Infraglottic cavity",
-      "Vocal fold",
-      "Trachae",
-      "Tracheae",
-      "Infraglotic cavity"
+     "text": "Identify the structure at the yellow pin",
+     "answer": "Posterior membranous wall of the trachea",
+     "accept": [
+      "posterior membranous wall of the trachea",
+      "membranous wall of the trachea",
+      "membranous part of the trachea",
+      "posterior membranous part of the trachea",
+      "membranous wall"
      ],
-     "explain": "Below the cricoid the airway continues as the trachea, with its rings of cartilage.",
-     "pins": [
-      {
-       "x": 0.6113,
-       "y": 0.7337,
-       "c": "blue"
-      }
+     "opts": [
+      "Posterior membranous wall of the trachea",
+      "Trachealis",
+      "Annular ligament of the trachea",
+      "Posterior membranous wall of the trachae",
+      "Posterior membranous wall of the tracheae",
+      "Tracheallis"
+     ],
+     "marks": 1,
+     "explain": "",
+     "half": [
+      "trachealis",
+      "trachealis muscle"
      ]
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Left segmental (tertiary) bronchus",
+     "accept": [
+      "left segmental bronchus",
+      "left tertiary bronchus",
+      "left segmental bronchi",
+      "left tertiary bronchi",
+      "left superior segmental bronchus",
+      "left segmental (tertiary) bronchus"
+     ],
+     "opts": [
+      "Left segmental (tertiary) bronchus",
+      "Right segmental (tertiary) bronchus",
+      "Left lobar (secondary) bronchus",
+      "Left segmental (tertiary) bronchous",
+      "Left segmental (tertiary) bronchius",
+      "Right segmental (tertiary) bronchous"
+     ],
+     "marks": 1,
+     "explain": "",
+     "half": [
+      "segmental bronchus"
+     ],
+     "side": "left"
     }
    ],
-   "order": 93
+   "order": 93,
+   "title": "Mock station 93"
   },
   {
    "id": "GP-OL53",
@@ -8650,92 +8988,109 @@
    "order": 98
   },
   {
-   "id": "MM-02~2",
+   "id": "LAB-12",
+   "from": "LAB-12",
+   "src": "lab",
+   "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
-   "title": "Mock station 99",
-   "view": "Cut surface of one half. The front of the larynx is on the right.",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "name": "Chest wall cut away (lab model)",
+   "view": "Left chest wall, muscles shown layer by layer. Lab push pins.",
    "lead": "",
-   "name": "Larynx: cut in half (model) (part 2 of 3)",
    "image": {
-    "src": "img/sc/mast-m02-900.webp",
-    "w": 409,
+    "src": "img/sc/lab-chestwall-sec-900.webp",
+    "w": 672,
     "h": 900,
-    "src2x": "img/sc/mast-m02-1400.webp",
-    "w2x": 620,
-    "alt": "One half of a larynx model cut in the midline, seen from the cut surface, with the front on the right",
+    "alt": "Chest wall cut away (lab model)",
     "credit": {
-     "by": "photo supplied to DOMiNANCE",
+     "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
      "url": "",
-     "note": "larynx sagittal.jpg; labels removed, pins added in the app"
+     "note": "cropped"
     }
    },
    "pointers": [],
-   "from": "MM-02",
-   "src": "mastery",
-   "tag": "DOMiNANCE Original",
-   "set": "mock-orig",
-   "prac": "mock-all",
-   "pins": [
-    {
-     "x": 0.5597,
-     "y": 0.4842,
-     "c": "red"
-    },
-    {
-     "x": 0.271,
-     "y": 0.4828,
-     "c": "blue"
-    }
-   ],
    "questions": [
     {
      "k": "1",
      "type": "short",
-     "text": "Identify the structure at the red pin",
-     "answer": "Infraglottic cavity",
-     "opts": [
-      "Infraglottic cavity",
-      "Vocal fold",
-      "Vestibular fold",
-      "Infraglotic cavity",
-      "Infraglottic caviti",
-      "Voccal fold"
+     "text": "Identify the structure at the yellow pin",
+     "answer": "Left pectoralis minor",
+     "accept": [
+      "left pectoralis minor",
+      "left pectoralis minor muscle"
      ],
-     "explain": "The infraglottic cavity is the part of the larynx below the vocal folds, down to the cricoid.",
-     "pins": [
-      {
-       "x": 0.5597,
-       "y": 0.4842,
-       "c": "red"
-      }
-     ]
+     "opts": [
+      "Left pectoralis minor",
+      "Right pectoralis minor",
+      "Left pectoralis major",
+      "Left pectorralis minor",
+      "Left pectorallis minor",
+      "Right pectorralis minor"
+     ],
+     "marks": 1,
+     "explain": "",
+     "half": [
+      "pectoralis minor"
+     ],
+     "side": "left"
     },
     {
      "k": "2",
      "type": "short",
-     "text": "Identify the structure at the blue pin",
-     "answer": "Lamina of the cricoid cartilage",
-     "opts": [
-      "Lamina of the cricoid cartilage",
-      "Arytenoid muscle",
-      "Arch of the cricoid cartilage",
-      "Lamina of the cricold cartilage",
-      "Lamina of the crycoid cartilage",
-      "Arythenoid muscle"
+     "text": "Identify the structure at the red pin",
+     "answer": "Left innermost intercostal",
+     "accept": [
+      "left innermost intercostal",
+      "left innermost intercostal muscle",
+      "left innermost intercostals",
+      "left intercostalis intimus"
      ],
-     "explain": "The tall back part of the cricoid ring.",
-     "pins": [
-      {
-       "x": 0.271,
-       "y": 0.4828,
-       "c": "blue"
-      }
-     ]
+     "opts": [
+      "Left innermost intercostal",
+      "Right innermost intercostal",
+      "Left internal intercostal",
+      "Left innermost intercoastal",
+      "Left innermost intercostel",
+      "Right innermost intercoastal"
+     ],
+     "marks": 1,
+     "explain": "",
+     "half": [
+      "innermost intercostal"
+     ],
+     "side": "left"
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the green pin",
+     "answer": "Left transversus thoracis",
+     "accept": [
+      "left transversus thoracis",
+      "left transversus thoracis muscle",
+      "left sternocostalis"
+     ],
+     "opts": [
+      "Left transversus thoracis",
+      "Right transversus thoracis",
+      "Left innermost intercostal",
+      "Left transversus thorracis",
+      "Left transversus thoraccis",
+      "Right transversus thorracis"
+     ],
+     "marks": 1,
+     "explain": "",
+     "half": [
+      "transversus thoracis"
+     ],
+     "side": "left"
     }
    ],
-   "order": 99
+   "order": 99,
+   "title": "Mock station 99"
   },
   {
    "id": "GP-OL25",
@@ -8836,7 +9191,7 @@
       "Foramen ovale",
       "Formen magnum",
       "Foramin magnum",
-      "Juglar foramen"
+      "Jugular formen"
      ]
     }
    ],
@@ -9065,119 +9420,103 @@
    "order": 104
   },
   {
-   "id": "MM-02~1",
+   "id": "LAB-11",
+   "from": "LAB-11",
+   "src": "lab",
+   "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
-   "title": "Mock station 105",
-   "view": "Cut surface of one half. The front of the larynx is on the right.",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "name": "Torso: chest and abdomen opened (lab model)",
+   "view": "Seen from the front. The body's right is on your left. Lab push pins.",
    "lead": "",
-   "name": "Larynx: cut in half (model) (part 1 of 3)",
    "image": {
-    "src": "img/sc/mast-m02-900.webp",
-    "w": 409,
+    "src": "img/sc/lab-torso-front-900.webp",
+    "w": 694,
     "h": 900,
-    "src2x": "img/sc/mast-m02-1400.webp",
-    "w2x": 620,
-    "alt": "One half of a larynx model cut in the midline, seen from the cut surface, with the front on the right",
+    "alt": "Torso: chest and abdomen opened (lab model)",
     "credit": {
-     "by": "photo supplied to DOMiNANCE",
+     "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
      "url": "",
-     "note": "larynx sagittal.jpg; labels removed, pins added in the app"
+     "note": "cropped"
     }
    },
    "pointers": [],
-   "from": "MM-02",
-   "src": "mastery",
-   "tag": "DOMiNANCE Original",
-   "set": "mock-orig",
-   "prac": "mock-all",
-   "pins": [
-    {
-     "x": 0.6113,
-     "y": 0.4057,
-     "c": "red"
-    },
-    {
-     "x": 0.5097,
-     "y": 0.3588,
-     "c": "blue"
-    },
-    {
-     "x": 0.6919,
-     "y": 0.2164,
-     "c": "green"
-    }
-   ],
    "questions": [
     {
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Vocal fold",
-     "opts": [
-      "Vocal fold",
-      "Infraglottic cavity",
-      "Vestibular fold",
-      "Thyroid cartilage",
-      "Voccal fold",
-      "Infraglotic cavity"
+     "answer": "Right pectoralis major",
+     "accept": [
+      "right pectoralis major",
+      "right pectoralis major muscle"
      ],
-     "explain": "The vocal fold is the lower of the two folds on the inside of the larynx. Its free edge vibrates to make the voice.",
-     "pins": [
-      {
-       "x": 0.6113,
-       "y": 0.4057,
-       "c": "red"
-      }
-     ]
+     "opts": [
+      "Right pectoralis major",
+      "Left pectoralis major",
+      "Right pectoralis minor",
+      "Right pectorralis major",
+      "Right pectorallis major",
+      "Left pectorralis major"
+     ],
+     "marks": 1,
+     "explain": "",
+     "half": [
+      "pectoralis major"
+     ],
+     "side": "right"
     },
     {
      "k": "2",
      "type": "short",
-     "text": "Identify the structure at the blue pin",
-     "answer": "Vestibular fold",
-     "opts": [
-      "Vestibular fold",
-      "Vocal fold",
-      "Infraglottic cavity",
-      "Vestibullar fold",
-      "Vestibuler fold",
-      "Voccal fold"
+     "text": "Identify the structure at the green pin",
+     "answer": "Central tendon of the diaphragm",
+     "accept": [
+      "central tendon of the diaphragm",
+      "central tendon of diaphragm",
+      "central tendon"
      ],
-     "explain": "The vestibular (false vocal) fold is the upper fold. It does not make the voice.",
-     "pins": [
-      {
-       "x": 0.5097,
-       "y": 0.3588,
-       "c": "blue"
-      }
-     ]
+     "opts": [
+      "Central tendon of the diaphragm",
+      "Right dome of the diaphragm",
+      "Oesophageal hiatus",
+      "Central tendon of the diaphram",
+      "Central tendon of the diaphgram",
+      "Right dome of the diaphram"
+     ],
+     "marks": 1,
+     "explain": ""
     },
     {
      "k": "3",
      "type": "short",
-     "text": "Identify the structure at the green pin",
-     "answer": "Epiglottis",
-     "opts": [
-      "Epiglottis",
-      "Pre-epiglottic fat",
-      "Vocal fold",
-      "Epiglotis",
-      "Epiglottus",
-      "Pre-epiglotic fat"
+     "text": "Identify the structure at the yellow pin",
+     "answer": "Left serratus anterior",
+     "accept": [
+      "left serratus anterior",
+      "left serratus anterior muscle"
      ],
-     "explain": "In this cut model the cartilage of the epiglottis is the grey strip in the front wall of the upper larynx.",
-     "pins": [
-      {
-       "x": 0.6919,
-       "y": 0.2164,
-       "c": "green"
-      }
-     ]
+     "opts": [
+      "Left serratus anterior",
+      "Right serratus anterior",
+      "Left external oblique",
+      "Left seratus anterior",
+      "Left serrattus anterior",
+      "Right seratus anterior"
+     ],
+     "marks": 1,
+     "explain": "",
+     "half": [
+      "serratus anterior"
+     ],
+     "side": "left"
     }
    ],
-   "order": 105
+   "order": 105,
+   "title": "Mock station 105"
   },
   {
    "id": "GP-OL23",
@@ -9525,119 +9864,84 @@
    "order": 110
   },
   {
-   "id": "MM-01~3",
+   "id": "LAB-08",
+   "from": "LAB-08",
+   "src": "lab",
+   "tag": "DOMiNANCE Original",
    "spec": "model",
    "system": "resp",
-   "title": "Mock station 111",
-   "view": "Cut in the midline, seen from the left. The face is on the left.",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "name": "Lungs and mediastinum (lab model)",
+   "view": "Seen from the front, heart removed. The body's right is on your left. Lab push pins.",
    "lead": "",
-   "name": "Head and neck: midline section (model) (part 3 of 3)",
    "image": {
-    "src": "img/sc/mast-m01-900.webp",
-    "w": 601,
+    "src": "img/sc/lab-lungs-front-900.webp",
+    "w": 495,
     "h": 900,
-    "src2x": "img/sc/mast-m01-1400.webp",
-    "w2x": 855,
-    "alt": "A model of the head and neck cut in the midline, seen from the left side: nasal cavity, mouth, pharynx and larynx",
+    "alt": "Lungs and mediastinum (lab model)",
     "credit": {
-     "by": "photo supplied to DOMiNANCE",
+     "by": "DOMiNANCE lab photo set",
      "lic": "used with permission",
      "url": "",
-     "note": "nasal cavity clear.jpg; labels removed, pins added in the app"
+     "note": "cropped"
     }
    },
    "pointers": [],
-   "from": "MM-01",
-   "src": "mastery",
-   "tag": "DOMiNANCE Original",
-   "set": "mock-orig",
-   "prac": "mock-all",
-   "pins": [
-    {
-     "x": 0.57,
-     "y": 0.39,
-     "c": "red"
-    },
-    {
-     "x": 0.4,
-     "y": 0.45,
-     "c": "blue"
-    },
-    {
-     "x": 0.4,
-     "y": 0.59,
-     "c": "green"
-    }
-   ],
    "questions": [
     {
      "k": "1",
      "type": "short",
-     "text": "Identify the structure at the red pin",
-     "answer": "Soft palate",
-     "opts": [
-      "Soft palate",
-      "Uvula",
-      "Opening of the auditory tube",
-      "Soft pallate",
-      "Soft palet",
-      "Uvulla"
+     "text": "Identify the structure at the yellow pin",
+     "answer": "Tracheal cartilage",
+     "accept": [
+      "tracheal cartilage",
+      "tracheal ring",
+      "cartilage of the trachea",
+      "tracheal cartilages",
+      "tracheal rings"
      ],
-     "explain": "The soft palate is the muscular back part of the roof of the mouth. It hangs down behind the hard palate.",
-     "pins": [
-      {
-       "x": 0.57,
-       "y": 0.39,
-       "c": "red"
-      }
+     "opts": [
+      "Tracheal cartilage",
+      "Annular ligament of the trachea",
+      "Oesophagus",
+      "Tracheal cartillage",
+      "Tracheal cartilagge",
+      "Annular ligament of the trachae"
+     ],
+     "marks": 1,
+     "explain": "",
+     "half": [
+      "trachea"
      ]
     },
     {
      "k": "2",
      "type": "short",
-     "text": "Identify the structure at the blue pin",
-     "answer": "Tongue",
-     "opts": [
-      "Tongue",
-      "Hyoid bone",
-      "Hard palate",
-      "Inferior nasal concha",
-      "Lingual tonsil",
-      "Hyiod bone"
+     "text": "Identify the structure at the red pin",
+     "answer": "Right pulmonary vein",
+     "accept": [
+      "right pulmonary vein",
+      "right pulmonary veins"
      ],
-     "explain": "The tongue is a mass of muscle filling the mouth, anchored to the mandible and hyoid.",
-     "pins": [
-      {
-       "x": 0.4,
-       "y": 0.45,
-       "c": "blue"
-      }
-     ]
-    },
-    {
-     "k": "3",
-     "type": "short",
-     "text": "Identify the structure at the green pin",
-     "answer": "Hyoid bone",
      "opts": [
-      "Hyoid bone",
-      "Epiglottis",
-      "Tongue",
-      "Hyiod bone",
-      "Hioid bone",
-      "Epiglotis"
+      "Right pulmonary vein",
+      "Left pulmonary vein",
+      "Right pulmonary artery",
+      "Right pulmunary vein",
+      "Right pulmonory vein",
+      "Left pulmunary vein"
      ],
-     "explain": "The hyoid is a U-shaped bone in the front of the neck that does not join any other bone.",
-     "pins": [
-      {
-       "x": 0.4,
-       "y": 0.59,
-       "c": "green"
-      }
-     ]
+     "marks": 1,
+     "explain": "",
+     "half": [
+      "pulmonary vein"
+     ],
+     "side": "right"
     }
    ],
-   "order": 111
+   "order": 111,
+   "title": "Mock station 111"
   },
   {
    "id": "GP-OL22",
@@ -10048,48 +10352,43 @@
    "order": 116
   },
   {
-   "id": "MM-01~2",
+   "id": "MM-20~2",
    "spec": "model",
    "system": "resp",
    "title": "Mock station 117",
-   "view": "Cut in the midline, seen from the left. The face is on the left.",
+   "view": "Seen from the front. The body's right is on your left.",
    "lead": "",
-   "name": "Head and neck: midline section (model) (part 2 of 3)",
+   "name": "Lungs, heart and larynx from the front (model) (part 2 of 2)",
    "image": {
-    "src": "img/sc/mast-m01-900.webp",
-    "w": 601,
-    "h": 900,
-    "src2x": "img/sc/mast-m01-1400.webp",
-    "w2x": 855,
-    "alt": "A model of the head and neck cut in the midline, seen from the left side: nasal cavity, mouth, pharynx and larynx",
+    "src": "img/sc/mast-ob-lungs2-900.webp",
+    "w": 500,
+    "h": 775,
+    "src2x": "img/sc/mast-ob-lungs2-1400.webp",
+    "w2x": 500,
+    "alt": "Model of both lungs from the front with the heart between them, the trachea and larynx above and the diaphragm below",
     "credit": {
-     "by": "photo supplied to DOMiNANCE",
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
      "lic": "used with permission",
      "url": "",
-     "note": "nasal cavity clear.jpg; labels removed, pins added in the app"
+     "note": "labels removed, pins added in the app"
     }
    },
    "pointers": [],
-   "from": "MM-01",
+   "from": "MM-20",
    "src": "mastery",
    "tag": "DOMiNANCE Original",
    "set": "mock-orig",
    "prac": "mock-all",
    "pins": [
     {
-     "x": 0.62,
-     "y": 0.305,
+     "x": 0.44,
+     "y": 0.338,
      "c": "red"
     },
     {
-     "x": 0.62,
-     "y": 0.305,
+     "x": 0.31,
+     "y": 0.923,
      "c": "blue"
-    },
-    {
-     "x": 0.3,
-     "y": 0.33,
-     "c": "green"
     }
    ],
    "questions": [
@@ -10097,20 +10396,20 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Opening of the auditory tube",
+     "answer": "Trachea",
      "opts": [
-      "Opening of the auditory tube",
-      "Lamina of the cricoid cartilage",
-      "Soft palate",
-      "Opening of the auditary tube",
-      "Opening of the auditry tube",
-      "Lamina of the cricold cartilage"
+      "Trachea",
+      "Thyroid cartilage",
+      "Upper lobe of the right lung",
+      "Trachae",
+      "Tracheae",
+      "Thyriod cartilage"
      ],
-     "explain": "The pharyngeal opening of the auditory tube lies on the side wall of the nasopharynx, about 1 cm behind the inferior concha.",
+     "explain": "The trachea runs from the cricoid cartilage (C6) down to the carina at the level of the sternal angle (T4/T5), held open by C-shaped rings of cartilage.",
      "pins": [
       {
-       "x": 0.62,
-       "y": 0.305,
+       "x": 0.44,
+       "y": 0.338,
        "c": "red"
       }
      ]
@@ -10119,44 +10418,21 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Torus tubarius",
+     "answer": "Diaphragm",
      "opts": [
-      "Torus tubarius",
-      "Salpingopharyngeal fold",
-      "Torus levatorius",
-      "Torus tubaris",
-      "Torus tubarious",
-      "Salpingopharingeal fold"
+      "Diaphragm",
+      "Middle lobe of the right lung",
+      "Horizontal fissure",
+      "Upper lobe of the right lung",
+      "Diaphram",
+      "Diaphgram"
      ],
-     "explain": "The torus tubarius is the end of the cartilage of the auditory tube, raised under the lining like a hood over the back of the opening. The salpingopharyngeal fold runs down from it, and the pharyngeal recess (fossa of Rosenmüller) lies behind it.",
-     "about": "Opening of the auditory tube",
+     "explain": "The dome-shaped diaphragm forms the floor of the thorax. Both lungs rest on it.",
      "pins": [
       {
-       "x": 0.62,
-       "y": 0.305,
+       "x": 0.31,
+       "y": 0.923,
        "c": "blue"
-      }
-     ]
-    },
-    {
-     "k": "3",
-     "type": "short",
-     "text": "Identify the structure at the green pin",
-     "answer": "Hard palate",
-     "opts": [
-      "Hard palate",
-      "Inferior nasal concha",
-      "Tongue",
-      "Hard pallate",
-      "Hard palet",
-      "Inferior nasal choncha"
-     ],
-     "explain": "The hard palate is the bony front two thirds of the roof of the mouth and the floor of the nose.",
-     "pins": [
-      {
-       "x": 0.3,
-       "y": 0.33,
-       "c": "green"
       }
      ]
     }
@@ -10546,47 +10822,47 @@
    "order": 122
   },
   {
-   "id": "MM-01~1",
+   "id": "MM-20~1",
    "spec": "model",
    "system": "resp",
    "title": "Mock station 123",
-   "view": "Cut in the midline, seen from the left. The face is on the left.",
+   "view": "Seen from the front. The body's right is on your left.",
    "lead": "",
-   "name": "Head and neck: midline section (model) (part 1 of 3)",
+   "name": "Lungs, heart and larynx from the front (model) (part 1 of 2)",
    "image": {
-    "src": "img/sc/mast-m01-900.webp",
-    "w": 601,
-    "h": 900,
-    "src2x": "img/sc/mast-m01-1400.webp",
-    "w2x": 855,
-    "alt": "A model of the head and neck cut in the midline, seen from the left side: nasal cavity, mouth, pharynx and larynx",
+    "src": "img/sc/mast-ob-lungs2-900.webp",
+    "w": 500,
+    "h": 775,
+    "src2x": "img/sc/mast-ob-lungs2-1400.webp",
+    "w2x": 500,
+    "alt": "Model of both lungs from the front with the heart between them, the trachea and larynx above and the diaphragm below",
     "credit": {
-     "by": "photo supplied to DOMiNANCE",
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
      "lic": "used with permission",
      "url": "",
-     "note": "nasal cavity clear.jpg; labels removed, pins added in the app"
+     "note": "labels removed, pins added in the app"
     }
    },
    "pointers": [],
-   "from": "MM-01",
+   "from": "MM-20",
    "src": "mastery",
    "tag": "DOMiNANCE Original",
    "set": "mock-orig",
    "prac": "mock-all",
    "pins": [
     {
-     "x": 0.45,
-     "y": 0.215,
+     "x": 0.26,
+     "y": 0.733,
      "c": "red"
     },
     {
-     "x": 0.43,
-     "y": 0.29,
+     "x": 0.28,
+     "y": 0.79,
      "c": "blue"
     },
     {
-     "x": 0.69,
-     "y": 0.2,
+     "x": 0.654,
+     "y": 0.723,
      "c": "green"
     }
    ],
@@ -10595,20 +10871,20 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Middle nasal concha",
+     "answer": "Horizontal fissure",
      "opts": [
-      "Middle nasal concha",
-      "Inferior nasal concha",
-      "Frontal sinus",
-      "Middle nasal choncha",
-      "Middle nasal conchea",
-      "Inferior nasal choncha"
+      "Horizontal fissure",
+      "Middle lobe of the right lung",
+      "Upper lobe of the right lung",
+      "Diaphragm",
+      "Horizantal fissure",
+      "Horizontal fisure"
      ],
-     "explain": "The middle concha is a curled shelf of the ethmoid bone on the side wall of the nose. The space under it is the middle meatus.",
+     "explain": "The horizontal fissure is found only in the right lung. It separates the upper lobe from the middle lobe.",
      "pins": [
       {
-       "x": 0.45,
-       "y": 0.215,
+       "x": 0.26,
+       "y": 0.733,
        "c": "red"
       }
      ]
@@ -10617,20 +10893,20 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Inferior nasal concha",
+     "answer": "Middle lobe of the right lung",
      "opts": [
-      "Inferior nasal concha",
-      "Middle nasal concha",
-      "Hard palate",
-      "Inferior nasal choncha",
-      "Inferior nasal conchea",
-      "Middle nasal choncha"
+      "Middle lobe of the right lung",
+      "Horizontal fissure",
+      "Diaphragm",
+      "Upper lobe of the right lung",
+      "Lower lobe of the right lung",
+      "Horizantal fissure"
      ],
-     "explain": "The inferior concha is a separate bone. It is the largest concha and lies just above the floor of the nose.",
+     "explain": "The middle lobe lies between the horizontal and oblique fissures. Only the right lung has one; the lingula of the left lung is its partner.",
      "pins": [
       {
-       "x": 0.43,
-       "y": 0.29,
+       "x": 0.28,
+       "y": 0.79,
        "c": "blue"
       }
      ]
@@ -10639,20 +10915,20 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Sphenoid sinus",
+     "answer": "Cardiac notch",
      "opts": [
-      "Sphenoid sinus",
-      "Opening of the auditory tube",
-      "Nasopharynx",
-      "Spheniod sinus",
-      "Sphenold sinus",
-      "Opening of the auditary tube"
+      "Cardiac notch",
+      "Upper lobe of the left lung",
+      "Middle lobe of the right lung",
+      "Horizontal fissure",
+      "Cardic notch",
+      "Cadriac notch"
      ],
-     "explain": "The sphenoid sinus is the air space in the body of the sphenoid bone, behind the top of the nasal cavity.",
+     "explain": "The cardiac notch is the deep dent in the front border of the left lung, where the heart pushes out to the left.",
      "pins": [
       {
-       "x": 0.69,
-       "y": 0.2,
+       "x": 0.654,
+       "y": 0.723,
        "c": "green"
       }
      ]
@@ -11045,153 +11321,88 @@
    "order": 128
   },
   {
-   "id": "GO-M04",
+   "id": "MM-15~2",
    "spec": "model",
    "system": "resp",
    "title": "Mock station 129",
+   "view": "Seen from the front. The hyoid bone is at the top.",
    "lead": "",
+   "name": "Larynx and hyoid from the front (model) (part 2 of 2)",
    "image": {
-    "key": "grossorig/r04",
-    "alt": "A torso model with the front chest wall removed, the lungs cut open, an area outlined in red and a tube outlined in blue",
-    "src": "img/sc/gorig-r04m-900.webp",
-    "w": 900,
-    "h": 602,
-    "src2x": "img/sc/gorig-r04m-1400.webp",
-    "w2x": 1400,
+    "src": "img/sc/mast-ob-larynx-900.webp",
+    "w": 560,
+    "h": 720,
+    "src2x": "img/sc/mast-ob-larynx-1400.webp",
+    "w2x": 560,
+    "alt": "Model of the larynx seen from the front, with the hyoid bone at the top, the thyroid and cricoid cartilages, their muscles and the top of the trachea",
     "credit": {
-     "by": "John Campbell",
-     "lic": "CC BY 2.0",
-     "url": "https://commons.wikimedia.org/wiki/File:Lung_dissection_model_1.jpg",
-     "note": "resized; areas marked in the app"
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "lic": "used with permission",
+     "url": "",
+     "note": "labels removed, pins added in the app"
     }
    },
    "pointers": [],
-   "marks": [
-    {
-     "t": "poly",
-     "p": [
-      [
-       0.232,
-       0.475
-      ],
-      [
-       0.425,
-       0.468
-      ],
-      [
-       0.425,
-       0.598
-      ],
-      [
-       0.226,
-       0.605
-      ]
-     ],
-     "a": 120
-    },
-    {
-     "t": "poly",
-     "p": [
-      [
-       0.477,
-       0.5
-      ],
-      [
-       0.53,
-       0.475
-      ],
-      [
-       0.548,
-       0.55
-      ],
-      [
-       0.548,
-       0.72
-      ],
-      [
-       0.52,
-       0.765
-      ],
-      [
-       0.49,
-       0.74
-      ],
-      [
-       0.474,
-       0.62
-      ]
-     ],
-     "c": "blue",
-     "a": 130
-    }
-   ],
-   "name": "Lungs and posterior mediastinum (model)",
-   "from": "GO-M04",
-   "src": "grossorig",
+   "from": "MM-15",
+   "src": "mastery",
    "tag": "DOMiNANCE Original",
    "set": "mock-orig",
    "prac": "mock-all",
+   "pins": [
+    {
+     "x": 0.5,
+     "y": 0.678,
+     "c": "red"
+    },
+    {
+     "x": 0.661,
+     "y": 0.653,
+     "c": "blue"
+    }
+   ],
    "questions": [
     {
-     "k": "a",
-     "text": "Identify the part of the lung outlined in red",
+     "k": "1",
      "type": "short",
-     "answer": "Middle lobe",
-     "accept": [
-      "middle lobe",
-      "right middle lobe",
-      "middle lobe of right lung"
-     ],
-     "explain": "The middle lobe lies between the horizontal fissure above and the oblique fissure below. Only the right lung has one.",
-     "marks": 1,
+     "text": "Identify the structure at the red pin",
+     "answer": "Median cricothyroid ligament",
      "opts": [
-      "Middle lobe",
-      "Upper lobe",
-      "Lower lobe",
-      "Lingula",
-      "Cardiac notch"
+      "Median cricothyroid ligament",
+      "Cricotracheal ligament",
+      "Laryngeal prominence",
+      "Median criccothyroid ligament",
+      "Median cricothyroid liggament",
+      "Criccotracheal ligament"
+     ],
+     "explain": "The median cricothyroid ligament joins the thyroid cartilage above to the cricoid cartilage below, in the midline.",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.678,
+       "c": "red"
+      }
      ]
     },
     {
-     "k": "c",
-     "text": "Identify the muscular tube outlined in blue",
+     "k": "2",
      "type": "short",
-     "answer": "Oesophagus",
-     "accept": [
-      "oesophagus",
-      "esophagus"
-     ],
-     "explain": "In the posterior mediastinum the oesophagus lies behind the trachea and the left atrium, with the descending aorta beside it on the left. An enlarged left atrium presses on it and can make swallowing difficult.",
-     "marks": 1,
+     "text": "Identify the structure at the blue pin",
+     "answer": "Cricothyroid muscle",
      "opts": [
-      "Oesophagus",
-      "Trachea",
-      "Thoracic duct",
-      "Oesophagous",
-      "Oesophagas",
-      "Trachae"
-     ]
-    },
-    {
-     "k": "e",
-     "text": "Name the large red vessel running down beside the blue tube",
-     "type": "short",
-     "answer": "Descending thoracic aorta",
-     "accept": [
-      "descending aorta",
-      "descending thoracic aorta",
-      "thoracic aorta",
-      "aorta"
+      "Cricothyroid muscle",
+      "Cricotracheal ligament",
+      "Median cricothyroid ligament",
+      "Criccothyroid muscle",
+      "Cricothiroid muscle",
+      "Criccotracheal ligament"
      ],
-     "explain": "It continues from the arch of the aorta at the level of T4, runs down on the left of the vertebral column and leaves through the aortic hiatus at T12.",
-     "marks": 1,
-     "opts": [
-      "Descending thoracic aorta",
-      "Left subclavian artery",
-      "Left pulmonary artery",
-      "Descending thorasic aorta",
-      "Descending thoraic aorta",
-      "Left subclavean artery"
+     "explain": "Cricothyroid is the only intrinsic muscle of the larynx on the outside. It tilts the thyroid forward and tenses the vocal folds.",
+     "pins": [
+      {
+       "x": 0.661,
+       "y": 0.653,
+       "c": "blue"
+      }
      ]
     }
    ],
@@ -11574,65 +11785,115 @@
    "order": 134
   },
   {
-   "id": "GO-M03~2",
+   "id": "MM-15~1",
    "spec": "model",
    "system": "resp",
    "title": "Mock station 135",
+   "view": "Seen from the front. The hyoid bone is at the top.",
    "lead": "",
+   "name": "Larynx and hyoid from the front (model) (part 1 of 2)",
    "image": {
-    "key": "grossorig/r03",
-    "alt": "A larynx model from the front, with two halves cut down the middle beside it, and letters A to F",
-    "src": "img/sc/gorig-r03-900.webp",
-    "w": 900,
-    "h": 705,
+    "src": "img/sc/mast-ob-larynx-900.webp",
+    "w": 560,
+    "h": 720,
+    "src2x": "img/sc/mast-ob-larynx-1400.webp",
+    "w2x": 560,
+    "alt": "Model of the larynx seen from the front, with the hyoid bone at the top, the thyroid and cricoid cartilages, their muscles and the top of the trachea",
     "credit": {
-     "by": "RWhitwam",
-     "lic": "CC BY-SA 4.0",
-     "url": "https://commons.wikimedia.org/wiki/File:Larynx_for_labeling.png",
-     "note": "resized; answer list removed"
+     "by": "photo supplied to DOMiNANCE (Obeng collection)",
+     "lic": "used with permission",
+     "url": "",
+     "note": "labels removed, pins added in the app"
     }
    },
    "pointers": [],
-   "marks": [],
-   "name": "Larynx (model) (part 2 of 2)",
-   "from": "GO-M03",
-   "src": "grossorig",
+   "from": "MM-15",
+   "src": "mastery",
    "tag": "DOMiNANCE Original",
    "set": "mock-orig",
    "prac": "mock-all",
-   "questions": [
+   "pins": [
     {
-     "k": "d",
-     "text": "Identify the folds labelled D and E",
-     "type": "points",
-     "points": [
-      "D: vestibular (false vocal) fold",
-      "E: vocal (true vocal) fold"
-     ],
-     "need": 2,
-     "marks": 2,
-     "answer": "D: vestibular (false vocal) fold; E: vocal (true vocal) fold",
-     "explain": "The vocal folds are lower and are the ones that vibrate to make sound; the gap between them is the rima glottidis, the narrowest part of the adult larynx. The space between D and E is the laryngeal ventricle."
+     "x": 0.4,
+     "y": 0.25,
+     "c": "red"
     },
     {
-     "k": "f",
-     "text": "Name the orange, lobulated organ lying on the side of the model below B",
+     "x": 0.259,
+     "y": 0.378,
+     "c": "blue"
+    },
+    {
+     "x": 0.491,
+     "y": 0.59,
+     "c": "green"
+    }
+   ],
+   "questions": [
+    {
+     "k": "1",
      "type": "short",
-     "answer": "Thyroid gland",
-     "accept": [
-      "thyroid gland",
-      "thyroid",
-      "lobe of thyroid gland"
-     ],
-     "explain": "Its lobes lie on the sides of the larynx and trachea, joined by the isthmus over the 2nd to 4th tracheal rings. It moves up when you swallow because it is enclosed in the pretracheal fascia.",
-     "marks": 1,
+     "text": "Identify the structure at the red pin",
+     "answer": "Body of the hyoid",
      "opts": [
-      "Thyroid gland",
-      "Parathyroid gland",
-      "Thymus",
-      "Thyriod gland",
-      "Thryoid gland",
-      "Parrathyroid gland"
+      "Body of the hyoid",
+      "Lesser horn of the hyoid",
+      "Epiglottis",
+      "Body of the hyiod",
+      "Body of the hioid",
+      "Lesser horn of the hyiod"
+     ],
+     "explain": "The body of the hyoid is the curved front bar of the bone. It sits at about C3 and is not joined to any other bone.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.25,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "2",
+     "type": "short",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Thyrohyoid muscle",
+     "opts": [
+      "Thyrohyoid muscle",
+      "Lesser horn of the hyoid",
+      "Body of the hyoid",
+      "Thyrohyiod muscle",
+      "Thyrohioid muscle",
+      "Lesser horn of the hyiod"
+     ],
+     "explain": "Thyrohyoid runs from the thyroid cartilage up to the hyoid.",
+     "pins": [
+      {
+       "x": 0.259,
+       "y": 0.378,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the green pin",
+     "answer": "Laryngeal prominence",
+     "opts": [
+      "Laryngeal prominence",
+      "Median cricothyroid ligament",
+      "Cricotracheal ligament",
+      "Laryngial prominence",
+      "Larygeal prominence",
+      "Median criccothyroid ligament"
+     ],
+     "explain": "The laryngeal prominence (Adam's apple) is where the two plates of the thyroid cartilage meet in front.",
+     "pins": [
+      {
+       "x": 0.491,
+       "y": 0.59,
+       "c": "green"
+      }
      ]
     }
    ],
@@ -12103,90 +12364,88 @@
    "order": 140
   },
   {
-   "id": "GO-M03~1",
+   "id": "MM-06~2",
    "spec": "model",
    "system": "resp",
    "title": "Mock station 141",
+   "view": "Seen from the front. The body's right is on your left.",
    "lead": "",
+   "name": "Larynx, trachea and bronchial tree (model) (part 2 of 2)",
    "image": {
-    "key": "grossorig/r03",
-    "alt": "A larynx model from the front, with two halves cut down the middle beside it, and letters A to F",
-    "src": "img/sc/gorig-r03-900.webp",
-    "w": 900,
-    "h": 705,
+    "src": "img/sc/mast-m06-900.webp",
+    "w": 502,
+    "h": 900,
+    "src2x": "img/sc/mast-m06-1400.webp",
+    "w2x": 670,
+    "alt": "Model of the larynx, trachea and bronchial tree, with coloured bronchi for the lobes and segments",
     "credit": {
-     "by": "RWhitwam",
-     "lic": "CC BY-SA 4.0",
-     "url": "https://commons.wikimedia.org/wiki/File:Larynx_for_labeling.png",
-     "note": "resized; answer list removed"
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "bronchial tree 2.jpg; labels removed, pins added in the app"
     }
    },
    "pointers": [],
-   "marks": [],
-   "name": "Larynx (model) (part 1 of 2)",
-   "from": "GO-M03",
-   "src": "grossorig",
+   "from": "MM-06",
+   "src": "mastery",
    "tag": "DOMiNANCE Original",
    "set": "mock-orig",
    "prac": "mock-all",
+   "pins": [
+    {
+     "x": 0.8507,
+     "y": 0.795,
+     "c": "red"
+    },
+    {
+     "x": 0.4299,
+     "y": 0.47,
+     "c": "blue"
+    }
+   ],
    "questions": [
     {
-     "k": "a",
-     "text": "Identify the bone labelled A",
+     "k": "1",
      "type": "short",
-     "answer": "Hyoid bone",
-     "accept": [
-      "hyoid",
-      "hyoid bone"
-     ],
-     "explain": "The U-shaped hyoid lies at C3 and is not joined to any other bone; the larynx hangs from it by the thyrohyoid membrane.",
-     "marks": 1,
+     "text": "Identify the structure at the red pin",
+     "answer": "Lingular bronchus",
      "opts": [
-      "Hyoid bone",
-      "Thyroid cartilage",
-      "Mandible",
-      "Hyiod bone",
-      "Hioid bone",
-      "Thyriod cartilage"
+      "Lingular bronchus",
+      "Left upper lobe bronchus",
+      "Left lower lobe bronchus",
+      "Lingullar bronchus",
+      "Lingular bronchous",
+      "Left upper lobe bronchous"
+     ],
+     "explain": "The lingular bronchi (yellow on the left) match the right middle lobe.",
+     "pins": [
+      {
+       "x": 0.8507,
+       "y": 0.795,
+       "c": "red"
+      }
      ]
     },
     {
-     "k": "b",
-     "text": "Identify the cartilage labelled B",
+     "k": "2",
      "type": "short",
-     "answer": "Thyroid cartilage",
-     "accept": [
-      "thyroid cartilage",
-      "thyroid"
-     ],
-     "explain": "Its two laminae meet in front at the laryngeal prominence (Adam's apple). It is the largest cartilage of the larynx.",
-     "marks": 1,
+     "text": "Identify the structure at the blue pin",
+     "answer": "Trachea",
      "opts": [
-      "Thyroid cartilage",
+      "Trachea",
       "Cricoid cartilage",
-      "Arytenoid cartilage",
-      "Thyriod cartilage",
-      "Thryoid cartilage",
+      "Right main bronchus",
+      "Trachae",
+      "Tracheae",
       "Cricold cartilage"
-     ]
-    },
-    {
-     "k": "c",
-     "text": "Identify the structure labelled C",
-     "type": "short",
-     "answer": "Epiglottis",
-     "accept": [
-      "epiglottis"
      ],
-     "explain": "The leaf-shaped elastic cartilage behind the root of the tongue. It folds back over the laryngeal inlet when you swallow.",
-     "marks": 1,
-     "opts": [
-      "Epiglottis",
-      "Arytenoid cartilage",
-      "Vocal fold",
-      "Epiglotis",
-      "Epiglottus",
-      "Arythenoid cartilage"
+     "explain": "The trachea runs from the cricoid cartilage to its division into the main bronchi.",
+     "pins": [
+      {
+       "x": 0.4299,
+       "y": 0.47,
+       "c": "blue"
+      }
      ]
     }
    ],
@@ -12550,10 +12809,194 @@
    "order": 145
   },
   {
-   "id": "GO-M02~2",
+   "id": "MM-06~1",
    "spec": "model",
    "system": "resp",
    "title": "Mock station 146",
+   "view": "Seen from the front. The body's right is on your left.",
+   "lead": "",
+   "name": "Larynx, trachea and bronchial tree (model) (part 1 of 2)",
+   "image": {
+    "src": "img/sc/mast-m06-900.webp",
+    "w": 502,
+    "h": 900,
+    "src2x": "img/sc/mast-m06-1400.webp",
+    "w2x": 670,
+    "alt": "Model of the larynx, trachea and bronchial tree, with coloured bronchi for the lobes and segments",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "bronchial tree 2.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "from": "MM-06",
+   "src": "mastery",
+   "tag": "DOMiNANCE Original",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "pins": [
+    {
+     "x": 0.3313,
+     "y": 0.675,
+     "c": "red"
+    },
+    {
+     "x": 0.5463,
+     "y": 0.695,
+     "c": "blue"
+    },
+    {
+     "x": 0.2597,
+     "y": 0.77,
+     "c": "green"
+    }
+   ],
+   "questions": [
+    {
+     "k": "1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Right main bronchus",
+     "opts": [
+      "Right main bronchus",
+      "Left main bronchus",
+      "Right middle lobe bronchus",
+      "Right main bronchous",
+      "Right main bronchius",
+      "Left main bronchous"
+     ],
+     "explain": "The right main bronchus runs down from the carina to the right lung.",
+     "pins": [
+      {
+       "x": 0.3313,
+       "y": 0.675,
+       "c": "red"
+      }
+     ],
+     "accept": [],
+     "half": [
+      "main bronchus"
+     ],
+     "side": "right"
+    },
+    {
+     "k": "2",
+     "type": "short",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Left main bronchus",
+     "opts": [
+      "Left main bronchus",
+      "Right main bronchus",
+      "Trachea",
+      "Left main bronchous",
+      "Left main bronchius",
+      "Right main bronchous"
+     ],
+     "explain": "The left main bronchus is longer and runs more sideways to the left lung.",
+     "pins": [
+      {
+       "x": 0.5463,
+       "y": 0.695,
+       "c": "blue"
+      }
+     ],
+     "accept": [],
+     "half": [
+      "main bronchus"
+     ],
+     "side": "left"
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the green pin",
+     "answer": "Right middle lobe bronchus",
+     "opts": [
+      "Right middle lobe bronchus",
+      "Right lower lobe bronchus",
+      "Right main bronchus",
+      "Right middle lobe bronchous",
+      "Right middle lobe bronchius",
+      "Right lower lobe bronchous"
+     ],
+     "explain": "The middle lobe bronchus (yellow) leaves the front of the right bronchus below the upper lobe bronchus.",
+     "pins": [
+      {
+       "x": 0.2597,
+       "y": 0.77,
+       "c": "green"
+      }
+     ]
+    }
+   ],
+   "order": 146
+  },
+  {
+   "id": "GO-O13",
+   "spec": "bone",
+   "system": "bones",
+   "title": "Mock station 147",
+   "lead": "",
+   "image": {
+    "key": "grossorig/w14",
+    "alt": "A long bone of the arm seen from behind",
+    "src": "img/sc/gorig-w14-900.webp",
+    "w": 900,
+    "h": 526,
+    "src2x": "img/sc/gorig-w14-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "MAKY.OREL",
+     "lic": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Humerus_-_posterior.jpg",
+     "note": "resized"
+    }
+   },
+   "pointers": [],
+   "marks": [],
+   "name": "Humerus: radial groove",
+   "pins": [
+    {
+     "x": 0.45,
+     "y": 0.45,
+     "c": "red"
+    }
+   ],
+   "from": "GO-O13",
+   "src": "grossorig",
+   "tag": "DOMiNANCE Original",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify this bone",
+     "type": "short",
+     "answer": "Humerus",
+     "accept": [
+      "humerus"
+     ],
+     "explain": "The long bone of the arm, with a rounded head above and the trochlea and capitulum below.",
+     "marks": 1,
+     "opts": [
+      "Humerus",
+      "Femur",
+      "Radius",
+      "Humerous",
+      "Humorus",
+      "Femmur"
+     ]
+    }
+   ],
+   "order": 147
+  },
+  {
+   "id": "GO-M02~2",
+   "spec": "model",
+   "system": "resp",
+   "title": "Mock station 148",
    "lead": "",
    "image": {
     "key": "grossorig/r02",
@@ -12620,72 +13063,13 @@
      ]
     }
    ],
-   "order": 146
-  },
-  {
-   "id": "GO-O13",
-   "spec": "bone",
-   "system": "bones",
-   "title": "Mock station 147",
-   "lead": "",
-   "image": {
-    "key": "grossorig/w14",
-    "alt": "A long bone of the arm seen from behind",
-    "src": "img/sc/gorig-w14-900.webp",
-    "w": 900,
-    "h": 526,
-    "src2x": "img/sc/gorig-w14-1400.webp",
-    "w2x": 1400,
-    "credit": {
-     "by": "MAKY.OREL",
-     "lic": "CC0",
-     "url": "https://commons.wikimedia.org/wiki/File:Humerus_-_posterior.jpg",
-     "note": "resized"
-    }
-   },
-   "pointers": [],
-   "marks": [],
-   "name": "Humerus: radial groove",
-   "pins": [
-    {
-     "x": 0.45,
-     "y": 0.45,
-     "c": "red"
-    }
-   ],
-   "from": "GO-O13",
-   "src": "grossorig",
-   "tag": "DOMiNANCE Original",
-   "set": "mock-orig",
-   "prac": "mock-all",
-   "questions": [
-    {
-     "k": "a",
-     "text": "Identify this bone",
-     "type": "short",
-     "answer": "Humerus",
-     "accept": [
-      "humerus"
-     ],
-     "explain": "The long bone of the arm, with a rounded head above and the trochlea and capitulum below.",
-     "marks": 1,
-     "opts": [
-      "Humerus",
-      "Femur",
-      "Radius",
-      "Humerous",
-      "Humorus",
-      "Femmur"
-     ]
-    }
-   ],
-   "order": 147
+   "order": 148
   },
   {
    "id": "MP-10~1",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 148",
+   "title": "Mock station 149",
    "view": "Seen from the side. The front is on the right; the bone is upside down, so the spine points up.",
    "lead": "",
    "name": "Thoracic vertebra: side view (part 1 of 2)",
@@ -12794,13 +13178,128 @@
      ]
     }
    ],
-   "order": 148
+   "order": 149
+  },
+  {
+   "id": "MC-10",
+   "spec": "cadaver",
+   "system": "resp",
+   "title": "Mock station 150",
+   "view": "Seen from the front. The body's right is on your left.",
+   "lead": "",
+   "name": "Larynx and upper trachea: dissection",
+   "image": {
+    "src": "img/sc/mast-d10-900.webp",
+    "w": 630,
+    "h": 720,
+    "src2x": "img/sc/mast-d10-1400.webp",
+    "w2x": 630,
+    "alt": "Dissection of the front of the larynx and upper trachea between the strap muscles, with the thyroid lobes",
+    "credit": {
+     "by": "Anatomist90",
+     "lic": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/User:Anatomist90",
+     "note": "Larynx_detailed.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "from": "MC-10",
+   "src": "mastery",
+   "tag": "DOMiNANCE Original",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "pins": [
+    {
+     "x": 0.3571,
+     "y": 0.1458,
+     "c": "red"
+    },
+    {
+     "x": 0.3968,
+     "y": 0.5347,
+     "c": "blue"
+    },
+    {
+     "x": 0.6667,
+     "y": 0.7333,
+     "c": "green"
+    }
+   ],
+   "questions": [
+    {
+     "k": "1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Thyroid cartilage",
+     "opts": [
+      "Thyroid cartilage",
+      "Cricothyroid ligament",
+      "Cricoid cartilage",
+      "Thyriod cartilage",
+      "Thryoid cartilage",
+      "Criccothyroid ligament"
+     ],
+     "explain": "The thyroid cartilage is the largest laryngeal cartilage. Its two plates meet in front at the laryngeal prominence.",
+     "pins": [
+      {
+       "x": 0.3571,
+       "y": 0.1458,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "2",
+     "type": "short",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Cricoid cartilage",
+     "opts": [
+      "Cricoid cartilage",
+      "Cricotracheal ligament",
+      "Cricothyroid ligament",
+      "Cricold cartilage",
+      "Crycoid cartilage",
+      "Criccotracheal ligament"
+     ],
+     "explain": "The arch of the cricoid cartilage is the firm ring you feel just below the thyroid cartilage.",
+     "pins": [
+      {
+       "x": 0.3968,
+       "y": 0.5347,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the green pin",
+     "answer": "Thyroid gland",
+     "opts": [
+      "Thyroid gland",
+      "Cricotracheal ligament",
+      "Trachea",
+      "Thyriod gland",
+      "Thryoid gland",
+      "Criccotracheal ligament"
+     ],
+     "explain": "The lobes of the thyroid gland lie on the sides of the larynx and trachea.",
+     "pins": [
+      {
+       "x": 0.6667,
+       "y": 0.7333,
+       "c": "green"
+      }
+     ]
+    }
+   ],
+   "order": 150
   },
   {
    "id": "GO-O14",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 149",
+   "title": "Mock station 151",
    "lead": "",
    "image": {
     "key": "grossorig/p15",
@@ -12856,13 +13355,103 @@
      ]
     }
    ],
-   "order": 149
+   "order": 151
+  },
+  {
+   "id": "GO-M03~1",
+   "spec": "model",
+   "system": "resp",
+   "title": "Mock station 152",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r03",
+    "alt": "A larynx model from the front, with two halves cut down the middle beside it, and letters A to F",
+    "src": "img/sc/gorig-r03-900.webp",
+    "w": 900,
+    "h": 705,
+    "credit": {
+     "by": "RWhitwam",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Larynx_for_labeling.png",
+     "note": "resized; answer list removed"
+    }
+   },
+   "pointers": [],
+   "marks": [],
+   "name": "Larynx (model) (part 1 of 2)",
+   "from": "GO-M03",
+   "src": "grossorig",
+   "tag": "DOMiNANCE Original",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the bone labelled A",
+     "type": "short",
+     "answer": "Hyoid bone",
+     "accept": [
+      "hyoid",
+      "hyoid bone"
+     ],
+     "explain": "The U-shaped hyoid lies at C3 and is not joined to any other bone; the larynx hangs from it by the thyrohyoid membrane.",
+     "marks": 1,
+     "opts": [
+      "Hyoid bone",
+      "Thyroid cartilage",
+      "Mandible",
+      "Hyiod bone",
+      "Hioid bone",
+      "Thyriod cartilage"
+     ]
+    },
+    {
+     "k": "b",
+     "text": "Identify the cartilage labelled B",
+     "type": "short",
+     "answer": "Thyroid cartilage",
+     "accept": [
+      "thyroid cartilage",
+      "thyroid"
+     ],
+     "explain": "Its two laminae meet in front at the laryngeal prominence (Adam's apple). It is the largest cartilage of the larynx.",
+     "marks": 1,
+     "opts": [
+      "Thyroid cartilage",
+      "Cricoid cartilage",
+      "Arytenoid cartilage",
+      "Thyriod cartilage",
+      "Thryoid cartilage",
+      "Cricold cartilage"
+     ]
+    },
+    {
+     "k": "c",
+     "text": "Identify the structure labelled C",
+     "type": "short",
+     "answer": "Epiglottis",
+     "accept": [
+      "epiglottis"
+     ],
+     "explain": "The leaf-shaped elastic cartilage behind the root of the tongue. It folds back over the laryngeal inlet when you swallow.",
+     "marks": 1,
+     "opts": [
+      "Epiglottis",
+      "Arytenoid cartilage",
+      "Vocal fold",
+      "Epiglotis",
+      "Epiglottus",
+      "Arythenoid cartilage"
+     ]
+    }
+   ],
+   "order": 152
   },
   {
    "id": "MP-09~2",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 150",
+   "title": "Mock station 153",
    "view": "Seen end-on. The front of the bone is at the top.",
    "lead": "",
    "name": "Cervical vertebra (part 2 of 2)",
@@ -12944,13 +13533,101 @@
      ]
     }
    ],
-   "order": 150
+   "order": 153
+  },
+  {
+   "id": "MM-02~3",
+   "spec": "model",
+   "system": "resp",
+   "title": "Mock station 154",
+   "view": "Cut surface of one half. The front of the larynx is on the right.",
+   "lead": "",
+   "name": "Larynx: cut in half (model) (part 3 of 3)",
+   "image": {
+    "src": "img/sc/mast-m02-900.webp",
+    "w": 409,
+    "h": 900,
+    "src2x": "img/sc/mast-m02-1400.webp",
+    "w2x": 620,
+    "alt": "One half of a larynx model cut in the midline, seen from the cut surface, with the front on the right",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "larynx sagittal.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "from": "MM-02",
+   "src": "mastery",
+   "tag": "DOMiNANCE Original",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "pins": [
+    {
+     "x": 0.2887,
+     "y": 0.3089,
+     "c": "red"
+    },
+    {
+     "x": 0.6113,
+     "y": 0.7337,
+     "c": "blue"
+    }
+   ],
+   "questions": [
+    {
+     "k": "1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Arytenoid muscle",
+     "opts": [
+      "Arytenoid muscle",
+      "Lamina of the cricoid cartilage",
+      "Vestibular fold",
+      "Arythenoid muscle",
+      "Aretynoid muscle",
+      "Lamina of the cricold cartilage"
+     ],
+     "explain": "The arytenoid (interarytenoid) muscle joins the two arytenoid cartilages at the back and closes the back of the glottis.",
+     "pins": [
+      {
+       "x": 0.2887,
+       "y": 0.3089,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "2",
+     "type": "short",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Trachea",
+     "opts": [
+      "Trachea",
+      "Infraglottic cavity",
+      "Vocal fold",
+      "Trachae",
+      "Tracheae",
+      "Infraglotic cavity"
+     ],
+     "explain": "Below the cricoid the airway continues as the trachea, with its rings of cartilage.",
+     "pins": [
+      {
+       "x": 0.6113,
+       "y": 0.7337,
+       "c": "blue"
+      }
+     ]
+    }
+   ],
+   "order": 154
   },
   {
    "id": "GO-O15",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 151",
+   "title": "Mock station 155",
    "lead": "",
    "image": {
     "key": "grossorig/w16",
@@ -12996,13 +13673,78 @@
      ]
     }
    ],
-   "order": 151
+   "order": 155
+  },
+  {
+   "id": "GO-M03~2",
+   "spec": "model",
+   "system": "resp",
+   "title": "Mock station 156",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r03",
+    "alt": "A larynx model from the front, with two halves cut down the middle beside it, and letters A to F",
+    "src": "img/sc/gorig-r03-900.webp",
+    "w": 900,
+    "h": 705,
+    "credit": {
+     "by": "RWhitwam",
+     "lic": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Larynx_for_labeling.png",
+     "note": "resized; answer list removed"
+    }
+   },
+   "pointers": [],
+   "marks": [],
+   "name": "Larynx (model) (part 2 of 2)",
+   "from": "GO-M03",
+   "src": "grossorig",
+   "tag": "DOMiNANCE Original",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "questions": [
+    {
+     "k": "d",
+     "text": "Identify the folds labelled D and E",
+     "type": "points",
+     "points": [
+      "D: vestibular (false vocal) fold",
+      "E: vocal (true vocal) fold"
+     ],
+     "need": 2,
+     "marks": 2,
+     "answer": "D: vestibular (false vocal) fold; E: vocal (true vocal) fold",
+     "explain": "The vocal folds are lower and are the ones that vibrate to make sound; the gap between them is the rima glottidis, the narrowest part of the adult larynx. The space between D and E is the laryngeal ventricle."
+    },
+    {
+     "k": "f",
+     "text": "Name the orange, lobulated organ lying on the side of the model below B",
+     "type": "short",
+     "answer": "Thyroid gland",
+     "accept": [
+      "thyroid gland",
+      "thyroid",
+      "lobe of thyroid gland"
+     ],
+     "explain": "Its lobes lie on the sides of the larynx and trachea, joined by the isthmus over the 2nd to 4th tracheal rings. It moves up when you swallow because it is enclosed in the pretracheal fascia.",
+     "marks": 1,
+     "opts": [
+      "Thyroid gland",
+      "Parathyroid gland",
+      "Thymus",
+      "Thyriod gland",
+      "Thryoid gland",
+      "Parrathyroid gland"
+     ]
+    }
+   ],
+   "order": 156
   },
   {
    "id": "MP-09~1",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 152",
+   "title": "Mock station 157",
    "view": "Seen end-on. The front of the bone is at the top.",
    "lead": "",
    "name": "Cervical vertebra (part 1 of 2)",
@@ -13111,13 +13853,101 @@
      ]
     }
    ],
-   "order": 152
+   "order": 157
+  },
+  {
+   "id": "MM-02~2",
+   "spec": "model",
+   "system": "resp",
+   "title": "Mock station 158",
+   "view": "Cut surface of one half. The front of the larynx is on the right.",
+   "lead": "",
+   "name": "Larynx: cut in half (model) (part 2 of 3)",
+   "image": {
+    "src": "img/sc/mast-m02-900.webp",
+    "w": 409,
+    "h": 900,
+    "src2x": "img/sc/mast-m02-1400.webp",
+    "w2x": 620,
+    "alt": "One half of a larynx model cut in the midline, seen from the cut surface, with the front on the right",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "larynx sagittal.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "from": "MM-02",
+   "src": "mastery",
+   "tag": "DOMiNANCE Original",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "pins": [
+    {
+     "x": 0.5597,
+     "y": 0.4842,
+     "c": "red"
+    },
+    {
+     "x": 0.271,
+     "y": 0.4828,
+     "c": "blue"
+    }
+   ],
+   "questions": [
+    {
+     "k": "1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Infraglottic cavity",
+     "opts": [
+      "Infraglottic cavity",
+      "Vocal fold",
+      "Vestibular fold",
+      "Infraglotic cavity",
+      "Infraglottic caviti",
+      "Voccal fold"
+     ],
+     "explain": "The infraglottic cavity is the part of the larynx below the vocal folds, down to the cricoid.",
+     "pins": [
+      {
+       "x": 0.5597,
+       "y": 0.4842,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "2",
+     "type": "short",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Lamina of the cricoid cartilage",
+     "opts": [
+      "Lamina of the cricoid cartilage",
+      "Arytenoid muscle",
+      "Arch of the cricoid cartilage",
+      "Lamina of the cricold cartilage",
+      "Lamina of the crycoid cartilage",
+      "Arythenoid muscle"
+     ],
+     "explain": "The tall back part of the cricoid ring.",
+     "pins": [
+      {
+       "x": 0.271,
+       "y": 0.4828,
+       "c": "blue"
+      }
+     ]
+    }
+   ],
+   "order": 158
   },
   {
    "id": "GO-O16",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 153",
+   "title": "Mock station 159",
    "lead": "",
    "image": {
     "key": "grossorig/p17",
@@ -13221,13 +14051,166 @@
      ]
     }
    ],
-   "order": 153
+   "order": 159
+  },
+  {
+   "id": "GO-M04",
+   "spec": "model",
+   "system": "resp",
+   "title": "Mock station 160",
+   "lead": "",
+   "image": {
+    "key": "grossorig/r04",
+    "alt": "A torso model with the front chest wall removed, the lungs cut open, an area outlined in red and a tube outlined in blue",
+    "src": "img/sc/gorig-r04m-900.webp",
+    "w": 900,
+    "h": 602,
+    "src2x": "img/sc/gorig-r04m-1400.webp",
+    "w2x": 1400,
+    "credit": {
+     "by": "John Campbell",
+     "lic": "CC BY 2.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Lung_dissection_model_1.jpg",
+     "note": "resized; areas marked in the app"
+    }
+   },
+   "pointers": [],
+   "marks": [
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.232,
+       0.475
+      ],
+      [
+       0.425,
+       0.468
+      ],
+      [
+       0.425,
+       0.598
+      ],
+      [
+       0.226,
+       0.605
+      ]
+     ],
+     "a": 120
+    },
+    {
+     "t": "poly",
+     "p": [
+      [
+       0.477,
+       0.5
+      ],
+      [
+       0.53,
+       0.475
+      ],
+      [
+       0.548,
+       0.55
+      ],
+      [
+       0.548,
+       0.72
+      ],
+      [
+       0.52,
+       0.765
+      ],
+      [
+       0.49,
+       0.74
+      ],
+      [
+       0.474,
+       0.62
+      ]
+     ],
+     "c": "blue",
+     "a": 130
+    }
+   ],
+   "name": "Lungs and posterior mediastinum (model)",
+   "from": "GO-M04",
+   "src": "grossorig",
+   "tag": "DOMiNANCE Original",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "questions": [
+    {
+     "k": "a",
+     "text": "Identify the part of the lung outlined in red",
+     "type": "short",
+     "answer": "Middle lobe",
+     "accept": [
+      "middle lobe",
+      "right middle lobe",
+      "middle lobe of right lung"
+     ],
+     "explain": "The middle lobe lies between the horizontal fissure above and the oblique fissure below. Only the right lung has one.",
+     "marks": 1,
+     "opts": [
+      "Middle lobe",
+      "Upper lobe",
+      "Lower lobe",
+      "Lingula",
+      "Cardiac notch"
+     ]
+    },
+    {
+     "k": "c",
+     "text": "Identify the muscular tube outlined in blue",
+     "type": "short",
+     "answer": "Oesophagus",
+     "accept": [
+      "oesophagus",
+      "esophagus"
+     ],
+     "explain": "In the posterior mediastinum the oesophagus lies behind the trachea and the left atrium, with the descending aorta beside it on the left. An enlarged left atrium presses on it and can make swallowing difficult.",
+     "marks": 1,
+     "opts": [
+      "Oesophagus",
+      "Trachea",
+      "Thoracic duct",
+      "Oesophagous",
+      "Oesophagas",
+      "Trachae"
+     ]
+    },
+    {
+     "k": "e",
+     "text": "Name the large red vessel running down beside the blue tube",
+     "type": "short",
+     "answer": "Descending thoracic aorta",
+     "accept": [
+      "descending aorta",
+      "descending thoracic aorta",
+      "thoracic aorta",
+      "aorta"
+     ],
+     "explain": "It continues from the arch of the aorta at the level of T4, runs down on the left of the vertebral column and leaves through the aortic hiatus at T12.",
+     "marks": 1,
+     "opts": [
+      "Descending thoracic aorta",
+      "Left subclavian artery",
+      "Left pulmonary artery",
+      "Descending thorasic aorta",
+      "Descending thoraic aorta",
+      "Left subclavean artery"
+     ]
+    }
+   ],
+   "order": 160
   },
   {
    "id": "MP-08~2",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 154",
+   "title": "Mock station 161",
    "view": "Seen from above, skull cap removed. The face end is on the right.",
    "lead": "",
    "name": "Internal cranial base (part 2 of 2)",
@@ -13336,13 +14319,128 @@
      ]
     }
    ],
-   "order": 154
+   "order": 161
+  },
+  {
+   "id": "MM-02~1",
+   "spec": "model",
+   "system": "resp",
+   "title": "Mock station 162",
+   "view": "Cut surface of one half. The front of the larynx is on the right.",
+   "lead": "",
+   "name": "Larynx: cut in half (model) (part 1 of 3)",
+   "image": {
+    "src": "img/sc/mast-m02-900.webp",
+    "w": 409,
+    "h": 900,
+    "src2x": "img/sc/mast-m02-1400.webp",
+    "w2x": 620,
+    "alt": "One half of a larynx model cut in the midline, seen from the cut surface, with the front on the right",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "larynx sagittal.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "from": "MM-02",
+   "src": "mastery",
+   "tag": "DOMiNANCE Original",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "pins": [
+    {
+     "x": 0.6113,
+     "y": 0.4057,
+     "c": "red"
+    },
+    {
+     "x": 0.5097,
+     "y": 0.3588,
+     "c": "blue"
+    },
+    {
+     "x": 0.6919,
+     "y": 0.2164,
+     "c": "green"
+    }
+   ],
+   "questions": [
+    {
+     "k": "1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Vocal fold",
+     "opts": [
+      "Vocal fold",
+      "Infraglottic cavity",
+      "Vestibular fold",
+      "Thyroid cartilage",
+      "Voccal fold",
+      "Infraglotic cavity"
+     ],
+     "explain": "The vocal fold is the lower of the two folds on the inside of the larynx. Its free edge vibrates to make the voice.",
+     "pins": [
+      {
+       "x": 0.6113,
+       "y": 0.4057,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "2",
+     "type": "short",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Vestibular fold",
+     "opts": [
+      "Vestibular fold",
+      "Vocal fold",
+      "Infraglottic cavity",
+      "Vestibullar fold",
+      "Vestibuler fold",
+      "Voccal fold"
+     ],
+     "explain": "The vestibular (false vocal) fold is the upper fold. It does not make the voice.",
+     "pins": [
+      {
+       "x": 0.5097,
+       "y": 0.3588,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the green pin",
+     "answer": "Epiglottis",
+     "opts": [
+      "Epiglottis",
+      "Pre-epiglottic fat",
+      "Vocal fold",
+      "Epiglotis",
+      "Epiglottus",
+      "Pre-epiglotic fat"
+     ],
+     "explain": "In this cut model the cartilage of the epiglottis is the grey strip in the front wall of the upper larynx.",
+     "pins": [
+      {
+       "x": 0.6919,
+       "y": 0.2164,
+       "c": "green"
+      }
+     ]
+    }
+   ],
+   "order": 162
   },
   {
    "id": "GO-O17",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 155",
+   "title": "Mock station 163",
    "lead": "",
    "image": {
     "key": "grossorig/p18",
@@ -13430,13 +14528,128 @@
      ]
     }
    ],
-   "order": 155
+   "order": 163
+  },
+  {
+   "id": "MM-01~1",
+   "spec": "model",
+   "system": "resp",
+   "title": "Mock station 164",
+   "view": "Cut in the midline, seen from the left. The face is on the left.",
+   "lead": "",
+   "name": "Head and neck: midline section (model) (part 1 of 3)",
+   "image": {
+    "src": "img/sc/mast-m01-900.webp",
+    "w": 601,
+    "h": 900,
+    "src2x": "img/sc/mast-m01-1400.webp",
+    "w2x": 855,
+    "alt": "A model of the head and neck cut in the midline, seen from the left side: nasal cavity, mouth, pharynx and larynx",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "nasal cavity clear.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "from": "MM-01",
+   "src": "mastery",
+   "tag": "DOMiNANCE Original",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "pins": [
+    {
+     "x": 0.45,
+     "y": 0.215,
+     "c": "red"
+    },
+    {
+     "x": 0.43,
+     "y": 0.29,
+     "c": "blue"
+    },
+    {
+     "x": 0.69,
+     "y": 0.2,
+     "c": "green"
+    }
+   ],
+   "questions": [
+    {
+     "k": "1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Middle nasal concha",
+     "opts": [
+      "Middle nasal concha",
+      "Inferior nasal concha",
+      "Frontal sinus",
+      "Middle nasal choncha",
+      "Middle nasal conchea",
+      "Inferior nasal choncha"
+     ],
+     "explain": "The middle concha is a curled shelf of the ethmoid bone on the side wall of the nose. The space under it is the middle meatus.",
+     "pins": [
+      {
+       "x": 0.45,
+       "y": 0.215,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "2",
+     "type": "short",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Inferior nasal concha",
+     "opts": [
+      "Inferior nasal concha",
+      "Middle nasal concha",
+      "Hard palate",
+      "Inferior nasal choncha",
+      "Inferior nasal conchea",
+      "Middle nasal choncha"
+     ],
+     "explain": "The inferior concha is a separate bone. It is the largest concha and lies just above the floor of the nose.",
+     "pins": [
+      {
+       "x": 0.43,
+       "y": 0.29,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the green pin",
+     "answer": "Sphenoid sinus",
+     "opts": [
+      "Sphenoid sinus",
+      "Opening of the auditory tube",
+      "Nasopharynx",
+      "Spheniod sinus",
+      "Sphenold sinus",
+      "Opening of the auditary tube"
+     ],
+     "explain": "The sphenoid sinus is the air space in the body of the sphenoid bone, behind the top of the nasal cavity.",
+     "pins": [
+      {
+       "x": 0.69,
+       "y": 0.2,
+       "c": "green"
+      }
+     ]
+    }
+   ],
+   "order": 164
   },
   {
    "id": "MP-08~1",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 156",
+   "title": "Mock station 165",
    "view": "Seen from above, skull cap removed. The face end is on the right.",
    "lead": "",
    "name": "Internal cranial base (part 1 of 2)",
@@ -13545,13 +14758,128 @@
      ]
     }
    ],
-   "order": 156
+   "order": 165
+  },
+  {
+   "id": "MM-01~3",
+   "spec": "model",
+   "system": "resp",
+   "title": "Mock station 166",
+   "view": "Cut in the midline, seen from the left. The face is on the left.",
+   "lead": "",
+   "name": "Head and neck: midline section (model) (part 3 of 3)",
+   "image": {
+    "src": "img/sc/mast-m01-900.webp",
+    "w": 601,
+    "h": 900,
+    "src2x": "img/sc/mast-m01-1400.webp",
+    "w2x": 855,
+    "alt": "A model of the head and neck cut in the midline, seen from the left side: nasal cavity, mouth, pharynx and larynx",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "nasal cavity clear.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "from": "MM-01",
+   "src": "mastery",
+   "tag": "DOMiNANCE Original",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "pins": [
+    {
+     "x": 0.57,
+     "y": 0.39,
+     "c": "red"
+    },
+    {
+     "x": 0.4,
+     "y": 0.45,
+     "c": "blue"
+    },
+    {
+     "x": 0.4,
+     "y": 0.59,
+     "c": "green"
+    }
+   ],
+   "questions": [
+    {
+     "k": "1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Soft palate",
+     "opts": [
+      "Soft palate",
+      "Uvula",
+      "Opening of the auditory tube",
+      "Soft pallate",
+      "Soft palet",
+      "Uvulla"
+     ],
+     "explain": "The soft palate is the muscular back part of the roof of the mouth. It hangs down behind the hard palate.",
+     "pins": [
+      {
+       "x": 0.57,
+       "y": 0.39,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "2",
+     "type": "short",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Tongue",
+     "opts": [
+      "Tongue",
+      "Hyoid bone",
+      "Hard palate",
+      "Inferior nasal concha",
+      "Lingual tonsil",
+      "Hyiod bone"
+     ],
+     "explain": "The tongue is a mass of muscle filling the mouth, anchored to the mandible and hyoid.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.45,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the green pin",
+     "answer": "Hyoid bone",
+     "opts": [
+      "Hyoid bone",
+      "Epiglottis",
+      "Tongue",
+      "Hyiod bone",
+      "Hioid bone",
+      "Epiglotis"
+     ],
+     "explain": "The hyoid is a U-shaped bone in the front of the neck that does not join any other bone.",
+     "pins": [
+      {
+       "x": 0.4,
+       "y": 0.59,
+       "c": "green"
+      }
+     ]
+    }
+   ],
+   "order": 166
   },
   {
    "id": "GO-O18",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 157",
+   "title": "Mock station 167",
    "lead": "",
    "image": {
     "key": "grossorig/w19",
@@ -13604,13 +14932,129 @@
      ]
     }
    ],
-   "order": 157
+   "order": 167
+  },
+  {
+   "id": "MM-01~2",
+   "spec": "model",
+   "system": "resp",
+   "title": "Mock station 168",
+   "view": "Cut in the midline, seen from the left. The face is on the left.",
+   "lead": "",
+   "name": "Head and neck: midline section (model) (part 2 of 3)",
+   "image": {
+    "src": "img/sc/mast-m01-900.webp",
+    "w": 601,
+    "h": 900,
+    "src2x": "img/sc/mast-m01-1400.webp",
+    "w2x": 855,
+    "alt": "A model of the head and neck cut in the midline, seen from the left side: nasal cavity, mouth, pharynx and larynx",
+    "credit": {
+     "by": "photo supplied to DOMiNANCE",
+     "lic": "used with permission",
+     "url": "",
+     "note": "nasal cavity clear.jpg; labels removed, pins added in the app"
+    }
+   },
+   "pointers": [],
+   "from": "MM-01",
+   "src": "mastery",
+   "tag": "DOMiNANCE Original",
+   "set": "mock-orig",
+   "prac": "mock-all",
+   "pins": [
+    {
+     "x": 0.62,
+     "y": 0.305,
+     "c": "red"
+    },
+    {
+     "x": 0.62,
+     "y": 0.305,
+     "c": "blue"
+    },
+    {
+     "x": 0.3,
+     "y": 0.33,
+     "c": "green"
+    }
+   ],
+   "questions": [
+    {
+     "k": "1",
+     "type": "short",
+     "text": "Identify the structure at the red pin",
+     "answer": "Opening of the auditory tube",
+     "opts": [
+      "Opening of the auditory tube",
+      "Lamina of the cricoid cartilage",
+      "Soft palate",
+      "Opening of the auditary tube",
+      "Opening of the auditry tube",
+      "Lamina of the cricold cartilage"
+     ],
+     "explain": "The pharyngeal opening of the auditory tube lies on the side wall of the nasopharynx, about 1 cm behind the inferior concha.",
+     "pins": [
+      {
+       "x": 0.62,
+       "y": 0.305,
+       "c": "red"
+      }
+     ]
+    },
+    {
+     "k": "2",
+     "type": "short",
+     "text": "Identify the structure at the blue pin",
+     "answer": "Torus tubarius",
+     "opts": [
+      "Torus tubarius",
+      "Salpingopharyngeal fold",
+      "Torus levatorius",
+      "Torus tubaris",
+      "Torus tubarious",
+      "Salpingopharingeal fold"
+     ],
+     "explain": "The torus tubarius is the end of the cartilage of the auditory tube, raised under the lining like a hood over the back of the opening. The salpingopharyngeal fold runs down from it, and the pharyngeal recess (fossa of Rosenmüller) lies behind it.",
+     "about": "Opening of the auditory tube",
+     "pins": [
+      {
+       "x": 0.62,
+       "y": 0.305,
+       "c": "blue"
+      }
+     ]
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the green pin",
+     "answer": "Hard palate",
+     "opts": [
+      "Hard palate",
+      "Inferior nasal concha",
+      "Tongue",
+      "Hard pallate",
+      "Hard palet",
+      "Inferior nasal choncha"
+     ],
+     "explain": "The hard palate is the bony front two thirds of the roof of the mouth and the floor of the nose.",
+     "pins": [
+      {
+       "x": 0.3,
+       "y": 0.33,
+       "c": "green"
+      }
+     ]
+    }
+   ],
+   "order": 168
   },
   {
    "id": "MP-07~3",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 158",
+   "title": "Mock station 169",
    "view": "Seen from behind. The hip end is on the right, the knee end on the left.",
    "lead": "",
    "name": "Femur: back view (part 3 of 3)",
@@ -13719,13 +15163,13 @@
      ]
     }
    ],
-   "order": 158
+   "order": 169
   },
   {
    "id": "GO-O19",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 159",
+   "title": "Mock station 170",
    "lead": "",
    "image": {
     "key": "grossorig/w20",
@@ -13774,13 +15218,13 @@
      ]
     }
    ],
-   "order": 159
+   "order": 170
   },
   {
    "id": "MP-07~2",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 160",
+   "title": "Mock station 171",
    "view": "Seen from behind. The hip end is on the right, the knee end on the left.",
    "lead": "",
    "name": "Femur: back view (part 2 of 3)",
@@ -13889,13 +15333,13 @@
      ]
     }
    ],
-   "order": 160
+   "order": 171
   },
   {
    "id": "GO-O20",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 161",
+   "title": "Mock station 172",
    "lead": "",
    "image": {
     "key": "grossorig/p21",
@@ -14003,13 +15447,13 @@
      ]
     }
    ],
-   "order": 161
+   "order": 172
   },
   {
    "id": "MP-07~1",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 162",
+   "title": "Mock station 173",
    "view": "Seen from behind. The hip end is on the right, the knee end on the left.",
    "lead": "",
    "name": "Femur: back view (part 1 of 3)",
@@ -14118,13 +15562,13 @@
      ]
     }
    ],
-   "order": 162
+   "order": 173
   },
   {
    "id": "GO-O21",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 163",
+   "title": "Mock station 174",
    "lead": "",
    "image": {
     "key": "grossorig/w22",
@@ -14178,13 +15622,13 @@
      ]
     }
    ],
-   "order": 163
+   "order": 174
   },
   {
    "id": "MP-06~3",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 164",
+   "title": "Mock station 175",
    "view": "Seen from behind. The shoulder end is at the top left, the elbow end at the bottom right.",
    "lead": "",
    "name": "Humerus: back view (part 3 of 3)",
@@ -14266,13 +15710,13 @@
      ]
     }
    ],
-   "order": 164
+   "order": 175
   },
   {
    "id": "GO-O22",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 165",
+   "title": "Mock station 176",
    "lead": "",
    "image": {
     "key": "grossorig/w23",
@@ -14319,13 +15763,13 @@
      ]
     }
    ],
-   "order": 165
+   "order": 176
   },
   {
    "id": "MP-06~2",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 166",
+   "title": "Mock station 177",
    "view": "Seen from behind. The shoulder end is at the top left, the elbow end at the bottom right.",
    "lead": "",
    "name": "Humerus: back view (part 2 of 3)",
@@ -14434,13 +15878,13 @@
      ]
     }
    ],
-   "order": 166
+   "order": 177
   },
   {
    "id": "GO-O23",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 167",
+   "title": "Mock station 178",
    "lead": "",
    "image": {
     "key": "grossorig/w25",
@@ -14509,13 +15953,13 @@
      ]
     }
    ],
-   "order": 167
+   "order": 178
   },
   {
    "id": "MP-06~1",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 168",
+   "title": "Mock station 179",
    "view": "Seen from behind. The shoulder end is at the top left, the elbow end at the bottom right.",
    "lead": "",
    "name": "Humerus: back view (part 1 of 3)",
@@ -14624,13 +16068,13 @@
      ]
     }
    ],
-   "order": 168
+   "order": 179
   },
   {
    "id": "GO-H01",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 169",
+   "title": "Mock station 180",
    "lead": "",
    "image": {
     "key": "grossorig/p04",
@@ -14774,13 +16218,13 @@
      ]
     }
    ],
-   "order": 169
+   "order": 180
   },
   {
    "id": "MP-05~2",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 170",
+   "title": "Mock station 181",
    "view": "Seen from behind. The shoulder end is at the top left.",
    "lead": "",
    "name": "Scapula: back view (part 2 of 2)",
@@ -14888,13 +16332,13 @@
      ]
     }
    ],
-   "order": 170
+   "order": 181
   },
   {
    "id": "GO-H02",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 171",
+   "title": "Mock station 182",
    "lead": "",
    "image": {
     "key": "grossorig/n04",
@@ -14996,13 +16440,13 @@
      ]
     }
    ],
-   "order": 171
+   "order": 182
   },
   {
    "id": "MP-05~1",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 172",
+   "title": "Mock station 183",
    "view": "Seen from behind. The shoulder end is at the top left.",
    "lead": "",
    "name": "Scapula: back view (part 1 of 2)",
@@ -15111,13 +16555,13 @@
      ]
     }
    ],
-   "order": 172
+   "order": 183
   },
   {
    "id": "GO-H03",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 173",
+   "title": "Mock station 184",
    "lead": "",
    "image": {
     "key": "grossorig/n05",
@@ -15202,13 +16646,13 @@
      ]
     }
    ],
-   "order": 173
+   "order": 184
   },
   {
    "id": "MP-04~3",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 174",
+   "title": "Mock station 185",
    "view": "Seen from above. The front is at the bottom.",
    "lead": "",
    "name": "Atlas (C1): from above (part 3 of 3)",
@@ -15317,13 +16761,13 @@
      ]
     }
    ],
-   "order": 174
+   "order": 185
   },
   {
    "id": "GO-H04",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 175",
+   "title": "Mock station 186",
    "lead": "",
    "image": {
     "key": "grossorig/n09",
@@ -15400,13 +16844,13 @@
      ]
     }
    ],
-   "order": 175
+   "order": 186
   },
   {
    "id": "MP-04~2",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 176",
+   "title": "Mock station 187",
    "view": "Seen from above. The front is at the bottom.",
    "lead": "",
    "name": "Atlas (C1): from above (part 2 of 3)",
@@ -15515,13 +16959,13 @@
      ]
     }
    ],
-   "order": 176
+   "order": 187
   },
   {
    "id": "GO-H05",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 177",
+   "title": "Mock station 188",
    "lead": "",
    "image": {
     "key": "grossorig/n14",
@@ -15598,13 +17042,13 @@
      ]
     }
    ],
-   "order": 177
+   "order": 188
   },
   {
    "id": "MP-04~1",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 178",
+   "title": "Mock station 189",
    "view": "Seen from above. The front is at the bottom.",
    "lead": "",
    "name": "Atlas (C1): from above (part 1 of 3)",
@@ -15713,13 +17157,13 @@
      ]
     }
    ],
-   "order": 178
+   "order": 189
   },
   {
    "id": "GO-H06",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 179",
+   "title": "Mock station 190",
    "lead": "",
    "image": {
     "key": "grossorig/n15",
@@ -15829,13 +17273,13 @@
      ]
     }
    ],
-   "order": 179
+   "order": 190
   },
   {
    "id": "MP-03~3",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 180",
+   "title": "Mock station 191",
    "view": "Seen from the side. The chin is on the right.",
    "lead": "",
    "name": "Mandible: side view (part 3 of 3)",
@@ -15917,13 +17361,13 @@
      ]
     }
    ],
-   "order": 180
+   "order": 191
   },
   {
    "id": "GO-H07",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 181",
+   "title": "Mock station 192",
    "lead": "",
    "image": {
     "key": "grossorig/n01",
@@ -16000,13 +17444,13 @@
      ]
     }
    ],
-   "order": 181
+   "order": 192
   },
   {
    "id": "MP-03~2",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 182",
+   "title": "Mock station 193",
    "view": "Seen from the side. The chin is on the right.",
    "lead": "",
    "name": "Mandible: side view (part 2 of 3)",
@@ -16088,13 +17532,13 @@
      ]
     }
    ],
-   "order": 182
+   "order": 193
   },
   {
    "id": "MP-01~1",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 183",
+   "title": "Mock station 194",
    "view": "Seen from the front. The body's right is on your left.",
    "lead": "",
    "name": "Bony pelvis: front view (part 1 of 5)",
@@ -16203,13 +17647,13 @@
      ]
     }
    ],
-   "order": 183
+   "order": 194
   },
   {
    "id": "MP-03~1",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 184",
+   "title": "Mock station 195",
    "view": "Seen from the side. The chin is on the right.",
    "lead": "",
    "name": "Mandible: side view (part 1 of 3)",
@@ -16318,13 +17762,13 @@
      ]
     }
    ],
-   "order": 184
+   "order": 195
   },
   {
    "id": "MP-01~2",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 185",
+   "title": "Mock station 196",
    "view": "Seen from the front. The body's right is on your left.",
    "lead": "",
    "name": "Bony pelvis: front view (part 2 of 5)",
@@ -16433,13 +17877,13 @@
      ]
     }
    ],
-   "order": 185
+   "order": 196
   },
   {
    "id": "MP-02~4",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 186",
+   "title": "Mock station 197",
    "view": "A left foot seen from above. Toes on the left, heel on the right.",
    "lead": "",
    "name": "Bones of the foot: from above (part 4 of 4)",
@@ -16521,13 +17965,13 @@
      ]
     }
    ],
-   "order": 186
+   "order": 197
   },
   {
    "id": "MP-01~3",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 187",
+   "title": "Mock station 198",
    "view": "Seen from the front. The body's right is on your left.",
    "lead": "",
    "name": "Bony pelvis: front view (part 3 of 5)",
@@ -16636,13 +18080,13 @@
      ]
     }
    ],
-   "order": 187
+   "order": 198
   },
   {
    "id": "MP-02~3",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 188",
+   "title": "Mock station 199",
    "view": "A left foot seen from above. Toes on the left, heel on the right.",
    "lead": "",
    "name": "Bones of the foot: from above (part 3 of 4)",
@@ -16765,13 +18209,13 @@
      ]
     }
    ],
-   "order": 188
+   "order": 199
   },
   {
    "id": "MP-01~4",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 189",
+   "title": "Mock station 200",
    "view": "Seen from the front. The body's right is on your left.",
    "lead": "",
    "name": "Bony pelvis: front view (part 4 of 5)",
@@ -16853,13 +18297,13 @@
      ]
     }
    ],
-   "order": 189
+   "order": 200
   },
   {
    "id": "MP-02~2",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 190",
+   "title": "Mock station 201",
    "view": "A left foot seen from above. Toes on the left, heel on the right.",
    "lead": "",
    "name": "Bones of the foot: from above (part 2 of 4)",
@@ -16989,13 +18433,13 @@
      "side": "left"
     }
    ],
-   "order": 190
+   "order": 201
   },
   {
    "id": "MP-01~5",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 191",
+   "title": "Mock station 202",
    "view": "Seen from the front. The body's right is on your left.",
    "lead": "",
    "name": "Bony pelvis: front view (part 5 of 5)",
@@ -17077,13 +18521,13 @@
      ]
     }
    ],
-   "order": 191
+   "order": 202
   },
   {
    "id": "MP-02~1",
    "spec": "bone",
    "system": "bones",
-   "title": "Mock station 192",
+   "title": "Mock station 203",
    "view": "A left foot seen from above. Toes on the left, heel on the right.",
    "lead": "",
    "name": "Bones of the foot: from above (part 1 of 4)",
@@ -17206,7 +18650,7 @@
      "side": "left"
     }
    ],
-   "order": 192
+   "order": 203
   }
  ]
 }

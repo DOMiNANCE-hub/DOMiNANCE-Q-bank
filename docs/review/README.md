@@ -121,3 +121,7 @@ Lab photos from the owner's Drive folder, cropped to the model (hands and backgr
 - Half marks, at the owner's call: "trachea" for the tracheal cartilage pin, "trachealis" for the membranous wall pin (muscle is painted red on these models; the pin is on the cream wall), "left costal margin" for the 8th costal cartilage pin.
 - Paired chest-wall muscles and the costal margin take the side rule (full marks with the side, half without). Bronchus intermedius is right-only, so no side is asked.
 - Held, not used: skull second set (pins not clear enough), green pin on the lungs model, the photo of the heart with only the right coronary pin (same conus pin as the valves photo), the lab number 14.
+
+### Head and neck sagittal model (LAB-HN01–13, 14 Dec 2026)
+
+The project owner placed or checked every pin on the head and neck pin page. The model now has 39 structures in 13 stations of three pins (red, blue, green), and replaces LAB-03 and LAB-04. Each station takes one pin from the nasal cavity or nasopharynx, one from the oral cavity and one from the larynx, so the pins do not crowd. The vocal fold and the pharyngeal tonsil were left unchecked, so they are out. The space between the lingual tonsil and the epiglottis is keyed as the vallecula: the foramen caecum lies further forward, at the apex of the sulcus terminalis.

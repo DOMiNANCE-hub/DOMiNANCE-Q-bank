@@ -359,14 +359,6 @@ LAB = [
         Q("1", "red", "Frontal bone", ["frontal bone", "frontal", "squamous part of frontal bone"], ["Frontal bone", "Parietal bone", "Nasal bone", "Zygomatic bone", "Sphenoid bone"], (0.62, 0.2)),
         Q("2", "blue", "Glabella", ["glabella"], ["Glabella", "Nasion", "Superciliary arch", "Frontal eminence", "Supraorbital margin"], (0.55, 0.33)),
         Q("3", "green", "Right orbit", ["right orbit", "right orbital cavity", "orbit right"], ["Right orbit", "Left orbit", "Right maxillary sinus", "Right temporal fossa", "Right nasal cavity"], (0.33, 0.43), paired=True)]),
-    ("LAB-03", "lab-headneck-sag", 350, 550, "resp", "Head and neck: sagittal section (lab model)", "Cut in the midline. The face is on the left.", [
-        Q("1", "red", "Frontal sinus", ["frontal sinus", "frontal air sinus"], ["Frontal sinus", "Sphenoid sinus", "Ethmoidal air cells", "Maxillary sinus", "Anterior cranial fossa"], (0.343, 0.095)),
-        Q("2", "blue", "Middle nasal concha", ["middle concha", "middle nasal concha", "middle turbinate"], ["Middle nasal concha", "Inferior nasal concha", "Superior nasal concha", "Middle meatus", "Nasal septum"], (0.5, 0.227)),
-        Q("3", "green", "Inferior nasal concha", ["inferior concha", "inferior nasal concha", "inferior turbinate"], ["Inferior nasal concha", "Middle nasal concha", "Inferior meatus", "Hard palate", "Superior nasal concha"], (0.43, 0.325))]),
-    ("LAB-04", "lab-headneck-sag", 350, 550, "resp", "Head and neck: sagittal section (lab model)", "Cut in the midline. The face is on the left.", [
-        Q("1", "red", "Sphenoid sinus", ["sphenoid sinus", "sphenoidal sinus", "sphenoidal air sinus"], ["Sphenoid sinus", "Frontal sinus", "Hypophyseal fossa", "Ethmoidal air cells", "Nasopharynx"], (0.671, 0.222)),
-        Q("2", "blue", "Hard palate", ["hard palate", "bony palate", "palatine process of maxilla"], ["Hard palate", "Soft palate", "Inferior nasal concha", "Tongue", "Alveolar process"], (0.357, 0.382)),
-        Q("3", "green", "Torus tubarius", ["torus tubarius", "tubal elevation", "tubal torus"], ["Torus tubarius", "Pharyngeal opening of the auditory tube", "Pharyngeal recess", "Salpingopharyngeal fold", "Adenoid (pharyngeal tonsil)"], (0.671, 0.345))]),
     ("LAB-05", "lab-thoracic-cage", 508, 900, "bones", "Thoracic cage (lab skeleton)", "Seen from the front. The body's right is on your left. Lab push pins.", [
         Q("1", "red", "Jugular notch", ["jugular notch", "suprasternal notch", "jugular notch of the manubrium"], ["Jugular notch", "Clavicular notch", "Sternal angle (angle of Louis)", "Costal notch", "Xiphisternal joint"]),
         Q("2", "green", "Sternal angle (angle of Louis)", ["sternal angle", "angle of louis", "louis angle", "manubriosternal joint", "manubriosternal junction"], ["Sternal angle (angle of Louis)", "Xiphisternal joint", "Jugular notch", "Body of the sternum", "Second costal cartilage"]),
@@ -406,6 +398,61 @@ LAB = [
         Q("2", "green", "Right pulmonary ligament", ["right pulmonary ligament", "right pulmonary ligaments"], ["Right pulmonary ligament", "Left pulmonary ligament", "Right phrenic nerve", "Right inferior pulmonary vein", "Mediastinal pleura"], paired=True),
         Q("3", "yellow", "Azygos vein", ["azygos vein", "arch of the azygos vein", "arch of azygos vein", "azygos arch", "vena azygos"], ["Azygos vein", "Hemiazygos vein", "Right pulmonary artery", "Superior vena cava", "Right main bronchus"])]),
 ]
+# Head and neck sagittal model: every pin placed or checked by the project owner on the pin page (14 Dec 2026).
+# (name, x, y, other accepted spellings). The vocal fold and pharyngeal tonsil were left unchecked, so they are out.
+HN = [
+    ("Frontal sinus", 0.343, 0.095, ["frontal air sinus"]),
+    ("Sphenoidal sinus", 0.69, 0.235, ["sphenoid sinus", "sphenoidal air sinus"]),
+    ("Atrium of the nasal cavity", 0.30, 0.255, ["atrium", "atrium of the middle meatus", "nasal atrium"]),
+    ("Superior nasal concha", 0.533, 0.18, ["superior concha", "superior turbinate"]),
+    ("Superior meatus", 0.60, 0.255, ["superior nasal meatus"]),
+    ("Middle nasal concha", 0.50, 0.227, ["middle concha", "middle turbinate"]),
+    ("Middle meatus", 0.52, 0.295, ["middle nasal meatus"]),
+    ("Inferior nasal concha", 0.43, 0.325, ["inferior concha", "inferior turbinate"]),
+    ("Inferior meatus", 0.45, 0.365, ["inferior nasal meatus"]),
+    ("Sphenoethmoidal recess", 0.592, 0.21, ["spheno-ethmoidal recess"]),
+    ("Pharyngeal opening of the pharyngotympanic tube", 0.667, 0.356, ["pharyngotympanic tube opening", "opening of the pharyngotympanic tube", "pharyngeal opening of the auditory tube", "opening of the auditory tube", "opening of the eustachian tube", "pharyngeal orifice of the auditory tube"]),
+    ("Torus tubarius", 0.661, 0.339, ["tubal elevation", "tubal torus"]),
+    ("Pharyngeal recess", 0.735, 0.36, ["fossa of rosenmuller", "fossa of rosenmüller", "lateral pharyngeal recess"]),
+    ("Salpingopalatine fold", 0.637, 0.364, ["salpingopalatine fold"]),
+    ("Salpingopharyngeal fold", 0.714, 0.388, ["salpingopharyngeal fold"]),
+    ("Orbicularis oris", 0.155, 0.511, ["orbicularis oris muscle"]),
+    ("Maxilla", 0.24, 0.385, ["maxillary bone"]),
+    ("Hard palate", 0.384, 0.39, ["bony palate"]),
+    ("Soft palate", 0.61, 0.415, ["velum", "velum palatinum"]),
+    ("Uvula", 0.673, 0.521, ["palatine uvula"]),
+    ("Tongue", 0.44, 0.473, ["body of the tongue", "dorsum of the tongue"]),
+    ("Mandible", 0.24, 0.57, ["body of the mandible", "symphysis menti"]),
+    ("Genioglossus", 0.42, 0.58, ["genioglossus muscle"]),
+    ("Geniohyoid", 0.36, 0.636, ["geniohyoid muscle"]),
+    ("Mylohyoid", 0.265, 0.648, ["mylohyoid muscle"]),
+    ("Palatoglossal fold", 0.628, 0.559, ["palatoglossal arch", "anterior pillar of the fauces", "anterior faucial pillar"]),
+    ("Palatine tonsil", 0.658, 0.576, ["faucial tonsil", "tonsil"]),
+    ("Palatopharyngeal fold", 0.688, 0.563, ["palatopharyngeal arch", "posterior pillar of the fauces", "posterior faucial pillar"]),
+    ("Lingual tonsil", 0.57, 0.60, ["lingual tonsils"]),
+    ("Vallecula", 0.555, 0.65, ["epiglottic vallecula", "valleculae"]),
+    ("Hyoid bone", 0.43, 0.665, ["hyoid", "body of the hyoid bone", "body of hyoid"]),
+    ("Epiglottis", 0.577, 0.688, ["epiglottic cartilage"]),
+    ("Thyroid cartilage", 0.385, 0.79, ["lamina of the thyroid cartilage"]),
+    ("Vestibular fold", 0.521, 0.782, ["false vocal fold", "false vocal cord", "false fold", "ventricular fold"]),
+    ("Arch of the cricoid cartilage", 0.44, 0.91, ["cricoid arch", "arch of cricoid", "arch of cricoid cartilage", "anterior arch of the cricoid cartilage"]),
+    ("Lamina of the cricoid cartilage", 0.63, 0.89, ["cricoid lamina", "lamina of cricoid", "lamina of cricoid cartilage", "posterior lamina of the cricoid cartilage"]),
+    ("Arytenoid muscle", 0.63, 0.82, ["arytenoid", "arytenoideus", "transverse arytenoid", "interarytenoid muscle", "transverse arytenoid muscle"]),
+    ("Tracheal cartilage", 0.464, 0.96, ["tracheal ring", "cartilage of the trachea", "tracheal cartilages"]),
+    ("Thyroid gland", 0.426, 0.964, ["isthmus of the thyroid gland", "thyroid"]),
+]
+HN_COL = ["red", "blue", "green"]
+_n = (len(HN) + 2) // 3
+for j in range(_n):
+    picks = [i for i in (j, j + _n, j + 2 * _n) if i < len(HN)]  # spread each station over the model so pins do not crowd
+    qs = []
+    for k, i in enumerate(picks):
+        nm, x, y, alt = HN[i]
+        near = [HN[t][0] for t in sorted(range(len(HN)), key=lambda t: abs(t - i)) if t != i][:4]  # neighbours in the list are the look-alikes
+        qs.append(Q(str(k + 1), HN_COL[k], nm, [nm.lower()] + alt, [nm] + near, (x, y)))
+    LAB.append(("LAB-HN%02d" % (j + 1), "lab-headneck-sag", 350, 550, "resp", "Head and neck: sagittal section (lab model)",
+                "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.", qs))
+
 for sid, img, w, h, sysid, name, view, qs in LAB:
     for q in qs:
         lateral(q, q.pop("_paired", False))
