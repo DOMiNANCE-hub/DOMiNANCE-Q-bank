@@ -320,8 +320,8 @@ def system_of(s):
 PIN_AT = {
     ("MP-20", "Frontal bone"): {"x": .36, "y": .26},       # forehead, clear of the glabella
     ("MP-20", "Glabella"): {"x": .50, "y": .365},          # between the brows, above the root of the nose
-    ("MM-01", "Opening of the auditory tube"): {"x": .63, "y": .32},
-    ("MM-01", "Torus tubarius"): {"x": .665, "y": .31},    # the ridge over and behind the opening
+    ("MM-01", "Opening of the auditory tube"): {"x": .632, "y": .322},
+    ("MM-01", "Torus tubarius"): {"x": .633, "y": .299},     # the elevation above the opening
 }
 
 stations = []
