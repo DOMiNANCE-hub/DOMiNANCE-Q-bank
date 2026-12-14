@@ -399,7 +399,7 @@ LAB = [
         Q("3", "yellow", "Azygos vein", ["azygos vein", "arch of the azygos vein", "arch of azygos vein", "azygos arch", "vena azygos"], ["Azygos vein", "Hemiazygos vein", "Right pulmonary artery", "Superior vena cava", "Right main bronchus"])]),
 ]
 # Head and neck sagittal model: every pin placed or checked by the project owner on the pin page (14 Dec 2026).
-# (name, x, y, other accepted spellings). The vocal fold and pharyngeal tonsil were left unchecked, so they are out.
+# (name, x, y, other accepted spellings).
 HN = [
     ("Frontal sinus", 0.343, 0.095, ["frontal air sinus"]),
     ("Sphenoidal sinus", 0.69, 0.235, ["sphenoid sinus", "sphenoidal air sinus"]),
@@ -416,6 +416,7 @@ HN = [
     ("Pharyngeal recess", 0.735, 0.36, ["fossa of rosenmuller", "fossa of rosenmüller", "lateral pharyngeal recess"]),
     ("Salpingopalatine fold", 0.637, 0.364, ["salpingopalatine fold"]),
     ("Salpingopharyngeal fold", 0.714, 0.388, ["salpingopharyngeal fold"]),
+    ("Pharyngeal tonsil", 0.76, 0.32, ["adenoid", "adenoids", "nasopharyngeal tonsil"]),
     ("Orbicularis oris", 0.155, 0.511, ["orbicularis oris muscle"]),
     ("Maxilla", 0.24, 0.385, ["maxillary bone"]),
     ("Hard palate", 0.384, 0.39, ["bony palate"]),
@@ -435,6 +436,7 @@ HN = [
     ("Epiglottis", 0.577, 0.688, ["epiglottic cartilage"]),
     ("Thyroid cartilage", 0.385, 0.79, ["lamina of the thyroid cartilage"]),
     ("Vestibular fold", 0.521, 0.782, ["false vocal fold", "false vocal cord", "false fold", "ventricular fold"]),
+    ("Vocal fold", 0.50, 0.82, ["true vocal fold", "true vocal cord", "vocal cord", "true fold"]),
     ("Arch of the cricoid cartilage", 0.44, 0.91, ["cricoid arch", "arch of cricoid", "arch of cricoid cartilage", "anterior arch of the cricoid cartilage"]),
     ("Lamina of the cricoid cartilage", 0.63, 0.89, ["cricoid lamina", "lamina of cricoid", "lamina of cricoid cartilage", "posterior lamina of the cricoid cartilage"]),
     ("Arytenoid muscle", 0.63, 0.82, ["arytenoid", "arytenoideus", "transverse arytenoid", "interarytenoid muscle", "transverse arytenoid muscle"]),
