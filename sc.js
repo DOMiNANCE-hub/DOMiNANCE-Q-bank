@@ -278,7 +278,9 @@
   function markTyped(k, s) { s.questions.filter(typable).forEach(q => { const t = SC.run.typed[k + ':' + q.k]; if (t && t.res !== 'self' && !t.mcq) t.res = check(q, t.text); }); }
   function reveal() {
     const R = SC.run, s = cur(); commitTyped(); stopTimer();
-    markTyped(keyOf(s), s); R.shown[R.idx] = true; save(); keepScroll(D.render);
+    markTyped(keyOf(s), s); R.shown[R.idx] = true;
+    if (autoMarked(s, R) && !exam(R) && !R.reviewing) rate(keyOf(s), suggest(s, R)); // practice: marked now, so a miss comes back at the end as before
+    save(); keepScroll(D.render);
   }
   const keepScroll = f => { const y = window.scrollY; f(); window.scrollTo(0, y); };
   function revealOne(k) { // one part (a, b, c...) at a time; once every part is open, the station counts as answered
@@ -1078,7 +1080,7 @@
         case 'scpart': { el.parentNode.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === el))); el.closest('.screpov').dataset.k = el.dataset.v; break; }
         case 'scrsend': sendReport(el.closest('.screpov')); break;
         case 'scjump': { const o = el.closest('.overlay'); if (o) o.remove(); commitTyped(); R.idx = +el.dataset.i; R.left = null; R.deadline = null; save(); D.render(); scrollTo(0, 0); break; }
-        case 'sccount': { const t = R.typed[el.dataset.key]; if (t) t.res = 'self'; save(); D.render(); break; }
+        case 'sccount': { const t = R.typed[el.dataset.key]; if (t) t.res = 'self'; const st = cur(); if (st && autoMarked(st, R) && R.rating[keyOf(st)]) R.rating[keyOf(st)] = suggest(st, R); save(); D.render(); break; }
         case 'scexit': commitTyped(); save(); exitSheet(); break;
         case 'scleave': { if (!exam(R)) R.deadline = null; const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); commitTyped(); save(); stopTimer(); D.go(D.baseHash(R.route, 'course') + '/sc'); D.toast('Progress saved. Resume it from Steeplechase'); break; }
         case 'scend': { const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); if (mcqMode(SC.run)) mqFinish(); else finish(); break; }
