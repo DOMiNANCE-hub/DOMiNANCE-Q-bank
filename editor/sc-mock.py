@@ -685,9 +685,17 @@ def kind(t):
     return w[-1] if w else ""
 
 
+def words(t):
+    return frozenset(w for w in re.findall(r"[a-z0-9]+", re.sub(r"\(.*?\)", "", t.lower())) if w not in {"the", "of", "a", "an", "and"})
+
+
 def ok_dis(q, o):
     bad = {norm(x) for x in [q["answer"]] + list(q.get("accept") or []) + list(q.get("half") or [])}
-    return norm(o) not in bad and norm(o) not in {norm(x) for x in q["opts"]}
+    if norm(o) in bad or norm(o) in {norm(x) for x in q["opts"]}:
+        return False
+    # not a reworded copy of an option already there, nor the answer's whole or its part ("Radius" beside "Head of the radius")
+    w = words(o)
+    return bool(w) and not any(v and (w <= v or v <= w) for v in (words(x) for x in [q["answer"]] + q["opts"]))
 
 
 by_region = {}
@@ -705,6 +713,11 @@ for s_ in order:
                 break
             if ok_dis(q, o):
                 q["opts"].append(o)
+# a station split into parts shows only the pins its own questions ask about
+for s_ in order:
+    asked = {m.group(1) for q in s_["questions"] for m in [re.search(r"\b(red|blue|green|yellow|purple|orange) pin", q.get("text", ""))] if m}
+    if s_.get("pins") and asked and asked < {p["c"] for p in s_["pins"]}:
+        s_["pins"] = [p for p in s_["pins"] if p["c"] in asked]
 for n, s in enumerate(order, 1):
     s["order"] = n
     r = region_of(s)

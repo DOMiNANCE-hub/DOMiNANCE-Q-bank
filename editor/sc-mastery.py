@@ -1205,7 +1205,7 @@ ITEMS += [
         'The crista galli ("cock’s comb") is the sharp midline ridge of the ethmoid that sticks up between the two cribriform plates.',
         [fu('Which fold of dura is attached to it?', ['Falx cerebri', 'Tentorium cerebelli', 'Falx cerebelli', 'Diaphragma sellae', 'Tentorial notch'],
             'The front end of the falx cerebri, the sickle-shaped fold of dura between the two cerebral hemispheres, is attached to the crista galli.')]),
-   part('Cribriform plate', .555, .60, ['Crista galli', 'Orbital plate of the frontal bone', 'Lesser wing of the sphenoid', 'Frontal crest'],
+   part('Cribriform plate', .555, .60, ['Crista galli', 'Frontal orbital plate', 'Lesser wing of the sphenoid', 'Frontal crest'],
         'The cribriform plate is the thin sieve-like bone on each side of the crista galli, full of small holes.',
         [fu('What passes through its holes?', ['Olfactory nerve filaments', 'Optic nerve fibres', 'Ophthalmic veins', 'Maxillary nerve branches', 'Anterior ethmoidal veins only'],
             'Bundles of olfactory nerve fibres pass up from the roof of the nose through the holes to the olfactory bulb.'),
