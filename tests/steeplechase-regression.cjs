@@ -370,7 +370,7 @@ test('HB2 mock lab models: owner-checked pins with directions, no repeated name 
     assert.ok(s.questions.length <= 3 && s.pins.every(p => typeof p.a === 'number'), s.id);
     assert.ok(fs.existsSync(s.image.src), s.image.src);
   }
-  assert.ok(!lp.pins.some(p => /interlobular|interalveolar/i.test(p.n)), 'septum pins are held');
+  assert.ok(!lp.pins.some(p => /interlobular|interalveolar/i.test(p.n)), 'septum pins are dropped');
   const pd = st.flatMap(s => s.questions).find(q => q.answer === 'Right parotid duct');
   assert.ok(pd.accept.includes("right stensen's duct") && pd.half.includes('parotid duct'));
 });

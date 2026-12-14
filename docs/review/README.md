@@ -144,7 +144,7 @@ The project owner placed or checked all 200 pins on the lab pin pages: names, si
 | Head and neck, front (HF) / right side (HL) | 4 / 3 | 11 / 9 |
 | Skull, front (SK) | 1 | 3 |
 
-- Held, not used: interlobular septum and interalveolar septum on the lobule model. The two pins sat almost on the same spot, and they are different structures (the interlobular septum is connective tissue between lobules; the interalveolar septum is the wall between neighbouring alveoli). They wait until the owner moves one.
+- Dropped at the owner's call (14 Dec 2026): interlobular septum and interalveolar septum on the lobule model. The two pins sat almost on the same spot, and they are different structures (the interlobular septum is connective tissue between lobules; the interalveolar septum is the wall between neighbouring alveoli).
 - Paired structures follow the mock rule: with the side, full marks; without it, half. Lobes and fissures named with a side get half for the side-less name too. Heart chambers and the left apicoposterior segmental bronchus are not treated as laterality.
 - Kept at the owner's call although flagged: left recurrent laryngeal nerve on the bronchial tree from behind.
 - Other accepted names include moderator band, conus arteriosus, pectinate muscles, intermediate bronchus, Stensen's/Stenson's duct (half mark: parotid duct), cornu for horn and lobar for lobe bronchus. Trachealis earns half for the posterior membranous wall, as on LAB-13.
