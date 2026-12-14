@@ -802,12 +802,15 @@ for rid in [r[0] for r in REGIONS] + [None]:
         dealt[k] += 1
     s["title"] = "Mock station " + str(n)
 
-# The view says how the photo was taken; working out the body's right and left is the student's job, as in the exam
-# (owner, 14 Dec 2026). Practice mode keeps the side in its notes.
+# No orientation notes in the mock: as in the exam, working out the view and the sides is the student's job
+# (owner, 14 Dec 2026). Only instructions on what to answer stay. Practice mode keeps its notes.
+KEEP_VIEW = re.compile(r"^(Answer for|Only the (push )?pins count|Lab push pins?\.)")
 for s in order:
     if s.get("view"):
-        s["view"] = re.sub(r"\s*The (body|skull)'s right is on your (left|right)\.", "", s["view"]).strip()
-        if not s["view"]:
+        keep = [x for x in re.split(r"(?<=\.)\s+", s["view"]) if KEEP_VIEW.match(x)]
+        if keep:
+            s["view"] = " ".join(keep)
+        else:
             del s["view"]
 
 out = {"note": "Temporary HB2 identification mock, built by editor/sc-mock.py from gross.json (past stations), grossorig.json and mastery.json (DOMiNANCE Originals). Identification only; at most three structures per station. Edit the source files, then rebuild.",
