@@ -357,7 +357,8 @@
     const cr = '';
     if (big) return '<div class="scfig big">' + pic + cr + '</div>';
     // fixed-shape stage: every image, whatever its shape, sits centred on the same dark stage
-    return '<div class="scstage" data-a="sczoom" role="button" tabindex="0" aria-label="Enlarge image">' + pic + '<span class="zhint">' + I.search + 'Zoom</span>' +
+    // only the Zoom button enlarges: a tap on the photo (or a near miss on a pin) does nothing
+    return '<div class="scstage">' + pic + '<button class="zhint" data-a="sczoom" aria-label="Enlarge image">' + I.search + 'Zoom</button>' +
       (s.marks && s.marks.length || pinSource(s) || (s.pointers || []).length ? '<button class="markbtn" data-a="scmarks" data-key="' + esc(keyOf(s)) + '" aria-pressed="' + !!SC.noMarks + '">' + (SC.noMarks ? 'Show marks' : 'Plain photo') + '</button>' : '') + '</div>' + (pinSource(s) ? '<p class="pinhint">Not sure where a pin points? Tap it to turn it round its tip.</p>' : '') + cr;
   }
   // a clear photomicrograph of the same specimen, from our Originals, linked through the shared Learn more topic

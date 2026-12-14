@@ -535,9 +535,9 @@ textarea.scin{resize:vertical}
 .sclead{font-weight:700;font-size:16px;margin:8px 0 4px;padding:10px 14px;border-left:3px solid var(--gold);background:var(--panel2);border-radius:0 10px 10px 0}
 .sctext{max-width:720px;margin:0 auto}
 /* steeplechase v2: stage, flashcards, rating, learn-more sheet */
-.scstage{position:relative;aspect-ratio:4/3;background:#11151f;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-in;margin:6px 0 10px;border:1px solid var(--edge)}
+.scstage{position:relative;aspect-ratio:4/3;background:#11151f;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:6px 0 10px;border:1px solid var(--edge)}
 .scpic{position:relative}.scpic img{display:block;width:100%;height:100%}.scpic svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.scstage .zhint{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;align-items:center;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}.scstage .zhint svg{width:14px;height:14px}
+.scstage .zhint{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;align-items:center;font:inherit;font-size:12px;padding:4px 10px;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;cursor:zoom-in;min-height:32px}.scstage .zhint svg{width:14px;height:14px}
 .scfig.big .scpic{width:100%}
 .scqs{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:10px}
 .scqs>li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px}.scqs .qk{font-weight:800;color:var(--gold)}.scqs>li>div>p{margin:0 0 6px;font-size:16px}
