@@ -339,7 +339,7 @@ for coll in ["gross", "grossorig", "mastery"]:
 LABCRED = {"by": "DOMiNANCE lab photo set", "lic": "used with permission", "url": "", "note": "cropped"}
 
 
-def Q(k, colour, answer, accept, opts, pin=None, paired=False, label=None, half=None):
+def Q(k, colour, answer, accept, opts, pin=None, paired=False, label=None, half=None, a=None):
     text = ("Identify the part labelled " + label) if label else ("Identify the structure at the " + colour + " pin")
     q = {"k": k, "type": "short", "text": text, "answer": answer,
          "accept": accept, "opts": opts, "marks": 1, "explain": ""}
@@ -349,6 +349,8 @@ def Q(k, colour, answer, accept, opts, pin=None, paired=False, label=None, half=
         q["_half"] = half
     if pin:
         q["pins"] = [{"x": pin[0], "y": pin[1], "c": colour}]
+        if a is not None:  # the direction the owner gave the pin on the review page, in degrees (0 = head to the right)
+            q["pins"][0]["a"] = a
     return q
 
 
@@ -359,14 +361,6 @@ LAB = [
         Q("1", "red", "Frontal bone", ["frontal bone", "frontal", "squamous part of frontal bone"], ["Frontal bone", "Parietal bone", "Nasal bone", "Zygomatic bone", "Sphenoid bone"], (0.62, 0.2)),
         Q("2", "blue", "Glabella", ["glabella"], ["Glabella", "Nasion", "Superciliary arch", "Frontal eminence", "Supraorbital margin"], (0.55, 0.33)),
         Q("3", "green", "Right orbit", ["right orbit", "right orbital cavity", "orbit right"], ["Right orbit", "Left orbit", "Right maxillary sinus", "Right temporal fossa", "Right nasal cavity"], (0.33, 0.43), paired=True)]),
-    ("LAB-03", "lab-headneck-sag", 350, 550, "resp", "Head and neck: sagittal section (lab model)", "Cut in the midline. The face is on the left.", [
-        Q("1", "red", "Frontal sinus", ["frontal sinus", "frontal air sinus"], ["Frontal sinus", "Sphenoid sinus", "Ethmoidal air cells", "Maxillary sinus", "Anterior cranial fossa"], (0.343, 0.095)),
-        Q("2", "blue", "Middle nasal concha", ["middle concha", "middle nasal concha", "middle turbinate"], ["Middle nasal concha", "Inferior nasal concha", "Superior nasal concha", "Middle meatus", "Nasal septum"], (0.5, 0.227)),
-        Q("3", "green", "Inferior nasal concha", ["inferior concha", "inferior nasal concha", "inferior turbinate"], ["Inferior nasal concha", "Middle nasal concha", "Inferior meatus", "Hard palate", "Superior nasal concha"], (0.43, 0.325))]),
-    ("LAB-04", "lab-headneck-sag", 350, 550, "resp", "Head and neck: sagittal section (lab model)", "Cut in the midline. The face is on the left.", [
-        Q("1", "red", "Sphenoid sinus", ["sphenoid sinus", "sphenoidal sinus", "sphenoidal air sinus"], ["Sphenoid sinus", "Frontal sinus", "Hypophyseal fossa", "Ethmoidal air cells", "Nasopharynx"], (0.671, 0.222)),
-        Q("2", "blue", "Hard palate", ["hard palate", "bony palate", "palatine process of maxilla"], ["Hard palate", "Soft palate", "Inferior nasal concha", "Tongue", "Alveolar process"], (0.357, 0.382)),
-        Q("3", "green", "Torus tubarius", ["torus tubarius", "tubal elevation", "tubal torus"], ["Torus tubarius", "Pharyngeal opening of the auditory tube", "Pharyngeal recess", "Salpingopharyngeal fold", "Adenoid (pharyngeal tonsil)"], (0.671, 0.345))]),
     ("LAB-05", "lab-thoracic-cage", 508, 900, "bones", "Thoracic cage (lab skeleton)", "Seen from the front. The body's right is on your left. Lab push pins.", [
         Q("1", "red", "Jugular notch", ["jugular notch", "suprasternal notch", "jugular notch of the manubrium"], ["Jugular notch", "Clavicular notch", "Sternal angle (angle of Louis)", "Costal notch", "Xiphisternal joint"]),
         Q("2", "green", "Sternal angle (angle of Louis)", ["sternal angle", "angle of louis", "louis angle", "manubriosternal joint", "manubriosternal junction"], ["Sternal angle (angle of Louis)", "Xiphisternal joint", "Jugular notch", "Body of the sternum", "Second costal cartilage"]),
@@ -406,6 +400,172 @@ LAB = [
         Q("2", "green", "Right pulmonary ligament", ["right pulmonary ligament", "right pulmonary ligaments"], ["Right pulmonary ligament", "Left pulmonary ligament", "Right phrenic nerve", "Right inferior pulmonary vein", "Mediastinal pleura"], paired=True),
         Q("3", "yellow", "Azygos vein", ["azygos vein", "arch of the azygos vein", "arch of azygos vein", "azygos arch", "vena azygos"], ["Azygos vein", "Hemiazygos vein", "Right pulmonary artery", "Superior vena cava", "Right main bronchus"])]),
 ]
+# Head and neck sagittal model: every pin placed or checked by the project owner on the pin page (14 Dec 2026).
+# (name, x, y, other accepted spellings).
+HN = [
+    ("Frontal sinus", 0.343, 0.095, ["frontal air sinus"]),
+    ("Sphenoidal sinus", 0.69, 0.235, ["sphenoid sinus", "sphenoidal air sinus"]),
+    ("Atrium of the nasal cavity", 0.30, 0.255, ["atrium", "atrium of the middle meatus", "nasal atrium"]),
+    ("Superior nasal concha", 0.533, 0.18, ["superior concha", "superior turbinate"]),
+    ("Superior meatus", 0.60, 0.255, ["superior nasal meatus"]),
+    ("Middle nasal concha", 0.50, 0.227, ["middle concha", "middle turbinate"]),
+    ("Middle meatus", 0.52, 0.295, ["middle nasal meatus"]),
+    ("Inferior nasal concha", 0.43, 0.325, ["inferior concha", "inferior turbinate"]),
+    ("Inferior meatus", 0.45, 0.365, ["inferior nasal meatus"]),
+    ("Sphenoethmoidal recess", 0.592, 0.21, ["spheno-ethmoidal recess"]),
+    ("Pharyngeal opening of the pharyngotympanic tube", 0.667, 0.356, ["pharyngotympanic tube opening", "opening of the pharyngotympanic tube", "pharyngeal opening of the auditory tube", "opening of the auditory tube", "opening of the eustachian tube", "pharyngeal orifice of the auditory tube"]),
+    ("Torus tubarius", 0.661, 0.339, ["tubal elevation", "tubal torus"]),
+    ("Pharyngeal recess", 0.735, 0.36, ["fossa of rosenmuller", "fossa of rosenmüller", "lateral pharyngeal recess"]),
+    ("Salpingopalatine fold", 0.637, 0.364, ["salpingopalatine fold"]),
+    ("Salpingopharyngeal fold", 0.714, 0.388, ["salpingopharyngeal fold"]),
+    ("Pharyngeal tonsil", 0.76, 0.32, ["adenoid", "adenoids", "nasopharyngeal tonsil"]),
+    ("Orbicularis oris", 0.155, 0.511, ["orbicularis oris muscle"]),
+    ("Maxilla", 0.24, 0.385, ["maxillary bone"]),
+    ("Hard palate", 0.384, 0.39, ["bony palate"]),
+    ("Soft palate", 0.61, 0.415, ["velum", "velum palatinum"]),
+    ("Uvula", 0.673, 0.521, ["palatine uvula"]),
+    ("Tongue", 0.44, 0.473, ["body of the tongue", "dorsum of the tongue"]),
+    ("Mandible", 0.24, 0.57, ["body of the mandible", "symphysis menti"]),
+    ("Genioglossus", 0.42, 0.58, ["genioglossus muscle"]),
+    ("Geniohyoid", 0.36, 0.636, ["geniohyoid muscle"]),
+    ("Mylohyoid", 0.265, 0.648, ["mylohyoid muscle"]),
+    ("Palatoglossal fold", 0.628, 0.559, ["palatoglossal arch", "anterior pillar of the fauces", "anterior faucial pillar"]),
+    ("Palatine tonsil", 0.658, 0.576, ["faucial tonsil", "tonsil"]),
+    ("Palatopharyngeal fold", 0.688, 0.563, ["palatopharyngeal arch", "posterior pillar of the fauces", "posterior faucial pillar"]),
+    ("Lingual tonsil", 0.57, 0.60, ["lingual tonsils"]),
+    ("Vallecula", 0.555, 0.65, ["epiglottic vallecula", "valleculae"]),
+    ("Hyoid bone", 0.43, 0.665, ["hyoid", "body of the hyoid bone", "body of hyoid"]),
+    ("Epiglottis", 0.577, 0.688, ["epiglottic cartilage"]),
+    ("Thyroid cartilage", 0.385, 0.79, ["lamina of the thyroid cartilage"]),
+    ("Vestibular fold", 0.521, 0.782, ["false vocal fold", "false vocal cord", "false fold", "ventricular fold"]),
+    ("Vocal fold", 0.50, 0.82, ["true vocal fold", "true vocal cord", "vocal cord", "true fold"]),
+    ("Arch of the cricoid cartilage", 0.44, 0.91, ["cricoid arch", "arch of cricoid", "arch of cricoid cartilage", "anterior arch of the cricoid cartilage"]),
+    ("Lamina of the cricoid cartilage", 0.63, 0.89, ["cricoid lamina", "lamina of cricoid", "lamina of cricoid cartilage", "posterior lamina of the cricoid cartilage"]),
+    ("Arytenoid muscle", 0.63, 0.82, ["arytenoid", "arytenoideus", "transverse arytenoid", "interarytenoid muscle", "transverse arytenoid muscle"]),
+    ("Tracheal cartilage", 0.464, 0.96, ["tracheal ring", "cartilage of the trachea", "tracheal cartilages"]),
+    ("Thyroid gland", 0.426, 0.964, ["isthmus of the thyroid gland", "thyroid"]),
+]
+HN_COL = ["red", "blue", "green"]
+_n = (len(HN) + 2) // 3
+for j in range(_n):
+    picks = [i for i in (j, j + _n, j + 2 * _n) if i < len(HN)]  # spread each station over the model so pins do not crowd
+    qs = []
+    for k, i in enumerate(picks):
+        nm, x, y, alt = HN[i]
+        near = [HN[t][0] for t in sorted(range(len(HN)), key=lambda t: abs(t - i)) if t != i][:4]  # neighbours in the list are the look-alikes
+        qs.append(Q(str(k + 1), HN_COL[k], nm, [nm.lower()] + alt, [nm] + near, (x, y)))
+    LAB.append(("LAB-HN%02d" % (j + 1), "lab-headneck-sag", 350, 550, "resp", "Head and neck: sagittal section (lab model)",
+                "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.", qs))
+
+# Other lab models and the "New ones" Drive folder: names, sides and pin directions placed or checked by the
+# project owner on the pin page (14 Dec 2026), stored in editor/lab-pins.json. Two pins there are held, not used:
+# interlobular and interalveolar septum on the lobule model sat almost on the same spot.
+LAB_ALT = {
+    "Musculi pectinati": ["pectinate muscles", "pectinate muscle", "musculi pectinati"],
+    "Opening of the coronary sinus": ["orifice of the coronary sinus", "ostium of the coronary sinus", "coronary sinus opening"],
+    "Opening of the inferior vena cava": ["orifice of the inferior vena cava", "inferior vena cava opening"],
+    "Tricuspid valve": ["right atrioventricular valve"],
+    "Mitral valve": ["bicuspid valve", "left atrioventricular valve"],
+    "Chordae tendineae": ["chorda tendinea", "chordae tendinae"],
+    "Anterior papillary muscle of the right ventricle": ["anterior papillary muscle"],
+    "Trabeculae carneae": ["trabecula carnea"],
+    "Muscular part of the interventricular septum": ["muscular interventricular septum", "muscular septum"],
+    "Membranous part of the interventricular septum": ["membranous interventricular septum", "membranous septum"],
+    "Pulmonary valve": ["pulmonary semilunar valve", "pulmonic valve"],
+    "Aortic vestibule": ["vestibule of the aorta"],
+    "Sinus venarum": ["sinus venarum cavarum", "smooth part of the right atrium"],
+    "Epicardium": ["visceral pericardium", "visceral layer of serous pericardium", "visceral layer of the serous pericardium"],
+    "Interatrial septum": ["atrial septum"],
+    "Anterolateral papillary muscle of the left ventricle": ["anterolateral papillary muscle"],
+    "Posteromedial papillary muscle of the left ventricle": ["posteromedial papillary muscle"],
+    "Carina": ["carina of the trachea", "tracheal carina"],
+    "Arch of the aorta": ["aortic arch"],
+    "Descending aorta": ["descending thoracic aorta", "thoracic aorta"],
+    "Brachiocephalic trunk": ["innominate artery"],
+    "Oesophagus": ["esophagus"],
+    "Central tendon of the diaphragm": ["central tendon"],
+    "Horizontal fissure": ["transverse fissure", "horizontal fissure of the right lung"],
+    "Coeliac trunk": ["celiac trunk", "coeliac axis", "celiac axis"],
+    "Manubrium": ["manubrium of the sternum", "manubrium sterni"],
+    "Body of the sternum": ["sternal body", "gladiolus"],
+    "Tracheal cartilage": ["tracheal ring", "cartilage of the trachea", "tracheal cartilages"],
+    "Annular ligament of the trachea": ["annular ligament", "anular ligament"],
+    "Bronchus intermedius": ["intermediate bronchus"],
+    "Posterior membranous wall of the trachea": ["membranous wall of the trachea", "posterior membranous wall"],
+    "Alveolar sac": ["alveolar saccule"],
+    "Alveoli": ["alveolus"],
+    "Branch of the pulmonary artery": ["pulmonary arteriole"],
+    "Capillary network": ["pulmonary capillaries", "capillary bed", "alveolar capillary network", "pulmonary capillary network"],
+    "Visceral pleura": ["pulmonary pleura"],
+    "Lymphatic vessel": ["lymph vessel", "lymphatic"],
+    "Tributary of the pulmonary vein": ["pulmonary venule"],
+    "Transverse arytenoid": ["arytenoid muscle", "interarytenoid", "transverse arytenoideus"],
+    "Conus elasticus": ["cricovocal membrane", "cricovocal ligament"],
+    "Hyoid bone": ["hyoid"],
+    "Thyroid gland": ["thyroid"],
+    "Right parotid duct": ["right stensen's duct", "right stenson's duct", "right stensen duct", "right stenson duct"],
+    "Left anterior scalene": ["left scalenus anterior"],
+    "Right middle scalene": ["right scalenus medius"],
+    "Right posterior scalene": ["right scalenus posterior"],
+    "Left triticeal cartilage": ["left triticeous cartilage"],
+}
+LAB_HALF = {  # less specific names: half a mark (the trachealis is red on these models, as with LAB-13)
+    "Posterior membranous wall of the trachea": ["trachealis", "trachealis muscle"],
+}
+NOT_PAIRED = re.compile(r"apicoposterior|atrium|ventricle", re.I)  # left lung only, or a heart chamber: the side is the name, not laterality
+LAB_IDS = {"heart": "HT", "lungs": "LG", "torso": "TO", "wall": "CW", "bronchant": "BA", "bronchpost": "BP", "alv": "AL",
+           "larynxpost": "LP", "larynxobl": "LO", "headfront": "HF", "headlat": "HL", "skull": "SK"}
+
+
+def lab_names(nm):
+    """The answer itself, the parts of a name with a bracketed alternative, and spellings without 'the'."""
+    out = [nm.lower()]
+    m = re.match(r"(.+?)\s*\((.+)\)$", nm)
+    if m:
+        out += [m.group(1).lower(), m.group(2).lower()]
+    out += [x.lower() for x in LAB_ALT.get(nm, [])]
+    more = []
+    for x in out:
+        more.append(re.sub(r"\bthe ", "", x))
+        if " horn" in x:
+            more.append(x.replace(" horn", " cornu"))
+        if "lobe bronchus" in x:
+            more.append(x.replace("lobe bronchus", "lobar bronchus"))
+    return [x for x in dict.fromkeys(out + more)]
+
+
+_lp = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lab-pins.json"), encoding="utf-8"))
+for mk, md in _lp["models"].items():
+    pins = [p for p in _lp["pins"] if p["m"] == mk]
+    allnames = list(dict.fromkeys(p["n"] for p in pins))
+    n = (len(pins) + 2) // 3
+    groups = [[i for i in (j, j + n, j + 2 * n) if i < len(pins)] for j in range(n)]
+    # the same name twice in one station would give one answer away: swap with the next station until it is gone
+    for g in range(len(groups)):
+        for t in range(len(groups[g])):
+            names = [pins[i]["n"] for i in groups[g]]
+            if names.count(pins[groups[g][t]]["n"]) > 1:
+                for h in range(len(groups)):
+                    if h == g or t >= len(groups[h]):
+                        continue
+                    a_, b_ = groups[g][t], groups[h][t]
+                    if pins[b_]["n"] not in names and pins[a_]["n"] not in [pins[i]["n"] for k, i in enumerate(groups[h]) if k != t]:
+                        groups[g][t], groups[h][t] = b_, a_
+                        break
+    for j, g in enumerate(groups):
+        qs = []
+        for k, i in enumerate(g):
+            p = pins[i]
+            nm = p["n"]
+            ix = allnames.index(nm)
+            near = [x for x in sorted(allnames, key=lambda x: abs(allnames.index(x) - ix)) if x != nm][:4]
+            sided_ = bool(SIDE.search(nm)) and not NOT_PAIRED.search(nm)
+            half = list(LAB_HALF.get(nm, []))
+            if sided_ and re.search(r"lobe|fissure", nm, re.I):  # lateral() leaves lobes and fissures alone: same rule by hand
+                half.append(re.sub(r"\s+", " ", SIDE.sub("", nm.replace(" of the right lung", "").replace(" of the left lung", ""))).strip())
+            qs.append(Q(str(k + 1), HN_COL[k], nm, lab_names(nm), [nm] + near, (p["x"], p["y"]), paired=sided_, half=half or None, a=p.get("a")))
+        LAB.append(("LAB-%s%02d" % (LAB_IDS[mk], j + 1), md["img"], md["w"], md["h"], md["system"], md["name"], md["view"], qs))
+
 for sid, img, w, h, sysid, name, view, qs in LAB:
     for q in qs:
         lateral(q, q.pop("_paired", False))
@@ -431,6 +591,39 @@ while any(by_sys.values()):
         if by_sys[sid]:
             order.append(by_sys[sid].pop(0 if i % 2 == 0 else -1))
     i += 1
+# spellings that mean the same: upper/superior and lower/inferior lobe, and a muscle named with or without "muscle"
+MUSCLE = re.compile(r"(papillary|(sterno|omo|mylo|genio|thyro)hyoid|sternothyroid|pectoralis|serratus|intercostal|transversus|rectus abdominis|oblique|glossus|arytenoid|scalene|sternocleidomastoid|trapezius|orbicularis|zygomaticus|masseter|buccinator|temporalis|frontalis|occipitalis|splenius|levator|depressor|mentalis|nasalis|vocalis|thyroarytenoid|cricothyroid|subclavius|deltoid|platysma|diaphragm$)")
+NOT_MUSCLE = re.compile(r"bone|cartilage|vein|artery|nerve|sinus|gland|ligament|membrane|fold|horn|sheath|fascia|duct|line|foramen|tendon|crus")
+
+
+def same_names(q):
+    ex = []
+    for x in [q["answer"]] + list(q.get("accept") or []):
+        lx = x.lower()
+        for a, b in (("upper lobe", "superior lobe"), ("lower lobe", "inferior lobe")):
+            if a in lx:
+                ex.append(lx.replace(a, b))
+        if lx.endswith(" muscle"):
+            if MUSCLE.search(lx[:-7]):  # "pectinate muscle" stays whole: "pectinate" alone names nothing
+                ex.append(lx[:-7])
+        elif MUSCLE.search(lx) and not NOT_MUSCLE.search(lx) and "muscle" not in lx:
+            ex.append(lx + " muscle")
+    acc = list(q.get("accept") or [])
+    q["accept"] = acc + [e for e in dict.fromkeys(ex) if e not in acc and e != q["answer"].lower()]
+    if q.get("half"):
+        hx = []
+        for h in q["half"]:
+            for a, b in (("upper lobe", "superior lobe"), ("lower lobe", "inferior lobe")):
+                if a in h:
+                    hx.append(h.replace(a, b))
+            if MUSCLE.search(h) and not NOT_MUSCLE.search(h) and "muscle" not in h:
+                hx.append(h + " muscle")
+        q["half"] = sorted(set(q["half"]) | set(hx))
+
+
+for s_ in order:
+    for q in s_["questions"]:
+        same_names(q)
 for n, s in enumerate(order, 1):
     s["order"] = n
     s["title"] = "Mock station " + str(n)

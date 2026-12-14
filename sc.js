@@ -137,6 +137,7 @@
     const out = ps.map((p, i) => {
       const [x, y] = tips[i], c = PINC[p.c] || p.c; let hx, hy;
       if (p.hx != null) { hx = p.hx * w; hy = p.hy * h; }
+      else if (p.a != null) { const a = p.a * Math.PI / 180; hx = Math.min(w - r * 1.6, Math.max(r * 1.6, x + Math.cos(a) * L)); hy = Math.min(h - r * 1.6, Math.max(r * 1.6, y + Math.sin(a) * L)); }  // a direction set by the reviewer, in degrees (0 = right, 90 = down)
       else { let best = -1;
         for (let k = 0; k < 16; k++) { const a = -Math.PI / 2 + k * Math.PI / 8, cx = x + Math.cos(a) * L, cy = y + Math.sin(a) * L;
           if (cx < r * 1.6 || cy < r * 1.6 || cx > w - r * 1.6 || cy > h - r * 1.6) continue;

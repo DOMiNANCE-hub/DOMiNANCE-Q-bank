@@ -326,7 +326,7 @@ test('HB2 mock laterality: a paired structure without its side gets half; MCQs o
     // half marks: the name without its side, or a less specific name on the same side (never the other side)
     assert.ok(q.half.length && q.half.some(h => !/\b(right|left)\b/.test(h)) && q.half.every(h => !new RegExp('\\b' + (q.side === 'right' ? 'left' : 'right') + '\\b').test(h)), q.answer);
     assert.ok((q.accept || []).every(a => new RegExp('\\b' + q.side + '\\b', 'i').test(a)), q.answer + ': every full-mark spelling carries the side');
-    if (q.opts) assert.ok(q.opts.some(o => new RegExp('\\b' + (q.side === 'right' ? 'left' : 'right') + '\\b', 'i').test(o) && o.toLowerCase().replace(/^(left|right) /, '') === q.opts[0].toLowerCase().replace(/^(left|right) /, '')), q.answer + ': other side offered');
+    if (q.opts) assert.ok(q.opts.some(o => new RegExp('\\b' + (q.side === 'right' ? 'left' : 'right') + '\\b', 'i').test(o) && o.toLowerCase().replace(/\b(left|right) /, '') === q.opts[0].toLowerCase().replace(/\b(left|right) /, '')), q.answer + ': other side offered');
   }
   const js = fs.readFileSync('sc.js', 'utf8');
   assert.ok(js.includes("return 'half'") && js.includes("res(q) === 'half' ? 0.5"));
@@ -347,4 +347,30 @@ test('HB2 mock: sides from the station itself, structure-specific misspellings, 
   assert.ok(has('Nasopharnyx') && has('Olecrenon fossa') && has('Thyriod cartilage'));
   // everyday words are never the misspelt part
   assert.ok(!all.some(x => x.opts.some(o => /\b(lwoer|Frist|uppre)\b/.test(o))));
+});
+
+test('HB2 mock: same-meaning names (upper/superior lobe, with or without "muscle") and reviewer-set pin direction', () => {
+  const qs = read('mock').stations.flatMap(s => s.questions);
+  const names = q => [q.answer.toLowerCase(), ...(q.accept || [])];
+  const lobe = qs.filter(q => names(q).some(a => /upper lobe/.test(a)));
+  assert.ok(lobe.length && lobe.every(q => names(q).some(a => /superior lobe/.test(a))));
+  const gg = qs.find(q => q.answer === 'Genioglossus');
+  assert.ok(gg && gg.accept.includes('genioglossus muscle'));
+  assert.ok(!qs.some(q => q.answer === 'Hyoid bone' && q.accept.includes('hyoid muscle')));
+  assert.ok(fs.readFileSync('sc.js', 'utf8').includes('else if (p.a != null)'));
+});
+
+test('HB2 mock lab models: owner-checked pins with directions, no repeated name in a station, held septum pins left out', () => {
+  const m = read('mock'), lp = JSON.parse(fs.readFileSync('editor/lab-pins.json', 'utf8'));
+  const st = m.stations.filter(s => /^LAB-(HT|LG|TO|CW|BA|BP|AL|LP|LO|HF|HL|SK)\d\d$/.test(s.id));
+  assert.equal(st.flatMap(s => s.questions).length, lp.pins.length);
+  for (const s of st) {
+    const names = s.questions.map(q => q.answer);
+    assert.equal(new Set(names).size, names.length, s.id);
+    assert.ok(s.questions.length <= 3 && s.pins.every(p => typeof p.a === 'number'), s.id);
+    assert.ok(fs.existsSync(s.image.src), s.image.src);
+  }
+  assert.ok(!lp.pins.some(p => /interlobular|interalveolar/i.test(p.n)), 'septum pins are dropped');
+  const pd = st.flatMap(s => s.questions).find(q => q.answer === 'Right parotid duct');
+  assert.ok(pd.accept.includes("right stensen's duct") && pd.half.includes('parotid duct'));
 });
