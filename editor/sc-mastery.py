@@ -82,7 +82,7 @@ ITEMS = [
         'The ischial tuberosity is the thick, rough lower part of the ischium. You sit on it.',
         [fu('Which group of muscles arises from it?', ['Hamstrings', 'Adductor longus and brevis', 'Gluteus maximus', 'Quadriceps femoris', 'Iliopsoas'],
             'The hamstrings (semitendinosus, semimembranosus and the long head of biceps femoris) arise from the ischial tuberosity. Part of adductor magnus does too.')]),
-   part('Pubic arch', .5125, .81, ['Greater sciatic notch', 'Obturator foramen', 'Acetabular notch', 'Pelvic outlet (inferior aperture)'],
+   part('Pubic arch', .527, .73, ['Greater sciatic notch', 'Obturator foramen', 'Acetabular notch', 'Pelvic outlet (inferior aperture)'],
         'The pubic arch is formed by the two ischiopubic rami meeting at the pubic symphysis. The angle between them is the subpubic angle.',
         [fu('What is the usual subpubic angle in an adult female pelvis?', ['About 80–90 degrees', 'About 50–60 degrees', 'About 30–40 degrees', 'About 110–120 degrees', 'About 140–150 degrees'],
             'In females it is about 80 to 90 degrees (roughly the angle between your thumb and index finger). In males it is narrower, about 50 to 60 degrees (index and middle fingers). A wide arch helps childbirth.')],
