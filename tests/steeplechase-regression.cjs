@@ -344,7 +344,11 @@ test('HB2 mock: sides from the station itself, structure-specific misspellings, 
   // misspellings chosen for the structure, with the classic real-word trap
   const all = m.stations.flatMap(s => s.questions).filter(x => x.opts);
   const has = t => all.some(x => x.opts.includes(t));
-  assert.ok(has('Nasopharnyx') && has('Olecrenon fossa') && has('Thyriod cartilage'));
+  assert.ok(has('Olecrenon fossa'));
+  // at most one misspelling, and never letters swapped round (thyriod, nasopharnyx): those fool nobody
+  const sw = (a, b) => a.length === b.length && a.toLowerCase() !== b.toLowerCase() && [...a.toLowerCase()].sort().join() === [...b.toLowerCase()].sort().join();
+  assert.ok(!all.some(x => x.opts.slice(1).some(o => sw(x.opts[0], o))), 'no swapped-letter misspellings');
+  assert.ok(!has('Nasopharnyx') && !has('Thyriod cartilage'));
   // everyday words are never the misspelt part
   assert.ok(!all.some(x => x.opts.some(o => /\b(lwoer|Frist|uppre)\b/.test(o))));
 });

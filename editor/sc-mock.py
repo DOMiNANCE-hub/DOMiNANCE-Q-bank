@@ -263,6 +263,11 @@ def opposite(t):
     return SIDE.sub(swap, t, count=1)
 
 
+def swapped(a, b):
+    """True when b only moves a's letters about (thyriod for thyroid): an obvious slip."""
+    return len(a) == len(b) and sorted(a.lower()) == sorted(b.lower()) and a.lower() != b.lower()
+
+
 def mock_opts(q):
     """Six options: the answer, two distractors, two misspellings of the answer and one of a distractor."""
     base = q.get("opts") or OPTS.get(q["answer"])
@@ -274,9 +279,10 @@ def mock_opts(q):
         if opp != right:
             dis = [opp] + [d for d in dis if d != opp]
     avoid = {norm(x) for x in [right, q["answer"]] + list(q.get("accept") or [])} | {norm(d) for d in dis}
-    wrong_right = misspell(right, avoid, 2)
-    wrong_dis = misspell(dis[0], avoid | {norm(x) for x in wrong_right}, 1) if dis else []
-    opts = [right] + dis[:max(2, 5 - len(wrong_right) - len(wrong_dis))] + wrong_right + wrong_dis
+    # one misspelling only, and only a slip that sounds right (a doubled or single letter, y/i, ph/f, an ending):
+    # letters swapped round look wrong at a glance and fool nobody. The other options are real structures.
+    wrong_right = [m for m in misspell(right, avoid, 8) if not swapped(right, m)][:1]
+    opts = [right] + dis[:5 - len(wrong_right)] + wrong_right
     seen, uniq = set(), []
     for o in opts:
         if o not in seen:
@@ -659,6 +665,35 @@ def same_names(q):
 for s_ in order:
     for q in s_["questions"]:
         same_names(q)
+
+
+# Fill MCQs that have fewer than six options with real structures a student could mix up:
+# first the other pins of the same station, then structures of the same kind from the same region.
+def kind(t):
+    w = re.sub(r"\(.*?\)", "", t.lower()).split()
+    return w[-1] if w else ""
+
+
+def ok_dis(q, o):
+    bad = {norm(x) for x in [q["answer"]] + list(q.get("accept") or []) + list(q.get("half") or [])}
+    return norm(o) not in bad and norm(o) not in {norm(x) for x in q["opts"]}
+
+
+by_region = {}
+for s_ in order:
+    by_region.setdefault(s_.get("region") or s_["system"], []).extend(q["opts"][0] for q in s_["questions"] if q.get("opts"))
+for s_ in order:
+    mates = [q["opts"][0] for q in s_["questions"] if q.get("opts")]
+    pool = by_region.get(s_.get("region") or s_["system"], [])
+    for q in s_["questions"]:
+        if not q.get("opts") or len(q["opts"]) >= 6:
+            continue
+        k = kind(q["answer"])
+        for o in mates + [x for x in pool if kind(x) == k] + pool:
+            if len(q["opts"]) >= 6:
+                break
+            if ok_dis(q, o):
+                q["opts"].append(o)
 for n, s in enumerate(order, 1):
     s["order"] = n
     r = region_of(s)

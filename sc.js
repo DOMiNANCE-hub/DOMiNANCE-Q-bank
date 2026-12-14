@@ -854,8 +854,8 @@
       ? ['There is no clock. Type the name of each pinned structure.', 'Tap <b>Check</b> to mark it at once. Spelling counts, as at the steeplechase.', 'Rate the station, then move on.']
       : ['Like the exam: <b>2 minutes</b> a station (' + tot + ' min for ' + cnt + ') to type each name.', 'The next station comes up by itself. You can\'t go back.', 'At the end the app marks you: a mark for the right name, half a mark for a paired structure without its side, and nothing for a misspelling.'];
     return own
-      ? ['There is no clock. Pick the right name from the options. Some are misspelt versions, so read carefully.', 'You see right or wrong straight away.']
-      : ['Pick the right name from the options. Some are misspelt versions, so read carefully.', 'One clock runs for the whole mock: <b>' + tot + ' min</b> for ' + cnt + ' stations.', 'When time runs out, only the questions you answered count.'];
+      ? ['There is no clock. Pick the right name from the options. One may be a misspelt version of it, so read carefully.', 'You see right or wrong straight away.']
+      : ['Pick the right name from the options. One may be a misspelt version of it, so read carefully.', 'One clock runs for the whole mock: <b>' + tot + ' min</b> for ' + cnt + ' stations.', 'When time runs out, only the questions you answered count.'];
   }
   function vMockSetup(r, s, whole, title, scope, id) {
     const which = ['new', 'missed'].includes(s.mockWhich) ? s.mockWhich : 'all', t = mockTally(whole), pool = mockPick(whole, which);
