@@ -144,6 +144,18 @@
     return q && q.pins && q.pins.length ? q : s.pins && s.pins.length ? s : null;
   }
   const overlay = (s, w, h) => { const ps = pinSource(s); return marksSvg(s, w, h) + (ps ? pinsSvg(ps, w, h) : ''); };
+  function turnPin(g, deg) {
+    const ls = g.querySelectorAll('line'), head = g.querySelector('.mhead'), hit = g.querySelector('.mhit'), tip = g.querySelector('.mtip'), t = g.querySelector('text');
+    const svg = g.ownerSVGElement, vb = svg && svg.viewBox.baseVal, W = vb ? vb.width : 1e9, H = vb ? vb.height : 1e9, r = +head.getAttribute('r');
+    const x = +tip.getAttribute('cx'), y = +tip.getAttribute('cy'), hx = +head.getAttribute('cx'), hy = +head.getAttribute('cy'), d = Math.hypot(hx - x, hy - y), a0 = Math.atan2(hy - y, hx - x);
+    const put = a => { const nx = Math.min(W - r * 1.6, Math.max(r * 1.6, x + Math.cos(a) * d)), ny = Math.min(H - r * 1.6, Math.max(r * 1.6, y + Math.sin(a) * d));
+      ls.forEach(l => { l.setAttribute('x2', nx); l.setAttribute('y2', ny); }); [head, hit].forEach(c => { c.setAttribute('cx', nx); c.setAttribute('cy', ny); });
+      if (t) { t.setAttribute('x', nx); t.setAttribute('y', ny + r * .47); } };
+    tip.classList.remove('pulse'); void tip.getBBox(); tip.classList.add('pulse');
+    if (reduceMo()) return put(a0 + deg * Math.PI / 180);
+    const t0 = performance.now(), dur = 350, step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); put(a0 + e * deg * Math.PI / 180); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
   function pinsSvg(q, w, h) {
     const ps = (q && q.pins) || []; if (!ps.length) return '';
     const M = Math.max(w, h), r = M / 46, L = M * 0.12, tips = ps.map(p => [p.x * w, p.y * h]), heads = [];
@@ -158,10 +170,15 @@
           const sc = d - k * 0.001 * M; if (sc > best) { best = sc; hx = cx; hy = cy; } }
         if (hx == null) { hx = x; hy = Math.max(r * 2, y - L); } }
       heads.push([hx, hy]);
-      return '<g class="mpin"><line x1="' + x + '" y1="' + y + '" x2="' + hx + '" y2="' + hy + '" stroke="rgba(0,0,0,.6)" stroke-width="' + r * .5 + '" stroke-linecap="round"/>' +
+      // the student can swing a pin's head round its tip (tap the pin): the tip never moves
+      const pk = p.x + ',' + p.y, turn = (SC.pinRot || {})[pk];
+      if (turn) { const d = Math.hypot(hx - x, hy - y), a = Math.atan2(hy - y, hx - x) + turn * Math.PI / 180;
+        hx = Math.min(w - r * 1.6, Math.max(r * 1.6, x + Math.cos(a) * d)); hy = Math.min(h - r * 1.6, Math.max(r * 1.6, y + Math.sin(a) * d)); }
+      return '<g class="mpin" data-a="scpinrot" data-pk="' + pk + '" role="button" aria-label="Turn this pin to see where it points"><line x1="' + x + '" y1="' + y + '" x2="' + hx + '" y2="' + hy + '" stroke="rgba(0,0,0,.6)" stroke-width="' + r * .5 + '" stroke-linecap="round"/>' +
         '<line x1="' + x + '" y1="' + y + '" x2="' + hx + '" y2="' + hy + '" stroke="#fff" stroke-width="' + r * .24 + '" stroke-linecap="round"/>' +
-        '<circle cx="' + x + '" cy="' + y + '" r="' + r * .26 + '" fill="#fff" stroke="#000" stroke-width="' + r * .1 + '"/>' +
-        '<circle cx="' + hx + '" cy="' + hy + '" r="' + r + '" fill="' + c + '" stroke="#fff" stroke-width="' + r * .3 + '"/>' +
+        '<circle class="mtip" cx="' + x + '" cy="' + y + '" r="' + r * .26 + '" fill="#fff" stroke="#000" stroke-width="' + r * .1 + '"/>' +
+        '<circle class="mhead" cx="' + hx + '" cy="' + hy + '" r="' + r + '" fill="' + c + '" stroke="#fff" stroke-width="' + r * .3 + '"/>' +
+        '<circle class="mhit" cx="' + hx + '" cy="' + hy + '" r="' + r * 2.4 + '" fill="transparent"/>' +
         (p.letter ? '<text x="' + hx + '" y="' + (hy + r*.47) + '" text-anchor="middle" fill="white" font-weight="bold" font-size="' + r*1.4 + '">' + p.letter + '</text>' : '') + '</g>';
     });
     return out.join('');
@@ -341,7 +358,7 @@
     if (big) return '<div class="scfig big">' + pic + cr + '</div>';
     // fixed-shape stage: every image, whatever its shape, sits centred on the same dark stage
     return '<div class="scstage" data-a="sczoom" role="button" tabindex="0" aria-label="Enlarge image">' + pic + '<span class="zhint">' + I.search + 'Zoom</span>' +
-      (s.marks && s.marks.length || pinSource(s) || (s.pointers || []).length ? '<button class="markbtn" data-a="scmarks" data-key="' + esc(keyOf(s)) + '" aria-pressed="' + !!SC.noMarks + '">' + (SC.noMarks ? 'Show marks' : 'Plain photo') + '</button>' : '') + '</div>' + cr;
+      (s.marks && s.marks.length || pinSource(s) || (s.pointers || []).length ? '<button class="markbtn" data-a="scmarks" data-key="' + esc(keyOf(s)) + '" aria-pressed="' + !!SC.noMarks + '">' + (SC.noMarks ? 'Show marks' : 'Plain photo') + '</button>' : '') + '</div>' + (pinSource(s) ? '<p class="pinhint">Not sure where a pin points? Tap it to turn it round its tip.</p>' : '') + cr;
   }
   // a clear photomicrograph of the same specimen, from our Originals, linked through the shared Learn more topic
   function clearOf(s) {
@@ -1032,6 +1049,9 @@
           next.label = 'HB2 Mock: ' + next.label; SC.run = next; save(); D.go('#/sc/run'); break;
         }
         case 'scmockquick': { const s = getSetup(); s.mockWhich = el.dataset.v; s.count = '10'; store.set(SETUP, s); D.go(base(D.route()) + '/mock/set/mock-all'); break; }
+        case 'scpinrot': { // swing this pin's head a quarter turn round its tip, gently, and pulse the tip
+          const pk = el.dataset.pk; SC.pinRot = SC.pinRot || {}; SC.pinRot[pk] = ((SC.pinRot[pk] || 0) + 90) % 360;
+          document.querySelectorAll('g.mpin[data-pk="' + pk + '"]').forEach(g => turnPin(g, 90)); break; }
         case 'scresume': SC.run = store.get(SAVE, null); if (SC.run && SC.run.v === 2) D.go('#/sc/run'); else { SC.run = null; store.del(SAVE); D.render(); } break;
         case 'sctab': store.set(TAB, el.dataset.v); D.go(D.baseHash(D.route(), 'course') + '/sc' + (el.dataset.v === 'mcq' ? '/mcq' : '')); break;
         case 'scdiscard': SC.run = null; store.del(SAVE); D.toast('Saved session discarded'); D.render(); break;
