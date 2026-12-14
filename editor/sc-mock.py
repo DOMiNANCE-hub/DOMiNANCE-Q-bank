@@ -802,6 +802,17 @@ for rid in [r[0] for r in REGIONS] + [None]:
         dealt[k] += 1
     s["title"] = "Mock station " + str(n)
 
+# No orientation notes in the mock: as in the exam, working out the view and the sides is the student's job
+# (owner, 14 Dec 2026). Only instructions on what to answer stay. Practice mode keeps its notes.
+KEEP_VIEW = re.compile(r"^(Answer for|Only the (push )?pins count|Lab push pins?\.)")
+for s in order:
+    if s.get("view"):
+        keep = [x for x in re.split(r"(?<=\.)\s+", s["view"]) if KEEP_VIEW.match(x)]
+        if keep:
+            s["view"] = " ".join(keep)
+        else:
+            del s["view"]
+
 out = {"note": "Temporary HB2 identification mock, built by editor/sc-mock.py from gross.json (past stations), grossorig.json and mastery.json (DOMiNANCE Originals). Identification only; at most three structures per station. Edit the source files, then rebuild.",
        "systems": SYSTEMS, "sets": SETS, "regions": [{"id": r, "system": y, "title": t} for r, y, t, _ in REGIONS], "stations": order}
 with open(OUT, "w", encoding="utf-8") as f:

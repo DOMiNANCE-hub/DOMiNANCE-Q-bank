@@ -599,7 +599,7 @@ ITEMS += [
         'The hard palate is the bony front two thirds of the roof of the mouth and the floor of the nose.',
         [fu('Which two bones form it?', ['Maxilla and palatine bone', 'Maxilla and vomer', 'Palatine and sphenoid bones', 'Maxilla and ethmoid bone', 'Vomer and palatine bone'],
             'The palatine processes of the maxillae form the front three quarters, and the horizontal plates of the palatine bones form the back.')]),
-   part('Soft palate', .57, .39, ['Hard palate', 'Uvula', 'Dorsum of the tongue', 'Palatine tonsil'],
+   part('Soft palate', .60, .39, ['Hard palate', 'Uvula', 'Dorsum of the tongue', 'Palatine tonsil'],
         'The soft palate is the muscular back part of the roof of the mouth. It hangs down behind the hard palate.',
         [fu('Which nerve supplies all its muscles except tensor veli palatini?', ['Vagus nerve', 'Glossopharyngeal nerve', 'Mandibular nerve', 'Facial nerve', 'Hypoglossal nerve'],
             'The vagus (through the pharyngeal plexus) supplies the palate muscles. Tensor veli palatini is the exception: it is supplied by the mandibular nerve (V3).')]),
