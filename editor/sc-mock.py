@@ -74,6 +74,15 @@ NAME_OK = re.compile(r"^Name (this structure|the (area painted|projection at|lon
 NOT_ID = re.compile(r"reason|function|suppl|clinical|vertebral level|lung unit|related to|passes|and (state|give|name)", re.I)
 COLOURS = ["red", "blue", "green"]
 OPTS = json.load(open(SRC("mcqopts"), encoding="utf-8"))
+VOCAB = set()  # every word of a real structure name: a word outside it is a misspelling
+for _c in ["gross", "grossorig", "mastery"]:
+    for _s in json.load(open(SRC(_c), encoding="utf-8"))["stations"]:
+        for _q in _s["questions"]:
+            for _t in [_q.get("answer") or ""] + list(_q.get("accept") or []):
+                VOCAB.update(re.findall(r"[a-z]+", _t.lower()))
+for _o in OPTS.values():
+    for _t in _o:
+        VOCAB.update(re.findall(r"[a-z]+", _t.lower()))
 
 # Misspellings students commonly make: y/i in Greek words, doubled or single letters, ph/f,
 # swapped ie/ei, vowel slips in endings, two letters swapped. British/American variants (ae/e, oe/e)
@@ -268,21 +277,67 @@ def swapped(a, b):
     return len(a) == len(b) and sorted(a.lower()) == sorted(b.lower()) and a.lower() != b.lower()
 
 
+def twin(a, b):
+    """True when b reads as a misspelling of a: one word changed into a near spelling that is not a real word
+    (Anterior/Posterior or Thyroid/Parathyroid are different structures, not slips)."""
+    wa, wb = re.findall(r"[A-Za-z]+", a.lower()), re.findall(r"[A-Za-z]+", b.lower())
+    diff = [(x, y) for x, y in zip(wa, wb) if x != y]
+    return (len(wa) == len(wb) and len(diff) == 1 and diff[0][1] not in VOCAB
+            and difflib.SequenceMatcher(None, *diff[0]).ratio() > .7)
+
+
+# Structures students spot at a glance (whole bones, organs, big landmarks). Only for these is the
+# spelling part of the test: the answer and two close distractors each come with a misspelt twin,
+# so a look-alike pair never points at the answer. Harder structures get six real structures and no
+# misspellings: knowing which one it is, is the test.
+EASY = {x.lower() for x in [
+    "Clavicle", "Femur", "Fibula", "Humerus", "Radius", "Ulna", "Scapula", "Patella", "Sacrum", "Mandible", "Maxilla",
+    "Frontal bone", "Zygomatic bone", "Hyoid bone", "Hip bone (os coxae)", "Calcaneus", "Talus", "Cuboid", "Navicular",
+    "Medial cuneiform", "Fifth metatarsal", "Second metatarsal", "Atlas (C1)", "Axis (C2)", "Lumbar vertebra",
+    "First rib", "Manubrium", "Body of the sternum", "Xiphoid process", "Radius (lower end)", "Ulna (upper end)",
+    "Head of the femur", "Head of the humerus", "Greater trochanter", "Olecranon", "Acromion", "Spine of the scapula",
+    "Iliac crest", "Foramen magnum", "Orbit", "Zygomatic arch",
+    "Trachea", "Oesophagus", "Thyroid gland", "Tongue", "Lung", "Diaphragm", "Epiglottis", "Thyroid cartilage",
+    "Cricoid cartilage", "Uvula", "Soft palate", "Hard palate", "Parotid gland", "Umbilicus", "Naris (nostril)",
+    "Superior vena cava", "Inferior vena cava", "Ascending aorta", "Arch of the aorta", "Descending aorta",
+    "Descending thoracic aorta", "Pulmonary trunk", "Atrium", "Ventricle", "Auricle", "Apex of the heart",
+    "Superior lobe", "Middle lobe", "Inferior lobe", "Upper lobe of the right lung", "Middle lobe of the right lung",
+    "Lower lobe of the right lung", "Upper lobe of the left lung", "Lower lobe of the left lung",
+    "Sternocleidomastoid muscle", "Pectoralis major muscle"]}
+
+
+def easy(right):
+    return re.sub(r"^(left|right) ", "", right.lower()) in EASY
+
+
 def mock_opts(q):
-    """Six options: the answer, two distractors, two misspellings of the answer and one of a distractor."""
+    """Six options. An easy structure: the answer, two close distractors and a misspelt twin of each.
+    Any other: the answer and five real distractors, no misspellings."""
     base = q.get("opts") or OPTS.get(q["answer"])
     if not base or q.get("type") != "short":
         return None
-    right, dis = base[0], [d for d in base[1:]]
+    right = base[0]
+    dis = [d for d in base[1:] if not twin(right, d)]  # misspellings already in the source are rebuilt below
     if q.get("side"):  # the same structure on the other side is always one of the options
         opp = opposite(right)
         if opp != right:
             dis = [opp] + [d for d in dis if d != opp]
-    avoid = {norm(x) for x in [right, q["answer"]] + list(q.get("accept") or [])} | {norm(d) for d in dis}
-    # one misspelling only, and only a slip that sounds right (a doubled or single letter, y/i, ph/f, an ending):
-    # letters swapped round look wrong at a glance and fool nobody. The other options are real structures.
-    wrong_right = [m for m in misspell(right, avoid, 8) if not swapped(right, m)][:1]
-    opts = [right] + dis[:5 - len(wrong_right)] + wrong_right
+    dis = [d for i, d in enumerate(dis) if not any(twin(e, d) for e in dis[:i])]  # real structures only
+    opts = [right] + dis
+    if easy(right):
+        avoid = {norm(x) for x in [right, q["answer"]] + list(q.get("accept") or [])} | {norm(d) for d in dis}
+        # only a slip that sounds right (a doubled or single letter, y/i, ph/f, an ending):
+        # letters swapped round look wrong at a glance and fool nobody.
+        slip = lambda t: [m for m in misspell(t, avoid, 8) if not swapped(t, m)][:1]
+        pairs, rest = [[right] + slip(right)], []
+        for d in dis:
+            w = slip(d) if len(pairs) < 3 else []
+            if w:
+                avoid.add(norm(w[0])); pairs.append([d] + w)
+            else:
+                rest.append(d)
+        if len(pairs[0]) == 2 and len(pairs) >= 2:  # never a lone pair: it would point at the answer
+            opts = [o for p in pairs for o in p] + rest
     seen, uniq = set(), []
     for o in opts:
         if o not in seen:

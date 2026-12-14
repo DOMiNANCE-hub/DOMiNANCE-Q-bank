@@ -344,8 +344,12 @@ test('HB2 mock: sides from the station itself, structure-specific misspellings, 
   // misspellings chosen for the structure, with the classic real-word trap
   const all = m.stations.flatMap(s => s.questions).filter(x => x.opts);
   const has = t => all.some(x => x.opts.includes(t));
-  assert.ok(has('Olecrenon fossa'));
-  // at most one misspelling, and never letters swapped round (thyriod, nasopharnyx): those fool nobody
+  // misspellings only for structures spotted at a glance, and then for close distractors too,
+  // so a look-alike pair never points at the answer; harder structures get real distractors only
+  const clav = q('GP-G12', 'Clavicle').opts;
+  assert.ok(clav.includes('Clavical') && clav.length === 6 && clav.filter(o => !all.some(x => x.answer === o || (x.accept || []).includes(o.toLowerCase()))).length >= 2);
+  assert.ok(!has('Olecrenon fossa'), 'a hard structure gets no misspelt twin');
+  // never letters swapped round (thyriod, nasopharnyx): those fool nobody
   const sw = (a, b) => a.length === b.length && a.toLowerCase() !== b.toLowerCase() && [...a.toLowerCase()].sort().join() === [...b.toLowerCase()].sort().join();
   assert.ok(!all.some(x => x.opts.slice(1).some(o => sw(x.opts[0], o))), 'no swapped-letter misspellings');
   assert.ok(!has('Nasopharnyx') && !has('Thyriod cartilage'));
