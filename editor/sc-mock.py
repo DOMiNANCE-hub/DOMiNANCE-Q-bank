@@ -27,6 +27,10 @@ SYSTEMS = [
     {"id": "neck", "title": "Neck: infrahyoid region", "emo": "🧣"},
 ]
 SETS = [
+    {"id": "mock-set-1", "title": "Mock 1", "mixed": True},
+    {"id": "mock-set-2", "title": "Mock 2", "mixed": True},
+    {"id": "mock-set-3", "title": "Mock 3", "mixed": True},
+    {"id": "mock-set-4", "title": "Mock 4", "mixed": True},
     {"id": "mock-all", "title": "Full mock: all systems"},
     {"id": "mock-past", "title": "Past stations only"},
     {"id": "mock-orig", "title": "DOMiNANCE Originals only"},
@@ -660,6 +664,15 @@ for n, s in enumerate(order, 1):
     r = region_of(s)
     if r:
         s["region"] = r
+# Mixed mocks: four sets of about 70 stations, each dealt evenly from every region (the neck counts as one)
+NSETS = 4
+dealt = [0] * NSETS
+for rid in [r[0] for r in REGIONS] + [None]:
+    group = [s for s in order if s.get("region") == rid]
+    for s in group:  # the emptiest set takes the next station, so sizes stay within one
+        k = min(range(NSETS), key=lambda i: (dealt[i], i))
+        s["mset"] = "mock-set-" + str(k + 1)
+        dealt[k] += 1
     s["title"] = "Mock station " + str(n)
 
 out = {"note": "Temporary HB2 identification mock, built by editor/sc-mock.py from gross.json (past stations), grossorig.json and mastery.json (DOMiNANCE Originals). Identification only; at most three structures per station. Edit the source files, then rebuild.",
