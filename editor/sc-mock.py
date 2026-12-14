@@ -802,6 +802,14 @@ for rid in [r[0] for r in REGIONS] + [None]:
         dealt[k] += 1
     s["title"] = "Mock station " + str(n)
 
+# The view says how the photo was taken; working out the body's right and left is the student's job, as in the exam
+# (owner, 14 Dec 2026). Practice mode keeps the side in its notes.
+for s in order:
+    if s.get("view"):
+        s["view"] = re.sub(r"\s*The (body|skull)'s right is on your (left|right)\.", "", s["view"]).strip()
+        if not s["view"]:
+            del s["view"]
+
 out = {"note": "Temporary HB2 identification mock, built by editor/sc-mock.py from gross.json (past stations), grossorig.json and mastery.json (DOMiNANCE Originals). Identification only; at most three structures per station. Edit the source files, then rebuild.",
        "systems": SYSTEMS, "sets": SETS, "regions": [{"id": r, "system": y, "title": t} for r, y, t, _ in REGIONS], "stations": order}
 with open(OUT, "w", encoding="utf-8") as f:
