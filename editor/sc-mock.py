@@ -480,6 +480,38 @@ while any(by_sys.values()):
         if by_sys[sid]:
             order.append(by_sys[sid].pop(0 if i % 2 == 0 else -1))
     i += 1
+# spellings that mean the same: upper/superior and lower/inferior lobe, and a muscle named with or without "muscle"
+MUSCLE = re.compile(r"((sterno|omo|mylo|genio|thyro)hyoid|sternothyroid|pectoralis|serratus|intercostal|transversus|rectus abdominis|oblique|glossus|arytenoid|scalene|sternocleidomastoid|trapezius|orbicularis|zygomaticus|masseter|buccinator|temporalis|frontalis|occipitalis|splenius|levator|depressor|mentalis|nasalis|vocalis|thyroarytenoid|cricothyroid|subclavius|deltoid|platysma|diaphragm$)")
+NOT_MUSCLE = re.compile(r"bone|cartilage|vein|artery|nerve|sinus|gland|ligament|membrane|fold|horn|sheath|fascia|duct|line|foramen")
+
+
+def same_names(q):
+    ex = []
+    for x in [q["answer"]] + list(q.get("accept") or []):
+        lx = x.lower()
+        for a, b in (("upper lobe", "superior lobe"), ("lower lobe", "inferior lobe")):
+            if a in lx:
+                ex.append(lx.replace(a, b))
+        if lx.endswith(" muscle"):
+            ex.append(lx[:-7])
+        elif MUSCLE.search(lx) and not NOT_MUSCLE.search(lx):
+            ex.append(lx + " muscle")
+    acc = list(q.get("accept") or [])
+    q["accept"] = acc + [e for e in dict.fromkeys(ex) if e not in acc and e != q["answer"].lower()]
+    if q.get("half"):
+        hx = []
+        for h in q["half"]:
+            for a, b in (("upper lobe", "superior lobe"), ("lower lobe", "inferior lobe")):
+                if a in h:
+                    hx.append(h.replace(a, b))
+            if MUSCLE.search(h) and not NOT_MUSCLE.search(h) and not h.endswith(" muscle"):
+                hx.append(h + " muscle")
+        q["half"] = sorted(set(q["half"]) | set(hx))
+
+
+for s_ in order:
+    for q in s_["questions"]:
+        same_names(q)
 for n, s in enumerate(order, 1):
     s["order"] = n
     s["title"] = "Mock station " + str(n)

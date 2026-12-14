@@ -294,7 +294,8 @@
        "y": 0.5,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -672,10 +673,12 @@
       }
      ],
      "half": [
-      "sternocleidomastoid"
+      "sternocleidomastoid",
+      "sternocleidomastoid muscle"
      ],
      "accept": [
-      "right sternocleidomastoid"
+      "right sternocleidomastoid",
+      "right sternocleidomastoid muscle"
      ],
      "side": "right"
     },
@@ -701,10 +704,12 @@
       }
      ],
      "half": [
-      "sternohyoid"
+      "sternohyoid",
+      "sternohyoid muscle"
      ],
      "accept": [
-      "right sternohyoid"
+      "right sternohyoid",
+      "right sternohyoid muscle"
      ],
      "side": "right"
     },
@@ -730,10 +735,12 @@
       }
      ],
      "half": [
-      "inferior belly of omohyoid"
+      "inferior belly of omohyoid",
+      "inferior belly of omohyoid muscle"
      ],
      "accept": [
-      "right inferior belly of omohyoid"
+      "right inferior belly of omohyoid",
+      "right inferior belly of omohyoid muscle"
      ],
      "side": "right"
     }
@@ -996,7 +1003,8 @@
        "y": 0.5727,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -1398,7 +1406,8 @@
        "y": 0.8788,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -1420,7 +1429,8 @@
        "y": 0.7909,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 16
@@ -2354,7 +2364,9 @@
       "arytenoideus",
       "transverse arytenoid",
       "interarytenoid muscle",
-      "transverse arytenoid muscle"
+      "transverse arytenoid muscle",
+      "arytenoideus muscle",
+      "interarytenoid"
      ],
      "opts": [
       "Arytenoid muscle",
@@ -2456,7 +2468,8 @@
        "y": 0.162,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -2478,7 +2491,8 @@
        "y": 0.632,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 28
@@ -2787,7 +2801,8 @@
        "y": 0.5,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -2809,7 +2824,8 @@
        "y": 0.63,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 32
@@ -3011,7 +3027,8 @@
        "y": 0.458,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -3342,7 +3359,8 @@
        "y": 0.39,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 38
@@ -3535,7 +3553,8 @@
        "y": 0.75,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 40
@@ -3637,7 +3656,8 @@
      "type": "short",
      "answer": "Oblique fissure",
      "accept": [
-      "oblique fissure"
+      "oblique fissure",
+      "oblique fissure muscle"
      ],
      "explain": "Present in both lungs, running from about T3 behind to the 6th costal cartilage in front.",
      "marks": 1,
@@ -3645,8 +3665,8 @@
       "Oblique fissure",
       "Horizontal fissure",
       "Cardiac notch",
-      "Obligue fissure",
-      "Oblque fissure",
+      "Oblique fisure",
+      "Oblique fissue",
       "Horizantal fissure"
      ]
     },
@@ -3667,7 +3687,7 @@
       "Cardiac notch",
       "Horizantal fissure",
       "Horizontal fisure",
-      "Obligue fissure"
+      "Oblique fisure"
      ]
     }
    ],
@@ -3808,7 +3828,8 @@
        "y": 0.27,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -3830,6 +3851,9 @@
        "y": 0.4,
        "c": "blue"
       }
+     ],
+     "accept": [
+      "scalene tubercle muscle"
      ]
     }
    ],
@@ -4034,7 +4058,8 @@
        "y": 0.0981,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -4056,7 +4081,8 @@
        "y": 0.644,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -4078,7 +4104,8 @@
        "y": 0.462,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 46
@@ -4338,7 +4365,8 @@
        "y": 0.5,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -4360,7 +4388,8 @@
        "y": 0.385,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -4382,7 +4411,8 @@
        "y": 0.18,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 50
@@ -4584,7 +4614,8 @@
        "y": 0.3117,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -4606,7 +4637,8 @@
        "y": 0.3434,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -4628,7 +4660,8 @@
        "y": 0.557,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 52
@@ -4912,7 +4945,8 @@
        "y": 0.59,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -4934,7 +4968,8 @@
        "y": 0.575,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 56
@@ -5166,7 +5201,8 @@
      "answer": "Papillary muscle",
      "accept": [
       "papillary muscle",
-      "papillary muscles"
+      "papillary muscles",
+      "papillary"
      ],
      "explain": "It contracts with the ventricle to keep the chordae taut. If one ruptures after a heart attack, the mitral valve leaks suddenly.",
      "marks": 1,
@@ -5491,7 +5527,8 @@
        "y": 0.3,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -5514,7 +5551,8 @@
        "y": 0.3,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -5536,7 +5574,8 @@
        "y": 0.395,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 62
@@ -5876,12 +5915,14 @@
      "answer": "Left subclavius",
      "accept": [
       "left subclavius",
-      "left subclavius"
+      "left subclavius",
+      "left subclavius muscle"
      ],
      "explain": "The red area runs along the groove on the inferior surface of the middle third of the clavicle, where subclavius inserts. It steadies the clavicle and cushions the subclavian vessels in a fracture.",
      "marks": 1,
      "half": [
-      "subclavius"
+      "subclavius",
+      "subclavius muscle"
      ],
      "side": "left",
      "opts": [
@@ -6107,7 +6148,8 @@
        "y": 0.76,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -6129,7 +6171,8 @@
        "y": 0.68,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 68
@@ -6499,13 +6542,17 @@
       "left dome of the diaphragm",
       "left dome",
       "left cupola",
-      "left hemidiaphragm"
+      "left hemidiaphragm",
+      "left dome of the diaphragm muscle",
+      "left hemidiaphragm muscle"
      ],
      "explain": "The diaphragm rises as two domes. The right dome is higher (it reaches the 5th rib) because the liver lies under it; the left dome reaches the 5th intercostal space.",
      "marks": 1,
      "half": [
       "dome of diaphragm",
-      "dome of the diaphragm"
+      "dome of diaphragm muscle",
+      "dome of the diaphragm",
+      "dome of the diaphragm muscle"
      ],
      "side": "left",
      "opts": [
@@ -6525,7 +6572,9 @@
      "accept": [
       "central tendon",
       "central tendon of the diaphragm",
-      "central tendon of diaphragm"
+      "central tendon of diaphragm",
+      "central tendon of the diaphragm muscle",
+      "central tendon of diaphragm muscle"
      ],
      "explain": "The muscle fibres from the sternum, ribs and lumbar vertebrae all insert into this flat, three-leaved tendon. The fibrous pericardium is fused to it, and the IVC passes through it at T8.",
      "marks": 1,
@@ -6697,7 +6746,8 @@
        "y": 0.45,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -6718,7 +6768,8 @@
        "y": 0.615,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -6739,7 +6790,8 @@
        "y": 0.37,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 74
@@ -7025,7 +7077,7 @@
       "Cervical vertebra",
       "Lumbar vertibra",
       "Lumbar vetebra",
-      "Thoracic vertibra"
+      "Thorasic vertebra"
      ]
     }
    ],
@@ -7267,7 +7319,8 @@
        "y": 0.67,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -7289,7 +7342,8 @@
        "y": 0.665,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -7311,7 +7365,8 @@
        "y": 0.698,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 80
@@ -7862,7 +7917,8 @@
        "y": 0.335,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -7884,7 +7940,8 @@
        "y": 0.47,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 86
@@ -8442,7 +8499,8 @@
        "y": 0.165,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -8464,7 +8522,8 @@
        "y": 0.26,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 92
@@ -8931,7 +8990,8 @@
        "y": 0.3,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -8953,7 +9013,8 @@
        "y": 0.36,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -8975,7 +9036,8 @@
        "y": 0.44,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 98
@@ -9187,7 +9249,7 @@
       "Foramen ovale",
       "Formen magnum",
       "Foramin magnum",
-      "Jugular formen"
+      "Juglar foramen"
      ]
     }
    ],
@@ -9388,7 +9450,8 @@
        "y": 0.6,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -9410,7 +9473,8 @@
        "y": 0.37,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 104
@@ -9461,7 +9525,8 @@
      "marks": 1,
      "explain": "",
      "half": [
-      "pectoralis minor"
+      "pectoralis minor",
+      "pectoralis minor muscle"
      ],
      "side": "left"
     },
@@ -9474,7 +9539,9 @@
       "left innermost intercostal",
       "left innermost intercostal muscle",
       "left innermost intercostals",
-      "left intercostalis intimus"
+      "left intercostalis intimus",
+      "left innermost intercostals muscle",
+      "left intercostalis intimus muscle"
      ],
      "opts": [
       "Left innermost intercostal",
@@ -9487,7 +9554,8 @@
      "marks": 1,
      "explain": "",
      "half": [
-      "innermost intercostal"
+      "innermost intercostal",
+      "innermost intercostal muscle"
      ],
      "side": "left"
     },
@@ -9512,7 +9580,8 @@
      "marks": 1,
      "explain": "",
      "half": [
-      "transversus thoracis"
+      "transversus thoracis",
+      "transversus thoracis muscle"
      ],
      "side": "left"
     }
@@ -9838,7 +9907,8 @@
        "y": 0.35,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -9860,7 +9930,8 @@
        "y": 0.4,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 110
@@ -9911,7 +9982,8 @@
      "marks": 1,
      "explain": "",
      "half": [
-      "pectoralis major"
+      "pectoralis major",
+      "pectoralis major muscle"
      ],
      "side": "right"
     },
@@ -9923,7 +9995,9 @@
      "accept": [
       "central tendon of the diaphragm",
       "central tendon of diaphragm",
-      "central tendon"
+      "central tendon",
+      "central tendon of the diaphragm muscle",
+      "central tendon of diaphragm muscle"
      ],
      "opts": [
       "Central tendon of the diaphragm",
@@ -9956,7 +10030,8 @@
      "marks": 1,
      "explain": "",
      "half": [
-      "serratus anterior"
+      "serratus anterior",
+      "serratus anterior muscle"
      ],
      "side": "left"
     }
@@ -10345,7 +10420,8 @@
        "y": 0.235,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -10367,7 +10443,8 @@
        "y": 0.45,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 116
@@ -10730,7 +10807,8 @@
      "accept": [
       "musculi pectinati",
       "pectinate muscles",
-      "pectinate muscle"
+      "pectinate muscle",
+      "pectinate"
      ],
      "explain": "Comb-like muscle ridges in the auricle and the front wall of the right atrium.",
      "marks": 1,
@@ -10807,7 +10885,8 @@
        "y": 0.14,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -10829,7 +10908,8 @@
        "y": 0.42,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 122
@@ -10895,7 +10975,8 @@
        "y": 0.338,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -10917,6 +10998,9 @@
        "y": 0.923,
        "c": "blue"
       }
+     ],
+     "accept": [
+      "diaphragm muscle"
      ]
     }
    ],
@@ -11279,7 +11363,8 @@
        "y": 0.375,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -11301,7 +11386,8 @@
        "y": 0.6,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 128
@@ -11372,7 +11458,8 @@
        "y": 0.733,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -11394,7 +11481,8 @@
        "y": 0.79,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -11416,7 +11504,8 @@
        "y": 0.723,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 129
@@ -11770,7 +11859,8 @@
        "y": 0.37,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -11792,7 +11882,8 @@
        "y": 0.61,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 134
@@ -11858,7 +11949,8 @@
        "y": 0.678,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -11880,6 +11972,9 @@
        "y": 0.653,
        "c": "blue"
       }
+     ],
+     "accept": [
+      "cricothyroid"
      ]
     }
    ],
@@ -11972,7 +12067,7 @@
       "Ligamentum venosum",
       "Left recurrent laryngeal nerve",
       "Ligamantum arteriosum",
-      "Liggamentum arteriosum",
+      "Ligamentum arterriosum",
       "Ligamantum venosum"
      ]
     }
@@ -12245,7 +12340,9 @@
      "answer": "Anterior papillary muscle",
      "accept": [
       "anterior papillary muscle",
-      "papillary muscle"
+      "papillary muscle",
+      "anterior papillary",
+      "papillary"
      ],
      "explain": "The largest papillary muscle of the right ventricle. The moderator band runs to its base.",
      "marks": 1,
@@ -12322,7 +12419,8 @@
        "y": 0.19,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -12344,7 +12442,8 @@
        "y": 0.28,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 140
@@ -12415,7 +12514,8 @@
        "y": 0.25,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -12437,6 +12537,9 @@
        "y": 0.378,
        "c": "blue"
       }
+     ],
+     "accept": [
+      "thyrohyoid"
      ]
     },
     {
@@ -12459,7 +12562,8 @@
        "y": 0.59,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 141
@@ -12520,7 +12624,10 @@
      "accept": [
       "papillary muscle",
       "anterior papillary muscle",
-      "posterior papillary muscle"
+      "posterior papillary muscle",
+      "papillary",
+      "anterior papillary",
+      "posterior papillary"
      ],
      "explain": "The left ventricle has two large papillary muscles (anterior and posterior) holding the mitral valve cusps through chordae tendineae.",
      "marks": 1,
@@ -12772,7 +12879,8 @@
        "y": 0.655,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -12794,7 +12902,8 @@
        "y": 0.64,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -12816,7 +12925,8 @@
        "y": 0.6,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 145
@@ -12882,7 +12992,8 @@
        "y": 0.795,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -12904,7 +13015,8 @@
        "y": 0.47,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 146
@@ -13107,7 +13219,8 @@
        "y": 0.62,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -13129,7 +13242,8 @@
        "y": 0.38,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -13151,7 +13265,8 @@
        "y": 0.62,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 149
@@ -13276,7 +13391,8 @@
        "y": 0.77,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 150
@@ -13494,7 +13610,8 @@
        "y": 0.73,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -13516,7 +13633,8 @@
        "y": 0.57,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 153
@@ -13587,7 +13705,8 @@
        "y": 0.1458,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -13609,7 +13728,8 @@
        "y": 0.5347,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -13631,7 +13751,8 @@
        "y": 0.7333,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 154
@@ -13727,7 +13848,8 @@
      "need": 2,
      "marks": 2,
      "answer": "D: vestibular (false vocal) fold; E: vocal (true vocal) fold",
-     "explain": "The vocal folds are lower and are the ones that vibrate to make sound; the gap between them is the rima glottidis, the narrowest part of the adult larynx. The space between D and E is the laryngeal ventricle."
+     "explain": "The vocal folds are lower and are the ones that vibrate to make sound; the gap between them is the rima glottidis, the narrowest part of the adult larynx. The space between D and E is the laryngeal ventricle.",
+     "accept": []
     },
     {
      "k": "f",
@@ -13819,7 +13941,8 @@
        "y": 0.3,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -13841,7 +13964,8 @@
        "y": 0.46,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -13863,7 +13987,8 @@
        "y": 0.37,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 157
@@ -13929,6 +14054,9 @@
        "y": 0.3089,
        "c": "red"
       }
+     ],
+     "accept": [
+      "arytenoid"
      ]
     },
     {
@@ -13951,7 +14079,8 @@
        "y": 0.7337,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 158
@@ -14285,7 +14414,8 @@
        "y": 0.29,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -14307,7 +14437,8 @@
        "y": 0.4,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -14329,7 +14460,8 @@
        "y": 0.31,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 161
@@ -14395,7 +14527,8 @@
        "y": 0.4842,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -14417,7 +14550,8 @@
        "y": 0.4828,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 162
@@ -14582,7 +14716,8 @@
        "y": 0.215,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -14604,7 +14739,8 @@
        "y": 0.29,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -14626,7 +14762,8 @@
        "y": 0.2,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 164
@@ -14697,7 +14834,8 @@
        "y": 0.53,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -14719,7 +14857,8 @@
        "y": 0.505,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -14741,7 +14880,8 @@
        "y": 0.4,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 165
@@ -14812,7 +14952,8 @@
        "y": 0.4057,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -14834,7 +14975,8 @@
        "y": 0.3588,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -14856,7 +14998,8 @@
        "y": 0.2164,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 166
@@ -14986,7 +15129,8 @@
        "y": 0.305,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -15009,7 +15153,8 @@
        "y": 0.305,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -15031,7 +15176,8 @@
        "y": 0.33,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 168
@@ -15102,7 +15248,8 @@
        "y": 0.382,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -15124,7 +15271,8 @@
        "y": 0.7411,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -15146,7 +15294,8 @@
        "y": 0.5678,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 169
@@ -15217,7 +15366,8 @@
        "y": 0.39,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -15239,7 +15389,8 @@
        "y": 0.45,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -15261,7 +15412,8 @@
        "y": 0.59,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 170
@@ -15387,7 +15539,8 @@
        "y": 0.3925,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -15409,7 +15562,8 @@
        "y": 0.5449,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -15431,7 +15585,8 @@
        "y": 0.5031,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 172
@@ -15616,7 +15771,8 @@
        "y": 0.3048,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -15638,7 +15794,8 @@
        "y": 0.3299,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -15660,7 +15817,8 @@
        "y": 0.6555,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 174
@@ -15786,7 +15944,8 @@
        "y": 0.7799,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -15808,7 +15967,8 @@
        "y": 0.6497,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 176
@@ -15932,7 +16092,8 @@
        "y": 0.4501,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -15954,7 +16115,8 @@
        "y": 0.6604,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -15976,7 +16138,8 @@
        "y": 0.5401,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 178
@@ -16122,7 +16285,8 @@
        "y": 0.1702,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -16144,7 +16308,8 @@
        "y": 0.2701,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -16166,7 +16331,8 @@
        "y": 0.2799,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 180
@@ -16305,7 +16471,11 @@
      "accept": [
       "coronoid process temporalis",
       "coronoid process and temporalis",
-      "coronoid temporalis"
+      "coronoid temporalis",
+      "coronoid process: temporalis muscle",
+      "coronoid process temporalis muscle",
+      "coronoid process and temporalis muscle",
+      "coronoid temporalis muscle"
      ],
      "explain": "The coronoid process is the thin, pointed front process of the ramus. Temporalis inserts on it (and down the front of the ramus); it closes the jaw and its back fibres pull the jaw backwards.",
      "marks": 1,
@@ -16386,7 +16556,8 @@
        "y": 0.7801,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -16408,7 +16579,8 @@
        "y": 0.55,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -16430,7 +16602,8 @@
        "y": 0.6,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 182
@@ -16609,7 +16782,8 @@
        "y": 0.1898,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -16631,7 +16805,8 @@
        "y": 0.275,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -16653,7 +16828,8 @@
        "y": 0.5602,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 184
@@ -16815,7 +16991,8 @@
        "y": 0.585,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -16837,7 +17014,8 @@
        "y": 0.42,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -16859,7 +17037,8 @@
        "y": 0.47,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 186
@@ -17013,7 +17192,8 @@
        "y": 0.265,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -17035,7 +17215,8 @@
        "y": 0.56,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -17057,7 +17238,8 @@
        "y": 0.5,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 188
@@ -17211,7 +17393,8 @@
        "y": 0.715,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -17233,7 +17416,8 @@
        "y": 0.775,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -17255,7 +17439,8 @@
        "y": 0.31,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 190
@@ -17437,7 +17622,8 @@
        "y": 0.677,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -17459,7 +17645,8 @@
        "y": 0.447,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 192
@@ -17608,7 +17795,8 @@
        "y": 0.52,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -17630,7 +17818,8 @@
        "y": 0.671,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 194
@@ -17701,7 +17890,8 @@
        "y": 0.101,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -17723,7 +17913,8 @@
        "y": 0.11,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -17745,7 +17936,8 @@
        "y": 0.27,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 195
@@ -17816,7 +18008,8 @@
        "y": 0.355,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -17838,7 +18031,8 @@
        "y": 0.36,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -17860,7 +18054,8 @@
        "y": 0.395,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 196
@@ -17931,7 +18126,8 @@
        "y": 0.285,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -17953,7 +18149,8 @@
        "y": 0.25,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -17975,7 +18172,8 @@
        "y": 0.341,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 197
@@ -18041,7 +18239,8 @@
        "y": 0.391,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -18063,7 +18262,8 @@
        "y": 0.379,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 198
@@ -18134,7 +18334,8 @@
        "y": 0.33,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -18156,7 +18357,8 @@
        "y": 0.62,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",
@@ -18178,7 +18380,8 @@
        "y": 0.52,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 199
@@ -18307,7 +18510,8 @@
        "y": 0.665,
        "c": "green"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 200
@@ -18373,7 +18577,8 @@
        "y": 0.66,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -18395,7 +18600,8 @@
        "y": 0.8,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 201
@@ -18597,7 +18803,8 @@
        "y": 0.84,
        "c": "red"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "2",
@@ -18619,7 +18826,8 @@
        "y": 0.81,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     }
    ],
    "order": 203
@@ -18719,7 +18927,8 @@
        "y": 0.4,
        "c": "blue"
       }
-     ]
+     ],
+     "accept": []
     },
     {
      "k": "3",

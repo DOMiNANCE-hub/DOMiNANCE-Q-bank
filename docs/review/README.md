@@ -125,3 +125,5 @@ Lab photos from the owner's Drive folder, cropped to the model (hands and backgr
 ### Head and neck sagittal model (LAB-HN01–14, 14 Dec 2026)
 
 The project owner placed or checked every pin on the head and neck pin page. The model now has 41 structures in 14 stations of three pins (red, blue, green), and replaces LAB-03 and LAB-04. Each station takes one pin from the nasal cavity or nasopharynx, one from the oral cavity and one from the larynx, so the pins do not crowd. The space between the lingual tonsil and the epiglottis is keyed as the vallecula: the foramen caecum lies further forward, at the apex of the sulcus terminalis.
+- Same-meaning names get the same marks across the mock: upper/superior and lower/inferior lobe, and a muscle named with or without "muscle".
+- A pin can now carry `a`, the direction of its head in degrees, set by the reviewer on the pin page. The point stays on the structure.

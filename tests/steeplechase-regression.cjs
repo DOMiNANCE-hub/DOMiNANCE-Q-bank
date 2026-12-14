@@ -348,3 +348,14 @@ test('HB2 mock: sides from the station itself, structure-specific misspellings, 
   // everyday words are never the misspelt part
   assert.ok(!all.some(x => x.opts.some(o => /\b(lwoer|Frist|uppre)\b/.test(o))));
 });
+
+test('HB2 mock: same-meaning names (upper/superior lobe, with or without "muscle") and reviewer-set pin direction', () => {
+  const qs = read('mock').stations.flatMap(s => s.questions);
+  const names = q => [q.answer.toLowerCase(), ...(q.accept || [])];
+  const lobe = qs.filter(q => names(q).some(a => /upper lobe/.test(a)));
+  assert.ok(lobe.length && lobe.every(q => names(q).some(a => /superior lobe/.test(a))));
+  const gg = qs.find(q => q.answer === 'Genioglossus');
+  assert.ok(gg && gg.accept.includes('genioglossus muscle'));
+  assert.ok(!qs.some(q => q.answer === 'Hyoid bone' && q.accept.includes('hyoid muscle')));
+  assert.ok(fs.readFileSync('sc.js', 'utf8').includes('else if (p.a != null)'));
+});
