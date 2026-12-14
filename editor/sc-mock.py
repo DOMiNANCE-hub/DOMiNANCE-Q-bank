@@ -27,10 +27,37 @@ SYSTEMS = [
     {"id": "neck", "title": "Neck: infrahyoid region", "emo": "🧣"},
 ]
 SETS = [
+    {"id": "mock-set-1", "title": "Mock 1", "mixed": True},
+    {"id": "mock-set-2", "title": "Mock 2", "mixed": True},
+    {"id": "mock-set-3", "title": "Mock 3", "mixed": True},
+    {"id": "mock-set-4", "title": "Mock 4", "mixed": True},
     {"id": "mock-all", "title": "Full mock: all systems"},
     {"id": "mock-past", "title": "Past stations only"},
     {"id": "mock-orig", "title": "DOMiNANCE Originals only"},
 ]
+# Smaller practice sets inside each system, matched on the station name in order (first match wins).
+# A system with no regions (the neck) is practised whole.
+REGIONS = [
+    ("bones-skull", "bones", "Skull and mandible", r"skull|cranial|cribriform|mandible|pterion"),
+    ("bones-spine", "bones", "Vertebrae, ribs and sternum", r"atlas|axis|vertebra|rib\b|sternal|thoracic cage"),
+    ("bones-ul", "bones", "Upper limb bones", r"clavicle|scapula|humerus|radius|ulna"),
+    ("bones-ll", "bones", "Pelvis and lower limb bones", r"pelvis|hip bone|sacrum|femur|patella|knee|tibia|fibula|calcaneus|foot"),
+    ("resp-nose", "resp", "Nose, nasal cavity and pharynx", r"nasal|nose|pharynx|head and neck"),
+    ("resp-larynx", "resp", "Larynx", r"larynx"),
+    ("resp-trachea", "resp", "Trachea and bronchial tree", r"trachea|bronch"),
+    ("resp-lungs", "resp", "Lungs and pleura", r"lung|lobule|pleura|costodiaphragmatic"),
+    ("resp-wall", "resp", "Chest wall, diaphragm and torso", r"chest|diaphragm|torso"),
+    ("cvs-inside", "cvs", "Heart: chambers and valves", r"(atrium|ventricle) opened|cut open|valves"),
+    ("cvs-outside", "cvs", "Heart: surfaces and coronary vessels", r"^heart(?!.*great vessels)|coronary|sulci"),
+    ("cvs-vessels", "cvs", "Mediastinum and great vessels", r"."),
+]
+
+
+def region_of(s):
+    for rid, sysid, _, pat in REGIONS:
+        if sysid == s["system"] and re.search(pat, s["name"], re.I):
+            return rid
+    return None
 
 # where each non-bone photo belongs; anything not listed (and not a bone) stays out of the mock
 PRAC = {"pr-vg1": "cvs", "pr-vg2": "cvs", "pr-vg3": "cvs", "pr-vg4": "cvs", "pr-vg7": "resp", "pr-s10": "resp"}
@@ -138,7 +165,7 @@ def norm(t):
 
 def misspell(text, avoid, n):
     """Up to n plausible misspellings of text, none equal to an accepted spelling."""
-    words = sorted(set(w for w in re.findall(r"[A-Za-z]{5,}", text) if w.lower() not in PLAIN), key=len, reverse=True)
+    words = sorted(dict.fromkeys(w for w in re.findall(r"[A-Za-z]{5,}", text) if w.lower() not in PLAIN), key=len, reverse=True)  # dict, not set: the same build every run
     out = []
     for w in words:  # the slips students really make for this structure come first
         for alt in CURATED.get(w.lower(), []):
@@ -236,6 +263,11 @@ def opposite(t):
     return SIDE.sub(swap, t, count=1)
 
 
+def swapped(a, b):
+    """True when b only moves a's letters about (thyriod for thyroid): an obvious slip."""
+    return len(a) == len(b) and sorted(a.lower()) == sorted(b.lower()) and a.lower() != b.lower()
+
+
 def mock_opts(q):
     """Six options: the answer, two distractors, two misspellings of the answer and one of a distractor."""
     base = q.get("opts") or OPTS.get(q["answer"])
@@ -247,9 +279,10 @@ def mock_opts(q):
         if opp != right:
             dis = [opp] + [d for d in dis if d != opp]
     avoid = {norm(x) for x in [right, q["answer"]] + list(q.get("accept") or [])} | {norm(d) for d in dis}
-    wrong_right = misspell(right, avoid, 2)
-    wrong_dis = misspell(dis[0], avoid | {norm(x) for x in wrong_right}, 1) if dis else []
-    opts = [right] + dis[:max(2, 5 - len(wrong_right) - len(wrong_dis))] + wrong_right + wrong_dis
+    # one misspelling only, and only a slip that sounds right (a doubled or single letter, y/i, ph/f, an ending):
+    # letters swapped round look wrong at a glance and fool nobody. The other options are real structures.
+    wrong_right = [m for m in misspell(right, avoid, 8) if not swapped(right, m)][:1]
+    opts = [right] + dis[:5 - len(wrong_right)] + wrong_right
     seen, uniq = set(), []
     for o in opts:
         if o not in seen:
@@ -600,6 +633,11 @@ def needs_muscle(x):
     """A muscle named without the word "muscle". The lecturer requires the word (14 Dec 2026)."""
     return bool(MUSCLE.search(x.lower())) and not NOT_MUSCLE.search(x.lower())
 
+SAME = {"arch of the aorta": ["aortic arch"], "superior vena cava": ["svc"], "inferior vena cava": ["ivc"],
+        "anterior superior iliac spine": ["asis"], "main bronchus": ["primary bronchus"], "vocal fold": ["vocal cord"],
+        "vestibular fold": ["false vocal cord", "false vocal fold"], "auditory tube": ["eustachian tube", "pharyngotympanic tube"],
+        "anterior interventricular artery": ["left anterior descending artery", "lad"], "brachiocephalic trunk": ["innominate artery"]}
+
 
 def same_names(q):
     lobes = (("upper lobe", "superior lobe"), ("lower lobe", "inferior lobe"))
@@ -610,6 +648,10 @@ def same_names(q):
     for x in [x.lower() for x in [q["answer"]]] + [x.lower().replace(a, b) for a, b in lobes if a in q["answer"].lower()]:
         if x != q["answer"].lower():
             acc.append(x)
+    for x in [q["answer"]] + list(acc):  # standard alternative names students type (aortic arch, SVC...)
+        for a, bs in SAME.items():
+            if re.search(r"\b" + a + r"\b", x.lower()):
+                acc += [re.sub(r"\b" + a + r"\b", b, x.lower()) for b in bs]
     for h in list(half):
         half |= {h.replace(a, b) for a, b in lobes if a in h}
     lx = q["answer"].lower()
@@ -634,15 +676,56 @@ def same_names(q):
 for s_ in order:
     for q in s_["questions"]:
         same_names(q)
+
+
+# Fill MCQs that have fewer than six options with real structures a student could mix up:
+# first the other pins of the same station, then structures of the same kind from the same region.
+def kind(t):
+    w = re.sub(r"\(.*?\)", "", t.lower()).split()
+    return w[-1] if w else ""
+
+
+def ok_dis(q, o):
+    bad = {norm(x) for x in [q["answer"]] + list(q.get("accept") or []) + list(q.get("half") or [])}
+    return norm(o) not in bad and norm(o) not in {norm(x) for x in q["opts"]}
+
+
+by_region = {}
+for s_ in order:
+    by_region.setdefault(s_.get("region") or s_["system"], []).extend(q["opts"][0] for q in s_["questions"] if q.get("opts"))
+for s_ in order:
+    mates = [q["opts"][0] for q in s_["questions"] if q.get("opts")]
+    pool = by_region.get(s_.get("region") or s_["system"], [])
+    for q in s_["questions"]:
+        if not q.get("opts") or len(q["opts"]) >= 6:
+            continue
+        k = kind(q["answer"])
+        for o in mates + [x for x in pool if kind(x) == k] + pool:
+            if len(q["opts"]) >= 6:
+                break
+            if ok_dis(q, o):
+                q["opts"].append(o)
 for n, s in enumerate(order, 1):
     s["order"] = n
+    r = region_of(s)
+    if r:
+        s["region"] = r
+# Mixed mocks: four sets of about 70 stations, each dealt evenly from every region (the neck counts as one)
+NSETS = 4
+dealt = [0] * NSETS
+for rid in [r[0] for r in REGIONS] + [None]:
+    group = [s for s in order if s.get("region") == rid]
+    for s in group:  # the emptiest set takes the next station, so sizes stay within one
+        k = min(range(NSETS), key=lambda i: (dealt[i], i))
+        s["mset"] = "mock-set-" + str(k + 1)
+        dealt[k] += 1
     s["title"] = "Mock station " + str(n)
 
 out = {"note": "Temporary HB2 identification mock, built by editor/sc-mock.py from gross.json (past stations), grossorig.json and mastery.json (DOMiNANCE Originals). Identification only; at most three structures per station. Edit the source files, then rebuild.",
-       "systems": SYSTEMS, "sets": SETS, "stations": order}
+       "systems": SYSTEMS, "sets": SETS, "regions": [{"id": r, "system": y, "title": t} for r, y, t, _ in REGIONS], "stations": order}
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
     f.write("\n")
 from collections import Counter
 print(len(order), "stations", Counter(s["system"] for s in order), Counter(s["tag"] for s in order),
-      sum(len(s["questions"]) for s in order), "structures")
+      sum(len(s["questions"]) for s in order), "structures", Counter(s.get("region") for s in order))
