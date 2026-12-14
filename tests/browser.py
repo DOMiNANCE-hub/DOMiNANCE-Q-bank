@@ -126,7 +126,10 @@ def check(browser, width):
     expect(sel('.scin')).to_have_value('draft answer')
     action('screveal')
     expect(sel('.mine')).to_contain_text('draft answer')
-    sel('[data-a=scrate][data-v=dk]').click()
+    # typed stations are marked by the app: no rating buttons, a wrong answer is rated for the student
+    assert p.locator('[data-a=scrate]').count()==0
+    expect(sel('.ratebox.marked')).to_contain_text('Marked: 0 of')
+    action('scnext')
     expect(sel('.pos')).to_contain_text('2 of')
     assert saved()['requeued']
     assert p.evaluate("Object.keys(JSON.parse(localStorage['dq.sc.deck'])).length")==1
@@ -246,6 +249,10 @@ def check(browser, width):
     expect(sel('input[data-key="gross|GP-OL23:c"]')).to_have_value('baroreceptor')
     action('screveal')
     expect(sel('.scqs li:last-child .mine.bad')).to_be_visible()
+    action('scnext')
+    # marked wrong, so it comes back once at the end, as a "Didn't know" flashcard does
+    expect(sel('.pos')).to_contain_text('2 of 2')
+    action('screveal')
     action('scnext')
     expect(sel('.scresult')).to_be_visible()
     print(width,'legacy v2 and multipart marking')

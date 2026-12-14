@@ -39,8 +39,21 @@
     { id: 'cvslymph', title: 'Cardiovascular and lymphoid', emo: '🫀', members: ['cvs', 'lymph'] },
     { id: 'basic', title: 'Basic tissues', emo: '🧫', members: ['epi', 'ct', 'muscle', 'nerve'] }];
   const grpOf = id => GROUPS.find(g => g.id === id);
-  const inScope = (st, scope, id) => scope === 'set' ? (st.set === id || st.prac === id) : scope === 'grps' ? (grpOf(id) || { members: [] }).members.indexOf(st.system) >= 0 : st.system === id;
-  const scopeTitle = (d, scope, id) => scope === 'set' ? ((d.sets || []).find(x => x.id === id) || {}).title : scope === 'grps' ? (grpOf(id) || {}).title : ((d.systems || []).find(x => x.id === id) || {}).title;
+  // HB2 mock progress on this device: the last result of each station (got, miss) or seen (finished without a rating)
+  const MOCKP = 'dq.sc.mockp';
+  const mockProg = () => store.get(MOCKP, {});
+  function markMock(key, res) {
+    const m = /^mock\|(.+)$/.exec(key); if (!m) return;
+    const p = mockProg(); if (res === 'seen' && p[m[1]]) return;
+    p[m[1]] = res; store.set(MOCKP, p);
+  }
+  // which stations of a pool to practise: all, only ones not done yet, or only ones last missed
+  const mockPick = (list, which) => { const p = mockProg(); return which === 'new' ? list.filter(x => !p[x.id]) : which === 'missed' ? list.filter(x => p[x.id] === 'miss') : list; };
+  const mockTally = list => { const p = mockProg(); let done = 0, miss = 0; list.forEach(x => { if (p[x.id]) done++; if (p[x.id] === 'miss') miss++; }); return { n: list.length, done, miss }; };
+  const progSub = t => t.n + ' station' + (t.n === 1 ? '' : 's') + (t.done ? ' · ' + t.done + ' done' + (t.miss ? ' · <b class="missn">' + t.miss + ' to redo</b>' : '') : '') +
+    '<span class="pbar" aria-hidden="true"><i style="width:' + Math.round(100 * t.done / (t.n || 1)) + '%"></i></span>';
+  const inScope = (st, scope, id) => scope === 'reg' ? st.region === id : scope === 'set' ? (st.set === id || st.prac === id || st.mset === id) : scope === 'grps' ? (grpOf(id) || { members: [] }).members.indexOf(st.system) >= 0 : st.system === id;
+  const scopeTitle = (d, scope, id) => scope === 'reg' ? ((d.regions || []).find(x => x.id === id) || {}).title : scope === 'set' ? ((d.sets || []).find(x => x.id === id) || {}).title : scope === 'grps' ? (grpOf(id) || {}).title : ((d.systems || []).find(x => x.id === id) || {}).title;
 
   /* ---------- data ---------- */
   function load(coll) {
@@ -131,6 +144,18 @@
     return q && q.pins && q.pins.length ? q : s.pins && s.pins.length ? s : null;
   }
   const overlay = (s, w, h) => { const ps = pinSource(s); return marksSvg(s, w, h) + (ps ? pinsSvg(ps, w, h) : ''); };
+  function turnPin(g, deg) {
+    const ls = g.querySelectorAll('line'), head = g.querySelector('.mhead'), hit = g.querySelector('.mhit'), tip = g.querySelector('.mtip'), t = g.querySelector('text');
+    const svg = g.ownerSVGElement, vb = svg && svg.viewBox.baseVal, W = vb ? vb.width : 1e9, H = vb ? vb.height : 1e9, r = +head.getAttribute('r');
+    const x = +tip.getAttribute('cx'), y = +tip.getAttribute('cy'), hx = +head.getAttribute('cx'), hy = +head.getAttribute('cy'), d = Math.hypot(hx - x, hy - y), a0 = Math.atan2(hy - y, hx - x);
+    const put = a => { const nx = Math.min(W - r * 1.6, Math.max(r * 1.6, x + Math.cos(a) * d)), ny = Math.min(H - r * 1.6, Math.max(r * 1.6, y + Math.sin(a) * d));
+      ls.forEach(l => { l.setAttribute('x2', nx); l.setAttribute('y2', ny); }); [head, hit].forEach(c => { c.setAttribute('cx', nx); c.setAttribute('cy', ny); });
+      if (t) { t.setAttribute('x', nx); t.setAttribute('y', ny + r * .47); } };
+    tip.classList.remove('pulse'); void tip.getBBox(); tip.classList.add('pulse');
+    if (reduceMo()) return put(a0 + deg * Math.PI / 180);
+    const t0 = performance.now(), dur = 350, step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); put(a0 + e * deg * Math.PI / 180); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
   function pinsSvg(q, w, h) {
     const ps = (q && q.pins) || []; if (!ps.length) return '';
     const M = Math.max(w, h), r = M / 46, L = M * 0.12, tips = ps.map(p => [p.x * w, p.y * h]), heads = [];
@@ -145,10 +170,15 @@
           const sc = d - k * 0.001 * M; if (sc > best) { best = sc; hx = cx; hy = cy; } }
         if (hx == null) { hx = x; hy = Math.max(r * 2, y - L); } }
       heads.push([hx, hy]);
-      return '<g class="mpin"><line x1="' + x + '" y1="' + y + '" x2="' + hx + '" y2="' + hy + '" stroke="rgba(0,0,0,.6)" stroke-width="' + r * .5 + '" stroke-linecap="round"/>' +
+      // the student can swing a pin's head round its tip (tap the pin): the tip never moves
+      const pk = p.x + ',' + p.y, turn = (SC.pinRot || {})[pk];
+      if (turn) { const d = Math.hypot(hx - x, hy - y), a = Math.atan2(hy - y, hx - x) + turn * Math.PI / 180;
+        hx = Math.min(w - r * 1.6, Math.max(r * 1.6, x + Math.cos(a) * d)); hy = Math.min(h - r * 1.6, Math.max(r * 1.6, y + Math.sin(a) * d)); }
+      return '<g class="mpin" data-a="scpinrot" data-pk="' + pk + '" role="button" aria-label="Turn this pin to see where it points"><line x1="' + x + '" y1="' + y + '" x2="' + hx + '" y2="' + hy + '" stroke="rgba(0,0,0,.6)" stroke-width="' + r * .5 + '" stroke-linecap="round"/>' +
         '<line x1="' + x + '" y1="' + y + '" x2="' + hx + '" y2="' + hy + '" stroke="#fff" stroke-width="' + r * .24 + '" stroke-linecap="round"/>' +
-        '<circle cx="' + x + '" cy="' + y + '" r="' + r * .26 + '" fill="#fff" stroke="#000" stroke-width="' + r * .1 + '"/>' +
-        '<circle cx="' + hx + '" cy="' + hy + '" r="' + r + '" fill="' + c + '" stroke="#fff" stroke-width="' + r * .3 + '"/>' +
+        '<circle class="mtip" cx="' + x + '" cy="' + y + '" r="' + r * .26 + '" fill="#fff" stroke="#000" stroke-width="' + r * .1 + '"/>' +
+        '<circle class="mhead" cx="' + hx + '" cy="' + hy + '" r="' + r + '" fill="' + c + '" stroke="#fff" stroke-width="' + r * .3 + '"/>' +
+        '<circle class="mhit" cx="' + hx + '" cy="' + hy + '" r="' + r * 2.4 + '" fill="transparent"/>' +
         (p.letter ? '<text x="' + hx + '" y="' + (hy + r*.47) + '" text-anchor="middle" fill="white" font-weight="bold" font-size="' + r*1.4 + '">' + p.letter + '</text>' : '') + '</g>';
     });
     return out.join('');
@@ -178,6 +208,7 @@
     else {
       const d = SC.data[r.sc[0]];
       list = kindFilter(d.stations.filter(s => inScope(s, scope, id)), st.kind);
+      if (r.sc[0] === 'mock') list = mockPick(list, st.mockWhich);
       list = scope !== 'set' || r.sc[0] === 'theory' || r.sc[0] === 'mock' ? D.shuffle(list) : list.sort((a, b) => (a.order || 0) - (b.order || 0));
     }
     if (st.answer === 'mcq') list = list.filter(s => s.image && mqList(s).length);
@@ -201,6 +232,8 @@
     const res = q => (R.typed[keyOf(s) + ':' + q.k] || {}).res, right = qs.reduce((a, q) => a + (credited(res(q)) ? 1 : res(q) === 'half' ? 0.5 : 0), 0);
     return right === qs.length ? 'got' : right ? 'partly' : 'dk';
   }
+  // typed answers on every part: the app marks the station, so there is nothing to rate by hand
+  const autoMarked = (s, R) => !!s && R.settings.answer === 'type' && !mcqMode(R) && s.questions.length > 0 && s.questions.every(typable);
   function rate(key, val) {
     const R = SC.run, previous = R.rating[key]; R.rating[key] = val;
     // a station you didn't know comes back once at the end of this session
@@ -262,7 +295,9 @@
   function markTyped(k, s) { s.questions.filter(typable).forEach(q => { const t = SC.run.typed[k + ':' + q.k]; if (t && t.res !== 'self' && !t.mcq) t.res = check(q, t.text); }); }
   function reveal() {
     const R = SC.run, s = cur(); commitTyped(); stopTimer();
-    markTyped(keyOf(s), s); R.shown[R.idx] = true; save(); keepScroll(D.render);
+    markTyped(keyOf(s), s); R.shown[R.idx] = true;
+    if (autoMarked(s, R) && !exam(R) && !R.reviewing) rate(keyOf(s), suggest(s, R)); // practice: marked now, so a miss comes back at the end as before
+    save(); keepScroll(D.render);
   }
   const keepScroll = f => { const y = window.scrollY; f(); window.scrollTo(0, y); };
   function revealOne(k) { // one part (a, b, c...) at a time; once every part is open, the station counts as answered
@@ -280,6 +315,8 @@
       R.reviewing = true; R.idx = 0; R.keys.forEach((k, i) => { markTyped(k, byKey(k)); R.shown[i] = true; });
       save(); D.render(); window.scrollTo(0, 0); return;
     }
+    if (!R.mqScore) R.keys.forEach((k, i) => { const st = byKey(k); if (R.shown[i] && autoMarked(st, R)) { markTyped(k, st); R.requeued[k] = 1; rate(k, suggest(st, R)); } });
+    if (!R.mqScore) [...new Set(R.keys)].forEach(k => { const v = rateOf(R.rating[k]); markMock(k, v === 'got' ? 'got' : v ? 'miss' : 'seen'); });
     SC.last = R; SC.run = null; store.del(SAVE);
     const c = { dk: 0, partly: 0, got: 0 }; Object.values(R.rating).forEach(v => c[rateOf(v)]++);
     const n = new Set(R.keys).size, pct = R.mqScore ? Math.round(100 * R.mqScore[0] / R.mqScore[1]) : n ? Math.round(c.got / n * 100) : 0, ck = R.route.year + '/' + R.route.course;
@@ -321,7 +358,7 @@
     if (big) return '<div class="scfig big">' + pic + cr + '</div>';
     // fixed-shape stage: every image, whatever its shape, sits centred on the same dark stage
     return '<div class="scstage" data-a="sczoom" role="button" tabindex="0" aria-label="Enlarge image">' + pic + '<span class="zhint">' + I.search + 'Zoom</span>' +
-      (s.marks && s.marks.length || pinSource(s) || (s.pointers || []).length ? '<button class="markbtn" data-a="scmarks" data-key="' + esc(keyOf(s)) + '" aria-pressed="' + !!SC.noMarks + '">' + (SC.noMarks ? 'Show marks' : 'Plain photo') + '</button>' : '') + '</div>' + cr;
+      (s.marks && s.marks.length || pinSource(s) || (s.pointers || []).length ? '<button class="markbtn" data-a="scmarks" data-key="' + esc(keyOf(s)) + '" aria-pressed="' + !!SC.noMarks + '">' + (SC.noMarks ? 'Show marks' : 'Plain photo') + '</button>' : '') + '</div>' + (pinSource(s) ? '<p class="pinhint">Not sure where a pin points? Tap it to turn it round its tip.</p>' : '') + cr;
   }
   // a clear photomicrograph of the same specimen, from our Originals, linked through the shared Learn more topic
   function clearOf(s) {
@@ -339,7 +376,7 @@
     const ks = s.questions.map(q => String(q.k)), style = ks.every(k => ROM.includes(k)) ? 'r' : ks.every(k => /^[a-z]$/.test(k)) ? 'a' : ks.every(k => /^[A-Z]$/.test(k)) ? 'A' : ks.every(k => /^\d+$/.test(k)) ? '1' : '';
     const seq = i => style === 'r' ? ROM[i] : style === 'a' ? String.fromCharCode(97 + i) : style === 'A' ? String.fromCharCode(65 + i) : String(i + 1);
     const gap = style && ks.some((k, i) => k !== seq(i));
-    const refers = s.questions.some(q => /\babove\b/i.test(q.text));
+    const refers = s.questions.some(q => /\babove\b|\blabell?ed\b/i.test(q.text)); // "labelled iv" names the label on the photo, so keep it
     s._k = {}; ks.forEach((k, i) => { s._k[k] = gap && !refers ? seq(i) : k; });
     return s._k;
   }
@@ -380,9 +417,11 @@
     let tail = '';
     if (shown) {
       const sug = suggest(s, R), curR = rateOf(R.rating[k]);
-      tail = '<div class="ratebox"><p class="rq">How did you do?</p><div class="rate">' + RATE.map(([v, t, c], i) => '<button class="rb ' + c + (curR === v ? ' on' : !curR && sug === v ? ' sug' : '') + '" data-a="scrate" data-v="' + v + '"><kbd class="kn">' + (i + 1) + '</kbd>' + t + '</button>').join('') + '</div>' +
-        '<p class="rnote">' + (curR ? 'Saved: ' + RATE.find(x => x[0] === curR)[1].toLowerCase() + ', ' + RATE_NOTE[curR] + '.' : 'Your answer decides when this station comes back for review.') + '</p></div>' +
-        (s.mcq && s.mcq.length && !exam(R) ? mcqBlock(s, R) : '') +
+      if (autoMarked(s, R)) { const qs = s.questions, got = qs.reduce((a, q) => { const t = R.typed[k + ':' + q.k] || {}; return a + (credited(t.res) ? 1 : t.res === 'half' ? 0.5 : 0); }, 0);
+        tail = '<div class="ratebox marked"><p class="rq">Marked: ' + (String(Math.floor(got)).replace(/^0$/, got % 1 ? '' : '0') + (got % 1 ? '½' : '')) + ' of ' + qs.length + '</p><p class="rnote">' + (got === qs.length ? 'All right.' : 'Anything not fully right comes back under Redo misses' + (s.coll === 'mock' ? '' : ' and in your Review list') + '.') + '</p></div>'; }
+      else tail = '<div class="ratebox"><p class="rq">How did you do?</p><div class="rate">' + RATE.map(([v, t, c], i) => '<button class="rb ' + c + (curR === v ? ' on' : !curR && sug === v ? ' sug' : '') + '" data-a="scrate" data-v="' + v + '"><kbd class="kn">' + (i + 1) + '</kbd>' + t + '</button>').join('') + '</div>' +
+        '<p class="rnote">' + (curR ? 'Saved: ' + RATE.find(x => x[0] === curR)[1].toLowerCase() + ', ' + RATE_NOTE[curR] + '.' : 'Your answer decides when this station comes back for review.') + '</p></div>';
+      tail += (s.mcq && s.mcq.length && !exam(R) ? mcqBlock(s, R) : '') +
         '<div class="scmore">' + (s.learn || s.questions.some(q => q.explain) ? '<button class="linkbtn" data-a="sclearn">' + I.book + 'Learn more</button>' : '<span></span>') +
         '<button class="linkbtn" data-a="screport" data-key="' + esc(k) + '">🚩 Report a problem</button></div>';
     } else if (!exam(R) && !R.reviewing && !Object.keys(R.shown).length) tail = '<p class="hint">' + (R.settings.answer === 'type' && s.questions.some(typable) ? 'Type the short answers, answer the rest in your head, then check.' : 'Answer in your head or on paper first, then open the answers.') + '</p>';
@@ -403,7 +442,7 @@
     let main;
     if (exam(R) && !R.reviewing) main = '<button class="btn primary" data-a="scnext">' + (last ? 'Finish' : 'Next station <span class="bi">' + I.arrowR + '</span>') + '</button>';
     else if (!shown) main = '<button class="btn primary" data-a="screveal">' + (R.settings.answer === 'type' && s.questions.some(typable) ? 'Check answers' : s.questions.length > 1 ? 'Show answers' : 'Show answer') + '</button>';
-    else main = '<button class="btn' + (R.rating[R.keys[R.idx]] ? ' primary' : '') + '" data-a="scnext">' + (last ? 'Finish' : 'Next station <span class="bi">' + I.arrowR + '</span>') + '</button>';
+    else main = '<button class="btn' + (R.rating[R.keys[R.idx]] || autoMarked(s, R) ? ' primary' : '') + '" data-a="scnext">' + (last ? 'Finish' : 'Next station <span class="bi">' + I.arrowR + '</span>') + '</button>';
     return '<div class="qnav scnav2">' + prev + main + '</div>';
   }
   function runGrid() {
@@ -547,7 +586,7 @@
       R.flags = Object.fromEntries(Object.keys(R.flags).filter(i => included[i]).map(i => [included.slice(0,+i).filter(Boolean).length,true]));
     }
     R.flat.forEach((x, i) => { const b = by[x[0]] = by[x[0]] || [0, 0, 0]; b[0]++; const t = mqT(R, i); if (t) { b[1]++; if (t.res) b[2]++; } });
-    Object.keys(by).forEach(i => { const [n, done, got] = by[i]; if (done) { R.shown[i] = true; if (!R.only && !R.drill && !R.minutes) rate(R.keys[i], got === n ? 'got' : got ? 'partly' : 'dk'); } });
+    Object.keys(by).forEach(i => { const [n, done, got] = by[i]; if (done) { markMock(R.keys[i], got === n ? 'got' : 'miss'); R.shown[i] = true; if (!R.only && !R.drill && !R.minutes) rate(R.keys[i], got === n ? 'got' : got ? 'partly' : 'dk'); } });
     const right = R.flat.filter((x, i) => (mqT(R, i) || {}).res).length; R.mqScore = [right, R.flat.length];
     snd('finish'); finish();
   }
@@ -567,27 +606,32 @@
   // results: how many you knew, then every station with your rating; tap one to look at its answers again
   function vResults() {
     if (SC.last.mqScore) return vResultsMcq();
-    const R = SC.last, c = R.counts, back = D.baseHash(R.route, 'course') + '/sc', n = new Set(R.keys).size, unrated = n - c.dk - c.partly - c.got, miss = n - c.got;
-    const bar = RATE.map(([v, t, cl]) => c[v] ? '<span class="' + cl + '" style="flex:' + c[v] + '"></span>' : '').join('');
+    const R = SC.last, typedRun = R.settings.answer === 'type', RT = typedRun ? RATE.map(([v, t, cl]) => [v, { dk: 'None right', partly: 'Some right', got: 'All right' }[v], cl]) : RATE, c = R.counts, isMock = R.coll === 'mock', back = D.baseHash(R.route, 'course') + '/sc' + (isMock ? '/mock' : ''), n = new Set(R.keys).size, unrated = n - c.dk - c.partly - c.got, miss = n - c.got;
+    // typed answers are marked as at the steeplechase: a mark each, half for a paired structure without its side
+    const typedMarks = k => { const st = byKey(k), qs = st && R.settings.answer === 'type' ? st.questions.filter(typable) : [];
+      return qs.length ? [qs.reduce((a, q) => { const t = R.typed[k + ':' + q.k] || {}; return a + (credited(t.res) ? 1 : t.res === 'half' ? 0.5 : 0); }, 0), qs.length] : null; };
+    const half = x => String(Math.floor(x)).replace(/^0$/, x % 1 ? '' : '0') + (x % 1 ? '½' : '');
+    const bar = RT.map(([v, t, cl]) => c[v] ? '<span class="' + cl + '" style="flex:' + c[v] + '"></span>' : '').join('');
     const uniq = [...new Set(R.keys)];
-    const rows = uniq.map((k, i) => { const st = byKey(k), r = rateOf(R.rating[k]), lab = r ? RATE.find(x => x[0] === r) : null;
-      return '<button class="resrow" data-a="screview" data-i="' + R.keys.indexOf(k) + '"><span class="rn">' + (i + 1) + '</span><span class="rt">' + esc((st && (st.name || st.title)) || 'Station') + '</span><span class="rc ' + (lab ? lab[2] : 'none') + '">' + (lab ? lab[1] : 'Not rated') + '</span></button>'; }).join('');
+    const marks = uniq.map(typedMarks), tm = marks.filter(Boolean).reduce((a, m) => [a[0] + m[0], a[1] + m[1]], [0, 0]);
+    const rows = uniq.map((k, i) => { const st = byKey(k), r = rateOf(R.rating[k]), lab = r ? RT.find(x => x[0] === r) : null, m = marks[i];
+      return '<button class="resrow" data-a="screview" data-i="' + R.keys.indexOf(k) + '"><span class="rn">' + (i + 1) + '</span><span class="rt">' + esc((st && (st.name || st.title)) || 'Station') + (m ? '<small>Typed: ' + half(m[0]) + ' of ' + m[1] + '</small>' : '') + '</span><span class="rc ' + (lab ? lab[2] : 'none') + '">' + (lab ? lab[1] : 'Not rated') + '</span></button>'; }).join('');
     if (!R.cheered) { R.cheered = 1; if (D.confetti && n && c.got === n) D.confetti(60); }
-    return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">STEEPLECHASE · ' + esc(R.label) + '</span><b>' + c.got + '<small> of ' + n + '</small></b><span>stations you knew</span>' +
-      '<div class="ratebar">' + bar + '</div><div class="ratekey">' + RATE.map(([v, t, cl]) => '<span class="' + cl + '">' + t + ' <b>' + c[v] + '</b></span>').join('') + (unrated ? '<span>Not rated <b>' + unrated + '</b></span>' : '') + '</div></section>' +
+    return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">STEEPLECHASE · ' + esc(R.label) + '</span><b>' + c.got + '<small> of ' + n + '</small></b><span>' + (typedRun ? 'stations fully right' : 'stations you knew') + '</span>' +
+      '<div class="ratebar">' + bar + '</div><div class="ratekey">' + RT.map(([v, t, cl]) => '<span class="' + cl + '">' + t + ' <b>' + c[v] + '</b></span>').join('') + (unrated ? '<span>Not rated <b>' + unrated + '</b></span>' : '') + '</div>' + (tm[1] ? '<p class="typedmk">Typed answers: <b>' + half(tm[0]) + ' of ' + tm[1] + '</b> marks (' + Math.round(100 * tm[0] / tm[1]) + '%)</p>' : '') + '</section>' +
       '<div class="acts-col">' + (miss ? '<button class="btn primary" data-a="scmissed">Go over the ' + miss + ' not yet mastered</button>' : '') + '<button class="btn' + (miss ? '' : ' primary') + '" data-a="scretry">Go again</button><a class="btn" href="' + back + '">Done</a></div>' +
-      (miss ? '<p class="hint center">Rated weak stations are in your Review list. Unrated stations are included when you retry.</p>' : '') +
+      (miss ? '<p class="hint center">' + (isMock ? (typedRun ? 'Stations not fully right' : 'Stations you did not know or only partly knew') + ' show under Redo misses on the mock page.' : 'Rated weak stations are in your Review list.') + (unrated ? ' Unrated stations are included when you retry.' : '') + '</p>' : '') +
       '<h2>Your stations</h2><p class="hint">Tap one to see its answers again.</p><div class="reslist">' + rows + '</div>');
   }
 
   function vResultsMcq() {
-    const R = SC.last, [right, n] = R.mqScore, pct = n ? Math.round(right / n * 100) : 0, back = D.baseHash(R.route, 'course') + '/sc/mcq';
+    const R = SC.last, [right, n] = R.mqScore, pct = n ? Math.round(right / n * 100) : 0, isMock = R.keys.every(k => /^mock\|/.test(k)), back = D.baseHash(R.route, 'course') + (isMock ? '/sc/mock' : '/sc/mcq');
     const wrong = n - right, skipped = R.flat.filter((x, i) => !mqT(R, i)).length, flagged = Object.keys(R.flags || {}).length;
     if (!R.cheered) { R.cheered = 1; if (D.confetti) { if (pct === 100) D.confetti(70); else if (pct >= 80) D.confetti(40); } }
     const byImg = R.keys.map((k, i) => { const qs = R.flat.filter(x => x[0] === i); if (!qs.length) return ''; const s = byKey(k), got = qs.filter(x => (R.typed[k + ':' + x[1]] || {}).res).length;
       return '<div class="hi"><b>' + got + '/' + qs.length + '</b><span>Image ' + (i + 1) + (s && s.name ? ': ' + esc(s.name) : '') + '</span></div>'; }).join('');
-    return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">IMAGE MCQs</span><b>' + pct + '%</b><span>' + right + ' of ' + n + ' correct · ' + (wrong - skipped) + ' wrong · ' + skipped + ' skipped · ' + esc(R.label) + '</span></section>' +
-      (wrong ? '<p class="hint center">' + (!R.only && !R.drill && !R.minutes && R.keys.some(k => !/^mastery\|/.test(k)) ? 'Images you didn\'t get fully right are in your Review list. ' : '') + 'Use Retry to go over the ones you missed.</p>' : '<p class="hint center">Every question right. Well done!</p>') +
+    return D.wrap(D.topbar() + '<section class="scresult"><span class="qb">' + (isMock ? esc(R.label) : 'IMAGE MCQs') + '</span><b>' + pct + '%</b><span>' + right + ' of ' + n + ' correct · ' + (wrong - skipped) + ' wrong · ' + skipped + ' skipped · ' + esc(R.label) + '</span></section>' +
+      (wrong ? '<p class="hint center">' + (isMock ? 'Stations you did not get fully right show under Redo misses on the mock page. ' : !R.only && !R.drill && !R.minutes && R.keys.some(k => !/^(mastery|mock)\|/.test(k)) ? 'Images you didn\'t get fully right are in your Review list. ' : '') + 'Use Retry to go over the ones you missed.</p>' : '<p class="hint center">Every question right. Well done!</p>') +
       '<div class="acts-col">' + (wrong ? '<button class="btn primary" data-a="scmqretry">Retry the ' + wrong + ' wrong or skipped</button>' : '') + '<button class="btn" data-a="scretry">Go again, all questions</button><a class="btn" href="' + back + '">Done</a></div>' +
       '<h2>By image</h2><div class="history">' + byImg + '</div>' + (flagged ? '<p class="hint">You flagged ' + flagged + ' question' + (flagged === 1 ? '' : 's') + ' during this session.</p>' : ''));
   }
@@ -628,7 +672,7 @@
     const photos = new Set(pool.filter(s => s.image).map(s => s.image.src));
     if (!photos.size || !('caches' in window) || !navigator.serviceWorker ||
         !['localhost','127.0.0.1','dominance-q-bank.vercel.app'].includes(location.hostname)) return '';
-    return '<button class="btn small" data-a="scdownload">Save topic offline · ' + photos.size + ' photos</button><p class="hint" role="status"></p>';
+    return '<button class="btn small" data-a="scdownload">Save topic offline · ' + photos.size + ' photo' + (photos.size === 1 ? '' : 's') + '</button><p class="hint" role="status"></p>';
   }
 
   async function downloadTopic(button) {
@@ -669,7 +713,9 @@
     const hist = store.get('dq.sc.hist.' + r.year + '/' + r.course, []).slice(0, 5);
     const tab = r.mcq ? 'mcq' : (t => t === 'mcq' ? 'gross' : t)(store.get(TAB, 'micro'));
     const tabs = '<div class="seg sctabs" role="tablist" aria-label="Steeplechase type">' + [['micro', 'Microanatomy'], ['gross', 'Gross anatomy'], ['mcq', 'Image MCQs'], ['theory', 'Theory']].map(([k, l]) => '<button role="tab" data-a="sctab" data-v="' + k + '" aria-pressed="' + (tab === k) + '" aria-selected="' + (tab === k) + '">' + l + '</button>').join('') + '</div>';
-    const head = D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }]) + '<h1>Steeplechase</h1>' + tabs;
+    // the HB2 mock sits above the tabs, so it is found whichever tab is open
+    const mockCard = r.year === 'hb2' ? '<a class="mockpop small" href="' + D.baseHash(r, 'course') + '/sc/mock"><span class="mp-badge">NEW · Mock</span><span class="mp-t">HB2 identification mock</span><span class="mp-s">Name the pinned structures: four mixed mocks, or one region at a time.</span><span class="mp-go">Open the mock ' + I.chev + '</span></a>' : '';
+    const head = D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }]) + '<h1>Steeplechase</h1>' + mockCard + tabs;
     if (tab === 'theory') { const td = SC.data.theory;
       if (!td) load('theory').then(() => D.render(), () => {});
       const sysRows = td ? td.systems.map(x => { const n = td.stations.filter(s => s.system === x.id).length; return row(base(r) + '/theory/sys/' + x.id, D.emo(x.emo), x.title, n + ' station' + (n === 1 ? '' : 's')); }).join('') : '';
@@ -705,8 +751,33 @@
       '<div class="list">' + deckRow + ['past', 'originals'].map(k => row(base(r) + '/' + k, k === 'past' ? I.archive : I.spark, COLL[k], COLL_SUB[k])).join('') + '</div>' +
       (hist.length ? '<div class="h2row"><h2>Recent sessions</h2><button class="linkbtn" data-a="scclearhist">Clear</button></div><div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(h.label) + '<br><small>' + h.n + ' stations · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : ''));
   }
+  // HB2 mock: progress at the top, quick sets, then full sets and systems (a system opens to its regions)
+  function vMock(r, d) {
+    const all = mockTally(d.stations), href = base(r) + '/mock/', inSet = id => d.stations.filter(s => inScope(s, 'set', id));
+    const quick = (which, label, n) => '<button class="btn' + (which === 'missed' ? ' primary' : '') + '" data-a="scmockquick" data-v="' + which + '"' + (n ? '' : ' disabled') + '>' + label + ' (' + n + ')</button>';
+    const setRow = x => row(href + 'set/' + x.id, I.folders, x.title, progSub(mockTally(inSet(x.id))), ' prog');
+    const mixed = (d.sets || []).filter(x => x.mixed).map(setRow).join(''), sets = (d.sets || []).filter(x => !x.mixed).map(setRow).join('');
+    const sys = (d.systems || []).map(x => { const list = d.stations.filter(s => s.system === x.id), regs = (d.regions || []).filter(g => g.system === x.id && list.some(s => s.region === g.id));
+      return row(href + (regs.length ? 'msys/' : 'sys/') + x.id, D.emo(x.emo || '🔬'), x.title, (regs.length ? regs.length + ' parts · ' : '') + progSub(mockTally(list)), ' prog'); }).join('');
+    return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: COLL.mock, href: base(r) + '/mock' }]) + '<h1>' + COLL.mock + '</h1>' +
+      '<section class="mockprog"><p><b>' + all.done + ' of ' + all.n + '</b> stations done on this device' + (all.miss ? ' · <b class="missn">' + all.miss + ' to redo</b>' : '') + '</p>' +
+      '<span class="pbar big" aria-hidden="true"><i style="width:' + Math.round(100 * all.done / (all.n || 1)) + '%"></i></span>' +
+      '<p class="hint">Short on time? Do 10 at a time. Start with stations you have not done, then redo the ones you missed.</p>' +
+      '<div class="acts">' + quick('new', '10 new stations', all.n - all.done) + quick('missed', 'Redo misses', all.miss) + '</div></section>' +
+      (mixed ? '<h2>Mixed mocks</h2><p class="hint">Each mock mixes every system and region, like the real steeplechase. Together they cover every station once.</p><div class="list cols">' + mixed + '</div>' : '') +
+      '<h2>By system</h2><p class="hint">Open a system to practise one part of it, such as the larynx or the upper limb.</p><div class="list cols">' + sys + '</div>' +
+      '<h2>Everything at once</h2><div class="list cols">' + sets + '</div>');
+  }
+  function vMockSys(r, d) {
+    const x = (d.systems || []).find(y => y.id === r.sc[2]) || { id: r.sc[2], title: r.sc[2] }, list = d.stations.filter(s => s.system === x.id), href = base(r) + '/mock/';
+    const regs = (d.regions || []).filter(g => g.system === x.id).map(g => [g, list.filter(s => s.region === g.id)]).filter(a => a[1].length);
+    return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: COLL.mock, href: base(r) + '/mock' }, { label: x.title, href: location.hash }]) + '<h1>' + esc(x.title) + '</h1><p class="lead">Practise one part at a time, or the whole system.</p>' +
+      '<div class="list">' + regs.map(([g, l]) => row(href + 'reg/' + g.id, I.folders, g.title, progSub(mockTally(l)), ' prog')).join('') +
+      row(href + 'sys/' + x.id, D.emo(x.emo || '🔬'), 'All of ' + x.title.toLowerCase(), progSub(mockTally(list)), ' prog') + '</div>');
+  }
   function vColl(r, d) {
     const coll = r.sc[0], count = {}, setCount = {};
+    if (coll === 'mock') return vMock(r, d);
     d.stations.forEach(s => { count[s.system] = (count[s.system] || 0) + 1; [s.set, s.prac].forEach(k => { if (k) setCount[k] = (setCount[k] || 0) + 1; }); });
     const setRow = x => row(base(r) + '/' + coll + '/set/' + x.id, I.folders, x.title, setCount[x.id] + ' station' + (setCount[x.id] === 1 ? '' : 's'));
     const sets = (d.sets || []).filter(x => setCount[x.id] && !x.prac).map(setRow).join('');
@@ -774,7 +845,20 @@
   }
 
   // HB2 mock: always timed and forward-only; the answering style sets the time per station
-  function vMockSetup(r, s, pool, title, scope, id) {
+  // plain steps for each answering style, timed and at your own pace
+  function mockHow(ans, own, tot, cnt) {
+    if (ans === 'reveal') return own
+      ? ['There is no clock. Look at the photo and name each pinned structure in your head or on paper.', 'Tap <b>Show answer</b> to flip the card and check yourself.', 'Tap <b>Didn\'t know</b>, <b>Partly</b> or <b>Knew it</b>. Stations you didn\'t know come back once at the end.']
+      : ['Like the exam: <b>50 seconds</b> a station (' + tot + ' min for ' + cnt + '). Say or write your answers on paper.', 'The next station comes up by itself. You can\'t go back.', 'At the end you see every answer. Tap <b>Didn\'t know</b>, <b>Partly</b> or <b>Knew it</b> for each station.'];
+    if (ans === 'type') return own
+      ? ['There is no clock. Type the name of each pinned structure.', 'Tap <b>Check</b> to mark it at once. Spelling counts, as at the steeplechase.', 'Rate the station, then move on.']
+      : ['Like the exam: <b>2 minutes</b> a station (' + tot + ' min for ' + cnt + ') to type each name.', 'The next station comes up by itself. You can\'t go back.', 'At the end the app marks you: a mark for the right name, half a mark for a paired structure without its side, and nothing for a misspelling.'];
+    return own
+      ? ['There is no clock. Pick the right name from the options. One may be a misspelt version of it, so read carefully.', 'You see right or wrong straight away.']
+      : ['Pick the right name from the options. One may be a misspelt version of it, so read carefully.', 'One clock runs for the whole mock: <b>' + tot + ' min</b> for ' + cnt + ' stations.', 'When time runs out, only the questions you answered count.'];
+  }
+  function vMockSetup(r, s, whole, title, scope, id) {
+    const which = ['new', 'missed'].includes(s.mockWhich) ? s.mockWhich : 'all', t = mockTally(whole), pool = mockPick(whole, which);
     const ans = MOCK_SECS[s.answer] ? s.answer : 'reveal', n = pool.length, sec = MOCK_SECS[ans], own = s.mockPace === 'own';
     const nPast = pool.filter(x => /^Past/.test(x.tag)).length;
     const counts = [['all', 'All ' + n]].concat([10, 20, 30, 40].filter(c => c < n).map(c => [String(c), String(c)]));
@@ -784,8 +868,10 @@
       '<h1>' + esc(title || id) + '</h1><p class="lead">' + n + ' station' + (n === 1 ? '' : 's') + ' · shuffled · ' + nPast + ' past, ' + (n - nPast) + ' DOMiNANCE Originals</p>' +
       '<p class="hint">Identify each pinned or labelled structure, up to three a station. No functions, supplies or clinical questions. Each station shows whether it is a past station or one of ours.</p><div class="setup">' +
       '<div class="field"><span class="lbl">Answering</span>' + seg('answer', [['type', 'Type answers'], ['reveal', 'Flashcard'], ['mcq', 'Multiple choice']], ans) +
-      '<p class="schint">' + (own ? 'Your own pace: no clock, go back and forth freely, see the answers after each station.' : ans === 'type' ? '2 minutes per station. Moves on by itself, no going back; answers at the end.' : ans === 'mcq' ? '50 seconds per station, as one clock for the whole mock (' + tot + ' min for ' + cnt + ' stations). Only attempted questions count.' : '50 seconds per station. Say or write your answers, then see them all and rate yourself at the end.') + '</p></div>' +
+      '</div>' +
       '<div class="field"><span class="lbl">Pace</span>' + seg('mockPace', [['timed', 'Timed, like the exam'], ['own', 'My own pace']], own ? 'own' : 'timed') + '</div>' +
+      '<div class="mockhow"><b>How this works</b><ol>' + mockHow(ans, own, tot, cnt).map(x => '<li>' + x + '</li>').join('') + '</ol></div>' +
+      '<div class="field"><span class="lbl">Which stations</span>' + seg('mockWhich', [['all', 'All (' + t.n + ')'], ['new', 'Not done yet (' + (t.n - t.done) + ')'], ['missed', 'Missed (' + t.miss + ')']], which) + '</div>' +
       (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, counts.some(c => c[0] === String(s.count)) ? s.count : 'all') + '</div>' : '') +
       '</div><button class="btn primary big" data-a="scmockstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start mock' + (own ? '' : ' · ' + tot + ' min') + '</button>' + downloadButton(pool));
   }
@@ -924,7 +1010,8 @@
       if (r.scTop === 'results') return SC.last ? vResults() : null;
       if (!sub[0]) return vHome(r);
       if (sub[0] === 'deck') return vDeck(r);
-      if (sub[1] === 'sys' || sub[1] === 'set' || sub[1] === 'grps') return vSetup(r);
+      if (sub[1] === 'sys' || sub[1] === 'set' || sub[1] === 'grps' || sub[1] === 'reg') return vSetup(r);
+      if (sub[1] === 'msys') return vMockSys(r, SC.data.mock);
       if (sub[1] === 'grp') return vGroup(r, SC.data[sub[0]]);
       return vColl(r, SC.data[COLL_SUB[sub[0]] ? sub[0] : 'past']);
     },
@@ -950,7 +1037,7 @@
           const r = D.route(), s = getSetup(), ans = MOCK_SECS[s.answer] ? s.answer : 'reveal', own = s.mockPace === 'own';
           const count = s.count === 'all' ? 'all' : String(s.count);
           if (ans === 'mcq') {
-            const d = SC.data.mock; let list = D.shuffle(d.stations.filter(x => inScope(x, el.dataset.scope, el.dataset.id) && mqList(x).length));
+            const d = SC.data.mock; let list = D.shuffle(mockPick(d.stations.filter(x => inScope(x, el.dataset.scope, el.dataset.id) && mqList(x).length), s.mockWhich));
             if (count !== 'all') list = list.slice(0, +count);
             if (!list.length || !canStart()) break;
             SC.run = { v: 2, route: { year: r.year, sem: r.sem, course: r.course }, coll: 'mcq', minutes: own ? 0 : list.length * MOCK_SECS.mcq / 60, seed: Math.random().toString(36).slice(2), label: 'HB2 Mock: ' + (scopeTitle(d, el.dataset.scope, el.dataset.id) || 'mock'),
@@ -961,6 +1048,10 @@
           const next = newRun(r, el.dataset.scope, el.dataset.id, run); if (!next.keys.length) { D.toast('No stations match these settings.'); break; } if (!canStart()) break;
           next.label = 'HB2 Mock: ' + next.label; SC.run = next; save(); D.go('#/sc/run'); break;
         }
+        case 'scmockquick': { const s = getSetup(); s.mockWhich = el.dataset.v; s.count = '10'; store.set(SETUP, s); D.go(base(D.route()) + '/mock/set/mock-all'); break; }
+        case 'scpinrot': { // swing this pin's head a quarter turn round its tip, gently, and pulse the tip
+          const pk = el.dataset.pk; SC.pinRot = SC.pinRot || {}; SC.pinRot[pk] = ((SC.pinRot[pk] || 0) + 90) % 360;
+          document.querySelectorAll('g.mpin[data-pk="' + pk + '"]').forEach(g => turnPin(g, 90)); break; }
         case 'scresume': SC.run = store.get(SAVE, null); if (SC.run && SC.run.v === 2) D.go('#/sc/run'); else { SC.run = null; store.del(SAVE); D.render(); } break;
         case 'sctab': store.set(TAB, el.dataset.v); D.go(D.baseHash(D.route(), 'course') + '/sc' + (el.dataset.v === 'mcq' ? '/mcq' : '')); break;
         case 'scdiscard': SC.run = null; store.del(SAVE); D.toast('Saved session discarded'); D.render(); break;
@@ -1009,7 +1100,7 @@
         case 'scpart': { el.parentNode.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === el))); el.closest('.screpov').dataset.k = el.dataset.v; break; }
         case 'scrsend': sendReport(el.closest('.screpov')); break;
         case 'scjump': { const o = el.closest('.overlay'); if (o) o.remove(); commitTyped(); R.idx = +el.dataset.i; R.left = null; R.deadline = null; save(); D.render(); scrollTo(0, 0); break; }
-        case 'sccount': { const t = R.typed[el.dataset.key]; if (t) t.res = 'self'; save(); D.render(); break; }
+        case 'sccount': { const t = R.typed[el.dataset.key]; if (t) t.res = 'self'; const st = cur(); if (st && autoMarked(st, R) && R.rating[keyOf(st)]) R.rating[keyOf(st)] = suggest(st, R); save(); D.render(); break; }
         case 'scexit': commitTyped(); save(); exitSheet(); break;
         case 'scleave': { if (!exam(R)) R.deadline = null; const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); commitTyped(); save(); stopTimer(); D.go(D.baseHash(R.route, 'course') + '/sc'); D.toast('Progress saved. Resume it from Steeplechase'); break; }
         case 'scend': { const o = document.querySelector('.overlay.scexitov'); if (o) o.remove(); if (mcqMode(SC.run)) mqFinish(); else finish(); break; }
