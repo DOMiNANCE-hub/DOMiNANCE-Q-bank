@@ -9,7 +9,7 @@ No digestive system. Faculty holds and part holds in sc.js are respected.
 Nothing is written into the source files; the mock is rebuilt from them.
 
 Run: python3 editor/sc-mock.py"""
-import json, os, re
+import difflib, json, os, re
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = lambda c: os.path.join(R, 'data/steeplechase', c + '.json')
@@ -625,8 +625,13 @@ while any(by_sys.values()):
             order.append(by_sys[sid].pop(0 if i % 2 == 0 else -1))
     i += 1
 # spellings that mean the same: upper/superior and lower/inferior lobe, and a muscle named with or without "muscle"
-MUSCLE = re.compile(r"(papillary|(sterno|omo|mylo|genio|thyro)hyoid|sternothyroid|pectoralis|serratus|intercostal|transversus|rectus abdominis|oblique|glossus|arytenoid|scalene|sternocleidomastoid|trapezius|orbicularis|zygomaticus|masseter|buccinator|temporalis|frontalis|occipitalis|splenius|levator|depressor|mentalis|nasalis|vocalis|thyroarytenoid|cricothyroid|subclavius|deltoid|platysma|diaphragm$)")
-NOT_MUSCLE = re.compile(r"bone|cartilage|vein|artery|nerve|sinus|gland|ligament|membrane|fold|horn|sheath|fascia|duct|line|foramen|tendon|crus")
+MUSCLE = re.compile(r"(papillary|(sterno|omo|mylo|genio|thyro)hyoid|sternothyroid|pectoralis|serratus|intercostal|transversus|rectus abdominis|oblique|glossus|arytenoid|scalene|sternocleidomastoid|trapezius|orbicularis|zygomaticus|masseter|buccinator|temporalis|frontalis|occipitalis|splenius|levator|depressor|mentalis|nasalis|vocalis|thyroarytenoid|cricothyroid|subclavius|deltoid|platysma)")
+NOT_MUSCLE = re.compile(r"bone|cartilage|vein|artery|nerve|sinus|gland|ligament|membrane|fold|horn|sheath|fascia|duct|line|foramen|tendon|crus|fissure|space|tubercle|tuberosity|groove|process|surface|impression|branch|muscle|musculi")
+
+
+def needs_muscle(x):
+    """A muscle named without the word "muscle". The lecturer requires the word (14 Dec 2026)."""
+    return bool(MUSCLE.search(x.lower())) and not NOT_MUSCLE.search(x.lower())
 
 SAME = {"arch of the aorta": ["aortic arch"], "superior vena cava": ["svc"], "inferior vena cava": ["ivc"],
         "anterior superior iliac spine": ["asis"], "main bronchus": ["primary bronchus"], "vocal fold": ["vocal cord"],
@@ -635,31 +640,37 @@ SAME = {"arch of the aorta": ["aortic arch"], "superior vena cava": ["svc"], "in
 
 
 def same_names(q):
-    ex = []
-    for x in [q["answer"]] + list(q.get("accept") or []):
-        lx = x.lower()
-        for a, b in (("upper lobe", "superior lobe"), ("lower lobe", "inferior lobe")):
-            if a in lx:
-                ex.append(lx.replace(a, b))
-        for a, bs in SAME.items():  # standard alternative names students type
-            if re.search(r"\b" + a + r"\b", lx):
-                ex.extend(re.sub(r"\b" + a + r"\b", b, lx) for b in bs)
-        if lx.endswith(" muscle"):
-            if MUSCLE.search(lx[:-7]):  # "pectinate muscle" stays whole: "pectinate" alone names nothing
-                ex.append(lx[:-7])
-        elif MUSCLE.search(lx) and not NOT_MUSCLE.search(lx) and "muscle" not in lx:
-            ex.append(lx + " muscle")
-    acc = list(q.get("accept") or [])
-    q["accept"] = acc + [e for e in dict.fromkeys(ex) if e not in acc and e != q["answer"].lower()]
-    if q.get("half"):
-        hx = []
-        for h in q["half"]:
-            for a, b in (("upper lobe", "superior lobe"), ("lower lobe", "inferior lobe")):
-                if a in h:
-                    hx.append(h.replace(a, b))
-            if MUSCLE.search(h) and not NOT_MUSCLE.search(h) and "muscle" not in h:
-                hx.append(h + " muscle")
-        q["half"] = sorted(set(q["half"]) | set(hx))
+    lobes = (("upper lobe", "superior lobe"), ("lower lobe", "inferior lobe"))
+    acc, half = [], set(q.get("half") or [])
+    for x in list(q.get("accept") or []):
+        acc.append(x)
+        acc += [x.lower().replace(a, b) for a, b in lobes if a in x.lower()]
+    for x in [x.lower() for x in [q["answer"]]] + [x.lower().replace(a, b) for a, b in lobes if a in q["answer"].lower()]:
+        if x != q["answer"].lower():
+            acc.append(x)
+    for x in [q["answer"]] + list(acc):  # standard alternative names students type (aortic arch, SVC...)
+        for a, bs in SAME.items():
+            if re.search(r"\b" + a + r"\b", x.lower()):
+                acc += [re.sub(r"\b" + a + r"\b", b, x.lower()) for b in bs]
+    for h in list(half):
+        half |= {h.replace(a, b) for a, b in lobes if a in h}
+    lx = q["answer"].lower()
+    if needs_muscle(lx) or (lx.endswith(" muscle") and MUSCLE.search(lx[:-7])):
+        # without "muscle": half a mark, like a missing side. Latin names (scalenus anterior) need it too.
+        if needs_muscle(lx):
+            q["answer"] = q["answer"] + " muscle"
+        has = lambda x: re.search(r"\bmuscles?\b|\bmusculi\b", x, re.I)
+        bare = [x.lower() for x in acc if not has(x)] + [q["answer"][:-7].lower()]
+        acc = [x if has(x) else x + " muscle" for x in acc]
+        half |= set(bare)
+        half |= {h + " muscle" for h in half if not has(h)}
+        if q.get("opts"):
+            names = [o for o in q["opts"] if needs_muscle(o)]
+            near = lambda o: any(difflib.SequenceMatcher(None, o.lower(), m.lower()).ratio() > 0.8 for m in names)
+            q["opts"] = [o + " muscle" if needs_muscle(o) or near(o) else o for o in q["opts"]]
+    q["accept"] = [x for x in dict.fromkeys(acc) if x != q["answer"].lower()]
+    if half:
+        q["half"] = sorted(h for h in half if h not in q["accept"] and h != q["answer"].lower())
 
 
 for s_ in order:

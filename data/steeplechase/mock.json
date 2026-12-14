@@ -191,7 +191,6 @@
      "type": "short",
      "answer": "Right lung",
      "accept": [
-      "right lung",
       "lung right"
      ],
      "explain": "Three lobes separated by two fissures identify the right lung. Siding: the medial surface faces the heart and the hilum lies on it.",
@@ -249,7 +248,6 @@
      "type": "short",
      "answer": "Right brachiocephalic vein",
      "accept": [
-      "right brachiocephalic vein",
       "right brachiocephalic",
       "right innominate vein"
      ],
@@ -274,7 +272,6 @@
      "type": "short",
      "answer": "Left brachiocephalic vein",
      "accept": [
-      "left brachiocephalic vein",
       "left brachiocephalic",
       "left innominate vein"
      ],
@@ -299,7 +296,6 @@
      "type": "short",
      "answer": "Superior vena cava",
      "accept": [
-      "superior vena cava",
       "svc"
      ],
      "explain": "The two brachiocephalic veins join behind the right 1st costal cartilage to form the SVC, which drains into the right atrium. It receives the azygos vein just before entering the pericardium.",
@@ -476,9 +472,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Right infraorbital foramen",
-     "accept": [
-      "right infraorbital foramen"
-     ],
+     "accept": [],
      "opts": [
       "Right infraorbital foramen",
       "Left infraorbital foramen",
@@ -507,9 +501,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Right maxilla",
-     "accept": [
-      "right maxilla"
-     ],
+     "accept": [],
      "opts": [
       "Right maxilla",
       "Left maxilla",
@@ -538,9 +530,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Intermaxillary suture",
-     "accept": [
-      "intermaxillary suture"
-     ],
+     "accept": [],
      "opts": [
       "Intermaxillary suture",
       "Right maxilla",
@@ -616,9 +606,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Left vocal ligament",
-     "accept": [
-      "left vocal ligament"
-     ],
+     "accept": [],
      "opts": [
       "Left vocal ligament",
       "Right vocal ligament",
@@ -646,18 +634,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Left thyrohyoid",
-     "accept": [
-      "left thyrohyoid",
-      "left thyrohyoid muscle"
-     ],
+     "answer": "Left thyrohyoid muscle",
+     "accept": [],
      "opts": [
-      "Left thyrohyoid",
-      "Right thyrohyoid",
+      "Left thyrohyoid muscle",
+      "Right thyrohyoid muscle",
       "Conus elasticus",
       "Left lesser horn of the hyoid bone",
-      "Left vocalis",
-      "Left thyrohioid"
+      "Left vocalis muscle",
+      "Left thyrohioid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -670,6 +655,7 @@
       }
      ],
      "half": [
+      "left thyrohyoid",
       "thyrohyoid",
       "thyrohyoid muscle"
      ],
@@ -726,7 +712,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Trabeculae carneae",
      "accept": [
-      "trabeculae carneae",
       "trabecula carnea"
      ],
      "opts": [
@@ -753,9 +738,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Myocardium",
-     "accept": [
-      "myocardium"
-     ],
+     "accept": [],
      "opts": [
       "Myocardium",
       "Sinus venarum",
@@ -781,7 +764,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Epicardium",
      "accept": [
-      "epicardium",
       "visceral pericardium",
       "visceral layer of serous pericardium",
       "visceral layer of the serous pericardium"
@@ -861,9 +843,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Right parotid gland",
-     "accept": [
-      "right parotid gland"
-     ],
+     "accept": [],
      "opts": [
       "Right parotid gland",
       "Left parotid gland",
@@ -891,18 +871,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Right sternocleidomastoid",
-     "accept": [
-      "right sternocleidomastoid",
-      "right sternocleidomastoid muscle"
-     ],
+     "answer": "Right sternocleidomastoid muscle",
+     "accept": [],
      "opts": [
-      "Right sternocleidomastoid",
-      "Left sternocleidomastoid",
+      "Right sternocleidomastoid muscle",
+      "Left sternocleidomastoid muscle",
       "Right facial artery",
-      "Inferior belly of the right omohyoid",
+      "Inferior belly of the right omohyoid muscle",
       "Right parotid duct",
-      "Right sternocledomastoid"
+      "Right sternocledomastoid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -915,6 +892,7 @@
       }
      ],
      "half": [
+      "right sternocleidomastoid",
       "sternocleidomastoid",
       "sternocleidomastoid muscle"
      ],
@@ -924,19 +902,17 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Right posterior scalene",
+     "answer": "Right posterior scalene muscle",
      "accept": [
-      "right posterior scalene",
-      "right scalenus posterior",
-      "right posterior scalene muscle"
+      "right scalenus posterior muscle"
      ],
      "opts": [
-      "Right posterior scalene",
-      "Left posterior scalene",
-      "Right middle scalene",
-      "Inferior belly of the right omohyoid",
-      "Right sternocleidomastoid",
-      "Right posterior scalane"
+      "Right posterior scalene muscle",
+      "Left posterior scalene muscle",
+      "Right middle scalene muscle",
+      "Inferior belly of the right omohyoid muscle",
+      "Right sternocleidomastoid muscle",
+      "Right posterior scalane muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -950,7 +926,9 @@
      ],
      "half": [
       "posterior scalene",
-      "posterior scalene muscle"
+      "posterior scalene muscle",
+      "right posterior scalene",
+      "right scalenus posterior"
      ],
      "side": "right"
     }
@@ -1004,7 +982,6 @@
      "type": "short",
      "answer": "Spine of the scapula",
      "accept": [
-      "spine of the scapula",
       "spine of scapula",
       "scapular spine"
      ],
@@ -1078,9 +1055,7 @@
      "text": "Identify the structure labelled iv",
      "type": "short",
      "answer": "Trachea",
-     "accept": [
-      "trachea"
-     ],
+     "accept": [],
      "explain": "The tube with C-shaped cartilage rings, open behind, where trachealis muscle closes the gap.",
      "marks": 1,
      "opts": [
@@ -1155,9 +1130,7 @@
      "text": "Identify the structure labelled iv",
      "type": "short",
      "answer": "Thoracic duct",
-     "accept": [
-      "thoracic duct"
-     ],
+     "accept": [],
      "explain": "A thin, beaded (valved) channel climbing on the left side of the oesophagus, behind the left common carotid. It carries lymph from everything below the diaphragm and the left upper body.",
      "marks": 1,
      "opts": [
@@ -1393,9 +1366,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Right arytenoid cartilage",
-     "accept": [
-      "right arytenoid cartilage"
-     ],
+     "accept": [],
      "opts": [
       "Right arytenoid cartilage",
       "Left arytenoid cartilage",
@@ -1425,7 +1396,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Conus elasticus",
      "accept": [
-      "conus elasticus",
       "cricovocal membrane",
       "cricovocal ligament"
      ],
@@ -1499,7 +1469,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Trabeculae carneae",
      "accept": [
-      "trabeculae carneae",
       "trabecula carnea"
      ],
      "opts": [
@@ -1526,9 +1495,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Myocardium",
-     "accept": [
-      "myocardium"
-     ],
+     "accept": [],
      "opts": [
       "Myocardium",
       "Sinus venarum",
@@ -1554,7 +1521,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Epicardium",
      "accept": [
-      "epicardium",
       "visceral pericardium",
       "visceral layer of serous pericardium",
       "visceral layer of the serous pericardium"
@@ -1633,18 +1599,15 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Right orbicularis oculi",
-     "accept": [
-      "right orbicularis oculi",
-      "right orbicularis oculi muscle"
-     ],
+     "answer": "Right orbicularis oculi muscle",
+     "accept": [],
      "opts": [
-      "Right orbicularis oculi",
-      "Left orbicularis oculi",
+      "Right orbicularis oculi muscle",
+      "Left orbicularis oculi muscle",
       "Right superficial temporal artery",
       "Right parotid gland",
       "Right parotid duct",
-      "Right orbiccularis oculi"
+      "Right orbiccularis oculi muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -1658,7 +1621,8 @@
      ],
      "half": [
       "orbicularis oculi",
-      "orbicularis oculi muscle"
+      "orbicularis oculi muscle",
+      "right orbicularis oculi"
      ],
      "side": "right"
     },
@@ -1667,9 +1631,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Right facial artery",
-     "accept": [
-      "right facial artery"
-     ],
+     "accept": [],
      "opts": [
       "Right facial artery",
       "Left facial artery",
@@ -1697,19 +1659,17 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Right middle scalene",
+     "answer": "Right middle scalene muscle",
      "accept": [
-      "right middle scalene",
-      "right scalenus medius",
-      "right middle scalene muscle"
+      "right scalenus medius muscle"
      ],
      "opts": [
-      "Right middle scalene",
-      "Left middle scalene",
-      "Inferior belly of the right omohyoid",
-      "Right posterior scalene",
-      "Right sternocleidomastoid",
-      "Right middle scalane"
+      "Right middle scalene muscle",
+      "Left middle scalene muscle",
+      "Inferior belly of the right omohyoid muscle",
+      "Right posterior scalene muscle",
+      "Right sternocleidomastoid muscle",
+      "Right middle scalane muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -1723,7 +1683,9 @@
      ],
      "half": [
       "middle scalene",
-      "middle scalene muscle"
+      "middle scalene muscle",
+      "right middle scalene",
+      "right scalenus medius"
      ],
      "side": "right"
     }
@@ -1777,7 +1739,6 @@
      "type": "short",
      "answer": "Femur",
      "accept": [
-      "femur",
       "thigh bone"
      ],
      "explain": "The longest and strongest bone of the body: a rounded head on a long neck, greater and lesser trochanters, and two condyles at the lower end.",
@@ -1885,9 +1846,7 @@
      "text": "Identify the structure labelled vi",
      "type": "short",
      "answer": "Trachea",
-     "accept": [
-      "trachea"
-     ],
+     "accept": [],
      "explain": "The midline tube with C-shaped cartilage rings, in front of the oesophagus.",
      "marks": 1,
      "opts": [
@@ -1905,7 +1864,6 @@
      "type": "short",
      "answer": "Brachiocephalic trunk",
      "accept": [
-      "brachiocephalic trunk",
       "brachiocephalic artery",
       "innominate artery"
      ],
@@ -1926,7 +1884,6 @@
      "type": "short",
      "answer": "Right vagus nerve",
      "accept": [
-      "right vagus nerve",
       "right vagus"
      ],
      "explain": "It comes down from the carotid sheath, crosses in front of the right subclavian artery (giving the right recurrent laryngeal nerve, which hooks under that artery) and runs down on the right side of the trachea.",
@@ -2077,7 +2034,6 @@
      "text": "Identify the part labelled 10",
      "answer": "Manubrium",
      "accept": [
-      "manubrium",
       "manubrium sterni",
       "manubrium of the sternum"
      ],
@@ -2098,7 +2054,6 @@
      "text": "Identify the part labelled 11",
      "answer": "Body of the sternum",
      "accept": [
-      "body of the sternum",
       "body of sternum",
       "sternal body",
       "gladiolus",
@@ -2121,7 +2076,6 @@
      "text": "Identify the part labelled 12",
      "answer": "Xiphoid process",
      "accept": [
-      "xiphoid process",
       "xiphoid",
       "xiphisternum",
       "ensiform process"
@@ -2174,7 +2128,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Left inferior horn of the thyroid cartilage",
      "accept": [
-      "left inferior horn of the thyroid cartilage",
       "left inferior horn of thyroid cartilage",
       "left inferior cornu of the thyroid cartilage"
      ],
@@ -2205,18 +2158,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Left vocalis",
-     "accept": [
-      "left vocalis",
-      "left vocalis muscle"
-     ],
+     "answer": "Left vocalis muscle",
+     "accept": [],
      "opts": [
-      "Left vocalis",
-      "Right vocalis",
+      "Left vocalis muscle",
+      "Right vocalis muscle",
       "Tracheal cartilage",
       "Conus elasticus",
-      "Left posterior cricoarytenoid",
-      "Left voccalis"
+      "Left posterior cricoarytenoid muscle",
+      "Left voccalis muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -2229,6 +2179,7 @@
       }
      ],
      "half": [
+      "left vocalis",
       "vocalis",
       "vocalis muscle"
      ],
@@ -2240,7 +2191,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Right greater horn of the hyoid bone",
      "accept": [
-      "right greater horn of the hyoid bone",
       "right greater horn of hyoid bone",
       "right greater cornu of the hyoid bone"
      ],
@@ -2324,7 +2274,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Septomarginal trabecula (moderator band)",
      "accept": [
-      "septomarginal trabecula (moderator band)",
       "septomarginal trabecula",
       "moderator band"
      ],
@@ -2353,7 +2302,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Sinus venarum",
      "accept": [
-      "sinus venarum",
       "sinus venarum cavarum",
       "smooth part of the right atrium",
       "smooth part of right atrium"
@@ -2382,9 +2330,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Endocardium",
-     "accept": [
-      "endocardium"
-     ],
+     "accept": [],
      "opts": [
       "Endocardium",
       "Right superior pulmonary vein",
@@ -2460,9 +2406,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Right superficial temporal artery",
-     "accept": [
-      "right superficial temporal artery"
-     ],
+     "accept": [],
      "opts": [
       "Right superficial temporal artery",
       "Left superficial temporal artery",
@@ -2492,7 +2436,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Right parotid duct",
      "accept": [
-      "right parotid duct",
       "right stensen's duct",
       "right stenson's duct",
       "right stensen duct",
@@ -2525,20 +2468,17 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Inferior belly of the right omohyoid",
+     "answer": "Inferior belly of the right omohyoid muscle",
      "accept": [
-      "inferior belly of the right omohyoid",
-      "inferior belly of right omohyoid",
-      "inferior belly of the right omohyoid muscle",
       "inferior belly of right omohyoid muscle"
      ],
      "opts": [
-      "Inferior belly of the right omohyoid",
-      "Inferior belly of the left omohyoid",
-      "Right sternocleidomastoid",
-      "Right middle scalene",
+      "Inferior belly of the right omohyoid muscle",
+      "Inferior belly of the left omohyoid muscle",
+      "Right sternocleidomastoid muscle",
+      "Right middle scalene muscle",
       "Right facial artery",
-      "Inferior belly of the right omohioid"
+      "Inferior belly of the right omohioid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -2551,8 +2491,10 @@
       }
      ],
      "half": [
+      "inferior belly of right omohyoid",
       "inferior belly of the omohyoid",
-      "inferior belly of the omohyoid muscle"
+      "inferior belly of the omohyoid muscle",
+      "inferior belly of the right omohyoid"
      ],
      "side": "right"
     }
@@ -2605,9 +2547,7 @@
      "text": "Identify the area shaded red",
      "type": "short",
      "answer": "Lesser trochanter",
-     "accept": [
-      "lesser trochanter"
-     ],
+     "accept": [],
      "explain": "A conical projection on the posteromedial side of the femur, where the neck joins the shaft.",
      "marks": 1,
      "opts": [
@@ -2657,7 +2597,6 @@
      "type": "short",
      "answer": "Costodiaphragmatic recess",
      "accept": [
-      "costodiaphragmatic recess",
       "costophrenic recess",
       "costophrenic angle",
       "costodiaphragmatic angle"
@@ -2713,7 +2652,6 @@
      "type": "short",
      "answer": "Left common carotid artery",
      "accept": [
-      "left common carotid artery",
       "left common carotid"
      ],
      "explain": "The second branch of the arch. Unlike the right one, it begins in the thorax, so it has a thoracic and a cervical part.",
@@ -2737,7 +2675,6 @@
      "type": "short",
      "answer": "Left subclavian artery",
      "accept": [
-      "left subclavian artery",
       "left subclavian"
      ],
      "explain": "The third branch of the arch, lying behind and lateral to the left common carotid.",
@@ -2761,7 +2698,6 @@
      "type": "short",
      "answer": "Left vagus nerve",
      "accept": [
-      "left vagus nerve",
       "left vagus"
      ],
      "explain": "It descends across the left side of the arch of the aorta, behind the phrenic nerve, and gives off the left recurrent laryngeal nerve below the arch.",
@@ -2835,14 +2771,14 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Right sternocleidomastoid",
+     "answer": "Right sternocleidomastoid muscle",
      "opts": [
-      "Right sternocleidomastoid",
-      "Left sternocleidomastoid",
-      "Right anterior scalene",
-      "Right superior belly of omohyoid",
-      "Right middle scalene",
-      "Right sternocledomastoid"
+      "Right sternocleidomastoid muscle",
+      "Left sternocleidomastoid muscle",
+      "Right anterior scalene muscle",
+      "Right superior belly of omohyoid muscle",
+      "Right middle scalene muscle",
+      "Right sternocledomastoid muscle"
      ],
      "explain": "Sternocleidomastoid runs from the manubrium and clavicle up to the mastoid process. It divides the neck into anterior and posterior triangles.",
      "pins": [
@@ -2853,27 +2789,25 @@
       }
      ],
      "half": [
+      "right sternocleidomastoid",
       "sternocleidomastoid",
       "sternocleidomastoid muscle"
      ],
-     "accept": [
-      "right sternocleidomastoid",
-      "right sternocleidomastoid muscle"
-     ],
+     "accept": [],
      "side": "right"
     },
     {
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Right sternohyoid",
+     "answer": "Right sternohyoid muscle",
      "opts": [
-      "Right sternohyoid",
-      "Left sternohyoid",
-      "Right superior belly of omohyoid",
-      "Right sternocleidomastoid",
-      "Right anterior scalene",
-      "Right sternohioid"
+      "Right sternohyoid muscle",
+      "Left sternohyoid muscle",
+      "Right superior belly of omohyoid muscle",
+      "Right sternocleidomastoid muscle",
+      "Right anterior scalene muscle",
+      "Right sternohioid muscle"
      ],
      "explain": "Sternohyoid is a flat strap muscle running from the manubrium up to the hyoid bone.",
      "pins": [
@@ -2884,27 +2818,25 @@
       }
      ],
      "half": [
+      "right sternohyoid",
       "sternohyoid",
       "sternohyoid muscle"
      ],
-     "accept": [
-      "right sternohyoid",
-      "right sternohyoid muscle"
-     ],
+     "accept": [],
      "side": "right"
     },
     {
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Right inferior belly of omohyoid",
+     "answer": "Right inferior belly of omohyoid muscle",
      "opts": [
-      "Right inferior belly of omohyoid",
-      "Left inferior belly of omohyoid",
-      "Right posterior scalene",
-      "Right middle scalene",
-      "Right anterior scalene",
-      "Right inferior belly of omohioid"
+      "Right inferior belly of omohyoid muscle",
+      "Left inferior belly of omohyoid muscle",
+      "Right posterior scalene muscle",
+      "Right middle scalene muscle",
+      "Right anterior scalene muscle",
+      "Right inferior belly of omohioid muscle"
      ],
      "explain": "The inferior belly of omohyoid runs across the lower part of the posterior triangle to the scapula.",
      "pins": [
@@ -2916,12 +2848,10 @@
      ],
      "half": [
       "inferior belly of omohyoid",
-      "inferior belly of omohyoid muscle"
+      "inferior belly of omohyoid muscle",
+      "right inferior belly of omohyoid"
      ],
-     "accept": [
-      "right inferior belly of omohyoid",
-      "right inferior belly of omohyoid muscle"
-     ],
+     "accept": [],
      "side": "right"
     }
    ],
@@ -2960,7 +2890,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Jugular notch",
      "accept": [
-      "jugular notch",
       "suprasternal notch",
       "jugular notch of the manubrium"
      ],
@@ -3064,7 +2993,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Left superior horn of the thyroid cartilage",
      "accept": [
-      "left superior horn of the thyroid cartilage",
       "left superior horn of thyroid cartilage",
       "left superior cornu of the thyroid cartilage"
      ],
@@ -3097,7 +3025,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Tracheal cartilage",
      "accept": [
-      "tracheal cartilage",
       "tracheal ring",
       "cartilage of the trachea",
       "tracheal cartilages",
@@ -3127,9 +3054,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Right lateral thyrohyoid ligament",
-     "accept": [
-      "right lateral thyrohyoid ligament"
-     ],
+     "accept": [],
      "opts": [
       "Right lateral thyrohyoid ligament",
       "Left lateral thyrohyoid ligament",
@@ -3210,7 +3135,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Septomarginal trabecula (moderator band)",
      "accept": [
-      "septomarginal trabecula (moderator band)",
       "septomarginal trabecula",
       "moderator band"
      ],
@@ -3239,7 +3163,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Aortic vestibule",
      "accept": [
-      "aortic vestibule",
       "vestibule of the aorta",
       "vestibule of aorta"
      ],
@@ -3267,9 +3190,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Right superior pulmonary vein",
-     "accept": [
-      "right superior pulmonary vein"
-     ],
+     "accept": [],
      "opts": [
       "Right superior pulmonary vein",
       "Left superior pulmonary vein",
@@ -3348,20 +3269,17 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Inferior belly of the right omohyoid",
+     "answer": "Inferior belly of the right omohyoid muscle",
      "accept": [
-      "inferior belly of the right omohyoid",
-      "inferior belly of right omohyoid",
-      "inferior belly of the right omohyoid muscle",
       "inferior belly of right omohyoid muscle"
      ],
      "opts": [
-      "Inferior belly of the right omohyoid",
-      "Inferior belly of the left omohyoid",
-      "Right sternohyoid",
-      "Superior belly of the right omohyoid",
-      "Right sternocleidomastoid",
-      "Inferior belly of the right omohioid"
+      "Inferior belly of the right omohyoid muscle",
+      "Inferior belly of the left omohyoid muscle",
+      "Right sternohyoid muscle",
+      "Superior belly of the right omohyoid muscle",
+      "Right sternocleidomastoid muscle",
+      "Inferior belly of the right omohioid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -3374,8 +3292,10 @@
       }
      ],
      "half": [
+      "inferior belly of right omohyoid",
       "inferior belly of the omohyoid",
-      "inferior belly of the omohyoid muscle"
+      "inferior belly of the omohyoid muscle",
+      "inferior belly of the right omohyoid"
      ],
      "side": "right"
     },
@@ -3384,9 +3304,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Left clavicle",
-     "accept": [
-      "left clavicle"
-     ],
+     "accept": [],
      "opts": [
       "Left clavicle",
       "Right clavicle",
@@ -3453,9 +3371,7 @@
      "text": "Identify th[i]s bone",
      "type": "short",
      "answer": "Radius",
-     "accept": [
-      "radius"
-     ],
+     "accept": [],
      "explain": "The lateral bone of the forearm: small disc-shaped head at the elbow, wide lower end at the wrist.",
      "marks": 1,
      "opts": [
@@ -3504,9 +3420,7 @@
      "text": "Identify the structure labelled i",
      "type": "short",
      "answer": "Left pulmonary artery",
-     "accept": [
-      "left pulmonary artery"
-     ],
+     "accept": [],
      "explain": "The highest structure at the left hilum.",
      "marks": 1,
      "half": [
@@ -3528,7 +3442,6 @@
      "type": "short",
      "answer": "Left main bronchus",
      "accept": [
-      "left main bronchus",
       "left principal bronchus",
       "left primary bronchus"
      ],
@@ -3554,7 +3467,6 @@
      "type": "short",
      "answer": "Pulmonary veins",
      "accept": [
-      "pulmonary veins",
       "pulmonary vein",
       "inferior pulmonary vein",
       "superior pulmonary vein"
@@ -3611,7 +3523,6 @@
      "answer": "Arch of the aorta",
      "accept": [
       "arch of aorta",
-      "arch of the aorta",
       "aortic arch"
      ],
      "explain": "It begins and ends at the level of the sternal angle, arching over the root of the left lung and giving the three branches seen here.",
@@ -3631,7 +3542,6 @@
      "type": "short",
      "answer": "Left recurrent laryngeal nerve",
      "accept": [
-      "left recurrent laryngeal nerve",
       "left recurrent laryngeal"
      ],
      "explain": "The branch of the left vagus that hooks under the arch, behind the ligamentum arteriosum, and climbs back up in the groove between the trachea and oesophagus. An aortic aneurysm or a tumour here can cause hoarseness.",
@@ -3655,7 +3565,6 @@
      "type": "short",
      "answer": "Left phrenic nerve",
      "accept": [
-      "left phrenic nerve",
       "left phrenic"
      ],
      "explain": "It runs down more laterally and in front, across the arch, then over the pericardium in front of the lung root to the diaphragm. The vagus passes behind the lung root; the phrenic passes in front.",
@@ -3708,18 +3617,15 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Orbicularis oris",
-     "accept": [
-      "orbicularis oris",
-      "orbicularis oris muscle"
-     ],
+     "answer": "Orbicularis oris muscle",
+     "accept": [],
      "opts": [
-      "Orbicularis oris",
-      "Right sternocleidomastoid",
-      "Right sternohyoid",
-      "Inferior belly of the right omohyoid",
-      "Superior belly of the right omohyoid",
-      "Orbiccularis oris"
+      "Orbicularis oris muscle",
+      "Right sternocleidomastoid muscle",
+      "Right sternohyoid muscle",
+      "Inferior belly of the right omohyoid muscle",
+      "Superior belly of the right omohyoid muscle",
+      "Orbiccularis oris muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -3730,26 +3636,26 @@
        "c": "red",
        "a": 270
       }
+     ],
+     "half": [
+      "orbicularis oris"
      ]
     },
     {
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Superior belly of the right omohyoid",
+     "answer": "Superior belly of the right omohyoid muscle",
      "accept": [
-      "superior belly of the right omohyoid",
-      "superior belly of right omohyoid",
-      "superior belly of the right omohyoid muscle",
       "superior belly of right omohyoid muscle"
      ],
      "opts": [
-      "Superior belly of the right omohyoid",
-      "Superior belly of the left omohyoid",
-      "Inferior belly of the right omohyoid",
+      "Superior belly of the right omohyoid muscle",
+      "Superior belly of the left omohyoid muscle",
+      "Inferior belly of the right omohyoid muscle",
       "Thyroid gland",
-      "Right sternohyoid",
-      "Superior belly of the right omohioid"
+      "Right sternohyoid muscle",
+      "Superior belly of the right omohioid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -3762,8 +3668,10 @@
       }
      ],
      "half": [
+      "superior belly of right omohyoid",
       "superior belly of the omohyoid",
-      "superior belly of the omohyoid muscle"
+      "superior belly of the omohyoid muscle",
+      "superior belly of the right omohyoid"
      ],
      "side": "right"
     },
@@ -3772,9 +3680,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Right subclavian artery",
-     "accept": [
-      "right subclavian artery"
-     ],
+     "accept": [],
      "opts": [
       "Right subclavian artery",
       "Left subclavian artery",
@@ -3854,7 +3760,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Frontal bone",
      "accept": [
-      "frontal bone",
       "frontal",
       "squamous part of frontal bone"
      ],
@@ -3881,9 +3786,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Glabella",
-     "accept": [
-      "glabella"
-     ],
+     "accept": [],
      "opts": [
       "Glabella",
       "Nasion",
@@ -3908,7 +3811,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Right orbit",
      "accept": [
-      "right orbit",
       "right orbital cavity",
       "orbit right"
      ],
@@ -3988,7 +3890,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Hyoid bone",
      "accept": [
-      "hyoid bone",
       "hyoid"
      ],
      "opts": [
@@ -4014,18 +3915,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Left posterior cricoarytenoid",
-     "accept": [
-      "left posterior cricoarytenoid",
-      "left posterior cricoarytenoid muscle"
-     ],
+     "answer": "Left posterior cricoarytenoid muscle",
+     "accept": [],
      "opts": [
-      "Left posterior cricoarytenoid",
-      "Right posterior cricoarytenoid",
-      "Left lateral cricoarytenoid",
+      "Left posterior cricoarytenoid muscle",
+      "Right posterior cricoarytenoid muscle",
+      "Left lateral cricoarytenoid muscle",
       "Tracheal cartilage",
       "Left vocal ligament",
-      "Left posterior criccoarytenoid"
+      "Left posterior criccoarytenoid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -4038,6 +3936,7 @@
       }
      ],
      "half": [
+      "left posterior cricoarytenoid",
       "posterior cricoarytenoid",
       "posterior cricoarytenoid muscle"
      ],
@@ -4049,7 +3948,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Left triticeal cartilage",
      "accept": [
-      "left triticeal cartilage",
       "left triticeous cartilage"
      ],
      "opts": [
@@ -4132,10 +4030,8 @@
      "text": "Identify the structure at the red pin",
      "answer": "Anterior papillary muscle of the right ventricle",
      "accept": [
-      "anterior papillary muscle of the right ventricle",
       "anterior papillary muscle",
-      "anterior papillary muscle of right ventricle",
-      "anterior papillary"
+      "anterior papillary muscle of right ventricle"
      ],
      "opts": [
       "Anterior papillary muscle of the right ventricle",
@@ -4162,7 +4058,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Mitral valve",
      "accept": [
-      "mitral valve",
       "bicuspid valve",
       "left atrioventricular valve"
      ],
@@ -4190,9 +4085,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Left superior pulmonary vein",
-     "accept": [
-      "left superior pulmonary vein"
-     ],
+     "accept": [],
      "opts": [
       "Left superior pulmonary vein",
       "Right superior pulmonary vein",
@@ -4271,18 +4164,15 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Right sternohyoid",
-     "accept": [
-      "right sternohyoid",
-      "right sternohyoid muscle"
-     ],
+     "answer": "Right sternohyoid muscle",
+     "accept": [],
      "opts": [
-      "Right sternohyoid",
-      "Left sternohyoid",
-      "Right sternocleidomastoid",
-      "Inferior belly of the right omohyoid",
-      "Orbicularis oris",
-      "Right sternohioid"
+      "Right sternohyoid muscle",
+      "Left sternohyoid muscle",
+      "Right sternocleidomastoid muscle",
+      "Inferior belly of the right omohyoid muscle",
+      "Orbicularis oris muscle",
+      "Right sternohioid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -4295,6 +4185,7 @@
       }
      ],
      "half": [
+      "right sternohyoid",
       "sternohyoid",
       "sternohyoid muscle"
      ],
@@ -4305,9 +4196,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Left common carotid artery",
-     "accept": [
-      "left common carotid artery"
-     ],
+     "accept": [],
      "opts": [
       "Left common carotid artery",
       "Right common carotid artery",
@@ -4335,19 +4224,17 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Left anterior scalene",
+     "answer": "Left anterior scalene muscle",
      "accept": [
-      "left anterior scalene",
-      "left scalenus anterior",
-      "left anterior scalene muscle"
+      "left scalenus anterior muscle"
      ],
      "opts": [
-      "Left anterior scalene",
-      "Right anterior scalene",
-      "Right sternothyroid",
+      "Left anterior scalene muscle",
+      "Right anterior scalene muscle",
+      "Right sternothyroid muscle",
       "Right subclavian artery",
       "Left clavicle",
-      "Left anterior scalane"
+      "Left anterior scalane muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -4361,7 +4248,9 @@
      ],
      "half": [
       "anterior scalene",
-      "anterior scalene muscle"
+      "anterior scalene muscle",
+      "left anterior scalene",
+      "left scalenus anterior"
      ],
      "side": "left"
     }
@@ -4415,7 +4304,6 @@
      "type": "short",
      "answer": "Clavicle",
      "accept": [
-      "clavicle",
       "collar bone",
       "collarbone"
      ],
@@ -4516,7 +4404,6 @@
      "type": "short",
      "answer": "Pulmonary veins",
      "accept": [
-      "pulmonary veins",
       "pulmonary vein"
      ],
      "explain": "The lowest and most anterior vessels at the hilum.",
@@ -4593,9 +4480,7 @@
      "text": "Identify the structure labelled iii",
      "type": "short",
      "answer": "Right atrium",
-     "accept": [
-      "right atrium"
-     ],
+     "accept": [],
      "explain": "It forms the right border of the heart, between the SVC above and the IVC below.",
      "marks": 1,
      "opts": [
@@ -4642,18 +4527,15 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Right sternocleidomastoid",
-     "accept": [
-      "right sternocleidomastoid",
-      "right sternocleidomastoid muscle"
-     ],
+     "answer": "Right sternocleidomastoid muscle",
+     "accept": [],
      "opts": [
-      "Right sternocleidomastoid",
-      "Left sternocleidomastoid",
-      "Orbicularis oris",
-      "Right sternohyoid",
-      "Inferior belly of the right omohyoid",
-      "Right sternocledomastoid"
+      "Right sternocleidomastoid muscle",
+      "Left sternocleidomastoid muscle",
+      "Orbicularis oris muscle",
+      "Right sternohyoid muscle",
+      "Inferior belly of the right omohyoid muscle",
+      "Right sternocledomastoid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -4666,6 +4548,7 @@
       }
      ],
      "half": [
+      "right sternocleidomastoid",
       "sternocleidomastoid",
       "sternocleidomastoid muscle"
      ],
@@ -4677,7 +4560,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Thyroid gland",
      "accept": [
-      "thyroid gland",
       "thyroid"
      ],
      "opts": [
@@ -4703,18 +4585,15 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Right sternothyroid",
-     "accept": [
-      "right sternothyroid",
-      "right sternothyroid muscle"
-     ],
+     "answer": "Right sternothyroid muscle",
+     "accept": [],
      "opts": [
-      "Right sternothyroid",
-      "Left sternothyroid",
+      "Right sternothyroid muscle",
+      "Left sternothyroid muscle",
       "Right subclavian artery",
-      "Left anterior scalene",
+      "Left anterior scalene muscle",
       "Left clavicle",
-      "Right sternothiroid"
+      "Right sternothiroid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -4727,6 +4606,7 @@
       }
      ],
      "half": [
+      "right sternothyroid",
       "sternothyroid",
       "sternothyroid muscle"
      ],
@@ -4880,9 +4760,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Epiglottis",
-     "accept": [
-      "epiglottis"
-     ],
+     "accept": [],
      "opts": [
       "Epiglottis",
       "Hyoid bone",
@@ -4906,18 +4784,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Left lateral cricoarytenoid",
-     "accept": [
-      "left lateral cricoarytenoid",
-      "left lateral cricoarytenoid muscle"
-     ],
+     "answer": "Left lateral cricoarytenoid muscle",
+     "accept": [],
      "opts": [
-      "Left lateral cricoarytenoid",
-      "Right lateral cricoarytenoid",
+      "Left lateral cricoarytenoid muscle",
+      "Right lateral cricoarytenoid muscle",
       "Left vocal ligament",
-      "Left posterior cricoarytenoid",
+      "Left posterior cricoarytenoid muscle",
       "Right arytenoid cartilage",
-      "Left lateral criccoarytenoid"
+      "Left lateral criccoarytenoid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -4931,7 +4806,8 @@
      ],
      "half": [
       "lateral cricoarytenoid",
-      "lateral cricoarytenoid muscle"
+      "lateral cricoarytenoid muscle",
+      "left lateral cricoarytenoid"
      ],
      "side": "left"
     },
@@ -4941,7 +4817,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Left lesser horn of the hyoid bone",
      "accept": [
-      "left lesser horn of the hyoid bone",
       "left lesser horn of hyoid bone",
       "left lesser cornu of the hyoid bone"
      ],
@@ -5025,7 +4900,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Chordae tendineae",
      "accept": [
-      "chordae tendineae",
       "chorda tendinea",
       "chordae tendinae"
      ],
@@ -5053,9 +4927,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Left atrium",
-     "accept": [
-      "left atrium"
-     ],
+     "accept": [],
      "opts": [
       "Left atrium",
       "Pulmonary valve",
@@ -5081,10 +4953,8 @@
      "text": "Identify the structure at the green pin",
      "answer": "Posteromedial papillary muscle of the left ventricle",
      "accept": [
-      "posteromedial papillary muscle of the left ventricle",
       "posteromedial papillary muscle",
-      "posteromedial papillary muscle of left ventricle",
-      "posteromedial papillary"
+      "posteromedial papillary muscle of left ventricle"
      ],
      "opts": [
       "Posteromedial papillary muscle of the left ventricle",
@@ -5229,10 +5099,7 @@
      "text": "Identify the structure labelled ii",
      "type": "short",
      "answer": "Oblique fissure",
-     "accept": [
-      "oblique fissure",
-      "oblique fissure muscle"
-     ],
+     "accept": [],
      "explain": "Present in both lungs, running from about T3 behind to the 6th costal cartilage in front.",
      "marks": 1,
      "opts": [
@@ -5250,7 +5117,6 @@
      "type": "short",
      "answer": "Horizontal fissure",
      "accept": [
-      "horizontal fissure",
       "transverse fissure"
      ],
      "explain": "Only in the right lung, along the 4th costal cartilage, separating the superior and middle lobes.",
@@ -5304,7 +5170,6 @@
      "type": "short",
      "answer": "Left phrenic nerve",
      "accept": [
-      "left phrenic nerve",
       "left phrenic"
      ],
      "explain": "It runs down on the pericardium in front of the root of the left lung, to supply the diaphragm (C3, C4, C5). It also carries pain fibres from the pericardium, so pericarditis can cause shoulder-tip pain.",
@@ -5327,9 +5192,7 @@
      "text": "Identify the structure labelled v",
      "type": "short",
      "answer": "Right ventricle",
-     "accept": [
-      "right ventricle"
-     ],
+     "accept": [],
      "explain": "Most of the anterior (sternocostal) surface of the heart is right ventricle, covered here by epicardial fat.",
      "marks": 1,
      "opts": [
@@ -5442,7 +5305,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Right lamina of the thyroid cartilage",
      "accept": [
-      "right lamina of the thyroid cartilage",
       "right lamina of thyroid cartilage"
      ],
      "opts": [
@@ -5472,18 +5334,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Left posterior cricoarytenoid",
-     "accept": [
-      "left posterior cricoarytenoid",
-      "left posterior cricoarytenoid muscle"
-     ],
+     "answer": "Left posterior cricoarytenoid muscle",
+     "accept": [],
      "opts": [
-      "Left posterior cricoarytenoid",
-      "Right posterior cricoarytenoid",
-      "Transverse arytenoid",
+      "Left posterior cricoarytenoid muscle",
+      "Right posterior cricoarytenoid muscle",
+      "Transverse arytenoid muscle",
       "Lamina of the cricoid cartilage",
       "Left corniculate cartilage",
-      "Left posterior criccoarytenoid"
+      "Left posterior criccoarytenoid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -5496,6 +5355,7 @@
       }
      ],
      "half": [
+      "left posterior cricoarytenoid",
       "posterior cricoarytenoid",
       "posterior cricoarytenoid muscle"
      ],
@@ -5507,7 +5367,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Posterior membranous wall of the trachea",
      "accept": [
-      "posterior membranous wall of the trachea",
       "membranous wall of the trachea",
       "posterior membranous wall",
       "posterior membranous wall of trachea",
@@ -5593,7 +5452,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Chordae tendineae",
      "accept": [
-      "chordae tendineae",
       "chorda tendinea",
       "chordae tendinae"
      ],
@@ -5622,7 +5480,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Pulmonary valve",
      "accept": [
-      "pulmonary valve",
       "pulmonary semilunar valve",
       "pulmonic valve"
      ],
@@ -5651,10 +5508,8 @@
      "text": "Identify the structure at the green pin",
      "answer": "Anterolateral papillary muscle of the left ventricle",
      "accept": [
-      "anterolateral papillary muscle of the left ventricle",
       "anterolateral papillary muscle",
-      "anterolateral papillary muscle of left ventricle",
-      "anterolateral papillary"
+      "anterolateral papillary muscle of left ventricle"
      ],
      "opts": [
       "Anterolateral papillary muscle of the left ventricle",
@@ -5855,7 +5710,6 @@
      "type": "short",
      "answer": "Azygos vein",
      "accept": [
-      "azygos vein",
       "azygos",
       "vena azygos"
      ],
@@ -5876,7 +5730,6 @@
      "type": "short",
      "answer": "Oesophagus",
      "accept": [
-      "oesophagus",
       "esophagus",
       "thoracic oesophagus"
      ],
@@ -5981,9 +5834,7 @@
        "c": "blue"
       }
      ],
-     "accept": [
-      "scalene tubercle muscle"
-     ]
+     "accept": []
     }
    ],
    "order": 57,
@@ -6022,7 +5873,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Left superior horn of the thyroid cartilage",
      "accept": [
-      "left superior horn of the thyroid cartilage",
       "left superior horn of thyroid cartilage",
       "left superior cornu of the thyroid cartilage"
      ],
@@ -6053,24 +5903,19 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Transverse arytenoid",
+     "answer": "Transverse arytenoid muscle",
      "accept": [
-      "transverse arytenoid",
       "arytenoid muscle",
-      "interarytenoid",
-      "transverse arytenoideus",
-      "transverse arytenoid muscle",
-      "arytenoid",
       "interarytenoid muscle",
       "transverse arytenoideus muscle"
      ],
      "opts": [
-      "Transverse arytenoid",
+      "Transverse arytenoid muscle",
       "Left corniculate cartilage",
-      "Left posterior cricoarytenoid",
+      "Left posterior cricoarytenoid muscle",
       "Left arytenoid cartilage",
       "Lamina of the cricoid cartilage",
-      "Transvers arytenoid"
+      "Transvers arytenoid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -6081,6 +5926,11 @@
        "c": "blue",
        "a": 90
       }
+     ],
+     "half": [
+      "interarytenoid",
+      "transverse arytenoid",
+      "transverse arytenoideus"
      ]
     },
     {
@@ -6089,7 +5939,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Tracheal cartilage",
      "accept": [
-      "tracheal cartilage",
       "tracheal ring",
       "cartilage of the trachea",
       "tracheal cartilages",
@@ -6171,7 +6020,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Tricuspid valve",
      "accept": [
-      "tricuspid valve",
       "right atrioventricular valve"
      ],
      "opts": [
@@ -6199,7 +6047,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Infundibulum (conus arteriosus)",
      "accept": [
-      "infundibulum (conus arteriosus)",
       "infundibulum",
       "conus arteriosus"
      ],
@@ -6228,10 +6075,8 @@
      "text": "Identify the structure at the green pin",
      "answer": "Anterolateral papillary muscle of the left ventricle",
      "accept": [
-      "anterolateral papillary muscle of the left ventricle",
       "anterolateral papillary muscle",
-      "anterolateral papillary muscle of left ventricle",
-      "anterolateral papillary"
+      "anterolateral papillary muscle of left ventricle"
      ],
      "opts": [
       "Anterolateral papillary muscle of the left ventricle",
@@ -6304,7 +6149,6 @@
      "answer": "Surgical neck of the humerus",
      "accept": [
       "surgical neck",
-      "surgical neck of the humerus",
       "surgical neck of humerus"
      ],
      "explain": "The narrow part just below the tubercles, where the upper end joins the shaft. It is a common fracture site.",
@@ -6362,7 +6206,6 @@
       "aortic arch groove",
       "groove for aortic arch",
       "arch of aorta",
-      "groove for the arch of the aorta",
       "groove for the aortic arch"
      ],
      "explain": "The arch hooks over the root of the left lung and leaves a curved groove above the hilum.",
@@ -6384,7 +6227,6 @@
      "accept": [
       "groove for descending aorta",
       "descending aorta",
-      "groove for the descending aorta",
       "groove for thoracic aorta"
      ],
      "explain": "A long vertical groove behind the hilum and the pulmonary ligament.",
@@ -6404,7 +6246,6 @@
      "type": "short",
      "answer": "Cardiac impression",
      "accept": [
-      "cardiac impression",
       "cardiac fossa"
      ],
      "explain": "The deep hollow made by the heart, deeper on the left lung because the heart lies more to the left.",
@@ -6482,7 +6323,6 @@
      "type": "short",
      "answer": "Descending thoracic aorta",
      "accept": [
-      "descending thoracic aorta",
       "descending aorta",
       "thoracic aorta"
      ],
@@ -6654,7 +6494,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Left greater horn of the hyoid bone",
      "accept": [
-      "left greater horn of the hyoid bone",
       "left greater horn of hyoid bone",
       "left greater cornu of the hyoid bone"
      ],
@@ -6686,9 +6525,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Left corniculate cartilage",
-     "accept": [
-      "left corniculate cartilage"
-     ],
+     "accept": [],
      "opts": [
       "Left corniculate cartilage",
       "Right corniculate cartilage",
@@ -6718,7 +6555,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Right inferior horn of the thyroid cartilage",
      "accept": [
-      "right inferior horn of the thyroid cartilage",
       "right inferior horn of thyroid cartilage",
       "right inferior cornu of the thyroid cartilage"
      ],
@@ -6802,7 +6638,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Opening of the inferior vena cava",
      "accept": [
-      "opening of the inferior vena cava",
       "orifice of the inferior vena cava",
       "inferior vena cava opening",
       "opening of inferior vena cava",
@@ -6838,7 +6673,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Membranous part of the interventricular septum",
      "accept": [
-      "membranous part of the interventricular septum",
       "membranous interventricular septum",
       "membranous septum",
       "membranous part of interventricular septum"
@@ -6868,7 +6702,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Interatrial septum",
      "accept": [
-      "interatrial septum",
       "atrial septum"
      ],
      "opts": [
@@ -6941,7 +6774,6 @@
      "type": "short",
      "answer": "First rib",
      "accept": [
-      "first rib",
       "1st rib",
       "rib 1"
      ],
@@ -6995,9 +6827,7 @@
      "text": "Identify the structure labelled XII",
      "type": "short",
      "answer": "Cardiac notch",
-     "accept": [
-      "cardiac notch"
-     ],
+     "accept": [],
      "explain": "The notch in the anterior border of the left lung, below which lies the lingula.",
      "marks": 1,
      "opts": [
@@ -7071,7 +6901,6 @@
      "type": "short",
      "answer": "Sympathetic trunk",
      "accept": [
-      "sympathetic trunk",
       "sympathetic chain",
       "thoracic sympathetic trunk"
      ],
@@ -7092,7 +6921,6 @@
      "type": "short",
      "answer": "Posterior intercostal vein",
      "accept": [
-      "posterior intercostal vein",
       "intercostal vein"
      ],
      "explain": "It runs in the intercostal space with its artery and nerve (vein, artery, nerve from above down, in the costal groove).",
@@ -7112,7 +6940,6 @@
      "type": "short",
      "answer": "Greater splanchnic nerve",
      "accept": [
-      "greater splanchnic nerve",
       "greater splanchnic"
      ],
      "explain": "Fibres from the T5–T9 sympathetic ganglia run down and medially over the vertebral bodies, pierce the crus of the diaphragm and end in the coeliac ganglion.",
@@ -7254,9 +7081,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Epiglottis",
-     "accept": [
-      "epiglottis"
-     ],
+     "accept": [],
      "opts": [
       "Epiglottis",
       "Left greater horn of the hyoid bone",
@@ -7281,9 +7106,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Left arytenoid cartilage",
-     "accept": [
-      "left arytenoid cartilage"
-     ],
+     "accept": [],
      "opts": [
       "Left arytenoid cartilage",
       "Right arytenoid cartilage",
@@ -7313,7 +7136,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Lamina of the cricoid cartilage",
      "accept": [
-      "lamina of the cricoid cartilage",
       "lamina of cricoid cartilage"
      ],
      "opts": [
@@ -7392,7 +7214,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Opening of the coronary sinus",
      "accept": [
-      "opening of the coronary sinus",
       "orifice of the coronary sinus",
       "ostium of the coronary sinus",
       "coronary sinus opening",
@@ -7425,7 +7246,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Membranous part of the interventricular septum",
      "accept": [
-      "membranous part of the interventricular septum",
       "membranous interventricular septum",
       "membranous septum",
       "membranous part of interventricular septum"
@@ -7455,7 +7275,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Interatrial septum",
      "accept": [
-      "interatrial septum",
       "atrial septum"
      ],
      "opts": [
@@ -7528,8 +7347,6 @@
      "type": "short",
      "answer": "Left clavicle",
      "accept": [
-      "left clavicle",
-      "left clavicle",
       "left collar bone",
       "left collarbone"
      ],
@@ -7554,26 +7371,23 @@
      "k": "ii",
      "text": "Identify the muscle",
      "type": "short",
-     "answer": "Left subclavius",
-     "accept": [
-      "left subclavius",
-      "left subclavius",
-      "left subclavius muscle"
-     ],
+     "answer": "Left subclavius muscle",
+     "accept": [],
      "explain": "The red area runs along the groove on the inferior surface of the middle third of the clavicle, where subclavius inserts. It steadies the clavicle and cushions the subclavian vessels in a fracture.",
      "marks": 1,
      "half": [
+      "left subclavius",
       "subclavius",
       "subclavius muscle"
      ],
      "side": "left",
      "opts": [
-      "Left subclavius",
-      "Right subclavius",
-      "Left pectoralis minor",
-      "Left omohyoid",
-      "Left sternocleidomastoid",
-      "Left subclavious"
+      "Left subclavius muscle",
+      "Right subclavius muscle",
+      "Left pectoralis minor muscle",
+      "Left omohyoid muscle",
+      "Left sternocleidomastoid muscle",
+      "Left subclavious muscle"
      ]
     }
    ],
@@ -7639,9 +7453,7 @@
      "text": "Identify the structure labelled VI",
      "type": "short",
      "answer": "Cardiac impression",
-     "accept": [
-      "cardiac impression"
-     ],
+     "accept": [],
      "explain": "Made by the right atrium; it is shallower than on the left lung.",
      "marks": 1,
      "opts": [
@@ -7888,7 +7700,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Capillary network",
      "accept": [
-      "capillary network",
       "pulmonary capillaries",
       "capillary bed",
       "alveolar capillary network",
@@ -7918,9 +7729,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Alveolar duct",
-     "accept": [
-      "alveolar duct"
-     ],
+     "accept": [],
      "opts": [
       "Alveolar duct",
       "Tributary of the pulmonary vein",
@@ -7991,7 +7800,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Musculi pectinati",
      "accept": [
-      "musculi pectinati",
       "pectinate muscles",
       "pectinate muscle"
      ],
@@ -8020,7 +7828,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Muscular part of the interventricular septum",
      "accept": [
-      "muscular part of the interventricular septum",
       "muscular interventricular septum",
       "muscular septum",
       "muscular part of interventricular septum"
@@ -8049,9 +7856,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Myocardium",
-     "accept": [
-      "myocardium"
-     ],
+     "accept": [],
      "opts": [
       "Myocardium",
       "Sinus venarum",
@@ -8122,7 +7927,6 @@
      "type": "short",
      "answer": "Ulna",
      "accept": [
-      "ulna",
       "ulnar"
      ],
      "explain": "The medial bone of the forearm, with a large hook-shaped upper end (olecranon and coronoid process).",
@@ -8142,7 +7946,6 @@
      "type": "short",
      "answer": "Trochlear notch",
      "accept": [
-      "trochlear notch",
       "semilunar notch"
      ],
      "explain": "The deep notch between the olecranon and the coronoid process, which grips the trochlea of the humerus at the elbow joint.",
@@ -8196,7 +7999,6 @@
      "type": "short",
      "answer": "Left phrenic nerve",
      "accept": [
-      "left phrenic nerve",
       "left phrenic"
      ],
      "explain": "It runs down over the pericardium, in front of the lung root, to the diaphragm. It is the only motor nerve of the diaphragm (C3, C4, C5) and also carries pain from the central part of the diaphragm, felt at the shoulder tip.",
@@ -8221,20 +8023,15 @@
      "type": "short",
      "answer": "Left dome of the diaphragm",
      "accept": [
-      "left dome of the diaphragm",
       "left dome",
       "left cupola",
-      "left hemidiaphragm",
-      "left dome of the diaphragm muscle",
-      "left hemidiaphragm muscle"
+      "left hemidiaphragm"
      ],
      "explain": "The diaphragm rises as two domes. The right dome is higher (it reaches the 5th rib) because the liver lies under it; the left dome reaches the 5th intercostal space.",
      "marks": 1,
      "half": [
       "dome of diaphragm",
-      "dome of diaphragm muscle",
-      "dome of the diaphragm",
-      "dome of the diaphragm muscle"
+      "dome of the diaphragm"
      ],
      "side": "left",
      "opts": [
@@ -8253,7 +8050,6 @@
      "answer": "Central tendon of the diaphragm",
      "accept": [
       "central tendon",
-      "central tendon of the diaphragm",
       "central tendon of diaphragm"
      ],
      "explain": "The muscle fibres from the sternum, ribs and lumbar vertebrae all insert into this flat, three-leaved tendon. The fibrous pericardium is fused to it, and the IVC passes through it at T8.",
@@ -8325,7 +8121,6 @@
      "type": "short",
      "answer": "Right border",
      "accept": [
-      "right border",
       "right margin"
      ],
      "explain": "Formed by the right atrium, between the SVC and IVC.",
@@ -8490,7 +8285,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Branch of the pulmonary artery",
      "accept": [
-      "branch of the pulmonary artery",
       "pulmonary arteriole",
       "branch of pulmonary artery"
      ],
@@ -8519,7 +8313,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Tributary of the pulmonary vein",
      "accept": [
-      "tributary of the pulmonary vein",
       "pulmonary venule",
       "tributary of pulmonary vein"
      ],
@@ -8593,7 +8386,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Musculi pectinati",
      "accept": [
-      "musculi pectinati",
       "pectinate muscles",
       "pectinate muscle"
      ],
@@ -8622,7 +8414,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Muscular part of the interventricular septum",
      "accept": [
-      "muscular part of the interventricular septum",
       "muscular interventricular septum",
       "muscular septum",
       "muscular part of interventricular septum"
@@ -8651,9 +8442,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Myocardium",
-     "accept": [
-      "myocardium"
-     ],
+     "accept": [],
      "opts": [
       "Myocardium",
       "Sinus venarum",
@@ -8724,7 +8513,6 @@
      "type": "short",
      "answer": "Lumbar vertebra",
      "accept": [
-      "lumbar vertebra",
       "lumbar vertebrae",
       "lumbar"
      ],
@@ -8803,7 +8591,6 @@
      "answer": "Nasal vestibule",
      "accept": [
       "vestibule",
-      "nasal vestibule",
       "vestibule of the nose"
      ],
      "explain": "The skin-lined space just inside the nostril, inside the ala. It has hairs (vibrissae) and sebaceous glands that trap dust, and it is a common site of boils.",
@@ -8901,7 +8688,6 @@
      "answer": "Apex of the heart",
      "accept": [
       "apex",
-      "apex of the heart",
       "cardiac apex"
      ],
      "explain": "The tip of the left ventricle, pointing down, forward and to the left.",
@@ -9072,7 +8858,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Alveoli",
      "accept": [
-      "alveoli",
       "alveolus"
      ],
      "opts": [
@@ -9100,7 +8885,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Lymphatic vessel",
      "accept": [
-      "lymphatic vessel",
       "lymph vessel",
       "lymphatic"
      ],
@@ -9128,9 +8912,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Terminal bronchiole",
-     "accept": [
-      "terminal bronchiole"
-     ],
+     "accept": [],
      "opts": [
       "Terminal bronchiole",
       "Respiratory bronchiole",
@@ -9207,7 +8989,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Inferior thyroid vein",
      "accept": [
-      "inferior thyroid vein",
       "inferior thyroid veins"
      ],
      "opts": [
@@ -9227,7 +9008,6 @@
      "text": "Identify the structure at the yellow pin",
      "answer": "Left common carotid artery",
      "accept": [
-      "left common carotid artery",
       "left common carotid"
      ],
      "opts": [
@@ -9251,7 +9031,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Bronchus intermedius",
      "accept": [
-      "bronchus intermedius",
       "intermediate bronchus",
       "right intermediate bronchus",
       "right bronchus intermedius"
@@ -9298,7 +9077,6 @@
      "type": "short",
      "answer": "Medial epicondyle",
      "accept": [
-      "medial epicondyle",
       "medial epicondyle of humerus"
      ],
      "explain": "The prominent bony projection on the medial side of the lower end of the humerus (the 'funny bone').",
@@ -9350,7 +9128,6 @@
      "type": "short",
      "answer": "Superior concha",
      "accept": [
-      "superior concha",
       "superior turbinate",
       "superior nasal concha"
      ],
@@ -9371,7 +9148,6 @@
      "type": "short",
      "answer": "Middle concha",
      "accept": [
-      "middle concha",
       "middle turbinate",
       "middle nasal concha"
      ],
@@ -9392,7 +9168,6 @@
      "type": "short",
      "answer": "Inferior concha",
      "accept": [
-      "inferior concha",
       "inferior turbinate",
       "inferior nasal concha"
      ],
@@ -9639,7 +9414,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Alveolar sac",
      "accept": [
-      "alveolar sac",
       "alveolar saccule"
      ],
      "opts": [
@@ -9667,7 +9441,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Visceral pleura",
      "accept": [
-      "visceral pleura",
       "pulmonary pleura"
      ],
      "opts": [
@@ -9694,9 +9467,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Respiratory bronchiole",
-     "accept": [
-      "respiratory bronchiole"
-     ],
+     "accept": [],
      "opts": [
       "Respiratory bronchiole",
       "Alveolar duct",
@@ -9773,7 +9544,6 @@
      "text": "Identify the structure at the yellow pin",
      "answer": "Anterior interventricular artery",
      "accept": [
-      "anterior interventricular artery",
       "anterior interventricular branch",
       "left anterior descending artery",
       "lad",
@@ -9830,9 +9600,7 @@
      "text": "Name the region outlined by the red box",
      "type": "short",
      "answer": "Pterion",
-     "accept": [
-      "pterion"
-     ],
+     "accept": [],
      "explain": "The pterion is the H-shaped junction on the side of the skull, about 4 cm above the midpoint of the zygomatic arch. It is the thinnest part of the lateral skull wall.",
      "marks": 1,
      "opts": [
@@ -9882,7 +9650,6 @@
      "type": "short",
      "answer": "Superior meatus",
      "accept": [
-      "superior meatus",
       "superior nasal meatus"
      ],
      "explain": "The passage under the superior concha. The posterior ethmoidal air cells open here.",
@@ -9902,7 +9669,6 @@
      "type": "short",
      "answer": "Middle meatus",
      "accept": [
-      "middle meatus",
       "middle nasal meatus"
      ],
      "explain": "The passage under the middle concha. The frontal, maxillary and anterior ethmoidal sinuses drain into its curved groove, the hiatus semilunaris.",
@@ -9922,7 +9688,6 @@
      "type": "short",
      "answer": "Inferior meatus",
      "accept": [
-      "inferior meatus",
       "inferior nasal meatus"
      ],
      "explain": "The passage under the inferior concha. Only the nasolacrimal duct opens here, so tears drain into the nose when you cry.",
@@ -9997,7 +9762,6 @@
      "type": "short",
      "answer": "Anterior interventricular sulcus",
      "accept": [
-      "anterior interventricular sulcus",
       "anterior interventricular groove",
       "interventricular sulcus",
       "interventricular groove"
@@ -10142,7 +9906,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Tracheal cartilage",
      "accept": [
-      "tracheal cartilage",
       "tracheal ring",
       "cartilage of the trachea",
       "tracheal cartilages",
@@ -10172,9 +9935,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Left recurrent laryngeal nerve",
-     "accept": [
-      "left recurrent laryngeal nerve"
-     ],
+     "accept": [],
      "opts": [
       "Left recurrent laryngeal nerve",
       "Right recurrent laryngeal nerve",
@@ -10249,7 +10010,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Aortic valve",
      "accept": [
-      "aortic valve",
       "aortic semilunar valve",
       "nodules of the aortic valve cusps",
       "nodule of the aortic valve cusp"
@@ -10271,7 +10031,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Conus artery",
      "accept": [
-      "conus artery",
       "conus arteriosus artery",
       "conus branch of the right coronary artery",
       "conal artery",
@@ -10329,7 +10088,6 @@
      "type": "short",
      "answer": "Anterior fontanelle",
      "accept": [
-      "anterior fontanelle",
       "anterior fontanel",
       "bregmatic fontanelle",
       "bregma"
@@ -10385,7 +10143,6 @@
      "type": "short",
      "answer": "Frontal sinus",
      "accept": [
-      "frontal sinus",
       "frontal air sinus"
      ],
      "explain": "The air space in the frontal bone above the orbit. It drains through the frontonasal duct into the middle meatus (hiatus semilunaris).",
@@ -10405,7 +10162,6 @@
      "type": "short",
      "answer": "Sphenoidal sinus",
      "accept": [
-      "sphenoidal sinus",
       "sphenoid sinus",
       "sphenoid air sinus"
      ],
@@ -10460,7 +10216,6 @@
      "type": "short",
      "answer": "Superior vena cava",
      "accept": [
-      "superior vena cava",
       "svc"
      ],
      "explain": "It enters the top of the right atrium, to the right of the ascending aorta.",
@@ -10480,7 +10235,6 @@
      "type": "short",
      "answer": "Right auricle",
      "accept": [
-      "right auricle",
       "right atrial appendage",
       "auricle"
      ],
@@ -10500,9 +10254,7 @@
      "text": "Identify the structure labelled iii",
      "type": "short",
      "answer": "Right atrium",
-     "accept": [
-      "right atrium"
-     ],
+     "accept": [],
      "explain": "It forms the right border of the heart.",
      "marks": 1,
      "opts": [
@@ -10643,7 +10395,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Posterior membranous wall of the trachea",
      "accept": [
-      "posterior membranous wall of the trachea",
       "membranous wall of the trachea",
       "posterior membranous wall",
       "posterior membranous wall of trachea",
@@ -10678,7 +10429,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Carina",
      "accept": [
-      "carina",
       "carina of the trachea",
       "tracheal carina",
       "carina of trachea"
@@ -10850,9 +10600,7 @@
      "text": "Name the large opening in the floor of the skull seen here",
      "type": "short",
      "answer": "Foramen magnum",
-     "accept": [
-      "foramen magnum"
-     ],
+     "accept": [],
      "explain": "The foramen magnum is the large opening in the occipital bone, in the posterior cranial fossa.",
      "marks": 1,
      "opts": [
@@ -10968,7 +10716,6 @@
      "type": "short",
      "answer": "Ascending aorta",
      "accept": [
-      "ascending aorta",
       "aorta"
      ],
      "explain": "It leaves the left ventricle and runs up to the right, behind the pulmonary trunk at first.",
@@ -10988,7 +10735,6 @@
      "type": "short",
      "answer": "Pulmonary trunk",
      "accept": [
-      "pulmonary trunk",
       "pulmonary artery"
      ],
      "explain": "It leaves the right ventricle and runs up to the left, in front of the aorta, then divides under the arch.",
@@ -11159,7 +10905,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Right main bronchus",
      "accept": [
-      "right main bronchus",
       "right primary bronchus"
      ],
      "opts": [
@@ -11191,7 +10936,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Right middle lobe bronchus",
      "accept": [
-      "right middle lobe bronchus",
       "right middle lobar bronchus"
      ],
      "opts": [
@@ -11221,9 +10965,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Right apical segmental bronchus",
-     "accept": [
-      "right apical segmental bronchus"
-     ],
+     "accept": [],
      "opts": [
       "Right apical segmental bronchus",
       "Left apical segmental bronchus",
@@ -11447,7 +11189,6 @@
      "accept": [
       "cribriform plate",
       "cribriform plate of ethmoid",
-      "cribriform plate of the ethmoid bone",
       "lamina cribrosa"
      ],
      "explain": "The sieve-like cribriform plate lies on each side of the crista galli (the midline ridge), in the floor of the anterior cranial fossa, roofing the nasal cavity. The falx cerebri attaches to the crista galli.",
@@ -11560,9 +11301,7 @@
      "text": "Identify the structure labelled vii",
      "type": "short",
      "answer": "Left ventricle",
-     "accept": [
-      "left ventricle"
-     ],
+     "accept": [],
      "explain": "It forms the left border and the apex of the heart.",
      "marks": 1,
      "opts": [
@@ -11580,8 +11319,7 @@
      "type": "short",
      "answer": "Apex of the heart",
      "accept": [
-      "apex",
-      "apex of the heart"
+      "apex"
      ],
      "explain": "The tip of the left ventricle.",
      "marks": 1,
@@ -11723,7 +11461,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Carina",
      "accept": [
-      "carina",
       "carina of the trachea",
       "tracheal carina",
       "carina of trachea"
@@ -11753,7 +11490,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Bronchus intermedius",
      "accept": [
-      "bronchus intermedius",
       "intermediate bronchus"
      ],
      "opts": [
@@ -11780,9 +11516,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Left apicoposterior segmental bronchus",
-     "accept": [
-      "left apicoposterior segmental bronchus"
-     ],
+     "accept": [],
      "opts": [
       "Left apicoposterior segmental bronchus",
       "Left lower lobe bronchus",
@@ -11933,9 +11667,7 @@
      "text": "Identify the small hole at the red pin",
      "type": "short",
      "answer": "Mental foramen",
-     "accept": [
-      "mental foramen"
-     ],
+     "accept": [],
      "explain": "The mental foramen lies on the outer surface of the mandible, below the 2nd premolar (between the premolars), midway between the upper and lower borders in an adult with teeth.",
      "marks": 1,
      "opts": [
@@ -11985,7 +11717,6 @@
      "type": "short",
      "answer": "Choanae",
      "accept": [
-      "choanae",
       "choana",
       "posterior nasal apertures",
       "posterior nares"
@@ -12028,9 +11759,7 @@
      "text": "Identify the structure labelled iv",
      "type": "short",
      "answer": "Uvula",
-     "accept": [
-      "uvula"
-     ],
+     "accept": [],
      "explain": "The small finger of muscle (musculus uvulae) hanging from the middle of the soft palate. If one vagus nerve is cut, the uvula is pulled to the healthy side when the patient says 'aah'.",
      "marks": 1,
      "opts": [
@@ -12081,9 +11810,7 @@
      "text": "Identify the structure labelled xi",
      "type": "short",
      "answer": "Left atrium",
-     "accept": [
-      "left atrium"
-     ],
+     "accept": [],
      "explain": "It forms most of the base (posterior surface) of the heart and receives the four pulmonary veins.",
      "marks": 1,
      "opts": [
@@ -12246,7 +11973,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Annular ligament of the trachea",
      "accept": [
-      "annular ligament of the trachea",
       "annular ligament",
       "anular ligament",
       "annular ligament of trachea"
@@ -12276,9 +12002,8 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Right upper lobe bronchus",
      "accept": [
-      "right upper lobe bronchus",
-      "right upper lobar bronchus",
-      "right superior lobe bronchus"
+      "right superior lobe bronchus",
+      "right upper lobar bronchus"
      ],
      "opts": [
       "Right upper lobe bronchus",
@@ -12309,9 +12034,8 @@
      "text": "Identify the structure at the green pin",
      "answer": "Left lower lobe bronchus",
      "accept": [
-      "left lower lobe bronchus",
-      "left lower lobar bronchus",
-      "left inferior lobe bronchus"
+      "left inferior lobe bronchus",
+      "left lower lobar bronchus"
      ],
      "opts": [
       "Left lower lobe bronchus",
@@ -12572,9 +12296,7 @@
      "text": "Identify the structure labelled iii",
      "type": "short",
      "answer": "Epiglottis",
-     "accept": [
-      "epiglottis"
-     ],
+     "accept": [],
      "explain": "The leaf-shaped elastic cartilage behind the tongue at the top of the laryngeal inlet. It folds back over the inlet when you swallow.",
      "marks": 1,
      "opts": [
@@ -12647,7 +12369,6 @@
      "type": "short",
      "answer": "Crista terminalis",
      "accept": [
-      "crista terminalis",
       "terminal crest"
      ],
      "explain": "The smooth muscular ridge separating the smooth sinus venarum behind from the rough pectinate part in front. It matches the sulcus terminalis outside, and the SA node lies at its top.",
@@ -12667,7 +12388,6 @@
      "type": "short",
      "answer": "Fossa ovalis",
      "accept": [
-      "fossa ovalis",
       "fossa ovale"
      ],
      "explain": "An oval hollow on the interatrial septum: the remnant of the foramen ovale. Its raised rim is the limbus (annulus ovalis).",
@@ -12831,7 +12551,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Tracheal cartilage",
      "accept": [
-      "tracheal cartilage",
       "tracheal ring",
       "cartilage of the trachea",
       "tracheal cartilages",
@@ -12862,7 +12581,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Left main bronchus",
      "accept": [
-      "left main bronchus",
       "left primary bronchus"
      ],
      "opts": [
@@ -12894,9 +12612,8 @@
      "text": "Identify the structure at the green pin",
      "answer": "Left upper lobe bronchus",
      "accept": [
-      "left upper lobe bronchus",
-      "left upper lobar bronchus",
-      "left superior lobe bronchus"
+      "left superior lobe bronchus",
+      "left upper lobar bronchus"
      ],
      "opts": [
       "Left upper lobe bronchus",
@@ -13102,7 +12819,6 @@
      "type": "short",
      "answer": "Sacrum",
      "accept": [
-      "sacrum",
       "os sacrum"
      ],
      "explain": "A large triangular bone with four pairs of foramina: the sacrum, at the back of the pelvis between the two hip bones.",
@@ -13153,9 +12869,7 @@
      "text": "Identify the structure labelled i",
      "type": "short",
      "answer": "Epiglottis",
-     "accept": [
-      "epiglottis"
-     ],
+     "accept": [],
      "explain": "The leaf of elastic cartilage at the top of the larynx. It forms the front wall of the laryngeal inlet.",
      "marks": 1,
      "opts": [
@@ -13400,18 +13114,15 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Left internal intercostal",
-     "accept": [
-      "left internal intercostal",
-      "left internal intercostal muscle"
-     ],
+     "answer": "Left internal intercostal muscle",
+     "accept": [],
      "opts": [
-      "Left internal intercostal",
-      "Right internal intercostal",
-      "Right transversus thoracis",
-      "Right innermost intercostal",
+      "Left internal intercostal muscle",
+      "Right internal intercostal muscle",
+      "Right transversus thoracis muscle",
+      "Right innermost intercostal muscle",
       "Left costal cartilage",
-      "Left internal intercoastal"
+      "Left internal intercoastal muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -13425,7 +13136,8 @@
      ],
      "half": [
       "internal intercostal",
-      "internal intercostal muscle"
+      "internal intercostal muscle",
+      "left internal intercostal"
      ],
      "side": "left"
     },
@@ -13433,18 +13145,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Right rectus abdominis",
-     "accept": [
-      "right rectus abdominis",
-      "right rectus abdominis muscle"
-     ],
+     "answer": "Right rectus abdominis muscle",
+     "accept": [],
      "opts": [
-      "Right rectus abdominis",
-      "Left rectus abdominis",
+      "Right rectus abdominis muscle",
+      "Left rectus abdominis muscle",
       "Left posterior layer of the rectus sheath",
-      "Right transversus abdominis",
+      "Right transversus abdominis muscle",
       "Right posterior layer of the rectus sheath",
-      "Right rectus abdomminis"
+      "Right rectus abdomminis muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -13458,7 +13167,8 @@
      ],
      "half": [
       "rectus abdominis",
-      "rectus abdominis muscle"
+      "rectus abdominis muscle",
+      "right rectus abdominis"
      ],
      "side": "right"
     }
@@ -13549,7 +13259,6 @@
      "type": "short",
      "answer": "Chordae tendineae",
      "accept": [
-      "chordae tendineae",
       "chordae",
       "tendinous cords"
      ],
@@ -13577,9 +13286,7 @@
      "type": "short",
      "answer": "Papillary muscle",
      "accept": [
-      "papillary muscle",
-      "papillary muscles",
-      "papillary"
+      "papillary muscles"
      ],
      "explain": "It contracts with the ventricle to keep the chordae taut. If one ruptures after a heart attack, the mitral valve leaks suddenly.",
      "marks": 1,
@@ -13597,6 +13304,9 @@
       "Pectinate muscle",
       "Crista terminalis",
       "Pappilary muscle"
+     ],
+     "half": [
+      "papillary"
      ]
     },
     {
@@ -13605,7 +13315,6 @@
      "type": "short",
      "answer": "Aortic valve",
      "accept": [
-      "aortic valve",
       "aortic semilunar valve"
      ],
      "explain": "A semilunar valve with three cusps. The coronary arteries arise from the aortic sinuses just above two of its cusps. It is heard best at the right 2nd intercostal space.",
@@ -13667,7 +13376,6 @@
      "type": "short",
      "answer": "Scapula",
      "accept": [
-      "scapula",
       "shoulder blade"
      ],
      "explain": "A flat triangular bone with a spine across its back: the scapula (shoulder blade).",
@@ -13814,7 +13522,6 @@
      "type": "short",
      "answer": "Chordae tendineae",
      "accept": [
-      "chordae tendineae",
       "tendinous cords",
       "chorda tendinea"
      ],
@@ -13956,18 +13663,15 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Right transversus thoracis",
-     "accept": [
-      "right transversus thoracis",
-      "right transversus thoracis muscle"
-     ],
+     "answer": "Right transversus thoracis muscle",
+     "accept": [],
      "opts": [
-      "Right transversus thoracis",
-      "Left transversus thoracis",
+      "Right transversus thoracis muscle",
+      "Left transversus thoracis muscle",
       "Left costal cartilage",
-      "Left internal intercostal",
+      "Left internal intercostal muscle",
       "Body of the sternum",
-      "Right transversus thorracis"
+      "Right transversus thorracis muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -13980,6 +13684,7 @@
       }
      ],
      "half": [
+      "right transversus thoracis",
       "transversus thoracis",
       "transversus thoracis muscle"
      ],
@@ -13989,18 +13694,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Left rectus abdominis",
-     "accept": [
-      "left rectus abdominis",
-      "left rectus abdominis muscle"
-     ],
+     "answer": "Left rectus abdominis muscle",
+     "accept": [],
      "opts": [
-      "Left rectus abdominis",
-      "Right rectus abdominis",
-      "Right transversus abdominis",
-      "Left transversus abdominis",
+      "Left rectus abdominis muscle",
+      "Right rectus abdominis muscle",
+      "Right transversus abdominis muscle",
+      "Left transversus abdominis muscle",
       "Left posterior layer of the rectus sheath",
-      "Left rectus abdomminis"
+      "Left rectus abdomminis muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -14013,6 +13715,7 @@
       }
      ],
      "half": [
+      "left rectus abdominis",
       "rectus abdominis",
       "rectus abdominis muscle"
      ],
@@ -14022,20 +13725,17 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Superior belly of the left omohyoid",
+     "answer": "Superior belly of the left omohyoid muscle",
      "accept": [
-      "superior belly of the left omohyoid",
-      "superior belly of left omohyoid",
-      "superior belly of the left omohyoid muscle",
       "superior belly of left omohyoid muscle"
      ],
      "opts": [
-      "Superior belly of the left omohyoid",
-      "Superior belly of the right omohyoid",
+      "Superior belly of the left omohyoid muscle",
+      "Superior belly of the right omohyoid muscle",
       "Umbilicus",
       "Linea alba",
       "Left arcuate line",
-      "Superior belly of the left omohioid"
+      "Superior belly of the left omohioid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -14048,6 +13748,8 @@
       }
      ],
      "half": [
+      "superior belly of left omohyoid",
+      "superior belly of the left omohyoid",
       "superior belly of the omohyoid",
       "superior belly of the omohyoid muscle"
      ],
@@ -14176,7 +13878,6 @@
      "type": "short",
      "answer": "Pulmonary valve",
      "accept": [
-      "pulmonary valve",
       "pulmonary semilunar valve"
      ],
      "explain": "A semilunar valve with three cusps at the start of the pulmonary trunk. It is heard best at the left 2nd intercostal space.",
@@ -14326,7 +14027,6 @@
      "type": "short",
      "answer": "Coracoid process",
      "accept": [
-      "coracoid process",
       "coracoid"
      ],
      "explain": "The coracoid process projects forward from the upper border of the scapula, below the clavicle. The flat process behind it is the acromion.",
@@ -14381,7 +14081,6 @@
      "type": "short",
      "answer": "Trachea",
      "accept": [
-      "trachea",
       "windpipe"
      ],
      "explain": "The trachea runs from the cricoid cartilage (C6) to its division at the sternal angle (T4/T5). Its C-shaped cartilage rings keep it open.",
@@ -14481,7 +14180,6 @@
      "type": "short",
      "answer": "Trabeculae carneae",
      "accept": [
-      "trabeculae carneae",
       "trabecula carnea"
      ],
      "explain": "The rough muscular ridges lining the inside of the ventricle.",
@@ -14501,10 +14199,7 @@
      "type": "short",
      "answer": "Anterior papillary muscle",
      "accept": [
-      "anterior papillary muscle",
-      "papillary muscle",
-      "anterior papillary",
-      "papillary"
+      "papillary muscle"
      ],
      "explain": "The largest papillary muscle of the right ventricle. The moderator band runs to its base.",
      "marks": 1,
@@ -14515,6 +14210,9 @@
       "Supraventricular crest",
       "Trabeculae carneae",
       "Anterior pappilary muscle"
+     ],
+     "half": [
+      "anterior papillary"
      ]
     }
    ],
@@ -14645,9 +14343,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Left costal cartilage",
-     "accept": [
-      "left costal cartilage"
-     ],
+     "accept": [],
      "opts": [
       "Left costal cartilage",
       "Right costal cartilage",
@@ -14675,18 +14371,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Right transversus abdominis",
-     "accept": [
-      "right transversus abdominis",
-      "right transversus abdominis muscle"
-     ],
+     "answer": "Right transversus abdominis muscle",
+     "accept": [],
      "opts": [
-      "Right transversus abdominis",
-      "Left transversus abdominis",
-      "Left rectus abdominis",
+      "Right transversus abdominis muscle",
+      "Left transversus abdominis muscle",
+      "Left rectus abdominis muscle",
       "Right costal part of the diaphragm",
-      "Right rectus abdominis",
-      "Right transversus abdomminis"
+      "Right rectus abdominis muscle",
+      "Right transversus abdomminis muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -14699,6 +14392,7 @@
       }
      ],
      "half": [
+      "right transversus abdominis",
       "transversus abdominis",
       "transversus abdominis muscle"
      ],
@@ -14709,9 +14403,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Umbilicus",
-     "accept": [
-      "umbilicus"
-     ],
+     "accept": [],
      "opts": [
       "Umbilicus",
       "Linea alba",
@@ -14814,7 +14506,6 @@
      "type": "short",
      "answer": "Inferior vena cava",
      "accept": [
-      "inferior vena cava",
       "ivc"
      ],
      "explain": "It pierces the central tendon of the diaphragm at T8 and opens into the lowest part of the right atrium.",
@@ -14841,7 +14532,6 @@
      "type": "short",
      "answer": "Descending aorta",
      "accept": [
-      "descending aorta",
       "descending thoracic aorta",
       "thoracic aorta"
      ],
@@ -14904,7 +14594,6 @@
      "type": "short",
      "answer": "Clavicle",
      "accept": [
-      "clavicle",
       "clavicles",
       "collar bone",
       "collarbone"
@@ -15003,9 +14692,7 @@
      "text": "Identify the region labelled B",
      "type": "short",
      "answer": "Nasopharynx",
-     "accept": [
-      "nasopharynx"
-     ],
+     "accept": [],
      "explain": "The nasopharynx lies behind the nasal cavity and above the soft palate. It contains the pharyngeal tonsil (adenoid) and the openings of the auditory tubes.",
      "marks": 1,
      "opts": [
@@ -15056,9 +14743,7 @@
      "text": "Which chamber of the heart has been opened here?",
      "type": "short",
      "answer": "Left ventricle",
-     "accept": [
-      "left ventricle"
-     ],
+     "accept": [],
      "explain": "A very thick wall (about three times the right ventricle) and two big papillary muscles mark the left ventricle.",
      "marks": 1,
      "opts": [
@@ -15076,12 +14761,8 @@
      "type": "short",
      "answer": "Papillary muscle",
      "accept": [
-      "papillary muscle",
       "anterior papillary muscle",
-      "posterior papillary muscle",
-      "papillary",
-      "anterior papillary",
-      "posterior papillary"
+      "posterior papillary muscle"
      ],
      "explain": "The left ventricle has two large papillary muscles (anterior and posterior) holding the mitral valve cusps through chordae tendineae.",
      "marks": 1,
@@ -15092,6 +14773,9 @@
       "Pectinate muscle",
       "Crista terminalis",
       "Pappilary muscle"
+     ],
+     "half": [
+      "papillary"
      ]
     },
     {
@@ -15100,7 +14784,6 @@
      "type": "short",
      "answer": "Trabeculae carneae",
      "accept": [
-      "trabeculae carneae",
       "trabecula carnea"
      ],
      "explain": "Muscular ridges on the inner wall; in the left ventricle they are fine and dense, especially near the apex.",
@@ -15243,7 +14926,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Body of the sternum",
      "accept": [
-      "body of the sternum",
       "sternal body",
       "gladiolus",
       "body of sternum"
@@ -15271,18 +14953,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Left transversus abdominis",
-     "accept": [
-      "left transversus abdominis",
-      "left transversus abdominis muscle"
-     ],
+     "answer": "Left transversus abdominis muscle",
+     "accept": [],
      "opts": [
-      "Left transversus abdominis",
-      "Right transversus abdominis",
+      "Left transversus abdominis muscle",
+      "Right transversus abdominis muscle",
       "Right costal part of the diaphragm",
       "Sternal part of the diaphragm",
-      "Left rectus abdominis",
-      "Left transversus abdomminis"
+      "Left rectus abdominis muscle",
+      "Left transversus abdomminis muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -15295,6 +14974,7 @@
       }
      ],
      "half": [
+      "left transversus abdominis",
       "transversus abdominis",
       "transversus abdominis muscle"
      ],
@@ -15305,9 +14985,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Linea alba",
-     "accept": [
-      "linea alba"
-     ],
+     "accept": [],
      "opts": [
       "Linea alba",
       "Left arcuate line",
@@ -15409,9 +15087,7 @@
      "text": "Identify the chamber at the red pin",
      "type": "short",
      "answer": "Left atrium",
-     "accept": [
-      "left atrium"
-     ],
+     "accept": [],
      "explain": "The left atrium forms most of the base (posterior surface) of the heart, with the four pulmonary veins entering it.",
      "marks": 1,
      "pins": [
@@ -15436,7 +15112,6 @@
      "type": "short",
      "answer": "Right pulmonary vein",
      "accept": [
-      "right pulmonary vein",
       "right pulmonary veins"
      ],
      "explain": "Two pulmonary veins from each lung bring oxygenated blood to the left atrium, so the model colours them red.",
@@ -15508,9 +15183,7 @@
      "text": "Identify this bone",
      "type": "short",
      "answer": "Humerus",
-     "accept": [
-      "humerus"
-     ],
+     "accept": [],
      "explain": "The long bone of the arm, with a rounded head above and the trochlea and capitulum below.",
      "marks": 1,
      "opts": [
@@ -15560,9 +15233,7 @@
      "text": "Identify the region labelled A",
      "type": "short",
      "answer": "Oropharynx",
-     "accept": [
-      "oropharynx"
-     ],
+     "accept": [],
      "explain": "The oropharynx lies behind the mouth, from the soft palate down to the tip of the epiglottis. The palatine tonsils sit in its side walls.",
      "marks": 1,
      "opts": [
@@ -15635,7 +15306,6 @@
      "type": "short",
      "answer": "Brachiocephalic trunk",
      "accept": [
-      "brachiocephalic trunk",
       "brachiocephalic artery",
       "innominate artery"
      ],
@@ -15656,7 +15326,6 @@
      "type": "short",
      "answer": "Left subclavian artery",
      "accept": [
-      "left subclavian artery",
       "left subclavian"
      ],
      "explain": "The last branch of the arch.",
@@ -15679,9 +15348,7 @@
      "text": "Identify the structure labelled iii",
      "type": "short",
      "answer": "Ligamentum arteriosum",
-     "accept": [
-      "ligamentum arteriosum"
-     ],
+     "accept": [],
      "explain": "The fibrous remnant of the ductus arteriosus, joining the left pulmonary artery to the underside of the arch.",
      "marks": 1,
      "opts": [
@@ -15850,7 +15517,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Manubrium",
      "accept": [
-      "manubrium",
       "manubrium of the sternum",
       "manubrium sterni",
       "manubrium of sternum"
@@ -15880,10 +15546,7 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Right costal part of the diaphragm",
      "accept": [
-      "right costal part of the diaphragm",
-      "right costal part of diaphragm",
-      "right costal part of the diaphragm muscle",
-      "right costal part of diaphragm muscle"
+      "right costal part of diaphragm"
      ],
      "opts": [
       "Right costal part of the diaphragm",
@@ -15904,8 +15567,7 @@
       }
      ],
      "half": [
-      "costal part of the diaphragm",
-      "costal part of the diaphragm muscle"
+      "costal part of the diaphragm"
      ],
      "side": "right"
     },
@@ -15914,9 +15576,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Left arcuate line",
-     "accept": [
-      "left arcuate line"
-     ],
+     "accept": [],
      "opts": [
       "Left arcuate line",
       "Right arcuate line",
@@ -16033,7 +15693,6 @@
      "type": "short",
      "answer": "Pulmonary trunk",
      "accept": [
-      "pulmonary trunk",
       "pulmonary artery"
      ],
      "explain": "It leaves the right ventricle, carrying deoxygenated blood (so the model colours it blue), and divides under the arch of the aorta into the right and left pulmonary arteries.",
@@ -16087,9 +15746,7 @@
      "text": "Identify the chamber at the orange pin",
      "type": "short",
      "answer": "Right atrium",
-     "accept": [
-      "right atrium"
-     ],
+     "accept": [],
      "explain": "It forms the right border of the heart, between the superior and inferior venae cavae.",
      "marks": 1,
      "pins": [
@@ -16158,9 +15815,7 @@
      "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Olecranon fossa",
-     "accept": [
-      "olecranon fossa"
-     ],
+     "accept": [],
      "explain": "It receives the olecranon of the ulna when the elbow is fully straightened. On the front, the coronoid fossa takes the coronoid process in flexion.",
      "marks": 1,
      "opts": [
@@ -16211,8 +15866,7 @@
      "type": "short",
      "answer": "Hyoid bone",
      "accept": [
-      "hyoid",
-      "hyoid bone"
+      "hyoid"
      ],
      "explain": "The U-shaped hyoid lies at C3 and is not joined to any other bone; the larynx hangs from it by the thyrohyoid membrane.",
      "marks": 1,
@@ -16231,7 +15885,6 @@
      "type": "short",
      "answer": "Thyroid cartilage",
      "accept": [
-      "thyroid cartilage",
       "thyroid"
      ],
      "explain": "Its two laminae meet in front at the laryngeal prominence (Adam's apple). It is the largest cartilage of the larynx.",
@@ -16250,9 +15903,7 @@
      "text": "Identify the structure labelled C",
      "type": "short",
      "answer": "Epiglottis",
-     "accept": [
-      "epiglottis"
-     ],
+     "accept": [],
      "explain": "The leaf-shaped elastic cartilage behind the root of the tongue. It folds back over the laryngeal inlet when you swallow.",
      "marks": 1,
      "opts": [
@@ -16301,9 +15952,7 @@
      "text": "Identify the structure labelled iv",
      "type": "short",
      "answer": "Left pulmonary artery",
-     "accept": [
-      "left pulmonary artery"
-     ],
+     "accept": [],
      "explain": "Shorter than the right one; it passes in front of the descending aorta to the left lung.",
      "marks": 1,
      "half": [
@@ -16324,9 +15973,7 @@
      "text": "Identify the structure labelled v",
      "type": "short",
      "answer": "Pulmonary trunk",
-     "accept": [
-      "pulmonary trunk"
-     ],
+     "accept": [],
      "explain": "It leaves the right ventricle and divides under the arch into right and left pulmonary arteries.",
      "marks": 1,
      "opts": [
@@ -16513,18 +16160,15 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Right sternothyroid",
-     "accept": [
-      "right sternothyroid",
-      "right sternothyroid muscle"
-     ],
+     "answer": "Right sternothyroid muscle",
+     "accept": [],
      "opts": [
-      "Right sternothyroid",
-      "Left sternothyroid",
+      "Right sternothyroid muscle",
+      "Left sternothyroid muscle",
       "Manubrium",
       "Body of the sternum",
       "Left costal cartilage",
-      "Right sternothiroid"
+      "Right sternothiroid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -16537,6 +16181,7 @@
       }
      ],
      "half": [
+      "right sternothyroid",
       "sternothyroid",
       "sternothyroid muscle"
      ],
@@ -16548,10 +16193,7 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Sternal part of the diaphragm",
      "accept": [
-      "sternal part of the diaphragm",
-      "sternal part of diaphragm",
-      "sternal part of the diaphragm muscle",
-      "sternal part of diaphragm muscle"
+      "sternal part of diaphragm"
      ],
      "opts": [
       "Sternal part of the diaphragm",
@@ -16578,7 +16220,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Right posterior layer of the rectus sheath",
      "accept": [
-      "right posterior layer of the rectus sheath",
       "right posterior layer of rectus sheath"
      ],
      "opts": [
@@ -16587,7 +16228,7 @@
       "Left arcuate line",
       "Right rectus abdominis",
       "Linea alba",
-      "Right sternothyroid"
+      "Right sternothyroid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -16696,9 +16337,7 @@
      "text": "Identify the chamber at the red pin",
      "type": "short",
      "answer": "Left ventricle",
-     "accept": [
-      "left ventricle"
-     ],
+     "accept": [],
      "explain": "It forms the apex and most of the left border of the heart.",
      "marks": 1,
      "pins": [
@@ -16723,7 +16362,6 @@
      "type": "short",
      "answer": "Superior vena cava",
      "accept": [
-      "superior vena cava",
       "svc"
      ],
      "explain": "It forms from the two brachiocephalic veins behind the 1st right costal cartilage and enters the right atrium at the 3rd costal cartilage.",
@@ -16750,7 +16388,6 @@
      "type": "short",
      "answer": "Brachiocephalic trunk",
      "accept": [
-      "brachiocephalic trunk",
       "brachiocephalic artery",
       "innominate artery"
      ],
@@ -16880,7 +16517,6 @@
      "type": "short",
      "answer": "Thyroid gland",
      "accept": [
-      "thyroid gland",
       "thyroid",
       "lobe of thyroid gland"
      ],
@@ -16935,7 +16571,6 @@
      "type": "short",
      "answer": "Right coronary artery",
      "accept": [
-      "right coronary artery",
       "rca"
      ],
      "explain": "It arises from the right (anterior) aortic sinus and runs in the coronary sulcus to the right.",
@@ -16955,7 +16590,6 @@
      "type": "short",
      "answer": "Left coronary artery",
      "accept": [
-      "left coronary artery",
       "left main coronary artery",
       "lca"
      ],
@@ -16976,7 +16610,6 @@
      "type": "short",
      "answer": "Circumflex artery",
      "accept": [
-      "circumflex artery",
       "circumflex",
       "left circumflex artery"
      ],
@@ -17118,18 +16751,15 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Left sternothyroid",
-     "accept": [
-      "left sternothyroid",
-      "left sternothyroid muscle"
-     ],
+     "answer": "Left sternothyroid muscle",
+     "accept": [],
      "opts": [
-      "Left sternothyroid",
-      "Right sternothyroid",
+      "Left sternothyroid muscle",
+      "Right sternothyroid muscle",
       "Manubrium",
       "Body of the sternum",
       "Left costal cartilage",
-      "Left sternothiroid"
+      "Left sternothiroid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -17142,6 +16772,7 @@
       }
      ],
      "half": [
+      "left sternothyroid",
       "sternothyroid",
       "sternothyroid muscle"
      ],
@@ -17151,18 +16782,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Right innermost intercostal",
-     "accept": [
-      "right innermost intercostal",
-      "right innermost intercostal muscle"
-     ],
+     "answer": "Right innermost intercostal muscle",
+     "accept": [],
      "opts": [
-      "Right innermost intercostal",
-      "Left innermost intercostal",
-      "Left internal intercostal",
+      "Right innermost intercostal muscle",
+      "Left innermost intercostal muscle",
+      "Left internal intercostal muscle",
       "Sternal part of the diaphragm",
-      "Right transversus thoracis",
-      "Right innermost intercoastal"
+      "Right transversus thoracis muscle",
+      "Right innermost intercoastal muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -17176,7 +16804,8 @@
      ],
      "half": [
       "innermost intercostal",
-      "innermost intercostal muscle"
+      "innermost intercostal muscle",
+      "right innermost intercostal"
      ],
      "side": "right"
     },
@@ -17186,7 +16815,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Left posterior layer of the rectus sheath",
      "accept": [
-      "left posterior layer of the rectus sheath",
       "left posterior layer of rectus sheath"
      ],
      "opts": [
@@ -17195,7 +16823,7 @@
       "Right rectus abdominis",
       "Left rectus abdominis",
       "Left arcuate line",
-      "Left sternothyroid"
+      "Left sternothyroid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -17272,7 +16900,6 @@
      "type": "short",
      "answer": "Femoral artery",
      "accept": [
-      "femoral artery",
       "common femoral artery",
       "superficial femoral artery"
      ],
@@ -17293,7 +16920,6 @@
      "type": "short",
      "answer": "Great saphenous vein",
      "accept": [
-      "great saphenous vein",
       "long saphenous vein",
       "saphenous vein",
       "great saphenous"
@@ -17408,7 +17034,6 @@
      "type": "short",
      "answer": "Trochlear notch",
      "accept": [
-      "trochlear notch",
       "semilunar notch"
      ],
      "explain": "The trochlear notch, between the olecranon above and the coronoid process below, grips the trochlea of the humerus. Next to it, the radial notch takes the head of the radius.",
@@ -17521,7 +17146,6 @@
      "type": "short",
      "answer": "Middle lobe",
      "accept": [
-      "middle lobe",
       "right middle lobe",
       "middle lobe of right lung"
      ],
@@ -17542,7 +17166,6 @@
      "type": "short",
      "answer": "Oesophagus",
      "accept": [
-      "oesophagus",
       "esophagus"
      ],
      "explain": "In the posterior mediastinum the oesophagus lies behind the trachea and the left atrium, with the descending aorta beside it on the left. An enlarged left atrium presses on it and can make swallowing difficult.",
@@ -17563,7 +17186,6 @@
      "answer": "Descending thoracic aorta",
      "accept": [
       "descending aorta",
-      "descending thoracic aorta",
       "thoracic aorta",
       "aorta"
      ],
@@ -17643,7 +17265,6 @@
      "answer": "Diagonal branch",
      "accept": [
       "diagonal artery",
-      "diagonal branch",
       "diagonal",
       "lateral branch"
      ],
@@ -17815,7 +17436,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Arch of the aorta",
      "accept": [
-      "arch of the aorta",
       "aortic arch",
       "arch of aorta"
      ],
@@ -17843,9 +17463,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Right intercostal muscles",
-     "accept": [
-      "right intercostal muscles"
-     ],
+     "accept": [],
      "opts": [
       "Right intercostal muscles",
       "Left intercostal muscles",
@@ -17920,9 +17538,7 @@
      "text": "Identify the structure labelled i",
      "type": "short",
      "answer": "Right subclavian vein",
-     "accept": [
-      "right subclavian vein"
-     ],
+     "accept": [],
      "explain": "The continuation of the axillary vein from the outer border of the first rib. It lies in front of scalenus anterior, unlike the artery.",
      "marks": 1,
      "half": [
@@ -18020,9 +17636,7 @@
      "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Greater trochanter",
-     "accept": [
-      "greater trochanter"
-     ],
+     "accept": [],
      "explain": "The greater trochanter is the large bump at the top of the femoral shaft, lateral to the neck. It can be felt on the side of the hip, about a hand's breadth below the iliac crest.",
      "marks": 1,
      "opts": [
@@ -18192,7 +17806,6 @@
      "type": "short",
      "answer": "Left common carotid artery",
      "accept": [
-      "left common carotid artery",
       "left common carotid"
      ],
      "explain": "The medial vessel in the carotid sheath. The left one begins in the thorax from the arch; the right one from the brachiocephalic trunk.",
@@ -18217,7 +17830,6 @@
      "type": "short",
      "answer": "Vagus nerve",
      "accept": [
-      "vagus nerve",
       "left vagus nerve",
       "vagus"
      ],
@@ -18238,7 +17850,6 @@
      "type": "short",
      "answer": "Internal jugular vein",
      "accept": [
-      "internal jugular vein",
       "left internal jugular vein",
       "ijv"
      ],
@@ -18409,9 +18020,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Trachea",
-     "accept": [
-      "trachea"
-     ],
+     "accept": [],
      "opts": [
       "Trachea",
       "Thyroid gland",
@@ -18436,9 +18045,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Right costal cartilage",
-     "accept": [
-      "right costal cartilage"
-     ],
+     "accept": [],
      "opts": [
       "Right costal cartilage",
       "Left costal cartilage",
@@ -18514,7 +18121,6 @@
      "type": "short",
      "answer": "Internal carotid artery",
      "accept": [
-      "internal carotid artery",
       "internal carotid"
      ],
      "explain": "The posterior branch, which gives no branches in the neck. It enters the carotid canal to supply the brain and eye.",
@@ -18534,7 +18140,6 @@
      "type": "short",
      "answer": "External carotid artery",
      "accept": [
-      "external carotid artery",
       "external carotid"
      ],
      "explain": "The anterior branch, which gives many branches in the neck (Some Anatomists Like Freaking Out Poor Medical Students).",
@@ -18595,9 +18200,7 @@
      "text": "Name the long rough ridge at the red pin",
      "type": "short",
      "answer": "Linea aspera",
-     "accept": [
-      "linea aspera"
-     ],
+     "accept": [],
      "explain": "The linea aspera has medial and lateral lips. Above it splits into the gluteal tuberosity and the spiral line; below it splits into the supracondylar lines.",
      "marks": 1,
      "opts": [
@@ -18890,7 +18493,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Thyroid gland",
      "accept": [
-      "thyroid gland",
       "thyroid"
      ],
      "opts": [
@@ -18918,7 +18520,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Oesophagus",
      "accept": [
-      "oesophagus",
       "esophagus"
      ],
      "opts": [
@@ -18945,9 +18546,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Right subclavian vein",
-     "accept": [
-      "right subclavian vein"
-     ],
+     "accept": [],
      "opts": [
       "Right subclavian vein",
       "Left subclavian vein",
@@ -19032,7 +18631,6 @@
      "type": "short",
      "answer": "Patella",
      "accept": [
-      "patella",
       "patellae",
       "kneecap",
       "knee cap"
@@ -19324,9 +18922,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Left common carotid artery",
-     "accept": [
-      "left common carotid artery"
-     ],
+     "accept": [],
      "opts": [
       "Left common carotid artery",
       "Right common carotid artery",
@@ -19355,10 +18951,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Diaphragm",
-     "accept": [
-      "diaphragm",
-      "diaphragm muscle"
-     ],
+     "accept": [],
      "opts": [
       "Diaphragm",
       "Lower lobe of the right lung",
@@ -19383,9 +18976,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Inferior thyroid vein",
-     "accept": [
-      "inferior thyroid vein"
-     ],
+     "accept": [],
      "opts": [
       "Inferior thyroid vein",
       "Left serratus anterior",
@@ -19525,7 +19116,6 @@
      "type": "short",
      "answer": "Intercondylar eminence",
      "accept": [
-      "intercondylar eminence",
       "intercondylar tubercles",
       "tibial spines",
       "intercondylar eminences"
@@ -19822,9 +19412,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Right common carotid artery",
-     "accept": [
-      "right common carotid artery"
-     ],
+     "accept": [],
      "opts": [
       "Right common carotid artery",
       "Left common carotid artery",
@@ -19854,9 +19442,8 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Lower lobe of the right lung",
      "accept": [
-      "lower lobe of the right lung",
-      "lower lobe of right lung",
       "inferior lobe of the right lung",
+      "lower lobe of right lung",
       "inferior lobe of right lung"
      ],
      "opts": [
@@ -19886,18 +19473,15 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Left serratus anterior",
-     "accept": [
-      "left serratus anterior",
-      "left serratus anterior muscle"
-     ],
+     "answer": "Left serratus anterior muscle",
+     "accept": [],
      "opts": [
-      "Left serratus anterior",
-      "Right serratus anterior",
+      "Left serratus anterior muscle",
+      "Right serratus anterior muscle",
       "Inferior thyroid vein",
-      "Right pectoralis minor",
+      "Right pectoralis minor muscle",
       "Right subclavian vein",
-      "Left seratus anterior"
+      "Left seratus anterior muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -19910,6 +19494,7 @@
       }
      ],
      "half": [
+      "left serratus anterior",
       "serratus anterior",
       "serratus anterior muscle"
      ],
@@ -20246,7 +19831,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Superior vena cava",
      "accept": [
-      "superior vena cava",
       "svc"
      ],
      "opts": [
@@ -20274,9 +19858,8 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Upper lobe of the right lung",
      "accept": [
-      "upper lobe of the right lung",
-      "upper lobe of right lung",
       "superior lobe of the right lung",
+      "upper lobe of right lung",
       "superior lobe of right lung"
      ],
      "opts": [
@@ -20306,18 +19889,15 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Right serratus anterior",
-     "accept": [
-      "right serratus anterior",
-      "right serratus anterior muscle"
-     ],
+     "answer": "Right serratus anterior muscle",
+     "accept": [],
      "opts": [
-      "Right serratus anterior",
-      "Left serratus anterior",
-      "Right pectoralis minor",
-      "Left pectoralis minor",
+      "Right serratus anterior muscle",
+      "Left serratus anterior muscle",
+      "Right pectoralis minor muscle",
+      "Left pectoralis minor muscle",
       "Inferior thyroid vein",
-      "Right seratus anterior"
+      "Right seratus anterior muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -20330,6 +19910,7 @@
       }
      ],
      "half": [
+      "right serratus anterior",
       "serratus anterior",
       "serratus anterior muscle"
      ],
@@ -20396,7 +19977,6 @@
      "type": "short",
      "answer": "Fibula",
      "accept": [
-      "fibula",
       "fibulae"
      ],
      "explain": "A long, thin bone with a small head above and the lateral malleolus below: the fibula. It carries almost no body weight, which is why pieces of it are used as bone grafts.",
@@ -20466,7 +20046,7 @@
       "Lamina of the cricoid cartilage",
       "Vestibular fold",
       "Infraglottic cavity",
-      "Posterior cricoarytenoid",
+      "Posterior cricoarytenoid muscle",
       "Arythenoid muscle"
      ],
      "explain": "The arytenoid (interarytenoid) muscle joins the two arytenoid cartilages at the back and closes the back of the glottis.",
@@ -20477,7 +20057,8 @@
        "c": "red"
       }
      ],
-     "accept": [
+     "accept": [],
+     "half": [
       "arytenoid"
      ]
     },
@@ -20632,9 +20213,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Left brachiocephalic vein",
-     "accept": [
-      "left brachiocephalic vein"
-     ],
+     "accept": [],
      "opts": [
       "Left brachiocephalic vein",
       "Right brachiocephalic vein",
@@ -20663,9 +20242,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Left pulmonary artery",
-     "accept": [
-      "left pulmonary artery"
-     ],
+     "accept": [],
      "opts": [
       "Left pulmonary artery",
       "Right pulmonary artery",
@@ -20693,18 +20270,15 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Right pectoralis minor",
-     "accept": [
-      "right pectoralis minor",
-      "right pectoralis minor muscle"
-     ],
+     "answer": "Right pectoralis minor muscle",
+     "accept": [],
      "opts": [
-      "Right pectoralis minor",
-      "Left pectoralis minor",
-      "Right serratus anterior",
+      "Right pectoralis minor muscle",
+      "Left pectoralis minor muscle",
+      "Right serratus anterior muscle",
       "Thyroid cartilage",
-      "Left serratus anterior",
-      "Right pectorralis minor"
+      "Left serratus anterior muscle",
+      "Right pectorralis minor muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -20718,7 +20292,8 @@
      ],
      "half": [
       "pectoralis minor",
-      "pectoralis minor muscle"
+      "pectoralis minor muscle",
+      "right pectoralis minor"
      ],
      "side": "right"
     }
@@ -20783,7 +20358,6 @@
      "type": "short",
      "answer": "Calcaneus",
      "accept": [
-      "calcaneus",
       "calcaneum",
       "heel bone",
       "os calcis"
@@ -20805,7 +20379,6 @@
      "type": "short",
      "answer": "Sustentaculum tali",
      "accept": [
-      "sustentaculum tali",
       "sustentaculum"
      ],
      "explain": "The sustentaculum tali juts out from the medial side. The tendon of flexor hallucis longus runs in a groove beneath it.",
@@ -21095,9 +20668,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Right brachiocephalic vein",
-     "accept": [
-      "right brachiocephalic vein"
-     ],
+     "accept": [],
      "opts": [
       "Right brachiocephalic vein",
       "Left brachiocephalic vein",
@@ -21126,9 +20697,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Right pulmonary artery",
-     "accept": [
-      "right pulmonary artery"
-     ],
+     "accept": [],
      "opts": [
       "Right pulmonary artery",
       "Left pulmonary artery",
@@ -21156,18 +20725,15 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Left pectoralis minor",
-     "accept": [
-      "left pectoralis minor",
-      "left pectoralis minor muscle"
-     ],
+     "answer": "Left pectoralis minor muscle",
+     "accept": [],
      "opts": [
-      "Left pectoralis minor",
-      "Right pectoralis minor",
+      "Left pectoralis minor muscle",
+      "Right pectoralis minor muscle",
       "Thyroid cartilage",
-      "Right pectoralis major",
-      "Right serratus anterior",
-      "Left pectorralis minor"
+      "Right pectoralis major muscle",
+      "Right serratus anterior muscle",
+      "Left pectorralis minor muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -21180,6 +20746,7 @@
       }
      ],
      "half": [
+      "left pectoralis minor",
       "pectoralis minor",
       "pectoralis minor muscle"
      ],
@@ -21344,11 +20911,7 @@
      "accept": [
       "coronoid process temporalis",
       "coronoid process and temporalis",
-      "coronoid temporalis",
-      "coronoid process: temporalis muscle",
-      "coronoid process temporalis muscle",
-      "coronoid process and temporalis muscle",
-      "coronoid temporalis muscle"
+      "coronoid temporalis"
      ],
      "explain": "The coronoid process is the thin, pointed front process of the ramus. Temporalis inserts on it (and down the front of the ramus); it closes the jaw and its back fibres pull the jaw backwards.",
      "marks": 1,
@@ -21649,9 +21212,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Left internal jugular vein",
-     "accept": [
-      "left internal jugular vein"
-     ],
+     "accept": [],
      "opts": [
       "Left internal jugular vein",
       "Right internal jugular vein",
@@ -21681,7 +21242,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Left main bronchus",
      "accept": [
-      "left main bronchus",
       "left primary bronchus"
      ],
      "opts": [
@@ -21712,9 +21272,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Thyroid cartilage",
-     "accept": [
-      "thyroid cartilage"
-     ],
+     "accept": [],
      "opts": [
       "Thyroid cartilage",
       "Right pectoralis major",
@@ -22112,9 +21670,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Right internal jugular vein",
-     "accept": [
-      "right internal jugular vein"
-     ],
+     "accept": [],
      "opts": [
       "Right internal jugular vein",
       "Left internal jugular vein",
@@ -22144,7 +21700,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Right main bronchus",
      "accept": [
-      "right main bronchus",
       "right primary bronchus"
      ],
      "opts": [
@@ -22174,18 +21729,15 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Right pectoralis major",
-     "accept": [
-      "right pectoralis major",
-      "right pectoralis major muscle"
-     ],
+     "answer": "Right pectoralis major muscle",
+     "accept": [],
      "opts": [
-      "Right pectoralis major",
-      "Left pectoralis major",
+      "Right pectoralis major muscle",
+      "Left pectoralis major muscle",
       "Right intercostal muscles",
       "Thyroid cartilage",
       "Right costal cartilage",
-      "Right pectorralis major"
+      "Right pectorralis major muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -22199,7 +21751,8 @@
      ],
      "half": [
       "pectoralis major",
-      "pectoralis major muscle"
+      "pectoralis major muscle",
+      "right pectoralis major"
      ],
      "side": "right"
     }
@@ -22283,9 +21836,7 @@
      "text": "Identify the area outlined in red",
      "type": "short",
      "answer": "Acetabulum",
-     "accept": [
-      "acetabulum"
-     ],
+     "accept": [],
      "explain": "The cup-shaped socket that holds the head of the femur. Its rim is deepened by a ring of fibrocartilage, the acetabular labrum.",
      "marks": 1,
      "opts": [
@@ -22302,9 +21853,7 @@
      "text": "Identify the opening outlined in blue",
      "type": "short",
      "answer": "Obturator foramen",
-     "accept": [
-      "obturator foramen"
-     ],
+     "accept": [],
      "explain": "The large opening between the pubis and ischium, closed in life by the obturator membrane except for a small canal at its top.",
      "marks": 1,
      "opts": [
@@ -22411,7 +21960,8 @@
        "c": "blue"
       }
      ],
-     "accept": [
+     "accept": [],
+     "half": [
       "thyrohyoid"
      ]
     },
@@ -22594,9 +22144,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Left pulmonary artery",
-     "accept": [
-      "left pulmonary artery"
-     ],
+     "accept": [],
      "opts": [
       "Left pulmonary artery",
       "Right pulmonary artery",
@@ -22625,10 +22173,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Right oblique fissure",
-     "accept": [
-      "right oblique fissure",
-      "right oblique fissure muscle"
-     ],
+     "accept": [],
      "opts": [
       "Right oblique fissure",
       "Horizontal fissure",
@@ -22648,8 +22193,7 @@
       }
      ],
      "half": [
-      "oblique fissure",
-      "oblique fissure muscle"
+      "oblique fissure"
      ]
     },
     {
@@ -22657,9 +22201,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Left subclavian vein",
-     "accept": [
-      "left subclavian vein"
-     ],
+     "accept": [],
      "opts": [
       "Left subclavian vein",
       "Right subclavian vein",
@@ -22754,7 +22296,6 @@
      "type": "short",
      "answer": "Radius",
      "accept": [
-      "radius",
       "radii"
      ],
      "explain": "A small disc-shaped head on a narrow neck: the upper end of the radius.",
@@ -22775,7 +22316,6 @@
      "answer": "Head of the radius",
      "accept": [
       "head of radius",
-      "head of the radius",
       "radial head",
       "head"
      ],
@@ -22880,7 +22420,8 @@
        "c": "blue"
       }
      ],
-     "accept": [
+     "accept": [],
+     "half": [
       "cricothyroid"
      ]
     }
@@ -23040,9 +22581,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Right pulmonary artery",
-     "accept": [
-      "right pulmonary artery"
-     ],
+     "accept": [],
      "opts": [
       "Right pulmonary artery",
       "Left pulmonary artery",
@@ -23072,7 +22611,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Horizontal fissure",
      "accept": [
-      "horizontal fissure",
       "transverse fissure",
       "horizontal fissure of the right lung",
       "horizontal fissure of right lung"
@@ -23101,9 +22639,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Right subclavian vein",
-     "accept": [
-      "right subclavian vein"
-     ],
+     "accept": [],
      "opts": [
       "Right subclavian vein",
       "Left subclavian vein",
@@ -23509,7 +23045,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Carina",
      "accept": [
-      "carina",
       "carina of the trachea",
       "tracheal carina",
       "carina of trachea"
@@ -23539,7 +23074,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Right crus of the diaphragm",
      "accept": [
-      "right crus of the diaphragm",
       "right crus of diaphragm"
      ],
      "opts": [
@@ -23570,9 +23104,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Left internal jugular vein",
-     "accept": [
-      "left internal jugular vein"
-     ],
+     "accept": [],
      "opts": [
       "Left internal jugular vein",
       "Right internal jugular vein",
@@ -23697,7 +23229,6 @@
      "type": "short",
      "answer": "Pubic symphysis",
      "accept": [
-      "pubic symphysis",
       "symphysis pubis",
       "symphysis"
      ],
@@ -23718,7 +23249,6 @@
      "type": "short",
      "answer": "Sacral promontory",
      "accept": [
-      "sacral promontory",
       "promontory",
       "promontory of sacrum",
       "base of sacrum"
@@ -23824,9 +23354,7 @@
        "c": "blue"
       }
      ],
-     "accept": [
-      "diaphragm muscle"
-     ]
+     "accept": []
     }
    ],
    "order": 231,
@@ -23985,7 +23513,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Left main bronchus",
      "accept": [
-      "left main bronchus",
       "left primary bronchus"
      ],
      "opts": [
@@ -24017,7 +23544,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Central tendon of the diaphragm",
      "accept": [
-      "central tendon of the diaphragm",
       "central tendon",
       "central tendon of diaphragm"
      ],
@@ -24045,9 +23571,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Right internal jugular vein",
-     "accept": [
-      "right internal jugular vein"
-     ],
+     "accept": [],
      "opts": [
       "Right internal jugular vein",
       "Left internal jugular vein",
@@ -24162,7 +23686,6 @@
      "type": "short",
      "answer": "Zygomatic arch",
      "accept": [
-      "zygomatic arch",
       "zygoma"
      ],
      "explain": "The bar of bone on the side of the face, in front of the ear, that forms the cheekbone's link to the temporal bone.",
@@ -24213,7 +23736,6 @@
      "text": "Identify the structure at the yellow pin",
      "answer": "Tracheal cartilage",
      "accept": [
-      "tracheal cartilage",
       "tracheal ring",
       "cartilage of the trachea",
       "tracheal cartilages",
@@ -24239,7 +23761,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Right pulmonary vein",
      "accept": [
-      "right pulmonary vein",
       "right pulmonary veins"
      ],
      "opts": [
@@ -24386,7 +23907,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Right main bronchus",
      "accept": [
-      "right main bronchus",
       "right primary bronchus"
      ],
      "opts": [
@@ -24418,7 +23938,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Central tendon of the diaphragm",
      "accept": [
-      "central tendon of the diaphragm",
       "central tendon",
       "central tendon of diaphragm"
      ],
@@ -24446,9 +23965,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Inferior thyroid vein",
-     "accept": [
-      "inferior thyroid vein"
-     ],
+     "accept": [],
      "opts": [
       "Inferior thyroid vein",
       "Coeliac trunk",
@@ -24645,24 +24162,22 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Right pectoralis major",
-     "accept": [
-      "right pectoralis major",
-      "right pectoralis major muscle"
-     ],
+     "answer": "Right pectoralis major muscle",
+     "accept": [],
      "opts": [
-      "Right pectoralis major",
-      "Left pectoralis major",
-      "Right pectoralis minor",
-      "Right serratus anterior",
-      "Right deltoid",
-      "Right pectorralis major"
+      "Right pectoralis major muscle",
+      "Left pectoralis major muscle",
+      "Right pectoralis minor muscle",
+      "Right serratus anterior muscle",
+      "Right deltoid muscle",
+      "Right pectorralis major muscle"
      ],
      "marks": 1,
      "explain": "",
      "half": [
       "pectoralis major",
-      "pectoralis major muscle"
+      "pectoralis major muscle",
+      "right pectoralis major"
      ],
      "side": "right"
     },
@@ -24672,7 +24187,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Central tendon of the diaphragm",
      "accept": [
-      "central tendon of the diaphragm",
       "central tendon of diaphragm",
       "central tendon"
      ],
@@ -24691,22 +24205,20 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the yellow pin",
-     "answer": "Left serratus anterior",
-     "accept": [
-      "left serratus anterior",
-      "left serratus anterior muscle"
-     ],
+     "answer": "Left serratus anterior muscle",
+     "accept": [],
      "opts": [
-      "Left serratus anterior",
-      "Right serratus anterior",
-      "Left external oblique",
+      "Left serratus anterior muscle",
+      "Right serratus anterior muscle",
+      "Left external oblique muscle",
       "Left latissimus dorsi",
-      "Left pectoralis major",
-      "Left seratus anterior"
+      "Left pectoralis major muscle",
+      "Left seratus anterior muscle"
      ],
      "marks": 1,
      "explain": "",
      "half": [
+      "left serratus anterior",
       "serratus anterior",
       "serratus anterior muscle"
      ],
@@ -24840,9 +24352,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Left subclavian artery",
-     "accept": [
-      "left subclavian artery"
-     ],
+     "accept": [],
      "opts": [
       "Left subclavian artery",
       "Right subclavian artery",
@@ -24872,7 +24382,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Central tendon of the diaphragm",
      "accept": [
-      "central tendon of the diaphragm",
       "central tendon",
       "central tendon of diaphragm"
      ],
@@ -24901,7 +24410,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Coeliac trunk",
      "accept": [
-      "coeliac trunk",
       "celiac trunk",
       "coeliac axis",
       "celiac axis"
@@ -25100,22 +24608,20 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the yellow pin",
-     "answer": "Left pectoralis minor",
-     "accept": [
-      "left pectoralis minor",
-      "left pectoralis minor muscle"
-     ],
+     "answer": "Left pectoralis minor muscle",
+     "accept": [],
      "opts": [
-      "Left pectoralis minor",
-      "Right pectoralis minor",
-      "Left pectoralis major",
-      "Left subclavius",
-      "Left serratus anterior",
-      "Left pectorralis minor"
+      "Left pectoralis minor muscle",
+      "Right pectoralis minor muscle",
+      "Left pectoralis major muscle",
+      "Left subclavius muscle",
+      "Left serratus anterior muscle",
+      "Left pectorralis minor muscle"
      ],
      "marks": 1,
      "explain": "",
      "half": [
+      "left pectoralis minor",
       "pectoralis minor",
       "pectoralis minor muscle"
      ],
@@ -25125,28 +24631,27 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the red pin",
-     "answer": "Left innermost intercostal",
+     "answer": "Left innermost intercostal muscle",
      "accept": [
-      "left innermost intercostal",
-      "left innermost intercostal muscle",
-      "left innermost intercostals",
-      "left intercostalis intimus",
       "left innermost intercostals muscle",
       "left intercostalis intimus muscle"
      ],
      "opts": [
-      "Left innermost intercostal",
-      "Right innermost intercostal",
-      "Left internal intercostal",
-      "Left external intercostal",
-      "Left transversus thoracis",
-      "Left innermost intercoastal"
+      "Left innermost intercostal muscle",
+      "Right innermost intercostal muscle",
+      "Left internal intercostal muscle",
+      "Left external intercostal muscle",
+      "Left transversus thoracis muscle",
+      "Left innermost intercoastal muscle"
      ],
      "marks": 1,
      "explain": "",
      "half": [
       "innermost intercostal",
-      "innermost intercostal muscle"
+      "innermost intercostal muscle",
+      "left innermost intercostal",
+      "left innermost intercostals",
+      "left intercostalis intimus"
      ],
      "side": "left"
     },
@@ -25154,23 +24659,23 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the green pin",
-     "answer": "Left transversus thoracis",
+     "answer": "Left transversus thoracis muscle",
      "accept": [
-      "left transversus thoracis",
-      "left transversus thoracis muscle",
-      "left sternocostalis"
+      "left sternocostalis muscle"
      ],
      "opts": [
-      "Left transversus thoracis",
-      "Right transversus thoracis",
-      "Left innermost intercostal",
+      "Left transversus thoracis muscle",
+      "Right transversus thoracis muscle",
+      "Left innermost intercostal muscle",
       "Left subcostal",
-      "Left internal intercostal",
-      "Left transversus thorracis"
+      "Left internal intercostal muscle",
+      "Left transversus thorracis muscle"
      ],
      "marks": 1,
      "explain": "",
      "half": [
+      "left sternocostalis",
+      "left transversus thoracis",
       "transversus thoracis",
       "transversus thoracis muscle"
      ],
@@ -25333,9 +24838,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Left common carotid artery",
-     "accept": [
-      "left common carotid artery"
-     ],
+     "accept": [],
      "opts": [
       "Left common carotid artery",
       "Right common carotid artery",
@@ -25364,10 +24867,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Diaphragm",
-     "accept": [
-      "diaphragm",
-      "diaphragm muscle"
-     ],
+     "accept": [],
      "opts": [
       "Diaphragm",
       "Inferior vena cava",
@@ -25392,9 +24892,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Right pulmonary ligament",
-     "accept": [
-      "right pulmonary ligament"
-     ],
+     "accept": [],
      "opts": [
       "Right pulmonary ligament",
       "Left pulmonary ligament",
@@ -25595,7 +25093,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Annular ligament of the trachea",
      "accept": [
-      "annular ligament of the trachea",
       "annular ligament",
       "annular ligaments",
       "anular ligament",
@@ -25618,7 +25115,6 @@
      "text": "Identify the structure at the yellow pin",
      "answer": "Posterior membranous wall of the trachea",
      "accept": [
-      "posterior membranous wall of the trachea",
       "membranous wall of the trachea",
       "membranous part of the trachea",
       "posterior membranous part of the trachea",
@@ -25649,8 +25145,7 @@
       "left tertiary bronchus",
       "left segmental bronchi",
       "left tertiary bronchi",
-      "left superior segmental bronchus",
-      "left segmental (tertiary) bronchus"
+      "left superior segmental bronchus"
      ],
      "opts": [
       "Left segmental (tertiary) bronchus",
@@ -25797,7 +25292,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Brachiocephalic trunk",
      "accept": [
-      "brachiocephalic trunk",
       "innominate artery"
      ],
      "opts": [
@@ -25824,10 +25318,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Diaphragm",
-     "accept": [
-      "diaphragm",
-      "diaphragm muscle"
-     ],
+     "accept": [],
      "opts": [
       "Diaphragm",
       "Inferior vena cava",
@@ -25853,9 +25344,8 @@
      "text": "Identify the structure at the green pin",
      "answer": "Lower lobe of the left lung",
      "accept": [
-      "lower lobe of the left lung",
-      "lower lobe of left lung",
       "inferior lobe of the left lung",
+      "lower lobe of left lung",
       "inferior lobe of left lung"
      ],
      "opts": [
@@ -26030,7 +25520,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Right internal jugular vein",
      "accept": [
-      "right internal jugular vein",
       "right internal jugular",
       "right ijv"
      ],
@@ -26055,7 +25544,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Right pulmonary ligament",
      "accept": [
-      "right pulmonary ligament",
       "right pulmonary ligaments"
      ],
      "opts": [
@@ -26079,7 +25567,6 @@
      "text": "Identify the structure at the yellow pin",
      "answer": "Azygos vein",
      "accept": [
-      "azygos vein",
       "arch of the azygos vein",
       "arch of azygos vein",
       "azygos arch",
@@ -26171,9 +25658,7 @@
      "half": [
       "second metatarsal"
      ],
-     "accept": [
-      "left second metatarsal"
-     ],
+     "accept": [],
      "side": "left"
     },
     {
@@ -26200,9 +25685,7 @@
      "half": [
       "fifth metatarsal"
      ],
-     "accept": [
-      "left fifth metatarsal"
-     ],
+     "accept": [],
      "side": "left"
     },
     {
@@ -26264,9 +25747,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Ascending aorta",
-     "accept": [
-      "ascending aorta"
-     ],
+     "accept": [],
      "opts": [
       "Ascending aorta",
       "Superior vena cava",
@@ -26292,7 +25773,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Inferior vena cava",
      "accept": [
-      "inferior vena cava",
       "ivc"
      ],
      "opts": [
@@ -26320,9 +25800,8 @@
      "text": "Identify the structure at the green pin",
      "answer": "Upper lobe of the left lung",
      "accept": [
-      "upper lobe of the left lung",
-      "upper lobe of left lung",
       "superior lobe of the left lung",
+      "upper lobe of left lung",
       "superior lobe of left lung"
      ],
      "opts": [
@@ -26497,7 +25976,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Frontal sinus",
      "accept": [
-      "frontal sinus",
       "frontal air sinus"
      ],
      "opts": [
@@ -26523,10 +26001,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Salpingopharyngeal fold",
-     "accept": [
-      "salpingopharyngeal fold",
-      "salpingopharyngeal fold"
-     ],
+     "accept": [],
      "opts": [
       "Salpingopharyngeal fold",
       "Salpingopalatine fold",
@@ -26551,7 +26026,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Palatopharyngeal fold",
      "accept": [
-      "palatopharyngeal fold",
       "palatopharyngeal arch",
       "posterior pillar of the fauces",
       "posterior faucial pillar"
@@ -26666,9 +26140,7 @@
      "half": [
       "navicular"
      ],
-     "accept": [
-      "left navicular"
-     ],
+     "accept": [],
      "side": "left"
     },
     {
@@ -26695,9 +26167,7 @@
      "half": [
       "medial cuneiform"
      ],
-     "accept": [
-      "left medial cuneiform"
-     ],
+     "accept": [],
      "side": "left"
     },
     {
@@ -26724,9 +26194,7 @@
      "half": [
       "cuboid"
      ],
-     "accept": [
-      "left cuboid"
-     ],
+     "accept": [],
      "side": "left"
     }
    ],
@@ -26766,7 +26234,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Superior vena cava",
      "accept": [
-      "superior vena cava",
       "svc"
      ],
      "opts": [
@@ -26794,7 +26261,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Descending aorta",
      "accept": [
-      "descending aorta",
       "descending thoracic aorta",
       "thoracic aorta"
      ],
@@ -26823,9 +26289,8 @@
      "text": "Identify the structure at the green pin",
      "answer": "Lower lobe of the right lung",
      "accept": [
-      "lower lobe of the right lung",
-      "lower lobe of right lung",
       "inferior lobe of the right lung",
+      "lower lobe of right lung",
       "inferior lobe of right lung"
      ],
      "opts": [
@@ -26946,9 +26411,7 @@
      "half": [
       "talus"
      ],
-     "accept": [
-      "left talus"
-     ],
+     "accept": [],
      "side": "left"
     },
     {
@@ -26998,9 +26461,7 @@
      "half": [
       "calcaneus"
      ],
-     "accept": [
-      "left calcaneus"
-     ],
+     "accept": [],
      "side": "left"
     }
    ],
@@ -27040,7 +26501,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Sphenoidal sinus",
      "accept": [
-      "sphenoidal sinus",
       "sphenoid sinus",
       "sphenoidal air sinus"
      ],
@@ -27068,7 +26528,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Pharyngeal tonsil",
      "accept": [
-      "pharyngeal tonsil",
       "adenoid",
       "adenoids",
       "nasopharyngeal tonsil"
@@ -27097,7 +26556,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Lingual tonsil",
      "accept": [
-      "lingual tonsil",
       "lingual tonsils"
      ],
      "opts": [
@@ -27171,9 +26629,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Left brachiocephalic vein",
-     "accept": [
-      "left brachiocephalic vein"
-     ],
+     "accept": [],
      "opts": [
       "Left brachiocephalic vein",
       "Right brachiocephalic vein",
@@ -27203,7 +26659,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Oesophagus",
      "accept": [
-      "oesophagus",
       "esophagus"
      ],
      "opts": [
@@ -27231,7 +26686,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Middle lobe of the right lung",
      "accept": [
-      "middle lobe of the right lung",
       "middle lobe of right lung"
      ],
      "opts": [
@@ -27313,7 +26767,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Atrium of the nasal cavity",
      "accept": [
-      "atrium of the nasal cavity",
       "atrium",
       "atrium of the middle meatus",
       "nasal atrium"
@@ -27340,18 +26793,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Orbicularis oris",
-     "accept": [
-      "orbicularis oris",
-      "orbicularis oris muscle"
-     ],
+     "answer": "Orbicularis oris muscle",
+     "accept": [],
      "opts": [
-      "Orbicularis oris",
+      "Orbicularis oris muscle",
       "Pharyngeal tonsil",
       "Maxilla",
       "Salpingopharyngeal fold",
       "Hard palate",
-      "Orbiccularis oris"
+      "Orbiccularis oris muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -27361,6 +26811,9 @@
        "y": 0.511,
        "c": "blue"
       }
+     ],
+     "half": [
+      "orbicularis oris"
      ]
     },
     {
@@ -27369,7 +26822,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Vallecula",
      "accept": [
-      "vallecula",
       "epiglottic vallecula",
       "valleculae"
      ],
@@ -27444,9 +26896,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Right brachiocephalic vein",
-     "accept": [
-      "right brachiocephalic vein"
-     ],
+     "accept": [],
      "opts": [
       "Right brachiocephalic vein",
       "Left brachiocephalic vein",
@@ -27475,9 +26925,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Left pulmonary veins",
-     "accept": [
-      "left pulmonary veins"
-     ],
+     "accept": [],
      "opts": [
       "Left pulmonary veins",
       "Right pulmonary veins",
@@ -27507,9 +26955,8 @@
      "text": "Identify the structure at the green pin",
      "answer": "Upper lobe of the right lung",
      "accept": [
-      "upper lobe of the right lung",
-      "upper lobe of right lung",
       "superior lobe of the right lung",
+      "upper lobe of right lung",
       "superior lobe of right lung"
      ],
      "opts": [
@@ -27592,7 +27039,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Superior nasal concha",
      "accept": [
-      "superior nasal concha",
       "superior concha",
       "superior turbinate"
      ],
@@ -27620,7 +27066,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Maxilla",
      "accept": [
-      "maxilla",
       "maxillary bone"
      ],
      "opts": [
@@ -27647,7 +27092,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Hyoid bone",
      "accept": [
-      "hyoid bone",
       "hyoid",
       "body of the hyoid bone",
       "body of hyoid"
@@ -27723,9 +27167,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Trachea",
-     "accept": [
-      "trachea"
-     ],
+     "accept": [],
      "opts": [
       "Trachea",
       "Right brachiocephalic vein",
@@ -27750,9 +27192,7 @@
      "type": "short",
      "text": "Identify the structure at the blue pin",
      "answer": "Right pulmonary veins",
-     "accept": [
-      "right pulmonary veins"
-     ],
+     "accept": [],
      "opts": [
       "Right pulmonary veins",
       "Left pulmonary veins",
@@ -27781,10 +27221,7 @@
      "type": "short",
      "text": "Identify the structure at the green pin",
      "answer": "Left oblique fissure",
-     "accept": [
-      "left oblique fissure",
-      "left oblique fissure muscle"
-     ],
+     "accept": [],
      "opts": [
       "Left oblique fissure",
       "Right oblique fissure",
@@ -27804,8 +27241,7 @@
       }
      ],
      "half": [
-      "oblique fissure",
-      "oblique fissure muscle"
+      "oblique fissure"
      ]
     }
    ],
@@ -27866,7 +27302,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Superior meatus",
      "accept": [
-      "superior meatus",
       "superior nasal meatus"
      ],
      "opts": [
@@ -27893,7 +27328,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Hard palate",
      "accept": [
-      "hard palate",
       "bony palate"
      ],
      "opts": [
@@ -27920,7 +27354,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Epiglottis",
      "accept": [
-      "epiglottis",
       "epiglottic cartilage"
      ],
      "opts": [
@@ -27994,10 +27427,7 @@
      "type": "short",
      "text": "Identify the structure at the red pin",
      "answer": "Salpingopalatine fold",
-     "accept": [
-      "salpingopalatine fold",
-      "salpingopalatine fold"
-     ],
+     "accept": [],
      "opts": [
       "Salpingopalatine fold",
       "Pharyngeal recess",
@@ -28022,7 +27452,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Palatine tonsil",
      "accept": [
-      "palatine tonsil",
       "faucial tonsil",
       "tonsil"
      ],
@@ -28093,7 +27522,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Middle nasal concha",
      "accept": [
-      "middle nasal concha",
       "middle concha",
       "middle turbinate"
      ],
@@ -28121,7 +27549,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Soft palate",
      "accept": [
-      "soft palate",
       "velum",
       "velum palatinum"
      ],
@@ -28149,7 +27576,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Thyroid cartilage",
      "accept": [
-      "thyroid cartilage",
       "lamina of the thyroid cartilage"
      ],
      "opts": [
@@ -28224,7 +27650,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Pharyngeal recess",
      "accept": [
-      "pharyngeal recess",
       "fossa of rosenmuller",
       "fossa of rosenmüller",
       "lateral pharyngeal recess"
@@ -28253,7 +27678,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Palatoglossal fold",
      "accept": [
-      "palatoglossal fold",
       "palatoglossal arch",
       "anterior pillar of the fauces",
       "anterior faucial pillar"
@@ -28282,7 +27706,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Thyroid gland",
      "accept": [
-      "thyroid gland",
       "isthmus of the thyroid gland",
       "thyroid"
      ],
@@ -28358,7 +27781,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Middle meatus",
      "accept": [
-      "middle meatus",
       "middle nasal meatus"
      ],
      "opts": [
@@ -28385,7 +27807,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Uvula",
      "accept": [
-      "uvula",
       "palatine uvula"
      ],
      "opts": [
@@ -28412,7 +27833,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Vestibular fold",
      "accept": [
-      "vestibular fold",
       "false vocal fold",
       "false vocal cord",
       "false fold",
@@ -28490,7 +27910,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Torus tubarius",
      "accept": [
-      "torus tubarius",
       "tubal elevation",
       "tubal torus"
      ],
@@ -28516,18 +27935,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Mylohyoid",
-     "accept": [
-      "mylohyoid",
-      "mylohyoid muscle"
-     ],
+     "answer": "Mylohyoid muscle",
+     "accept": [],
      "opts": [
-      "Mylohyoid",
-      "Geniohyoid",
+      "Mylohyoid muscle",
+      "Geniohyoid muscle",
       "Palatoglossal fold",
-      "Genioglossus",
+      "Genioglossus muscle",
       "Palatine tonsil",
-      "Mylohioid"
+      "Mylohioid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -28537,6 +27953,9 @@
        "y": 0.648,
        "c": "blue"
       }
+     ],
+     "half": [
+      "mylohyoid"
      ]
     },
     {
@@ -28545,7 +27964,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Tracheal cartilage",
      "accept": [
-      "tracheal cartilage",
       "tracheal ring",
       "cartilage of the trachea",
       "tracheal cartilages"
@@ -28622,7 +28040,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Inferior nasal concha",
      "accept": [
-      "inferior nasal concha",
       "inferior concha",
       "inferior turbinate"
      ],
@@ -28650,7 +28067,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Tongue",
      "accept": [
-      "tongue",
       "body of the tongue",
       "dorsum of the tongue"
      ],
@@ -28678,7 +28094,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Vocal fold",
      "accept": [
-      "vocal fold",
       "true vocal fold",
       "true vocal cord",
       "vocal cord",
@@ -28756,7 +28171,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Pharyngeal opening of the pharyngotympanic tube",
      "accept": [
-      "pharyngeal opening of the pharyngotympanic tube",
       "pharyngotympanic tube opening",
       "opening of the pharyngotympanic tube",
       "pharyngeal opening of the auditory tube",
@@ -28789,18 +28203,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Geniohyoid",
-     "accept": [
-      "geniohyoid",
-      "geniohyoid muscle"
-     ],
+     "answer": "Geniohyoid muscle",
+     "accept": [],
      "opts": [
-      "Geniohyoid",
-      "Genioglossus",
-      "Mylohyoid",
+      "Geniohyoid muscle",
+      "Genioglossus muscle",
+      "Mylohyoid muscle",
       "Mandible",
       "Palatoglossal fold",
-      "Genniohyoid"
+      "Genniohyoid muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -28810,6 +28221,9 @@
        "y": 0.636,
        "c": "blue"
       }
+     ],
+     "half": [
+      "geniohyoid"
      ]
     },
     {
@@ -28818,14 +28232,9 @@
      "text": "Identify the structure at the green pin",
      "answer": "Arytenoid muscle",
      "accept": [
-      "arytenoid muscle",
-      "arytenoid",
-      "arytenoideus",
-      "transverse arytenoid",
-      "interarytenoid muscle",
-      "transverse arytenoid muscle",
       "arytenoideus muscle",
-      "interarytenoid"
+      "transverse arytenoid muscle",
+      "interarytenoid muscle"
      ],
      "opts": [
       "Arytenoid muscle",
@@ -28843,6 +28252,11 @@
        "y": 0.82,
        "c": "green"
       }
+     ],
+     "half": [
+      "arytenoid",
+      "arytenoideus",
+      "transverse arytenoid"
      ]
     }
    ],
@@ -28899,7 +28313,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Inferior meatus",
      "accept": [
-      "inferior meatus",
       "inferior nasal meatus"
      ],
      "opts": [
@@ -28926,7 +28339,6 @@
      "text": "Identify the structure at the blue pin",
      "answer": "Mandible",
      "accept": [
-      "mandible",
       "body of the mandible",
       "symphysis menti"
      ],
@@ -28954,7 +28366,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Arch of the cricoid cartilage",
      "accept": [
-      "arch of the cricoid cartilage",
       "cricoid arch",
       "arch of cricoid",
       "arch of cricoid cartilage",
@@ -29032,7 +28443,6 @@
      "text": "Identify the structure at the red pin",
      "answer": "Sphenoethmoidal recess",
      "accept": [
-      "sphenoethmoidal recess",
       "spheno-ethmoidal recess"
      ],
      "opts": [
@@ -29057,18 +28467,15 @@
      "k": "2",
      "type": "short",
      "text": "Identify the structure at the blue pin",
-     "answer": "Genioglossus",
-     "accept": [
-      "genioglossus",
-      "genioglossus muscle"
-     ],
+     "answer": "Genioglossus muscle",
+     "accept": [],
      "opts": [
-      "Genioglossus",
+      "Genioglossus muscle",
       "Mandible",
-      "Geniohyoid",
+      "Geniohyoid muscle",
       "Tongue",
-      "Mylohyoid",
-      "Genioglosus"
+      "Mylohyoid muscle",
+      "Genioglosus muscle"
      ],
      "marks": 1,
      "explain": "",
@@ -29078,6 +28485,9 @@
        "y": 0.58,
        "c": "blue"
       }
+     ],
+     "half": [
+      "genioglossus"
      ]
     },
     {
@@ -29086,7 +28496,6 @@
      "text": "Identify the structure at the green pin",
      "answer": "Lamina of the cricoid cartilage",
      "accept": [
-      "lamina of the cricoid cartilage",
       "cricoid lamina",
       "lamina of cricoid",
       "lamina of cricoid cartilage",
