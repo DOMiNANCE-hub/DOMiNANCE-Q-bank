@@ -353,7 +353,7 @@
     let mine = '';
     if (R.settings.answer === 'type' && typable(q)) {
       const res = t && t.res, txt = t && t.text;
-      mine = '<p class="mine ' + (credited(res) ? 'good' : 'bad') + '">' + (credited(res) ? I.check : I.x) + '<span>' + (txt ? esc(txt) : '<i>No answer typed</i>') + '</span>' + (res === 'half' ? '<small>Side missing: half mark. The answer is ' + esc(q.answer) + '</small>' : '') + (res === 'close' ? '<small>' + (s.coll === 'mock' ? 'Misspelt: spelling counts at the steeplechase' : 'Possible spelling difference — compare with the key') + '</small>' : '') +
+      mine = '<p class="mine ' + (credited(res) ? 'good' : 'bad') + '">' + (credited(res) ? I.check : I.x) + '<span>' + (txt ? esc(txt) : '<i>No answer typed</i>') + '</span>' + (res === 'half' ? '<small>' + (/ muscle$/i.test(q.answer) && !/\bmuscles?\b/i.test(txt) ? 'The word "muscle" is missing' : 'Side missing') + ': half mark. The answer is ' + esc(q.answer) + '</small>' : '') + (res === 'close' ? '<small>' + (s.coll === 'mock' ? 'Misspelt: spelling counts at the steeplechase' : 'Possible spelling difference — compare with the key') + '</small>' : '') +
         (!credited(res) && txt && !(s.coll === 'mock' && (res === 'close' || res === 'half')) ? '<button class="linkbtn" data-a="sccount" data-key="' + esc(k + ':' + q.k) + '">Means the same? Count it</button>' : '') + '</p>';
     }
     const many = q.type === 'points' && q.points && q.points.length, need = q.need || 0, split = many && q.ranked && need && need < q.points.length;

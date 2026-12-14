@@ -149,3 +149,11 @@ The project owner placed or checked all 200 pins on the lab pin pages: names, si
 - Kept at the owner's call although flagged: left recurrent laryngeal nerve on the bronchial tree from behind.
 - Other accepted names include moderator band, conus arteriosus, pectinate muscles, intermediate bronchus, Stensen's/Stenson's duct (half mark: parotid duct), cornu for horn and lobar for lobe bronchus. Trachealis earns half for the posterior membranous wall, as on LAB-13.
 - "pectinate" alone and "central tendon of the diaphragm muscle" are no longer accepted anywhere.
+
+### "Muscle" is required (14 Dec 2026)
+
+The project owner's lecturer requires the word "muscle" when a muscle is named. This replaces the earlier rule that made it optional. Muscle keys in the mock now end in "muscle", for example "Right sternocleidomastoid muscle". The changes:
+- A muscle named without the word gets half a mark, the same as a missing side. The feedback says that the word "muscle" is missing.
+- Latin forms such as "scalenus anterior" and "arytenoideus" follow the same rule.
+- MCQ options show "muscle" on muscle names and their misspellings, so the word does not give the answer away.
+- The diaphragm, fissures and parts of bones are not treated as muscles.

@@ -337,7 +337,7 @@ test('HB2 mock laterality: a paired structure without its side gets half; MCQs o
 test('HB2 mock: sides from the station itself, structure-specific misspellings, no "what passes" questions', () => {
   const m = read('mock'), q = (id, a) => m.stations.filter(s => s.from === id).flatMap(s => s.questions).find(x => x.answer === a);
   // MC-04 is "the right side of the neck"; MP-02 is "a left foot"; GP-G17 is the left clavicle
-  assert.ok(q('MC-04', 'Right sternohyoid') && q('MC-04', 'Right sternohyoid').half.includes('sternohyoid'));
+  assert.ok(q('MC-04', 'Right sternohyoid muscle') && q('MC-04', 'Right sternohyoid muscle').half.includes('sternohyoid'));
   assert.ok(q('MP-02', 'Left calcaneus') && q('GP-G17', 'Left clavicle'));
   assert.ok(q('MP-02', 'Head of the talus'), 'parts of a bone keep no side');
   assert.ok(!m.stations.some(s => s.questions.some(x => /passes/i.test(x.text))));
@@ -349,13 +349,19 @@ test('HB2 mock: sides from the station itself, structure-specific misspellings, 
   assert.ok(!all.some(x => x.opts.some(o => /\b(lwoer|Frist|uppre)\b/.test(o))));
 });
 
-test('HB2 mock: same-meaning names (upper/superior lobe, with or without "muscle") and reviewer-set pin direction', () => {
+test('HB2 mock: upper/superior lobe mean the same; a muscle needs the word "muscle" for full marks; reviewer-set pin direction', () => {
   const qs = read('mock').stations.flatMap(s => s.questions);
   const names = q => [q.answer.toLowerCase(), ...(q.accept || [])];
   const lobe = qs.filter(q => names(q).some(a => /upper lobe/.test(a)));
   assert.ok(lobe.length && lobe.every(q => names(q).some(a => /superior lobe/.test(a))));
-  const gg = qs.find(q => q.answer === 'Genioglossus');
-  assert.ok(gg && gg.accept.includes('genioglossus muscle'));
+  // the lecturer requires "muscle" (14 Dec 2026): without it, half a mark, like a missing side
+  const gg = qs.find(q => q.answer === 'Genioglossus muscle');
+  assert.ok(gg && gg.half.includes('genioglossus') && !(gg.accept || []).includes('genioglossus'));
+  const mus = qs.filter(q => / muscle$/.test(q.answer));
+  assert.ok(mus.length >= 40 && mus.every(q => (q.accept || []).every(a => /\bmuscles?\b/.test(a)) && (q.half || []).length));
+  assert.ok(mus.filter(q => q.opts).every(q => q.opts[0] === q.answer));
+  assert.ok(!qs.some(q => /diaphragm muscle|fissure muscle|bone muscle/i.test(q.answer)));
+  assert.ok(fs.readFileSync('sc.js', 'utf8').includes('The word \"muscle\" is missing'));
   assert.ok(!qs.some(q => q.answer === 'Hyoid bone' && q.accept.includes('hyoid muscle')));
   assert.ok(fs.readFileSync('sc.js', 'utf8').includes('else if (p.a != null)'));
 });
