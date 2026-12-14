@@ -31,6 +31,29 @@ SETS = [
     {"id": "mock-past", "title": "Past stations only"},
     {"id": "mock-orig", "title": "DOMiNANCE Originals only"},
 ]
+# Smaller practice sets inside each system, matched on the station name in order (first match wins).
+# A system with no regions (the neck) is practised whole.
+REGIONS = [
+    ("bones-skull", "bones", "Skull and mandible", r"skull|cranial|cribriform|mandible|pterion"),
+    ("bones-spine", "bones", "Vertebrae, ribs and sternum", r"atlas|axis|vertebra|rib\b|sternal|thoracic cage"),
+    ("bones-ul", "bones", "Upper limb bones", r"clavicle|scapula|humerus|radius|ulna"),
+    ("bones-ll", "bones", "Pelvis and lower limb bones", r"pelvis|hip bone|sacrum|femur|patella|knee|tibia|fibula|calcaneus|foot"),
+    ("resp-nose", "resp", "Nose, nasal cavity and pharynx", r"nasal|nose|pharynx|head and neck"),
+    ("resp-larynx", "resp", "Larynx", r"larynx"),
+    ("resp-trachea", "resp", "Trachea and bronchial tree", r"trachea|bronch"),
+    ("resp-lungs", "resp", "Lungs and pleura", r"lung|lobule|pleura|costodiaphragmatic"),
+    ("resp-wall", "resp", "Chest wall, diaphragm and torso", r"chest|diaphragm|torso"),
+    ("cvs-inside", "cvs", "Heart: chambers and valves", r"(atrium|ventricle) opened|cut open|valves"),
+    ("cvs-outside", "cvs", "Heart: surfaces and coronary vessels", r"^heart(?!.*great vessels)|coronary|sulci"),
+    ("cvs-vessels", "cvs", "Mediastinum and great vessels", r"."),
+]
+
+
+def region_of(s):
+    for rid, sysid, _, pat in REGIONS:
+        if sysid == s["system"] and re.search(pat, s["name"], re.I):
+            return rid
+    return None
 
 # where each non-bone photo belongs; anything not listed (and not a bone) stays out of the mock
 PRAC = {"pr-vg1": "cvs", "pr-vg2": "cvs", "pr-vg3": "cvs", "pr-vg4": "cvs", "pr-vg7": "resp", "pr-s10": "resp"}
@@ -138,7 +161,7 @@ def norm(t):
 
 def misspell(text, avoid, n):
     """Up to n plausible misspellings of text, none equal to an accepted spelling."""
-    words = sorted(set(w for w in re.findall(r"[A-Za-z]{5,}", text) if w.lower() not in PLAIN), key=len, reverse=True)
+    words = sorted(dict.fromkeys(w for w in re.findall(r"[A-Za-z]{5,}", text) if w.lower() not in PLAIN), key=len, reverse=True)  # dict, not set: the same build every run
     out = []
     for w in words:  # the slips students really make for this structure come first
         for alt in CURATED.get(w.lower(), []):
@@ -595,6 +618,11 @@ while any(by_sys.values()):
 MUSCLE = re.compile(r"(papillary|(sterno|omo|mylo|genio|thyro)hyoid|sternothyroid|pectoralis|serratus|intercostal|transversus|rectus abdominis|oblique|glossus|arytenoid|scalene|sternocleidomastoid|trapezius|orbicularis|zygomaticus|masseter|buccinator|temporalis|frontalis|occipitalis|splenius|levator|depressor|mentalis|nasalis|vocalis|thyroarytenoid|cricothyroid|subclavius|deltoid|platysma|diaphragm$)")
 NOT_MUSCLE = re.compile(r"bone|cartilage|vein|artery|nerve|sinus|gland|ligament|membrane|fold|horn|sheath|fascia|duct|line|foramen|tendon|crus")
 
+SAME = {"arch of the aorta": ["aortic arch"], "superior vena cava": ["svc"], "inferior vena cava": ["ivc"],
+        "anterior superior iliac spine": ["asis"], "main bronchus": ["primary bronchus"], "vocal fold": ["vocal cord"],
+        "vestibular fold": ["false vocal cord", "false vocal fold"], "auditory tube": ["eustachian tube", "pharyngotympanic tube"],
+        "anterior interventricular artery": ["left anterior descending artery", "lad"], "brachiocephalic trunk": ["innominate artery"]}
+
 
 def same_names(q):
     ex = []
@@ -603,6 +631,9 @@ def same_names(q):
         for a, b in (("upper lobe", "superior lobe"), ("lower lobe", "inferior lobe")):
             if a in lx:
                 ex.append(lx.replace(a, b))
+        for a, bs in SAME.items():  # standard alternative names students type
+            if re.search(r"\b" + a + r"\b", lx):
+                ex.extend(re.sub(r"\b" + a + r"\b", b, lx) for b in bs)
         if lx.endswith(" muscle"):
             if MUSCLE.search(lx[:-7]):  # "pectinate muscle" stays whole: "pectinate" alone names nothing
                 ex.append(lx[:-7])
@@ -626,13 +657,16 @@ for s_ in order:
         same_names(q)
 for n, s in enumerate(order, 1):
     s["order"] = n
+    r = region_of(s)
+    if r:
+        s["region"] = r
     s["title"] = "Mock station " + str(n)
 
 out = {"note": "Temporary HB2 identification mock, built by editor/sc-mock.py from gross.json (past stations), grossorig.json and mastery.json (DOMiNANCE Originals). Identification only; at most three structures per station. Edit the source files, then rebuild.",
-       "systems": SYSTEMS, "sets": SETS, "stations": order}
+       "systems": SYSTEMS, "sets": SETS, "regions": [{"id": r, "system": y, "title": t} for r, y, t, _ in REGIONS], "stations": order}
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
     f.write("\n")
 from collections import Counter
 print(len(order), "stations", Counter(s["system"] for s in order), Counter(s["tag"] for s in order),
-      sum(len(s["questions"]) for s in order), "structures")
+      sum(len(s["questions"]) for s in order), "structures", Counter(s.get("region") for s in order))

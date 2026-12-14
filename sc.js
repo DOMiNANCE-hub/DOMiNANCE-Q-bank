@@ -39,8 +39,21 @@
     { id: 'cvslymph', title: 'Cardiovascular and lymphoid', emo: '🫀', members: ['cvs', 'lymph'] },
     { id: 'basic', title: 'Basic tissues', emo: '🧫', members: ['epi', 'ct', 'muscle', 'nerve'] }];
   const grpOf = id => GROUPS.find(g => g.id === id);
-  const inScope = (st, scope, id) => scope === 'set' ? (st.set === id || st.prac === id) : scope === 'grps' ? (grpOf(id) || { members: [] }).members.indexOf(st.system) >= 0 : st.system === id;
-  const scopeTitle = (d, scope, id) => scope === 'set' ? ((d.sets || []).find(x => x.id === id) || {}).title : scope === 'grps' ? (grpOf(id) || {}).title : ((d.systems || []).find(x => x.id === id) || {}).title;
+  // HB2 mock progress on this device: the last result of each station (got, miss) or seen (finished without a rating)
+  const MOCKP = 'dq.sc.mockp';
+  const mockProg = () => store.get(MOCKP, {});
+  function markMock(key, res) {
+    const m = /^mock\|(.+)$/.exec(key); if (!m) return;
+    const p = mockProg(); if (res === 'seen' && p[m[1]]) return;
+    p[m[1]] = res; store.set(MOCKP, p);
+  }
+  // which stations of a pool to practise: all, only ones not done yet, or only ones last missed
+  const mockPick = (list, which) => { const p = mockProg(); return which === 'new' ? list.filter(x => !p[x.id]) : which === 'missed' ? list.filter(x => p[x.id] === 'miss') : list; };
+  const mockTally = list => { const p = mockProg(); let done = 0, miss = 0; list.forEach(x => { if (p[x.id]) done++; if (p[x.id] === 'miss') miss++; }); return { n: list.length, done, miss }; };
+  const progSub = t => t.n + ' station' + (t.n === 1 ? '' : 's') + (t.done ? ' · ' + t.done + ' done' + (t.miss ? ' · <b class="missn">' + t.miss + ' to redo</b>' : '') : '') +
+    '<span class="pbar" aria-hidden="true"><i style="width:' + Math.round(100 * t.done / (t.n || 1)) + '%"></i></span>';
+  const inScope = (st, scope, id) => scope === 'reg' ? st.region === id : scope === 'set' ? (st.set === id || st.prac === id) : scope === 'grps' ? (grpOf(id) || { members: [] }).members.indexOf(st.system) >= 0 : st.system === id;
+  const scopeTitle = (d, scope, id) => scope === 'reg' ? ((d.regions || []).find(x => x.id === id) || {}).title : scope === 'set' ? ((d.sets || []).find(x => x.id === id) || {}).title : scope === 'grps' ? (grpOf(id) || {}).title : ((d.systems || []).find(x => x.id === id) || {}).title;
 
   /* ---------- data ---------- */
   function load(coll) {
@@ -178,6 +191,7 @@
     else {
       const d = SC.data[r.sc[0]];
       list = kindFilter(d.stations.filter(s => inScope(s, scope, id)), st.kind);
+      if (r.sc[0] === 'mock') list = mockPick(list, st.mockWhich);
       list = scope !== 'set' || r.sc[0] === 'theory' || r.sc[0] === 'mock' ? D.shuffle(list) : list.sort((a, b) => (a.order || 0) - (b.order || 0));
     }
     if (st.answer === 'mcq') list = list.filter(s => s.image && mqList(s).length);
@@ -280,6 +294,7 @@
       R.reviewing = true; R.idx = 0; R.keys.forEach((k, i) => { markTyped(k, byKey(k)); R.shown[i] = true; });
       save(); D.render(); window.scrollTo(0, 0); return;
     }
+    if (!R.mqScore) [...new Set(R.keys)].forEach(k => { const v = rateOf(R.rating[k]); markMock(k, v === 'got' ? 'got' : v ? 'miss' : 'seen'); });
     SC.last = R; SC.run = null; store.del(SAVE);
     const c = { dk: 0, partly: 0, got: 0 }; Object.values(R.rating).forEach(v => c[rateOf(v)]++);
     const n = new Set(R.keys).size, pct = R.mqScore ? Math.round(100 * R.mqScore[0] / R.mqScore[1]) : n ? Math.round(c.got / n * 100) : 0, ck = R.route.year + '/' + R.route.course;
@@ -339,7 +354,7 @@
     const ks = s.questions.map(q => String(q.k)), style = ks.every(k => ROM.includes(k)) ? 'r' : ks.every(k => /^[a-z]$/.test(k)) ? 'a' : ks.every(k => /^[A-Z]$/.test(k)) ? 'A' : ks.every(k => /^\d+$/.test(k)) ? '1' : '';
     const seq = i => style === 'r' ? ROM[i] : style === 'a' ? String.fromCharCode(97 + i) : style === 'A' ? String.fromCharCode(65 + i) : String(i + 1);
     const gap = style && ks.some((k, i) => k !== seq(i));
-    const refers = s.questions.some(q => /\babove\b/i.test(q.text));
+    const refers = s.questions.some(q => /\babove\b|\blabell?ed\b/i.test(q.text)); // "labelled iv" names the label on the photo, so keep it
     s._k = {}; ks.forEach((k, i) => { s._k[k] = gap && !refers ? seq(i) : k; });
     return s._k;
   }
@@ -547,7 +562,7 @@
       R.flags = Object.fromEntries(Object.keys(R.flags).filter(i => included[i]).map(i => [included.slice(0,+i).filter(Boolean).length,true]));
     }
     R.flat.forEach((x, i) => { const b = by[x[0]] = by[x[0]] || [0, 0, 0]; b[0]++; const t = mqT(R, i); if (t) { b[1]++; if (t.res) b[2]++; } });
-    Object.keys(by).forEach(i => { const [n, done, got] = by[i]; if (done) { R.shown[i] = true; if (!R.only && !R.drill && !R.minutes) rate(R.keys[i], got === n ? 'got' : got ? 'partly' : 'dk'); } });
+    Object.keys(by).forEach(i => { const [n, done, got] = by[i]; if (done) { markMock(R.keys[i], got === n ? 'got' : 'miss'); R.shown[i] = true; if (!R.only && !R.drill && !R.minutes) rate(R.keys[i], got === n ? 'got' : got ? 'partly' : 'dk'); } });
     const right = R.flat.filter((x, i) => (mqT(R, i) || {}).res).length; R.mqScore = [right, R.flat.length];
     snd('finish'); finish();
   }
@@ -628,7 +643,7 @@
     const photos = new Set(pool.filter(s => s.image).map(s => s.image.src));
     if (!photos.size || !('caches' in window) || !navigator.serviceWorker ||
         !['localhost','127.0.0.1','dominance-q-bank.vercel.app'].includes(location.hostname)) return '';
-    return '<button class="btn small" data-a="scdownload">Save topic offline · ' + photos.size + ' photos</button><p class="hint" role="status"></p>';
+    return '<button class="btn small" data-a="scdownload">Save topic offline · ' + photos.size + ' photo' + (photos.size === 1 ? '' : 's') + '</button><p class="hint" role="status"></p>';
   }
 
   async function downloadTopic(button) {
@@ -705,8 +720,31 @@
       '<div class="list">' + deckRow + ['past', 'originals'].map(k => row(base(r) + '/' + k, k === 'past' ? I.archive : I.spark, COLL[k], COLL_SUB[k])).join('') + '</div>' +
       (hist.length ? '<div class="h2row"><h2>Recent sessions</h2><button class="linkbtn" data-a="scclearhist">Clear</button></div><div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(h.label) + '<br><small>' + h.n + ' stations · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : ''));
   }
+  // HB2 mock: progress at the top, quick sets, then full sets and systems (a system opens to its regions)
+  function vMock(r, d) {
+    const all = mockTally(d.stations), href = base(r) + '/mock/', inSet = id => d.stations.filter(s => inScope(s, 'set', id));
+    const quick = (which, label, n) => '<button class="btn' + (which === 'missed' ? ' primary' : '') + '" data-a="scmockquick" data-v="' + which + '"' + (n ? '' : ' disabled') + '>' + label + ' (' + n + ')</button>';
+    const sets = (d.sets || []).map(x => row(href + 'set/' + x.id, I.folders, x.title, progSub(mockTally(inSet(x.id))), ' prog')).join('');
+    const sys = (d.systems || []).map(x => { const list = d.stations.filter(s => s.system === x.id), regs = (d.regions || []).filter(g => g.system === x.id && list.some(s => s.region === g.id));
+      return row(href + (regs.length ? 'msys/' : 'sys/') + x.id, D.emo(x.emo || '🔬'), x.title, (regs.length ? regs.length + ' parts · ' : '') + progSub(mockTally(list)), ' prog'); }).join('');
+    return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: COLL.mock, href: base(r) + '/mock' }]) + '<h1>' + COLL.mock + '</h1>' +
+      '<section class="mockprog"><p><b>' + all.done + ' of ' + all.n + '</b> stations done on this device' + (all.miss ? ' · <b class="missn">' + all.miss + ' to redo</b>' : '') + '</p>' +
+      '<span class="pbar big" aria-hidden="true"><i style="width:' + Math.round(100 * all.done / (all.n || 1)) + '%"></i></span>' +
+      '<p class="hint">Short on time? Do 10 at a time. Start with stations you have not done, then redo the ones you missed.</p>' +
+      '<div class="acts">' + quick('new', '10 new stations', all.n - all.done) + quick('missed', 'Redo misses', all.miss) + '</div></section>' +
+      '<h2>By system</h2><p class="hint">Open a system to practise one part of it, such as the larynx or the upper limb.</p><div class="list cols">' + sys + '</div>' +
+      '<h2>Full sets</h2><div class="list cols">' + sets + '</div>');
+  }
+  function vMockSys(r, d) {
+    const x = (d.systems || []).find(y => y.id === r.sc[2]) || { id: r.sc[2], title: r.sc[2] }, list = d.stations.filter(s => s.system === x.id), href = base(r) + '/mock/';
+    const regs = (d.regions || []).filter(g => g.system === x.id).map(g => [g, list.filter(s => s.region === g.id)]).filter(a => a[1].length);
+    return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: COLL.mock, href: base(r) + '/mock' }, { label: x.title, href: location.hash }]) + '<h1>' + esc(x.title) + '</h1><p class="lead">Practise one part at a time, or the whole system.</p>' +
+      '<div class="list">' + regs.map(([g, l]) => row(href + 'reg/' + g.id, I.folders, g.title, progSub(mockTally(l)), ' prog')).join('') +
+      row(href + 'sys/' + x.id, D.emo(x.emo || '🔬'), 'All of ' + x.title.toLowerCase(), progSub(mockTally(list)), ' prog') + '</div>');
+  }
   function vColl(r, d) {
     const coll = r.sc[0], count = {}, setCount = {};
+    if (coll === 'mock') return vMock(r, d);
     d.stations.forEach(s => { count[s.system] = (count[s.system] || 0) + 1; [s.set, s.prac].forEach(k => { if (k) setCount[k] = (setCount[k] || 0) + 1; }); });
     const setRow = x => row(base(r) + '/' + coll + '/set/' + x.id, I.folders, x.title, setCount[x.id] + ' station' + (setCount[x.id] === 1 ? '' : 's'));
     const sets = (d.sets || []).filter(x => setCount[x.id] && !x.prac).map(setRow).join('');
@@ -774,7 +812,8 @@
   }
 
   // HB2 mock: always timed and forward-only; the answering style sets the time per station
-  function vMockSetup(r, s, pool, title, scope, id) {
+  function vMockSetup(r, s, whole, title, scope, id) {
+    const which = ['new', 'missed'].includes(s.mockWhich) ? s.mockWhich : 'all', t = mockTally(whole), pool = mockPick(whole, which);
     const ans = MOCK_SECS[s.answer] ? s.answer : 'reveal', n = pool.length, sec = MOCK_SECS[ans], own = s.mockPace === 'own';
     const nPast = pool.filter(x => /^Past/.test(x.tag)).length;
     const counts = [['all', 'All ' + n]].concat([10, 20, 30, 40].filter(c => c < n).map(c => [String(c), String(c)]));
@@ -785,6 +824,7 @@
       '<p class="hint">Identify each pinned or labelled structure, up to three a station. No functions, supplies or clinical questions. Each station shows whether it is a past station or one of ours.</p><div class="setup">' +
       '<div class="field"><span class="lbl">Answering</span>' + seg('answer', [['type', 'Type answers'], ['reveal', 'Flashcard'], ['mcq', 'Multiple choice']], ans) +
       '<p class="schint">' + (own ? 'Your own pace: no clock, go back and forth freely, see the answers after each station.' : ans === 'type' ? '2 minutes per station. Moves on by itself, no going back; answers at the end.' : ans === 'mcq' ? '50 seconds per station, as one clock for the whole mock (' + tot + ' min for ' + cnt + ' stations). Only attempted questions count.' : '50 seconds per station. Say or write your answers, then see them all and rate yourself at the end.') + '</p></div>' +
+      '<div class="field"><span class="lbl">Which stations</span>' + seg('mockWhich', [['all', 'All (' + t.n + ')'], ['new', 'Not done yet (' + (t.n - t.done) + ')'], ['missed', 'Missed (' + t.miss + ')']], which) + '</div>' +
       '<div class="field"><span class="lbl">Pace</span>' + seg('mockPace', [['timed', 'Timed, like the exam'], ['own', 'My own pace']], own ? 'own' : 'timed') + '</div>' +
       (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, counts.some(c => c[0] === String(s.count)) ? s.count : 'all') + '</div>' : '') +
       '</div><button class="btn primary big" data-a="scmockstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start mock' + (own ? '' : ' · ' + tot + ' min') + '</button>' + downloadButton(pool));
@@ -924,7 +964,8 @@
       if (r.scTop === 'results') return SC.last ? vResults() : null;
       if (!sub[0]) return vHome(r);
       if (sub[0] === 'deck') return vDeck(r);
-      if (sub[1] === 'sys' || sub[1] === 'set' || sub[1] === 'grps') return vSetup(r);
+      if (sub[1] === 'sys' || sub[1] === 'set' || sub[1] === 'grps' || sub[1] === 'reg') return vSetup(r);
+      if (sub[1] === 'msys') return vMockSys(r, SC.data.mock);
       if (sub[1] === 'grp') return vGroup(r, SC.data[sub[0]]);
       return vColl(r, SC.data[COLL_SUB[sub[0]] ? sub[0] : 'past']);
     },
@@ -950,7 +991,7 @@
           const r = D.route(), s = getSetup(), ans = MOCK_SECS[s.answer] ? s.answer : 'reveal', own = s.mockPace === 'own';
           const count = s.count === 'all' ? 'all' : String(s.count);
           if (ans === 'mcq') {
-            const d = SC.data.mock; let list = D.shuffle(d.stations.filter(x => inScope(x, el.dataset.scope, el.dataset.id) && mqList(x).length));
+            const d = SC.data.mock; let list = D.shuffle(mockPick(d.stations.filter(x => inScope(x, el.dataset.scope, el.dataset.id) && mqList(x).length), s.mockWhich));
             if (count !== 'all') list = list.slice(0, +count);
             if (!list.length || !canStart()) break;
             SC.run = { v: 2, route: { year: r.year, sem: r.sem, course: r.course }, coll: 'mcq', minutes: own ? 0 : list.length * MOCK_SECS.mcq / 60, seed: Math.random().toString(36).slice(2), label: 'HB2 Mock: ' + (scopeTitle(d, el.dataset.scope, el.dataset.id) || 'mock'),
@@ -961,6 +1002,7 @@
           const next = newRun(r, el.dataset.scope, el.dataset.id, run); if (!next.keys.length) { D.toast('No stations match these settings.'); break; } if (!canStart()) break;
           next.label = 'HB2 Mock: ' + next.label; SC.run = next; save(); D.go('#/sc/run'); break;
         }
+        case 'scmockquick': { const s = getSetup(); s.mockWhich = el.dataset.v; s.count = '10'; store.set(SETUP, s); D.go(base(D.route()) + '/mock/set/mock-all'); break; }
         case 'scresume': SC.run = store.get(SAVE, null); if (SC.run && SC.run.v === 2) D.go('#/sc/run'); else { SC.run = null; store.del(SAVE); D.render(); } break;
         case 'sctab': store.set(TAB, el.dataset.v); D.go(D.baseHash(D.route(), 'course') + '/sc' + (el.dataset.v === 'mcq' ? '/mcq' : '')); break;
         case 'scdiscard': SC.run = null; store.del(SAVE); D.toast('Saved session discarded'); D.render(); break;

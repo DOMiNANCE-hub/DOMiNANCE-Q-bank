@@ -728,3 +728,9 @@ body.nomarks .scpic svg{display:none}.mqview{margin:0 0 4px;font-size:12.5px;col
 @keyframes mp-glow{0%,100%{box-shadow:0 10px 30px -10px rgba(246,196,83,.8)}50%{box-shadow:0 0 0 6px rgba(246,196,83,.35),0 10px 30px -6px rgba(246,196,83,.95)}}
 @keyframes mp-blink{to{visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.mockpop,.mockpop .mp-badge{animation:none}}
+/* HB2 mock progress: a thin bar under each tile and a summary card */
+.pbar{display:block;height:4px;margin-top:6px;border-radius:4px;background:var(--panel2);overflow:hidden}.pbar i{display:block;height:100%;background:var(--good);border-radius:4px}
+.pbar.big{height:8px;margin:8px 0 4px}
+.missn{color:var(--bad);font-weight:700}
+.mockprog{padding:14px 16px;border-radius:var(--radius);border:1px solid var(--edge);background:var(--panel);margin:4px 0 8px}.mockprog p{margin:0}.mockprog .hint{margin:6px 0 10px}
+.mockprog .acts{display:flex;gap:8px;flex-wrap:wrap}.mockprog .acts .btn{flex:1 1 140px}
