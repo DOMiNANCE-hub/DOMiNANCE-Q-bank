@@ -339,7 +339,7 @@ for coll in ["gross", "grossorig", "mastery"]:
 LABCRED = {"by": "DOMiNANCE lab photo set", "lic": "used with permission", "url": "", "note": "cropped"}
 
 
-def Q(k, colour, answer, accept, opts, pin=None, paired=False, label=None, half=None):
+def Q(k, colour, answer, accept, opts, pin=None, paired=False, label=None, half=None, a=None):
     text = ("Identify the part labelled " + label) if label else ("Identify the structure at the " + colour + " pin")
     q = {"k": k, "type": "short", "text": text, "answer": answer,
          "accept": accept, "opts": opts, "marks": 1, "explain": ""}
@@ -349,6 +349,8 @@ def Q(k, colour, answer, accept, opts, pin=None, paired=False, label=None, half=
         q["_half"] = half
     if pin:
         q["pins"] = [{"x": pin[0], "y": pin[1], "c": colour}]
+        if a is not None:  # the direction the owner gave the pin on the review page, in degrees (0 = head to the right)
+            q["pins"][0]["a"] = a
     return q
 
 
@@ -455,6 +457,115 @@ for j in range(_n):
     LAB.append(("LAB-HN%02d" % (j + 1), "lab-headneck-sag", 350, 550, "resp", "Head and neck: sagittal section (lab model)",
                 "Cut in the midline. The face is on the left; the nasal septum is removed to show the lateral wall.", qs))
 
+# Other lab models and the "New ones" Drive folder: names, sides and pin directions placed or checked by the
+# project owner on the pin page (14 Dec 2026), stored in editor/lab-pins.json. Two pins there are held, not used:
+# interlobular and interalveolar septum on the lobule model sat almost on the same spot.
+LAB_ALT = {
+    "Musculi pectinati": ["pectinate muscles", "pectinate muscle", "musculi pectinati"],
+    "Opening of the coronary sinus": ["orifice of the coronary sinus", "ostium of the coronary sinus", "coronary sinus opening"],
+    "Opening of the inferior vena cava": ["orifice of the inferior vena cava", "inferior vena cava opening"],
+    "Tricuspid valve": ["right atrioventricular valve"],
+    "Mitral valve": ["bicuspid valve", "left atrioventricular valve"],
+    "Chordae tendineae": ["chorda tendinea", "chordae tendinae"],
+    "Anterior papillary muscle of the right ventricle": ["anterior papillary muscle"],
+    "Trabeculae carneae": ["trabecula carnea"],
+    "Muscular part of the interventricular septum": ["muscular interventricular septum", "muscular septum"],
+    "Membranous part of the interventricular septum": ["membranous interventricular septum", "membranous septum"],
+    "Pulmonary valve": ["pulmonary semilunar valve", "pulmonic valve"],
+    "Aortic vestibule": ["vestibule of the aorta"],
+    "Sinus venarum": ["sinus venarum cavarum", "smooth part of the right atrium"],
+    "Epicardium": ["visceral pericardium", "visceral layer of serous pericardium", "visceral layer of the serous pericardium"],
+    "Interatrial septum": ["atrial septum"],
+    "Anterolateral papillary muscle of the left ventricle": ["anterolateral papillary muscle"],
+    "Posteromedial papillary muscle of the left ventricle": ["posteromedial papillary muscle"],
+    "Carina": ["carina of the trachea", "tracheal carina"],
+    "Arch of the aorta": ["aortic arch"],
+    "Descending aorta": ["descending thoracic aorta", "thoracic aorta"],
+    "Brachiocephalic trunk": ["innominate artery"],
+    "Oesophagus": ["esophagus"],
+    "Central tendon of the diaphragm": ["central tendon"],
+    "Horizontal fissure": ["transverse fissure", "horizontal fissure of the right lung"],
+    "Coeliac trunk": ["celiac trunk", "coeliac axis", "celiac axis"],
+    "Manubrium": ["manubrium of the sternum", "manubrium sterni"],
+    "Body of the sternum": ["sternal body", "gladiolus"],
+    "Tracheal cartilage": ["tracheal ring", "cartilage of the trachea", "tracheal cartilages"],
+    "Annular ligament of the trachea": ["annular ligament", "anular ligament"],
+    "Bronchus intermedius": ["intermediate bronchus"],
+    "Posterior membranous wall of the trachea": ["membranous wall of the trachea", "posterior membranous wall"],
+    "Alveolar sac": ["alveolar saccule"],
+    "Alveoli": ["alveolus"],
+    "Branch of the pulmonary artery": ["pulmonary arteriole"],
+    "Capillary network": ["pulmonary capillaries", "capillary bed", "alveolar capillary network", "pulmonary capillary network"],
+    "Visceral pleura": ["pulmonary pleura"],
+    "Lymphatic vessel": ["lymph vessel", "lymphatic"],
+    "Tributary of the pulmonary vein": ["pulmonary venule"],
+    "Transverse arytenoid": ["arytenoid muscle", "interarytenoid", "transverse arytenoideus"],
+    "Conus elasticus": ["cricovocal membrane", "cricovocal ligament"],
+    "Hyoid bone": ["hyoid"],
+    "Thyroid gland": ["thyroid"],
+    "Right parotid duct": ["right stensen's duct", "right stenson's duct", "right stensen duct", "right stenson duct"],
+    "Left anterior scalene": ["left scalenus anterior"],
+    "Right middle scalene": ["right scalenus medius"],
+    "Right posterior scalene": ["right scalenus posterior"],
+    "Left triticeal cartilage": ["left triticeous cartilage"],
+}
+LAB_HALF = {  # less specific names: half a mark (the trachealis is red on these models, as with LAB-13)
+    "Posterior membranous wall of the trachea": ["trachealis", "trachealis muscle"],
+}
+NOT_PAIRED = re.compile(r"apicoposterior|atrium|ventricle", re.I)  # left lung only, or a heart chamber: the side is the name, not laterality
+LAB_IDS = {"heart": "HT", "lungs": "LG", "torso": "TO", "wall": "CW", "bronchant": "BA", "bronchpost": "BP", "alv": "AL",
+           "larynxpost": "LP", "larynxobl": "LO", "headfront": "HF", "headlat": "HL", "skull": "SK"}
+
+
+def lab_names(nm):
+    """The answer itself, the parts of a name with a bracketed alternative, and spellings without 'the'."""
+    out = [nm.lower()]
+    m = re.match(r"(.+?)\s*\((.+)\)$", nm)
+    if m:
+        out += [m.group(1).lower(), m.group(2).lower()]
+    out += [x.lower() for x in LAB_ALT.get(nm, [])]
+    more = []
+    for x in out:
+        more.append(re.sub(r"\bthe ", "", x))
+        if " horn" in x:
+            more.append(x.replace(" horn", " cornu"))
+        if "lobe bronchus" in x:
+            more.append(x.replace("lobe bronchus", "lobar bronchus"))
+    return [x for x in dict.fromkeys(out + more)]
+
+
+_lp = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lab-pins.json"), encoding="utf-8"))
+for mk, md in _lp["models"].items():
+    pins = [p for p in _lp["pins"] if p["m"] == mk]
+    allnames = list(dict.fromkeys(p["n"] for p in pins))
+    n = (len(pins) + 2) // 3
+    groups = [[i for i in (j, j + n, j + 2 * n) if i < len(pins)] for j in range(n)]
+    # the same name twice in one station would give one answer away: swap with the next station until it is gone
+    for g in range(len(groups)):
+        for t in range(len(groups[g])):
+            names = [pins[i]["n"] for i in groups[g]]
+            if names.count(pins[groups[g][t]]["n"]) > 1:
+                for h in range(len(groups)):
+                    if h == g or t >= len(groups[h]):
+                        continue
+                    a_, b_ = groups[g][t], groups[h][t]
+                    if pins[b_]["n"] not in names and pins[a_]["n"] not in [pins[i]["n"] for k, i in enumerate(groups[h]) if k != t]:
+                        groups[g][t], groups[h][t] = b_, a_
+                        break
+    for j, g in enumerate(groups):
+        qs = []
+        for k, i in enumerate(g):
+            p = pins[i]
+            nm = p["n"]
+            ix = allnames.index(nm)
+            near = [x for x in sorted(allnames, key=lambda x: abs(allnames.index(x) - ix)) if x != nm][:4]
+            sided_ = bool(SIDE.search(nm)) and not NOT_PAIRED.search(nm)
+            half = list(LAB_HALF.get(nm, []))
+            if sided_ and re.search(r"lobe|fissure", nm, re.I):  # lateral() leaves lobes and fissures alone: same rule by hand
+                half.append(re.sub(r"\s+", " ", SIDE.sub("", nm.replace(" of the right lung", "").replace(" of the left lung", ""))).strip())
+            qs.append(Q(str(k + 1), HN_COL[k], nm, lab_names(nm), [nm] + near, (p["x"], p["y"]), paired=sided_, half=half or None, a=p.get("a")))
+        LAB.append(("LAB-%s%02d" % (LAB_IDS[mk], j + 1), md["img"], md["w"], md["h"], md["system"], md["name"], md["view"], qs))
+
 for sid, img, w, h, sysid, name, view, qs in LAB:
     for q in qs:
         lateral(q, q.pop("_paired", False))
@@ -481,8 +592,8 @@ while any(by_sys.values()):
             order.append(by_sys[sid].pop(0 if i % 2 == 0 else -1))
     i += 1
 # spellings that mean the same: upper/superior and lower/inferior lobe, and a muscle named with or without "muscle"
-MUSCLE = re.compile(r"((sterno|omo|mylo|genio|thyro)hyoid|sternothyroid|pectoralis|serratus|intercostal|transversus|rectus abdominis|oblique|glossus|arytenoid|scalene|sternocleidomastoid|trapezius|orbicularis|zygomaticus|masseter|buccinator|temporalis|frontalis|occipitalis|splenius|levator|depressor|mentalis|nasalis|vocalis|thyroarytenoid|cricothyroid|subclavius|deltoid|platysma|diaphragm$)")
-NOT_MUSCLE = re.compile(r"bone|cartilage|vein|artery|nerve|sinus|gland|ligament|membrane|fold|horn|sheath|fascia|duct|line|foramen")
+MUSCLE = re.compile(r"(papillary|(sterno|omo|mylo|genio|thyro)hyoid|sternothyroid|pectoralis|serratus|intercostal|transversus|rectus abdominis|oblique|glossus|arytenoid|scalene|sternocleidomastoid|trapezius|orbicularis|zygomaticus|masseter|buccinator|temporalis|frontalis|occipitalis|splenius|levator|depressor|mentalis|nasalis|vocalis|thyroarytenoid|cricothyroid|subclavius|deltoid|platysma|diaphragm$)")
+NOT_MUSCLE = re.compile(r"bone|cartilage|vein|artery|nerve|sinus|gland|ligament|membrane|fold|horn|sheath|fascia|duct|line|foramen|tendon|crus")
 
 
 def same_names(q):
@@ -493,8 +604,9 @@ def same_names(q):
             if a in lx:
                 ex.append(lx.replace(a, b))
         if lx.endswith(" muscle"):
-            ex.append(lx[:-7])
-        elif MUSCLE.search(lx) and not NOT_MUSCLE.search(lx):
+            if MUSCLE.search(lx[:-7]):  # "pectinate muscle" stays whole: "pectinate" alone names nothing
+                ex.append(lx[:-7])
+        elif MUSCLE.search(lx) and not NOT_MUSCLE.search(lx) and "muscle" not in lx:
             ex.append(lx + " muscle")
     acc = list(q.get("accept") or [])
     q["accept"] = acc + [e for e in dict.fromkeys(ex) if e not in acc and e != q["answer"].lower()]
@@ -504,7 +616,7 @@ def same_names(q):
             for a, b in (("upper lobe", "superior lobe"), ("lower lobe", "inferior lobe")):
                 if a in h:
                     hx.append(h.replace(a, b))
-            if MUSCLE.search(h) and not NOT_MUSCLE.search(h) and not h.endswith(" muscle"):
+            if MUSCLE.search(h) and not NOT_MUSCLE.search(h) and "muscle" not in h:
                 hx.append(h + " muscle")
         q["half"] = sorted(set(q["half"]) | set(hx))
 

@@ -1,0 +1,1502 @@
+{
+"models": {
+"heart": {
+"img": "lab-heart-halves",
+"w": 533,
+"h": 900,
+"system": "cvs",
+"name": "Heart cut open in two halves (lab model)",
+"view": "The heart is cut open to show the chambers in both halves."
+},
+"lungs": {
+"img": "lab-lungs-model",
+"w": 730,
+"h": 870,
+"system": "resp",
+"name": "Lungs and mediastinum (lab model)",
+"view": "Seen from the front, heart removed. The body's right is on your left."
+},
+"torso": {
+"img": "lab-torso-chest",
+"w": 480,
+"h": 520,
+"system": "resp",
+"name": "Torso: chest and root of the neck (lab model)",
+"view": "Seen from the front. The body's right is on your left."
+},
+"wall": {
+"img": "lab-chestwall-inside",
+"w": 524,
+"h": 900,
+"system": "resp",
+"name": "Chest and abdominal wall from inside (lab model)",
+"view": "The front wall of the chest and abdomen, seen from inside. The body's right is on your right."
+},
+"bronchant": {
+"img": "lab-bronchi-front",
+"w": 694,
+"h": 900,
+"system": "resp",
+"name": "Bronchial tree from the front (lab model)",
+"view": "Seen from the front. The body's right is on your left. Only the pins count, not the model's coloured branches."
+},
+"bronchpost": {
+"img": "lab-bronchi-back",
+"w": 698,
+"h": 900,
+"system": "resp",
+"name": "Bronchial tree from behind (lab model)",
+"view": "Seen from behind. The body's right is on your right."
+},
+"alv": {
+"img": "lab-lobule",
+"w": 770,
+"h": 900,
+"system": "resp",
+"name": "Lung lobule and alveoli (lab model)",
+"view": "A model of a lung lobule with its alveoli and vessels."
+},
+"larynxpost": {
+"img": "lab-larynx-back",
+"w": 508,
+"h": 900,
+"system": "resp",
+"name": "Larynx from behind (lab model)",
+"view": "Seen from behind. The body's right is on your right."
+},
+"larynxobl": {
+"img": "lab-larynx-oblique",
+"w": 430,
+"h": 590,
+"system": "resp",
+"name": "Larynx from the side and behind (lab model)",
+"view": "Seen from the side and behind."
+},
+"headfront": {
+"img": "lab-headneck-front",
+"w": 560,
+"h": 900,
+"system": "neck",
+"name": "Head and neck muscles from the front (lab model)",
+"view": "Seen from the front. The body's right is on your left."
+},
+"headlat": {
+"img": "lab-headneck-right",
+"w": 664,
+"h": 900,
+"system": "neck",
+"name": "Head and neck muscles: right side (lab model)",
+"view": "The right side of the head and neck."
+},
+"skull": {
+"img": "lab-skull-front",
+"w": 440,
+"h": 500,
+"system": "bones",
+"name": "Skull: front view (lab)",
+"view": "Seen from the front. The skull's right is on your left."
+}
+},
+"pins": [
+{
+"m": "heart",
+"n": "Musculi pectinati",
+"x": 0.777,
+"y": 0.131,
+"a": 315
+},
+{
+"m": "heart",
+"n": "Musculi pectinati",
+"x": 0.396,
+"y": 0.918,
+"a": 158
+},
+{
+"m": "heart",
+"n": "Opening of the coronary sinus",
+"x": 0.414,
+"y": 0.812,
+"a": 180
+},
+{
+"m": "heart",
+"n": "Opening of the inferior vena cava",
+"x": 0.324,
+"y": 0.82,
+"a": 225
+},
+{
+"m": "heart",
+"n": "Tricuspid valve",
+"x": 0.5,
+"y": 0.874,
+"a": 338
+},
+{
+"m": "heart",
+"n": "Chordae tendineae",
+"x": 0.625,
+"y": 0.86,
+"a": 135
+},
+{
+"m": "heart",
+"n": "Chordae tendineae",
+"x": 0.613,
+"y": 0.658,
+"a": 225
+},
+{
+"m": "heart",
+"n": "Anterior papillary muscle of the right ventricle",
+"x": 0.804,
+"y": 0.845,
+"a": 293
+},
+{
+"m": "heart",
+"n": "Septomarginal trabecula (moderator band)",
+"x": 0.5,
+"y": 0.392,
+"a": 158
+},
+{
+"m": "heart",
+"n": "Septomarginal trabecula (moderator band)",
+"x": 0.813,
+"y": 0.796,
+"a": 68
+},
+{
+"m": "heart",
+"n": "Trabeculae carneae",
+"x": 0.613,
+"y": 0.297,
+"a": 338
+},
+{
+"m": "heart",
+"n": "Trabeculae carneae",
+"x": 0.622,
+"y": 0.916,
+"a": 270
+},
+{
+"m": "heart",
+"n": "Muscular part of the interventricular septum",
+"x": 0.44,
+"y": 0.306,
+"a": 248
+},
+{
+"m": "heart",
+"n": "Muscular part of the interventricular septum",
+"x": 0.744,
+"y": 0.742,
+"a": 315
+},
+{
+"m": "heart",
+"n": "Membranous part of the interventricular septum",
+"x": 0.476,
+"y": 0.796,
+"a": 135
+},
+{
+"m": "heart",
+"n": "Membranous part of the interventricular septum",
+"x": 0.571,
+"y": 0.18,
+"a": 225
+},
+{
+"m": "heart",
+"n": "Infundibulum (conus arteriosus)",
+"x": 0.58,
+"y": 0.245,
+"a": 293
+},
+{
+"m": "heart",
+"n": "Pulmonary valve",
+"x": 0.634,
+"y": 0.223,
+"a": 338
+},
+{
+"m": "heart",
+"n": "Left atrium",
+"x": 0.31,
+"y": 0.677,
+"a": 203
+},
+{
+"m": "heart",
+"n": "Mitral valve",
+"x": 0.497,
+"y": 0.686,
+"a": 225
+},
+{
+"m": "heart",
+"n": "Aortic vestibule",
+"x": 0.527,
+"y": 0.164,
+"a": 270
+},
+{
+"m": "heart",
+"n": "Sinus venarum",
+"x": 0.211,
+"y": 0.886,
+"a": 270
+},
+{
+"m": "heart",
+"n": "Myocardium",
+"x": 0.235,
+"y": 0.243,
+"a": 225
+},
+{
+"m": "heart",
+"n": "Myocardium",
+"x": 0.637,
+"y": 0.564,
+"a": 315
+},
+{
+"m": "heart",
+"n": "Myocardium",
+"x": 0.774,
+"y": 0.921,
+"a": 315
+},
+{
+"m": "heart",
+"n": "Myocardium",
+"x": 0.711,
+"y": 0.338,
+"a": 23
+},
+{
+"m": "heart",
+"n": "Interatrial septum",
+"x": 0.583,
+"y": 0.088,
+"a": 338
+},
+{
+"m": "heart",
+"n": "Interatrial septum",
+"x": 0.318,
+"y": 0.793,
+"a": 293
+},
+{
+"m": "heart",
+"n": "Anterolateral papillary muscle of the left ventricle",
+"x": 0.274,
+"y": 0.312,
+"a": 158
+},
+{
+"m": "heart",
+"n": "Anterolateral papillary muscle of the left ventricle",
+"x": 0.765,
+"y": 0.617,
+"a": 315
+},
+{
+"m": "heart",
+"n": "Posteromedial papillary muscle of the left ventricle",
+"x": 0.714,
+"y": 0.674,
+"a": 315
+},
+{
+"m": "heart",
+"n": "Left superior pulmonary vein",
+"x": 0.295,
+"y": 0.551,
+"a": 203
+},
+{
+"m": "heart",
+"n": "Right superior pulmonary vein",
+"x": 0.045,
+"y": 0.814,
+"a": 68
+},
+{
+"m": "heart",
+"n": "Endocardium",
+"x": 0.619,
+"y": 0.751,
+"a": 338
+},
+{
+"m": "heart",
+"n": "Epicardium",
+"x": 0.69,
+"y": 0.966,
+"a": 315
+},
+{
+"m": "heart",
+"n": "Epicardium",
+"x": 0.661,
+"y": 0.386,
+"a": 135
+},
+{
+"m": "lungs",
+"n": "Trachea",
+"x": 0.607,
+"y": 0.359,
+"a": 23
+},
+{
+"m": "lungs",
+"n": "Right brachiocephalic vein",
+"x": 0.577,
+"y": 0.123,
+"a": 158
+},
+{
+"m": "lungs",
+"n": "Left brachiocephalic vein",
+"x": 0.759,
+"y": 0.165,
+"a": 45
+},
+{
+"m": "lungs",
+"n": "Superior vena cava",
+"x": 0.601,
+"y": 0.215,
+"a": 113
+},
+{
+"m": "lungs",
+"n": "Ascending aorta",
+"x": 0.688,
+"y": 0.267,
+"a": 180
+},
+{
+"m": "lungs",
+"n": "Brachiocephalic trunk",
+"x": 0.667,
+"y": 0.112,
+"a": 68
+},
+{
+"m": "lungs",
+"n": "Left common carotid artery",
+"x": 0.839,
+"y": 0.08,
+"a": 90
+},
+{
+"m": "lungs",
+"n": "Left subclavian artery",
+"x": 0.905,
+"y": 0.148,
+"a": 135
+},
+{
+"m": "lungs",
+"n": "Right main bronchus",
+"x": 0.53,
+"y": 0.385,
+"a": 113
+},
+{
+"m": "lungs",
+"n": "Left main bronchus",
+"x": 0.67,
+"y": 0.442,
+"a": 45
+},
+{
+"m": "lungs",
+"n": "Carina",
+"x": 0.604,
+"y": 0.422,
+"a": 270
+},
+{
+"m": "lungs",
+"n": "Right pulmonary artery",
+"x": 0.479,
+"y": 0.354,
+"a": 135
+},
+{
+"m": "lungs",
+"n": "Left pulmonary artery",
+"x": 0.804,
+"y": 0.377,
+"a": 0
+},
+{
+"m": "lungs",
+"n": "Right pulmonary veins",
+"x": 0.452,
+"y": 0.397,
+"a": 113
+},
+{
+"m": "lungs",
+"n": "Left pulmonary veins",
+"x": 0.798,
+"y": 0.442,
+"a": 23
+},
+{
+"m": "lungs",
+"n": "Oesophagus",
+"x": 0.574,
+"y": 0.539,
+"a": 68
+},
+{
+"m": "lungs",
+"n": "Descending aorta",
+"x": 0.649,
+"y": 0.53,
+"a": 338
+},
+{
+"m": "lungs",
+"n": "Inferior vena cava",
+"x": 0.411,
+"y": 0.735,
+"a": 135
+},
+{
+"m": "lungs",
+"n": "Diaphragm",
+"x": 0.205,
+"y": 0.692,
+"a": 180
+},
+{
+"m": "lungs",
+"n": "Diaphragm",
+"x": 0.67,
+"y": 0.858,
+"a": 45
+},
+{
+"m": "lungs",
+"n": "Central tendon of the diaphragm",
+"x": 0.539,
+"y": 0.647,
+"a": 45
+},
+{
+"m": "lungs",
+"n": "Central tendon of the diaphragm",
+"x": 0.521,
+"y": 0.713,
+"a": 45
+},
+{
+"m": "lungs",
+"n": "Central tendon of the diaphragm",
+"x": 0.342,
+"y": 0.609,
+"a": 180
+},
+{
+"m": "lungs",
+"n": "Right crus of the diaphragm",
+"x": 0.539,
+"y": 0.764,
+"a": 158
+},
+{
+"m": "lungs",
+"n": "Horizontal fissure",
+"x": 0.372,
+"y": 0.324,
+"a": 225
+},
+{
+"m": "lungs",
+"n": "Right oblique fissure",
+"x": 0.298,
+"y": 0.427,
+"a": 180
+},
+{
+"m": "lungs",
+"n": "Left oblique fissure",
+"x": 0.732,
+"y": 0.594,
+"a": 23
+},
+{
+"m": "lungs",
+"n": "Upper lobe of the right lung",
+"x": 0.467,
+"y": 0.271,
+"a": 293
+},
+{
+"m": "lungs",
+"n": "Middle lobe of the right lung",
+"x": 0.253,
+"y": 0.364,
+"a": 203
+},
+{
+"m": "lungs",
+"n": "Lower lobe of the right lung",
+"x": 0.262,
+"y": 0.533,
+"a": 180
+},
+{
+"m": "lungs",
+"n": "Upper lobe of the left lung",
+"x": 0.771,
+"y": 0.34,
+"a": 45
+},
+{
+"m": "lungs",
+"n": "Lower lobe of the left lung",
+"x": 0.711,
+"y": 0.687,
+"a": 45
+},
+{
+"m": "lungs",
+"n": "Right pulmonary ligament",
+"x": 0.503,
+"y": 0.578,
+"a": 135
+},
+{
+"m": "lungs",
+"n": "Coeliac trunk",
+"x": 0.473,
+"y": 0.87,
+"a": 135
+},
+{
+"m": "lungs",
+"n": "Inferior thyroid vein",
+"x": 0.732,
+"y": 0.115,
+"a": 158
+},
+{
+"m": "lungs",
+"n": "Right internal jugular vein",
+"x": 0.589,
+"y": 0.045,
+"a": 0
+},
+{
+"m": "lungs",
+"n": "Left internal jugular vein",
+"x": 0.842,
+"y": 0.112,
+"a": 45
+},
+{
+"m": "lungs",
+"n": "Right subclavian vein",
+"x": 0.515,
+"y": 0.077,
+"a": 180
+},
+{
+"m": "lungs",
+"n": "Left subclavian vein",
+"x": 0.869,
+"y": 0.17,
+"a": 293
+},
+{
+"m": "torso",
+"n": "Right internal jugular vein",
+"x": 0.396,
+"y": 0.351,
+"a": 203
+},
+{
+"m": "torso",
+"n": "Left internal jugular vein",
+"x": 0.583,
+"y": 0.285,
+"a": 0
+},
+{
+"m": "torso",
+"n": "Right brachiocephalic vein",
+"x": 0.42,
+"y": 0.45,
+"a": 158
+},
+{
+"m": "torso",
+"n": "Left brachiocephalic vein",
+"x": 0.548,
+"y": 0.47,
+"a": 0
+},
+{
+"m": "torso",
+"n": "Superior vena cava",
+"x": 0.449,
+"y": 0.516,
+"a": 45
+},
+{
+"m": "torso",
+"n": "Right common carotid artery",
+"x": 0.39,
+"y": 0.184,
+"a": 225
+},
+{
+"m": "torso",
+"n": "Left common carotid artery",
+"x": 0.565,
+"y": 0.145,
+"a": 338
+},
+{
+"m": "torso",
+"n": "Thyroid gland",
+"x": 0.497,
+"y": 0.321,
+"a": 23
+},
+{
+"m": "torso",
+"n": "Trachea",
+"x": 0.479,
+"y": 0.438,
+"a": 0
+},
+{
+"m": "torso",
+"n": "Arch of the aorta",
+"x": 0.512,
+"y": 0.548,
+"a": 0
+},
+{
+"m": "torso",
+"n": "Right main bronchus",
+"x": 0.408,
+"y": 0.654,
+"a": 113
+},
+{
+"m": "torso",
+"n": "Left main bronchus",
+"x": 0.521,
+"y": 0.669,
+"a": 45
+},
+{
+"m": "torso",
+"n": "Right pulmonary artery",
+"x": 0.372,
+"y": 0.676,
+"a": 158
+},
+{
+"m": "torso",
+"n": "Left pulmonary artery",
+"x": 0.634,
+"y": 0.623,
+"a": 45
+},
+{
+"m": "torso",
+"n": "Upper lobe of the right lung",
+"x": 0.363,
+"y": 0.593,
+"a": 180
+},
+{
+"m": "torso",
+"n": "Lower lobe of the right lung",
+"x": 0.22,
+"y": 0.827,
+"a": 135
+},
+{
+"m": "torso",
+"n": "Diaphragm",
+"x": 0.298,
+"y": 0.939,
+"a": 0
+},
+{
+"m": "torso",
+"n": "Oesophagus",
+"x": 0.476,
+"y": 0.764,
+"a": 68
+},
+{
+"m": "torso",
+"n": "Right costal cartilage",
+"x": 0.14,
+"y": 0.656,
+"a": 270
+},
+{
+"m": "torso",
+"n": "Right intercostal muscles",
+"x": 0.122,
+"y": 0.767,
+"a": 113
+},
+{
+"m": "torso",
+"n": "Right pectoralis major",
+"x": 0.054,
+"y": 0.689,
+"a": 270
+},
+{
+"m": "torso",
+"n": "Thyroid cartilage",
+"x": 0.485,
+"y": 0.129,
+"a": 315
+},
+{
+"m": "torso",
+"n": "Left pectoralis minor",
+"x": 0.836,
+"y": 0.714,
+"a": 293
+},
+{
+"m": "torso",
+"n": "Right pectoralis minor",
+"x": 0.101,
+"y": 0.632,
+"a": 45
+},
+{
+"m": "torso",
+"n": "Right serratus anterior",
+"x": 0.092,
+"y": 0.722,
+"a": 68
+},
+{
+"m": "torso",
+"n": "Left serratus anterior",
+"x": 0.795,
+"y": 0.593,
+"a": 315
+},
+{
+"m": "torso",
+"n": "Inferior thyroid vein",
+"x": 0.494,
+"y": 0.395,
+"a": 270
+},
+{
+"m": "torso",
+"n": "Right subclavian vein",
+"x": 0.354,
+"y": 0.426,
+"a": 180
+},
+{
+"m": "wall",
+"n": "Left sternothyroid",
+"x": 0.429,
+"y": 0.153,
+"a": 180
+},
+{
+"m": "wall",
+"n": "Right sternothyroid",
+"x": 0.521,
+"y": 0.145,
+"a": 338
+},
+{
+"m": "wall",
+"n": "Manubrium",
+"x": 0.491,
+"y": 0.241,
+"a": 338
+},
+{
+"m": "wall",
+"n": "Body of the sternum",
+"x": 0.5,
+"y": 0.312,
+"a": 135
+},
+{
+"m": "wall",
+"n": "Left costal cartilage",
+"x": 0.396,
+"y": 0.274,
+"a": 180
+},
+{
+"m": "wall",
+"n": "Right transversus thoracis",
+"x": 0.554,
+"y": 0.372,
+"a": 23
+},
+{
+"m": "wall",
+"n": "Left internal intercostal",
+"x": 0.369,
+"y": 0.298,
+"a": 135
+},
+{
+"m": "wall",
+"n": "Right innermost intercostal",
+"x": 0.696,
+"y": 0.277,
+"a": 0
+},
+{
+"m": "wall",
+"n": "Sternal part of the diaphragm",
+"x": 0.491,
+"y": 0.483,
+"a": 203
+},
+{
+"m": "wall",
+"n": "Right costal part of the diaphragm",
+"x": 0.679,
+"y": 0.543,
+"a": 0
+},
+{
+"m": "wall",
+"n": "Left transversus abdominis",
+"x": 0.131,
+"y": 0.725,
+"a": 90
+},
+{
+"m": "wall",
+"n": "Right transversus abdominis",
+"x": 0.783,
+"y": 0.674,
+"a": 45
+},
+{
+"m": "wall",
+"n": "Left rectus abdominis",
+"x": 0.399,
+"y": 0.861,
+"a": 135
+},
+{
+"m": "wall",
+"n": "Right rectus abdominis",
+"x": 0.545,
+"y": 0.858,
+"a": 45
+},
+{
+"m": "wall",
+"n": "Left posterior layer of the rectus sheath",
+"x": 0.417,
+"y": 0.636,
+"a": 180
+},
+{
+"m": "wall",
+"n": "Right posterior layer of the rectus sheath",
+"x": 0.557,
+"y": 0.632,
+"a": 68
+},
+{
+"m": "wall",
+"n": "Left arcuate line",
+"x": 0.402,
+"y": 0.797,
+"a": 225
+},
+{
+"m": "wall",
+"n": "Linea alba",
+"x": 0.476,
+"y": 0.662,
+"a": 338
+},
+{
+"m": "wall",
+"n": "Umbilicus",
+"x": 0.473,
+"y": 0.728,
+"a": 338
+},
+{
+"m": "wall",
+"n": "Superior belly of the left omohyoid",
+"x": 0.408,
+"y": 0.095,
+"a": 203
+},
+{
+"m": "bronchant",
+"n": "Tracheal cartilage",
+"x": 0.417,
+"y": 0.229,
+"a": 293
+},
+{
+"m": "bronchant",
+"n": "Annular ligament of the trachea",
+"x": 0.375,
+"y": 0.291,
+"a": 158
+},
+{
+"m": "bronchant",
+"n": "Carina",
+"x": 0.39,
+"y": 0.541,
+"a": 293
+},
+{
+"m": "bronchant",
+"n": "Right main bronchus",
+"x": 0.304,
+"y": 0.571,
+"a": 270
+},
+{
+"m": "bronchant",
+"n": "Left main bronchus",
+"x": 0.509,
+"y": 0.592,
+"a": 113
+},
+{
+"m": "bronchant",
+"n": "Right upper lobe bronchus",
+"x": 0.199,
+"y": 0.597,
+"a": 158
+},
+{
+"m": "bronchant",
+"n": "Bronchus intermedius",
+"x": 0.241,
+"y": 0.682,
+"a": 45
+},
+{
+"m": "bronchant",
+"n": "Right middle lobe bronchus",
+"x": 0.22,
+"y": 0.717,
+"a": 113
+},
+{
+"m": "bronchant",
+"n": "Left upper lobe bronchus",
+"x": 0.75,
+"y": 0.613,
+"a": 0
+},
+{
+"m": "bronchant",
+"n": "Left lower lobe bronchus",
+"x": 0.711,
+"y": 0.749,
+"a": 90
+},
+{
+"m": "bronchant",
+"n": "Left apicoposterior segmental bronchus",
+"x": 0.777,
+"y": 0.447,
+"a": 293
+},
+{
+"m": "bronchant",
+"n": "Right apical segmental bronchus",
+"x": 0.14,
+"y": 0.518,
+"a": 248
+},
+{
+"m": "bronchpost",
+"n": "Posterior membranous wall of the trachea",
+"x": 0.574,
+"y": 0.296,
+"a": 0
+},
+{
+"m": "bronchpost",
+"n": "Tracheal cartilage",
+"x": 0.548,
+"y": 0.419,
+"a": 180
+},
+{
+"m": "bronchpost",
+"n": "Carina",
+"x": 0.592,
+"y": 0.525,
+"a": 68
+},
+{
+"m": "bronchpost",
+"n": "Left recurrent laryngeal nerve",
+"x": 0.512,
+"y": 0.198,
+"a": 270
+},
+{
+"m": "alv",
+"n": "Alveolar sac",
+"x": 0.839,
+"y": 0.616,
+"a": 293
+},
+{
+"m": "alv",
+"n": "Alveoli",
+"x": 0.61,
+"y": 0.667,
+"a": 158
+},
+{
+"m": "alv",
+"n": "Branch of the pulmonary artery",
+"x": 0.378,
+"y": 0.282,
+"a": 158
+},
+{
+"m": "alv",
+"n": "Capillary network",
+"x": 0.283,
+"y": 0.62,
+"a": 180
+},
+{
+"m": "alv",
+"n": "Visceral pleura",
+"x": 0.601,
+"y": 0.855,
+"a": 45
+},
+{
+"m": "alv",
+"n": "Lymphatic vessel",
+"x": 0.539,
+"y": 0.127,
+"a": 203
+},
+{
+"m": "alv",
+"n": "Tributary of the pulmonary vein",
+"x": 0.61,
+"y": 0.137,
+"a": 0
+},
+{
+"m": "alv",
+"n": "Alveolar duct",
+"x": 0.851,
+"y": 0.68,
+"a": 68
+},
+{
+"m": "alv",
+"n": "Respiratory bronchiole",
+"x": 0.515,
+"y": 0.333,
+"a": 338
+},
+{
+"m": "alv",
+"n": "Terminal bronchiole",
+"x": 0.455,
+"y": 0.272,
+"a": 113
+},
+{
+"m": "larynxpost",
+"n": "Epiglottis",
+"x": 0.548,
+"y": 0.096,
+"a": 338
+},
+{
+"m": "larynxpost",
+"n": "Left greater horn of the hyoid bone",
+"x": 0.244,
+"y": 0.112,
+"a": 45
+},
+{
+"m": "larynxpost",
+"n": "Left superior horn of the thyroid cartilage",
+"x": 0.095,
+"y": 0.31,
+"a": 90
+},
+{
+"m": "larynxpost",
+"n": "Right lamina of the thyroid cartilage",
+"x": 0.741,
+"y": 0.358,
+"a": 293
+},
+{
+"m": "larynxpost",
+"n": "Left arytenoid cartilage",
+"x": 0.446,
+"y": 0.392,
+"a": 293
+},
+{
+"m": "larynxpost",
+"n": "Left corniculate cartilage",
+"x": 0.336,
+"y": 0.349,
+"a": 90
+},
+{
+"m": "larynxpost",
+"n": "Transverse arytenoid",
+"x": 0.682,
+"y": 0.429,
+"a": 90
+},
+{
+"m": "larynxpost",
+"n": "Left posterior cricoarytenoid",
+"x": 0.423,
+"y": 0.573,
+"a": 45
+},
+{
+"m": "larynxpost",
+"n": "Lamina of the cricoid cartilage",
+"x": 0.348,
+"y": 0.65,
+"a": 158
+},
+{
+"m": "larynxpost",
+"n": "Right inferior horn of the thyroid cartilage",
+"x": 0.866,
+"y": 0.522,
+"a": 90
+},
+{
+"m": "larynxpost",
+"n": "Tracheal cartilage",
+"x": 0.432,
+"y": 0.835,
+"a": 158
+},
+{
+"m": "larynxpost",
+"n": "Posterior membranous wall of the trachea",
+"x": 0.568,
+"y": 0.928,
+"a": 0
+},
+{
+"m": "larynxobl",
+"n": "Epiglottis",
+"x": 0.304,
+"y": 0.121,
+"a": 315
+},
+{
+"m": "larynxobl",
+"n": "Hyoid bone",
+"x": 0.193,
+"y": 0.144,
+"a": 225
+},
+{
+"m": "larynxobl",
+"n": "Left superior horn of the thyroid cartilage",
+"x": 0.619,
+"y": 0.65,
+"a": 338
+},
+{
+"m": "larynxobl",
+"n": "Left inferior horn of the thyroid cartilage",
+"x": 0.509,
+"y": 0.826,
+"a": 203
+},
+{
+"m": "larynxobl",
+"n": "Right arytenoid cartilage",
+"x": 0.744,
+"y": 0.457,
+"a": 338
+},
+{
+"m": "larynxobl",
+"n": "Left vocal ligament",
+"x": 0.497,
+"y": 0.518,
+"a": 270
+},
+{
+"m": "larynxobl",
+"n": "Left lateral cricoarytenoid",
+"x": 0.497,
+"y": 0.652,
+"a": 180
+},
+{
+"m": "larynxobl",
+"n": "Left posterior cricoarytenoid",
+"x": 0.676,
+"y": 0.723,
+"a": 45
+},
+{
+"m": "larynxobl",
+"n": "Tracheal cartilage",
+"x": 0.527,
+"y": 0.915,
+"a": 23
+},
+{
+"m": "larynxobl",
+"n": "Left vocalis",
+"x": 0.44,
+"y": 0.544,
+"a": 225
+},
+{
+"m": "larynxobl",
+"n": "Conus elasticus",
+"x": 0.417,
+"y": 0.59,
+"a": 203
+},
+{
+"m": "larynxobl",
+"n": "Left thyrohyoid",
+"x": 0.188,
+"y": 0.477,
+"a": 225
+},
+{
+"m": "larynxobl",
+"n": "Left lesser horn of the hyoid bone",
+"x": 0.11,
+"y": 0.204,
+"a": 45
+},
+{
+"m": "larynxobl",
+"n": "Left triticeal cartilage",
+"x": 0.601,
+"y": 0.57,
+"a": 270
+},
+{
+"m": "larynxobl",
+"n": "Right lateral thyrohyoid ligament",
+"x": 0.884,
+"y": 0.173,
+"a": 293
+},
+{
+"m": "larynxobl",
+"n": "Right greater horn of the hyoid bone",
+"x": 0.702,
+"y": 0.126,
+"a": 135
+},
+{
+"m": "headfront",
+"n": "Orbicularis oris",
+"x": 0.554,
+"y": 0.567,
+"a": 270
+},
+{
+"m": "headfront",
+"n": "Right sternocleidomastoid",
+"x": 0.318,
+"y": 0.826,
+"a": 90
+},
+{
+"m": "headfront",
+"n": "Right sternohyoid",
+"x": 0.446,
+"y": 0.746,
+"a": 270
+},
+{
+"m": "headfront",
+"n": "Inferior belly of the right omohyoid",
+"x": 0.182,
+"y": 0.803,
+"a": 248
+},
+{
+"m": "headfront",
+"n": "Superior belly of the right omohyoid",
+"x": 0.381,
+"y": 0.707,
+"a": 225
+},
+{
+"m": "headfront",
+"n": "Thyroid gland",
+"x": 0.571,
+"y": 0.768,
+"a": 113
+},
+{
+"m": "headfront",
+"n": "Left common carotid artery",
+"x": 0.685,
+"y": 0.673,
+"a": 315
+},
+{
+"m": "headfront",
+"n": "Left clavicle",
+"x": 0.83,
+"y": 0.958,
+"a": 293
+},
+{
+"m": "headfront",
+"n": "Right subclavian artery",
+"x": 0.158,
+"y": 0.939,
+"a": 338
+},
+{
+"m": "headfront",
+"n": "Right sternothyroid",
+"x": 0.488,
+"y": 0.867,
+"a": 45
+},
+{
+"m": "headfront",
+"n": "Left anterior scalene",
+"x": 0.798,
+"y": 0.784,
+"a": 315
+},
+{
+"m": "headlat",
+"n": "Right superficial temporal artery",
+"x": 0.458,
+"y": 0.198,
+"a": 225
+},
+{
+"m": "headlat",
+"n": "Right orbicularis oculi",
+"x": 0.723,
+"y": 0.157,
+"a": 315
+},
+{
+"m": "headlat",
+"n": "Right parotid gland",
+"x": 0.616,
+"y": 0.36,
+"a": 135
+},
+{
+"m": "headlat",
+"n": "Right parotid duct",
+"x": 0.738,
+"y": 0.367,
+"a": 0
+},
+{
+"m": "headlat",
+"n": "Right facial artery",
+"x": 0.589,
+"y": 0.281,
+"a": 158
+},
+{
+"m": "headlat",
+"n": "Right sternocleidomastoid",
+"x": 0.643,
+"y": 0.605,
+"a": 338
+},
+{
+"m": "headlat",
+"n": "Inferior belly of the right omohyoid",
+"x": 0.688,
+"y": 0.859,
+"a": 23
+},
+{
+"m": "headlat",
+"n": "Right middle scalene",
+"x": 0.628,
+"y": 0.744,
+"a": 203
+},
+{
+"m": "headlat",
+"n": "Right posterior scalene",
+"x": 0.598,
+"y": 0.829,
+"a": 158
+},
+{
+"m": "skull",
+"n": "Right infraorbital foramen",
+"x": 0.324,
+"y": 0.652,
+"a": 225
+},
+{
+"m": "skull",
+"n": "Right maxilla",
+"x": 0.399,
+"y": 0.71,
+"a": 338
+},
+{
+"m": "skull",
+"n": "Intermaxillary suture",
+"x": 0.574,
+"y": 0.848,
+"a": 68
+}
+]
+}

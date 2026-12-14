@@ -127,3 +127,25 @@ Lab photos from the owner's Drive folder, cropped to the model (hands and backgr
 The project owner placed or checked every pin on the head and neck pin page. The model now has 41 structures in 14 stations of three pins (red, blue, green), and replaces LAB-03 and LAB-04. Each station takes one pin from the nasal cavity or nasopharynx, one from the oral cavity and one from the larynx, so the pins do not crowd. The space between the lingual tonsil and the epiglottis is keyed as the vallecula: the foramen caecum lies further forward, at the apex of the sulcus terminalis.
 - Same-meaning names get the same marks across the mock: upper/superior and lower/inferior lobe, and a muscle named with or without "muscle".
 - A pin can now carry `a`, the direction of its head in degrees, set by the reviewer on the pin page. The point stays on the structure.
+
+### Other lab models and the "New ones" folder (LAB-HT, LG, TO, CW, BA, BP, AL, LP, LO, HF, HL, SK; 14 Dec 2026)
+
+The project owner placed or checked all 200 pins on the lab pin pages: names, sides and pin directions. They are stored in `editor/lab-pins.json` and built into 70 stations of up to three pins, with no name repeated inside a station.
+
+| Model | Stations | Pins |
+|---|---|---|
+| Heart cut in two halves (HT) | 12 | 36 |
+| Lungs and mediastinum (LG) | 13 | 39 |
+| Torso, chest and root of neck (TO) | 10 | 28 |
+| Chest and abdominal wall from inside (CW) | 7 | 20 |
+| Bronchial tree, front (BA) / back (BP) | 4 / 2 | 12 / 4 |
+| Lung lobule (AL) | 4 | 10 |
+| Larynx, back (LP) / side and back (LO) | 4 / 6 | 12 / 16 |
+| Head and neck, front (HF) / right side (HL) | 4 / 3 | 11 / 9 |
+| Skull, front (SK) | 1 | 3 |
+
+- Held, not used: interlobular septum and interalveolar septum on the lobule model. The two pins sat almost on the same spot, and they are different structures (the interlobular septum is connective tissue between lobules; the interalveolar septum is the wall between neighbouring alveoli). They wait until the owner moves one.
+- Paired structures follow the mock rule: with the side, full marks; without it, half. Lobes and fissures named with a side get half for the side-less name too. Heart chambers and the left apicoposterior segmental bronchus are not treated as laterality.
+- Kept at the owner's call although flagged: left recurrent laryngeal nerve on the bronchial tree from behind.
+- Other accepted names include moderator band, conus arteriosus, pectinate muscles, intermediate bronchus, Stensen's/Stenson's duct (half mark: parotid duct), cornu for horn and lobar for lobe bronchus. Trachealis earns half for the posterior membranous wall, as on LAB-13.
+- "pectinate" alone and "central tendon of the diaphragm muscle" are no longer accepted anywhere.
