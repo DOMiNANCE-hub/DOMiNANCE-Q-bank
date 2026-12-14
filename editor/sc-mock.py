@@ -506,7 +506,7 @@ HN = [
     ("Sphenoidal sinus", 0.69, 0.235, ["sphenoid sinus", "sphenoidal air sinus"]),
     ("Atrium of the nasal cavity", 0.30, 0.255, ["atrium", "atrium of the middle meatus", "nasal atrium"]),
     ("Superior nasal concha", 0.533, 0.18, ["superior concha", "superior turbinate"]),
-    ("Superior meatus", 0.60, 0.255, ["superior nasal meatus"]),
+    ("Superior meatus", 0.539, 0.229, ["superior nasal meatus"]),
     ("Middle nasal concha", 0.50, 0.227, ["middle concha", "middle turbinate"]),
     ("Middle meatus", 0.52, 0.295, ["middle nasal meatus"]),
     ("Inferior nasal concha", 0.43, 0.325, ["inferior concha", "inferior turbinate"]),
