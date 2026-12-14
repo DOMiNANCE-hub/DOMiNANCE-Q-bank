@@ -323,7 +323,8 @@ test('HB2 mock laterality: a paired structure without its side gets half; MCQs o
   const m = read('mock'), qs = m.stations.flatMap(s => s.questions).filter(q => q.side);
   assert.ok(qs.length >= 20);
   for (const q of qs) {
-    assert.ok(q.half.length && q.half.every(h => !/\b(right|left)\b/.test(h)), q.answer);
+    // half marks: the name without its side, or a less specific name on the same side (never the other side)
+    assert.ok(q.half.length && q.half.some(h => !/\b(right|left)\b/.test(h)) && q.half.every(h => !new RegExp('\\b' + (q.side === 'right' ? 'left' : 'right') + '\\b').test(h)), q.answer);
     assert.ok((q.accept || []).every(a => new RegExp('\\b' + q.side + '\\b', 'i').test(a)), q.answer + ': every full-mark spelling carries the side');
     if (q.opts) assert.ok(q.opts.some(o => new RegExp('\\b' + (q.side === 'right' ? 'left' : 'right') + '\\b', 'i').test(o) && o.toLowerCase().replace(/^(left|right) /, '') === q.opts[0].toLowerCase().replace(/^(left|right) /, '')), q.answer + ': other side offered');
   }

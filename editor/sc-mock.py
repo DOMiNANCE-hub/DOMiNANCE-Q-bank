@@ -339,12 +339,14 @@ for coll in ["gross", "grossorig", "mastery"]:
 LABCRED = {"by": "DOMiNANCE lab photo set", "lic": "used with permission", "url": "", "note": "cropped"}
 
 
-def Q(k, colour, answer, accept, opts, pin=None, paired=False, label=None):
+def Q(k, colour, answer, accept, opts, pin=None, paired=False, label=None, half=None):
     text = ("Identify the part labelled " + label) if label else ("Identify the structure at the " + colour + " pin")
     q = {"k": k, "type": "short", "text": text, "answer": answer,
          "accept": accept, "opts": opts, "marks": 1, "explain": ""}
     if paired:
         q["_paired"] = True
+    if half:
+        q["_half"] = half
     if pin:
         q["pins"] = [{"x": pin[0], "y": pin[1], "c": colour}]
     return q
@@ -368,7 +370,7 @@ LAB = [
     ("LAB-05", "lab-thoracic-cage", 508, 900, "bones", "Thoracic cage (lab skeleton)", "Seen from the front. The body's right is on your left. Lab push pins.", [
         Q("1", "red", "Jugular notch", ["jugular notch", "suprasternal notch", "jugular notch of the manubrium"], ["Jugular notch", "Clavicular notch", "Sternal angle (angle of Louis)", "Costal notch", "Xiphisternal joint"]),
         Q("2", "green", "Sternal angle (angle of Louis)", ["sternal angle", "angle of louis", "louis angle", "manubriosternal joint", "manubriosternal junction"], ["Sternal angle (angle of Louis)", "Xiphisternal joint", "Jugular notch", "Body of the sternum", "Second costal cartilage"]),
-        Q("3", "yellow", "Left costal margin", ["left costal margin", "left costal arch"], ["Left costal margin", "Right costal margin", "Left floating rib", "Xiphoid process", "Left eighth costal cartilage"], paired=True)]),
+        Q("3", "yellow", "Left 8th costal cartilage", ["left eighth costal cartilage", "left costal cartilage of the 8th rib", "left costal cartilage of the eighth rib", "costal cartilage of the left 8th rib", "costal cartilage of the left eighth rib"], ["Left 8th costal cartilage", "Right 8th costal cartilage", "Left 9th costal cartilage", "Left 7th costal cartilage", "Left 10th costal cartilage"], paired=True, half=["left costal margin", "8th costal cartilage", "eighth costal cartilage"])]),
     ("LAB-09", "lab-thoracic-cage", 508, 900, "bones", "Thoracic cage (lab skeleton)", "Seen from the front. Answer for the numbers written on the bones.", [
         Q("1", "", "Manubrium", ["manubrium", "manubrium sterni", "manubrium of the sternum"], ["Manubrium", "Body of the sternum", "Xiphoid process", "Sternal angle (angle of Louis)", "First costal cartilage"], label="10"),
         Q("2", "", "Body of the sternum", ["body of the sternum", "body of sternum", "sternal body", "gladiolus", "mesosternum"], ["Body of the sternum", "Manubrium", "Xiphoid process", "Costal cartilage", "Sternal angle (angle of Louis)"], label="11"),
@@ -379,7 +381,7 @@ LAB = [
     ("LAB-10", "lab-heart-aiv", 682, 900, "cvs", "Heart from the front (lab model)", "Front of the heart. Lab push pin.", [
         Q("1", "yellow", "Anterior interventricular artery", ["anterior interventricular artery", "anterior interventricular branch", "left anterior descending artery", "lad", "anterior descending artery"], ["Anterior interventricular artery", "Great cardiac vein", "Right marginal artery", "Posterior interventricular artery", "Circumflex artery"])]),
     ("LAB-08", "lab-lungs-front", 495, 900, "resp", "Lungs and mediastinum (lab model)", "Seen from the front, heart removed. The body's right is on your left. Lab push pins.", [
-        Q("1", "yellow", "Trachea", ["trachea", "windpipe"], ["Trachea", "Oesophagus", "Left brachiocephalic vein", "Thyroid gland", "Brachiocephalic trunk"]),
+        Q("1", "yellow", "Tracheal cartilage", ["tracheal cartilage", "tracheal ring", "cartilage of the trachea", "tracheal cartilages", "tracheal rings"], ["Tracheal cartilage", "Annular ligament of the trachea", "Oesophagus", "Left brachiocephalic vein", "Cricoid cartilage"], half=["trachea"]),
         Q("2", "red", "Right pulmonary vein", ["right pulmonary vein", "right pulmonary veins"], ["Right pulmonary vein", "Right pulmonary artery", "Left pulmonary vein", "Right main bronchus", "Superior vena cava"])]),
     ("LAB-11", "lab-torso-front", 694, 900, "resp", "Torso: chest and abdomen opened (lab model)", "Seen from the front. The body's right is on your left. Lab push pins.", [
         Q("1", "red", "Right pectoralis major", ["right pectoralis major", "right pectoralis major muscle"], ["Right pectoralis major", "Left pectoralis major", "Right pectoralis minor", "Right serratus anterior", "Right deltoid"], paired=True),
@@ -391,7 +393,7 @@ LAB = [
         Q("3", "green", "Left transversus thoracis", ["left transversus thoracis", "left transversus thoracis muscle", "left sternocostalis"], ["Left transversus thoracis", "Right transversus thoracis", "Left innermost intercostal", "Left subcostal", "Left internal intercostal"], paired=True)]),
     ("LAB-13", "lab-bronchial-tree", 506, 900, "resp", "Bronchial tree (lab model)", "Trachea and bronchi seen from behind. Only the push pins count: the model's own coloured branches are not pins.", [
         Q("1", "green", "Annular ligament of the trachea", ["annular ligament of the trachea", "annular ligament", "annular ligaments", "anular ligament", "anular ligament of the trachea"], ["Annular ligament of the trachea", "Tracheal cartilage", "Cricotracheal ligament", "Trachealis muscle", "Carina"]),
-        Q("2", "yellow", "Posterior membranous wall of the trachea", ["posterior membranous wall of the trachea", "membranous wall of the trachea", "membranous part of the trachea", "posterior membranous part of the trachea", "membranous wall", "trachealis", "trachealis muscle"], ["Posterior membranous wall of the trachea", "Annular ligament of the trachea", "Tracheal cartilage", "Carina", "Oesophagus"]),
+        Q("2", "yellow", "Posterior membranous wall of the trachea", ["posterior membranous wall of the trachea", "membranous wall of the trachea", "membranous part of the trachea", "posterior membranous part of the trachea", "membranous wall"], ["Posterior membranous wall of the trachea", "Trachealis", "Annular ligament of the trachea", "Tracheal cartilage", "Carina"], half=["trachealis", "trachealis muscle"]),
         Q("3", "red", "Left segmental (tertiary) bronchus", ["left segmental bronchus", "left tertiary bronchus", "left segmental bronchi", "left tertiary bronchi", "left superior segmental bronchus", "left segmental (tertiary) bronchus"], ["Left segmental (tertiary) bronchus", "Right segmental (tertiary) bronchus", "Left lobar (secondary) bronchus", "Left main bronchus", "Left bronchial artery"], paired=True)]),
     ("LAB-14", "lab-torso-right", 672, 900, "cvs", "Torso: neck and mediastinum (lab model)", "Root of the neck and the right lung root. Lab push pins.", [
         Q("1", "red", "Inferior thyroid vein", ["inferior thyroid vein", "inferior thyroid veins"], ["Inferior thyroid vein", "Middle thyroid vein", "Internal jugular vein", "Vertebral vein", "Left brachiocephalic vein"]),
@@ -399,11 +401,15 @@ LAB = [
         Q("3", "green", "Bronchus intermedius", ["bronchus intermedius", "intermediate bronchus", "right intermediate bronchus", "right bronchus intermedius"], ["Bronchus intermedius", "Right main bronchus", "Right upper lobe bronchus", "Left main bronchus", "Right middle lobe bronchus"])]),
     ("LAB-15", "lab-torso-hilum", 380, 900, "resp", "Torso: right lung and neck veins (lab model)", "Seen from the front. The body's right is on your left. Lab push pins.", [
         Q("1", "red", "Right internal jugular vein", ["right internal jugular vein", "right internal jugular", "right ijv"], ["Right internal jugular vein", "Left internal jugular vein", "Right external jugular vein", "Right common carotid artery", "Right subclavian vein"]),
-        Q("2", "green", "Right pulmonary ligament", ["right pulmonary ligament", "right pulmonary ligaments"], ["Right pulmonary ligament", "Left pulmonary ligament", "Right phrenic nerve", "Right inferior pulmonary vein", "Mediastinal pleura"], paired=True)]),
+        Q("2", "green", "Right pulmonary ligament", ["right pulmonary ligament", "right pulmonary ligaments"], ["Right pulmonary ligament", "Left pulmonary ligament", "Right phrenic nerve", "Right inferior pulmonary vein", "Mediastinal pleura"], paired=True),
+        Q("3", "yellow", "Azygos vein", ["azygos vein", "arch of the azygos vein", "arch of azygos vein", "azygos arch", "vena azygos"], ["Azygos vein", "Hemiazygos vein", "Right pulmonary artery", "Superior vena cava", "Right main bronchus"])]),
 ]
 for sid, img, w, h, sysid, name, view, qs in LAB:
     for q in qs:
         lateral(q, q.pop("_paired", False))
+        extra = q.pop("_half", None)
+        if extra:  # less specific names the owner wants half marks for
+            q["half"] = sorted(set(q.get("half") or []) | {x.lower() for x in extra})
         o = mock_opts(q)
         if o:
             q["opts"] = o

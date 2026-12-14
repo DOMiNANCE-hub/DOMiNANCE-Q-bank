@@ -523,6 +523,29 @@
       "pulmonary ligament"
      ],
      "side": "right"
+    },
+    {
+     "k": "3",
+     "type": "short",
+     "text": "Identify the structure at the yellow pin",
+     "answer": "Azygos vein",
+     "accept": [
+      "azygos vein",
+      "arch of the azygos vein",
+      "arch of azygos vein",
+      "azygos arch",
+      "vena azygos"
+     ],
+     "opts": [
+      "Azygos vein",
+      "Hemiazygos vein",
+      "Right pulmonary artery",
+      "Azygous vein",
+      "Azygus vein",
+      "Hemiazygous vein"
+     ],
+     "marks": 1,
+     "explain": ""
     }
    ],
    "order": 6,
@@ -1149,23 +1172,28 @@
      "k": "3",
      "type": "short",
      "text": "Identify the structure at the yellow pin",
-     "answer": "Left costal margin",
+     "answer": "Left 8th costal cartilage",
      "accept": [
-      "left costal margin",
-      "left costal arch"
+      "left eighth costal cartilage",
+      "left costal cartilage of the 8th rib",
+      "left costal cartilage of the eighth rib",
+      "costal cartilage of the left 8th rib",
+      "costal cartilage of the left eighth rib"
      ],
      "opts": [
-      "Left costal margin",
-      "Right costal margin",
-      "Left floating rib",
-      "Left costel margin",
-      "Left coastal margin",
-      "Right costel margin"
+      "Left 8th costal cartilage",
+      "Right 8th costal cartilage",
+      "Left 9th costal cartilage",
+      "Left 8th costel cartilage",
+      "Left 8th coastal cartilage",
+      "Right 8th costel cartilage"
      ],
      "marks": 1,
      "explain": "",
      "half": [
-      "costal margin"
+      "8th costal cartilage",
+      "eighth costal cartilage",
+      "left costal margin"
      ],
      "side": "left"
     }
@@ -1232,20 +1260,22 @@
       "membranous wall of the trachea",
       "membranous part of the trachea",
       "posterior membranous part of the trachea",
-      "membranous wall",
-      "trachealis",
-      "trachealis muscle"
+      "membranous wall"
      ],
      "opts": [
       "Posterior membranous wall of the trachea",
+      "Trachealis",
       "Annular ligament of the trachea",
-      "Tracheal cartilage",
       "Posterior membranous wall of the trachae",
       "Posterior membranous wall of the tracheae",
-      "Annular ligament of the trachae"
+      "Tracheallis"
      ],
      "marks": 1,
-     "explain": ""
+     "explain": "",
+     "half": [
+      "trachealis",
+      "trachealis muscle"
+     ]
     },
     {
      "k": "3",
@@ -1510,7 +1540,7 @@
       "Mediastinal pleura",
       "Cervical plura (cupula)",
       "Cervical pleural (cupula)",
-      "Costal plura (upper part)"
+      "Costel pleura (upper part)"
      ]
     }
    ],
@@ -2610,9 +2640,9 @@
       "Left recurrent laryngeal nerve",
       "Right recurrent laryngeal nerve",
       "Left superior laryngeal nerve",
-      "Left recurrent laryngial nerve",
-      "Left recurrent larygeal nerve",
-      "Right recurrent laryngial nerve"
+      "Left recurent laryngeal nerve",
+      "Left reccurent laryngeal nerve",
+      "Right recurent laryngeal nerve"
      ]
     },
     {
@@ -2733,21 +2763,27 @@
      "k": "1",
      "type": "short",
      "text": "Identify the structure at the yellow pin",
-     "answer": "Trachea",
+     "answer": "Tracheal cartilage",
      "accept": [
-      "trachea",
-      "windpipe"
+      "tracheal cartilage",
+      "tracheal ring",
+      "cartilage of the trachea",
+      "tracheal cartilages",
+      "tracheal rings"
      ],
      "opts": [
-      "Trachea",
+      "Tracheal cartilage",
+      "Annular ligament of the trachea",
       "Oesophagus",
-      "Left brachiocephalic vein",
-      "Trachae",
-      "Tracheae",
-      "Oesophagous"
+      "Tracheal cartillage",
+      "Tracheal cartilagge",
+      "Annular ligament of the trachae"
      ],
      "marks": 1,
-     "explain": ""
+     "explain": "",
+     "half": [
+      "trachea"
+     ]
     },
     {
      "k": "2",
@@ -10867,7 +10903,7 @@
       "Aryepiglottic fold (inlet edge)",
       "Vestibullar fold (false vocal cord)",
       "Vestibuler fold (false vocal cord)",
-      "Vocal fold (true voccal cord)"
+      "Voccal fold (true vocal cord)"
      ]
     }
    ],
@@ -11381,8 +11417,8 @@
       "Vocal fold (true vocal cord)",
       "Vestibular fold (false vocal cord)",
       "Aryepiglottic fold (inlet edge)",
-      "Vocal fold (true voccal cord)",
       "Voccal fold (true vocal cord)",
+      "Vocal fold (true voccal cord)",
       "Vestibullar fold (false vocal cord)"
      ]
     },
@@ -11719,7 +11755,7 @@
       "Ligamentum venosum",
       "Left recurrent laryngeal nerve",
       "Ligamantum arteriosum",
-      "Liggamentum arteriosum",
+      "Ligamentum arterriosum",
       "Ligamantum venosum"
      ]
     }
@@ -16542,8 +16578,8 @@
       "Tuberosity of the fifth metatarsal",
       "Tuberosity of the navicular bone",
       "Lateral cuneiform",
-      "Tuberocity of the fifth metatarsal",
-      "Tuberousity of the fifth metatarsal",
+      "Tuberosity of the fifth metatarsel",
+      "Tuberosity of the fifth metatarsial",
       "Tuberocity of the navicular bone"
      ],
      "explain": "The tuberosity is the bump at the base of the fifth metatarsal, on the outer edge of the foot.",
