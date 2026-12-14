@@ -315,6 +315,15 @@ def system_of(s):
     return BY_ID.get(s["id"]) or PRAC.get(s.get("prac"))
 
 
+# A follow-up that names a second structure shares its part's pin in the source: give it its own spot,
+# so two pins never sit on one tip.
+PIN_AT = {
+    ("MP-20", "Frontal bone"): {"x": .36, "y": .26},       # forehead, clear of the glabella
+    ("MP-20", "Glabella"): {"x": .50, "y": .365},          # between the brows, above the root of the nose
+    ("MM-01", "Opening of the auditory tube"): {"x": .63, "y": .32},
+    ("MM-01", "Torus tubarius"): {"x": .665, "y": .31},    # the ridge over and behind the opening
+}
+
 stations = []
 for coll in ["gross", "grossorig", "mastery"]:
     d = json.load(open(SRC(coll), encoding="utf-8"))
@@ -346,7 +355,7 @@ for coll in ["gross", "grossorig", "mastery"]:
             if coll == "mastery":  # the app draws these pins: one colour per structure, all on the photo at once
                 pins = []
                 for qi, q in enumerate(g):
-                    p = dict(q["pins"][0]); p["c"] = COLOURS[qi]; pins.append(p)
+                    p = dict(q["pins"][0]); p.update(PIN_AT.get((s["id"], q["answer"]), {})); p["c"] = COLOURS[qi]; pins.append(p)
                     nq = {k: v for k, v in q.items() if k != "pins"}
                     nq["k"] = str(qi + 1)
                     nq["text"] = "Identify the structure at the " + COLOURS[qi] + " pin"
