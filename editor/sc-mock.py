@@ -558,7 +558,9 @@ for j in range(_n):
 
 # Other lab models and the "New ones" Drive folder: names, sides and pin directions placed or checked by the
 # project owner on the pin page (14 Dec 2026), stored in editor/lab-pins.json. Two pins there are held, not used:
-# interlobular and interalveolar septum on the lobule model sat almost on the same spot.
+# interlobular and interalveolar septum on the lobule model sat almost on the same spot. The head (lateral) pin first
+# named "Right facial artery" sits on the vessel along the zygomatic arch: renamed the transverse facial artery,
+# with the owner's agreement (14 Dec 2026). The model paints no facial artery on the face.
 LAB_ALT = {
     "Musculi pectinati": ["pectinate muscles", "pectinate muscle", "musculi pectinati"],
     "Opening of the coronary sinus": ["orifice of the coronary sinus", "ostium of the coronary sinus", "coronary sinus opening"],
