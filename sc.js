@@ -766,7 +766,8 @@
       '<div class="acts">' + quick('new', '10 new stations', all.n - all.done) + quick('missed', 'Redo misses', all.miss) + '</div></section>' +
       (mixed ? '<h2>Mixed mocks</h2><p class="hint">Each mock mixes every system and region, like the real steeplechase. Together they cover every station once.</p><div class="list cols">' + mixed + '</div>' : '') +
       '<h2>By system</h2><p class="hint">Open a system to practise one part of it, such as the larynx or the upper limb.</p><div class="list cols">' + sys + '</div>' +
-      '<h2>Everything at once</h2><div class="list cols">' + sets + '</div>');
+      '<h2>Everything at once</h2><div class="list cols">' + sets + '</div>' +
+      (all.done ? '<p class="center"><button class="linkbtn" data-a="scmockresetall">Reset all mock progress</button></p>' : ''));
   }
   function vMockSys(r, d) {
     const x = (d.systems || []).find(y => y.id === r.sc[2]) || { id: r.sc[2], title: r.sc[2] }, list = d.stations.filter(s => s.system === x.id), href = base(r) + '/mock/';
@@ -864,6 +865,7 @@
     const counts = [['all', 'All ' + n]].concat([10, 20, 30, 40].filter(c => c < n).map(c => [String(c), String(c)]));
     const cnt = s.count === 'all' || +s.count >= n ? n : +s.count;
     const tot = Math.ceil(cnt * sec / 60);
+    SC.mockResetIds = whole.map(x => x.id);
     return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: COLL.mock, href: base(r) + '/mock' }, { label: title || id, href: location.hash }]) +
       '<h1>' + esc(title || id) + '</h1><p class="lead">' + n + ' station' + (n === 1 ? '' : 's') + ' · shuffled · ' + nPast + ' past, ' + (n - nPast) + ' DOMiNANCE Originals</p>' +
       '<p class="hint">Identify each pinned or labelled structure, up to three a station. No functions, supplies or clinical questions. Each station shows whether it is a past station or one of ours.</p><div class="setup">' +
@@ -873,7 +875,8 @@
       '<div class="mockhow"><b>How this works</b><ol>' + mockHow(ans, own, tot, cnt).map(x => '<li>' + x + '</li>').join('') + '</ol></div>' +
       '<div class="field"><span class="lbl">Which stations</span>' + seg('mockWhich', [['all', 'All (' + t.n + ')'], ['new', 'Not done yet (' + (t.n - t.done) + ')'], ['missed', 'Missed (' + t.miss + ')']], which) + '</div>' +
       (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, counts.some(c => c[0] === String(s.count)) ? s.count : 'all') + '</div>' : '') +
-      '</div><button class="btn primary big" data-a="scmockstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start mock' + (own ? '' : ' · ' + tot + ' min') + '</button>' + downloadButton(pool));
+      '</div><button class="btn primary big" data-a="scmockstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start mock' + (own ? '' : ' · ' + tot + ' min') + '</button>' + downloadButton(pool) +
+      (t.done ? '<p class="center"><button class="linkbtn" data-a="scmockreset">Start this mock over</button></p>' : ''));
   }
 
   /* ---------- pop-ups: leave warning, zoom and learn more ---------- */
@@ -1048,6 +1051,8 @@
           const next = newRun(r, el.dataset.scope, el.dataset.id, run); if (!next.keys.length) { D.toast('No stations match these settings.'); break; } if (!canStart()) break;
           next.label = 'HB2 Mock: ' + next.label; SC.run = next; save(); D.go('#/sc/run'); break;
         }
+        case 'scmockreset': if (confirm('Start this mock over? Its done and missed marks will be cleared. Your other progress stays.')) { const p = mockProg(); (SC.mockResetIds || []).forEach(id => delete p[id]); store.set(MOCKP, p); D.toast('Mock progress cleared'); D.render(); } break;
+        case 'scmockresetall': if (confirm('Reset all mock progress? Every done and missed mark will be cleared on this device.')) { store.del(MOCKP); D.toast('All mock progress cleared'); D.render(); } break;
         case 'scmockquick': { const s = getSetup(); s.mockWhich = el.dataset.v; s.count = '10'; store.set(SETUP, s); D.go(base(D.route()) + '/mock/set/mock-all'); break; }
         case 'scpinrot': { // swing this pin's head a quarter turn round its tip, gently, and pulse the tip
           const pk = el.dataset.pk; SC.pinRot = SC.pinRot || {}; SC.pinRot[pk] = ((SC.pinRot[pk] || 0) + 90) % 360;

@@ -745,3 +745,6 @@ body.nomarks .scpic svg{display:none}.mqview{margin:0 0 4px;font-size:12.5px;col
 @keyframes mtip-pulse{0%{transform:scale(1)}40%{transform:scale(2.6)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.mpin .mtip.pulse{animation:none}}
 .pinhint{margin:6px 2px 0;font-size:13px;color:var(--muted);text-align:center}
+/* end screen: the typed-marks line is body text, and the three counts fit on one row on a small phone */
+.scresult .typedmk b{font-size:inherit;line-height:inherit}
+.scresult .ratekey b{font-size:30px}
