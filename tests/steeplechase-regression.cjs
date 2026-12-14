@@ -316,7 +316,8 @@ test('HB2 mock MCQs: misspelt versions of the answer sit beside it, never an acc
   assert.ok(withMiss > 250, 'most mock MCQs carry a misspelt answer: ' + withMiss);
   const js = fs.readFileSync('sc.js', 'utf8');
   assert.ok(js.includes("const LET = 'ABCDEF'"));
-  assert.ok(js.includes("s.coll === 'mock' && (res === 'close' || res === 'half')"), 'a near-miss spelling is not creditable in the mock');
+  assert.ok(js.includes("const SAME_AS = { 'trachea': ['tracheal cartilage'"), 'trachea and tracheal cartilage count for each other in practice too');
+  assert.ok(!js.includes('Means the same? Count it'), 'no self-credit: a near-miss or half answer is never upgraded by the student');
 });
 
 test('HB2 mock laterality: a paired structure without its side gets half; MCQs offer the other side', () => {
