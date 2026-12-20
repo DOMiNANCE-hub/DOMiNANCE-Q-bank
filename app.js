@@ -86,6 +86,7 @@
     if (r.courseSem) parts.push(r.courseSem);
     if (upto === 'course') return '#/' + parts.join('/');
     parts.push(r.coll); if (upto === 'topics') return '#/' + parts.join('/');
+    if (r.fromStudy && upto === 'setup') return '#/' + parts.join('/') + '/setup/resp-mech';
     if (upto === 'sys') return '#/' + parts.join('/') + '/' + r.sys;
     return '#/' + parts.join('/') + '/setup';
   }
@@ -93,6 +94,7 @@
   const COLL_SUB = { past: 'The questions they actually set', curated: 'Every slide covered. Every answer explained.' };
 
   /* ---------- routing ---------- */
+  const study = window.DQStudy({store, esc, go, applyTheme, redraw: () => render()});
   function parseHash() {
     const h = (location.hash || '').replace(/^#\/?/, '');
     const seg = h ? h.split('/').filter(Boolean) : [];
@@ -115,6 +117,10 @@
         if (!courseSem) { r.view = 'courseSemesters'; return r; }
         r.courseSem = courseSem.id; i++;
       }
+    }
+    if (r.year === 'hb2' && r.course === 'physiology' && !r.sem && !r.courseSem) {
+      if (seg[i] === 'respiratory') return {...r, view:'study', page:seg[i+1] || 'hub'};
+      if (seg[i+1] === 'setup' && seg[i+2] === 'resp-mech') r.fromStudy = true;
     }
     if (seg[i] === 'sc') { r.view = 'sc'; r.sc = seg.slice(i + 1); return r; }
     if (seg[i]) { r.coll = seg[i] === 'curated' ? 'curated' : 'past'; r.view = 'topics'; }
@@ -148,6 +154,9 @@
   function clearBubbles() { clearTimeout(S.bubbleT); document.querySelectorAll('.bubble,.floaty').forEach(b => b.remove()); }
   async function route() {
     if (!S.catalog) return; // still loading; boot calls route() when ready
+    study.leave();
+    const requested = location.hash;
+    const navigation = S.navigation = (S.navigation || 0) + 1;
     stopTimer(); clearBubbles(); if (window.DQSC) window.DQSC.stop();
     S.sheet = null; S.inlineErr = '';
     const r = parseHash();
@@ -163,13 +172,20 @@
       const year = yearById(r.year), sem = r.sem ? (year.semesters || []).find(s => s.id === r.sem) : null;
       const course = coursesFor(year, sem).find(c => c.id === r.course);
       if (!course || course.status !== 'live') { go(baseHash(r, 'year')); return; }
-      if (r.view !== 'courseSemesters' && r.view !== 'sc') {
+      if (r.view === 'study') {
+        try { await study.load(); } catch {
+          if (navigation === S.navigation && requested === location.hash) $app.innerHTML = wrap(topbar() + '<p role="alert">This chapter could not load. Check your connection.</p><a href="#/hb2/physiology">Back to Physiology</a>');
+          return;
+        }
+        if (navigation !== S.navigation || requested !== location.hash) return;
+      } else if (r.view !== 'courseSemesters' && r.view !== 'sc') {
         if (!S.cache[courseKeyOf(r)] && !S_loading[courseKeyOf(r)] && S.prefetchTok) { S.prefetchTok.abort(); S.prefetchTok = null; } // your tap beats background preloading
-        if (!S.cache[courseKeyOf(r)]) $app.innerHTML = wrap(topbar() + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading ' + esc(course.title) + ' questions…</div>');
+        if (!S.cache[courseKeyOf(r)]) $app.innerHTML = wrap(topbar() + (courseKeyOf(r)==='hb2/physiology' && r.view==='course' ? study.entry() : '') + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading ' + esc(course.title) + ' questions…</div>');
         const selectedCourse = r.courseSem ? courseObj(r) : course;
-        try { await loadCourseOnce(courseKeyOf(r), selectedCourse); } catch (e) { $app.innerHTML = '<div class="wrap"><p class="banner">Questions could not load. Check your connection and refresh.</p></div>'; return; }
+        try { await loadCourseOnce(courseKeyOf(r), selectedCourse); } catch (e) { if (navigation !== S.navigation || requested !== location.hash) return; $app.innerHTML = '<div class="wrap">' + (courseKeyOf(r)==='hb2/physiology' ? study.entry() : '') + '<p class="banner">Questions could not load. Check your connection and refresh.</p></div>'; return; }
       }
     }
+    if (navigation !== S.navigation || requested !== location.hash) return;
     if (r.view === 'sc') { if (!(await scRefresh(true))) return; window.scrollTo(0, 0); return; }
     if (r.view === 'quiz' && !S.attempt) {
       // page was reloaded mid-quiz (phone dropped the tab): reopen the latest saved quiz instead of dumping the student on Home
@@ -179,7 +195,7 @@
     }
     if ((r.view === 'results' || r.view === 'review') && !S.last) { go('#/home'); return; }
     render();
-    window.scrollTo(0, 0);
+    if (r.view !== 'study') window.scrollTo(0, 0);
     if (r.view === 'year' || r.view === 'sem') prefetchCourses(r);
     if (r.view === 'quiz') startTimer();
   }
@@ -287,7 +303,12 @@
   /* ---------- selected topics (remembered per course + collection) ---------- */
   const SELMEM = {};
   function selKey(r) { return courseKeyOf(r) + '.' + r.coll; }
-  function getSel(r) { return [...new Set((SELMEM[selKey(r)] || []).map(id => S.tmap[id] || id))]; }
+  function getSel(r) {
+    if (r.fromStudy) {
+      const match = S.cache[courseKeyOf(r)]?.topics.find(t => t.id === 'resp-mech' || t.id === 'grp-resp-mech');
+      return match ? [match.id] : [];
+    }
+    return [...new Set((SELMEM[selKey(r)] || []).map(id => S.tmap[id] || id))]; }
   function putSel(r, v) { SELMEM[selKey(r)] = v; }
   function pool(data, coll, topicIds) { const set = new Set(topicIds); return data[coll].filter(q => set.has(q.topic)); }
 
@@ -299,7 +320,7 @@
   function adminMenuAvailable() { return !!S.route && !['quiz','sc'].includes(S.route.view) && !S.sheet; }
   function topbar() {
     const dark = store.get('dq.theme', 'light') === 'dark';
-    return '<header class="topbar"><a class="brand" href="#/home" style="-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" aria-label="DOMiNANCE Q Bank home"><span class="word">DOM<i>i</i>NANCE</span><span class="qb">Q BANK</span></a>' +
+    return '<header class="topbar"><a class="brand" href="#/home" style="-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" aria-label="DOMiNANCE home"><span class="word">DOM<i>i</i>NANCE</span>' + (['topics','setup','results','review'].includes(S.route?.view) ? '<span class="qb">Q BANK</span>' : '') + '</a>' +
       '<button class="iconbtn" data-a="theme" aria-label="Switch to ' + (dark ? 'light' : 'dark') + ' theme">' + (dark ? I.sun : I.moon) + '</button></header>';
   }
   function crumbs(items) {
@@ -360,9 +381,9 @@
         ? '<a class="year' + (y.id === mine ? ' mine' : '') + '" href="#/' + y.id + '"><b>' + esc(y.title) + '</b><span>' + esc(y.subtitle) + '</span></a>'
         : '<div class="year soon" aria-disabled="true"><b>' + esc(y.title) + '</b><span>' + esc(y.subtitle) + '</span><span class="badge" style="margin-top:6px;align-self:flex-start">Soon</span></div>';
     }).join('');
-    return wrap(topbar() + '<section class="hero"><h1>Study, Practise, <span>Excel.</span></h1><p class="lead">Past questions and DOMiNANCE Originals, sorted by topic, with every answer explained.</p></section>' +
-      resumeCards() + '<h2>Choose your year</h2><div class="years">' + years + '</div>' +
-      (window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">📲</span><span><b>Install the DQB app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : '') + '<p class="foot" id="adminShortcut"' + (adminUnlocked() ? '' : ' hidden style="display:none"') + '><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>', true);
+    return wrap(topbar() + '<section class="hero"><h1>Study, Practise, <span>Excel.</span></h1><p class="lead">Learn with Breakdowns and practise with past questions and DOMiNANCE Originals.</p></section>' +
+      study.resume() + resumeCards() + '<h2>Choose your year</h2><div class="years">' + years + '</div>' +
+      (window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">📲</span><span><b>Install DOMiNANCE</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : '') + '<p class="foot" id="adminShortcut"' + (adminUnlocked() ? '' : ' hidden style="display:none"') + '><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>', true);
   }
 
   /* ---------- emoji icons for courses, systems and topics ---------- */
@@ -412,7 +433,7 @@
     } else body = courseRows(r, y.courses || []);
     // temporary: the HB2 steeplechase mock pops up first on the HB2 page
     const mock = y.id === 'hb2' ? '<a class="mockpop" href="#/hb2/anatomy/sc/mock"><span class="mp-badge">NEW · Mock</span><span class="mp-t">Steeplechase mock is live</span><span class="mp-s">Name the pinned structures on bones, models and specimens. Four mixed mocks of about 70 stations, or practise one region at a time.</span><span class="mp-go">Start the mock ' + I.chev + '</span></a>' : '';
-    return wrap(topbar() + crumbs(trail(r, 'year')) + '<h1>' + esc(y.title) + ' · ' + esc(y.subtitle) + '</h1>' + mock + '<p class="lead">' + (y.semesters ? 'Pick a semester.' : 'Pick a course.') + ' <button class="linkbtn" data-a="changeyear">Change year</button></p>' + resumeCards() + body);
+    return wrap(topbar() + crumbs(trail(r, 'year')) + '<h1>' + esc(y.title) + ' · ' + esc(y.subtitle) + '</h1>' + (y.id === 'hb2' ? study.resume() : '') + mock + '<p class="lead">' + (y.semesters ? 'Pick a semester.' : 'Pick a course.') + ' <button class="linkbtn" data-a="changeyear">Change year</button></p>' + resumeCards() + body);
   }
   function viewSem(r) {
     const y = yearById(r.year), sem = y.semesters.find(s => s.id === r.sem);
@@ -430,7 +451,7 @@
     const d = currentData(), c = courseObj(r), ck = courseKeyOf(r);
     const hist = store.get('dq.hist.' + ck, []).slice(0, 5);
     const coll = k => '<a class="row" href="' + baseHash(Object.assign({}, r, { coll: k }), 'topics') + '"><span class="ico">' + (k === 'past' ? I.archive : I.spark) + '</span><span class="txt"><span class="t">' + COLL[k] + '</span><span class="s">' + COLL_SUB[k] + '</span><span class="s n">' + d[k].length + ' questions</span></span><span class="chev">' + I.chev + '</span></a>';
-    return wrap(topbar() + crumbs(trail(r, 'course')) + '<h1>' + esc(c.title) + '</h1><p class="lead">' + (d.past.length && d.curated.length ? 'Choose a collection. Both are sorted by topic.' : 'Questions are sorted by topic.') + '</p>' + resumeCards(ck) +
+    return wrap(topbar() + crumbs(trail(r, 'course')) + '<h1>' + esc(c.title) + '</h1>' + (ck === 'hb2/physiology' ? study.entry() + '<h2>Q Bank</h2>' : '') + '<p class="lead">' + (d.past.length && d.curated.length ? 'Choose a collection. Both are sorted by topic.' : 'Questions are sorted by topic.') + '</p>' + resumeCards(ck) +
       '<div class="list">' + ['past', 'curated'].filter(k => d[k].length).map(coll).join('') +
       (c.steeplechase === 'live' ? '<a class="row" href="' + baseHash(r, 'course') + '/sc"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">HB2 mock, microanatomy, gross anatomy and theory stations</span></span><span class="chev">' + I.chev + '</span></a>' : c.steeplechase ? '<div class="row soon" aria-disabled="true"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Microanatomy, gross anatomy and theory stations</span><span class="s n">Coming soon</span></span></div>' : '') + '</div>' +
       (hist.length ? '<div class="h2row"><h2>Your recent scores</h2><button class="linkbtn" data-a="clearhist" data-k="' + esc(ck) + '">Clear</button></div>' : '<h2>Your recent scores</h2>') + (hist.length ? '<div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(COLL[h.coll]) + ' · ' + esc(h.label) + '<br><small>' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : '<p class="empty">Finish a quiz and your scores will show here.</p>'));
@@ -492,7 +513,7 @@
     const seg = (name, val, label) => '<button data-a="' + name + '" data-v="' + val + '" aria-pressed="' + (st[name] === val) + '">' + label + '</button>';
     const timerChip = (val, label) => '<button class="chip" data-a="timer" data-v="' + val + '" aria-pressed="' + (st.timer === val) + '">' + label + '</button>';
     const planned = st.count === 'all' ? n : st.count === 'custom' ? (parseInt(st.custom, 10) || 0) : st.count;
-    const body =
+    const body = (r.fromStudy ? study.returnLink() : '') +
       '<section class="card"><div class="setup-head"><div><h1 style="font-size:22px">Quiz setup</h1></div>' +
       '<span class="dmcrow"><label class="xpo"><input type="checkbox" data-a="xpo"' + (st.xpo ? ' checked' : '') + '><span aria-hidden="true">🕶️</span> Agent DMC</label><button class="tinfo inl" data-a="dmcinfo" aria-label="What does Agent DMC do?">i</button></span></div>' +
       '<p class="dmcsub">' + (st.xpo ? 'Agent DMC reacts as you answer: comments, streaks and a verdict at the end.' : 'Agent DMC is off: no comments, streaks or verdict.') + '</p>' +
@@ -516,7 +537,7 @@
     qids.forEach(id => { const q = d.byId[id]; const keys = q.opts.map(o => o.k); order[id] = q.lock ? keys : shuffle(keys); });
     const limit = st.timer === 'auto' ? qids.length * 60 : st.timer === 'custom' ? Math.max(1, parseInt(st.timerMin, 10) || 30) * 60 : null;
     return {
-      courseKey: courseKeyOf(r), courseTitle: c.title, route: { year: r.year, sem: r.sem || null, course: r.course, courseSem: r.courseSem || null, coll: r.coll },
+      courseKey: courseKeyOf(r), courseTitle: c.title, route: { year: r.year, sem: r.sem || null, course: r.course, courseSem: r.courseSem || null, coll: r.coll, fromStudy: !!r.fromStudy },
       coll: r.coll, label, settings: { marking: st.marking, markOn: st.markOn, xpo: !!st.xpo, timer: st.timer },
       qids, order, ans: {}, marked: {}, flags: {}, idx: 0, elapsed: 0, limit, warned: false, timeUp: false,
       streak: 0, best: 0, wrongRun: 0, markCount: 0, lastComment: -9, used: [], seen: {}, finished: false, started: Date.now()
@@ -909,7 +930,7 @@
       '<p class="lead" style="margin:0 0 4px">' + esc(a.courseTitle) + ' · ' + esc(COLL[a.coll]) + ' · ' + esc(a.label) + '</p><h1>Results</h1>' +
       '<div class="score"><span class="scorebrand" aria-hidden="true">DOM<i>i</i>NANCE <b>Q BANK</b></span><div class="ring" style="--p:' + L.pct + '"><div>' + L.pct + '%</div></div><div>' + (xpo ? '<div class="verdict">🕶️ Agent DMC\'s verdict</div>' : '') + '<div class="msg">' + (xpo ? esc(L.msg) : 'Quiz complete') + '</div><div class="s">' + L.got + ' of ' + L.total + ' marks · ' + a.qids.length + ' questions</div></div></div>' +
       '<div class="metrics">' + metric('Correct', L.got) + metric('Wrong', L.wrong) + metric('Unanswered', L.missing) + metric('Time', fmtTime(a.elapsed)) + (xpo ? metric('Longest streak', L.best) : '') + '</div>' +
-      byTopic +
+      byTopic + (r.fromStudy ? study.returnLink() : '') +
       '<div class="acts-col"><button class="btn primary" data-a="review">Review answers</button><button class="btn" data-a="retrywrong">Retry wrong ones</button></div>' +
       '<div class="goto"><span>Go to</span><a class="btn small" href="' + baseHash(base, 'setup') + '">Setup</a><a class="btn small" href="' + baseHash(base, 'topics') + '">Topics</a><a class="btn small" href="#/home">Home</a></div>');
   }
@@ -949,6 +970,7 @@
     const r = S.route || { view: 'home' };
     let html = '';
     switch (r.view) {
+      case 'study': html = study.view(r.page, topbar()); break;
       case 'home': html = viewHome(); break;
       case 'year': html = viewYear(r); break;
       case 'sem': html = viewSem(r); break;
@@ -963,8 +985,10 @@
       default: html = viewHome();
     }
     document.body.dataset.view = r.view;
+    if (r.view !== 'study') document.title = 'DOMiNANCE';
     const vk = r.view + (r.view === 'quiz' && S.attempt ? ':' + S.attempt.idx : '') + (r.view !== 'quiz' ? location.hash : '');
     $app.innerHTML = html;
+    if (r.view === 'study') { S.lastVk = vk; study.mount(); return; }
     if (vk !== S.lastVk) {
       const was = S.lastVk || '', m = $app.firstElementChild;
       if (r.view === 'quiz' && was.indexOf('quiz:') === 0) {
@@ -1083,7 +1107,7 @@
         const a = S.attempt, keep = document.getElementById('keep');
         stopTimer();
         if (keep && keep.checked) { persistAttempt(); toast('Progress saved'); } else store.del(saveKey(a.courseKey));
-        S.attempt = null; S.sheet = null; go(baseHash(a.route, 'topics')); break;
+        S.attempt = null; S.sheet = null; go(a.route.fromStudy ? '#/hb2/physiology/respiratory' : baseHash(a.route, 'topics')); break;
       }
       case 'review': go('#/review'); break;
       case 'rfilter': S.reviewFilter = el.dataset.v; render(); break;
@@ -1183,14 +1207,14 @@
     function dismiss() { const b = document.getElementById('dqinstall'); if (b) b.remove(); store.set('dq.installDismissed', Date.now()); }
     function helpSheet() {
       style();
-      const steps = inApp ? '<p>You opened DQB inside another app (WhatsApp, Instagram and similar), which cannot install apps.</p><ol><li>Tap the <b>⋮</b> or <b>…</b> menu at the top.</li><li>Choose <b>Open in Chrome</b> (or Open in browser / Safari).</li><li>Then tap <b>Install the DQB app</b> again.</li></ol>'
+      const steps = inApp ? '<p>You opened DOMiNANCE inside another app (WhatsApp, Instagram and similar), which cannot install apps.</p><ol><li>Tap the <b>⋮</b> or <b>…</b> menu at the top.</li><li>Choose <b>Open in Chrome</b> (or Open in browser / Safari).</li><li>Then tap <b>Install DOMiNANCE</b> again.</li></ol>'
         : isiOS ? '<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> icon (the square with an up-arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>'
         : samsung ? '<ol><li>Tap the <b>☰</b> menu at the bottom.</li><li>Tap <b>Add page to</b>, then <b>Home screen</b>.</li></ol>'
         : firefox ? '<ol><li>Tap the <b>⋮</b> menu.</li><li>Tap <b>Install</b> or <b>Add to Home screen</b>.</li></ol>'
         : opera ? '<ol><li>Tap the <b>⋮</b> menu.</li><li>Tap <b>Add to</b>, then <b>Home screen</b>.</li></ol>'
-        : '<ol><li>Tap the <b>⋮</b> menu at the top right of Chrome.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>, then <b>Install</b>).</li><li>If you see neither, the app may already be installed: look for DQB on your home screen.</li></ol>';
+        : '<ol><li>Tap the <b>⋮</b> menu at the top right of Chrome.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>, then <b>Install</b>).</li><li>If you see neither, the app may already be installed: look for DOMiNANCE on your home screen.</li></ol>';
       const ov = document.createElement('div'); ov.className = 'dqi-ov';
-      ov.innerHTML = '<div class="dqi-sheet"><h3>Install the DQB app</h3>' + steps + '<button class="dqi-close">Got it</button><p style="margin:12px 0 0;font-size:11px;opacity:.6;text-align:center"><a href="./credits.html" style="color:inherit">Image credits</a></p></div>';
+      ov.innerHTML = '<div class="dqi-sheet"><h3>Install DOMiNANCE</h3>' + steps + '<button class="dqi-close">Got it</button><p style="margin:12px 0 0;font-size:11px;opacity:.6;text-align:center"><a href="./credits.html" style="color:inherit">Image credits</a></p></div>';
       ov.addEventListener('click', ev => { if (ev.target === ov || ev.target.className === 'dqi-close') ov.remove(); });
       document.body.appendChild(ov);
     }
@@ -1198,7 +1222,7 @@
       if (document.getElementById('dqinstall')) return;
       style();
       const bar = document.createElement('div'); bar.id = 'dqinstall';
-      bar.innerHTML = '<span class="dqi-t"><b>Install DQB</b> — one tap, works offline</span>'
+      bar.innerHTML = '<span class="dqi-t"><b>Install DOMiNANCE</b> — one tap, works offline</span>'
         + '<button class="dqi-go">Install</button><button class="dqi-x" aria-label="Dismiss">×</button>';
       document.body.appendChild(bar);
       bar.querySelector('.dqi-x').onclick = dismiss;
