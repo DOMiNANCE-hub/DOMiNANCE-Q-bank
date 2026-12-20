@@ -14,6 +14,10 @@ import difflib, json, os, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = lambda c: os.path.join(R, 'data/steeplechase', c + '.json')
 OUT = SRC('mock')
+# SC_MOCK_SCOPE=hb2: the same build over the whole HB2 first-semester gross pool (adds the abdomen, oral cavity,
+# breast and pelvis, and identification questions worded as "Name the space..."). Used by editor/sc-hb2.py,
+# which reads the stations from this module and writes nothing here. The default build (the mock) is unchanged.
+SCOPE = os.environ.get('SC_MOCK_SCOPE', 'mock')
 
 # holds, read from sc.js so the mock never shows a held station or pin
 js = open(os.path.join(R, 'sc.js'), encoding='utf-8').read()
@@ -69,6 +73,23 @@ BY_ID = {
     "MM-12": "cvs", "MM-13": "cvs", "MM-16": "cvs", "MC-06": "cvs", "MC-09": "cvs", "MC-15": "cvs",
     "MC-01": "neck", "MC-04": "neck",
 }
+# identification questions the mock's wording rules miss: (station, part) checked one by one for HB2 (Dec 2026)
+HB2_ID = set()
+if SCOPE == 'hb2':
+    SYSTEMS += [{"id": "abd", "title": "Abdomen and digestive system", "emo": "\U0001fac3"},
+                {"id": "repro", "title": "Breast, urinary bladder and pelvis", "emo": "\U0001f9ec"}]
+    REGIONS += [
+        ("abd-oral", "abd", "Mouth and tongue", r"tongue|mouth"),
+        ("abd-wall", "abd", "Abdominal walls, posterior wall and great vessels", r"abdominal wall|rectus|inguinal|side of the chest|aorta"),
+        ("abd-liver", "abd", "Liver, biliary tree, pancreas and spleen", r"liver|gallbladder|pancrea|lesser omentum|portal"),
+        ("abd-gut", "abd", "Stomach, intestines and peritoneum", r"."),
+    ]
+    PRAC.update({"pr-s15": "abd", "pr-s16": "abd"})
+    BY_ID.update({k: "abd" for k in ["GP-G20", "GO-M08", "GO-M09", "GO-M10", "MC-02", "MC-03", "MC-05", "MC-07", "MC-08", "MC-11", "MC-12",
+                                      "MC-13", "MC-14", "MM-03", "MM-04", "MM-05", "MM-08", "MM-09", "MM-10", "MM-11", "MM-17", "MM-18", "MM-19"]})
+    BY_ID.update({"GP-G01": "repro", "GP-G08": "repro"})
+    HB2_ID = {("GP-G01", "i"), ("GP-G08", "a"), ("GP-OL01", "i"), ("GP-OL05", "i"), ("GP-OL10", "a"), ("GP-OL11", "a"),
+              ("GP-OL44", "a"), ("GP-OL45", "a"), ("GP-OL45", "b"), ("GO-M08", "e")}
 # "Name the ..." questions that ask only for the structure shown (not its supply, function or attachments)
 NAME_OK = re.compile(r"^Name (this structure|the (area painted|projection at|long rough ridge at|region outlined|large opening in the floor|opening labelled|small space between|large red vessel|orange, lobulated organ|large diamond-shaped gap|rounded ridge|smooth midline area|shelf on its medial|deep recess behind|lymphoid mass)|the dilatation)")
 NOT_ID = re.compile(r"reason|function|suppl|clinical|vertebral level|lung unit|related to|passes|and (state|give|name)", re.I)
@@ -345,7 +366,9 @@ def mock_opts(q):
     return uniq[:6]
 
 
-def is_id(q):
+def is_id(q, sid=None):
+    if (sid, q.get("k")) in HB2_ID:
+        return True
     t = q["text"]
     if NOT_ID.search(t) or q.get("multi"):
         return False
@@ -391,7 +414,7 @@ for coll in ["gross", "grossorig", "mastery"]:
         if not sysid:
             continue
         held = set(PART.get(s["id"], []))
-        qs = [q for q in s["questions"] if re.sub(r"^(p\d+)[a-z]$", r"\1", str(q["k"])) not in held and is_id(q)]
+        qs = [q for q in s["questions"] if re.sub(r"^(p\d+)[a-z]$", r"\1", str(q["k"])) not in held and is_id(q, s["id"])]
         if coll == "mastery":  # every part is pinned by the app: keep the ones with exactly one pin
             qs = [q for q in qs if len(q.get("pins") or []) == 1]
         if not qs:
@@ -815,9 +838,10 @@ for s in order:
 
 out = {"note": "Temporary HB2 identification mock, built by editor/sc-mock.py from gross.json (past stations), grossorig.json and mastery.json (DOMiNANCE Originals). Identification only; at most three structures per station. Edit the source files, then rebuild.",
        "systems": SYSTEMS, "sets": SETS, "regions": [{"id": r, "system": y, "title": t} for r, y, t, _ in REGIONS], "stations": order}
-with open(OUT, "w", encoding="utf-8") as f:
-    json.dump(out, f, ensure_ascii=False, indent=1)
-    f.write("\n")
+if SCOPE == 'mock':
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+        f.write("\n")
 from collections import Counter
 print(len(order), "stations", Counter(s["system"] for s in order), Counter(s["tag"] for s in order),
       sum(len(s["questions"]) for s in order), "structures", Counter(s.get("region") for s in order))

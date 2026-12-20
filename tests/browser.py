@@ -156,9 +156,13 @@ def check(browser, width):
     print(width,'exam wall clock, forward-only, delayed feedback')
     reset()
     p.goto(sc[:-1])
+    expect(sel('.hb2mode').first).to_be_visible()
+    assert not p.locator('a[href$="/sc/mock"]').count()  # the mid-semester mock is retired from the student pages
+    p.goto(sc+'library')
     sel('[data-a=sctab][data-v=gross]').click()
-    sel('a[href$="/sc/mock"]').click()
-    expect(sel('h1')).to_contain_text('HB2 Mock')
+    assert not p.locator('a[href$="/sc/mock"]').count()
+    p.goto(sc+'mock')  # its route and data stay for saved sessions and checking
+    expect(sel('h1')).to_contain_text('HB2 Mock', timeout=15000)
     sel('a[href$="/mock/set/mock-all"]').click()
     sel('[data-f=answer][data-v=type]').click()
     action('scmockstart')
@@ -189,7 +193,7 @@ def check(browser, width):
     p.goto(url+'hb2')
     expect(sel('.mockpop')).to_be_visible()
     sel('.mockpop').click()
-    expect(sel('h1')).to_contain_text('HB2 Mock')
+    expect(sel('.hb2mode').first).to_be_visible()  # the year card now opens the permanent steeplechase
     p.goto(sc+'mock/sys/neck')
     sel('[data-f=answer][data-v=type]').click()
     sel('[data-f=mockPace][data-v=own]').click()
@@ -199,6 +203,57 @@ def check(browser, width):
     assert saved()['settings']['mode'] == 'practice'
     reset()
     print(width,'HB2 mock: timings, past/original tags, MCQ clock')
+    # HB2 first semester: division switch, identify with choices, follow-ups one at a time, exam, revision, pins
+    p.goto(sc[:-1]); p.evaluate('localStorage.clear()'); p.reload()
+    expect(sel('.hb2mode').first).to_contain_text('Identify')
+    sel('[data-a=schb2div][data-v=m]').click()
+    expect(sel('[data-a=schb2div][data-v=m]')).to_have_attribute('aria-pressed', 'true')
+    sel('a.hb2mode[href$="/hb2/m/id"]').click()
+    sel('[data-a=schb2set][data-f=ans][data-v=mcq]').click()
+    action('schb2start')
+    expect(sel('.opt').first).to_be_visible()
+    assert saved()['coll'] == 'mcq' and all(k.startswith('hmi|') for k in saved()['keys'])
+    sel('.opt').first.click()
+    expect(sel('.opt.right, .opt.ok').first).to_be_visible()
+    action('scexit'); action('scend')
+    p.goto(sc+'hb2/g/fu')
+    sel('[data-a=schb2top][data-v=lungs]').click()
+    expect(sel('[data-a=schb2top][data-v=lungs]')).to_have_attribute('aria-pressed', 'true')
+    sel('[data-a=schb2set][data-f=ans][data-v=type]').click()
+    action('schb2start')
+    expect(sel('.scin')).to_be_visible()
+    run = saved(); assert run['settings']['show'] == 'each' and all(k.startswith('hg|') for k in run['keys']), run
+    action('scexit'); action('scend')
+    p.goto(sc+'hb2/g/exam')
+    sel('[data-a=schb2set][data-f=cnt][data-v="10"]').click()
+    sel('[data-a=schb2set][data-f=min][data-v="1"]').click()
+    action('schb2start')
+    expect(sel('#sctime')).to_contain_text('0:')
+    assert not p.locator('[data-a=scprev]').count()
+    for i in range(10):
+        action('scnext')
+    expect(sel('.pos')).to_contain_text('Review')
+    action('scexit'); action('scend')
+    expect(p).to_have_url(re.compile('/sc/results'))
+    p.goto(sc+'hb2/g/rev')
+    expect(sel('[data-a=schb2rev][data-v=missed]')).to_be_enabled()
+    # pins stay on their structures: the overlay is the photo's own box at every width, in the page and in Zoom
+    p.evaluate("""localStorage.setItem('dq.sc.run', JSON.stringify({v:2, route:{year:'hb2',course:'anatomy'}, coll:'hgi', label:'pins', keys:['hgi|HG-LAB-HT01'], idx:0, typed:{}, shown:{}, qshown:{}, rating:{}, requeued:{}, left:null, started:Date.now(),
+      settings:{mode:'practice', timer:'off', timerMin:2, answer:'type', count:'all', show:'all', kind:'all'}}))""")
+    p.goto(url+'sc/run'); p.reload()
+    expect(sel('.scpic svg .mtip').first).to_be_attached()
+    def aligned(scope):
+        return p.evaluate('''sc => { const pic = document.querySelector(sc + ' .scpic'), img = pic.querySelector('img'), svg = pic.querySelector('svg'), a = img.getBoundingClientRect(), b = svg.getBoundingClientRect();
+          const t = svg.querySelector('.mtip').getBoundingClientRect(), vb = svg.viewBox.baseVal, cx = +svg.querySelector('.mtip').getAttribute('cx'), cy = +svg.querySelector('.mtip').getAttribute('cy');
+          return [Math.abs(a.left-b.left), Math.abs(a.top-b.top), Math.abs(a.width-b.width), Math.abs(a.height-b.height),
+                  Math.abs(t.left + t.width/2 - (a.left + a.width*cx/vb.width)), Math.abs(t.top + t.height/2 - (a.top + a.height*cy/vb.height))] }''', scope)
+    assert max(aligned('.scstage')) < 1.5, aligned('.scstage')
+    action('sczoom')
+    expect(sel('.sczoom .scpic svg .mtip').first).to_be_attached()
+    assert max(aligned('.sczoom')) < 1.5, aligned('.sczoom')
+    p.keyboard.press('Escape')
+    p.evaluate('localStorage.clear()')
+    print(width,'HB2 steeplechase: division, choices, follow-ups, exam, revision, pin alignment')
     p.goto(sc+'grossorig/set/oset-3')
     action('scdownload')
     expect(sel('[data-a=scdownload]+p')).to_contain_text('Saved on this device',timeout=15000)

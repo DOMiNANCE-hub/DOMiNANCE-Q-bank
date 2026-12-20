@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   const D = window.DQ, esc = D.esc, store = D.store, I = D.I;
-  const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals', gross: 'Gross past stations', grossorig: 'Gross DOMiNANCE Originals', theory: 'Theory stations', mastery: 'Label every part', mock: 'HB2 Mock', deck: 'Review' };
+  const COLL = { past: 'Past stations', originals: 'DOMiNANCE Originals', gross: 'Gross past stations', grossorig: 'Gross DOMiNANCE Originals', theory: 'Theory stations', mastery: 'Label every part', mock: 'HB2 Mock', deck: 'Review', hg: 'Gross · Identify + questions', hgi: 'Gross · Identify', hm: 'Micro · Identify + questions', hmi: 'Micro · Identify' };
   const COLL_SUB = { past: 'Stations from past steeplechases, as set', originals: 'Our own stations from the micrograph pool', gross: 'Bones, models and cadaveric specimens from past practicals', grossorig: 'Our own stations on bone photos and teaching models', theory: 'No pictures: picture it from the description', mastery: 'One photo, every part pinned in turn, with questions under each', mock: 'Identify the structures only: bones, respiratory, heart and vessels, neck. Timed' };
   // HB2 mock: a timed identification walk. 2 min a station when typing; 50 s for flashcard or MCQ
   const MOCK_SECS = { type: 120, reveal: 50, mcq: 50 };
@@ -58,7 +58,13 @@
   /* ---------- data ---------- */
   function load(coll) {
     if (SC.data[coll]) return Promise.resolve(SC.data[coll]);
-    return Promise.all([D.getJSON('data/steeplechase/' + coll + '.json'), /gross|mastery/.test(coll) ? loadOpts() : null]).then(([d]) => {
+    if (HB2_ID[coll]) return load(HB2_ID[coll]).then(full => { // identification parts only, made from the whole stations
+      const d = Object.assign({}, full, { stations: [], byId: {} });
+      Object.values(full.byId).forEach(s => { const qs = s.questions.filter(q => q.role === 'id'); if (!qs.length) return;
+        const x = Object.assign({}, s, { coll, questions: qs }); d.byId[s.id] = x; if (full.stations.indexOf(s) >= 0) d.stations.push(x); });
+      return (SC.data[coll] = d);
+    });
+    return Promise.all([D.getJSON('data/steeplechase/' + (HB2_FILE[coll] || coll) + '.json'), /gross|mastery|^h[gm]$/.test(coll) ? loadOpts() : null]).then(([d]) => {
       d.stations = (d.stations || []).filter(s => !s.hidden);
       d.byId = {}; d.stations.forEach(s => { s.coll = coll; d.byId[s.id] = s; });
       // Keep historical attempts readable in byId while excluding faculty holds from new pools.
@@ -77,7 +83,9 @@
   // load only the collections a screen needs; the rest arrive in the background
   const collsFor = (r) => { mcqRoute(r); const sub = r.sc || [];
     if (r.scTop === 'run' || r.scTop === 'results') { const R = r.scTop === 'run' ? SC.run || store.get(SAVE, null) : SC.last; return [...new Set(((R && R.keys) || []).map(k => String(k).split('|')[0]))]; }
-    if (sub[0] === 'deck') return ['past', 'originals', 'gross', 'grossorig', 'theory', 'mastery'];
+    if (sub[0] === 'deck') return ['past', 'originals', 'gross', 'grossorig', 'theory', 'mastery', 'hg', 'hgi', 'hm', 'hmi'];
+    if (sub[0] === 'hb2') { const d = sub[1] === 'm' ? 'm' : 'g'; return [HB2[d].full, HB2[d].idc]; }
+    if (!sub[0] && r.year === 'hb2' && !r.mcq) return [HB2[hb2Div()].full, HB2[hb2Div()].idc];
     if (COLL_SUB[sub[0]]) return [sub[0]];
     return []; };
   const learnOf = s => (typeof s.learn === 'string' ? (SC.learn || {})[s.learn] : s.learn) || null;
@@ -316,7 +324,8 @@
       save(); D.render(); window.scrollTo(0, 0); return;
     }
     if (!R.mqScore) R.keys.forEach((k, i) => { const st = byKey(k); if (R.shown[i] && autoMarked(st, R)) { markTyped(k, st); R.requeued[k] = 1; rate(k, suggest(st, R)); } });
-    if (!R.mqScore) [...new Set(R.keys)].forEach(k => { const v = rateOf(R.rating[k]); markMock(k, v === 'got' ? 'got' : v ? 'miss' : 'seen'); });
+    if (!R.mqScore) [...new Set(R.keys)].forEach(k => { const v = rateOf(R.rating[k]); markMock(k, v === 'got' ? 'got' : v ? 'miss' : 'seen'); markHb2(k, v === 'got' ? 'got' : v ? 'miss' : 'seen'); });
+    if (!R.mqScore) [...new Set(R.keys)].forEach(k => { const st = byKey(k); if (st && isHb2(k)) st.questions.forEach(q => { const t = R.typed[k + ':' + q.k]; if (t && t.res !== undefined && typable(q) && R.settings.answer === 'type') recordHb2(st, q, credited(t.res)); }); });
     SC.last = R; SC.run = null; store.del(SAVE);
     const c = { dk: 0, partly: 0, got: 0 }; Object.values(R.rating).forEach(v => c[rateOf(v)]++);
     const n = new Set(R.keys).size, pct = R.mqScore ? Math.round(100 * R.mqScore[0] / R.mqScore[1]) : n ? Math.round(c.got / n * 100) : 0, ck = R.route.year + '/' + R.route.course;
@@ -556,7 +565,7 @@
     const o = optionsFor(s, q)[i]; if (!o || recallHidden(R)) return;
     const ok = o === rightOpt(q);
     R.typed[k] = { text: o, res: ok ? 'exact' : false, mcq: 1 };
-    recordStructure(s, q, ok);
+    recordStructure(s, q, ok); recordHb2(s, q, ok);
     R.streak = ok ? (R.streak || 0) + 1 : 0;
     snd(ok ? ([3, 5, 10, 15, 20].indexOf(R.streak) >= 0 ? 'streak' : 'ok') : 'no');
     mqShow();
@@ -587,7 +596,7 @@
       R.flags = Object.fromEntries(Object.keys(R.flags).filter(i => included[i]).map(i => [included.slice(0,+i).filter(Boolean).length,true]));
     }
     R.flat.forEach((x, i) => { const b = by[x[0]] = by[x[0]] || [0, 0, 0]; b[0]++; const t = mqT(R, i); if (t) { b[1]++; if (t.res) b[2]++; } });
-    Object.keys(by).forEach(i => { const [n, done, got] = by[i]; if (done) { markMock(R.keys[i], got === n ? 'got' : 'miss'); R.shown[i] = true; if (!R.only && !R.drill && !R.minutes) rate(R.keys[i], got === n ? 'got' : got ? 'partly' : 'dk'); } });
+    Object.keys(by).forEach(i => { const [n, done, got] = by[i]; if (done) { markMock(R.keys[i], got === n ? 'got' : 'miss'); markHb2(R.keys[i], got === n ? 'got' : 'miss'); R.shown[i] = true; if (!R.only && !R.drill && !R.minutes) rate(R.keys[i], got === n ? 'got' : got ? 'partly' : 'dk'); } });
     const right = R.flat.filter((x, i) => (mqT(R, i) || {}).res).length; R.mqScore = [right, R.flat.length];
     snd('finish'); finish();
   }
@@ -715,8 +724,8 @@
     const tab = r.mcq ? 'mcq' : (t => t === 'mcq' ? 'gross' : t)(store.get(TAB, 'micro'));
     const tabs = '<div class="seg sctabs" role="tablist" aria-label="Steeplechase type">' + [['micro', 'Microanatomy'], ['gross', 'Gross anatomy'], ['mcq', 'Image MCQs'], ['theory', 'Theory']].map(([k, l]) => '<button role="tab" data-a="sctab" data-v="' + k + '" aria-pressed="' + (tab === k) + '" aria-selected="' + (tab === k) + '">' + l + '</button>').join('') + '</div>';
     // the HB2 mock sits above the tabs, so it is found whichever tab is open
-    const mockCard = r.year === 'hb2' ? '<a class="mockpop small" href="' + D.baseHash(r, 'course') + '/sc/mock"><span class="mp-badge">NEW · Mock</span><span class="mp-t">HB2 identification mock</span><span class="mp-s">Name the pinned structures: four mixed mocks, or one region at a time.</span><span class="mp-go">Open the mock ' + I.chev + '</span></a>' : '';
-    const head = D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }]) + '<h1>Steeplechase</h1>' + mockCard + tabs;
+    const mockCard = r.year === 'hb2' && false ? '<a class="mockpop small" href="' + D.baseHash(r, 'course') + '/sc/mock"><span class="mp-badge">NEW · Mock</span><span class="mp-t">HB2 identification mock</span><span class="mp-s">Name the pinned structures: four mixed mocks, or one region at a time.</span><span class="mp-go">Open the mock ' + I.chev + '</span></a>' : '';
+    const lib = r.year === 'hb2', head = D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }].concat(lib ? [{ label: 'All collections', href: base(r) + '/library' }] : [])) + '<h1>' + (lib ? 'All collections' : 'Steeplechase') + '</h1>' + mockCard + tabs;
     if (tab === 'theory') { const td = SC.data.theory;
       if (!td) load('theory').then(() => D.render(), () => {});
       const sysRows = td ? td.systems.map(x => { const n = td.stations.filter(s => s.system === x.id).length; return row(base(r) + '/theory/sys/' + x.id, D.emo(x.emo), x.title, n + ' station' + (n === 1 ? '' : 's')); }).join('') : '';
@@ -746,7 +755,7 @@
         '<div class="field"><span class="lbl">Order</span>' + seg('mqorder', [['mix', 'Shuffled'], ['set', 'In order']], P.order) + '</div></div>' : '') + '</div>' +
         ''); }
     if (tab === 'gross') return D.wrap(head + '<p class="lead">Spot stations on bones, models and cadaveric specimens, as in the gross anatomy practical.</p>' + resume +
-      '<div class="list">' + row(base(r) + '/mock', I.play, 'HB2 Mock: identification', COLL_SUB.mock, ' due') + deckRow + row(base(r) + '/gross', I.archive, 'Past stations', COLL_SUB.gross) +
+      '<div class="list">' + (r.year === 'hb2' ? '' : row(base(r) + '/mock', I.play, 'HB2 Mock: identification', COLL_SUB.mock, ' due')) + deckRow + row(base(r) + '/gross', I.archive, 'Past stations', COLL_SUB.gross) +
       row(base(r) + '/grossorig', I.spark, 'DOMiNANCE Originals', COLL_SUB.grossorig) + '</div>');
     return D.wrap(head + '<p class="lead">Photomicrograph stations, as in the practical exam.</p>' + resume +
       '<div class="list">' + deckRow + ['past', 'originals'].map(k => row(base(r) + '/' + k, k === 'past' ? I.archive : I.spark, COLL[k], COLL_SUB[k])).join('') + '</div>' +
@@ -878,6 +887,121 @@
       (counts.length > 1 ? '<div class="field"><span class="lbl">Stations</span>' + seg('count', counts, counts.some(c => c[0] === String(s.count)) ? s.count : 'all') + '</div>' : '') +
       '</div><button class="btn primary big" data-a="scmockstart" data-scope="' + esc(scope) + '" data-id="' + esc(id) + '"' + (n ? '' : ' disabled') + '>' + I.play + 'Start mock' + (own ? '' : ' · ' + tot + ' min') + '</button>' + downloadButton(pool) +
       (t.done ? '<p class="center"><button class="linkbtn" data-a="scmockreset">Start this mock over</button></p>' : ''));
+  }
+
+  /* ---------- HB2 first semester: Gross and Micro, each with Identify, Identify + questions, Exam and Revision ----------
+     Data: data/steeplechase/hb2g.json and hb2m.json, built by editor/sc-hb2.py. Every question has role 'id' or 'fu'.
+     Collections: hg and hm hold whole stations; hgi and hmi are made at load time with the identification parts only.
+     Routes: #/hb2/anatomy/sc (home) · .../sc/hb2/<g|m>/<id|fu|exam|rev> · .../sc/library (every earlier collection).
+     Progress on this device: dq.sc.hb2p (last result per station and mode), dq.sc.hb2s (per structure, by stable sid);
+     reviews due use the shared review list (dq.sc.deck). Keys are coll|station id, so they survive rebuilds. */
+  const HB2 = { g: { full: 'hg', idc: 'hgi', file: 'hb2g', title: 'Gross anatomy', short: 'Gross' }, m: { full: 'hm', idc: 'hmi', file: 'hb2m', title: 'Microanatomy', short: 'Micro' } };
+  const HB2_FILE = { hg: 'hb2g', hm: 'hb2m' }, HB2_ID = { hgi: 'hg', hmi: 'hm' };
+  const HB2_MODES = {
+    id: { t: 'Identify', s: 'Name the pinned structures or the specimen', long: 'Name each pinned structure, or the organ or tissue on the slide.', ico: 'search' },
+    fu: { t: 'Identify + questions', s: 'Name it, then answer short follow-up questions', long: 'Name it first, then answer the short questions on it, one at a time.', ico: 'book' },
+    exam: { t: 'Exam simulation', s: 'Timed, shuffled, no going back, marked at the end', long: 'A timed walk through shuffled stations. The next station comes up by itself and you see your answers at the end.', ico: 'play' },
+    rev: { t: 'Targeted revision', s: 'Missed stations, reviews due and weak structures', long: 'Go back to what you missed, what is due for review, and structures you keep getting wrong.', ico: 'refresh' } };
+  const HB2P = 'dq.sc.hb2p', HB2S = 'dq.sc.hb2s', HB2SET = 'dq.sc.hb2set', HB2DIV = 'dq.sc.div';
+  const isHb2 = k => /^h[gm]i?\|/.test(String(k));
+  const hb2Div = () => store.get(HB2DIV, 'g') === 'm' ? 'm' : 'g';
+  const hb2Set = () => { const s = Object.assign({ topics: {}, which: 'all', cnt: {}, ans: {}, min: '2' }, store.get(HB2SET, {})); ['topics', 'cnt', 'ans'].forEach(k => { s[k] = Object.assign({}, s[k]); }); return s; };
+  function markHb2(key, res) { if (!isHb2(key)) return; const p = store.get(HB2P, {}); if (res === 'seen' && p[key]) return; p[key] = { r: res, at: Date.now() }; store.set(HB2P, p); }
+  function recordHb2(s, q, ok) { // one identified structure, marked by the app (typed or chosen), never a self-rating
+    if (!s || !q || q.role !== 'id' || !q.sid || !isHb2(keyOf(s))) return;
+    const all = store.get(HB2S, {}), d = s.coll[1], k = d + ':' + q.sid, e = all[k] || { name: String(q.answer).replace(/^(Right|Left) /, ''), div: d, att: 0, right: 0, streak: 0 };
+    e.att++; if (ok) e.right++; e.streak = ok ? e.streak + 1 : 0; e.at = Date.now(); all[k] = e; store.set(HB2S, all);
+  }
+  const weakHb2 = d => { const all = store.get(HB2S, {}); return Object.keys(all).filter(k => all[k].div === d && all[k].right < all[k].att && all[k].streak < 2).map(k => Object.assign({ sid: k.slice(2) }, all[k])); };
+  const hb2Coll = (d, mode) => mode === 'id' ? HB2[d].idc : HB2[d].full;
+  const hb2Topics = d => (SC.data[HB2[d].full] || {}).systems || [];
+  function hb2Pool(d, mode) {
+    const full = SC.data[HB2[d].full], idd = SC.data[HB2[d].idc]; if (!full || !idd) return null;
+    return mode === 'id' ? idd.stations : mode === 'fu' ? full.stations.filter(s => s.questions.some(q => q.role === 'fu')) : full.stations;
+  }
+  const hb2Sel = d => (hb2Set().topics[d] || []).filter(id => hb2Topics(d).some(x => x.id === id)); // none ticked = every topic
+  function hb2Filter(list, d, mode, which) {
+    const sel = hb2Sel(d), p = store.get(HB2P, {}), c = hb2Coll(d, mode);
+    let out = sel.length ? list.filter(s => sel.indexOf(s.topic) >= 0) : list;
+    if (which === 'new') out = out.filter(s => !p[c + '|' + s.id]); else if (which === 'missed') out = out.filter(s => (p[c + '|' + s.id] || {}).r === 'miss');
+    return out;
+  }
+  function hb2Lists(d) { // what Targeted revision offers
+    const D2 = HB2[d], dk = deck(), now = Date.now(), p = store.get(HB2P, {}), mine = k => isHb2(k) && k[1] === d && !!byKey(k);
+    const due = Object.keys(dk).filter(k => mine(k) && dk[k].due <= now && live(k));
+    const missed = Object.keys(p).filter(k => mine(k) && p[k].r === 'miss');
+    const weak = weakHb2(d), ids = new Set(weak.map(w => w.sid)), idd = SC.data[D2.idc];
+    const weakSt = idd ? idd.stations.filter(s => s.questions.some(q => ids.has(q.sid))).map(keyOf) : [];
+    return { due, missed, weak, weakSt };
+  }
+  const hb2Resume = () => { const saved = store.get(SAVE, null);
+    return saved && saved.v === 2 ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(saved.label) + '</span><span class="s">' + (saved.flat ? 'Question ' + (saved.pos + 1) + ' of ' + saved.flat.length : 'Station ' + (saved.idx + 1) + ' of ' + saved.keys.length) + '</span></div><button class="btn small" data-a="scdiscard">Discard</button><button class="btn primary small" data-a="scresume">' + I.play + 'Resume</button></div>' : ''; };
+  function vHb2Home(r) {
+    const d = hb2Div(), D2 = HB2[d], ready = hb2Pool(d, 'id'), p = store.get(HB2P, {});
+    const n = m => ready ? hb2Pool(d, m).length : 0, L = ready ? hb2Lists(d) : { due: [], missed: [], weak: [] }, revN = new Set(L.due.concat(L.missed)).size + L.weak.length;
+    const done = new Set(Object.keys(p).filter(k => isHb2(k) && k[1] === d).map(k => k.split('|')[1])), total = n('exam');
+    const sub = { id: n('id') + ' stations', fu: n('fu') + ' stations', exam: 'Up to ' + n('exam') + ' stations', rev: revN ? revN + ' to go back to' : 'Fills up as you practise' };
+    const card = m => '<a class="hb2mode' + (m === 'rev' && revN ? ' due' : '') + '" href="' + base(r) + '/hb2/' + d + '/' + m + '"><span class="ico">' + I[HB2_MODES[m].ico] + '</span><span class="txt"><span class="t">' + HB2_MODES[m].t + '</span><span class="s">' + HB2_MODES[m].s + '</span><span class="n">' + (ready ? sub[m] : 'Loading…') + '</span></span><span class="chev">' + I.chev + '</span></a>';
+    const seg2 = '<div class="seg hb2div" role="tablist" aria-label="Division">' + ['g', 'm'].map(k => '<button role="tab" data-a="schb2div" data-v="' + k + '" aria-selected="' + (d === k) + '" aria-pressed="' + (d === k) + '">' + HB2[k].title + '</button>').join('') + '</div>';
+    const prog = ready && done.size ? '<div class="hb2prog"><span>' + D2.title + ': <b>' + Math.min(done.size, total) + ' of ' + total + '</b> stations practised on this device' + (L.missed.length ? ' · <b class="missn">' + L.missed.length + ' to redo</b>' : '') + '</span><span class="pbar" aria-hidden="true"><i style="width:' + Math.round(100 * Math.min(done.size, total) / (total || 1)) + '%"></i></span></div>' : '';
+    return D.wrap(D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }]) + '<h1>Steeplechase</h1><p class="lead">HB2 first semester. Choose gross or micro, then how you want to practise.</p>' +
+      hb2Resume() + seg2 + (SC.loadFailed ? '<button class="btn" data-a="scfetch">Stations unavailable · Retry</button>' : '') + '<div class="hb2modes">' + ['id', 'fu', 'exam', 'rev'].map(card).join('') + '</div>' + prog +
+      '<p class="center hb2lib"><a class="linkbtn" href="' + base(r) + '/library">All collections: past sets, Originals, theory and image MCQs</a></p>');
+  }
+  function vHb2Mode(r) {
+    const d = r.sc[1] === 'm' ? 'm' : 'g', mode = HB2_MODES[r.sc[2]] ? r.sc[2] : 'id', D2 = HB2[d], M2 = HB2_MODES[mode];
+    if (store.get(HB2DIV, 'g') !== d) store.set(HB2DIV, d);
+    const head = D.topbar() + crumbsTo(r, [{ label: 'Steeplechase', href: base(r) }, { label: D2.short + ' · ' + M2.t, href: location.hash }]) + '<h1>' + M2.t + '</h1><p class="lead">' + D2.title + '. ' + M2.long + '</p>' + hb2Resume();
+    const all = hb2Pool(d, mode);
+    if (!all) return D.wrap(head + '<p class="hint">Loading stations…</p>');
+    if (mode === 'rev') {
+      const L = hb2Lists(d), top = L.weak.sort((a, b) => (b.att - b.right) - (a.att - a.right) || a.right / a.att - b.right / b.att).slice(0, 8);
+      const act = (v, title, sub, n) => '<div class="hb2rev"><div class="txt"><b>' + title + '</b><span>' + sub + '</span></div><button class="btn' + (n ? ' primary' : '') + '" data-a="schb2rev" data-d="' + d + '" data-v="' + v + '"' + (n ? '' : ' disabled') + '>' + (n ? I.play + 'Start ' + n : 'None yet') + '</button></div>';
+      return D.wrap(head + '<div class="hb2revs">' +
+        act('missed', 'Stations you missed', 'Not fully right the last time you did them.', L.missed.length) +
+        act('due', 'Reviews due today', 'Stations you rated come back at spaced intervals: tomorrow, then 2, 4, 10 and 25 days.', L.due.length) +
+        act('weak', 'Weak structures', 'Every station that pins a structure you have typed or chosen wrongly. Two right in a row clears it.', L.weakSt.length) + '</div>' +
+        (top.length ? '<h2>Structures to work on</h2><div class="reslist">' + top.map(w => '<div class="resrow static"><span class="rt">' + esc(w.name) + '</span><span class="rc bad">' + w.right + ' of ' + w.att + ' right</span></div>').join('') + '</div>' : '<p class="hint">Structures you name wrongly in Identify, Identify + questions or the exam (typed or chosen answers) are listed here.</p>'));
+    }
+    const set = hb2Set(), sel = hb2Sel(d), tops = hb2Topics(d), which = mode === 'exam' ? 'all' : set.which, coll = hb2Coll(d, mode), p = store.get(HB2P, {});
+    const inTop = t => all.filter(s => s.topic === t).length, scoped = hb2Filter(all, d, mode, 'all'), pool = hb2Filter(all, d, mode, which);
+    const folders = '<button class="folder all" data-a="schb2top" data-d="' + d + '" data-v="" aria-pressed="' + !sel.length + '"><span class="tick">' + I.check + '</span><span class="ft">All topics</span><span class="fc">' + all.length + ' stations</span></button>' +
+      tops.filter(t => inTop(t.id)).map(t => '<button class="folder" data-a="schb2top" data-d="' + d + '" data-v="' + t.id + '" aria-pressed="' + (sel.indexOf(t.id) >= 0) + '"><span class="tick">' + I.check + '</span><span class="ft">' + D.emo(t.emo) + ' ' + esc(t.title) + '</span><span class="fc">' + inTop(t.id) + ' stations</span></button>').join('');
+    const nNew = scoped.filter(s => !p[coll + '|' + s.id]).length, nMiss = scoped.filter(s => (p[coll + '|' + s.id] || {}).r === 'miss').length;
+    const mcqOk = mode === 'id' && pool.some(s => mqList(s).length);
+    const answers = mode === 'exam' ? [['type', 'Type answers'], ['reveal', 'On paper']] : [['type', 'Type']].concat(mcqOk ? [['mcq', 'Choices']] : []).concat([['reveal', 'Self-check']]);
+    const ans = answers.some(a => a[0] === set.ans[mode]) ? set.ans[mode] : 'type';
+    const n = ans === 'mcq' ? pool.filter(s => mqList(s).length).length : pool.length;
+    const sizes = (mode === 'exam' ? [10, 20, 40] : [10, 20]).filter(c => c < n), cnt0 = set.cnt[mode] || (mode === 'exam' ? '20' : '10'), cnt = cnt0 === 'all' || +cnt0 >= n ? 'all' : cnt0;
+    const k = cnt === 'all' ? n : +cnt, mins = +set.min || 2;
+    const hseg = (f, opts, v, extra) => '<div class="seg" role="radiogroup">' + opts.map(([val, t]) => '<button role="radio" aria-checked="' + (String(v) === String(val)) + '" class="' + (String(v) === String(val) ? 'on' : '') + '" data-a="schb2set" data-f="' + f + '" data-m="' + mode + '" data-v="' + val + '">' + t + '</button>').join('') + '</div>';
+    const how = { type: mode === 'exam' ? 'Type each answer before the clock runs out. Spelling counts.' : 'Type the names. The app marks them; spelling counts, as at the steeplechase.', mcq: 'Pick each name from five choices. Some choices are misspelt or look-alikes.', reveal: mode === 'exam' ? 'Write your answers on paper, then mark yourself against the key at the end.' : 'Answer in your head or on paper, open the answer, then rate yourself.' }[ans];
+    return D.wrap(head + '<div class="h2row"><h2>Topics</h2>' + (sel.length ? '<button class="linkbtn" data-a="schb2top" data-d="' + d + '" data-v="">Clear</button>' : '') + '</div><div class="folders scregions hb2tops">' + folders + '</div>' +
+      '<div class="setup">' +
+      (mode === 'exam' ? '' : '<div class="field"><span class="lbl">Which stations</span>' + hseg('which', [['all', 'All (' + scoped.length + ')'], ['new', 'Not done (' + nNew + ')'], ['missed', 'Missed (' + nMiss + ')']], which) + '</div>') +
+      '<div class="field"><span class="lbl">Answer by</span>' + hseg('ans', answers, ans) + '<p class="hint">' + how + '</p></div>' +
+      (mode === 'exam' ? '<div class="field"><span class="lbl">Time per station</span>' + hseg('min', [['1', '1 min'], ['1.5', '1½ min'], ['2', '2 min'], ['3', '3 min']], String(mins)) + '<p class="hint">Practice timing: set it to your practical\'s. The clock keeps running if you leave or reload.</p></div>' : '') +
+      (sizes.length ? '<div class="field"><span class="lbl">Stations</span>' + hseg('cnt', sizes.map(c => [String(c), String(c)]).concat([['all', 'All ' + n]]), cnt) + '</div>' : '') + '</div>' +
+      '<div class="hb2go"><button class="btn primary big" data-a="schb2start" data-d="' + d + '" data-m="' + mode + '"' + (n ? '' : ' disabled') + '>' + I.play + (n ? 'Start · ' + k + ' station' + (k === 1 ? '' : 's') + (mode === 'exam' ? ' · ' + Math.ceil(k * mins) + ' min' : '') : which === 'missed' ? 'Nothing missed here yet' : which === 'new' ? 'All done here' : 'No stations') + '</button></div>' +
+      (n ? downloadButton(pool) : ''));
+  }
+  function hb2Run(r, d, label, keys, coll, ans, settings) {
+    const run = { v: 2, route: { year: r.year, sem: r.sem, course: r.course }, coll, label, keys, idx: 0, typed: {}, shown: {}, qshown: {}, rating: {}, requeued: {}, left: null, started: Date.now(), hb2: d };
+    if (ans === 'mcq') { Object.assign(run, { coll: 'mcq', minutes: 0, seed: Math.random().toString(36).slice(2), settings: Object.assign({}, defSetup, { answer: 'mcq', mode: 'practice', timer: 'off', kind: 'img', count: 'all' }) }); mqFlat(run); }
+    else run.settings = Object.assign({}, defSetup, settings, { answer: ans });
+    SC.run = run; save(); D.go('#/sc/run');
+  }
+  function hb2Start(d, mode) {
+    const r = D.route(), set = hb2Set(), which = mode === 'exam' ? 'all' : set.which;
+    let list = D.shuffle(hb2Filter(hb2Pool(d, mode) || [], d, mode, which));
+    const allowed = mode === 'exam' ? ['type', 'reveal'] : mode === 'fu' ? ['type', 'reveal'] : ['type', 'mcq', 'reveal'], ans = allowed.indexOf(set.ans[mode]) >= 0 ? set.ans[mode] : 'type';
+    if (ans === 'mcq') list = list.filter(s => mqList(s).length);
+    const cnt = set.cnt[mode] || (mode === 'exam' ? '20' : '10'); if (cnt !== 'all') list = list.slice(0, +cnt);
+    if (!list.length) { D.toast('No stations match. Tick more topics or choose All stations.'); return; }
+    if (!canStart()) return;
+    const sel = hb2Sel(d), tops = hb2Topics(d);
+    const label = HB2[d].short + ' · ' + HB2_MODES[mode].t + ': ' + (sel.length ? sel.map(id => (tops.find(t => t.id === id) || { title: id }).title).join(', ') : 'all topics');
+    hb2Run(r, d, label, list.map(keyOf), hb2Coll(d, mode), ans, mode === 'exam' ? { mode: 'exam', timer: 'custom', timerMin: +set.min || 2, show: 'all', kind: 'all' } : { mode: 'practice', timer: 'off', show: mode === 'fu' ? 'each' : 'all', kind: 'all' });
   }
 
   /* ---------- pop-ups: leave warning, zoom and learn more ---------- */
@@ -1012,7 +1136,9 @@
         return vRun();
       }
       if (r.scTop === 'results') return SC.last ? vResults() : null;
-      if (!sub[0]) return vHome(r);
+      if (!sub[0] && r.year === 'hb2' && !r.mcq) return vHb2Home(r);
+      if (sub[0] === 'hb2') return vHb2Mode(r);
+      if (!sub[0] || sub[0] === 'library') return vHome(r);
       if (sub[0] === 'deck') return vDeck(r);
       if (sub[1] === 'sys' || sub[1] === 'set' || sub[1] === 'grps' || sub[1] === 'reg') return vSetup(r);
       if (sub[1] === 'msys') return vMockSys(r, SC.data.mock);
@@ -1059,7 +1185,15 @@
           const pk = el.dataset.pk; SC.pinRot = SC.pinRot || {}; SC.pinRot[pk] = ((SC.pinRot[pk] || 0) + 90) % 360;
           document.querySelectorAll('g.mpin[data-pk="' + pk + '"]').forEach(g => turnPin(g, 90)); break; }
         case 'scresume': SC.run = store.get(SAVE, null); if (SC.run && SC.run.v === 2) D.go('#/sc/run'); else { SC.run = null; store.del(SAVE); D.render(); } break;
-        case 'sctab': store.set(TAB, el.dataset.v); D.go(D.baseHash(D.route(), 'course') + '/sc' + (el.dataset.v === 'mcq' ? '/mcq' : '')); break;
+        case 'sctab': { const r0 = D.route(), to = D.baseHash(r0, 'course') + '/sc' + (el.dataset.v === 'mcq' ? '/mcq' : r0.year === 'hb2' ? '/library' : ''); store.set(TAB, el.dataset.v); if (location.hash === to) D.render(); else D.go(to); break; }
+        case 'schb2div': store.set(HB2DIV, el.dataset.v === 'm' ? 'm' : 'g'); D.render(); break;
+        case 'schb2top': { const s = hb2Set(), d = el.dataset.d, v = el.dataset.v, cur0 = (s.topics[d] || []).slice(), i = cur0.indexOf(v);
+          s.topics[d] = !v ? [] : i >= 0 ? cur0.filter(x => x !== v) : cur0.concat([v]); if (s.topics[d].length >= hb2Topics(d).length) s.topics[d] = []; store.set(HB2SET, s); keepScroll(D.render); break; }
+        case 'schb2set': { const s = hb2Set(), f = el.dataset.f, v = el.dataset.v; if (f === 'ans' || f === 'cnt') s[f][el.dataset.m] = v; else s[f] = v; store.set(HB2SET, s); keepScroll(D.render); break; }
+        case 'schb2start': hb2Start(el.dataset.d, el.dataset.m); break;
+        case 'schb2rev': { const r0 = D.route(), d = el.dataset.d, L = hb2Lists(d), v = el.dataset.v, keys = D.shuffle((v === 'due' ? L.due : v === 'missed' ? L.missed : L.weakSt).slice());
+          if (!keys.length || !canStart()) break;
+          hb2Run(r0, d, HB2[d].short + ' · Revision: ' + ({ due: 'reviews due', missed: 'missed stations', weak: 'weak structures' })[v], keys, 'deck', 'type', { mode: 'practice', timer: 'off', show: 'all', kind: 'all' }); break; }
         case 'scdiscard': SC.run = null; store.del(SAVE); D.toast('Saved session discarded'); D.render(); break;
         case 'screveal': reveal(); requestAnimationFrame(() => { const b = document.querySelector('.ratebox'); if (b && b.getBoundingClientRect().bottom > innerHeight - 80) b.scrollIntoView({ block: 'end', behavior: reduceMo() ? 'auto' : 'smooth' }); }); break;
         case 'scrate': rate(R.keys[R.idx], el.dataset.v); if (R.reviewing && R.reviewOne) { save(); keepScroll(D.render); break; } go(1); break;
