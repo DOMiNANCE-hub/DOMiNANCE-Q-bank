@@ -1,10 +1,13 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant start, even on slow data), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v186';
+const CACHE = 'dq-v187';
 const TOPICS = CACHE + '-topics';
 const IMAGE_CACHE = CACHE + '-images';
 const IMAGE_LIMIT = 240;
+// Sign language pictures: small, never change under the same name, kept apart from release caches so a new release
+// does not throw away a student's saved pictures. gsl.js fills it on "Save all pictures for offline".
+const GSL_IMAGES = 'dq-gsl-img-v1';
 const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
@@ -113,12 +116,23 @@ async function specimenImage(req, url) {
     return r;
   } catch (err) { return hit || new Response('Specimen image unavailable offline', { status: 503 }); }
 }
+// Saved copy first; fetch and keep it on first view.
+async function gslImage(req, url) {
+  const c = await caches.open(GSL_IMAGES), key = url.origin + url.pathname, hit = await c.match(key);
+  if (hit) return hit;
+  try {
+    const r = await fetch(req);
+    if (r.ok && !r.redirected && /^image\//i.test(r.headers.get('content-type') || '')) { try { await c.put(key, r.clone()); } catch (err) { } }
+    return r;
+  } catch (err) { return new Response('Sign picture unavailable offline', { status: 503 }); }
+}
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.endsWith('reports.html') || (url.pathname.startsWith('/data/') && url.searchParams.has('reportReview'))) return;
   // Keep protected preview behavior unchanged; production can cache visited specimen images.
   if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) {
     if (supportsPhotos() && url.pathname.startsWith('/img/sc/')) e.respondWith(specimenImage(req, url));
+    else if (url.pathname.startsWith('/img/gsl/')) e.respondWith(gslImage(req, url));
     else if (url.pathname.startsWith('/icons/')) e.respondWith(caches.open(CACHE).then(c => savedFirst(req,c)));
     return;
   }

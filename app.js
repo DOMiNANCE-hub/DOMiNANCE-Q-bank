@@ -102,6 +102,7 @@
     if (seg[0] === 'results') return { view: 'results' };
     if (seg[0] === 'review') return { view: 'review' };
     if (seg[0] === 'sc') return { view: 'sc', scTop: seg[1] || 'run', sc: seg.slice(2) };
+    if (seg[0] === 'gsl') return { view: 'gsl', gsl: seg.slice(1) }; // GSL module (gsl.js); its own course gate, see docs/gsl
     const year = yearById(seg[0]); if (!year) return { view: 'home' };
     const r = { year: year.id, view: 'year' };
     let i = 1;
@@ -148,7 +149,7 @@
   function clearBubbles() { clearTimeout(S.bubbleT); document.querySelectorAll('.bubble,.floaty').forEach(b => b.remove()); }
   async function route() {
     if (!S.catalog) return; // still loading; boot calls route() when ready
-    stopTimer(); clearBubbles(); if (window.DQSC) window.DQSC.stop();
+    stopTimer(); clearBubbles(); if (window.DQSC) window.DQSC.stop(); if (window.DQGSL) window.DQGSL.stop();
     S.sheet = null; S.inlineErr = '';
     const r = parseHash();
     if (r.view === 'init') {
@@ -156,6 +157,7 @@
       location.replace(y && yearById(y) && yearById(y).status === 'live' ? '#/' + y : '#/home');
       return;
     }
+    if (r.view === 'gsl') { S.route = r; if (await gslRefresh(true)) window.scrollTo(0, 0); return; }
     if (r.year && (!yearById(r.year) || yearById(r.year).status !== 'live')) { location.replace('#/home'); return; } // years marked 'soon' (e.g. HB1 while its content is rebuilt) cannot be opened
     S.route = r;
     if (r.year && (r.view === 'year' || r.view === 'sem')) store.set('dq.year', r.year);
@@ -960,6 +962,7 @@
       case 'results': html = viewResults(); break;
       case 'review': html = viewReview(); break;
       case 'sc': html = S.scHtml || ''; break;
+      case 'gsl': html = S.gslHtml || ''; break;
       default: html = viewHome();
     }
     document.body.dataset.view = r.view;
@@ -977,6 +980,7 @@
     }
     if (S.sheet) clearBubbles();
     if (r.view === 'sc' && window.DQSC) window.DQSC.after(r);
+    if (r.view === 'gsl' && window.DQGSL) window.DQGSL.after(r);
     if (r.view === 'quiz') { runFx(); prefetchFigs(S.attempt); }
     if (r.view === 'results' && S.last && S.last.celebrate) {
       S.last.celebrate = false; if (S.last.pct >= 50) SND.play('finish');
@@ -1088,7 +1092,7 @@
       case 'review': go('#/review'); break;
       case 'rfilter': S.reviewFilter = el.dataset.v; render(); break;
       case 'retrywrong': retryWrong(); break;
-      default: if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el);
+      default: if (act.indexOf('gsl') === 0) { if (window.DQGSL) window.DQGSL.click(act, el); } else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el);
     }
   });
   document.addEventListener('change', e => {
@@ -1102,6 +1106,7 @@
   });
   document.addEventListener('keydown', e => {
     if (S.route && S.route.view === 'sc' && window.DQSC) { window.DQSC.keydown(e); return; }
+    if (S.route && S.route.view === 'gsl' && window.DQGSL) { window.DQGSL.keydown(e); return; }
     if (e.key === 'Escape' && S.sheet) { S.sheet = null; render(); return; }
     if (!S.route || S.route.view !== 'quiz' || S.sheet || !S.attempt) return;
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
@@ -1132,8 +1137,18 @@
     if (S.scHtml == null) { go('#/home'); return false; }
     if (S.route === r) render(); return true;
   }
+  /* ---------- GSL module (gsl.js + gsl.css, loaded on first use; see docs/gsl/INTEGRATION.md) ---------- */
+  let gslLoading = null;
+  function loadGSL() { return window.DQGSL ? Promise.resolve() : gslLoading || (gslLoading = new Promise((ok, no) => { const t = document.createElement('script'); t.src = './gsl.js'; t.onload = ok; t.onerror = () => { gslLoading = null; no(); }; document.head.appendChild(t); })); }
+  async function gslRefresh(first) {
+    const r = S.route;
+    if (first && !window.DQGSL) $app.innerHTML = wrap(topbar() + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading sign language…</div>');
+    try { await loadGSL(); S.gslHtml = await window.DQGSL.view(r); } catch (e) { $app.innerHTML = '<div class="wrap"><p class="banner">Sign language could not load. Check your connection and refresh.</p></div>'; return false; }
+    if (S.gslHtml == null) { go('#/home'); return false; }
+    if (S.route === r) render(); return true;
+  }
   window.DQ = { esc, nl, wrap, topbar, crumbs, trail, baseHash, go, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
-    route: () => S.route, render: () => (S.route && S.route.view === 'sc' ? scRefresh(false) : render()) };
+    route: () => S.route, render: () => (S.route && S.route.view === 'sc' ? scRefresh(false) : S.route && S.route.view === 'gsl' ? gslRefresh(false) : render()) };
   window.addEventListener('hashchange', route);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => {
     // when a new version takes over, reload once so the student is not left on old files
@@ -1141,7 +1156,7 @@
     const hadSW = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!hadSW || S.reloading) return; S.reloading = true;
-      const busy = () => S.route && (S.route.view === 'quiz' || (S.route.view === 'sc' && (S.route.scTop === 'run')));
+      const busy = () => S.route && (S.route.view === 'quiz' || (S.route.view === 'sc' && (S.route.scTop === 'run')) || (S.route.view === 'gsl' && S.route.gsl[0] === 'run'));
       if (!busy()) location.reload(); else addEventListener('hashchange', () => { if (!busy()) location.reload(); });
     });
     navigator.serviceWorker.register('./sw.js').then(reg => {

@@ -1,0 +1,87 @@
+{
+  "_note": "Academic review decisions for DRS 159 signs (Dec 2026). Source of truth for build_drs159.py. Every entry cites the evidence. 'verify' = needs lecturer or second-copy confirmation before strict exam use.",
+  "signs": {
+    "gsl-p061-fit": {
+      "answer": "PUT", "accepted": ["PUT"], "verify": true,
+      "why": "The faded label in both the book crop and the lecturer's handout (p.61) reads as a three-letter word starting with P/F; the description (both bent hands move left to right and form AND hands) and theory question dq-gsl1-0078 (PUT is a spatial/locative verb) both point to PUT. Kept out of mock exams until confirmed."
+    },
+    "gsl-p039-baby-variant": {
+      "concept": "gsl-p039-baby", "status": "book_error",
+      "why": "The book prints SON's description ('make the sign for BOY then move the hand to the inner elbow') under this BABY picture. The picture is the cradling BABY sign, so the BABY description is used. The handover's flag ('looks like SON') was on the text, not the drawing."
+    },
+    "gsl-p061-hold": {
+      "status": "book_error", "hideHow": true, "verify": true,
+      "why": "The printed description is a copy of RECEIVE/GET. The picture shows both S hands held one above the other at the chest. No reliable description, so no clue is shown."
+    },
+    "gsl-p068-things": {
+      "status": "book_error", "hideHow": true, "verify": true,
+      "why": "The printed description is a copy of SEE. The picture shows an upturned hand moved sideways in small bounces. No reliable clue is shown."
+    },
+    "gsl-p098-mother": {
+      "status": "book_error",
+      "why": "The dictionary page prints FATHER's text (forehead). The drawing and the Lesson 4 entry (p.39) both put the thumb on the chin, so the chin description is used."
+    },
+    "gsl-p045-don-t-want": {
+      "status": "partial", "hideHow": true, "verify": true,
+      "why": "The description is cut off at the page edge in both the book crop and the handout ('Turned clawed hands downwar... your body')."
+    },
+    "gsl-p039-auntie": { "accepted": ["AUNTIE", "AUNT"], "concept": "gsl-p100-aunt", "why": "Same sign as AUNT (p.100): A hand shaken at the cheek. The book prints AUNTE in Lesson 4 and AUNT in the dictionary." },
+    "gsl-p100-aunt": { "accepted": ["AUNT", "AUNTIE"] },
+    "gsl-p075-intercourse-sex": { "accepted": ["INTERCOURSE", "SEX"], "why": "Label is printed INTERCOURSE (SEX)." },
+    "gsl-p031-person-agent": { "concept": "gsl-p031-person-agent", "accepted": ["PERSON"], "verify": true, "why": "The exam answer for the agent sign is not stated (PERSON or AGENT)." },
+    "gsl-p046-favorite": { "variants": ["FAVOURITE"], "why": "Book spells FAVORITE; British spelling accepted in practice only with a warning until the lecturer confirms." },
+    "gsl-p030-sorry-apologize": { "variants": ["APOLOGISE"] },
+    "gsl-p024-colour": { "variants": ["COLOR"] },
+    "gsl-p181-once-a-while-seldom": { "variants": ["ONCE IN A WHILE"], "verify": true }
+  },
+  "twins": [
+    { "ids": ["gsl-p018-your", "gsl-p019-his-hers"], "why": "Same drawing and same description in the book (flat hand, palm toward the person). Only context tells them apart, so practice accepts either and mock exams leave both out." },
+    { "ids": ["gsl-p018-this", "gsl-p018-his-he-it"], "why": "Identical drawings (index finger pointing forward); the descriptions differ only by 'thing' vs 'person/thing'." },
+    { "ids": ["gsl-p052-seconds", "gsl-p052-minute"], "soft": true, "why": "Only 'slightly' separates the descriptions; the drawings differ." }
+  ],
+  "lessons": {
+    "Lesson 1": "Greetings, days, pronouns",
+    "Lesson 2": "Questions, answers, colours",
+    "Lesson 3": "Feelings, learning, good and bad",
+    "Lesson 4": "Family and home",
+    "Lesson 5": "Negation, wants, school",
+    "Lesson 6": "Time and the library",
+    "Lesson 7": "Everyday actions and linking words",
+    "Lesson 8": "Groups, standing, buying",
+    "Lesson 9": "Body and health",
+    "Lesson 10": "Food and drink"
+  },
+  "lookalikes": [
+    { "ids": ["gsl-p017-good", "gsl-p032-bad", "gsl-p032-thanks"], "tell": "All start at the lips. GOOD drops into the other palm, BAD just drops, THANKS moves both hands out to the person." },
+    { "ids": ["gsl-p032-better", "gsl-p032-best"], "tell": "Both sweep across the mouth into an A hand. BEST carries on upward." },
+    { "ids": ["gsl-p032-come", "gsl-p032-go"], "tell": "COME pulls both index fingers back toward you; GO rotates them up and out." },
+    { "ids": ["gsl-p038-boy", "gsl-p037-man", "gsl-p038-husband", "gsl-p038-brother", "gsl-p039-son"], "tell": "All begin with BOY at the forehead. MAN rises to the top of the forehead, HUSBAND clasps hands, BROTHER brings index fingers together, SON drops to the inner elbow." },
+    { "ids": ["gsl-p038-girl", "gsl-p038-woman", "gsl-p038-wife", "gsl-p038-sister", "gsl-p039-daughter"], "tell": "Same endings as the BOY family, but each starts with GIRL: A hand sliding along the cheek." },
+    { "ids": ["gsl-p038-father", "gsl-p039-mother", "gsl-p099-grandfather", "gsl-p099-grandmother"], "tell": "Open hand, thumb touching: forehead = male, chin = female. GRAND- adds forward arcs." },
+    { "ids": ["gsl-p039-auntie", "gsl-p039-uncle", "gsl-p100-cousin", "gsl-p101-niece", "gsl-p100-nephew"], "tell": "Shaken letter hands. The letter gives the word (A, U, C, N); cheek = female, side of head = male." },
+    { "ids": ["gsl-p019-monday", "gsl-p019-tuesday", "gsl-p019-wednesday", "gsl-p019-thursday", "gsl-p020-friday", "gsl-p020-saturday", "gsl-p020-sunday"], "tell": "Rotate the day's letter: M, T, W, U (Thursday), F, S. SUNDAY is different: arms crossed, stroke both shoulders." },
+    { "ids": ["gsl-p017-morning", "gsl-p017-afternoon", "gsl-p017-evening", "gsl-p017-night", "gsl-p017-day"], "tell": "One arm across the body is the horizon. Hand up = AFTERNOON, flat forward = EVENING, curved down = NIGHT; palm up in the elbow = MORNING; elbow on hand with index up = DAY." },
+    { "ids": ["gsl-p052-seconds", "gsl-p052-minute", "gsl-p052-hour", "gsl-p052-week"], "tell": "All work on the left palm. SECONDS rotates slightly, MINUTE rotates more, HOUR circles fully, WEEK slides across." },
+    { "ids": ["gsl-p054-year", "gsl-p054-last-year", "gsl-p054-last-week", "gsl-p054-month"], "tell": "LAST adds a flat hand thrown back over the shoulder before YEAR or WEEK. MONTH slides down the upright index finger." },
+    { "ids": ["gsl-p031-learn", "gsl-p031-student", "gsl-p031-teach", "gsl-p031-teacher"], "tell": "The person sign (agent) turns LEARN into STUDENT and TEACH into TEACHER." },
+    { "ids": ["gsl-p029-person", "gsl-p029-people", "gsl-p031-person-agent"], "tell": "PERSON drops two P hands; PEOPLE circles them; the agent sign drops two flat hands." },
+    { "ids": ["gsl-p183-is", "gsl-p182-am", "gsl-p183-be", "gsl-p182-was"], "tell": "Letter hand forward from the lips: I = IS, A = AM, B = BE. WAS moves W backward to E." },
+    { "ids": ["gsl-p047-small", "gsl-p047-little", "gsl-p037-much", "gsl-p046-large-big-huge-great"], "tell": "SMALL brings flat hands together; LITTLE closes index and thumb; MUCH lifts clawed hands apart; LARGE moves L hands outward." },
+    { "ids": ["gsl-p059-in", "gsl-p059-out", "gsl-p059-on"], "tell": "IN inserts the AND hand, OUT pulls it out, ON lays one flat hand on the other." },
+    { "ids": ["gsl-p060-before", "gsl-p060-after", "gsl-p055-early", "gsl-p054-late"], "tell": "BEFORE pulls the near hand back; AFTER moves forward; EARLY flicks the middle finger off the back of the hand; LATE pulls a flat hand back at the waist." },
+    { "ids": ["gsl-p061-improve", "gsl-p061-decline"], "tell": "Small arcs along the other arm: up = IMPROVE, down = DECLINE." },
+    { "ids": ["gsl-p076-doctor-physician", "gsl-p076-nurse", "gsl-p074-hospital"], "tell": "Initial on the wrist: D = DOCTOR, N = NURSE. HOSPITAL draws a cross on the upper arm with H fingers." },
+    { "ids": ["gsl-p075-sick", "gsl-p075-pain", "gsl-p074-dizzy"], "tell": "SICK taps middle fingers at head and abdomen; PAIN points both index fingers at the sore place; DIZZY circles a clawed hand before the face." },
+    { "ids": ["gsl-p080-apple", "gsl-p081-fruit"], "tell": "Twist on the cheek: A hand = APPLE, F hand = FRUIT." },
+    { "ids": ["gsl-p082-water", "gsl-p082-wine", "gsl-p081-drink"], "tell": "W at the mouth tapping = WATER; W on the cheek rotating back = WINE; C hand tilted to the mouth = DRINK." },
+    { "ids": ["gsl-p081-eat", "gsl-p062-food"], "tell": "Both move to the mouth a few times: AND hand = EAT, F hand = FOOD." },
+    { "ids": ["gsl-p024-blue", "gsl-p024-green", "gsl-p024-yellow"], "tell": "Shake the colour's letter at the wrist: B, G, Y." },
+    { "ids": ["gsl-p024-black", "gsl-p024-red", "gsl-p024-white", "gsl-p024-orange"], "tell": "BLACK across the forehead, RED down the chin, WHITE pulls off the chest into AND, ORANGE squeezes at the mouth." },
+    { "ids": ["gsl-p068-see", "gsl-p068-things"], "tell": "SEE starts at the eyes with V fingers. THINGS is an upturned hand bouncing to the side, away from the face." },
+    { "ids": ["gsl-p068-stand", "gsl-p068-sit", "gsl-p040-chair"], "tell": "STAND puts V fingertips in the palm; SIT lays U fingers on U fingers and pushes down; CHAIR touches U fingers to a flat hand's thumb." },
+    { "ids": ["gsl-p104-every", "gsl-p104-everyone", "gsl-p104-another", "gsl-p104-anyone", "gsl-p104-anything"], "tell": "EVERY pulls A down A; add ONE for EVERYONE. ANOTHER rotates the A hand outward; add ONE for ANYONE, or bounce a flat hand for ANYTHING." },
+    { "ids": ["gsl-p018-me", "gsl-p103-i", "gsl-p102-my-mine", "gsl-p019-myself"], "tell": "Index finger to chest = ME; I hand = I; flat palm = MY; A hand knuckles in = MYSELF." },
+    { "ids": ["gsl-p053-now-present", "gsl-p181-still"], "tell": "Y hands: NOW drops both together; STILL swings one forward from the abdomen." },
+    { "ids": ["gsl-p023-yesterday", "gsl-p024-tomorrow", "gsl-p052-daily"], "tell": "Y thumb cheek-to-ear = YESTERDAY; A thumb at the mouth rotating forward = TOMORROW; A hand pushed forward twice = DAILY." }
+  ]
+}
