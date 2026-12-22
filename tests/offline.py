@@ -1,0 +1,41 @@
+"""First-year courses, Study and Flashcards open with no connection. Run from the repository root."""
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from pathlib import Path
+from shutil import which
+from playwright.sync_api import sync_playwright, expect
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
+Thread(target=server.serve_forever, daemon=True).start()
+root = f'http://127.0.0.1:{server.server_port}/'
+exe = '/opt/pw-browsers/chromium' if Path('/opt/pw-browsers/chromium').exists() else which('google-chrome')
+with sync_playwright() as pw:
+    b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
+    ctx = b.new_context(viewport={'width': 390, 'height': 780}); p = ctx.new_page(); p.set_default_timeout(8000); errors = []
+    p.on('pageerror', lambda e: errors.append(str(e)))
+    # an earlier version left a saved copy and a study record behind
+    p.goto(root + 'manifest.webmanifest')
+    p.evaluate("async()=>{localStorage.setItem('dq.hist.keep','[1]');const c=await caches.open('dq-v186');await c.put('/data/catalog.json',new Response('{}'))}")
+    p.goto(root + '#/home'); p.wait_for_function('navigator.serviceWorker.controller', timeout=20000)
+    p.evaluate("navigator.serviceWorker.controller.postMessage({type:'WARM'})")
+    want = p.evaluate("""async()=>{const s=await(await fetch('sw.js')).text();return [...s.slice(0,s.indexOf("self.addEventListener('install'")).matchAll(/'\\.\\/([^']+)'/g)].map(m=>m[1])}""")
+    for _ in range(120):
+        if p.evaluate("""async want=>{const k=(await caches.keys()).find(x=>/^dq-v\\d+$/.test(x)&&x!=='dq-v186');if(!k)return false;const c=await caches.open(k);for(const u of want)if(!await c.match('/'+u))return false;return true}""", want): break
+        p.wait_for_timeout(500)
+    else: raise AssertionError('offline files were not all saved')
+    assert 'dq-v186' not in p.evaluate('caches.keys()'); assert p.evaluate("localStorage.getItem('dq.hist.keep')") == '[1]'
+    server.shutdown(); server.server_close(); ctx.set_offline(True)
+    courses = p.evaluate("""async()=>{const c=await(await fetch('data/catalog.json')).json();const o=[];c.years.find(y=>y.id==='hb1').semesters.forEach(s=>s.courses.forEach(x=>{if(x.status==='live')o.push(s.id+'/'+x.id)}));return o}""")
+    for c in courses:
+        p.goto(root + '#/home'); p.goto(root + '#/hb1/' + c); p.reload()
+        expect(p.locator('h1')).to_be_visible(); assert not p.get_by_text('could not load').count(), c
+        expect(p.locator('a.row,button.row,.tile').first).to_be_visible()
+    p.goto(root + '#/hb2/physiology/study/cardiac-cycle'); expect(p.locator('h1')).to_be_visible()
+    p.goto(root + '#/flashcards'); p.reload(); expect(p.get_by_text('Make your first deck')).to_be_visible()
+    assert p.evaluate("async()=>(await fetch('img/hb1/tlc.svg')).ok")
+    assert not errors, errors
+    print('offline ok:', ', '.join(courses)); b.close()

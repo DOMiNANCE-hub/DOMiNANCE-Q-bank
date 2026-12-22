@@ -1,11 +1,11 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant start, even on slow data), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v186';
+const CACHE = 'dq-v188'; // v187 is used by two unmerged branches
 const TOPICS = CACHE + '-topics';
 const IMAGE_CACHE = CACHE + '-images';
 const IMAGE_LIMIT = 240;
-const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json',
+const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './cards.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 const DATA = [
@@ -39,7 +39,17 @@ const DATA = [
   './data/physiology/resp-past.json', './data/physiology/resp-topics.json',
   './data/physiology/resp-curated.json',
   './data/physiology/senses-past.json', './data/physiology/senses-topics.json',
-  './data/physiology/senses-curated.json'];
+  './data/physiology/senses-curated.json',
+  // first year
+  './data/bmc/topics.json', './data/bmc/bmc-past.json', './data/bmc/bmc-curated.json',
+  './data/cell-structure/topics.json', './data/cell-structure/cell-past.json', './data/cell-structure/cell-curated.json',
+  './data/genetics/topics.json', './data/genetics/quizzes.json', './data/biological-chemistry/topics.json',
+  './data/biological-chemistry/bch-past.json', './data/biological-chemistry/bch-curated.json', './data/statistics/topics.json',
+  './data/statistics/stat-past.json', './data/statistics/stat-curated.json', './data/algebra/topics.json',
+  './data/algebra/algebra-past.json', './data/algebra/algebra-curated.json', './data/eng157/topics.json',
+  './data/eng157/eng-past.json', './data/eng157/eng-curated.json', './data/computer-appreciation/topics.json',
+  './data/computer-appreciation/csm-past.json', './data/computer-appreciation/csm-curated.json', './img/hb1/cyto.svg',
+  './img/hb1/fluoro.svg', './img/hb1/tlc.svg', './fonts/stix-two-math.woff2'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -119,7 +129,7 @@ self.addEventListener('fetch', e => {
   // Keep protected preview behavior unchanged; production can cache visited specimen images.
   if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) {
     if (supportsPhotos() && url.pathname.startsWith('/img/sc/')) e.respondWith(specimenImage(req, url));
-    else if (url.pathname.startsWith('/icons/')) e.respondWith(caches.open(CACHE).then(c => savedFirst(req,c)));
+    else if (url.pathname.startsWith('/icons/') || url.pathname.startsWith('/img/hb1/')) e.respondWith(caches.open(CACHE).then(c => savedFirst(req,c)));
     return;
   }
     // Everything (page, app code, catalog, questions) opens from the saved copy at once and is refreshed in the
