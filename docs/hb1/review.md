@@ -209,3 +209,18 @@ Live: 56 past questions (mid-semester and lecturer quizzes 1 to 7) and 101 other
 | 109 | "Character" and "Float" could both be the answer |
 | 111 | a workbook holds worksheets, and can also hold chart sheets |
 | 148 | cell B4 is given two different values |
+
+## Anatomy, second semester
+
+- All 446 first-year questions were read one by one: 318 past questions and 128 Originals across 12 topics. No answer key was changed.
+- Fixed: scanning errors in the choices of five past questions, and one question whose clinical case had been cut off (the buttock wound with a positive Trendelenburg sign).
+- Moved to their second-year topics, because they ask about organs and not about epithelium: the oesophagus, the ureter and the pancreas.
+- The question on the oestrogen "morning after" pill keeps the exam answer. Its explanation now says that evidence for the pill used today points mainly to delayed ovulation.
+- Muscle tissue has four questions and nervous tissue has one. Neither has Originals yet.
+- Steeplechase stays hidden for first years.
+
+| To confirm with the lecturer | Why |
+|---|---|
+| dq-embryo-g-014, an embryo fertilised by two sperm stops at about the 8-cell stage | textbooks describe some that implant and miscarry later |
+| dq-embryo-g-009, 40% of sperm with forward movement | current WHO limits put total movement near 40% and forward movement near 30% |
+| ana-gpq-96 B, fibularis longus supports the medial arch | several textbooks give it to the lateral and transverse arches |

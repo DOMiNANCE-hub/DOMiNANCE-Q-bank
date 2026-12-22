@@ -67,3 +67,16 @@ Status
 - Tricky Ones: missed in two of the last three reviews. This also clears the passed checks.
 
 Free Practice changes no dates or statuses. The gaps, the typed check rule and the Tricky Ones rule are defaults that the owner has not confirmed. A study day is five questions or five flashcards. Only single-answer text questions can be saved as cards; pictures, maths, typed answers and statement sets cannot. Sharing decks needs a server and is not built.
+
+## Appearance and opening screen
+
+| Key | Holds |
+|---|---|
+| `dq.theme` | `light` or `dark`. Absent means follow the device |
+| `dq.colour` | `amethyst`, `eden`, `aurelia` or `blossom`. Absent means Classic |
+| `dq.text` | `large` or `larger` question text |
+| `dq.motion` | `reduce` |
+
+The themes are CSS variables at the end of `styles.css`, one light and one dark set each. The shades are proposals. `python3 tests/look.py` checks that text stays readable in every theme and mode. "Restore default look and sound" clears these keys and nothing else.
+
+The opening screen (`#splash` in `index.html`) shows once per visit, lets taps through and leaves as soon as the first page is drawn. The app icon is the temporary DMC mark; replace the three files in `icons/` when the final logo is ready.

@@ -563,7 +563,7 @@
     // on small screens the right answer (and its explanation) can sit under the bottom bar: bring it into view
     requestAnimationFrame(() => { const el = document.querySelector('.mqrun .opt.right, .mqrun .opt.ok, .mqrun .mqexp, .mqrun .explain'); if (el && el.getBoundingClientRect().bottom > innerHeight - 90) el.scrollIntoView({ block: 'center', behavior: reduceMo() ? 'auto' : 'smooth' }); });
   }
-  const reduceMo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMo = () => document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mqGo(step) {
     const R = SC.run, n = mqFlat(R).length;
     if (step > 0 && R.pos === n - 1) return mqFinishAsk();

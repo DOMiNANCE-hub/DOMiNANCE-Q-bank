@@ -8,7 +8,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nl = s => esc(s).replace(/\n/g, '<br>');
   const LET = 'ABCDEFGH';
-  const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = () => document.documentElement.dataset.motion === 'reduce' || window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const fmtTime = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; };
@@ -83,7 +83,12 @@
   const themeMode = () => { const t = store.get('dq.theme', null); return t === 'light' || t === 'dark' ? t : 'system'; };
   const themeNow = () => { const m = themeMode(); return m === 'system' ? (osDark && osDark.matches ? 'dark' : 'light') : m; };
   function setTheme(m) { if (m === 'system') store.del('dq.theme'); else store.set('dq.theme', m); applyTheme(); }
-  function applyTheme() { const t = themeNow(); document.documentElement.dataset.theme = t; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#1b3678' : '#f8fafd'; }
+  // Colour theme, question text size and reduced motion. Each is saved only when it differs from the default.
+  const LOOK = { colour: ['dq.colour', ['amethyst', 'eden', 'aurelia', 'blossom']], text: ['dq.text', ['large', 'larger']], motion: ['dq.motion', ['reduce']] };
+  const look = k => { const v = store.get(LOOK[k][0], ''); return LOOK[k][1].includes(v) ? v : ''; };
+  function setLook(k, v) { if (LOOK[k][1].includes(v)) store.set(LOOK[k][0], v); else store.del(LOOK[k][0]); applyTheme(); }
+  const BAR = { '': ['#f8fafd', '#1b3678'], amethyst: ['#faf8fe', '#35206e'], eden: ['#f6fcf9', '#13432f'], aurelia: ['#fdfaf3', '#402a17'], blossom: ['#fef8f9', '#52183a'] };
+  function applyTheme() { const t = themeNow(), root = document.documentElement; root.dataset.theme = t; Object.keys(LOOK).forEach(k => { const v = look(k); if (v) root.dataset[k] = v; else delete root.dataset[k]; }); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = BAR[look('colour')][t === 'dark' ? 1 : 0]; }
   function toggleTheme() { setTheme(themeNow() === 'dark' ? 'light' : 'dark'); render(); }
 
   /* ---------- catalog lookups ---------- */
@@ -1029,7 +1034,11 @@
       const mode = themeMode(), mine = S.route && S.route.year;
       return '<div class="overlay flush" data-a="closesheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><div class="sshead"><h3 id="sh-t" tabindex="-1">Class and appearance</h3><button class="iconbtn" data-a="closesheet" aria-label="Close">' + I.x + '</button></div>' +
         '<div class="field"><span class="lbl">Class</span><div class="seg three">' + S.catalog.years.map(y => '<button data-a="setyear" data-v="' + y.id + '" aria-pressed="' + (y.id === mine) + '"' + (y.status === 'live' ? '' : ' disabled') + '>' + esc(y.title) + (y.status === 'live' ? '' : '<small>Soon</small>') + '</button>').join('') + '</div></div>' +
-        '<div class="field"><span class="lbl">Appearance</span><div class="seg three">' + [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']].map(([v, l]) => '<button data-a="setmode" data-v="' + v + '" aria-pressed="' + (mode === v) + '">' + l + '</button>').join('') + '</div></div></div></div>';
+        '<div class="field"><span class="lbl">Appearance</span><div class="seg three">' + [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']].map(([v, l]) => '<button data-a="setmode" data-v="' + v + '" aria-pressed="' + (mode === v) + '">' + l + '</button>').join('') + '</div></div>' +
+        '<div class="field"><span class="lbl">Colour theme</span><div class="themes">' + [['', 'Classic', '#2556d6', '#11265c'], ['amethyst', 'Amethyst', '#e2d6fb', '#472d8a'], ['eden', 'Eden', '#cdeedd', '#155041'], ['aurelia', 'Aurelia', '#f2dfb8', '#573716'], ['blossom', 'Blossom', '#f9d3de', '#6a2347']].map(([v, l, x, y]) => '<button data-a="setlook" data-k="colour" data-v="' + v + '" aria-pressed="' + (look('colour') === v) + '"><i style="--a:' + x + ';--b:' + y + '" aria-hidden="true"></i>' + l + '</button>').join('') + '</div></div>' +
+        '<div class="field"><span class="lbl">Question text size</span><div class="seg three">' + [['', 'Standard'], ['large', 'Large'], ['larger', 'Larger']].map(([v, l]) => '<button data-a="setlook" data-k="text" data-v="' + v + '" aria-pressed="' + (look('text') === v) + '">' + l + '</button>').join('') + '</div></div>' +
+        '<div class="setlist"><label class="check"><input type="checkbox" data-a="setsound"' + (SND.on() ? ' checked' : '') + '> Sounds</label><label class="check"><input type="checkbox" data-a="setmotion"' + (look('motion') ? ' checked' : '') + '> Reduce motion</label></div>' +
+        '<button class="linkbtn" data-a="resetlook">Restore default look and sound</button></div></div>';
     }
     if (sh.kind === 'exit') {
       return '<div class="overlay" data-a="closesheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><h3 id="sh-t">Leave this quiz?</h3><p>You\'re on question ' + (a.idx + 1) + ' of ' + a.qids.length + '.</p>' +
@@ -1430,6 +1439,10 @@
       case 'setyear': store.set('dq.year', el.dataset.v); S.sheet = null; go('#/home'); break;
       case 'setsem': store.set('dq.sem.' + r.year, el.dataset.v); render(); prefetchCourses(r); break;
       case 'setmode': setTheme(el.dataset.v); render(); break;
+      case 'setlook': setLook(el.dataset.k, el.dataset.v); render(); break;
+      case 'setmotion': setLook('motion', el.checked ? 'reduce' : ''); break;
+      case 'setsound': SND.set(el.checked); if (el.checked) { SND.unlock(); SND.play('ok'); } break;
+      case 'resetlook': setTheme('system'); Object.keys(LOOK).forEach(k => setLook(k, '')); SND.set(true); render(); toast('Defaults restored. Your progress is unchanged.'); break;
       case 'quick': { // straight to the setup sheet for the suggested topic
         const q = QUICK[r.year], to = { year: r.year, sem: q.sem, course: q.course, coll: q.coll, sys: q.sys };
         putSel(to, [q.topic]); go(baseHash(to)); break;
@@ -1630,11 +1643,13 @@
   window.addEventListener('pagehide', persistAttempt);
 
   /* ---------- boot ---------- */
+  // The opening screen leaves the moment the first page is drawn
+  function splashOut() { const s = document.getElementById('splash'); if (s) { s.classList.add('out'); setTimeout(() => s.remove(), 260); } }
   applyTheme();
   if (osDark && osDark.addEventListener) osDark.addEventListener('change', () => { if (themeMode() === 'system') { applyTheme(); if (S.route && S.route.view !== 'sc') render(); } });
   // Agent DMC's lines are not needed to draw the first screen, so they load alongside without holding it up
   S.comments = {}; getJSON('data/comments.json').then(com => { S.comments = com; }, () => {});
   getJSON('data/catalog.json').then(cat => {
-    S.catalog = cat; route();
-  }).catch(() => { $app.innerHTML = '<div class="wrap"><p class="banner">The question bank could not load. Check your connection and refresh.</p></div>'; });
+    S.catalog = cat; return route();
+  }).then(splashOut).catch(() => { splashOut(); $app.innerHTML = '<div class="wrap"><p class="banner">The question bank could not load. Check your connection and refresh.</p></div>'; });
 })();

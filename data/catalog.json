@@ -206,7 +206,7 @@
        "id": "anatomy",
        "title": "Anatomy",
        "icon": "bone",
-       "status": "soon",
+       "status": "live",
        "systems": [
         {
          "id": "gross",
@@ -215,7 +215,9 @@
          "past": [
           "data/anatomy/gross-past.json"
          ],
-         "curated": []
+         "curated": [
+          "data/anatomy/gross-curated.json"
+         ]
         },
         {
          "id": "micro",
@@ -238,8 +240,7 @@
          ]
         }
        ],
-       "onlyTag": "HB1",
-       "steeplechase": "soon"
+       "onlyTag": "HB1"
       },
       {
        "id": "physiology",

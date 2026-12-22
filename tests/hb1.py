@@ -73,6 +73,14 @@ def run(browser, width, scheme):
     expect(act('setsem', '[data-v="sem2"]')).to_have_attribute('aria-pressed', 'true')
     p.goto(root + '#/qbank')
     expect(p.locator('.row', has_text='Entomology')).to_be_visible()
+    # Anatomy lists first-year topics only and has no Steeplechase
+    p.goto(root + '#/hb1/sem2/anatomy')
+    expect(p.locator('a.row', has_text='DOMiNANCE Originals')).to_contain_text('128 questions')
+    assert not p.get_by_text('Steeplechase').count(); shot('anatomy')
+    p.goto(root + '#/hb1/sem2/anatomy/study')
+    expect(p.get_by_text('Bones (osteology)').first).to_be_attached()
+    assert not p.get_by_text('Lymphatic system').count()
+    p.goto(root + '#/qbank')
     act('setsem', '[data-v="sem1"]').click()
     shot('2-qbank')
     # closed courses cannot be reached by link
