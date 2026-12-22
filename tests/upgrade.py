@@ -50,11 +50,16 @@ with sync_playwright() as pw:
 
     where[0] = new
     p.goto(root + '#/home'); p.reload()
-    until('n=>caches.keys().then(k=>k.includes(n)&&k.length===1)', name(new))
+    until('n=>caches.keys().then(k=>k.includes(n))', name(new)); p.wait_for_timeout(1200)
     p.wait_for_timeout(1500); p.reload(); expect(p.locator('.fy.go')).to_contain_text('Before the update') # the app reloads itself once
     p.wait_for_timeout(500)
     after = p.evaluate('()=>Object.assign({},localStorage)')
     lost = {k for k, v in before.items() if after.get(k) != v}; assert not lost, lost
+    # the connection goes straight after the update, before this question file is saved again: the earlier copy answers
+    assert p.evaluate("n=>caches.open(n).then(c=>c.match('./data/physiology/cvs-curated.json')).then(r=>!!r)", name(old))
+    ctx.set_offline(True); p.evaluate("n=>caches.open(n).then(c=>c.delete('./data/physiology/cvs-curated.json'))", name(new))
+    p.reload(); p.locator('.fy.go').click(); expect(p.locator('.qstem')).to_be_visible(); ctx.set_offline(False); p.goto(root + '#/home'); p.reload()
+    until('n=>caches.keys().then(k=>k.includes(n)&&k.length===1)', name(new)) # the earlier copy goes once everything is saved
     # and with no connection at all, once the app has fetched the question files again (it starts about 6 s after opening)
     until('u=>caches.match(u).then(r=>!!r)', './img/hb1/tlc.svg')
     ctx.set_offline(True); p.reload(); expect(p.locator('.fy.go')).to_contain_text('Before the update')

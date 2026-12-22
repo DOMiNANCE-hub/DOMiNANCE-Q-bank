@@ -21,11 +21,8 @@ for ck, b in links.items():
         secs = [[s['id'], counts.get(s['id'], 0)] for s in chapters[slug]['sections']]
         assert all(n for _, n in secs), slug
         out[slug] = {'title': chapters[slug]['title'], 'sections': secs}
-        ends = [s['id'] for s in chapters[slug]['sections'] if re.search(r'chapter essentials$', s['title'], re.I)]
-        if ends:
-            out[slug]['summary'] = ends[-1]
         where[slug] = ck
-Path('data/reading.json').write_text(json.dumps({'about': 'Chapter titles, sections [id, words] and the Chapter Essentials section of each Breakdown. Built by editor/reading.py.',
+Path('data/reading.json').write_text(json.dumps({'about': 'Chapter titles, and sections [id, words] of each Breakdown. Built by editor/reading.py.',
                                                  'chapters': out}, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 # the reader keeps its definitions as a JavaScript object, so Node reads it
 js = show('glossary.js'); a = js.index('Object.freeze(') + len('Object.freeze('); b = js.index('\n  });', a) + 4
@@ -39,4 +36,4 @@ for key, (title, text, mix, href, label, *_) in ((k, v + [None] * 5) for k, v in
     terms[key] = {k: v for k, v in dict(t=title, d=text, x=mix, c=where[m[1]], s=m[1], h=m[2], l=label).items() if v}
 Path('data/glossary.json').write_text(json.dumps({'about': 'The reader\'s own definitions: t title, d definition, x do not confuse with, c course, s chapter, h section, l where it is taught. Built by editor/reading.py.',
                                                   'terms': terms}, ensure_ascii=False, indent=0) + '\n', encoding='utf8')
-print(len(out), 'chapters', sum('summary' in x for x in out.values()), 'with Chapter Essentials;', len(terms), 'of', len(raw), 'terms')
+print(len(out), 'chapters;', len(terms), 'of', len(raw), 'terms')

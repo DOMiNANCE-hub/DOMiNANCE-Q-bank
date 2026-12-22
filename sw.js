@@ -1,17 +1,17 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant start, even on slow data), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v193'; // v187 is used by two unmerged branches
+const CACHE = 'dq-v194'; // v187 is used by two unmerged branches
 const TOPICS = CACHE + '-topics';
 const IMAGE_CACHE = CACHE + '-images';
 const IMAGE_LIMIT = 240;
-const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './art.js', './sc.js', './cards.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json',
+const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './cards.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 const DATA = [
   './data/catalog.json', './data/steeplechase/past.json', './data/steeplechase/learn.json', './data/steeplechase/gross.json', './data/steeplechase/grossorig.json', './data/steeplechase/mcqopts.json', './data/steeplechase/mastery.json', './data/steeplechase/mock.json', './data/steeplechase/theory.json', './data/steeplechase/originals.json', './data/comments.json', './data/topic-groups.json', './data/topics.json',
   './data/past-questions.json',
-  './data/physiology/cvs-curated.json',
+  './data/physiology/cvs-curated.json', './data/physiology/cvs-summaries.json', './data/physiology/cvs-checks.json',
   './data/anatomy/embryo-past.json', './data/anatomy/embryo-topics.json',
   './data/anatomy/embryo-curated.json',
   './data/anatomy/gross-curated.json', './data/anatomy/gross-past.json', './data/anatomy/gross-topics.json',
@@ -56,7 +56,19 @@ self.addEventListener('install', e => {
   // only the app shell on install; the question files are warmed later, one at a time, when the page is idle
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'no-cache' })))));
 });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dq-v') && k !== CACHE && k !== IMAGE_CACHE && k !== TOPICS).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+// The fullest earlier copy stays until every question file of this version is saved, so a student who loses the connection
+// just after an update still has questions. It only answers when the network cannot (see lastCopy).
+const earlier = async () => (await caches.keys()).filter(k => /^dq-v\d+$/.test(k) && k !== CACHE);
+async function clearOld() {
+  const olds = await Promise.all((await earlier()).map(async k => [k, (await (await caches.open(k)).keys()).length]));
+  const keep = (olds.sort((a, b) => b[1] - a[1])[0] || [])[0];
+  await Promise.all((await caches.keys()).filter(k => k.startsWith('dq-v') && ![CACHE, IMAGE_CACHE, TOPICS, keep].includes(k)).map(k => caches.delete(k)));
+}
+async function lastCopy(req) {
+  if (new URL(req.url).pathname.includes('/data/')) for (const k of await earlier()) { const hit = await (await caches.open(k)).match(req, { ignoreSearch: true }); if (hit) return hit; }
+  return new Response('Unavailable offline', { status: 503 });
+}
+self.addEventListener('activate', e => { e.waitUntil(clearOld().then(() => self.clients.claim())); });
 let warming = false;
 self.addEventListener('message', e => {
   if (!e.data) return;
@@ -70,7 +82,9 @@ self.addEventListener('message', e => {
   if (e.data.type === 'WARM' && !warming) {
     warming = true;
     e.waitUntil(caches.open(CACHE).then(async c => {
-      for (const u of DATA) { try { if (!(await c.match(u, { ignoreSearch: true }))) { const r = await fetch(u); if (r.ok) await c.put(u, r); } } catch (err) {} }
+      let all = true;
+      for (const u of DATA) { try { if (!(await c.match(u, { ignoreSearch: true }))) { const r = await fetch(u); if (r.ok) await c.put(u, r); else all = false; } } catch (err) { all = false; } }
+      if (all) await Promise.all((await earlier()).map(k => caches.delete(k)));
     }).finally(() => { warming = false; }));
   }
 });
@@ -80,7 +94,7 @@ self.addEventListener('message', e => {
 function savedFirst(req, c) {
   const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
   return c.match(req, { ignoreSearch: true }).then(hit => { if (hit) { net.catch(() => {}); return hit; } return net; })
-    .catch(() => req.mode === 'navigate' ? caches.match('./index.html').then(r => r || Response.error()) : new Response('Unavailable offline', { status: 503 }));
+    .catch(() => req.mode === 'navigate' ? caches.match('./index.html').then(r => r || Response.error()) : lastCopy(req));
 }
 // Pages, app code and the catalog: network first, falling back to the saved copy after 2.5 s on a slow connection.
 function netFirst(req, c) {

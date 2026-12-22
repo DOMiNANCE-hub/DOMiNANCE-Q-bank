@@ -131,7 +131,7 @@
     if (upto === 'sys') return '#/' + parts.join('/');
     return '#/' + parts.join('/') + '/setup';
   }
-  const COLL = { past: 'Past questions', curated: 'DOMiNANCE Originals', quiz: 'Weekly quizzes', review: 'Review' };
+  const COLL = { past: 'Past questions', curated: 'DOMiNANCE Originals', quiz: 'Weekly quizzes', review: 'Review', check: 'Understanding Check' };
   const COLL_SUB = { past: 'The questions they actually set', curated: 'Every slide covered. Every answer explained.' };
 
   /* ---------- main tabs ---------- */
@@ -140,7 +140,7 @@
   function navTab(r) {
     if (r.view === 'home') return r.year ? 'home' : '';
     if (r.view === 'flashcards') return r.mode ? '' : 'flashcards';
-    if (['setup', 'quiz', 'results', 'review'].includes(r.view) || (r.view === 'sc' && r.scTop) || (r.view === 'topics' && getSel(r).length)) return '';
+    if (['setup', 'quiz', 'results', 'review', 'check', 'summary', 'revise'].includes(r.view) || (r.view === 'sc' && r.scTop) || (r.view === 'topics' && getSel(r).length) || (r.view === 'study' && nav.ui().sel)) return '';
     return nav.tab();
   }
   function navHtml(tab) {
@@ -153,7 +153,7 @@
     covers: h => ['topic', 'setup'].includes(parseHash(h).view),
     base: h => h.replace(/\/setup$|\/study\/[^/]+$/, ''),
     // the tab an address belongs to when it is opened from outside; '' keeps the tab in use
-    tabFor: h => { const v = parseHash(h).view; return TABS.some(t => t.id === v) ? v : v === 'topics' || v === 'setup' ? 'qbank' : ['quiz', 'results', 'review', 'sc'].includes(v) ? '' : 'home'; },
+    tabFor: h => { const v = parseHash(h).view; return TABS.some(t => t.id === v) ? v : ['check', 'summary', 'revise'].includes(v) ? 'study' : v === 'topics' || v === 'setup' ? 'qbank' : ['quiz', 'results', 'review', 'sc'].includes(v) ? '' : 'home'; },
     preview: t => snaps[t] || (t === 'qbank' && S.route && S.route.year ? viewQBank(S.route) : wrap(t === 'home' ? '<div class="topbar"></div>' : '<header class="topbar"><h1 class="tabtitle">' + TABS.find(x => x.id === t).label + '</h1></header>')),
     show: how => route(how)
   });
@@ -164,6 +164,7 @@
     const seg = h ? h.split('/').filter(Boolean) : [];
     if (!seg.length) return { view: 'init' };
     if (seg[0] === 'flashcards') return { view: 'flashcards', deck: seg[1] || '', mode: seg[2] === 'review' || seg[2] === 'practice' ? seg[2] : '' };
+    if (seg[0] === 'study' && seg[1] === 'revise') return { view: 'revise' };
     if (TABS.some(t => t.id === seg[0])) return { view: seg[0] };
     if (['progress', 'profile', 'settings'].includes(seg[0])) return { view: seg[0] };
     if (seg[0] === 'quiz') return { view: 'quiz' };
@@ -186,6 +187,7 @@
     }
     if (r.course && (courseRootObj(r) || {}).quizzes) return r; // weekly-quiz courses have one screen, no topic list or setup
     if (seg[i] === 'study') { if (seg[i + 1]) { r.view = 'topic'; r.topic = seg[i + 1]; } return r; } // .../study was the topic list, now the course page itself
+    if ((seg[i] === 'check' || seg[i] === 'summary') && seg[i + 1]) { r.view = seg[i]; r.topic = seg[i + 1]; return r; }
     if (seg[i] === 'sc') { r.view = 'sc'; r.sc = seg.slice(i + 1); return r; }
     if (seg[i]) { r.coll = seg[i] === 'curated' ? 'curated' : 'past'; r.view = 'topics'; }
     if (seg[i + 1] === 'setup') r.view = 'setup';
@@ -221,13 +223,13 @@
   function clearBubbles() { clearTimeout(S.bubbleT); document.querySelectorAll('.bubble,.floaty').forEach(b => b.remove()); }
   async function route(how) {
     if (!S.catalog) return; // still loading; boot starts navigation when ready
-    stopTimer(); clearBubbles(); if (window.DQSC) window.DQSC.stop();
+    stopTimer(); clearBubbles(); if (window.DQSC) window.DQSC.stop(); if (window.DOMMarks) window.DOMMarks.close();
     const was = S.route, entry = nav.entry(), r = parseHash(entry.h), shown = $app.querySelector(':scope > .wrap');
     if (how === 'tab' && was && shown && S.shownTab) snaps[S.shownTab] = shown.outerHTML.replace(/ id="[^"]*"/g, '');
     S.shownTab = nav.tab();
     S.sheet = entry.sheet || null; S.inlineErr = '';
     const mine = myYear();
-    if (['progress', 'profile', 'settings'].includes(r.view) || TABS.some(t => t.id === r.view)) {
+    if (['progress', 'profile', 'settings', 'revise'].includes(r.view) || TABS.some(t => t.id === r.view)) {
       if (mine) r.year = mine;
       else if (r.view !== 'home') { swap('#/home'); return; } // choose a class first
     }
@@ -248,16 +250,21 @@
       const year = yearById(r.year), sem = r.sem ? (year.semesters || []).find(s => s.id === r.sem) : null;
       const course = coursesFor(year, sem).find(c => c.id === r.course);
       if (!course || course.status !== 'live') { swap('#/home'); return; }
-      if (r.view !== 'courseSemesters' && r.view !== 'sc') {
+      if (!['courseSemesters', 'sc', 'summary'].includes(r.view)) {
         if (!S.cache[courseKeyOf(r)] && !S_loading[courseKeyOf(r)] && S.prefetchTok) { S.prefetchTok.abort(); S.prefetchTok = null; } // your tap beats background preloading
         if (!S.cache[courseKeyOf(r)]) $app.innerHTML = wrap('<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading ' + esc(course.title) + ' questions…</div>');
         const selectedCourse = r.courseSem ? courseObj(r) : course;
         try { await loadCourseOnce(courseKeyOf(r), selectedCourse); } catch (e) { $app.innerHTML = '<div class="wrap"><p class="banner">Questions could not load. Check your connection and refresh.</p></div>'; return; }
       }
     }
-    if (['course', 'topic'].includes(r.view) || (r.view === 'home' && localStorage.getItem('dom-last'))) { // Home needs it only for a chapter already started
+    if (['course', 'topic'].includes(r.view) || (r.view === 'home' && (localStorage.getItem('dom-last') || localStorage.getItem('dom-places') || localStorage.getItem('dq.revise.' + r.year)))) { // Home needs it only for a chapter already started
       await loadStudyLinks(); if (S.route !== r) return; }
-    if (r.view === 'study') { try { await Promise.all([loadStudyLinks(), loadStudy()]); if (S.route === r) await window.DQStudy.ready(r); } catch (e) { if (S.route === r) { $app.innerHTML = wrap(tabHead('Study') + '<p class="banner">Study could not load. Check your connection and refresh.</p>') + navHtml('study'); nav.lit(); } return; } if (S.route !== r) return; }
+    if (['check', 'summary', 'revise'].includes(r.view)) {
+      if (!window.DQLearn && !shown) $app.innerHTML = wrap('<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading…</div>');
+      try { await Promise.all([loadStudyLinks(), loadLearn()]); await window.DQLearn.ready(r); } catch (e) { if (S.route === r) $app.innerHTML = wrap(crumbs([{ label: 'Study', href: '#/study' }, { label: '' }]) + '<p class="banner">This page could not load. Check your connection and try again.</p>'); return; }
+      if (S.route !== r) return;
+    }
+    if (r.view === 'study') { try { await Promise.all([loadStudyLinks(), loadLearn()]); await loadStudy(); if (S.pickNext) { S.pickNext = false; Object.assign(nav.ui(), { cat: 'sum', sel: [], find: false, marks: false }); } if (S.route === r) await window.DQStudy.ready(r); } catch (e) { if (S.route === r) { $app.innerHTML = wrap(tabHead('Study') + '<p class="banner">Study could not load. Check your connection and refresh.</p>') + navHtml('study'); nav.lit(); } return; } if (S.route !== r) return; }
     if (r.view === 'flashcards') { try { await loadCards(); } catch (e) { $app.innerHTML = wrap(tabHead('Flashcards') + '<p class="banner">Flashcards could not load. Check your connection and refresh.</p>') + navHtml('flashcards'); nav.lit(); return; } if (S.route !== r) return; if (how !== 'stay') window.DQCards.enter(); }
     if (r.view === 'progress') {
       $app.innerHTML = wrap(progressHead() + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading your progress…</div>');
@@ -271,9 +278,10 @@
       if (last && last.courseKey && !S.autoResumed) { S.autoResumed = true; const b = document.createElement('button'); b.dataset.a = 'resume'; b.dataset.k = slotOf(last); b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); return; }
       nav.back(); return;
     }
-    if ((r.view === 'results' || r.view === 'review') && !S.last) { nav.back(); return; }
+    if ((r.view === 'results' || r.view === 'review') && !S.last && !(await lastResult())) { nav.back(); return; }
+    if ((r.view === 'results' || r.view === 'review') && S.last.a.check) { await Promise.all([loadStudyLinks(), loadLearn()]).catch(() => {}); if (S.route !== r) return; }
     render();
-    nav.settled(entry.y);
+    nav.settled(['summary', 'revise'].includes(r.view) ? window.DQLearn.place(r, entry.y, S.still || !!entry.sheet) : entry.y);
     if (S.focusBack) { const el = document.querySelector('[data-topic="' + CSS.escape(S.focusBack) + '"]'); if (el) el.focus({ preventScroll: true }); }
     if (S.afterRoute) S.afterRoute();
     if (r.year && (r.view === 'home' || r.view === 'qbank')) prefetchCourses(r);
@@ -306,19 +314,21 @@
   async function loadCourse(key, course, low) {
     const get = u => getJSON(u, low);
     if (S.cache[key]) return S.cache[key];
-    const data = { key, course, topics: [], past: [], curated: [] }, hidden = new Set();
+    const data = { key, course, topics: [], past: [], curated: [], checks: [] }, hidden = new Set();
     // fetch every file of the course at once (was one after another: slow on mobile data)
     const groupsP = get('data/topic-groups.json').catch(() => ({ systems: {} }));
     const files = await Promise.all((course.systems || []).map(sys => Promise.all([
       sys.topics ? get(sys.topics) : Promise.resolve([]),
       Promise.all((sys.past || []).map(get)),
-      Promise.all((sys.curated || []).map(get))
+      Promise.all((sys.curated || []).map(get)),
+      Promise.all((sys.checks || []).map(u => get(u).catch(() => ({})))) // practice still opens if only the checks fail
     ])));
     (course.systems || []).forEach((sys, si) => {
-      const [topics, pastFiles, curFiles] = files[si];
+      const [topics, pastFiles, curFiles, checkFiles] = files[si];
       topics.sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(t => { if (course.onlyTag ? t.tag !== course.onlyTag : t.tag) { if (!course.onlyTag) hidden.add(t.id); return; } data.topics.push({ id: t.id, title: t.title, short: t.short || t.title, subtitle: t.subtitle || '', tag: course.onlyTag ? '' : (t.tag || ''), sys: sys.id, sysTitle: sys.title }); });
       pastFiles.forEach(j => (j.sets || []).forEach(set => (set.questions || []).forEach(q => data.past.push(normPast(set.origin ? Object.assign({ origin: set.origin }, q) : q, sys.id)))));
       curFiles.forEach(j => (j.questions || []).forEach(q => data.curated.push(normCurated(q, sys.id))));
+      checkFiles.forEach(j => (j.questions || []).forEach(q => data.checks.push(Object.assign(normPast(q, sys.id), { src: 'check', slug: q.topicId, sec: q.section, goal: q.objective }))));
     });
     const known = new Set(data.topics.map(t => t.id));
     if (course.onlyTag) { data.past = data.past.filter(q => known.has(q.topic)); data.curated = data.curated.filter(q => known.has(q.topic)); }
@@ -340,9 +350,9 @@
       S.tmap[t.id] = g.id;
     });
     data.topics = merged;
-    [...data.past, ...data.curated].forEach(q => { const g = toGroup[q.sys + '|' + q.topic]; if (g) { q.topic0 = q.topic; q.topic = g.id; } });
+    [...data.past, ...data.curated, ...data.checks].forEach(q => { const g = toGroup[q.sys + '|' + q.topic]; if (g) { q.topic0 = q.topic; q.topic = g.id; } });
     data.byId = {};
-    [...data.past, ...data.curated].forEach(q => { data.byId[q.id] = q; });
+    [...data.past, ...data.curated, ...data.checks].forEach(q => { data.byId[q.id] = q; });
     // Keep historical attempts readable in byId while excluding faculty holds from new pools.
     data.past = data.past.filter(q => !facultyHolds.has(q.id));
     S.cache[key] = data;
@@ -405,6 +415,7 @@
   function tabHead(title, right) { return '<header class="topbar"><h1 class="tabtitle">' + title + '</h1>' + (right || SETBTN) + '</header>'; }
   function crumbs(items) {
     const parent = items.length > 1 ? items[items.length - 2].href : '#/home';
+    if (nav.ext()) return '<nav class="crumbs" aria-label="Breadcrumb"><a class="back" data-a="back" href="' + parent + '" aria-label="Back to the Breakdown">' + I.back + '</a><a data-a="back" href="' + parent + '">Breakdown</a></nav>';
     const up = items.slice(0, -1);
     return '<nav class="crumbs" aria-label="Breadcrumb"><a class="back" data-a="back" href="' + parent + '" aria-label="Back">' + I.back + '</a>' +
       up.map((it, i) => '<a href="' + it.href + '">' + esc(it.label) + '</a>' + (i < up.length - 1 ? '<span class="sep">›</span>' : '')).join('') + '</nav>';
@@ -494,29 +505,41 @@
       .sort((a, b) => b.at - a.at).slice(0, limit);
   }
   /* Everything the student started and has not finished, newest first. Only real records count:
-     saved quizzes (Genetics included), a Steeplechase run, and the last Breakdown read. */
+     saved quizzes and checks, a Steeplechase run, Breakdowns left partway and a Rapid Revision session. */
   function unfinished(year, ck) {
     const out = savedAttempts().filter(a => mineOnly(a.route) && a.route.year === year && (!ck || a.courseKey === ck)).map(a => {
       const c = courseRootObj(a.route), done = a.qids.filter(id => isAnswered(id, a)).length;
-      return { icon: I[c && c.icon] ? c.icon : 'book', title: a.label, sub: a.courseTitle + ' · ' + COLL[a.coll], done, total: a.qids.length, text: done + ' of ' + a.qids.length + ' answered', at: a.savedAt || 0, act: 'resume', k: slotOf(a), drop: true };
+      return { icon: I[c && c.icon] ? c.icon : 'book', title: a.label, sub: a.check ? COLL.check : a.courseTitle + ' · ' + COLL[a.coll], done, total: a.qids.length, text: done + ' of ' + a.qids.length + ' answered', at: a.savedAt || 0, act: 'resume', k: slotOf(a), drop: true };
     });
     const R = store.get('dq.sc.run', null);
     if (R && R.v === 2 && R.route && R.keys && mineOnly(R.route) && R.route.year === year && (!ck || courseKeyOf(R.route) === ck)) {
       const total = R.flat ? R.flat.length : R.keys.length, at = Math.min(total, (R.flat ? R.pos : R.idx) || 0);
       out.push({ icon: 'microscope', title: R.label, sub: 'Steeplechase', done: at, total, text: (R.flat ? 'Question ' : 'Station ') + Math.min(total, at + 1) + ' of ' + total, at: R.started || 0, act: 'scgo', k: '' });
     }
-    const b = readingNow(year); if (b && (!ck || b.ck === ck)) out.push({ icon: 'study', title: b.title, sub: 'Breakdown', done: b.pct, total: 100, text: b.left, at: b.at, act: 'read', k: b.href });
+    readingAll(year).filter(b => !ck || b.ck === ck).forEach(b => out.push({ icon: 'study', title: b.title, sub: 'Breakdown', done: b.pct, total: 100, text: b.left, at: b.at, act: 'read', k: b.href }));
+    const v = store.get('dq.revise.' + year, null); // a Rapid Revision session that was read into and not finished
+    if (v && !v.end && v.at && Array.isArray(v.ids) && (!ck || v.ids.some(k => k.startsWith(ck + '/')))) {
+      const i = Math.max(0, v.ids.findIndex(k => k.endsWith('/' + v.at.c)));
+      out.push({ icon: 'list', title: 'Rapid Revision', sub: ((S.reading || {})[v.at.c] || {}).title || 'Summaries', done: i, total: v.ids.length, text: 'Topic ' + (i + 1) + ' of ' + v.ids.length, at: v.seen || v.started || 0, act: 'go', k: '#/study/revise' });
+    }
     return out.sort((a, b) => b.at - a.at);
   }
-  // The reader saves the last chapter and section. The time left is worked out from the words after that section.
-  function readingNow(year) {
-    let last = null, seen = []; try { last = JSON.parse(localStorage.getItem('dom-last')); seen = JSON.parse(localStorage.getItem('dom-completed')) || []; } catch (e) { }
-    const ch = last && S.reading && S.reading[last.slug], ck = ch && Object.keys(S.links || {}).find(k => S.links[k].topics.includes(last.slug));
-    if (!ck || routeFromKey(ck).year !== year || !mineOnly(routeFromKey(ck)) || (Array.isArray(seen) && seen.includes(last.slug))) return null;
-    const at = ch.sections.findIndex(x => x[0] === last.id); if (at < 0 || at === ch.sections.length - 1) return null; // finished, or not really started
-    const words = l => l.reduce((n, x) => n + x[1], 0), all = words(ch.sections), rest = words(ch.sections.slice(at)), min = Math.max(1, Math.round(rest / 200));
-    return { ck, slug: last.slug, title: ch.title, pct: Math.round((all - rest) / all * 100), left: 'About ' + min + ' min left', at: last.at || 0, href: readHref(ck, last.slug, last.id) };
+  /* Chapters started and not finished, newest first. The reader keeps a place for every chapter in dom-places
+     { chapter: { id: section, off, at, pct, end } }; before that it kept only the last one, in dom-last, which still counts. */
+  function readingAll(year) {
+    const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const places = Object.assign({}, get('dom-places')), last = get('dom-last'), seen = get('dom-completed') || [], had = !!Object.keys(places).length;
+    if (last && last.slug && !places[last.slug]) places[last.slug] = { id: last.id, at: last.at };
+    return Object.keys(places).map(slug => {
+      const p = places[slug] || {}, ch = S.reading && S.reading[slug], ck = ch && Object.keys(S.links || {}).find(k => S.links[k].topics.includes(slug));
+      if (!ck || p.end || routeFromKey(ck).year !== year || !mineOnly(routeFromKey(ck)) || (Array.isArray(seen) && seen.includes(slug))) return null;
+      const at = ch.sections.findIndex(x => x[0] === p.id); if (at < 0 || at === ch.sections.length - 1 || (at === 0 && p.pct != null && p.pct < 2)) return null; // finished, or not really started
+      // the reader's own percentage when it has one; otherwise worked out from the words after that section
+      const words = l => l.reduce((n, x) => n + x[1], 0), all = words(ch.sections), pct = p.pct != null ? Math.min(99, Math.round(p.pct)) : Math.round((all - words(ch.sections.slice(at))) / all * 100);
+      return { ck, slug, title: ch.title, pct, left: 'About ' + Math.max(1, Math.round(all * (100 - pct) / 100 / 200)) + ' min left', at: p.at || 0, href: readHref(ck, slug, had && p.off != null ? '' : p.id) }; // the reader opens a saved chapter at its exact place
+    }).filter(Boolean).sort((a, b) => b.at - a.at);
   }
+  const readingNow = year => readingAll(year)[0] || null;
   const readHref = (ck, slug, sec) => S.links[ck].site.replace('#', '?back=' + encodeURIComponent(location.hash) + '#') + slug + (sec ? '?section=' + encodeURIComponent(sec) : '');
   const dueCourses = year => recordedCourses(year).filter(ck => mineOnly(routeFromKey(ck))).map(ck => ({ ck, n: dueIds(ck).length, c: courseFromKey(ck) })).filter(x => x.n).sort((a, b) => b.n - a.n);
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
@@ -672,13 +695,18 @@
   }
 
   /* ---------- views: Study (course, then topic, then activity) and My Progress ---------- */
-  function loadStudyLinks() { return Promise.all([loadReading(), S.links ? 0 : getJSON('data/study.json').then(j => { S.links = j.breakdowns || {}; }, () => {})]); }
+  function loadStudyLinks() { return Promise.all([loadReading(), S.links ? 0 : getJSON('data/study.json').then(j => { S.links = j.breakdowns || {}; }, () => {}), S.learn ? 0 : getJSON('data/learn.json').then(j => { S.learn = j; }, () => {})]); }
+  const loadTerms = () => S.terms ? Promise.resolve() : getJSON('data/glossary.json').then(j => { S.terms = j.terms; });
+  const sawTerm = id => store.set('dq.terms', [id].concat(store.get('dq.terms', []).filter(x => x !== id)).slice(0, 12)); // the last 12 looked up
   const loadReading = () => S.reading ? Promise.resolve() : getJSON('data/reading.json').then(j => { S.reading = j.chapters; }, () => {});
-  let studyLoading = null;
-  function loadStudy() { return window.DQStudy ? Promise.resolve() : studyLoading || (studyLoading = new Promise((ok, no) => { const t = document.createElement('script'); t.src = './study.js'; t.onload = ok; t.onerror = () => { studyLoading = null; no(); }; document.head.appendChild(t); })); }
+  // A page's own code loads the first time it is opened.
+  const loading = {};
+  function script(name, there) { return there() ? Promise.resolve() : loading[name] || (loading[name] = new Promise((ok, no) => { const t = document.createElement('script'); t.src = './' + name; t.onload = ok; t.onerror = () => { delete loading[name]; no(); }; document.head.appendChild(t); })); }
+  const loadStudy = () => script('study.js', () => window.DQStudy), loadLearn = () => script('learn.js', () => window.DQLearn);
+  const checkState = (ck, slug) => { const x = store.get('dq.learn', {})[ck + '/' + slug] || {}; return x.passed ? ' · Passed' : x.total ? ' · Last time ' + x.got + ' of ' + x.total : x.later ? ' · Saved for later' : ''; };
   function readingFor(ck, t) {
     const b = (S.links || {})[ck]; if (!b || t.sys !== b.system) return [];
-    return (t.includes || [t]).filter(x => b.topics.includes(x.id)).map(x => ({ id: x.id, title: ((S.reading || {})[x.id] || x).title, summary: ((S.reading || {})[x.id] || {}).summary }));
+    return (t.includes || [t]).filter(x => b.topics.includes(x.id)).map(x => ({ id: x.id, title: ((S.reading || {})[x.id] || x).title, learn: ((S.learn || {})[ck] || {})[x.id] || {} }));
   }
   // Every topic of a course that has something to open, grouped by system and numbered. The page remembers what is open.
   function courseSystems(r) {
@@ -713,12 +741,12 @@
     const t = d.topics.find(x => x.id === r.topic); if (!t) { setTimeout(() => swap(baseHash(r, 'course')), 0); return ''; }
     const ui = nav.ui(); if (!ui.open || !ui.open.includes(t.sys)) ui.open = (ui.open || []).concat(t.sys);
     store.set('dq.last.' + r.year, { ck, t: t.id, title: t.title });
-    const cards = topicCards(ids0(d, t.id)), read = readingFor(ck, t), many = read.length > 1, has = k => d[k].some(q => q.topic === t.id);
+    const cards = topicCards(ids0(d, t.id)), read = readingFor(ck, t), many = read.length > 1, at = baseHash(r, 'course'), has = k => d[k].some(q => q.topic === t.id);
     const row = (tag, icon, title, sub) => '<' + tag + ' class="tile">' + icon + '<span class="txt"><b>' + title + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + I.chev + '</' + tag.split(' ')[0] + '>';
-    const link = (x, sec) => 'a data-read href="' + esc(readHref(ck, x.id, sec).replace(encodeURIComponent(location.hash), encodeURIComponent(baseHash(r, 'course')))) + '"';
+    const link = x => 'a data-read href="' + esc(readHref(ck, x.id).replace(encodeURIComponent(location.hash), encodeURIComponent(baseHash(r, 'course')))) + '"';
     return '<div inert>' + viewCourse(r) + '</div><div class="overlay flush side" data-a="closesheet"><div class="sheet topicsheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><div class="sshead"><div><h3 id="sh-t" tabindex="-1">' + esc(t.title) + '</h3><p>' + esc(t.sysTitle) + '</p></div><button class="iconbtn" data-a="closesheet" aria-label="Close">' + I.x + '</button></div><div class="tiles">' +
-      read.map(x => row(link(x), seal('study', 'blue'), 'Breakdown', many ? x.title : 'Explained step by step')).join('') +
-      read.filter(x => x.summary).map(x => row(link(x, x.summary), seal('list', 'green'), 'Summary', many ? x.title : 'The chapter essentials')).join('') +
+      (many ? read.map(x => '<div class="chap"><b>' + esc(x.title) + '</b><span><' + link(x) + '>' + I.study + 'Breakdown</a>' + (x.learn.check ? '<a href="' + at + '/check/' + x.id + '" aria-label="Understanding Check' + checkState(ck, x.id) + '">' + (((store.get('dq.learn', {})[ck + '/' + x.id]) || {}).passed ? I.check : I.pulse) + 'Check</a>' : '') + (x.learn.summary ? '<a href="' + at + '/summary/' + x.id + '">' + I.list + 'Summary</a>' : '') + '</span></div>').join('')
+        : read.map(x => row(link(x), seal('study', 'blue'), 'Breakdown', 'Explained step by step') + (x.learn.check ? row('a href="' + at + '/check/' + x.id + '"', seal('check', 'green'), 'Understanding Check', qs(x.learn.check.n) + checkState(ck, x.id)) : '') + (x.learn.summary ? row('a href="' + at + '/summary/' + x.id + '"', seal('list', 'green'), 'Summary', 'About ' + x.learn.summary.min + ' min') : '')).join('')) +
       ['past', 'curated'].filter(has).map(x => row('button data-a="topicgo" data-v="' + x + '"', seal(x === 'past' ? 'archive' : 'spark', x === 'past' ? 'gold' : 'violet'), x === 'past' ? 'Past Questions' : COLL[x], (courseObj(r).collSub || {})[x] || COLL_SUB[x])).join('') +
       (cards.ids.length ? row('button data-a="topiccards" data-t="' + esc(t.id) + '"', seal('cards', 'red'), 'Flashcards', 'Cards you saved from this topic') : '') +
       (window.DQArena && window.DQArena.challenge ? row('a href="' + esc(window.DQArena.challenge(ck, t.id)) + '"', seal('arena', 'gold'), 'Challenge a friend', '') : '') + '</div></div></div>';
@@ -1086,7 +1114,7 @@
     const nav = '<div class="qnav' + (three ? ' three' : '') + '"><button class="btn' + (three ? ' icon' : '') + '" data-a="prev"' + (a.idx === 0 ? ' aria-disabled="true"' : '') + ' aria-label="Previous question" title="Previous question">' + (three ? I.arrowL : '<span class="bi">' + I.arrowL + '</span> Previous') + '</button>' + primary + '</div>' + (S.inlineErr ? '<p class="inline-err" role="alert">' + esc(S.inlineErr) + '</p>' : '') + kbd;
     const streak = a.settings.xpo && a.streak >= 3 ? '<span class="streak" aria-live="polite">🔥 ' + a.streak + ' in a row</span>' : '';
     const banner = a.timeUp && go_ ? '<p class="banner">Time\'s up. You can keep going at your own pace.</p>' : '';
-    return '<div class="wrap" id="main">' + top + banner + '<article class="qcard" id="qcard"><p class="qtag"><span>' + esc(topic) + (q.type === 'tf' ? ' · True or false' : '') + '</span>' + streak + '</p><p class="qstem">' + stemHtml(q) + '</p>' + figHtml(q) + body + fb + '</article>' + '<div class="qlinks">' + (go_ && marked ? cardLink(q) : '') + reportLink(q.id) + '</div>' + nav + '</div>' + sheetHtml();
+    return '<div class="wrap" id="main">' + top + banner + '<article class="qcard" id="qcard"><p class="qtag"><span>' + esc(topic) + (q.type === 'tf' ? ' · True or false' : '') + '</span>' + streak + '</p><p class="qstem">' + stemHtml(q) + '</p>' + figHtml(q) + body + fb + '</article>' + '<div class="qlinks">' + (go_ && marked ? passageLink(a, q) + cardLink(q) : '') + reportLink(q.id) + '</div>' + nav + '</div>' + sheetHtml();
   }
 
   /* ---------- question reports ---------- */
@@ -1099,12 +1127,14 @@
     const c = (store.get('dq.cards', null) || {}).cards || {}, on = Object.keys(c).some(k => c[k].q === q.id);
     return '<button class="reportlink" data-a="savecard" data-id="' + esc(q.id) + '"' + (on ? ' aria-pressed="true"' : '') + '><span aria-hidden="true">🗂️</span>' + (on ? 'Saved as flashcard' : 'Save as flashcard') + '</button>';
   }
+  const passageLink = (a, q) => window.DQLearn && S.links && S.learn ? window.DQLearn.passage(a, q) : '';
   function saveCard(id) {
     const a = S.attempt, q = a && qOf(id, a); if (!q) return;
     loadCards().then(() => { const t = window.DQCards.saveQuestion(q, a.courseTitle); toast(t ? 'Saved to ' + t : 'Already in your flashcards'); render(); }, () => toast('Flashcards could not load. Check your connection.'));
   }
-  let cardsLoading = null;
-  function loadCards() { return window.DQCards ? Promise.resolve() : cardsLoading || (cardsLoading = new Promise((ok, no) => { const t = document.createElement('script'); t.src = './cards.js'; t.onload = ok; t.onerror = () => { cardsLoading = null; no(); }; document.head.appendChild(t); })); }
+  // The reader leaves finished cards in dq.cardinbox; the app puts them in its decks.
+  function cardInbox() { const box = store.get('dq.cardinbox', null); if (Array.isArray(box) && box.length) loadCards().then(() => window.DQCards.take(store.get('dq.cardinbox', []), true)).then(() => { if (S.route && S.route.view === 'home') route('stay'); }).catch(() => {}); }
+  const loadCards = () => script('cards.js', () => window.DQCards);
   function cardsDue() { const c = (store.get('dq.cards', null) || {}).cards || {}, r = store.get('dq.cardrec', {}), t = dayOf(Date.now()); return Object.keys(c).filter(id => !r[id] || r[id].due <= t).length; }
   function reportCtx(id) {
     const a = S.attempt || (S.last && S.last.a), d = a ? dataForAttempt(a) : null, q = d && d.byId[id];
@@ -1150,6 +1180,7 @@
       return panel('Notifications', (b.n ? '<div class="tiles">' + (b.cards ? '<button class="tile" data-a="go" data-k="#/flashcards/due/review">' + seal('cards', 'violet') + '<span class="txt"><b>Flashcards</b><small>' + plural(b.cards, 'card') + ' due today</small></span>' + I.chev + '</button>' : '') + dueRows(b.due) + '</div>' : '<p class="empty">Nothing new. Cards and questions due for review will show here.</p>') +
         '<p class="empty backsoon">Challenges, friend requests and league updates will come here when Arena opens.</p>');
     }
+    if (sh.kind.indexOf('ln') === 0) return window.DQLearn ? window.DQLearn.sheet(sh, panel) : '';
     if (sh.kind.indexOf('st') === 0) return window.DQStudy ? window.DQStudy.sheet(sh, panel) : '';
     if (sh.kind === 'exit') {
       return '<div class="overlay" data-a="closesheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><h3 id="sh-t">Leave this quiz?</h3><p>You\'re on question ' + (a.idx + 1) + ' of ' + a.qids.length + '.</p>' +
@@ -1396,10 +1427,18 @@
     const pct = total ? Math.round(got / total * 100) : 0;
     const group = pct === 100 ? 'resultPerfect' : pct >= 80 ? 'resultHigh' : pct >= 50 ? 'resultMid' : 'resultLow';
     S.last = { a, got, total, wrong, missing, pct, best: Math.max(best, a.best), topics, msg: pick(S.comments[group] || ['Quiz complete']), celebrate: true };
+    try { sessionStorage.setItem('dq.lastresult', JSON.stringify(Object.assign({}, S.last, { celebrate: false }))); } catch (e) { } // so the result survives a visit to the reader or a reload
+    if (a.check) window.DQLearn.finished(a, got, total);
     const hk = 'dq.hist.' + a.courseKey, hist = store.get(hk, []);
     hist.unshift({ at: Date.now(), coll: a.coll, label: a.label, pct, got, total }); store.set(hk, hist.slice(0, 30));
     store.del(saveKey(slotOf(a))); S.attempt = null; S.sheet = null; S.reviewFilter = 'all';
     go('#/results', { replace: true });
+  }
+  async function lastResult() {
+    let L = null; try { L = JSON.parse(sessionStorage.getItem('dq.lastresult')); } catch (e) { }
+    if (!L || !L.a || !mineOnly(L.a.route)) return false;
+    try { await loadCourseOnce(L.a.courseKey, courseObj(L.a.route)); } catch (e) { return false; }
+    S.last = L; return true;
   }
   function backName(r) {
     const v = parseHash(nav.under() || '#/home').view; if (v === 'home') return 'Back';
@@ -1407,6 +1446,7 @@
   }
   function viewResults() {
     const L = S.last, a = L.a, d = dataForAttempt(a), r = a.route;
+    if (a.check && window.DQLearn) return window.DQLearn.results(L);
     const xpo = a.settings.xpo;
     const tKeys = Object.keys(L.topics);
     const byTopic = tKeys.length > 1 ? '<h2>By topic</h2><div class="bytopic">' + tKeys.map(k => { const t = L.topics[k], p = Math.round(t.got / t.total * 100); return { k, p, t }; }).sort((x, y) => x.p - y.p).map(o => '<div class="bt"><span>' + esc((d.topics.find(t => t.id === o.k) || {}).title || o.k) + '</span><b>' + o.p + '%</b><div class="bar"><div style="width:' + o.p + '%"></div></div></div>').join('') + '</div>' : '';
@@ -1436,7 +1476,7 @@
       } else {
         ansHtml = '<p class="a">You: ' + (x.ans ? '<span class="' + (x.g.correct ? 'c' : 'y') + '">' + map[x.ans] + '. ' + optHtml(byKey[x.ans]) + '</span>' : '<span class="y">Not answered</span>') + '</p>' + '<div class="feedback">' + explainSBA(a, q, x.ans, false) + '</div>';
       }
-      return '<article class="rv ' + st + '"><p class="q">' + (x.i + 1) + '. ' + stemHtml(q) + (x.flag ? ' ★' : '') + '</p>' + figHtml(q, true) + ansHtml + reportLink(q.id) + '</article>';
+      return '<article class="rv ' + st + '"><p class="q">' + (x.i + 1) + '. ' + stemHtml(q) + (x.flag ? ' ★' : '') + '</p>' + figHtml(q, true) + ansHtml + '<div class="qlinks">' + passageLink(a, q) + reportLink(q.id) + '</div></article>';
     }).join('');
     return wrap('<nav class="crumbs"><a class="back" data-a="back" href="#/results" aria-label="Back to results">' + I.back + '</a><a href="#/results">Results</a><span class="sep">›</span><span class="here">Review</span></nav><h1>Review answers</h1>' +
       '<div class="filters">' + fbtn('all', 'All ' + a.qids.length) + fbtn('wrong', 'Wrong') + fbtn('flagged', 'Flagged') + '</div>' +
@@ -1471,6 +1511,9 @@
       case 'course': html = viewCourse(r); break;
       case 'topics': html = viewTopics(r); break;
       case 'setup': html = viewSetup(r); break;
+      case 'check': html = window.DQLearn.viewCheck(r) + sheetHtml(); break;
+      case 'summary': html = window.DQLearn.viewSummary(r); break;
+      case 'revise': html = window.DQLearn.viewRevise(r); break;
       case 'quiz': html = viewQuiz(); break;
       case 'results': html = viewResults(); break;
       case 'review': html = viewReview(); break;
@@ -1497,6 +1540,7 @@
     }
     if (S.sheet) clearBubbles();
     if (r.view === 'sc' && window.DQSC) window.DQSC.after(r);
+    if (r.view === 'summary' || r.view === 'revise') window.DQLearn.drawn(r);
     if (r.view === 'quiz') { runFx(); prefetchFigs(S.attempt); }
     if (r.view === 'results' && S.last && S.last.celebrate) {
       S.last.celebrate = false; if (S.last.pct >= 50) SND.play('finish');
@@ -1544,7 +1588,7 @@
   document.addEventListener('click', e => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest('a[href]'); if (!a || a.target) return;
-    if (a.dataset.read != null) { nav.leaving(); return; }
+    if (a.dataset.read != null || a.matches('.gl-learn')) { nav.leaving(); return; }
     const h = a.getAttribute('href'); if (h[0] !== '#' || h[1] !== '/' || !S.catalog) return;
     if (a.dataset.a && !a.dataset.tab) return; // has its own action below
     e.preventDefault(); if (a.dataset.tab) nav.tap(a.dataset.tab); else go(h);
@@ -1648,7 +1692,7 @@
       case 'rfilter': S.reviewFilter = el.dataset.v; render(); break;
       case 'retrywrong': retryWrong(); break;
       case 'savecard': saveCard(el.dataset.id); break;
-      default: if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el); else if (act.indexOf('st') === 0 && window.DQStudy) window.DQStudy.click(act, el);
+      default: if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el); else if (act.indexOf('ln') === 0 && window.DQLearn) window.DQLearn.click(act, el); else if (act.indexOf('st') === 0 && window.DQStudy) window.DQStudy.click(act, el);
     }
   });
   // Close whatever is on top. Sheets opened over a page are a step in the tab, so closing one is a step back.
@@ -1710,8 +1754,7 @@
   ['touchstart', 'wheel', 'keydown'].forEach(ev => window.addEventListener(ev, () => { if (!S.autoScrolling) S.userScrolled = true; }, { passive: true }));
   document.addEventListener('pointerdown', () => SND.unlock(), { once: true });
   /* ---------- steeplechase module (sc.js, loaded on first use) ---------- */
-  let scLoading = null;
-  function loadSC() { return window.DQSC ? Promise.resolve() : scLoading || (scLoading = new Promise((ok, no) => { const t = document.createElement('script'); t.src = './sc.js'; t.onload = ok; t.onerror = () => { scLoading = null; no(); }; document.head.appendChild(t); })); }
+  const loadSC = () => script('sc.js', () => window.DQSC);
   async function scRefresh(first) {
     const r = S.route;
     if (first && !window.DQSC) $app.innerHTML = wrap('<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading Steeplechase…</div>');
@@ -1721,7 +1764,7 @@
   }
   // a Steeplechase run, its results and a repeat of it take each other's place, so Back leaves them together
   const scGo = h => go(h, { replace: /^#\/sc\//.test(h) && /^#\/sc\//.test(nav.entry().h) });
-  window.DQ = { esc, nl, wrap, topbar, crumbs, trail, baseHash, go: scGo, nav, seal, norm, plural, readHref, readingNow, mineOnly, routeFromKey, courseRootObj, loadCards, state: () => S, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
+  window.DQ = { courseKeyOf, courseObj, loadCourseOnce, resumeSaved, buildAttempt, beginAttempt, saveKey, getSetup, sheetHtml: () => sheetHtml(), loadTerms, sawTerm, terms: () => S.terms || {}, loadTools: () => script('tools.js', () => window.DOMMarks), esc, nl, wrap, topbar, crumbs, trail, baseHash, go: scGo, nav, seal, norm, plural, readHref, readingNow, mineOnly, routeFromKey, courseRootObj, loadCards, state: () => S, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
     dayOf, tabHead, tabArt: id => tabArt(id), wordsMatch: (answer, given) => partOk({ kind: 'text', answer }, given),
     route: () => S.route, render: () => (S.route && S.route.view === 'sc' ? scRefresh(false) : render()) };
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => {
@@ -1803,8 +1846,9 @@
   }
   setupInstall();
   window.addEventListener('pagehide', persistAttempt);
+  window.addEventListener('pageshow', cardInbox);
   // back from the reader: the page was kept alive, but what is unfinished has changed
-  window.addEventListener('pageshow', e => { if (e.persisted && S.route && ['home', 'study', 'course'].includes(S.route.view)) route('stay'); });
+  window.addEventListener('pageshow', e => { if (e.persisted && S.route && ['home', 'study', 'course', 'check'].includes(S.route.view)) route('stay'); });
 
   /* ---------- boot ---------- */
   // The opening screen leaves the moment the first page is drawn

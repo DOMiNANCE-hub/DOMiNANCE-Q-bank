@@ -4,7 +4,7 @@ const app=fs.readFileSync('app.js','utf8'),stop=app.indexOf('  let adminHold =')
 assert.ok(stop>0,'Review the event binding boundary if app.js moved');
 const memory=new Map(),clock={now:Date.UTC(2026,0,10,12)};
 class FakeDate extends Date{constructor(...a){super(...(a.length?a:[clock.now]))}static now(){return clock.now}getTimezoneOffset(){return 0}}
-const context={window:{DQNav:()=>({tab:()=>'home',ui:()=>({}),entry:()=>({h:'#/home'}),go(){},swap(){},back(){}})},navigator:{},Date:FakeDate,setTimeout(){},location:{},document:{getElementById:()=>null,querySelectorAll:()=>[]},localStorage:{
+const context={window:{DQNav:()=>({tab:()=>'home',ui:()=>({}),entry:()=>({h:'#/home'}),go(){},swap(){},back(){},ext:()=>false})},navigator:{},Date:FakeDate,setTimeout(){},location:{},document:{getElementById:()=>null,querySelectorAll:()=>[]},localStorage:{
  get length(){return memory.size},key:i=>[...memory.keys()][i],getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}};
 vm.runInNewContext(app.slice(0,stop)+`
 render=()=>{}; SND.play=()=>{};

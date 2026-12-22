@@ -1,5 +1,5 @@
 /* DOMiNANCE flashcards. Loaded by app.js the first time Flashcards opens or a question is saved as a card.
-   dq.cards   = { decks: [{ id, title, at }], cards: { id: { d: deck, f: front, b: back, o: [choices], a: right choice, q: question id } } }
+   dq.cards   = { decks: [{ id, title, at }], cards: { id: { d: deck, f: front, b: back, o: [choices], a: right choice, q: question id, g: glossary term, topic: chapter } } }
    dq.cardrec = { cardId: { s: step, due: day, d: day last scheduled, h: recent marks ('n' nailed, 'a' almost, 'm' missed), v: [days a check was passed] } }
    Cards and progress are kept apart so that a shared deck can later carry the cards only. See docs/progress.md. */
 (() => {
@@ -179,6 +179,18 @@
     x.cards[uid('c')] = { d: d.id, f: front, b: back, g: id };
     save(x); return d.title;
   }
+  // Finished cards from the reading tools: { g: term id, f, b, topic, deck }. A term or a front already saved is not added twice.
+  // The inbox is emptied only after the cards are stored.
+  function take(list, inbox) {
+    const x = load(), KINDS = { 'Glossary terms': 'glossary', 'From reading': 'reading' }; let added = 0;
+    list.filter(c => c && c.f && c.b).forEach(c => {
+      if (Object.values(x.cards).some(o => c.g ? o.g === c.g : o.f === c.f && o.b === c.b)) return;
+      const title = KINDS[c.deck] ? c.deck : 'From reading', from = KINDS[title]; let d = x.decks.find(y => y.from === from);
+      if (!d) x.decks.push(d = { id: uid('d'), title, from, at: Date.now() });
+      x.cards[uid('c')] = Object.assign({ d: d.id, f: String(c.f), b: String(c.b) }, c.g ? { g: c.g } : {}, c.topic ? { topic: c.topic } : {}); added++;
+    });
+    if (added) save(x); if (inbox) store.del('dq.cardinbox'); return added;
+  }
   function openSet(ids, due) { set = { ids }; go('#/flashcards/topic/' + (due ? 'review' : 'practice')); }
-  window.DQCards = { enter, openSet, view, click, keydown, saveQuestion, saveTerm, mark, statusOf, checkFor };
+  window.DQCards = { enter, openSet, view, click, keydown, saveQuestion, saveTerm, take, mark, statusOf, checkFor };
 })();

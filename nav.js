@@ -1,7 +1,7 @@
 /* DOMiNANCE navigation: each tab keeps its own screens, and swiping moves between tabs. Loaded before app.js.
    A tab is a stack of entries: { h: page address, y: scroll, ui: what the student opened, filtered or typed there,
    over: true for a sheet or side panel, same: true when the page under it is the one still showing behind it,
-   sheet: which sheet }.
+   sheet: which sheet, ext: true when a Breakdown opened this page, so Back returns to that Breakdown }.
    The browser has one history for the whole app, so every step inside a tab adds one browser entry and a change of tab
    adds none. Back always means "one step back in this tab". See docs/progress.md, "Tabs, Back and swiping". */
 window.DQNav = host => {
@@ -82,8 +82,9 @@ window.DQNav = host => {
     tab: () => tab, entry: top, depth: () => stack().length,
     under: () => stack().length > 1 ? stack()[stack().length - 2].h : '',
     ui: () => top().ui, save: keep,
+    ext: () => !!top().ext && i === 0,
     // back one step; a page opened cold has nothing under it, so it goes to the page above
-    back(up) { if (stack().length > 1) { if (i > 0) history.back(); else { pop(); url(top().h); show('back'); } } else if (up && up !== top().h && !roots.includes(up)) swap(up); else if (top().h !== root(tab)) swap(root(tab)); else open('home'); },
+    back(up) { if (api.ext()) { history.back(); return; } if (stack().length > 1) { if (i > 0) history.back(); else { pop(); url(top().h); show('back'); } } else if (up && up !== top().h && !roots.includes(up)) swap(up); else if (top().h !== root(tab)) swap(root(tab)); else open('home'); },
     sheet(sheet) { if (top().sheet) { top().sheet = sheet; show('stay'); return; } remember(); const e = top(); push(e.h, { over: true, same: true, sheet, ui: e.ui, y: e.y }); history.pushState({ i: ++i }, '', e.h); show('stay'); },
     settled(y) { if (y != null) window.scrollTo(0, y); settled = true; },
     // before the browser leaves for the reader: come back to the page, not to the panel over it
@@ -95,21 +96,22 @@ window.DQNav = host => {
     },
     reset(t) { stacks = {}; tab = t || 'home'; url(top().h); show('new'); }, // class or semester changed: old pages no longer apply
     start() {
-      let was = null, back = false; try { was = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { }
+      let was = null, back = false, far = false; const reader = !(history.state && history.state.i != null) && /\/breakdowns\//.test(document.referrer); try { was = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { }
       const st = history.state, h = location.hash.length > 2 ? location.hash : '';
       if (was && was.stacks && host.tabs.includes(was.tab) && (was.stacks[was.tab] || []).length) {
         stacks = was.stacks; tab = was.tab; i = st && st.i != null ? st.i : 0;
         back = !(st && st.i != null); // came back by a link: what lies under this page belongs to another site, so it is not counted
         const at = stack().map(e => e.h).lastIndexOf(h);
         // the reader's own back link opens a second copy of the page; go to the first one so Back does not return to the reader
-        if (back && at === stack().length - 1 && /\/breakdowns\//.test(document.referrer) && window.navigation && was.key) {
+        if (reader && at === stack().length - 1 && window.navigation && was.key) {
           const e = navigation.entries().find(x => x.key === was.key);
           if (e && e.index < navigation.currentEntry.index) { try { navigation.traverseTo(e.key); return false; } catch (x) { } }
         }
-        if (at >= 0) stack().length = at + 1;
-        else { const t = h ? host.tabFor(h) || tab : 'home'; tab = t; if (!h || roots.includes(h)) stacks[t] = [fresh(t)]; else arrive(h); }
-      } else { i = 0; stacks = {}; tab = h ? host.tabFor(h) || 'home' : 'home'; if (h && !roots.includes(h)) { stacks[tab] = []; arrive(h); } else stacks[tab] = [fresh(tab)]; }
-      url(top().h); if (back) pad(); show('back'); return true;
+        if (at >= 0) { stack().length = at + 1; far = reader && !!top().ext; }
+        else { const t = h ? host.tabFor(h) || tab : 'home'; tab = t; if (!h || roots.includes(h)) stacks[t] = [fresh(t)]; else { arrive(h); far = reader; } }
+      } else { i = 0; stacks = {}; tab = h ? host.tabFor(h) || 'home' : 'home'; if (h && !roots.includes(h)) { stacks[tab] = []; arrive(h); far = reader; } else stacks[tab] = [fresh(tab)]; }
+      if (far) top().ext = true;
+      url(top().h); if (back && !far) pad(); show('back'); return true;
     }
   };
 

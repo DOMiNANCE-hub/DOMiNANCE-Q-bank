@@ -23,6 +23,7 @@ ids = {t['id'] for s in phys['systems'] if s['id'] == 'cvs' for t in json.loads(
 assert set(links['hb2/physiology']['topics']) <= ids
 
 READING = json.loads(Path('data/reading.json').read_text(encoding='utf8'))['chapters']
+LEARN = json.loads(Path('data/learn.json').read_text(encoding='utf8'))['hb2/physiology']
 SHOWN = links['hb2/physiology']['topics']
 
 def run(browser, width, scheme):
@@ -52,9 +53,9 @@ def run(browser, width, scheme):
     expect(chapters).to_have_count(len(SHOWN)); page('study')
     first = chapters.first.get_attribute('href'); assert first == '/breakdowns/?back=%23%2Fstudy#/physiology/cvs/' + SHOWN[0], first
     assert not p.locator('a[target="_blank"]').count()
-    seg('Summaries'); expect(chapters.first).to_have_attribute('href', re.compile(r'section=.*chapter-essentials')); page('summaries')
+    seg('Summaries'); expect(chapters.first).to_have_attribute('href', '#/hb2/physiology/summary/' + SHOWN[0]); page('summaries')
     # nothing stands in for a missing summary
-    assert chapters.count() == sum(1 for t in SHOWN if READING[t].get('summary'))
+    assert chapters.count() == sum(1 for t in SHOWN if LEARN[t].get('summary'))
     seg('Breakdowns')
     # bookmarks
     b1 = p.locator('.saver').first; b1.click(); expect(b1).to_have_attribute('aria-pressed', 'true'); assert [m['s'] for m in get('dq.marks')] == [SHOWN[0]]

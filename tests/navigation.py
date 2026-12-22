@@ -76,8 +76,8 @@ def run(browser, width):
     tab('Study'); at('#/study', 'Study'); y(s)
     # Study: category, course and place are kept; reader and back
     p.locator('[data-v="sum"]').evaluate('e=>e.click()'); expect(p.locator('.cats [aria-pressed="true"]')).to_have_text('Summaries'); y(s)
-    link = p.locator('.tlist a[data-read]', has_text='The Cardiac Cycle'); assert link.get_attribute('href').endswith('#/physiology/cvs/cardiac-cycle?section=12-chapter-essentials')
-    link.click(); p.locator('h1', has_text='reader').wait_for(); p.locator('#up').click(); p.wait_for_timeout(700); at('#/study', 'Study'); expect(p.locator('.cats [aria-pressed="true"]')).to_have_text('Summaries')
+    p.locator('.tlist a', has_text='The Cardiac Cycle').click(); at(P + '/summary/cardiac-cycle'); p.go_back(); at('#/study', 'Study'); y(s)
+    p.locator('.tlist a', has_text='The Cardiac Cycle').click(); p.locator('.srcs a').first.click(); p.locator('h1', has_text='reader').wait_for(); p.locator('#up').click(); p.wait_for_timeout(700); at(P + '/summary/cardiac-cycle'); system(); at('#/study', 'Study'); expect(p.locator('.cats [aria-pressed="true"]')).to_have_text('Summaries')
     system(); p.wait_for_timeout(300); assert '/breakdowns/' not in p.url; expect(p.locator('.tabbar')).to_have_count(1) # not back into the reader
     tab('Home') if p.evaluate('location.hash') != '#/home' else None; at('#/home', 'Home')
     p.goto(root + P + '/study/grp-cv-cycle'); p.locator('.topicsheet a[data-read]').first.click(); p.locator('h1', has_text='reader').wait_for(); p.go_back(); at(P, 'Home'); expect(p.locator('.topicsheet')).to_have_count(0)

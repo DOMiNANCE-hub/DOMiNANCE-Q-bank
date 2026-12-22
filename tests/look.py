@@ -15,6 +15,7 @@ server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
 Thread(target=server.serve_forever, daemon=True).start()
 root = f'http://127.0.0.1:{server.server_port}/'
 SHOTS = os.environ.get('SHOTS')
+# large text needs 3:1 where small text needs 4.5:1, so its ratio is scaled to compare
 # lowest contrast between visible text and the flat colour behind it, for text drawn on the page background or a plain colour
 CONTRAST = """()=>{const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});c.canvas.width=c.canvas.height=1;
 const px=(s,b)=>{c.fillStyle=b?`rgb(${b})`:'#fff';c.fillRect(0,0,1,1);c.fillStyle=s;c.fillRect(0,0,1,1);return [...c.getImageData(0,0,1,1).data].slice(0,3)};
@@ -22,7 +23,7 @@ const L=r=>{const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;return .21
 const page=px(getComputedStyle(document.documentElement).getPropertyValue('--bg2').trim());let low=[99,''];
 document.querySelectorAll('#app *').forEach(e=>{if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||!e.offsetParent||e.closest('.hhero,.brand,.tabbar,[aria-hidden=true],[disabled],.soon'))return;
 let chain=[],x=e,skip=false;while(x&&x!==document.body){const s=getComputedStyle(x);if(s.backgroundImage!=='none')skip=true;chain.unshift(s.backgroundColor);x=x.parentElement}if(skip)return;
-let b=page;chain.forEach(k=>{b=px(k,b)});const t=px(getComputedStyle(e).color,b),a=L(t),d=L(b),r=(Math.max(a,d)+.05)/(Math.min(a,d)+.05);if(r<low[0])low=[+r.toFixed(2),e.textContent.trim().slice(0,30)]});return low}"""
+let b=page;chain.forEach(k=>{b=px(k,b)});const t=px(getComputedStyle(e).color,b),a=L(t),d=L(b);let r=(Math.max(a,d)+.05)/(Math.min(a,d)+.05);const f=getComputedStyle(e),z=parseFloat(f.fontSize);if(z>=24||z>=18.66&&+f.fontWeight>=700)r*=1.5;if(r<low[0])low=[+r.toFixed(2),e.textContent.trim().slice(0,30)]});return low}"""
 
 exe = '/opt/pw-browsers/chromium' if Path('/opt/pw-browsers/chromium').exists() else which('google-chrome')
 with sync_playwright() as pw:
@@ -63,12 +64,12 @@ with sync_playwright() as pw:
     # every theme stays readable in both modes
     for colour in ('', 'amethyst', 'eden', 'aurelia', 'blossom'):
         for mode in ('light', 'dark'):
-            p = new(); p.add_init_script(f"localStorage.setItem('dq.theme','\"{mode}\"');localStorage.setItem('dq.colour','\"{colour}\"')")
-            for name, url in (('home', '#/hb2'), ('course', '#/hb2/physiology'), ('settings', '#/settings'), ('study', '#/study'), ('qbank', '#/hb2/physiology/curated'), ('quiz', '#/hb2/physiology/study/grp-cv-cycle')):
-                p.goto(root + url); expect(p.locator('h1').first).to_be_visible()
+            p = new(); p.add_init_script(f"localStorage.setItem('dq.theme','\"{mode}\"');localStorage.setItem('dq.colour','\"{colour}\"');localStorage.setItem('dq.year','\"hb2\"');localStorage.setItem('dq.revise.hb2',JSON.stringify({{ids:['hb2/physiology/ecg','hb2/physiology/heart-sounds'],at:null}}))")
+            for name, url in (('home', '#/hb2'), ('course', '#/hb2/physiology'), ('settings', '#/settings'), ('study', '#/study'), ('qbank', '#/hb2/physiology/curated'), ('check', '#/hb2/physiology/check/cardiac-cycle'), ('summary', '#/hb2/physiology/summary/heart-sounds'), ('revise', '#/study/revise'), ('quiz', '#/hb2/physiology/study/grp-cv-cycle')):
+                p.goto(root + url); p.wait_for_timeout(200); expect(p.locator('h1,.revhead h2').first).to_be_visible()
                 if name == 'quiz':
                     p.locator('[data-a="topicgo"][data-v="curated"]').click(); p.locator('[data-a="start"]').click(); p.locator('.opt').first.click()
-                low = p.evaluate(CONTRAST); lows.append((round(low[0], 1), colour or 'classic', mode, name, low[1])); assert low[0] >= 3.5, (colour, mode, name, low)
+                low = p.evaluate(CONTRAST); lows.append((round(low[0], 1), colour or 'classic', mode, name, low[1])); assert low[0] >= 4.5, (colour, mode, name, low)
 
                 if SHOTS: p.wait_for_timeout(60); p.screenshot(path=f'{SHOTS}/{colour or "classic"}-{mode}-{name}.png')
             p.context.close()

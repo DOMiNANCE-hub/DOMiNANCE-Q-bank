@@ -240,7 +240,7 @@ def run(browser, width, scheme='light'):
 with sync_playwright() as pw:
     exe = os.environ.get('CHROME') or which('google-chrome') or which('chromium')
     b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
-    for width, scheme in [(320, 'light'), (390, 'light'), (390, 'dark'), (1280, 'light')]:
+    for width, scheme in [(320, 'light'), (390, 'light'), (390, 'dark'), (820, 'light'), (1280, 'light')]:
         if sys.argv[1:] and str(width) not in sys.argv[1:]: continue  # optional widths, to run them side by side
         run(b, width, scheme)
     b.close()
