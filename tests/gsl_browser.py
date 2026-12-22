@@ -195,6 +195,13 @@ with sync_playwright() as p:
     ok(page.locator('.g-brow', has_text='Image identification').count() == 1, 'results split by exam section')
     shot(page, '10-exam-results')
 
+    # account sync interface: merge keeps the most seen and the latest state
+    merged = page.evaluate("""() => { const e = DQGSL.exportProgress(), id = Object.keys(e.s)[0];
+      const remote = { v: 1, s: { [id]: Object.assign({}, e.s[id], { seen: e.s[id].seen + 5, last: Date.now() + 1000, streak: 9 }), 'gsl-x-new': { seen: 1, ok: 1, bad: 0, streak: 1, due: 0, last: 1 } }, t: {}, marks: { 'gsl-p017-good': 1 }, hist: [] };
+      DQGSL.importProgress(remote); const p = DQGSL.exportProgress();
+      return [p.s[id].seen === e.s[id].seen + 5, p.s[id].streak === 9, !!p.s['gsl-x-new'], !!p.marks['gsl-p017-good'], DQGSL.importProgress({ v: 2 }) === false]; }""")
+    ok(all(merged), 'progress export and merge work ' + str(merged))
+
     # every DRS 159 picture and the JSON load
     bad = page.evaluate("""async () => { const G = DQGSL._data(); const out = [];
       for (const s of G.signs) { const r = await fetch(s.img); if (!r.ok) out.push(s.img); } return out; }""")

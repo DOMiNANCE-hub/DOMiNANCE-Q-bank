@@ -12,7 +12,7 @@ Status: a working prototype on branch `gsl-drs159`. It opens at `#/gsl` and is n
 | `data/gsl/drs159-sentences.json` | New | 14 gloss-reading drills |
 | `img/gsl/159/*.webp` | New | 435 pictures, 3.3 MB |
 | `tools/gsl/*` | New | Build script, overrides, proofread descriptions |
-| `tests/gsl_browser.py` | New | 45 checks at 360 px and 320 px: marking rules, resume, mock, offline-safe loading, no text under 12 px |
+| `tests/gsl_browser.py` | New | 46 checks at 360 px and 320 px: marking rules, resume, mock, offline-safe loading, no text under 12 px |
 | `app.js` | **Shared, +19 lines** | `#/gsl` route, lazy loader, click, keyboard and render hooks, the "busy" check so an update never reloads during a GSL session. This mirrors the existing `sc` wiring line for line. |
 | `sw.js` | **Shared, +15 lines** | Cache-first for `/img/gsl/` in its own cache, `dq-gsl-img-v1`, which survives releases. `CACHE` bumped to `dq-v187`. |
 
@@ -42,7 +42,7 @@ DQGSL.exportProgress() -> dq.gsl.v1 object
 DQGSL.importProgress(remote)   // merge per record: keep the higher seen; later "last" wins for streak and due
 ```
 
-These are not built yet, because the account system belongs to the main app. The record format is ready for them.
+Both functions are in `gsl.js` and covered by `tests/gsl_browser.py`. Nothing calls them yet: the account system belongs to the main app, which decides when to upload and download.
 
 ## Offline behaviour
 

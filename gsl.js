@@ -641,5 +641,22 @@
   }, true);
   window.addEventListener('pagehide', () => { saveTyped(); saveRun(); });
 
-  window.DQGSL = { view, after, click, keydown, stop: stopTimer, _mark: mark, _norm: norm, _data: () => G };
+  /* ---------- account sync interface (for the main app's account system; nothing calls it yet) ---------- */
+  function exportProgress() { return P(); }
+  function importProgress(remote) {
+    if (!remote || remote.v !== 1) return false;
+    const p = P();
+    ['s', 't'].forEach(b => Object.keys(remote[b] || {}).forEach(id => {
+      const a = p[b][id], r = remote[b][id];
+      if (!a) { p[b][id] = r; return; }
+      const newer = (r.last || 0) > (a.last || 0) ? r : a;
+      p[b][id] = Object.assign({}, newer, { seen: Math.max(a.seen, r.seen), ok: Math.max(a.ok, r.ok), bad: Math.max(a.bad, r.bad) });
+    }));
+    Object.keys(remote.marks || {}).forEach(id => { if (!p.marks[id]) p.marks[id] = remote.marks[id]; });
+    const h = (p.hist || []).concat(remote.hist || []), seen = new Set();
+    p.hist = h.filter(x => { const k = x.at + x.label; if (seen.has(k)) return false; seen.add(k); return true; }).sort((x, y) => y.at - x.at).slice(0, 20);
+    saveP(p); return true;
+  }
+
+  window.DQGSL = { view, after, click, keydown, stop: stopTimer, exportProgress, importProgress, _mark: mark, _norm: norm, _data: () => G };
 })();
