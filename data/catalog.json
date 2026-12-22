@@ -38,7 +38,24 @@
        "id": "cell-structure",
        "title": "Cell Structure",
        "icon": "microscope",
-       "status": "soon"
+       "status": "live",
+       "collSub": {
+        "past": "2021 mid-semester and an end of semester paper",
+        "curated": "Written from the lecture slides. Not past questions."
+       },
+       "systems": [
+        {
+         "id": "cell-structure",
+         "title": "Cell Structure",
+         "topics": "data/cell-structure/topics.json",
+         "past": [
+          "data/cell-structure/cell-past.json"
+         ],
+         "curated": [
+          "data/cell-structure/cell-curated.json"
+         ]
+        }
+       ]
       },
       {
        "id": "medical-genetics",

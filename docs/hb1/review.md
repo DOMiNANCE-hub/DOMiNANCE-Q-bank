@@ -101,3 +101,39 @@ Live: 56 past questions (mid-semester and lecturer quizzes 1 to 7) and 101 other
 | Sample 4 and 29 | wording is cut off at source |
 | Sample 53 | cancelling a factor and dividing first are both sound |
 | Sample 55 | repeats sample 52 |
+
+## Cell Structure (BIOL 151)
+
+- Past questions: 123, from the 2021 mid-semester paper (60 questions) and an end of semester paper (120 questions, year not printed). A question that appears in both papers is shown once and names both.
+- Originals: 48, written from the 2025 lecture slides.
+- The scans carry student answer marks, and the two marked copies disagree with each other in places. They were not used as a key. Each answer was worked out from the lecture slides.
+- Pages with questions 60 to 66 of the end of semester paper are missing from the scan.
+- Two questions listed the same choice twice. One copy was removed and the explanation says so.
+- The three figures were redrawn from the papers.
+- Fifteen textbook practice questions were left out because they are not from this course.
+
+| Held | Reason |
+|---|---|
+| Mid-semester 1 | all four statements are true, and it asks for the one that is not |
+| Mid-semester 4 and 5 | the choices give the filters the wrong job, or two choices fit |
+| Mid-semester 13 | the right choice (contrast) is missing. Question 41 asks the same thing correctly |
+| Mid-semester 33, end of semester 56 | "in focus when the working distance changes" is treated as true in one question and not in the other |
+| Mid-semester 35 | a choice is cut short and another is also untrue |
+| Mid-semester 56 | internal organisation and size of organelles both fit |
+| End of semester 1 | UV is or is not a light microscope, depending on the definition |
+| End of semester 9 | slides say 100 trillion cells, newer estimates say 37.2 trillion, and both are listed |
+| End of semester 19 | simple and compound, or light and electron, both fit |
+| End of semester 20 | focal length is not the same as any listed choice |
+| End of semester 31 | cryptosome and mitosome are names for the same organelle |
+| End of semester 41 | haematoxylin stains nuclei blue or purple, and no choice has all three right |
+| End of semester 44 | the marked copies disagree and two choices fit |
+| End of semester 57 | two statements are false but no choice pairs them |
+| End of semester 59 | the condenser also affects resolution |
+| End of semester 67 | two basic stains are listed |
+| End of semester 76 | the right word (homogenate) is missing |
+| End of semester 81 | two choices could be the odd one |
+| End of semester 85 | the slides give no main disadvantage that matches a choice |
+| End of semester 114 | two choices say the same thing |
+| End of semester 115 | slides say UV light, and blue light is also used |
+| End of semester 118 | the slides give only an upper limit |
+| End of semester 119 | the meaning of "denser protoplasm" is not in the slides |
