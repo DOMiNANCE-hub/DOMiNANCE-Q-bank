@@ -54,7 +54,7 @@ const DATA = [
 self.addEventListener('install', e => {
   self.skipWaiting();
   // only the app shell on install; the question files are warmed later, one at a time, when the page is idle
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'no-cache' })))));
 });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dq-v') && k !== CACHE && k !== IMAGE_CACHE && k !== TOPICS).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 let warming = false;

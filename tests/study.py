@@ -57,9 +57,9 @@ def run(browser, width, scheme):
     assert chapters.count() == sum(1 for t in SHOWN if READING[t].get('summary'))
     seg('Breakdowns')
     # bookmarks
-    b1 = p.locator('.bmk').first; b1.click(); expect(b1).to_have_attribute('aria-pressed', 'true'); assert [m['s'] for m in get('dq.marks')] == [SHOWN[0]]
+    b1 = p.locator('.saver').first; b1.click(); expect(b1).to_have_attribute('aria-pressed', 'true'); assert [m['s'] for m in get('dq.marks')] == [SHOWN[0]]
     p.reload(); p.locator('[data-a="stmarks"]').click(); expect(p.locator('.tlist.boxed li')).to_have_count(1); page('bookmarks')
-    p.locator('.bmk').first.click(); expect(p.get_by_text('Tap the bookmark')).to_be_visible(); p.locator('[data-a="stmarks"]').click()
+    p.locator('.saver').first.click(); expect(p.get_by_text('Tap the bookmark')).to_be_visible(); p.locator('[data-a="stmarks"]').click()
     # search finds a chapter, a section and a term
     p.locator('[data-a="stfind"]').click(); p.locator('#stq').fill('cardiac'); expect(p.locator('#stout .tlist a').first).to_be_visible(); expect(p.locator('#stout .terms button').first).to_be_visible(); page('find')
     p.locator('#stq').fill('zzzz'); expect(p.locator('#stout')).to_contain_text('Nothing matches'); p.locator('[data-a="stfind"]').click()

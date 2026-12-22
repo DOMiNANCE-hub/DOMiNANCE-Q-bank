@@ -1002,8 +1002,8 @@ body.swiping{user-select:none;-webkit-user-select:none}body.swiping #app>.wrap{w
 .hbtns{display:flex;align-items:center;gap:8px}
 .homebar .brand .word{font-size:20px;letter-spacing:1.3px}
 .iconbtn{min-width:44px;height:44px}
-.streak{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 11px;border-radius:14px;background:var(--gold-tint);text-decoration:none;font-size:15px}
-.streak svg{width:19px;height:19px;color:#d97706}.streak.off{background:var(--panel2);color:var(--muted)}.streak.off svg{color:inherit}
+.dayrun{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 11px;border-radius:14px;background:var(--gold-tint);text-decoration:none;font-size:15px}
+.dayrun svg{width:19px;height:19px;color:#d97706}.dayrun.off{background:var(--panel2);color:var(--muted)}.dayrun.off svg{color:inherit}
 .bell{position:relative}.bell .dot{position:absolute;right:9px;top:8px;width:10px;height:10px;border-radius:50%;background:#dc2626;border:2px solid var(--sheet)}
 .avatar{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--primary);color:var(--on-primary);font-weight:800;font-size:17px;text-decoration:none}.avatar svg{width:22px;height:22px}
 .avatar.big{width:72px;height:72px;font-size:29px}.avatar.big svg{width:34px;height:34px}
@@ -1037,7 +1037,8 @@ body.swiping{user-select:none;-webkit-user-select:none}body.swiping #app>.wrap{w
 .pmore{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:650;color:var(--accent)}.pmore svg{flex:none;width:16px;height:16px}
 .dside .installrow{margin-top:14px}
 @media(min-width:1000px){.dash{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);gap:28px;align-items:start}.fy{min-height:158px;padding:16px}.fy b{font-size:17px}.fy small{font-size:13px}.mc{min-height:178px;padding:15px}.mc .art{width:112px;height:112px;top:9px}.mc .ct{font-size:16.5px}.dash h2:first-child{margin-top:4px}}
-@media(max-width:359px){.foryou,.mycourses{gap:7px}.fy{padding:10px 8px;min-height:126px}.fy b{font-size:13.5px}.mc{padding:9px 8px;min-height:116px}.mc .ct{font-size:12.5px}.hbtns{gap:5px}.homebar .brand .word{font-size:17px;letter-spacing:.7px}.streak{padding:0 8px}}
+@media(max-width:399px){.mc{padding-inline:8px 6px}.mc .ct{font-size:12.5px;letter-spacing:-.035em}}
+@media(max-width:359px){.seg.cats{gap:4px}.cats button{font-size:12.5px;letter-spacing:-.02em;padding:0 2px}.foryou,.mycourses{gap:7px}.fy{padding:10px 8px;min-height:126px}.fy b{font-size:13.5px}.mc{padding:9px 8px;min-height:116px}.mc .ct{font-size:11.5px;letter-spacing:-.04em}.hbtns{gap:5px}.homebar .brand .word{font-size:17px;letter-spacing:.7px}.dayrun{padding:0 8px}}
 .unf{display:flex;align-items:center;gap:8px}.unf .tile{flex:1;min-width:0}.unf .iconbtn{flex:none}
 .years.two{grid-template-columns:repeat(2,minmax(0,1fr))}button.year{font:inherit;color:inherit;cursor:pointer}.namein{margin:6px 0 2px;max-width:420px}
 .idcard{display:flex;align-items:center;gap:16px;margin:14px 0;padding:16px;border:1px solid var(--edge);border-radius:20px;background:var(--card)}.idcard>div{flex:1;min-width:0}.idcard p{margin:6px 0 0;font-size:14px;color:var(--muted)}
@@ -1054,11 +1055,11 @@ body[data-view="topic"]{overflow:hidden}
 .overlay.side .sheet.still{animation:none}
 
 /* Study */
-.cats{margin-bottom:12px}.cats button{min-height:46px;font-size:14.5px;font-weight:700}
+.cats{margin-bottom:12px}.seg.cats{display:grid;grid-template-columns:repeat(3,1fr)}.cats button{min-width:0;padding:0 4px;min-height:46px;font-size:14.5px;font-weight:700}
 .coursepick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.coursepick .chip{min-height:44px}
 .contread{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--edge);border-radius:18px;background:var(--card);text-decoration:none}.contread .txt{flex:1;min-width:0;display:grid;gap:1px}.contread b{font-size:15.5px;line-height:1.3}.contread small{font-size:12.5px;color:var(--muted)}.contread>svg{flex:none;width:17px;height:17px;color:var(--muted)}
-.tlist li{position:relative}.tlist li:has(.bmk){display:flex;align-items:center;padding-right:8px}.tlist li:has(.bmk) a{flex:1;min-width:0}
-.bmk{flex:none;border:0;background:none;box-shadow:none;color:var(--muted)}.bmk[aria-pressed="true"]{color:var(--accent)}.bmk[aria-pressed="true"] svg,.hbtns .iconbtn[aria-pressed="true"] svg path{fill:currentColor}
+.tlist li{position:relative}.tlist li:has(.saver){display:flex;align-items:center;padding-right:8px}.tlist li:has(.saver) a{flex:1;min-width:0}
+.saver{flex:none;border:0;background:none;box-shadow:none;color:var(--muted)}.saver[aria-pressed="true"]{color:var(--accent)}.saver[aria-pressed="true"] svg,.hbtns .iconbtn[aria-pressed="true"] svg path{fill:currentColor}
 .hbtns .iconbtn[aria-pressed="true"]{color:var(--accent);border-color:var(--primary)}
 .tlist.boxed{background:var(--card);border:1px solid var(--edge);border-radius:18px;overflow:hidden}
 .az{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}.az button{min-width:44px;height:44px;border:1px solid var(--edge);border-radius:12px;background:var(--card);font-weight:700}
@@ -1067,3 +1068,8 @@ body[data-view="topic"]{overflow:hidden}
 .termsheet .def{margin:10px 0 12px;color:var(--text);font-size:16px;line-height:1.6}.termsheet .mix{padding:10px 12px;border-radius:12px;background:var(--gold-tint);color:var(--text);font-size:14.5px}.reltitle{margin:16px 0 8px!important}.termsheet .chips{display:flex;flex-wrap:wrap;gap:8px}.termsheet .chip{min-height:44px}
 .contin{margin-bottom:16px}.contin h2,.dash h2:first-child{margin-top:6px}
 .crumbs .back{width:44px;height:44px;border-radius:13px}.crumbs .back svg{width:19px;height:19px}.crumbs a:not(.back){display:inline-flex;align-items:center;min-height:36px}
+
+.mycourses+h2,.mycourses~h2{margin-top:24px}
+[data-theme="dark"] .dayrun:not(.off){color:var(--ink)}
+@media(max-width:999px){.dside h2:first-child{margin-top:24px}}
+:is(a,button,summary):focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}:is(.tlist,.terms,.sysbox,.seg) :is(a,button,summary):focus-visible{outline-offset:-3px}

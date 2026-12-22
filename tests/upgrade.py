@@ -1,0 +1,57 @@
+"""A student moves from an earlier version of the app to this one. Run from the repository root.
+The earlier version is taken from git (default origin/main, which is live; pass another commit to change it).
+Checks that nothing they saved is lost, that the new version also opens offline, and that a version left in the cache by
+another branch does not stay in use. Needs Python Playwright and Chromium/Chrome."""
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from pathlib import Path
+from shutil import which
+import json, re, subprocess, sys, tempfile
+from playwright.sync_api import sync_playwright, expect
+
+ref = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
+old = tempfile.mkdtemp(); new = str(Path('.').resolve()); where = [old]
+subprocess.run(f'git archive {ref} | tar x -C {old}', shell=True, check=True)
+name = lambda d: re.search(r"CACHE\s*=\s*'([^']+)'", Path(d, 'sw.js').read_text(encoding='utf8')).group(1)
+print('from', name(old), 'to', name(new)); assert name(old) != name(new)
+
+class Site(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+    def end_headers(self): # what the host sends
+        self.send_header('Cache-Control', 'public, max-age=0, must-revalidate'); super().end_headers()
+    def translate_path(self, path):
+        self.directory = where[0]; return super().translate_path(path)
+
+server = ThreadingHTTPServer(('127.0.0.1', 0), Site); Thread(target=server.serve_forever, daemon=True).start()
+root = f'http://127.0.0.1:{server.server_port}/'
+qs = [q for q in json.loads(Path('data/physiology/cvs-curated.json').read_text(encoding='utf8'))['questions'] if q['type'] == 'single-best'][:3]
+exe = '/opt/pw-browsers/chromium' if Path('/opt/pw-browsers/chromium').exists() else which('google-chrome')
+with sync_playwright() as pw:
+    b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
+    ctx = b.new_context(viewport={'width': 390, 'height': 800}, is_mobile=True, has_touch=True); p = ctx.new_page(); p.set_default_timeout(15000); errors = []
+    p.on('pageerror', lambda e: errors.append(str(e)))
+    caches = lambda: p.evaluate('caches.keys()')
+    # the earlier version, used for real: pick the class, start a quiz, answer one question
+    p.goto(root); p.wait_for_function('!!navigator.serviceWorker.controller || navigator.serviceWorker.ready.then(()=>true)')
+    p.evaluate("()=>{localStorage.setItem('dq.year','\"hb2\"');localStorage.setItem('dq.theme','\"dark\"');localStorage.setItem('dq.sc.deck','{\"kept\":{\"r\":\"got\",\"due\":1,\"n\":1,\"streak\":1}}')}")
+    p.goto(root + '#/hb2/physiology/curated'); p.reload(); p.locator('.folder, details').first.wait_for()
+    p.evaluate("""([ids])=>localStorage.setItem('dq.save.hb2/physiology',JSON.stringify({courseKey:'hb2/physiology',courseTitle:'Physiology',route:{year:'hb2',sem:null,course:'physiology',courseSem:null,coll:'curated'},coll:'curated',label:'Before the update',settings:{marking:'go',markOn:'tap',xpo:false,timer:'off'},qids:ids,order:{},ans:{[ids[0]]:'A'},marked:{},flags:{},idx:1,elapsed:42,limit:null,seen:{},used:[],finished:false,started:1,savedAt:Date.now()}))""", [[q['id'] for q in qs]])
+    before = p.evaluate('()=>Object.assign({},localStorage)'); assert name(old) in caches(), caches()
+    p.evaluate("caches.open('dq-v187').then(c=>c.put('/app.js',new Response('broken')))") # another branch used this number
+
+    where[0] = new
+    p.goto(root + '#/home'); p.reload()
+    p.wait_for_function('n=>caches.keys().then(k=>k.includes(n)&&k.length===1)', arg=name(new), timeout=60000)
+    p.wait_for_timeout(1500); p.reload(); expect(p.locator('.fy.go')).to_contain_text('Before the update') # the app reloads itself once
+    p.wait_for_timeout(500)
+    after = p.evaluate('()=>Object.assign({},localStorage)')
+    lost = {k for k, v in before.items() if after.get(k) != v}; assert not lost, lost
+    # and with no connection at all, once the app has fetched the question files again (it starts about 6 s after opening)
+    p.wait_for_function('u=>caches.match(u).then(r=>!!r)', arg='./img/hb1/tlc.svg', timeout=90000)
+    ctx.set_offline(True); p.reload(); expect(p.locator('.fy.go')).to_contain_text('Before the update')
+    p.locator('.fy.go').click(); expect(p.locator('.qstem')).to_be_visible()
+    p.goto(root + '#/study'); expect(p.locator('.tlist a').first).to_be_visible()
+    p.locator('[data-a="stcat"][data-v="gloss"]').click(); expect(p.locator('.az')).to_be_visible()
+    assert not errors, errors
+    b.close(); print('upgrade ok')

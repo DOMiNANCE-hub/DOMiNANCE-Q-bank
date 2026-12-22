@@ -49,7 +49,7 @@ def run(browser, width, scheme='light'):
     expect(p.locator('.pmore')).to_contain_text('your progress will show here')
     expect(p.locator('.fy')).to_have_count(3); expect(p.locator('.fy').first).to_contain_text('Get Started'); expect(p.locator('.more')).to_have_count(0)
     expect(p.locator('.fy.cards')).to_contain_text('All caught up'); expect(p.locator('.fy.arena')).to_contain_text('Challenge a friend')
-    expect(p.locator('.streak')).to_have_text('0'); expect(p.locator('.bell .dot')).to_have_count(0)
+    expect(p.locator('.dayrun')).to_have_text('0'); expect(p.locator('.bell .dot')).to_have_count(0)
     tops = [b.bounding_box() for b in p.locator('.fy').all()]; assert len({round(b['y']) for b in tops}) == 1 and all(b['x'] + b['width'] <= width for b in tops), tops
     for sample in ['XP', 'League', 'Recent scores', 'Steeplechase', 'challenged you']:
         assert sample not in p.locator('#app').inner_text(), sample

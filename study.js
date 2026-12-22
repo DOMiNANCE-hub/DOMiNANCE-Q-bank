@@ -21,7 +21,7 @@
   const chapter = (ck, s, n) => {
     const c = S().reading[s], sum = cat() === 'sum'; if (!c || (sum && !c.summary)) return '';
     return '<li><a data-read href="' + esc(readHref(ck, s, sum ? c.summary : '')) + '"><span class="tn">' + n + '</span><span class="txt"><b>' + esc(c.title) + '</b>' + (!sum && done().includes(s) ? '<small>Reviewed</small>' : '') + '</span></a>' +
-      '<button class="iconbtn bmk" data-a="stmark" data-c="' + esc(ck) + '" data-s="' + esc(s) + '" aria-pressed="' + marked(s) + '" aria-label="Bookmark ' + esc(c.title) + '">' + I.mark + '</button></li>';
+      '<button class="iconbtn saver" data-a="stmark" data-c="' + esc(ck) + '" data-s="' + esc(s) + '" aria-pressed="' + marked(s) + '" aria-label="Bookmark ' + esc(c.title) + '">' + I.mark + '</button></li>';
   };
   function sections(ck) {
     const b = S().links[ck], sys = (D.courseRootObj(D.routeFromKey(ck)).systems || []).find(x => x.id === b.system), open = ui().open || (ui().open = [b.system]);

@@ -40,7 +40,33 @@ These are working defaults and sit in one line of `app.js` (`GAPS`, `REVIEW_MAX`
 - Older mixed Biochemistry sessions store records under `hb2/biochemistry`. They are kept but not shown, because that key has no semester.
 - Offline: `data/study.json` must join the service worker's list at release. Breakdowns open on their own site.
 
+## Tabs, Back and swiping
+
+`nav.js` gives each tab its own stack of pages, with scroll place, open sections, filters and searches, in `sessionStorage` `dq.nav`. Nothing in it is a student record. The browser gets one history entry per step inside a tab and none for a change of tab, so Back always means one step back in this tab; from a tab's main page it goes to Home, and from Home it leaves the app. Tapping the lit tab returns to its main page, then to the top.
+
+- Call `DQ.nav.go(address)` or use an ordinary `#/` link. Never set `location.hash` or call `history.pushState` elsewhere.
+- Sheets and side panels are entries too (`over: true`), so Back closes them first. Keep small choices a page should remember in `nav.ui()`.
+- An address from outside gets the page under it (`arrive`). A panel address opens its course below the panel.
+- Swiping starts from a touch, not within 24 px of the edge (the phone's own Back gesture), and not on inputs, wide tables, open sheets or images. Add `data-noswipe` to anything new that uses a sideways finger.
+- Pages of another class or semester show a notice and open nothing. This is a view of the app, not protection: question files are public.
+
+## Home and Study
+
+`forYou` in `app.js` picks the first card: the newest unfinished activity (quiz, Steeplechase or chapter), then mistakes due, then a course to start. The bell lists real cards and questions due today, nothing else. When Arena exists, `window.DQArena = { home(), challenge(courseKey, topicId) }` fills its Home card and adds "Challenge a friend" to the topic panel; until then the card says "Opening later" and the panel leaves the row out.
+
+`study.js` lists what the reader has. `data/reading.json` (chapter titles, sections with word counts, the Chapter Essentials section) and `data/glossary.json` (the reader's own definitions) are built from the Breakdowns repository by `python3 editor/reading.py <path to it>`; run it again when chapters change. Summaries open a chapter at its Chapter Essentials section. "About N min left" is the words after the saved section at 200 a minute.
+
+| Key | Holds |
+|---|---|
+| `dq.name` | First name for the greeting, optional, this device only |
+| `dq.bell` | Day and count last seen, for the dot on the bell |
+| `dq.marks` | Bookmarked chapters: `{ c: course key, s: chapter id, at }` |
+| `dq.terms` | Ids of the last 12 glossary terms opened |
+| `dq.study.<class>` | Course last chosen in Study |
+
 ## Tests
+
+`tests/navigation.py` covers tabs, Back and swiping, `tests/study.py` Study and the topic panel, and `tests/upgrade.py [commit]` a student moving from the live version or from any commit.
 
 `node tests/progress.test.cjs` and `python3 tests/study.py`.
 
@@ -73,7 +99,7 @@ Free Practice changes no dates or statuses. The gaps, the typed check rule and t
 | Key | Holds |
 |---|---|
 | `dq.theme` | `light` or `dark`. Absent means follow the device |
-| `dq.colour` | `amethyst`, `eden`, `aurelia` or `blossom`. Absent means Classic |
+| `dq.colour` | `amethyst`, `eden`, `aurelia` or `blossom`. Absent means Classic. The student sees Violet, Emerald, Amber and Rose; the stored words stay as they were |
 | `dq.text` | `large` or `larger` question text |
 | `dq.motion` | `reduce` |
 

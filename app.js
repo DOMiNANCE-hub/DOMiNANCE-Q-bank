@@ -255,7 +255,8 @@
         try { await loadCourseOnce(courseKeyOf(r), selectedCourse); } catch (e) { $app.innerHTML = '<div class="wrap"><p class="banner">Questions could not load. Check your connection and refresh.</p></div>'; return; }
       }
     }
-    if (['home', 'course', 'topic'].includes(r.view)) { await loadStudyLinks(); if (S.route !== r) return; }
+    if (['course', 'topic'].includes(r.view) || (r.view === 'home' && localStorage.getItem('dom-last'))) { // Home needs it only for a chapter already started
+      await loadStudyLinks(); if (S.route !== r) return; }
     if (r.view === 'study') { try { await Promise.all([loadStudyLinks(), loadStudy()]); if (S.route === r) await window.DQStudy.ready(r); } catch (e) { if (S.route === r) { $app.innerHTML = wrap(tabHead('Study') + '<p class="banner">Study could not load. Check your connection and refresh.</p>') + navHtml('study'); nav.lit(); } return; } if (S.route !== r) return; }
     if (r.view === 'flashcards') { try { await loadCards(); } catch (e) { $app.innerHTML = wrap(tabHead('Flashcards') + '<p class="banner">Flashcards could not load. Check your connection and refresh.</p>') + navHtml('flashcards'); nav.lit(); return; } if (S.route !== r) return; if (how !== 'stay') window.DQCards.enter(); }
     if (r.view === 'progress') {
@@ -549,7 +550,7 @@
   function homeBar(y) {
     const b = bellNow(), days = dayStreak(store.get('dq.days', {}), store.get('dq.carddays', {})), name = store.get('dq.name', ''), unread = b.n && store.get('dq.bell', '') !== b.mark;
     return '<header class="topbar homebar"><a class="brand" href="#/home" style="-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" aria-label="DOMiNANCE home"><span class="word" aria-hidden="true">DOM<i>i</i>NANCE</span></a><span class="hbtns">' +
-      '<a class="streak' + (days ? '' : ' off') + '" href="#/progress" aria-label="' + plural(days, 'day') + ' in a row">' + I.flame + '<b>' + days + '</b></a>' +
+      '<a class="dayrun' + (days ? '' : ' off') + '" href="#/progress" aria-label="' + plural(days, 'day') + ' in a row">' + I.flame + '<b>' + days + '</b></a>' +
       '<button class="iconbtn bell" data-a="sheet" data-v="bell" aria-label="Notifications' + (unread ? ', new' : '') + '">' + I.bell + (unread ? '<i class="dot" aria-hidden="true"></i>' : '') + '</button>' +
       '<a class="avatar" href="#/profile" aria-label="Profile">' + (name ? esc([...name][0].toUpperCase()) : I.user) + '</a></span></header>';
   }
@@ -1671,6 +1672,14 @@
       a.ans[id] = Object.assign({}, a.ans[id], { [t.dataset.part]: t.value }); S.inlineErr = ''; persistAttempt();
     }
     if (t.id === 'tmin') { st.timerMin = t.value; putSetup(st); }
+  });
+  // An open sheet or panel keeps the Tab key inside it.
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const box = [...document.querySelectorAll('.overlay [role="dialog"]')].pop(); if (!box) return;
+    const all = [...box.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea')].filter(x => x.offsetParent), at = document.activeElement;
+    if (!all.length) return;
+    if (!box.contains(at) || at === (e.shiftKey ? all[0] : all[all.length - 1]) || (e.shiftKey && !all.includes(at))) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); }
   });
   document.addEventListener('keydown', e => {
     if (S.route && S.route.view === 'sc' && window.DQSC) { window.DQSC.keydown(e); return; }
