@@ -32,6 +32,14 @@ with sync_playwright() as pw:
     ctx = b.new_context(viewport={'width': 390, 'height': 800}, is_mobile=True, has_touch=True); p = ctx.new_page(); p.set_default_timeout(15000); errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     caches = lambda: p.evaluate('caches.keys()')
+    def until(js, arg): # the page may reload itself while we wait
+        for _ in range(180):
+            try:
+                if p.evaluate(js, arg): return
+            except Exception as e:
+                if 'context' not in str(e): raise
+            p.wait_for_timeout(500)
+        raise AssertionError(('never happened', js, arg))
     # the earlier version, used for real: pick the class, start a quiz, answer one question
     p.goto(root); p.wait_for_function('!!navigator.serviceWorker.controller || navigator.serviceWorker.ready.then(()=>true)')
     p.evaluate("()=>{localStorage.setItem('dq.year','\"hb2\"');localStorage.setItem('dq.theme','\"dark\"');localStorage.setItem('dq.sc.deck','{\"kept\":{\"r\":\"got\",\"due\":1,\"n\":1,\"streak\":1}}')}")
@@ -42,13 +50,13 @@ with sync_playwright() as pw:
 
     where[0] = new
     p.goto(root + '#/home'); p.reload()
-    p.wait_for_function('n=>caches.keys().then(k=>k.includes(n)&&k.length===1)', arg=name(new), timeout=60000)
+    until('n=>caches.keys().then(k=>k.includes(n)&&k.length===1)', name(new))
     p.wait_for_timeout(1500); p.reload(); expect(p.locator('.fy.go')).to_contain_text('Before the update') # the app reloads itself once
     p.wait_for_timeout(500)
     after = p.evaluate('()=>Object.assign({},localStorage)')
     lost = {k for k, v in before.items() if after.get(k) != v}; assert not lost, lost
     # and with no connection at all, once the app has fetched the question files again (it starts about 6 s after opening)
-    p.wait_for_function('u=>caches.match(u).then(r=>!!r)', arg='./img/hb1/tlc.svg', timeout=90000)
+    until('u=>caches.match(u).then(r=>!!r)', './img/hb1/tlc.svg')
     ctx.set_offline(True); p.reload(); expect(p.locator('.fy.go')).to_contain_text('Before the update')
     p.locator('.fy.go').click(); expect(p.locator('.qstem')).to_be_visible()
     p.goto(root + '#/study'); expect(p.locator('.tlist a').first).to_be_visible()
