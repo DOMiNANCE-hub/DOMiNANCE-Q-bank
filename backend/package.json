@@ -1,0 +1,10 @@
+{
+  "name": "dominance-practice-sync-tests",
+  "private": true,
+  "scripts": { "test": "node --test accounts.test.mjs" },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.15",
+    "@supabase/supabase-js": "2.121.0",
+    "fake-indexeddb": "6.2.9"
+  }
+}
