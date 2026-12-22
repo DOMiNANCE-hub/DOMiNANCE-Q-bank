@@ -77,6 +77,7 @@ def run(browser, width, scheme):
     expect(p.locator('.soonrow', has_text='Entomology')).to_be_visible()
     # Anatomy lists first-year topics only and has no Steeplechase
     p.goto(root + '#/hb1/sem2/anatomy')
+    p.locator('.sysbox').first.wait_for()
     assert p.locator('.sysbox summary b').all_inner_texts() == ['Gross anatomy', 'Microscopic anatomy', 'Developmental anatomy']
     assert not p.get_by_text('Steeplechase').count(); shot('anatomy')
     p.goto(root + '#/hb1/sem2/anatomy/study') # the earlier address of the topic list
@@ -180,7 +181,7 @@ def run(browser, width, scheme):
     act('exit').click(); act('finishnow').click(); p.wait_for_function('location.hash==="#/results"')
     assert (lambda h: (h['got'], h['total'], h['label']))(get('dq.hist.' + ck)[0]) == (1, 2, 'Quiz 3')
     shot('9-genetics-results')
-    p.locator('.goto a', has_text='All quizzes').click()
+    p.locator('.goto button', has_text='All quizzes').click()
     act('qzstart', '[data-v="mistakes"]').click(); assert answer('mistakes', True) == wrong
     act('finish').click(); p.wait_for_function('location.hash==="#/results"'); assert get('dq.miss.' + ck) == {}
     p.goto(root + base)
