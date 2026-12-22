@@ -79,7 +79,24 @@
        "id": "biological-chemistry",
        "title": "Biological Chemistry",
        "icon": "flask",
-       "status": "soon"
+       "status": "live",
+       "collSub": {
+        "past": "2021 mid-semester, two lecture quizzes and a BCHEM 151 exam",
+        "curated": "Written from the lecture slides. Not past questions."
+       },
+       "systems": [
+        {
+         "id": "biological-chemistry",
+         "title": "Biological Chemistry",
+         "topics": "data/biological-chemistry/topics.json",
+         "past": [
+          "data/biological-chemistry/bch-past.json"
+         ],
+         "curated": [
+          "data/biological-chemistry/bch-curated.json"
+         ]
+        }
+       ]
       },
       {
        "id": "statistical-methods",

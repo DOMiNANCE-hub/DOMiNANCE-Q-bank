@@ -137,3 +137,40 @@ Live: 56 past questions (mid-semester and lecturer quizzes 1 to 7) and 101 other
 | End of semester 115 | slides say UV light, and blue light is also used |
 | End of semester 118 | the slides give only an upper limit |
 | End of semester 119 | the meaning of "denser protoplasm" is not in the slides |
+
+## Biological Chemistry (BIOL 157)
+
+- Past questions: 285, from four sources. Each question names its source, and a question found in two papers is shown once.
+  - 2021 mid-semester paper: 100 questions printed, questions 48 to 56 missing from the scan.
+  - BIOL 157 end of Lecture 1 quiz and Lecture 2 quiz. Numbers below for these quizzes are our own, because the quizzes print none.
+  - BCHEM 151 first year Biochemistry exam: 200 questions printed, questions 103 to 111 and 177 to 184 missing from the scan. This is an earlier course code. Some of its questions (vitamins, protein sequencing) go beyond the 2026 slides.
+- Originals: 74, written from the 2026 lecture slides. Two topics, Energy and Reaction Rates and Metabolic Pathways, have Originals only.
+- The scans carry student answer marks. They were not used as a key. Each answer was worked out from the slides, and eleven marks on the BCHEM 151 scan were found to be wrong.
+- Left out: two sets of textbook practice questions, and a compiled "trials" set that does not say which test its questions came from.
+- Quiz questions with a blank to type or several right choices were left out.
+
+| Held | Reason |
+|---|---|
+| Mid-semester 6 | calcium and helium are both even-numbered |
+| Mid-semester 35 | size and functional group are both used to name sugars |
+| Mid-semester 36, exam 102 | every choice is true, and it asks for the one that is not |
+| Mid-semester 40 | n = 5 has 25 orbitals, which is not listed |
+| Mid-semester 47 | polarity, the expected answer, is not listed |
+| Mid-semester 62 | says "organic surroundings"; the slides say "inorganic", so true or false depends on the intent |
+| Mid-semester 74 | LiI is ionic by name, but its electronegativity difference is below the 1.7 rule |
+| Mid-semester 77 | a word is lost in the scan ("can" or "cannot") |
+| Mid-semester 87 | maltose and sucrose both have an alpha bond |
+| Lecture 1 quiz, interstitial fluid | potassium and oxygen both fit |
+| Lecture 1 quiz, complex systems (2) | not in the slides |
+| Lecture 2 quiz, 4f and 5d, 4s and 3d | the order changes from element to element |
+| Exam 12, 14 | two choices name the same idea |
+| Exam 15, 49, 91, 101 | two choices are both reasons given in the slides or textbooks |
+| Exam 2, 26, 28, 36 | a second choice is also true |
+| Exam 21, 45, 86, 147 | the slides do not support one single choice |
+| Exam 75, 93 | printing errors in the choices |
+| Exam 76 | ribosomal RNA does catalyse peptide bond formation |
+| Exam 80 | change of shape and loss of function both describe denaturation |
+| Exam 81, 123 | the slides do not clearly exclude one choice |
+| Exam 116 | milk and soy are both commonly called complete proteins |
+| Exam 130, 137, 151, 153 | two choices fit, or the cause is not in the slides |
+| Exam 197 | He + Be and three He nuclei both describe how carbon-12 forms |
