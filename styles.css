@@ -859,3 +859,26 @@ body[data-view="course"] .wrap>.list.qz .row .t{font-size:17px;margin-bottom:2px
 .working math{font-size:1.08em}.nw{white-space:nowrap}.working p:has(mfrac),.qstem:has(mfrac){line-height:1.9}
 .opt>span:last-child,.qstem,.working p{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:3px}.qstem{padding-top:0}.opt>span:last-child{margin-block:-3px}.opt:has(math)>span:last-child{align-self:center}
 .qstem math,.opt math{font-size:1.05em;font-weight:400}
+
+/* Study by topic and My Progress */
+button.tile{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.tiles.after{margin-top:18px}
+.tile .go{flex:none;font-size:13.5px;font-weight:700;color:var(--accent)}
+.backsoon{margin:12px 0 0}
+.tbar{height:6px;border-radius:6px;background:var(--panel2);overflow:hidden;margin:-4px 0 6px}
+.tbar div{height:100%;border-radius:6px;background:var(--accent)}
+.sysbox{background:var(--card);border:1px solid var(--edge);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.sysbox summary{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;list-style:none;min-height:44px}
+.sysbox summary::-webkit-details-marker{display:none}
+.sysbox summary .txt,.tlist .txt{flex:1;min-width:0;display:grid;gap:2px}
+.sysbox summary .fi{flex:none;font-size:24px;display:grid;place-items:center;width:40px}
+.sysbox summary svg:last-child,.tlist svg{flex:none;width:17px;height:17px;color:var(--muted)}
+.sysbox[open] summary svg:last-child{transform:rotate(90deg)}
+.sysbox small,.tlist small{color:var(--muted);font-size:13px}
+.tlist{list-style:none;margin:0;padding:0}
+.wrap>.tlist{background:var(--card);border:1px solid var(--edge);border-radius:18px;overflow:hidden}
+.tlist li+li,.sysbox .tlist{border-top:1px solid var(--edge)}
+.tlist a{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;color:inherit;text-decoration:none}
+.tlist b{font-size:15px;line-height:1.3}
+.tlist .tn{flex:none;width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+.tlist em{font-style:normal;font-weight:700;color:var(--gold-solid)}

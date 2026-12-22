@@ -101,7 +101,7 @@
     if (upto === 'sys') return '#/' + parts.join('/');
     return '#/' + parts.join('/') + '/setup';
   }
-  const COLL = { past: 'Past questions', curated: 'DOMiNANCE Originals', quiz: 'Weekly quizzes' };
+  const COLL = { past: 'Past questions', curated: 'DOMiNANCE Originals', quiz: 'Weekly quizzes', review: 'Review' };
   const COLL_SUB = { past: 'The questions they actually set', curated: 'Every slide covered. Every answer explained.' };
 
   /* ---------- main tabs ---------- */
@@ -111,6 +111,8 @@
     if (r.view === 'home') return r.year ? 'home' : '';
     if (TABS.some(t => t.id === r.view)) return r.view;
     if (['sem', 'courseSemesters', 'course'].includes(r.view)) return 'qbank';
+    if (r.view === 'learn' || r.view === 'topic') return 'study';
+    if (r.view === 'progress') return 'home';
     return r.view === 'topics' && !getSel(r).length ? 'qbank' : '';
   }
   function navHtml(tab) {
@@ -123,6 +125,7 @@
     const seg = h ? h.split('/').filter(Boolean) : [];
     if (!seg.length) return { view: 'init' };
     if (TABS.some(t => t.id === seg[0])) return { view: seg[0] };
+    if (seg[0] === 'progress') return { view: 'progress' };
     if (seg[0] === 'quiz') return { view: 'quiz' };
     if (seg[0] === 'results') return { view: 'results' };
     if (seg[0] === 'review') return { view: 'review' };
@@ -142,6 +145,7 @@
       }
     }
     if (r.course && (courseRootObj(r) || {}).quizzes) return r; // weekly-quiz courses have one screen, no topic list or setup
+    if (seg[i] === 'study') { r.view = seg[i + 1] ? 'topic' : 'learn'; r.topic = seg[i + 1] || ''; return r; }
     if (seg[i] === 'sc') { r.view = 'sc'; r.sc = seg.slice(i + 1); return r; }
     if (seg[i]) { r.coll = seg[i] === 'curated' ? 'curated' : 'past'; r.view = 'topics'; }
     if (seg[i + 1] === 'setup') r.view = 'setup';
@@ -182,7 +186,7 @@
       return;
     }
     const mine = myYear();
-    if (TABS.some(t => t.id === r.view)) {
+    if (r.view === 'progress' || TABS.some(t => t.id === r.view)) {
       if (mine) r.year = mine;
       else if (r.view !== 'home') { location.replace('#/home'); return; } // choose a class first
     }
@@ -207,6 +211,12 @@
         const selectedCourse = r.courseSem ? courseObj(r) : course;
         try { await loadCourseOnce(courseKeyOf(r), selectedCourse); } catch (e) { $app.innerHTML = '<div class="wrap"><p class="banner">Questions could not load. Check your connection and refresh.</p></div>'; return; }
       }
+    }
+    if (['study', 'learn', 'topic'].includes(r.view)) { await loadStudyLinks(); if (S.route !== r) return; }
+    if (r.view === 'progress') {
+      $app.innerHTML = wrap(headBar('My Progress') + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading your progress…</div>');
+      await Promise.all(recordedCourses(r.year).map(ck => loadCourseOnce(ck, courseObj(routeFromKey(ck))).catch(() => null)));
+      if (S.route !== r) return;
     }
     if (r.view === 'sc') { if (!(await scRefresh(true))) return; window.scrollTo(0, 0); return; }
     if (r.view === 'quiz' && !S.attempt) {
@@ -452,11 +462,13 @@
     const st = (y.courses || []).find(c => c.steeplechase === 'live');
     return wrap(headBar() + '<div class="hello"><h1>' + (saved.length || scores.length ? 'Welcome back' : 'Welcome') + '</h1><button class="classtag" data-a="appearance" aria-label="Class: ' + esc(y.title) + '. Change">' + esc(y.title) + '</button></div>' +
       homeHero(saved, y.id) +
+      dueTiles(y.id) +
       '<h2>My courses</h2>' + semSwitch(y) + courseGrid(y) +
       (saved.length > 1 ? '<h2>Also in progress</h2>' + resumeCards(null, slotOf(saved[0])) : '') +
       (st ? '<h2>Practical exams</h2><a class="tile" href="#/' + y.id + '/' + st.id + '/sc"><span class="seal t-blue">' + I.microscope + '</span><span class="txt"><b>Steeplechase</b><small>Mock exams and practice stations</small></span>' + I.chev + '</a>' : '') +
       '<h2>Recent scores</h2>' + (scores.length ? '<div class="tiles">' + scores.map(h => '<a class="tile" href="' + h.c.href + '"><span class="pct">' + h.pct + '%</span><span class="txt"><b>' + esc(h.label) + '</b><small>' + esc(h.c.title) + ' · ' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span>' + I.chev + '</a>').join('') + '</div>'
         : '<p class="empty">Finish a practice session and your scores will show here.</p>') +
+      '<div class="tiles after"><a class="tile" href="#/progress"><span class="seal t-gold">' + I.pulse + '</span><span class="txt"><b>My Progress</b><small>Accuracy, topics to work on and study days</small></span>' + I.chev + '</a></div>' +
       installRow() + adminFoot()) + sheetHtml();
   }
   function viewQBank(r) {
@@ -466,7 +478,6 @@
   // Tabs whose features are not built yet say so plainly and point to what works today.
   function viewSoon(r) {
     const x = {
-      study: ['Study', 'study', 'Breakdowns and summaries are not in this app yet', 'The Cardiovascular Physiology Breakdowns are on their own site for now.', '<a class="btn primary" href="https://dominance-breakdowns.vercel.app" target="_blank" rel="noopener">Open Breakdowns</a>'],
       flashcards: ['Flashcards', 'cards', 'Flashcards are not ready yet', 'Until then, you can practise any topic from the Q Bank.', '<a class="btn primary" href="#/qbank">Go to Q Bank</a>'],
       arena: ['Arena', 'arena', 'Arena is not open yet', 'Challenges, leagues and friends will live here.', '<a class="btn primary" href="#/qbank">Go to Q Bank</a>']
     }[r.view];
@@ -502,6 +513,114 @@
   const emo = ch => '<span class="emo" aria-hidden="true">' + ch + '</span>';
   const SYSICO = { gross: 'body', micro: 'microscope', embryo: 'embryo', cvs: 'pulse', gi: 'stomach', renal: 'kidney', resp: 'lungs', endocrine: 'drop', senses: 'eye', cns: 'brain', biochem: 'dna' };
   const sysIcon = g => emo(SYSEMO[g.id] || pickEmo(g.title));
+  /* ---------- progress: what this device remembers about each question ----------
+     dq.rec.<courseKey> = { questionId: { n: times marked, c: times right, ok: right last time, at, due: day to review, r: reviews passed } }
+     dq.days = { dayNumber: questions marked that day }. Contract and open points: docs/progress.md */
+  const DAY = 864e5, GAPS = [1, 3, 7], REVIEW_MAX = 20, DAY_GOAL = 5;
+  const dayOf = t => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / DAY);
+  const recOf = ck => store.get('dq.rec.' + ck, {});
+  // Each answer in a session counts once, however often it is redrawn, resumed or finished again.
+  function learn(a, marks) {
+    const seen = a.logged || (a.logged = {}), fresh = marks.filter(m => !seen[m[0]]); if (!fresh.length) return;
+    const now = Date.now(), today = dayOf(now), rec = recOf(a.courseKey), days = store.get('dq.days', {});
+    fresh.forEach(([id, right]) => {
+      const e = rec[id] || (rec[id] = { n: 0, c: 0 });
+      seen[id] = 1; e.n++; e.ok = right ? 1 : 0; e.at = now;
+      if (right) e.c++;
+      if (!right) { e.r = 0; e.due = today + GAPS[0]; } // a miss starts the review again
+      else if (e.due != null && today >= e.due) { // only a review on its day moves on, so repeats earn nothing extra
+        if (++e.r >= GAPS.length) { delete e.due; delete e.r; } else e.due = today + GAPS[e.r];
+      }
+    });
+    days[today] = (days[today] || 0) + fresh.length;
+    store.set('dq.rec.' + a.courseKey, rec); store.set('dq.days', days);
+  }
+  function routeFromKey(ck) { const [y, c] = String(ck).split('/').map(x => x.split('.')); return { year: y[0], sem: y[1], course: c[0], courseSem: c[1] }; }
+  // Older mixed Biochemistry sessions sit under a key with no semester; they have no course page to return to.
+  function recordedCourses(year) {
+    return store.keys('dq.rec.').map(k => k.slice(7)).filter(ck => { const r = ck.includes('/') && routeFromKey(ck); return r && r.year === year && courseFromKey(ck) && (!courseRootObj(r).semesters || r.courseSem); });
+  }
+  function dueIds(ck) { const rec = recOf(ck), today = dayOf(Date.now()); return Object.keys(rec).filter(id => rec[id].due != null && rec[id].due <= today && !facultyHolds.has(id)).sort((a, b) => rec[a].due - rec[b].due); }
+  function tally(rec, ids) { const seen = ids.filter(id => rec[id]), ok = seen.filter(id => rec[id].ok).length; return { seen: seen.length, ok, pct: seen.length ? Math.round(ok / seen.length * 100) : 0 }; }
+  function dayStreak(days) { let d = dayOf(Date.now()), n = 0; if ((days[d] || 0) < DAY_GOAL) d--; while ((days[d--] || 0) >= DAY_GOAL) n++; return n; }
+  const qs = n => n + ' question' + (n === 1 ? '' : 's');
+  function dueTiles(year) {
+    const list = recordedCourses(year).map(ck => ({ ck, n: dueIds(ck).length, c: courseFromKey(ck) })).filter(x => x.n);
+    return list.length ? '<h2>Due for review</h2><div class="tiles">' + list.map(x => '<button class="tile" data-a="reviewdue" data-k="' + esc(x.ck) + '"><span class="seal t-red">' + I.refresh + '</span><span class="txt"><b>' + esc(x.c.title) + '</b><small>' + qs(x.n) + ' you missed before</small></span>' + I.chev + '</button>').join('') + '</div>' : '';
+  }
+  function startReview(ck, topic) {
+    const slot = ck + '~review' + (topic ? '.' + topic : ''), old = store.get(saveKey(slot), null);
+    if (old && !old.finished) { resumeSaved(slot); return; }
+    const r = Object.assign(routeFromKey(ck), { coll: 'review' });
+    loadCourseOnce(ck, courseObj(r)).then(d => {
+      const ids = dueIds(ck).filter(id => d.byId[id] && (!topic || d.byId[id].topic === topic)).slice(0, REVIEW_MAX);
+      if (!ids.length) { toast('Nothing is due right now'); return; }
+      S.route = Object.assign({ view: 'setup' }, r);
+      const t = topic && d.topics.find(x => x.id === topic);
+      beginAttempt(buildAttempt(r, shuffle(ids), Object.assign(getSetup(), { timer: 'off' }), t ? t.title : 'Due questions', slot));
+    }).catch(() => toast('Review could not load. Check your connection.'));
+  }
+
+  /* ---------- views: Study (course, then topic, then activity) and My Progress ---------- */
+  function loadStudyLinks() { return S.links ? Promise.resolve() : getJSON('data/study.json').then(j => { S.links = j.breakdowns || {}; }, () => {}); }
+  function readingFor(ck, t) {
+    const b = (S.links || {})[ck]; if (!b || t.sys !== b.system) return [];
+    return (t.includes || [t]).filter(x => b.topics.includes(x.id)).map(x => ({ title: x.title, href: b.site + x.id }));
+  }
+  function viewStudy(r) {
+    const y = yearById(r.year), sem = semOf(y), base = { year: y.id, sem: sem ? sem.id : undefined };
+    const rows = coursesFor(y, sem).filter(c => c.status === 'live').flatMap(c => (c.semesters || [null]).map(s => {
+      const to = Object.assign({}, base, { course: c.id, courseSem: s ? s.id : undefined }), ck = courseKeyOf(to), b = (S.links || {})[ck], seen = Object.keys(recOf(ck)).length;
+      const sys = b && (c.systems || []).find(x => x.id === b.system);
+      return '<a class="row" href="' + baseHash(to, 'course') + (c.quizzes ? '' : '/study') + '"><span class="ico">' + emo(COURSEEMO[c.id] || pickEmo(c.title)) + '</span><span class="txt"><span class="t">' + esc(c.title + (s ? ' · ' + s.title : '')) + '</span><span class="s">' + (sys ? 'Breakdowns for ' + esc(sys.title) + ', and practice' : c.quizzes ? 'Weekly quizzes' : 'Practice by topic') + '</span>' + (seen ? '<span class="s n">' + qs(seen) + ' answered</span>' : '') + '</span><span class="chev">' + I.chev + '</span></a>';
+    }));
+    return wrap(headBar('Study') + '<p class="lead">Pick a course, then a topic.</p>' + semSwitch(y) + '<div class="list">' + rows.join('') + '</div>' + dueTiles(y.id)) + sheetHtml();
+  }
+  function viewLearn(r) {
+    const d = currentData(), ck = courseKeyOf(r), rec = recOf(ck), c = courseObj(r), today = dayOf(Date.now()), systems = [];
+    const qsBy = {}; [...d.curated, ...d.past].forEach(q => { (qsBy[q.topic] || (qsBy[q.topic] = [])).push(q.id); });
+    d.topics.forEach(t => { if (!qsBy[t.id] && !readingFor(ck, t).length) return; let g = systems.find(x => x.id === t.sys); if (!g) systems.push(g = { id: t.sys, title: t.sysTitle, topics: [] }); g.topics.push(t); });
+    const list = g => '<ol class="tlist">' + g.topics.map((t, i) => {
+      const ids = qsBy[t.id] || [], k = tally(rec, ids), due = ids.filter(id => rec[id] && rec[id].due <= today && !facultyHolds.has(id)).length;
+      return '<li><a href="' + baseHash(r, 'course') + '/study/' + esc(t.id) + '"><span class="tn">' + (i + 1) + '</span><span class="txt"><b>' + esc(t.title) + '</b><small>' + (readingFor(ck, t).length ? 'Breakdown · ' : '') + (k.seen ? k.seen + ' of ' + ids.length + ' answered' : qs(ids.length)) + (due ? ' · <em>' + due + ' due</em>' : '') + '</small></span>' + I.chev + '</a></li>';
+    }).join('') + '</ol>';
+    return wrap(topbar() + crumbs(trail(r, 'course').concat({ label: 'Topics' })) + '<h1>' + esc(c.title) + '</h1><p class="lead">Pick a topic.</p>' +
+      (systems.length > 1 ? systems.map(g => '<details class="sysbox"' + (S.openSys === ck + g.id ? ' open' : '') + ' data-sysbox="' + esc(ck + g.id) + '"><summary><span class="fi">' + sysIcon(g) + '</span><span class="txt"><b>' + esc(g.title) + '</b><small>' + g.topics.length + ' topic' + (g.topics.length === 1 ? '' : 's') + '</small></span>' + I.chev + '</summary>' + list(g) + '</details>').join('') : systems.map(list).join('')));
+  }
+  function viewTopic(r) {
+    const d = currentData(), ck = courseKeyOf(r); if (S.tmap[r.topic]) r.topic = S.tmap[r.topic];
+    const t = d.topics.find(x => x.id === r.topic); if (!t) { setTimeout(() => go(baseHash(r, 'course') + '/study'), 0); return ''; }
+    S.openSys = ck + t.sys;
+    const rec = recOf(ck), of = k => d[k].filter(q => q.topic === t.id).map(q => q.id), ids = [...of('past'), ...of('curated')], k = tally(rec, ids), read = readingFor(ck, t);
+    const due = dueIds(ck).filter(id => ids.includes(id)).length, waiting = ids.filter(id => rec[id] && rec[id].due != null).length;
+    const act = (attr, ico, title, sub, n) => '<button class="row" ' + attr + '><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + title + '</span><span class="s">' + sub + '</span><span class="s n">' + n + '</span></span><span class="chev">' + I.chev + '</span></button>';
+    return wrap(topbar() + crumbs(trail(r, 'course').concat({ label: 'Topics', href: baseHash(r, 'course') + '/study' }, { label: t.title })) + '<h1>' + esc(t.title) + '</h1>' +
+      (k.seen ? '<p class="lead">' + k.seen + ' of ' + ids.length + ' questions answered. ' + k.pct + '% right last time.</p><div class="tbar" role="img" aria-label="' + k.seen + ' of ' + ids.length + ' answered"><div style="width:' + Math.round(k.seen / ids.length * 100) + '%"></div></div>' : '<p class="lead">You have not practised this topic yet.</p>') +
+      (read.length ? '<h2>Read the Breakdown</h2><div class="tiles">' + read.map(x => '<a class="tile" href="' + esc(x.href) + '" target="_blank" rel="noopener"><span class="seal t-violet">' + I.study + '</span><span class="txt"><b>' + esc(x.title) + '</b><small>Opens the Breakdowns site</small></span>' + I.chev + '</a>').join('') + '</div>' : '') +
+      '<h2>Practise</h2><div class="list">' + ['past', 'curated'].filter(x => of(x).length).map(x => act('data-a="topicgo" data-v="' + x + '"', x === 'past' ? I.archive : I.spark, COLL[x], esc((courseObj(r).collSub || {})[x] || COLL_SUB[x]), qs(of(x).length))).join('') + '</div>' +
+      '<h2>Review</h2>' + (due ? '<div class="list">' + act('data-a="reviewdue" data-k="' + esc(ck) + '" data-t="' + esc(t.id) + '"', I.refresh, 'Review what you missed', 'Short and spaced, so it stays with you', qs(due) + ' due') + '</div>'
+        : '<p class="empty">' + (waiting ? qs(waiting) + ' will come back on a later day.' : 'Questions you miss come back here the next day, then after 3 and 7 days.') + '</p>'));
+  }
+  function viewProgress(r) {
+    const y = yearById(r.year), days = store.get('dq.days', {}), today = days[dayOf(Date.now())] || 0, streak = dayStreak(days), weak = [];
+    const list = recordedCourses(y.id).map(ck => {
+      const d = S.cache[ck], rec = recOf(ck), ids = Object.keys(rec).filter(id => !d || d.byId[id]), k = tally(rec, ids), by = {};
+      if (d) ids.forEach(id => { const t = d.byId[id].topic; (by[t] || (by[t] = [])).push(id); });
+      Object.keys(by).forEach(id => { const x = tally(rec, by[id]), t = d.topics.find(z => z.id === id); if (t && x.seen >= 5 && x.pct < 60) weak.push(Object.assign(x, { t, ck })); });
+      return Object.assign(k, { ck, c: courseFromKey(ck), topics: Object.keys(by).length, quizzes: !!courseRootObj(routeFromKey(ck)).quizzes });
+    }).filter(x => x.seen).sort((a, b) => b.seen - a.seen);
+    const all = list.reduce((s, x) => ({ seen: s.seen + x.seen, ok: s.ok + x.ok, topics: s.topics + x.topics }), { seen: 0, ok: 0, topics: 0 });
+    const metric = (l, v) => '<div class="metric"><span>' + l + '</span><b>' + v + '</b></div>';
+    const link = x => x.quizzes ? baseHash(routeFromKey(x.ck), 'course') : baseHash(routeFromKey(x.ck), 'course') + '/study';
+    weak.sort((a, b) => a.pct - b.pct || b.seen - a.seen);
+    return wrap(headBar('My Progress') + '<p class="lead">' + (all.seen ? 'Only you can see this. It is saved on this device.' : 'Answer some questions and your progress will show here. It is saved on this device.') + '</p>' +
+      (all.seen ? '<div class="metrics">' + metric('Questions answered', all.seen) + metric('Right last time', Math.round(all.ok / all.seen * 100) + '%') + metric('Topics practised', all.topics) + metric('Days in a row', streak) + '</div>' : '') +
+      '<p class="empty backsoon">' + (today >= DAY_GOAL ? 'Today counts. You have answered ' + qs(today) + '.' : 'Answer ' + (DAY_GOAL - today) + (today ? ' more' : '') + ' today for the day to count.') + '</p>' +
+      dueTiles(y.id) +
+      (weak.length ? '<h2>Work on these</h2><div class="tiles">' + weak.slice(0, 3).map(x => '<a class="tile" href="' + (courseRootObj(routeFromKey(x.ck)).quizzes ? baseHash(routeFromKey(x.ck), 'course') : baseHash(routeFromKey(x.ck), 'course') + '/study/' + esc(x.t.id)) + '"><span class="pct">' + x.pct + '%</span><span class="txt"><b>' + esc(x.t.title) + '</b><small>' + esc(courseFromKey(x.ck).title) + ' · ' + x.ok + ' of ' + x.seen + ' right</small></span><span class="go">Practise</span></a>').join('') + '</div>' : '') +
+      (list.length ? '<h2>By course</h2><div class="tiles">' + list.map(x => '<a class="tile" href="' + link(x) + '"><span class="pct">' + x.pct + '%</span><span class="txt"><b>' + esc(x.c.title) + '</b><small>' + qs(x.seen) + ' answered · ' + x.topics + ' topic' + (x.topics === 1 ? '' : 's') + '</small></span>' + I.chev + '</a>').join('') + '</div>' : '<div class="acts-col"><a class="btn primary" href="#/qbank">Go to Q Bank</a></div>')) + sheetHtml();
+  }
+
   function courseRows(r, list) {
     if (!list.length) return '<p class="empty">Courses for this year are coming soon.</p>';
     return '<div class="list">' + list.map(c => {
@@ -567,6 +686,7 @@
     const coll = k => '<a class="row" href="' + baseHash(Object.assign({}, r, { coll: k }), 'topics') + '"><span class="ico">' + (k === 'past' ? I.archive : I.spark) + '</span><span class="txt"><span class="t">' + COLL[k] + '</span><span class="s">' + esc((c.collSub || {})[k] || COLL_SUB[k]) + '</span><span class="s n">' + d[k].length + ' questions</span></span><span class="chev">' + I.chev + '</span></a>';
     return wrap(topbar() + crumbs(trail(r, 'course')) + '<h1>' + esc(c.title) + '</h1><p class="lead">' + (d.past.length && d.curated.length ? 'Choose a collection. Both are sorted by topic.' : 'Questions are sorted by topic.') + '</p>' + resumeCards(ck) +
       '<div class="list">' + ['past', 'curated'].filter(k => d[k].length).map(coll).join('') +
+      '<a class="row" href="' + baseHash(r, 'course') + '/study"><span class="ico">' + I.study + '</span><span class="txt"><span class="t">Study by topic</span><span class="s">Everything for one topic in one place, with your progress</span></span><span class="chev">' + I.chev + '</span></a>' +
       (c.steeplechase === 'live' ? '<a class="row" href="' + baseHash(r, 'course') + '/sc"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">HB2 mock, microanatomy, gross anatomy and theory stations</span></span><span class="chev">' + I.chev + '</span></a>' : c.steeplechase ? '<div class="row soon" aria-disabled="true"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Microanatomy, gross anatomy and theory stations</span><span class="s n">Coming soon</span></span></div>' : '') + '</div>' +
       scoreList(hist, ck));
   }
@@ -661,7 +781,7 @@
       slot: slot || undefined, courseKey: courseKeyOf(r), courseTitle: c.title, route: { year: r.year, sem: r.sem || null, course: r.course, courseSem: r.courseSem || null, coll: r.coll },
       coll: r.coll, label, settings: { marking: 'go', checkSets: true, markOn: st.markOn, xpo: !!st.xpo, timer: st.timer, hideOpts: !!st.hideOpts },
       qids, order, ans: {}, marked: {}, flags: {}, idx: 0, elapsed: 0, limit, warned: false, timeUp: false,
-      streak: 0, best: 0, wrongRun: 0, markCount: 0, lastComment: -9, used: [], seen: {}, finished: false, started: Date.now()
+      logged: {}, streak: 0, best: 0, wrongRun: 0, markCount: 0, lastComment: -9, used: [], seen: {}, finished: false, started: Date.now()
     };
   }
   function topicLabel(d, ids, coll) {
@@ -947,7 +1067,7 @@
   /* ---------- answering + Agent DMC (setting key: xpo) ---------- */
   // Weekly-quiz courses remember which questions were last answered wrong, for Review mistakes.
   function noteMiss(a, id, right) {
-    if (!a.slot) return;
+    if (!a.slot || !(courseRootObj(a.route) || {}).quizzes) return;
     const k = 'dq.miss.' + a.courseKey, m = store.get(k, {});
     if (right ? !m[id] : false) return;
     if (right) delete m[id]; else m[id] = Date.now();
@@ -957,7 +1077,7 @@
     const a = S.attempt; if (a.marked[q.id]) return;
     a.marked[q.id] = true; a.markCount++;
     const g = grade(q, a.ans[q.id]);
-    noteMiss(a, q.id, g.correct);
+    noteMiss(a, q.id, g.correct); learn(a, [[q.id, g.correct]]);
     const fx = { kind: g.correct ? 'ok' : 'no', hard: g.correct && q.diff === 'hard', comment: null };
     if (g.correct) {
       a.streak++; a.best = Math.max(a.best, a.streak); a.wrongRun = 0;
@@ -1126,14 +1246,16 @@
   function finish() {
     const a = S.attempt; stopTimer(); a.finished = true;
     const d = dataForAttempt(a);
-    let got = 0, total = 0, wrong = 0, missing = 0, run = 0, best = 0; const topics = {};
+    let got = 0, total = 0, wrong = 0, missing = 0, run = 0, best = 0; const topics = {}, marks = [];
     a.qids.forEach(id => {
       const q = d.byId[id], g = grade(q, a.ans[id]);
       got += g.got; total += g.total; wrong += g.wrongMarks; missing += g.missing;
+      if (g.answered) marks.push([id, g.correct]);
       if (a.settings.marking === 'end' && g.answered) noteMiss(a, id, g.correct);
       if (g.correct) { run++; best = Math.max(best, run); } else run = 0;
       const t = topics[q.topic] || (topics[q.topic] = { got: 0, total: 0 }); t.got += g.got; t.total += g.total;
     });
+    learn(a, marks); // counts exam answers, and answers from sessions saved before progress was recorded
     const pct = total ? Math.round(got / total * 100) : 0;
     const group = pct === 100 ? 'resultPerfect' : pct >= 80 ? 'resultHigh' : pct >= 50 ? 'resultMid' : 'resultLow';
     S.last = { a, got, total, wrong, missing, pct, best: Math.max(best, a.best), topics, msg: pick(S.comments[group] || ['Quiz complete']), celebrate: true };
@@ -1153,9 +1275,9 @@
       '<p class="lead" style="margin:0 0 4px">' + esc(a.courseTitle) + ' · ' + esc(COLL[a.coll]) + ' · ' + esc(a.label) + '</p><h1>Results</h1>' +
       '<div class="score"><span class="scorebrand" aria-hidden="true">DOM<i>i</i>NANCE <b>Q BANK</b></span><div class="ring" style="--p:' + L.pct + '"><div>' + L.pct + '%</div></div><div>' + (xpo ? '<div class="verdict">🕶️ Agent DMC\'s verdict</div>' : '') + '<div class="msg">' + (xpo ? esc(L.msg) : 'Quiz complete') + '</div><div class="s">' + L.got + ' of ' + L.total + ' marks · ' + a.qids.length + ' questions</div></div></div>' +
       '<div class="metrics">' + metric('Correct', L.got) + metric('Wrong', L.wrong) + metric('Unanswered', L.missing) + metric('Time', fmtTime(a.elapsed)) + (xpo ? metric('Longest streak', L.best) : '') + '</div>' +
-      byTopic +
+      (L.wrong ? '<p class="empty backsoon">Questions you missed come back for review tomorrow.</p>' : '') + byTopic +
       '<div class="acts-col">' + (L.wrong + L.missing ? '<button class="btn primary" data-a="review" data-v="wrong">Review mistakes</button><button class="btn" data-a="review" data-v="all">Review all answers</button><button class="btn" data-a="retrywrong">Retry wrong ones</button>' : '<button class="btn primary" data-a="review" data-v="all">Review answers</button>') + '</div>' +
-      '<div class="goto"><span>Go to</span>' + (r.coll === 'quiz' ? '<a class="btn small" href="' + baseHash(base, 'course') + '">All quizzes</a>' : '<a class="btn small" href="' + baseHash(base, 'setup') + '">Setup</a><a class="btn small" href="' + baseHash(base, 'topics') + '">Topics</a>') + '<a class="btn small" href="#/home">Home</a></div>');
+      '<div class="goto"><span>Go to</span>' + (r.coll === 'quiz' ? '<a class="btn small" href="' + baseHash(base, 'course') + '">All quizzes</a>' : r.coll === 'review' ? '<a class="btn small" href="' + baseHash(base, 'course') + '">Course</a><a class="btn small" href="#/progress">My Progress</a>' : '<a class="btn small" href="' + baseHash(base, 'setup') + '">Setup</a><a class="btn small" href="' + baseHash(base, 'topics') + '">Topics</a>') + '<a class="btn small" href="#/home">Home</a></div>');
   }
   function viewReview() {
     const L = S.last, a = L.a, d = dataForAttempt(a);
@@ -1186,7 +1308,7 @@
     if (!ids.length) { toast('No eligible questions to retry.'); return; }
     const r = Object.assign({}, a.route); S.route = Object.assign({ view: 'setup' }, r);
     const st = Object.assign(getSetup(), { marking: 'go', markOn: a.settings.markOn, xpo: a.settings.xpo, timer: a.settings.timer === 'off' || a.slot ? 'off' : 'auto' });
-    beginAttempt(buildAttempt(r, shuffle(ids), st, (/^Retry: /.test(a.label) ? '' : 'Retry: ') + a.label, a.slot && a.courseKey + '~mistakes'));
+    beginAttempt(buildAttempt(r, shuffle(ids), st, (/^Retry: /.test(a.label) ? '' : 'Retry: ') + a.label, a.slot && a.courseKey + (r.coll === 'review' ? '~review' : '~mistakes')));
   }
 
   /* ---------- render ---------- */
@@ -1196,7 +1318,11 @@
     switch (r.view) {
       case 'home': html = viewHome(r); break;
       case 'qbank': html = viewQBank(r); break;
-      case 'study': case 'flashcards': case 'arena': html = viewSoon(r); break;
+      case 'study': html = viewStudy(r); break;
+      case 'learn': html = viewLearn(r); break;
+      case 'topic': html = viewTopic(r); break;
+      case 'progress': html = viewProgress(r); break;
+      case 'flashcards': case 'arena': html = viewSoon(r); break;
       case 'sem': html = viewSem(r); break;
       case 'courseSemesters': html = viewCourseSemesters(r); break;
       case 'course': html = viewCourse(r); break;
@@ -1265,6 +1391,7 @@
   }, true);
 
   /* ---------- events ---------- */
+  document.addEventListener('toggle', e => { const b = e.target.dataset && e.target.dataset.sysbox; if (b) { if (e.target.open) S.openSys = b; else if (S.openSys === b) S.openSys = ''; } }, true);
   let lpT = 0, lpFired = false;
   document.addEventListener('pointerdown', e => {
     const w = e.target.closest('.fwrap.hasinfo'); clearTimeout(lpT); lpFired = false; if (!w || e.target.closest('.tinfo')) return;
@@ -1292,6 +1419,8 @@
       case 'moreopts': S.moreOpts = !S.moreOpts; render(); break;
       case 'reveal': onReveal(); break;
       case 'resume': resumeSaved(el.dataset.k); break;
+      case 'reviewdue': startReview(el.dataset.k, el.dataset.t || ''); break;
+      case 'topicgo': { const to = Object.assign({}, r, { coll: el.dataset.v, sys: undefined }); putSel(to, [r.topic]); go(baseHash(to)); break; }
       case 'qzstart': startQuizCourse(r, el.dataset.v); break;
       case 'discard': store.del(saveKey(el.dataset.k)); toast('Saved quiz discarded'); render(); break;
       case 'topic': case 'topicall': {
@@ -1337,7 +1466,7 @@
         const a = S.attempt, keep = document.getElementById('keep');
         stopTimer();
         if (keep && keep.checked) { persistAttempt(); toast('Progress saved'); } else store.del(saveKey(slotOf(a)));
-        S.attempt = null; S.sheet = null; go(baseHash(a.route, 'topics')); break;
+        S.attempt = null; S.sheet = null; go(baseHash(a.route, a.coll === 'review' ? 'course' : 'topics')); break;
       }
       case 'review': S.reviewFilter = el.dataset.v || 'all'; go('#/review'); break;
       case 'rfilter': S.reviewFilter = el.dataset.v; render(); break;

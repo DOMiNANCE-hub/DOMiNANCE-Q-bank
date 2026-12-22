@@ -160,7 +160,7 @@ def run(browser, width, scheme='light'):
     expect(sheet).to_be_visible()
 
     # tabs and settings
-    for tab, text in [('qbank', 'Pick a course'), ('study', 'not in this app yet'), ('flashcards', 'not ready yet'), ('arena', 'not open yet')]:
+    for tab, text in [('qbank', 'Pick a course'), ('study', 'Pick a course, then a topic'), ('flashcards', 'not ready yet'), ('arena', 'not open yet')]:
         p.goto(root + '#/' + tab)
         expect(p.locator('#app')).to_contain_text(text)
         expect(p.locator('.tabbar [aria-current]')).to_have_attribute('href', '#/' + tab)
