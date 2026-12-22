@@ -67,8 +67,8 @@
     catalog: null, comments: {}, cache: {}, route: null,
     attempt: null, last: null, reviewFilter: 'all', sheet: null, fx: null, timerId: null, inlineErr: ''
   };
-  const defaultSetup = { count: 'all', custom: '', marking: 'go', markOn: 'check', timer: 'off', timerMin: 30, xpo: true };
-  const getSetup = () => Object.assign({}, defaultSetup, store.get('dq.setup', {}));
+  const defaultSetup = { count: 'all', custom: '', marking: 'go', markOn: 'tap', timer: 'off', timerMin: 30, xpo: true };
+  const getSetup = () => Object.assign({}, defaultSetup, store.get('dq.setup', {}), { marking: 'go' });
   const putSetup = s => store.set('dq.setup', s);
 
   /* ---------- theme ---------- */
@@ -500,12 +500,13 @@
       '<div class="field"><span class="lbl">How many questions?</span><div class="chips">' + chip('all', 'All ' + n) + countOptions(n).map(v => chip(v, v)).join('') + chip('custom', 'Custom') + '</div>' +
       (st.count === 'custom' ? '<div class="inline"><label for="custom" class="sr">Number of questions</label><input id="custom" class="num" type="number" inputmode="numeric" min="1" max="' + n + '" step="1" value="' + esc(st.custom) + '" placeholder="15"><span class="empty">of ' + n + '</span></div>' : '') +
       (S.inlineErr ? '<p class="err" role="alert">' + esc(S.inlineErr) + '</p>' : '') + '</div>' +
-      '<div class="field"><span class="lbl">Marking</span><div class="seg">' + seg('marking', 'go', 'Mark as you go') + seg('marking', 'end', 'Submit at the end') + '</div>' +
-      (st.marking === 'go' ? '<div class="sub"><span class="lbl">When should it mark?</span><div class="seg">' + seg('markOn', 'check', 'When I tap Check') + seg('markOn', 'tap', 'As soon as I tap') + '</div></div>' : '') + '</div>' +
+      '<div class="field"><span class="lbl">Single-answer questions</span><div class="seg">' +
+      seg('markOn', 'tap', 'Mark on tap') + seg('markOn', 'check', 'Check answer') +
+      '</div><p class="dmcsub">For sets of statements, finish the set and tap Check answer.</p></div>' +
       '<div class="field"><span class="lbl">Timer</span><div class="chips">' + timerChip('off', 'Off') + timerChip('auto', 'Auto · 1 min per question') + timerChip('custom', 'Custom') + '</div>' +
       (st.timer === 'custom' ? '<div class="inline"><label for="tmin" class="sr">Minutes</label><input id="tmin" class="num" type="number" inputmode="numeric" min="1" max="300" step="1" value="' + esc(st.timerMin) + '"><span class="empty">minutes</span></div>' : '') + '</div>' +
       '</section>';
-    const dock = '<div class="dock"><div class="in"><div class="info"><b>' + (planned > 0 ? planned : '—') + ' question' + (planned === 1 ? '' : 's') + '</b> · ' + (st.marking === 'go' ? 'Mark as you go' : 'Submit at the end') + '</div><button class="btn primary" data-a="start">Start quiz</button></div></div>';
+    const dock = '<div class="dock"><div class="in"><div class="info"><b>' + (planned > 0 ? planned : '—') + ' question' + (planned === 1 ? '' : 's') + '</b> · ' + (st.markOn === 'tap' ? 'Mark on tap' : 'Check answer') + '</div><button class="btn primary" data-a="start">Start practice</button></div></div>';
     return wrap(topbar() + crumbs(trail(r, 'setup')) + body) + dock + sheetHtml();
   }
 
@@ -517,7 +518,7 @@
     const limit = st.timer === 'auto' ? qids.length * 60 : st.timer === 'custom' ? Math.max(1, parseInt(st.timerMin, 10) || 30) * 60 : null;
     return {
       courseKey: courseKeyOf(r), courseTitle: c.title, route: { year: r.year, sem: r.sem || null, course: r.course, courseSem: r.courseSem || null, coll: r.coll },
-      coll: r.coll, label, settings: { marking: st.marking, markOn: st.markOn, xpo: !!st.xpo, timer: st.timer },
+      coll: r.coll, label, settings: { marking: 'go', checkSets: true, markOn: st.markOn, xpo: !!st.xpo, timer: st.timer },
       qids, order, ans: {}, marked: {}, flags: {}, idx: 0, elapsed: 0, limit, warned: false, timeUp: false,
       streak: 0, best: 0, wrongRun: 0, markCount: 0, lastComment: -9, used: [], seen: {}, finished: false, started: Date.now()
     };
@@ -588,6 +589,11 @@
   }
 
   /* ---------- view: quiz ---------- */
+  // Older in-progress attempts keep the behaviour saved when they began.
+  function marksOnTap(a, q) {
+    return a.settings.marking === 'go' && a.settings.markOn === 'tap' &&
+      !(q.type === 'tf' && a.settings.checkSets);
+  }
   function viewQuiz() {
     const a = S.attempt, q = qOf(a.qids[a.idx]); const n = a.qids.length;
     const go_ = a.settings.marking === 'go', marked = !!a.marked[q.id];
@@ -602,7 +608,7 @@
     let body = '';
     if (q.type === 'tf') {
       body = '<div role="list">' + order.map(k => {
-        const o = byKey[k], v = ans && ans[k], showMark = go_ && (marked || (a.settings.markOn === 'tap' && v));
+        const o = byKey[k], v = ans && ans[k], showMark = go_ && (marked || (marksOnTap(a, q) && v));
         const cls = showMark ? (v === q.tf[k] ? ' ok' : ' no') : '';
         const sym = showMark ? (v === q.tf[k] ? '<span class="tfmark" style="color:var(--good)">✓</span>' : '<span class="tfmark" style="color:var(--bad)">✗</span>') : '';
         const dis = showMark ? ' disabled' : '';
@@ -625,7 +631,7 @@
     }
     const last = a.idx === n - 1;
     let primary;
-    const checking = go_ && !marked && a.settings.markOn === 'check', three = checking && !last;
+    const checking = go_ && !marked && !marksOnTap(a, q), three = checking && !last;
     if (checking) primary = '<button class="btn primary" data-a="check">Check answer</button>' + (three ? '<button class="btn icon" data-a="next" aria-label="Next question" title="Next question">' + I.arrowR + '</button>' : '');
     else primary = '<button class="btn primary" data-a="' + (last ? 'finish' : 'next') + '">' + (last ? (go_ ? 'Finish' : 'Submit') : 'Next <span class="bi">' + I.arrowR + '</span>') + '</button>';
     const kbd = '<p class="kbd" aria-hidden="true">' + (q.type === 'sba' ? '<kbd>A</kbd>–<kbd>' + LET[Math.max(0, q.opts.length - 1)] + '</kbd> choose · ' : '<kbd>T</kbd>/<kbd>F</kbd> mark next statement · ') + '<kbd>Enter</kbd> ' + (go_ ? 'check / next' : 'next') + ' · <kbd>←</kbd><kbd>→</kbd> move</p>';
@@ -736,17 +742,17 @@
     if (a.settings.marking === 'go' && a.marked[q.id]) return;
     SND.play('tap');
     a.ans[q.id] = k; S.inlineErr = '';
-    if (a.settings.marking === 'go' && a.settings.markOn === 'tap') markQuestion(q);
+    if (marksOnTap(a, q)) markQuestion(q);
     persistAttempt(); render();
   }
   function onTF(k, v) {
     const a = S.attempt, q = qOf(a.qids[a.idx]);
     if (a.settings.marking === 'go' && a.marked[q.id]) return;
     const cur = Object.assign({}, a.ans[q.id] || {});
-    if (a.settings.marking === 'go' && a.settings.markOn === 'tap' && cur[k]) return;
+    if (marksOnTap(a, q) && cur[k]) return;
     SND.play('tap');
     cur[k] = v; a.ans[q.id] = cur; S.inlineErr = '';
-    if (a.settings.marking === 'go' && a.settings.markOn === 'tap' && q.opts.every(o => cur[o.k])) markQuestion(q);
+    if (marksOnTap(a, q) && q.opts.every(o => cur[o.k])) markQuestion(q);
     persistAttempt(); render();
   }
   function onCheck() {
@@ -1051,7 +1057,7 @@
       case 'continue': if (!getSel(r).length) { toast('Pick at least one topic'); return; } go(baseHash(r, 'setup')); break;
       case 'changetopics': go(baseHash(r, 'topics')); break;
       case 'count': { const st = getSetup(); const v = el.dataset.v; st.count = (v === 'all' || v === 'custom') ? v : parseInt(v, 10); S.inlineErr = ''; putSetup(st); render(); if (v === 'custom') { const c = document.getElementById('custom'); if (c) c.focus(); } break; }
-      case 'marking': case 'markOn': case 'timer': { const st = getSetup(); st[act] = el.dataset.v; putSetup(st); render(); break; }
+      case 'markOn': case 'timer': { const st = getSetup(); st[act] = el.dataset.v; putSetup(st); render(); break; }
       case 'start': startFromSetup(); break;
       case 'replacego': { const sh = S.sheet; S.sheet = null; beginAttempt(buildAttempt(r, sh.qids, getSetup(), sh.label)); break; }
       case 'install': if (window.DQI) window.DQI.open(); break;
