@@ -54,7 +54,7 @@ These are working defaults and sit in one line of `app.js` (`GAPS`, `REVIEW_MAX`
 
 `forYou` in `app.js` picks the first card: the newest unfinished activity (quiz, Steeplechase or chapter), then mistakes due, then a course to start. The bell lists real cards and questions due today, nothing else. When Arena exists, `window.DQArena = { home(), challenge(courseKey, topicId) }` fills its Home card and adds "Challenge a friend" to the topic panel; until then the card says "Opening later" and the panel leaves the row out.
 
-`study.js` lists what the reader has. `data/reading.json` (chapter titles, sections with word counts, the Chapter Essentials section) and `data/glossary.json` (the reader's own definitions) are built from the Breakdowns repository by `python3 editor/reading.py <path to it>`; run it again when chapters change. Summaries open a chapter at its Chapter Essentials section. "About N min left" is the words after the saved section at 200 a minute.
+`study.js` lists what the reader has. `data/reading.json` (chapter titles, sections with word counts) and `data/glossary.json` (the reader's own definitions) are built from the Breakdowns repository by `python3 editor/reading.py <path to it>`; run it again when chapters change. Every chapter with a saved place short of its end is offered under Continue; the reader is opened without a section so it returns to the exact paragraph. "About N min left" is the words after the saved section at 200 a minute.
 
 | Key | Holds |
 |---|---|
@@ -64,7 +64,42 @@ These are working defaults and sit in one line of `app.js` (`GAPS`, `REVIEW_MAX`
 | `dq.terms` | Ids of the last 12 glossary terms opened |
 | `dq.study.<class>` | Course last chosen in Study |
 
+## Understanding Checks, summaries and Rapid Revision
+
+`learn.js` holds the three pages, loaded the first time one opens. The marking is the ordinary quiz (`#/<course>/check/<chapter>` starts an attempt in the slot `<course>~check.<chapter>`), so explanations, resume and records are the same code.
+
+Content is written by hand and built by `python3 editor/learn.py <breakdowns checkout> [ref]`:
+- `editor/summaries/<chapter>.md`. Each heading names the chapter sections it came from, `{from=4,5}`. The build stops if a section, glossary term or title does not exist in the chapter.
+- `editor/checks.txt` picks published chapter questions and gives each an objective and a section. `editor/checks.lock.json` pins each question id to its stem, so an id never moves to another question.
+- `data/learn.json` says what exists, with sizes. The reader fetches it too. A chapter that is not in it has no button anywhere.
+- Run it again when a chapter changes, then `editor/reading.py`. `tests/learn.py` checks every link target.
+
+Times: 200 words a minute for summaries. Checks add 15 seconds a question for thinking. A selection adds the unrounded times first and rounds once.
+
+| Key | Holds |
+|---|---|
+| `dq.learn` | `{ "<course>/<chapter>": { done, passed, got, total, later } }`. `done` is the first completion, `passed` the first pass, `got` of `total` the latest attempt |
+| `dq.events` | `[{ id, type: 'check.completed', v: 1, course, topic, got, total, passed, at }]`, one per finished attempt, only ever added to |
+| `dq.sums` | Place in each summary: `{ s: section, off: share of it, at, end }` |
+| `dq.revise.<class>` | The Rapid Revision session: `{ ids, at: { c, s, off }, started, seen, end }` |
+| `dq.cardinbox` | Cards made in the reader. The app moves them into decks, then empties it |
+| `dom-places`, `dom-last`, `dom-later`, `dom-marks`, `dom-completed` | Written by the reader: places, last chapter, checks put off, highlights and notes, chapters read. The app adds to `dom-later` and `dom-marks` only |
+
+- Reading, doing a check, passing a check, question results and flashcard mastery are five separate records. None sets another.
+- A pass is `got * 5 >= total * 4`, never a rounded percentage.
+- Rewards: a finished attempt fires `dq:event` on `window` and stays in `dq.events` with its own id. No points are given anywhere. A rewards system should credit each id once.
+- `tools.js` (terms, highlights, notes, cards from text) belongs to the Breakdowns repository. Copy it here unchanged.
+- In a session every section id starts with the chapter, so no id appears twice. Highlights are saved per chapter and show in both views.
+- A page opened from a chapter is marked `ext` in `nav.js`; Back from it, on screen or on the phone, returns to that chapter.
+
+## Offline after an update
+
+The new version saves the app itself at once and the question files a few seconds later. The fullest earlier copy is kept until all of them are saved and answers only when the network cannot. Specimen photos and topics saved for offline use belong to one version and are fetched again after an update.
+
 ## Tests
+
+`tests/learn.py` covers checks, summaries, Rapid Revision and the way to and from the reader.
+
 
 `tests/navigation.py` covers tabs, Back and swiping, `tests/study.py` Study and the topic panel, and `tests/upgrade.py [commit]` a student moving from the live version or from any commit.
 

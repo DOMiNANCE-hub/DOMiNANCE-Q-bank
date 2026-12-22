@@ -327,7 +327,7 @@
   popup.id = 'dom-glossary-popup'; popup.className = 'glossary-popup'; popup.tabIndex = -1; popup.hidden = true; popup.dataset.noswipe = '';
   popup.setAttribute('role', 'dialog'); popup.setAttribute('aria-modal', 'false');
   document.body.append(popup);
-  let active = null, pinned = false, restoring = false;
+  let active = null, pinned = false, restoring = false, quiet = null;   // quiet: dismissed with Escape while the pointer is still on it
   const phone = () => matchMedia('(max-width: 560px)').matches;
   const trigger = e => { const t = e.target.closest?.('.glossary-trigger'); return t && contextOf(t) ? t : null; };
   function place(t) {
@@ -375,14 +375,14 @@
     });
     if (active && !active.isConnected) hide();
   }
-  document.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const t = trigger(e); if (t && !pinned) define(t, false); });
-  document.addEventListener('pointerout', e => { if (pinned || !active || e.pointerType === 'touch' || !active.contains(e.target)) return; if (!active.contains(e.relatedTarget) && !popup.contains(e.relatedTarget)) hide(); });
+  document.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const t = trigger(e); if (t && !pinned && t !== quiet) define(t, false); });
+  document.addEventListener('pointerout', e => { if (quiet && !quiet.contains(e.relatedTarget)) quiet = null; if (pinned || !active || e.pointerType === 'touch' || !active.contains(e.target)) return; if (!active.contains(e.relatedTarget) && !popup.contains(e.relatedTarget)) hide(); });
   popup.addEventListener('pointerleave', e => { if (!pinned && e.pointerType !== 'touch' && !active?.contains(e.relatedTarget)) hide(); });
   document.addEventListener('focusin', e => { const t = trigger(e); if (t && t === e.target && !pinned && !restoring) define(t, false); });
   document.addEventListener('focusout', e => { if (active && active === e.target && !pinned && !popup.contains(e.relatedTarget)) hide(); });
   document.addEventListener('click', e => { const t = trigger(e); if (!t || !getSelection()?.isCollapsed) return; e.preventDefault(); if (active === t && pinned) hide(); else define(t, true); });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && active) { hide(popup.contains(document.activeElement)); return; }
+    if (e.key === 'Escape' && active) { quiet = active; hide(popup.contains(document.activeElement)); return; }
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const t = trigger(e); if (!t) return;
     e.preventDefault(); if (active === t && pinned) hide(); else define(t, true);
