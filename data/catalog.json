@@ -5,7 +5,7 @@
    "id": "hb1",
    "title": "HB1",
    "subtitle": "First years",
-   "status": "soon",
+   "status": "live",
    "semesters": [
     {
      "id": "sem1",
@@ -15,7 +15,24 @@
        "id": "bmc",
        "title": "Basic Medical Chemistry",
        "icon": "flask",
-       "status": "soon"
+       "status": "live",
+       "collSub": {
+        "past": "Lecturer post-test, with every answer explained",
+        "curated": "More practice on each topic. Not past exam questions."
+       },
+       "systems": [
+        {
+         "id": "bmc",
+         "title": "Basic Medical Chemistry",
+         "topics": "data/bmc/topics.json",
+         "past": [
+          "data/bmc/bmc-past.json"
+         ],
+         "curated": [
+          "data/bmc/bmc-curated.json"
+         ]
+        }
+       ]
       },
       {
        "id": "cell-structure",
@@ -51,7 +68,24 @@
        "id": "communication-skills",
        "title": "Communication Skills",
        "icon": "chat",
-       "status": "soon"
+       "status": "live",
+       "collSub": {
+        "past": "2017/2018 mid-semester paper. Answers worked out by DOMiNANCE.",
+        "curated": "More practice on each topic. Not past exam questions."
+       },
+       "systems": [
+        {
+         "id": "eng",
+         "title": "Communication Skills",
+         "topics": "data/eng157/topics.json",
+         "past": [
+          "data/eng157/eng-past.json"
+         ],
+         "curated": [
+          "data/eng157/eng-curated.json"
+         ]
+        }
+       ]
       },
       {
        "id": "computer-appreciation",
@@ -75,7 +109,7 @@
        "id": "anatomy",
        "title": "Anatomy",
        "icon": "bone",
-       "status": "live",
+       "status": "soon",
        "systems": [
         {
          "id": "gross",

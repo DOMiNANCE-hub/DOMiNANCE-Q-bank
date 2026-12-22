@@ -110,7 +110,7 @@
   function navTab(r) {
     if (r.view === 'home') return r.year ? 'home' : '';
     if (TABS.some(t => t.id === r.view)) return r.view;
-    if (['year', 'sem', 'courseSemesters', 'course'].includes(r.view)) return 'qbank';
+    if (['sem', 'courseSemesters', 'course'].includes(r.view)) return 'qbank';
     return r.view === 'topics' && !getSel(r).length ? 'qbank' : '';
   }
   function navHtml(tab) {
@@ -188,7 +188,8 @@
     if (r.year && (!yearById(r.year) || yearById(r.year).status !== 'live')) { location.replace('#/home'); return; } // years marked 'soon' (e.g. HB1 while its content is rebuilt) cannot be opened
     // a shared course link also settles the class of someone who has not chosen one yet
     if (r.year && (r.view === 'year' || r.view === 'sem' || !mine)) store.set('dq.year', r.year);
-    if (r.view === 'year' && !yearById(r.year).semesters) r.view = 'home'; // #/hb2 opens Home for that class
+    if (r.sem) store.set('dq.sem.' + r.year, r.sem); // Home and Q Bank reopen the semester last used
+    if (r.view === 'year') r.view = 'home'; // #/hb2 opens Home for that class
     // the setup sheet slides over the topic list, so the list keeps its place underneath
     const was = S.route, over = v => v === 'topics' || v === 'setup';
     S.still = !!was && over(was.view) && over(r.view) && was.view !== r.view && selKey(was) === selKey(r) && was.sys === r.sys;
@@ -235,10 +236,10 @@
   function prefetchCourses(r) {
     if (conserveData()) return;
     const year = yearById(r.year); if (!year) return;
-    const sems = r.sem ? [(year.semesters || []).find(s => s.id === r.sem)] : (year.semesters ? [] : [null]);
+    const sems = r.sem ? [(year.semesters || []).find(s => s.id === r.sem)] : [semOf(year)];
     // warm the cache quietly, one course at a time and at low priority, so a tap opens instantly
     const todo = [];
-    sems.forEach(sem => coursesFor(year, sem).filter(c => c.status === 'live' && !c.semesters).forEach(c => todo.push([courseKeyOf(Object.assign({}, r, { course: c.id })), c])));
+    sems.forEach(sem => coursesFor(year, sem).filter(c => c.status === 'live' && !c.semesters).forEach(c => todo.push([courseKeyOf(Object.assign({}, r, { sem: sem ? sem.id : undefined, course: c.id })), c])));
     const tok = S.prefetchTok = new AbortController();
     const next = () => { if (S.prefetchTok !== tok || tok.signal.aborted || !todo.length) return; const [k, c] = todo.shift(); loadCourseOnce(k, c, tok.signal).catch(() => {}).then(next); };
     setTimeout(next, 600);
@@ -296,7 +297,7 @@
       opts: (q.options || []).map((o, i) => ({ k: o.label || LET[i], t: o.text != null ? o.text : String(o) })),
       ans: q.correctAnswer, tf: q.answerByOption || null,
       why: q.why || '', notes: q.notes || {}, topic: q.topicId, sub: q.subtopic || '',
-      diff: q.difficulty || 'medium', lock: !!q.lockOrder, figs: normFigs(q),
+      diff: q.difficulty || 'medium', lock: !!q.lockOrder, figs: normFigs(q), origin: q.origin || '',
     };
   }
   function normFigs(q) { return [].concat(q.images || q.image || []).map(x => typeof x === 'string' ? { src: x } : x).filter(x => x && x.src); }
@@ -345,8 +346,7 @@
       up.map((it, i) => '<a href="' + it.href + '">' + esc(it.label) + '</a>' + (i < up.length - 1 ? '<span class="sep">›</span>' : '')).join('') + '</nav>';
   }
   function trail(r, upto) {
-    const year = yearById(r.year), out = [{ label: 'Home', href: '#/home' }];
-    if (year.semesters) out.push({ label: year.title, href: '#/' + year.id }); // elsewhere the class page is Home itself
+    const year = yearById(r.year), out = [{ label: 'Home', href: '#/home' }]; // the class page is Home itself
     if (r.sem) { const sem = year.semesters.find(s => s.id === r.sem); out.push({ label: sem ? sem.title : r.sem, href: '#/' + year.id + '/' + r.sem }); }
     if (upto === 'year' || upto === 'sem') return out;
     const root = courseRootObj(r);
@@ -377,8 +377,14 @@
   /* ---------- saved quizzes (one per course) ---------- */
   const saveKey = ck => 'dq.save.' + ck;
   function persistAttempt() { const a = S.attempt; if (a && !a.finished) { a.savedAt = Date.now(); store.set(saveKey(a.courseKey), a); } }
-  function savedAttempts() { return store.keys('dq.save.').map(k => store.get(k, null)).filter(a => a && a.qids && !a.finished && yearLive((a.courseKey || '').split(/[./]/)[0])); }
+  function savedAttempts() { return store.keys('dq.save.').map(k => store.get(k, null)).filter(a => a && a.qids && !a.finished && courseFromKey(a.courseKey || '')); }
   function myYear() { const y = store.get('dq.year', null); return y && yearLive(y) ? y : null; }
+  function semOf(y) { return y.semesters ? y.semesters.find(s => s.id === store.get('dq.sem.' + y.id, '')) || y.semesters[0] : null; }
+  function semSwitch(y) {
+    if (!y.semesters) return '';
+    const cur = semOf(y).id;
+    return '<div class="seg semseg" role="group" aria-label="Semester">' + y.semesters.map(s => '<button data-a="setsem" data-v="' + esc(s.id) + '" aria-pressed="' + (s.id === cur) + '">' + esc(s.title) + '</button>').join('') + '</div>';
+  }
   function yearLive(id) { const y = yearById(id); return !!y && y.status === 'live'; }
   function resumeCards(filterKey, exceptKey) {
     const list = savedAttempts().filter(a => (!filterKey || a.courseKey === filterKey) && a.courseKey !== exceptKey);
@@ -400,7 +406,8 @@
       resumeCards() + '<h2>Choose your year</h2><div class="years">' + years + '</div>' + installRow() + adminFoot(), true);
   }
   // Suggested first session for each class. Every id here must exist in the catalogue and topic groups.
-  const QUICK = { hb2: { course: 'physiology', courseTitle: 'Physiology', coll: 'curated', sys: 'cvs', topic: 'grp-cv-cycle', title: 'Cardiac cycle and heart sounds' } };
+  const QUICK = { hb2: { course: 'physiology', courseTitle: 'Physiology', coll: 'curated', sys: 'cvs', topic: 'grp-cv-cycle', title: 'Cardiac cycle and heart sounds', art: true },
+    hb1: { sem: 'sem1', course: 'bmc', courseTitle: 'Basic Medical Chemistry', coll: 'curated', topic: 'bmc-alkenes', title: 'Alkenes' } };
   const HEART = '<svg class="art" viewBox="0 0 180 180" aria-hidden="true"><defs><linearGradient id="hh-red" x1="0" x2="1" y2=".4"><stop stop-color="#ffb098"/><stop offset=".42" stop-color="#fa5d65"/><stop offset="1" stop-color="#ae213f"/></linearGradient><linearGradient id="hh-blue"><stop stop-color="#c7f1ff"/><stop offset=".5" stop-color="#62b5ff"/><stop offset="1" stop-color="#315ad7"/></linearGradient></defs><circle cx="95" cy="90" r="77" stroke="#ffffff33" fill="none" stroke-dasharray="2 5"/><circle cx="95" cy="90" r="67" fill="#e0edff0a" stroke="#ffffff22"/><path d="M2 95h19l5-10 6 28 6-45 6 26h86l5-12 6 26 6-45 5 32h28" fill="none" stroke="#ffdb77" stroke-width="2"/><g transform="rotate(-12 93 93)"><path d="M60 84V37h15v44" fill="url(#hh-blue)"/><path d="M78 81Q65 25 108 38q21 6 14 43m-28-41-2-17m14 18 4-16m6 21 11-13" stroke="#e94e60" fill="none" stroke-width="10"/><path d="M78 78Q66 25 105 38q22 4 16 43" stroke="url(#hh-red)" fill="none" stroke-width="19"/><path d="M75 70C45 47 37 97 60 115C77 131 107 159 124 146C147 127 143 86 120 70Q102 51 75 70Z" fill="url(#hh-red)"/><path d="M74 78Q63 45 81 55L95 76C107 80 119 110 123 146Q93 119 75 105Q57 98 74 78" fill="#f85466"/><path d="M67 90Q101 95 106 71Q108 57 139 59L141 71Q122 70 120 79Q105 103 72 106Z" fill="#b82143"/><path d="M82 84Q102 50 133 54L138 66Q108 65 102 96Z" fill="url(#hh-blue)"/><path d="M68 86Q89 74 109 99T125 144M107 98L89 103 84 114M112 112L109 124M91 87Q74 104 63 98M120 130L128 122" stroke="#ffd6b3" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M58 75Q45 87 58 102M75 48Q77 40 87 38" stroke="#ffd5c9" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg>';
   const TINTS = ['blue', 'red', 'green', 'gold', 'violet'];
   function headBar(title) {
@@ -408,8 +415,8 @@
       '<button class="iconbtn" data-a="appearance" aria-label="Class and appearance">' + I.sliders + '</button></header>';
   }
   function courseGrid(y) {
-    return '<div class="cgrid">' + (y.semesters ? y.semesters.map(s => ({ href: '#/' + y.id + '/' + s.id, title: s.title, icon: 'cal', live: true }))
-      : (y.courses || []).map(c => ({ href: '#/' + y.id + '/' + c.id, title: c.title, icon: c.icon, live: c.status === 'live' }))).map((c, i) => {
+    const sem = semOf(y);
+    return '<div class="cgrid">' + coursesFor(y, sem).map(c => ({ href: '#/' + y.id + (sem ? '/' + sem.id : '') + '/' + c.id, title: c.title, icon: c.icon, live: c.status === 'live' })).map((c, i) => {
       const inner = '<span class="seal t-' + TINTS[i % TINTS.length] + '">' + (I[c.icon] || I.book) + '</span><span class="ct">' + esc(c.title) + '</span>';
       return c.live ? '<a class="ccard" href="' + c.href + '">' + inner + '</a>' : '<div class="ccard soon" aria-disabled="true">' + inner + '<span class="cs">Soon</span></div>';
     }).join('') + '</div>';
@@ -418,7 +425,7 @@
   function courseFromKey(ck) {
     const [ys, cs] = String(ck).split('/').map(x => x.split('.')), y = yearById(ys[0]); if (!y || !cs) return null;
     const r = { year: ys[0], sem: ys[1], course: cs[0], courseSem: cs[1] };
-    return courseRootObj(r) ? { title: courseObj(r).title, href: baseHash(r, 'course') } : null;
+    const root = courseRootObj(r); return root && root.status === 'live' && yearLive(ys[0]) ? { title: courseObj(r).title, href: baseHash(r, 'course') } : null;
   }
   function recentScores(year, limit) {
     return store.keys('dq.hist.').map(k => k.slice(8)).filter(ck => ck.split(/[./]/)[0] === year)
@@ -432,7 +439,7 @@
       return '<section class="hhero">' + (a.route && a.route.course === 'physiology' ? HEART : '') + '<p class="hl">Continue practice</p><h2>' + esc(a.label) + '</h2><p class="hs">' + esc(a.courseTitle) + ' · ' + esc(COLL[a.coll]) + '<br>' + done + ' of ' + a.qids.length + ' answered</p>' +
         '<div class="ha"><button class="btn" data-a="resume" data-k="' + esc(a.courseKey) + '">Resume ' + I.arrowR + '</button><button class="hd" data-a="discard" data-k="' + esc(a.courseKey) + '">Discard</button></div></section>';
     }
-    return q ? '<section class="hhero">' + HEART + '<p class="hl">Quick practice</p><h2>' + esc(q.title) + '</h2><p class="hs">' + esc(q.courseTitle) + ' · ' + esc(COLL[q.coll]) + '</p><div class="ha"><button class="btn" data-a="quick">Practise ' + I.arrowR + '</button></div></section>' : '';
+    return q ? '<section class="hhero">' + (q.art ? HEART : '') + '<p class="hl">Quick practice</p><h2>' + esc(q.title) + '</h2><p class="hs">' + esc(q.courseTitle) + ' · ' + esc(COLL[q.coll]) + '</p><div class="ha"><button class="btn" data-a="quick">Practise ' + I.arrowR + '</button></div></section>' : '';
   }
   function viewHome(r) {
     const y = r.year && yearById(r.year); if (!y) return viewWelcome();
@@ -440,7 +447,7 @@
     const st = (y.courses || []).find(c => c.steeplechase === 'live');
     return wrap(headBar() + '<div class="hello"><h1>' + (saved.length || scores.length ? 'Welcome back' : 'Welcome') + '</h1><button class="classtag" data-a="appearance" aria-label="Class: ' + esc(y.title) + '. Change">' + esc(y.title) + '</button></div>' +
       homeHero(saved, y.id) +
-      '<h2>' + (y.semesters ? 'Semesters' : 'My courses') + '</h2>' + courseGrid(y) +
+      '<h2>My courses</h2>' + semSwitch(y) + courseGrid(y) +
       (saved.length > 1 ? '<h2>Also in progress</h2>' + resumeCards(null, saved[0].courseKey) : '') +
       (st ? '<h2>Practical exams</h2><a class="tile" href="#/' + y.id + '/' + st.id + '/sc"><span class="seal t-blue">' + I.microscope + '</span><span class="txt"><b>Steeplechase</b><small>Mock exams and practice stations</small></span>' + I.chev + '</a>' : '') +
       '<h2>Recent scores</h2>' + (scores.length ? '<div class="tiles">' + scores.map(h => '<a class="tile" href="' + h.c.href + '"><span class="pct">' + h.pct + '%</span><span class="txt"><b>' + esc(h.label) + '</b><small>' + esc(h.c.title) + ' · ' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span>' + I.chev + '</a>').join('') + '</div>'
@@ -448,8 +455,8 @@
       installRow() + adminFoot()) + sheetHtml();
   }
   function viewQBank(r) {
-    const y = yearById(r.year);
-    return wrap(headBar('Q Bank') + resumeCards() + '<p class="lead">' + (y.semesters ? 'Pick a semester.' : 'Pick a course.') + '</p>' + (y.semesters ? courseGrid(y) : courseRows({ year: y.id }, y.courses || []))) + sheetHtml();
+    const y = yearById(r.year), sem = semOf(y);
+    return wrap(headBar('Q Bank') + resumeCards() + '<p class="lead">' + 'Pick a course.</p>' + semSwitch(y) + courseRows({ year: y.id, sem: sem ? sem.id : undefined }, coursesFor(y, sem))) + sheetHtml();
   }
   // Tabs whose features are not built yet say so plainly and point to what works today.
   function viewSoon(r) {
@@ -500,11 +507,6 @@
       return '<a class="row" href="' + href + '"><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + esc(c.title) + '</span><span class="s">' + esc(sys) + '</span></span><span class="chev">' + I.chev + '</span></a>';
     }).join('') + '</div>';
   }
-  function viewYear(r) { // classes with semesters; the others open Home
-    const y = yearById(r.year);
-    const body = '<div class="list">' + y.semesters.map(s => '<a class="row" href="#/' + y.id + '/' + s.id + '"><span class="ico">' + I.cal + '</span><span class="txt"><span class="t">' + esc(s.title) + '</span><span class="s">' + ((s.courses || []).length ? (s.courses.length + ' course' + (s.courses.length === 1 ? '' : 's')) : 'Coming soon') + '</span></span><span class="chev">' + I.chev + '</span></a>').join('') + '</div>';
-    return wrap(topbar() + crumbs(trail(r, 'year')) + '<h1>' + esc(y.title) + ' · ' + esc(y.subtitle) + '</h1><p class="lead">Pick a semester. <button class="linkbtn" data-a="appearance">Change year</button></p>' + resumeCards() + body) + sheetHtml();
-  }
   function viewSem(r) {
     const y = yearById(r.year), sem = y.semesters.find(s => s.id === r.sem);
     return wrap(topbar() + crumbs(trail(r, 'sem')) + '<h1>' + esc(sem ? sem.title : '') + '</h1><p class="lead">Pick a course.</p>' + courseRows(r, sem ? sem.courses || [] : []));
@@ -520,7 +522,7 @@
   function viewCourse(r) {
     const d = currentData(), c = courseObj(r), ck = courseKeyOf(r);
     const hist = store.get('dq.hist.' + ck, []).slice(0, 5);
-    const coll = k => '<a class="row" href="' + baseHash(Object.assign({}, r, { coll: k }), 'topics') + '"><span class="ico">' + (k === 'past' ? I.archive : I.spark) + '</span><span class="txt"><span class="t">' + COLL[k] + '</span><span class="s">' + COLL_SUB[k] + '</span><span class="s n">' + d[k].length + ' questions</span></span><span class="chev">' + I.chev + '</span></a>';
+    const coll = k => '<a class="row" href="' + baseHash(Object.assign({}, r, { coll: k }), 'topics') + '"><span class="ico">' + (k === 'past' ? I.archive : I.spark) + '</span><span class="txt"><span class="t">' + COLL[k] + '</span><span class="s">' + esc((c.collSub || {})[k] || COLL_SUB[k]) + '</span><span class="s n">' + d[k].length + ' questions</span></span><span class="chev">' + I.chev + '</span></a>';
     return wrap(topbar() + crumbs(trail(r, 'course')) + '<h1>' + esc(c.title) + '</h1><p class="lead">' + (d.past.length && d.curated.length ? 'Choose a collection. Both are sorted by topic.' : 'Questions are sorted by topic.') + '</p>' + resumeCards(ck) +
       '<div class="list">' + ['past', 'curated'].filter(k => d[k].length).map(coll).join('') +
       (c.steeplechase === 'live' ? '<a class="row" href="' + baseHash(r, 'course') + '/sc"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">HB2 mock, microanatomy, gross anatomy and theory stations</span></span><span class="chev">' + I.chev + '</span></a>' : c.steeplechase ? '<div class="row soon" aria-disabled="true"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Microanatomy, gross anatomy and theory stations</span><span class="s n">Coming soon</span></span></div>' : '') + '</div>' +
@@ -682,6 +684,7 @@
       const groups = []; rest.forEach(k => { const t = q.notes[k]; const g = groups.find(x => x.t === t); if (g) g.ks.push(map[k]); else groups.push({ t, ks: [map[k]] }); });
       h += '<details' + (openOthers ? ' open' : '') + '><summary>Why not the others (' + rest.length + ')</summary><ul class="oth">' + groups.map(g => '<li><b>' + g.ks.join(', ') + '</b>' + esc(remapExp(g.t, map)) + '</li>').join('') + '</ul></details>';
     }
+    if (q.origin) h += '<p class="origin">Source: ' + esc(q.origin) + '</p>';
     return h;
   }
 
@@ -1068,7 +1071,6 @@
       case 'home': html = viewHome(r); break;
       case 'qbank': html = viewQBank(r); break;
       case 'study': case 'flashcards': case 'arena': html = viewSoon(r); break;
-      case 'year': html = viewYear(r); break;
       case 'sem': html = viewSem(r); break;
       case 'courseSemesters': html = viewCourseSemesters(r); break;
       case 'course': html = viewCourse(r); break;
@@ -1155,9 +1157,10 @@
       case 'theme': toggleTheme(); break;
       case 'appearance': S.sheet = { kind: 'appearance' }; render(); break;
       case 'setyear': store.set('dq.year', el.dataset.v); S.sheet = null; go('#/home'); break;
+      case 'setsem': store.set('dq.sem.' + r.year, el.dataset.v); render(); prefetchCourses(r); break;
       case 'setmode': setTheme(el.dataset.v); render(); break;
       case 'quick': { // straight to the setup sheet for the suggested topic
-        const q = QUICK[r.year], to = { year: r.year, course: q.course, coll: q.coll, sys: q.sys };
+        const q = QUICK[r.year], to = { year: r.year, sem: q.sem, course: q.course, coll: q.coll, sys: q.sys };
         putSel(to, [q.topic]); go(baseHash(to)); break;
       }
       case 'moreopts': S.moreOpts = !S.moreOpts; render(); break;

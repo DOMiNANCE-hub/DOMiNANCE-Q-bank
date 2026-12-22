@@ -1,0 +1,140 @@
+"""HB1: which courses open, semester memory, direct links and full sessions. Run from the repository root.
+Needs Python Playwright and Chromium/Chrome. Pass widths to run only those. Set SHOTS=<folder> to save screenshots."""
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from threading import Thread
+from shutil import which
+import json, os, sys
+from playwright.sync_api import sync_playwright, expect
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
+Thread(target=server.serve_forever, daemon=True).start()
+root = f'http://127.0.0.1:{server.server_port}/'
+SHOTS = os.environ.get('SHOTS')
+load = lambda f: json.loads(Path(f).read_text(encoding='utf8'))
+year = next(y for y in load('data/catalog.json')['years'] if y['id'] == 'hb1')
+COURSES = {c['id']: c for s in year['semesters'] for c in s['courses']}
+SEM1 = year['semesters'][0]['courses']
+KEYS = {}   # question id -> correct label
+for c in SEM1:
+    if c['status'] != 'live':
+        assert not c.get('systems'), c['id']
+        continue
+    for s in c.get('systems', []):
+        topics = {t['id'] for t in load(s['topics'])}
+        past = [q for f in s['past'] for x in load(f)['sets'] for q in x['questions']]
+        extra = [q for f in s['curated'] for q in load(f)['questions']]
+        for q in past + extra:
+            assert q['id'] not in KEYS, q['id']
+            assert q['topicId'] in topics, q['id']
+            assert q['why'].strip() and q['origin'].strip(), q['id']
+            KEYS[q['id']] = q['correctAnswer']
+        assert not any('past exam' not in q['origin'] and 'post-test topics' not in q['origin'] for q in extra), 'extra practice must say it is not a past question'
+
+def run(browser, width, scheme):
+    errors = []
+    def fresh(storage=None):
+        ctx = browser.new_context(viewport={'width': width, 'height': 780}, is_mobile=width < 500, has_touch=width < 500, device_scale_factor=2,
+                                  color_scheme=scheme, reduced_motion='reduce', service_workers='block')
+        if storage:
+            ctx.add_init_script('if(!sessionStorage.seeded){sessionStorage.seeded=1;const s=' + json.dumps(storage) + ';for(const k in s)localStorage.setItem(k,JSON.stringify(s[k]))}')
+        p = ctx.new_page(); p.set_default_timeout(8000); p.on('pageerror', lambda e: errors.append(str(e)))
+        return ctx, p
+    def shot(name):
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), (width, p.url)
+        if SHOTS:
+            p.wait_for_timeout(80); p.screenshot(path=f'{SHOTS}/hb1-{name}-{width}-{scheme}.png')
+    act = lambda name, extra='': p.locator(f'[data-a="{name}"]{extra}').first
+    get = lambda k: p.evaluate('k=>JSON.parse(localStorage.getItem(k))', k)
+
+    # normal start: welcome > HB1 > nine first-semester courses, only checked ones open
+    ctx, p = fresh()
+    p.goto(root)
+    p.locator('a.year', has_text='HB1').click()
+    expect(p.locator('.ccard')).to_have_count(9)
+    live = [c['title'] for c in SEM1 if c['status'] == 'live']
+    expect(p.locator('a.ccard')).to_have_count(len(live))
+    shot('1-home')
+    act('setsem', '[data-v="sem2"]').click()
+    expect(p.locator('.ccard', has_text='Entomology')).to_be_visible()
+    p.reload()
+    expect(act('setsem', '[data-v="sem2"]')).to_have_attribute('aria-pressed', 'true')
+    p.goto(root + '#/qbank')
+    expect(p.locator('.row', has_text='Entomology')).to_be_visible()
+    act('setsem', '[data-v="sem1"]').click()
+    shot('2-qbank')
+    # closed courses cannot be reached by link
+    for cid, c in COURSES.items():
+        if c['status'] != 'live':
+            sem = 'sem1' if c in SEM1 else 'sem2'
+            p.goto(root + f'#/hb1/{sem}/{cid}/past')
+            p.wait_for_function('h=>!location.hash.includes(h)', arg='/' + cid)
+
+    # full sessions in each open topic course
+    for c in SEM1:
+        if c['status'] != 'live' or not c.get('systems'):
+            continue
+        for coll in ('past', 'curated'):
+            base = f'#/hb1/sem1/{c["id"]}'
+            p.goto(root + base)
+            expect(p.locator('h1')).to_have_text(c['title'])
+            shot('3-' + c['id'])
+            p.locator(f'.row[href="{base}/{coll}"]').click()
+            expect(p.locator('.folder', has_text='Other ')).to_have_count(0)
+            for b in p.locator('.folder[data-a="topic"]').all()[:4]:
+                b.click()
+            shot(f'4-{c["id"]}-{coll}')
+            act('continue').click(); act('count', '[data-v="10"]').click(); act('start').click()
+            a = get(f'dq.save.hb1.sem1/{c["id"]}')
+            assert a['coll'] == coll and len(a['qids']) == 10
+            for n, qid in enumerate(a['qids']):
+                want = KEYS[qid]
+                if n == 1:
+                    want = next(k for k in a['order'][qid] if k != want)
+                    p.reload()   # a dropped tab reopens the same question
+                p.locator(f'[data-a="pick"][data-k="{want}"]').click()
+                expect(p.locator('.feedback')).to_be_visible()
+                expect(p.locator('.origin')).to_be_visible()
+                if n == 0:
+                    shot(f'5-{c["id"]}-{coll}')
+                p.locator('[data-a="next"],[data-a="finish"]').last.click()
+            p.wait_for_function('location.hash==="#/results"')
+            h = get(f'dq.hist.hb1.sem1/{c["id"]}')[0]
+            assert (h['got'], h['total']) == (9, 10), h
+    p.goto(root + '#/home')
+    expect(p.locator('.tile .pct').first).to_have_text('90%')
+    ctx.close()
+
+    # a shared link sets the class and semester for someone new, and an HB2 student keeps their own class and session
+    ctx, p = fresh()
+    p.goto(root + '#/hb1/sem1/bmc/curated')
+    expect(p.locator('.folder').first).to_be_visible()
+    assert get('dq.year') == 'hb1'
+    p.goto(root + '#/hb1'); expect(p.locator('.ccard')).to_have_count(9)
+    ctx.close()
+    q = next(q for s in load('data/physiology/renal-past.json')['sets'] for q in s['questions'] if q['type'] == 'single-best')
+    ks = [o['label'] for o in q['options']]
+    save = dict(v=1, courseKey='hb2/physiology', courseTitle='Physiology', route=dict(year='hb2', course='physiology', coll='past'), coll='past', label='Cardiac practice',
+                qids=[q['id']], order={q['id']: ks}, idx=0, ans={}, setup=dict(marking='go', timer='off'), savedAt=5, elapsed=0)
+    ctx, p = fresh({'dq.year': 'hb2', 'dq.save.hb2/physiology': save})
+    p.goto(root + '#/hb1/sem1/bmc')
+    expect(p.locator('h1')).to_have_text('Basic Medical Chemistry')
+    assert get('dq.year') == 'hb2'
+    p.goto(root + '#/home')
+    expect(p.locator('.hhero')).to_contain_text('Cardiac practice')
+    expect(p.locator('.ccard')).to_have_count(3)
+    assert get('dq.save.hb2/physiology') == save
+    ctx.close()
+    assert not errors, errors
+
+with sync_playwright() as pw:
+    exe = which('google-chrome') or which('chromium')
+    browser = pw.chromium.launch(**({'executable_path': exe} if exe else {}))
+    for w in [int(x) for x in sys.argv[1:]] or [320, 390, 1280]:
+        run(browser, w, 'dark' if w == 320 else 'light')
+        print('hb1', w, 'ok', flush=True)
+    browser.close()
