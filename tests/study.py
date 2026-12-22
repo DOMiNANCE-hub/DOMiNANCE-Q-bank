@@ -78,7 +78,7 @@ def run(browser, width, scheme):
     topic = p.locator('.tlist a:visible', has_text='Cardiac Cycle and Heart Sounds'); topic.wait_for(); page('course'); topic.click()
     panel = p.locator('.topicsheet'); expect(panel.locator('h3')).to_have_text('Cardiac Cycle and Heart Sounds')
     hrefs = panel.locator('a[href*="breakdowns"]').evaluate_all('a=>a.map(x=>x.getAttribute("href"))')
-    lead = '/breakdowns/?back=%23%2Fhb2%2Fphysiology'
+    lead = '/breakdowns/?back=%23%2Fhb2%2Fphysiology%2Fstudy%2Fgrp-cv-cycle'
     assert [h for h in hrefs if 'section=' not in h] == [lead + '#/physiology/cvs/' + x for x in ('cardiac-cycle', 'heart-sounds', 'pulses')], hrefs
     assert all(h.startswith(lead) for h in hrefs) and not panel.get_by_text('Challenge a friend').count()
     page('panel')

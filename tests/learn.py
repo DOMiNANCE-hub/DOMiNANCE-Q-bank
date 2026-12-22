@@ -100,6 +100,8 @@ def run(browser, width):
     p.evaluate('scrollTo(0,99999)'); p.wait_for_timeout(500); assert get('dq.sums')['hb2/physiology/cardiac-cycle']['end']
     expect(p.locator('.rdend .tile b')).to_have_text(['Practise Questions', 'Review Flashcards', 'Next Summary']); fits('summary-end')
     p.locator('[data-a="lnnotes"]').click(); expect(p.locator('.dm-list button')).to_have_count(1); p.locator('.dm-x').click()
+    p.evaluate("window.DQLearn.revise('hb2',['hb2/physiology/heart-sounds','hb2/physiology/cardiac-cycle'])"); at('#/study/revise'); expect(p.locator('#cardiac-cycle .dm-mark')).to_have_count(1); expect(p.locator('.dm-mark')).to_have_count(1) # the same highlight in a session
+    p.go_back(); p.locator('.rdend').wait_for(); p.wait_for_timeout(300)
     p.locator('[data-a="lnpractise"]').click(); fits('practise'); p.locator('[data-a="lnbegin"]').first.click(); p.locator('.opt, .tfrow').first.wait_for()
     topics = p.evaluate("()=>{const k=Object.keys(localStorage).find(k=>k.startsWith('dq.save.')&&k.endsWith('.cardiac-cycle')&&!k.includes('check'));return JSON.parse(localStorage.getItem(k)).qids.length}"); assert topics > 0
     p.goto(root + P + '/summary/cardiac-cycle'); p.locator('.ssec').first.wait_for(); p.locator('[data-a="lncards"]').click(); p.locator('[data-a="lnterms"]').click(); expect(p.locator('[data-a="lnterms"]')).to_have_count(0); expect(p.locator('[data-a="lnopen"]')).to_be_visible(); p.locator('[data-a="lnopen"]').click(); p.wait_for_timeout(300); assert '/flashcards' in p.url or p.locator('.fcard,.flip,[class*=card]').count(); fits()

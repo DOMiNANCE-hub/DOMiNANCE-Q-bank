@@ -87,8 +87,8 @@ window.DQNav = host => {
     back(up) { if (api.ext()) { history.back(); return; } if (stack().length > 1) { if (i > 0) history.back(); else { pop(); url(top().h); show('back'); } } else if (up && up !== top().h && !roots.includes(up)) swap(up); else if (top().h !== root(tab)) swap(root(tab)); else open('home'); },
     sheet(sheet) { if (top().sheet) { top().sheet = sheet; show('stay'); return; } remember(); const e = top(); push(e.h, { over: true, same: true, sheet, ui: e.ui, y: e.y }); history.pushState({ i: ++i }, '', e.h); show('stay'); },
     settled(y) { if (y != null) window.scrollTo(0, y); settled = true; },
-    // before the browser leaves for the reader: come back to the page, not to the panel over it
-    leaving() { remember(); while (top().over) pop(); url(top().h); keep(); },
+    // before the browser leaves for the reader: the page, and any panel open over it, will be there on the way back
+    leaving() { remember(); keep(); },
     tap(t) {
       if (t !== tab) { open(t); return; }
       if (stack().length > 1 || top().h !== root(t)) { if (stack()[0].h === root(t)) { remember(); popTo(0); } else { stacks[t] = [fresh(t)]; url(root(t)); show('back'); } return; }
