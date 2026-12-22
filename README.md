@@ -4,16 +4,18 @@ A static, mobile-first question bank for KNUST medical students (HB1, HB2 and HB
 
 ## Student flow
 
-`Home (choose year) → HB1: semester / HB2, HB3: courses → Course → Past questions or Curated by DOMiNANCE → Topic folders (pick one or more) → Setup → Quiz → Results → Review`
+`Home → Course (HB1 and HB2 Biochemistry: semester first) → Past questions or DOMiNANCE Originals → Topics (pick one or more) → Setup sheet → Practice → Results → Review`
 
-- **Home** shows HB1, HB2 and HB3. Only live years open; others show "Soon". The chosen year is remembered and opens directly on the next visit (with a "Change year" link).
-- **Both collections are by topic only.** There are no full papers or subtopic pickers. Collections are never mixed in one quiz.
-- **Topic folders** are grouped under system headings (e.g. Cardiovascular). Tap to tick one or more; a bottom bar shows the running total and a Continue button. An "All topics" tile selects everything.
-- **Setup** (one screen): question count (All, 10, 20, 50 — only sizes smaller than the pool appear — or Custom), marking (Mark as you go, with "When I tap Check" or "As soon as I tap"; or Submit at the end), timer (Off, Auto at 1 minute per question, or Custom minutes), and the **DMC XPO** tick in the corner.
+- **First visit** asks for the class. Only live years open; others show "Soon". The class is remembered, and a shared course link also sets it.
+- **Home** shows the latest unfinished session (or a suggested first topic), the class's courses, Steeplechase where it is live, and recent scores. It never shows sample names, streaks or points. `#/hb2` opens Home for HB2.
+- **Tabs:** Home, Study, Q Bank, Flashcards, Arena. Tabs that are not built yet say so. The bar is hidden while topics are picked and during setup, practice, results and Steeplechase.
+- **Both collections are by topic only.** Collections are never mixed in one quiz.
+- **Setup** is a sheet over the topic list (`…/setup`, or `…/<system>/setup`): available total, question count and Start practice. More options holds timer, marking (Mark on tap or Check answer), shuffle, Hide options initially and Agent DMC. All are remembered.
+- **Hide options initially** applies to single-answer questions: recall, tap Show options, then answer.
 - **Quiz:** options are shuffled each attempt (statements too for true/false), except questions whose options refer to each other ("all of the above", combinations) or whose explanations need fixed letters (`lockOrder: true` in the data). Explanation letters are remapped to the shuffled order automatically. Navigator, flags, swipe left/right, and A–E/arrow/Enter keys on laptops.
 - **Timer:** warning at 1 minute left. In Submit at the end it auto-submits at zero; in Mark as you go it shows "Time's up" and lets the student continue.
 - **Exit** opens a dialog with "Save my progress" (ticked by default). Each course keeps one saved quiz, shown as a Resume card on Home, the year page and the course page.
-- **Results:** score, correct/wrong/unanswered marks, time, longest streak, a by-topic breakdown, Review answers (filter All/Wrong/Flagged), Retry wrong ones, and Go to Setup / Topics / Home. Recent scores appear on the course page.
+- **Results:** score, correct/wrong/unanswered marks, time, longest streak, a by-topic breakdown, Review mistakes, Review all answers (filter All/Wrong/Flagged), Retry wrong ones, and Go to Setup / Topics / Home. Recent scores appear on the course page.
 
 ## DMC XPO (DOMiNANCE EXPERIENCE)
 
@@ -46,7 +48,7 @@ Each question carries only what students need: stem, options, answer, `why` (the
 
 ## Browser storage keys
 
-`dq.year`, `dq.theme`, `dq.setup`, `dq.sel.<course>.<collection>` (last ticked topics), `dq.save.<course>` (saved quiz), `dq.hist.<course>` (recent scores). Everything stays on the student's device.
+`dq.year`, `dq.theme` (`light` or `dark`; absent means follow the device), `dq.setup`, `dq.save.<course>` (saved quiz), `dq.hist.<course>` (recent scores). Everything stays on the student's device.
 
 ## Running and deployment
 

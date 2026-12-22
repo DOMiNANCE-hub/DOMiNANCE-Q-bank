@@ -8,9 +8,9 @@ const memory=new Map(),context={window:{},navigator:{},document:{getElementById:
 }};
 vm.runInNewContext(app.slice(0,stop)+`
 render=()=>{}; SND.play=()=>{};
-window.test={getSetup,putSetup,S,buildAttempt,onPick,onTF,onCheck,marksOnTap,viewQuiz};
+window.test={getSetup,putSetup,S,buildAttempt,onPick,onTF,onCheck,onReveal,marksOnTap,viewQuiz};
 })();`,context);
-const {getSetup,putSetup,S,buildAttempt,onPick,onTF,onCheck,marksOnTap,viewQuiz}=context.window.test;
+const {getSetup,putSetup,S,buildAttempt,onPick,onTF,onCheck,onReveal,marksOnTap,viewQuiz}=context.window.test;
 const r={year:'hb2',course:'physiology',coll:'curated'};
 const opts=[{k:'A',t:'alpha'},{k:'B',t:'beta'}];
 const x={id:'x',type:'sba',opts,ans:'A',stem:'test',notes:{}};
@@ -34,4 +34,11 @@ assert.equal(begin('x',{marking:'end',markOn:'tap'}).settings.marking,'go');
 let old=begin('y');old.settings={marking:'go',markOn:'tap'};onTF('A','T');onTF('A','F');onTF('B','F');
 assert.equal(old.markCount,1);assert.equal(old.ans.y.A,'T');
 let saved=begin('x');saved.settings={marking:'end',markOn:'tap'};onPick('A');assert.equal(saved.markCount,0);
-console.log('PASS • new practice defaults, lock, save, editable statement sets, explicit check, retry, legacy attempts');
+// options stay hidden until revealed; older attempts never hide them; answers stay locked out meanwhile
+putSetup({hideOpts:true});let h=begin('x');assert.match(viewQuiz(),/data-a="reveal"/);assert.doesNotMatch(viewQuiz(),/data-a="pick"/);
+onPick('A');assert.equal(h.ans.x,undefined);onReveal();assert.match(viewQuiz(),/data-a="pick"/);
+assert.equal(JSON.parse(memory.get('dq.save.hb2/physiology')).shown.x,true);onPick('A');assert.equal(h.markCount,1);
+begin('y');assert.match(viewQuiz(),/data-a="tf"/);
+let legacy=begin('x');delete legacy.settings.hideOpts;assert.match(viewQuiz(),/data-a="pick"/);
+putSetup({markOn:'check'});assert.equal(getSetup().shuffle,true);assert.equal(getSetup().hideOpts,false);
+console.log('PASS • new practice defaults, lock, save, editable statement sets, explicit check, hidden options, legacy attempts');

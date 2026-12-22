@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e9f0ff">
-  <script>try{var t=JSON.parse(localStorage.getItem("dq.theme"))||"light";document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector("meta[name=theme-color]").content="#1b3678"}catch(e){document.documentElement.dataset.theme="light"}</script>
+  <meta name="theme-color" content="#f8fafd">
+  <script>try{var t=JSON.parse(localStorage.getItem("dq.theme"));if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector("meta[name=theme-color]").content="#1b3678"}catch(e){document.documentElement.dataset.theme="light"}</script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/icon-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">

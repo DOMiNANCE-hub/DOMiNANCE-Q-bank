@@ -2,7 +2,7 @@
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from shutil import which
-import re
+import re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -187,6 +187,7 @@ def check(browser, width):
     expect(sel('.opt').first).to_be_visible()
     reset()
     p.goto(url+'hb2')
+    sel('.tile[href="#/hb2/anatomy/sc"]').click()
     expect(sel('.mockpop')).to_be_visible()
     sel('.mockpop').click()
     expect(sel('h1')).to_contain_text('HB2 Mock')
@@ -273,17 +274,15 @@ def check(browser, width):
     expect(sel('.scmcq .acard')).to_be_visible()
     print(width,'theory and linked micrograph questions')
     reset()
-    for mode in ['check','tap','end']:
+    for mode in ['check','tap']:
         p.goto(url+'hb2/anatomy/curated')
         sel('a.folder.sys').click()
         action('topic')
         action('continue')
         sel('[data-a=count][data-v=custom]').click()
         sel('#custom').fill('1')
-        if mode=='end':
-            sel('[data-a=marking][data-v=end]').click()
-        else:
-            sel(f'[data-a=markOn][data-v={mode}]').click()
+        action('moreopts')
+        sel(f'[data-a=markOn][data-v={mode}]').click()
         action('start')
         sel('[data-a=pick],[data-a=tf]').wait_for()
         if p.locator('[data-a=pick]').count():
@@ -293,21 +292,19 @@ def check(browser, width):
                 opt.click()
         if mode=='check':
             action('check')
-        if mode=='end':
-            assert not p.locator('.feedback').count()
         action('finish')
         expect(sel('.score')).to_be_visible()
         action('review')
         p.wait_for_url('**/#/review')
         fits()
         reset()
-    print(width,'general quiz check, tap, submit and review')
+    print(width,'general quiz check, tap and review')
     assert not errors, errors
     ctx.close()
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=which('chromium') or which('chromium-browser') or which('google-chrome'))
-    for width in (360,1280):
+    for width in map(int, sys.argv[1:] or (360,1280)):
         check(browser, width)
     browser.close()
 server.shutdown()

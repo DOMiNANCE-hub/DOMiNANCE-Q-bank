@@ -1,5 +1,5 @@
 /* DOMiNANCE Q Bank — single-page app (no build step).
-   Flow: Home → Year (→ Semester for HB1) → Course (→ Semester for HB2 Biochemistry) → Collection (topics) → Setup → Quiz → Results/Review. */
+   Flow: Home (class remembered) → Course (→ Semester for HB1 and HB2 Biochemistry) → Collection (topics) → Setup sheet → Quiz → Results/Review. */
 (function () {
   'use strict';
 
@@ -59,6 +59,12 @@
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>',
     refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10H15v-7H9v7H3Z"/></svg>',
+    study: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>',
+    qbank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z M9 9a3 3 0 1 1 4 2.8Q12 12 12 14 M12 17h.01"/></svg>',
+    cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l13-4 4 13-13 4Z M9 20l11 1 1-12"/></svg>',
+    arena: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0z M7 6H3q0 7 5 7m9-7h4q0 7-5 7M12 15v5m-4 0h8"/></svg>',
+    sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h5m4 0h7M4 17h10m4 0h2 M9 4h4v6H9z M14 14h4v6h-4Z"/></svg>',
     cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
   };
 
@@ -67,13 +73,18 @@
     catalog: null, comments: {}, cache: {}, route: null,
     attempt: null, last: null, reviewFilter: 'all', sheet: null, fx: null, timerId: null, inlineErr: ''
   };
-  const defaultSetup = { count: 'all', custom: '', marking: 'go', markOn: 'tap', timer: 'off', timerMin: 30, xpo: true };
+  const defaultSetup = { count: 'all', custom: '', marking: 'go', markOn: 'tap', timer: 'off', timerMin: 30, xpo: true, shuffle: true, hideOpts: false };
   const getSetup = () => Object.assign({}, defaultSetup, store.get('dq.setup', {}), { marking: 'go' });
   const putSetup = s => store.set('dq.setup', s);
 
   /* ---------- theme ---------- */
-  function applyTheme() { const t = store.get('dq.theme', 'light'); document.documentElement.dataset.theme = t; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#1b3678' : '#e9f0ff'; }
-  function toggleTheme() { store.set('dq.theme', store.get('dq.theme', 'light') === 'dark' ? 'light' : 'dark'); applyTheme(); render(); }
+  // No saved choice means System: follow the device. Choosing Light or Dark saves it.
+  const osDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const themeMode = () => { const t = store.get('dq.theme', null); return t === 'light' || t === 'dark' ? t : 'system'; };
+  const themeNow = () => { const m = themeMode(); return m === 'system' ? (osDark && osDark.matches ? 'dark' : 'light') : m; };
+  function setTheme(m) { if (m === 'system') store.del('dq.theme'); else store.set('dq.theme', m); applyTheme(); }
+  function applyTheme() { const t = themeNow(); document.documentElement.dataset.theme = t; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#1b3678' : '#f8fafd'; }
+  function toggleTheme() { setTheme(themeNow() === 'dark' ? 'light' : 'dark'); render(); }
 
   /* ---------- catalog lookups ---------- */
   function yearById(id) { return S.catalog.years.find(y => y.id === id); }
@@ -86,18 +97,32 @@
     if (r.courseSem) parts.push(r.courseSem);
     if (upto === 'course') return '#/' + parts.join('/');
     parts.push(r.coll); if (upto === 'topics') return '#/' + parts.join('/');
-    if (upto === 'sys') return '#/' + parts.join('/') + '/' + r.sys;
+    if (r.sys) parts.push(r.sys);
+    if (upto === 'sys') return '#/' + parts.join('/');
     return '#/' + parts.join('/') + '/setup';
   }
   const COLL = { past: 'Past questions', curated: 'DOMiNANCE Originals' };
   const COLL_SUB = { past: 'The questions they actually set', curated: 'Every slide covered. Every answer explained.' };
+
+  /* ---------- main tabs ---------- */
+  const TABS = [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'study', label: 'Study', icon: 'study' }, { id: 'qbank', label: 'Q Bank', icon: 'qbank' }, { id: 'flashcards', label: 'Flashcards', icon: 'cards' }, { id: 'arena', label: 'Arena', icon: 'arena' }];
+  // Which tab is lit, or '' where the bar stays out of the way (setup, quiz, results, Steeplechase, ticked topics).
+  function navTab(r) {
+    if (r.view === 'home') return r.year ? 'home' : '';
+    if (TABS.some(t => t.id === r.view)) return r.view;
+    if (['year', 'sem', 'courseSemesters', 'course'].includes(r.view)) return 'qbank';
+    return r.view === 'topics' && !getSel(r).length ? 'qbank' : '';
+  }
+  function navHtml(tab) {
+    return tab ? '<nav class="tabbar" aria-label="Main">' + TABS.map(t => '<a href="#/' + t.id + '" aria-label="' + t.label + '"' + (t.id === tab ? ' aria-current="page"' : '') + '>' + I[t.icon] + (t.id === tab ? '<span>' + t.label + '</span>' : '') + '</a>').join('') + '</nav>' : '';
+  }
 
   /* ---------- routing ---------- */
   function parseHash() {
     const h = (location.hash || '').replace(/^#\/?/, '');
     const seg = h ? h.split('/').filter(Boolean) : [];
     if (!seg.length) return { view: 'init' };
-    if (seg[0] === 'home') return { view: 'home' };
+    if (TABS.some(t => t.id === seg[0])) return { view: seg[0] };
     if (seg[0] === 'quiz') return { view: 'quiz' };
     if (seg[0] === 'results') return { view: 'results' };
     if (seg[0] === 'review') return { view: 'review' };
@@ -119,7 +144,7 @@
     if (seg[i] === 'sc') { r.view = 'sc'; r.sc = seg.slice(i + 1); return r; }
     if (seg[i]) { r.coll = seg[i] === 'curated' ? 'curated' : 'past'; r.view = 'topics'; }
     if (seg[i + 1] === 'setup') r.view = 'setup';
-    else if (seg[i + 1]) r.sys = seg[i + 1];
+    else if (seg[i + 1]) { r.sys = seg[i + 1]; if (seg[i + 2] === 'setup') r.view = 'setup'; }
     return r;
   }
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
@@ -152,13 +177,24 @@
     S.sheet = null; S.inlineErr = '';
     const r = parseHash();
     if (r.view === 'init') {
-      const y = store.get('dq.year', null);
-      location.replace(y && yearById(y) && yearById(y).status === 'live' ? '#/' + y : '#/home');
+      location.replace('#/home');
       return;
     }
+    const mine = myYear();
+    if (TABS.some(t => t.id === r.view)) {
+      if (mine) r.year = mine;
+      else if (r.view !== 'home') { location.replace('#/home'); return; } // choose a class first
+    }
     if (r.year && (!yearById(r.year) || yearById(r.year).status !== 'live')) { location.replace('#/home'); return; } // years marked 'soon' (e.g. HB1 while its content is rebuilt) cannot be opened
+    // a shared course link also settles the class of someone who has not chosen one yet
+    if (r.year && (r.view === 'year' || r.view === 'sem' || !mine)) store.set('dq.year', r.year);
+    if (r.view === 'year' && !yearById(r.year).semesters) r.view = 'home'; // #/hb2 opens Home for that class
+    // the setup sheet slides over the topic list, so the list keeps its place underneath
+    const was = S.route, over = v => v === 'topics' || v === 'setup';
+    S.still = !!was && over(was.view) && over(r.view) && was.view !== r.view && selKey(was) === selKey(r) && was.sys === r.sys;
+    if (r.view === 'setup' && (!was || was.view !== 'setup')) S.moreOpts = false;
+    S.prevHash = S.curHash; S.curHash = location.hash;
     S.route = r;
-    if (r.year && (r.view === 'year' || r.view === 'sem')) store.set('dq.year', r.year);
     if (r.course) {
       const year = yearById(r.year), sem = r.sem ? (year.semesters || []).find(s => s.id === r.sem) : null;
       const course = coursesFor(year, sem).find(c => c.id === r.course);
@@ -179,8 +215,8 @@
     }
     if ((r.view === 'results' || r.view === 'review') && !S.last) { go('#/home'); return; }
     render();
-    window.scrollTo(0, 0);
-    if (r.view === 'year' || r.view === 'sem') prefetchCourses(r);
+    if (!S.still) window.scrollTo(0, 0);
+    if (r.year && (r.view === 'home' || r.view === 'qbank' || r.view === 'sem')) prefetchCourses(r);
     if (r.view === 'quiz') startTimer();
   }
 
@@ -298,7 +334,7 @@
   function openAdminReports() { location.assign('./reports.html'); }
   function adminMenuAvailable() { return !!S.route && !['quiz','sc'].includes(S.route.view) && !S.sheet; }
   function topbar() {
-    const dark = store.get('dq.theme', 'light') === 'dark';
+    const dark = themeNow() === 'dark';
     return '<header class="topbar"><a class="brand" href="#/home" style="-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" aria-label="DOMiNANCE Q Bank home"><span class="word">DOM<i>i</i>NANCE</span><span class="qb">Q BANK</span></a>' +
       '<button class="iconbtn" data-a="theme" aria-label="Switch to ' + (dark ? 'light' : 'dark') + ' theme">' + (dark ? I.sun : I.moon) + '</button></header>';
   }
@@ -309,7 +345,8 @@
       up.map((it, i) => '<a href="' + it.href + '">' + esc(it.label) + '</a>' + (i < up.length - 1 ? '<span class="sep">›</span>' : '')).join('') + '</nav>';
   }
   function trail(r, upto) {
-    const year = yearById(r.year), out = [{ label: 'Home', href: '#/home' }, { label: year.title, href: '#/' + year.id }];
+    const year = yearById(r.year), out = [{ label: 'Home', href: '#/home' }];
+    if (year.semesters) out.push({ label: year.title, href: '#/' + year.id }); // elsewhere the class page is Home itself
     if (r.sem) { const sem = year.semesters.find(s => s.id === r.sem); out.push({ label: sem ? sem.title : r.sem, href: '#/' + year.id + '/' + r.sem }); }
     if (upto === 'year' || upto === 'sem') return out;
     const root = courseRootObj(r);
@@ -341,9 +378,10 @@
   const saveKey = ck => 'dq.save.' + ck;
   function persistAttempt() { const a = S.attempt; if (a && !a.finished) { a.savedAt = Date.now(); store.set(saveKey(a.courseKey), a); } }
   function savedAttempts() { return store.keys('dq.save.').map(k => store.get(k, null)).filter(a => a && a.qids && !a.finished && yearLive((a.courseKey || '').split(/[./]/)[0])); }
+  function myYear() { const y = store.get('dq.year', null); return y && yearLive(y) ? y : null; }
   function yearLive(id) { const y = yearById(id); return !!y && y.status === 'live'; }
-  function resumeCards(filterKey) {
-    const list = savedAttempts().filter(a => !filterKey || a.courseKey === filterKey);
+  function resumeCards(filterKey, exceptKey) {
+    const list = savedAttempts().filter(a => (!filterKey || a.courseKey === filterKey) && a.courseKey !== exceptKey);
     return list.map(a => {
       const answered = a.qids.filter(id => isAnswered(id, a)).length;
       return '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(a.courseTitle) + ' · ' + esc(COLL[a.coll]) + '</span><span class="s">' + answered + ' of ' + a.qids.length + ' answered · ' + esc(a.label) + '</span></div>' +
@@ -352,17 +390,75 @@
   }
 
   /* ---------- views: home / year / semester / course ---------- */
-  function viewHome() {
-    const mine = store.get('dq.year', null);
-    const years = S.catalog.years.map(y => {
-      const live = y.status === 'live';
-      return live
-        ? '<a class="year' + (y.id === mine ? ' mine' : '') + '" href="#/' + y.id + '"><b>' + esc(y.title) + '</b><span>' + esc(y.subtitle) + '</span></a>'
-        : '<div class="year soon" aria-disabled="true"><b>' + esc(y.title) + '</b><span>' + esc(y.subtitle) + '</span><span class="badge" style="margin-top:6px;align-self:flex-start">Soon</span></div>';
-    }).join('');
+  function installRow() { return window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">📲</span><span><b>Install the DQB app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : ''; }
+  function adminFoot() { return '<p class="foot" id="adminShortcut"' + (adminUnlocked() ? '' : ' hidden style="display:none"') + '><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>'; }
+  function viewWelcome() {
+    const years = S.catalog.years.map(y => y.status === 'live'
+      ? '<a class="year" href="#/' + y.id + '"><b>' + esc(y.title) + '</b><span>' + esc(y.subtitle) + '</span></a>'
+      : '<div class="year soon" aria-disabled="true"><b>' + esc(y.title) + '</b><span>' + esc(y.subtitle) + '</span><span class="badge" style="margin-top:6px;align-self:flex-start">Soon</span></div>').join('');
     return wrap(topbar() + '<section class="hero"><h1>Study, Practise, <span>Excel.</span></h1><p class="lead">Past questions and DOMiNANCE Originals, sorted by topic, with every answer explained.</p></section>' +
-      resumeCards() + '<h2>Choose your year</h2><div class="years">' + years + '</div>' +
-      (window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">📲</span><span><b>Install the DQB app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : '') + '<p class="foot" id="adminShortcut"' + (adminUnlocked() ? '' : ' hidden style="display:none"') + '><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>', true);
+      resumeCards() + '<h2>Choose your year</h2><div class="years">' + years + '</div>' + installRow() + adminFoot(), true);
+  }
+  // Suggested first session for each class. Every id here must exist in the catalogue and topic groups.
+  const QUICK = { hb2: { course: 'physiology', courseTitle: 'Physiology', coll: 'curated', sys: 'cvs', topic: 'grp-cv-cycle', title: 'Cardiac cycle and heart sounds' } };
+  const HEART = '<svg class="art" viewBox="0 0 180 180" aria-hidden="true"><defs><linearGradient id="hh-red" x1="0" x2="1" y2=".4"><stop stop-color="#ffb098"/><stop offset=".42" stop-color="#fa5d65"/><stop offset="1" stop-color="#ae213f"/></linearGradient><linearGradient id="hh-blue"><stop stop-color="#c7f1ff"/><stop offset=".5" stop-color="#62b5ff"/><stop offset="1" stop-color="#315ad7"/></linearGradient></defs><circle cx="95" cy="90" r="77" stroke="#ffffff33" fill="none" stroke-dasharray="2 5"/><circle cx="95" cy="90" r="67" fill="#e0edff0a" stroke="#ffffff22"/><path d="M2 95h19l5-10 6 28 6-45 6 26h86l5-12 6 26 6-45 5 32h28" fill="none" stroke="#ffdb77" stroke-width="2"/><g transform="rotate(-12 93 93)"><path d="M60 84V37h15v44" fill="url(#hh-blue)"/><path d="M78 81Q65 25 108 38q21 6 14 43m-28-41-2-17m14 18 4-16m6 21 11-13" stroke="#e94e60" fill="none" stroke-width="10"/><path d="M78 78Q66 25 105 38q22 4 16 43" stroke="url(#hh-red)" fill="none" stroke-width="19"/><path d="M75 70C45 47 37 97 60 115C77 131 107 159 124 146C147 127 143 86 120 70Q102 51 75 70Z" fill="url(#hh-red)"/><path d="M74 78Q63 45 81 55L95 76C107 80 119 110 123 146Q93 119 75 105Q57 98 74 78" fill="#f85466"/><path d="M67 90Q101 95 106 71Q108 57 139 59L141 71Q122 70 120 79Q105 103 72 106Z" fill="#b82143"/><path d="M82 84Q102 50 133 54L138 66Q108 65 102 96Z" fill="url(#hh-blue)"/><path d="M68 86Q89 74 109 99T125 144M107 98L89 103 84 114M112 112L109 124M91 87Q74 104 63 98M120 130L128 122" stroke="#ffd6b3" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M58 75Q45 87 58 102M75 48Q77 40 87 38" stroke="#ffd5c9" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg>';
+  const TINTS = ['blue', 'red', 'green', 'gold', 'violet'];
+  function headBar(title) {
+    return '<header class="topbar">' + (title ? '<h1 class="tabtitle">' + esc(title) + '</h1>' : '<a class="brand wordmark" href="#/home" style="-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" aria-label="DOMiNANCE home"><span class="word" aria-hidden="true">DOM<i>ı</i>NANCE</span></a>') +
+      '<button class="iconbtn" data-a="appearance" aria-label="Class and appearance">' + I.sliders + '</button></header>';
+  }
+  function courseGrid(y) {
+    return '<div class="cgrid">' + (y.semesters ? y.semesters.map(s => ({ href: '#/' + y.id + '/' + s.id, title: s.title, icon: 'cal', live: true }))
+      : (y.courses || []).map(c => ({ href: '#/' + y.id + '/' + c.id, title: c.title, icon: c.icon, live: c.status === 'live' }))).map((c, i) => {
+      const inner = '<span class="seal t-' + TINTS[i % TINTS.length] + '">' + (I[c.icon] || I.book) + '</span><span class="ct">' + esc(c.title) + '</span>';
+      return c.live ? '<a class="ccard" href="' + c.href + '">' + inner + '</a>' : '<div class="ccard soon" aria-disabled="true">' + inner + '<span class="cs">Soon</span></div>';
+    }).join('') + '</div>';
+  }
+  // 'hb2/biochemistry.sem1' → { title, href }
+  function courseFromKey(ck) {
+    const [ys, cs] = String(ck).split('/').map(x => x.split('.')), y = yearById(ys[0]); if (!y || !cs) return null;
+    const r = { year: ys[0], sem: ys[1], course: cs[0], courseSem: cs[1] };
+    return courseRootObj(r) ? { title: courseObj(r).title, href: baseHash(r, 'course') } : null;
+  }
+  function recentScores(year, limit) {
+    return store.keys('dq.hist.').map(k => k.slice(8)).filter(ck => ck.split(/[./]/)[0] === year)
+      .flatMap(ck => { const c = courseFromKey(ck); return c ? (store.get('dq.hist.' + ck, []) || []).map(h => Object.assign({ c }, h)) : []; })
+      .sort((a, b) => b.at - a.at).slice(0, limit);
+  }
+  function homeHero(saved, year) {
+    const a = saved[0], q = QUICK[year];
+    if (a) {
+      const done = a.qids.filter(id => isAnswered(id, a)).length;
+      return '<section class="hhero">' + (a.route && a.route.course === 'physiology' ? HEART : '') + '<p class="hl">Continue practice</p><h2>' + esc(a.label) + '</h2><p class="hs">' + esc(a.courseTitle) + ' · ' + esc(COLL[a.coll]) + '<br>' + done + ' of ' + a.qids.length + ' answered</p>' +
+        '<div class="ha"><button class="btn" data-a="resume" data-k="' + esc(a.courseKey) + '">Resume ' + I.arrowR + '</button><button class="hd" data-a="discard" data-k="' + esc(a.courseKey) + '">Discard</button></div></section>';
+    }
+    return q ? '<section class="hhero">' + HEART + '<p class="hl">Quick practice</p><h2>' + esc(q.title) + '</h2><p class="hs">' + esc(q.courseTitle) + ' · ' + esc(COLL[q.coll]) + '</p><div class="ha"><button class="btn" data-a="quick">Practise ' + I.arrowR + '</button></div></section>' : '';
+  }
+  function viewHome(r) {
+    const y = r.year && yearById(r.year); if (!y) return viewWelcome();
+    const saved = savedAttempts().sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0)), scores = recentScores(y.id, 3);
+    const st = (y.courses || []).find(c => c.steeplechase === 'live');
+    return wrap(headBar() + '<div class="hello"><h1>' + (saved.length || scores.length ? 'Welcome back' : 'Welcome') + '</h1><button class="classtag" data-a="appearance" aria-label="Class: ' + esc(y.title) + '. Change">' + esc(y.title) + '</button></div>' +
+      homeHero(saved, y.id) +
+      '<h2>' + (y.semesters ? 'Semesters' : 'My courses') + '</h2>' + courseGrid(y) +
+      (saved.length > 1 ? '<h2>Also in progress</h2>' + resumeCards(null, saved[0].courseKey) : '') +
+      (st ? '<h2>Practical exams</h2><a class="tile" href="#/' + y.id + '/' + st.id + '/sc"><span class="seal t-blue">' + I.microscope + '</span><span class="txt"><b>Steeplechase</b><small>Mock exams and practice stations</small></span>' + I.chev + '</a>' : '') +
+      '<h2>Recent scores</h2>' + (scores.length ? '<div class="tiles">' + scores.map(h => '<a class="tile" href="' + h.c.href + '"><span class="pct">' + h.pct + '%</span><span class="txt"><b>' + esc(h.label) + '</b><small>' + esc(h.c.title) + ' · ' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span>' + I.chev + '</a>').join('') + '</div>'
+        : '<p class="empty">Finish a practice session and your scores will show here.</p>') +
+      installRow() + adminFoot()) + sheetHtml();
+  }
+  function viewQBank(r) {
+    const y = yearById(r.year);
+    return wrap(headBar('Q Bank') + resumeCards() + '<p class="lead">' + (y.semesters ? 'Pick a semester.' : 'Pick a course.') + '</p>' + (y.semesters ? courseGrid(y) : courseRows({ year: y.id }, y.courses || []))) + sheetHtml();
+  }
+  // Tabs whose features are not built yet say so plainly and point to what works today.
+  function viewSoon(r) {
+    const x = {
+      study: ['Study', 'study', 'Breakdowns and summaries are not in this app yet', 'The Cardiovascular Physiology Breakdowns are on their own site for now.', '<a class="btn primary" href="https://dominance-breakdowns.vercel.app" target="_blank" rel="noopener">Open Breakdowns</a>'],
+      flashcards: ['Flashcards', 'cards', 'Flashcards are not ready yet', 'Until then, you can practise any topic from the Q Bank.', '<a class="btn primary" href="#/qbank">Go to Q Bank</a>'],
+      arena: ['Arena', 'arena', 'Arena is not open yet', 'Challenges, leagues and friends will live here.', '<a class="btn primary" href="#/qbank">Go to Q Bank</a>']
+    }[r.view];
+    return wrap(headBar(x[0]) + '<section class="soonbox"><span class="seal t-blue">' + I[x[1]] + '</span><h2>' + x[2] + '</h2><p>' + x[3] + '</p>' + x[4] + '</section>') + sheetHtml();
   }
 
   /* ---------- emoji icons for courses, systems and topics ---------- */
@@ -404,15 +500,10 @@
       return '<a class="row" href="' + href + '"><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + esc(c.title) + '</span><span class="s">' + esc(sys) + '</span></span><span class="chev">' + I.chev + '</span></a>';
     }).join('') + '</div>';
   }
-  function viewYear(r) {
+  function viewYear(r) { // classes with semesters; the others open Home
     const y = yearById(r.year);
-    let body;
-    if (y.semesters) {
-      body = '<div class="list">' + y.semesters.map(s => '<a class="row" href="#/' + y.id + '/' + s.id + '"><span class="ico">' + I.cal + '</span><span class="txt"><span class="t">' + esc(s.title) + '</span><span class="s">' + ((s.courses || []).length ? (s.courses.length + ' course' + (s.courses.length === 1 ? '' : 's')) : 'Coming soon') + '</span></span><span class="chev">' + I.chev + '</span></a>').join('') + '</div>';
-    } else body = courseRows(r, y.courses || []);
-    // temporary: the HB2 steeplechase mock pops up first on the HB2 page
-    const mock = y.id === 'hb2' ? '<a class="mockpop" href="#/hb2/anatomy/sc/mock"><span class="mp-badge">NEW · Mock</span><span class="mp-t">Steeplechase mock is live</span><span class="mp-s">Name the pinned structures on bones, models and specimens. Four mixed mocks of about 70 stations, or practise one region at a time.</span><span class="mp-go">Start the mock ' + I.chev + '</span></a>' : '';
-    return wrap(topbar() + crumbs(trail(r, 'year')) + '<h1>' + esc(y.title) + ' · ' + esc(y.subtitle) + '</h1>' + mock + '<p class="lead">' + (y.semesters ? 'Pick a semester.' : 'Pick a course.') + ' <button class="linkbtn" data-a="changeyear">Change year</button></p>' + resumeCards() + body);
+    const body = '<div class="list">' + y.semesters.map(s => '<a class="row" href="#/' + y.id + '/' + s.id + '"><span class="ico">' + I.cal + '</span><span class="txt"><span class="t">' + esc(s.title) + '</span><span class="s">' + ((s.courses || []).length ? (s.courses.length + ' course' + (s.courses.length === 1 ? '' : 's')) : 'Coming soon') + '</span></span><span class="chev">' + I.chev + '</span></a>').join('') + '</div>';
+    return wrap(topbar() + crumbs(trail(r, 'year')) + '<h1>' + esc(y.title) + ' · ' + esc(y.subtitle) + '</h1><p class="lead">Pick a semester. <button class="linkbtn" data-a="appearance">Change year</button></p>' + resumeCards() + body) + sheetHtml();
   }
   function viewSem(r) {
     const y = yearById(r.year), sem = y.semesters.find(s => s.id === r.sem);
@@ -462,52 +553,58 @@
         }).join('') + '</div>';
       head = crumbs(trail(r, 'topics')) + '<h1>' + COLL[r.coll] + '</h1>';
       lead = 'Open a system to pick topics. You can pick from more than one.';
-      var sysLevel = true;
     } else {
       const list = cur ? cur.topics : topics;
       const all = list.every(t => sel.has(t.id));
       const allBtn = cur ? '<button class="folder all" data-a="topicall" data-sys="' + esc(cur.id) + '" aria-pressed="' + all + '"><span class="tick">' + I.check + '</span><span class="fi">' + I.folders + '</span><span class="ft">All ' + esc(cur.title) + '</span><span class="fc">' + qn(sum(list)) + '</span></button>' : '';
       html = '<div class="folders big" role="group" aria-label="Topics">' + allBtn +
-        list.map((t, i) => (t.tag && (i === 0 || !list[i - 1].tag) ? '</div><div class="syshead">From ' + esc(t.tag) + '</div><div class="folders big" role="group">' : '') + '<div class="fwrap' + (t.includes ? ' hasinfo' : '') + '"><button class="folder" data-a="topic" data-id="' + esc(t.id) + '" aria-pressed="' + sel.has(t.id) + '"><span class="tick">' + I.check + '</span><span class="ft">' + esc(t.title) + '</span><span class="fc">' + qn(counts[t.id]) + '</span></button>' + (t.includes ? '<button class="tinfo" data-a="tinfo" data-id="' + esc(t.id) + '" aria-label="What\'s included in ' + esc(t.title) + '?">i</button>' : '') + '</div>').join('') + '</div>' + sheetHtml();
+        list.map((t, i) => (t.tag && (i === 0 || !list[i - 1].tag) ? '</div><div class="syshead">From ' + esc(t.tag) + '</div><div class="folders big" role="group">' : '') + '<div class="fwrap' + (t.includes ? ' hasinfo' : '') + '"><button class="folder" data-a="topic" data-id="' + esc(t.id) + '" aria-pressed="' + sel.has(t.id) + '"><span class="tick">' + I.check + '</span><span class="ft">' + esc(t.title) + '</span><span class="fc">' + qn(counts[t.id]) + '</span></button>' + (t.includes ? '<button class="tinfo" data-a="tinfo" data-id="' + esc(t.id) + '" aria-label="What\'s included in ' + esc(t.title) + '?">i</button>' : '') + '</div>').join('') + '</div>' + (r.view === 'setup' ? '' : sheetHtml());
       head = cur ? crumbs(trail(r, 'sys')) + '<h1>' + esc(cur.title) + '</h1>' : crumbs(trail(r, 'topics')) + '<h1>' + COLL[r.coll] + '</h1>';
       lead = 'Pick one or more topics.';
     }
-    const dock = '<div class="dock"><div class="in"><div class="info">' + (sel.size ? '<b>' + sel.size + ' topic' + (sel.size === 1 ? '' : 's') + '</b> · ' + n + ' questions' : 'Pick one or more topics') + '</div><button class="btn primary" data-a="continue">Continue</button></div></div>';
-    // on the list of systems there is nothing to tick, so the bar only appears once topics inside have been picked
+    const dock = '<div class="dock"><div class="in"><div class="info">' + '<b>' + sel.size + ' topic' + (sel.size === 1 ? '' : 's') + '</b> · ' + qn(n) + '</div><button class="btn primary" data-a="continue">Continue</button></div></div>';
+    // the bar appears once something is picked, and takes the place of the main tabs
     const pendingHtml = pendingTopics.length ? '<h2>Other semester topics</h2><div class="folders big">' +
       pendingTopics.map(t => '<div class="folder" aria-disabled="true"><span class="ft">' + esc(t.title) + '</span><span class="fc">Questions coming soon</span></div>').join('') + '</div>' : '';
-    return wrap(topbar() + head + '<p class="lead">' + lead + '</p>' + html + pendingHtml) + (sysLevel && !sel.size ? '' : dock);
+    return wrap(topbar() + head + '<p class="lead">' + lead + '</p>' + html + pendingHtml) + (!sel.size || r.view === 'setup' ? '' : dock);
   }
 
-  /* ---------- view: setup ---------- */
+  /* ---------- view: setup (a short sheet over the topic list) ---------- */
   function countOptions(n) { return [10, 20, 50].filter(v => v < n); }
   function viewSetup(r) {
     const d = currentData(), sel = getSel(r).filter(id => d.topics.some(t => t.id === id));
-    if (!sel.length) { setTimeout(() => go(baseHash(r, 'topics')), 0); return ''; }
+    if (!sel.length) { setTimeout(() => go(baseHash(r, r.sys ? 'sys' : 'topics')), 0); return ''; }
+    return '<div inert>' + viewTopics(r) + '</div>' + (S.sheet ? sheetHtml() : setupSheet(r, d, sel));
+  }
+  function setupSheet(r, d, sel) {
     const n = pool(d, r.coll, sel).length, st = getSetup();
     if (typeof st.count === 'number' && st.count >= n) st.count = 'all';
-    const titles = sel.map(id => (d.topics.find(t => t.id === id) || {}).title).filter(Boolean);
-    const shown = titles.slice(0, 5).map(t => '<span class="tchip">' + esc(t) + '</span>').join('') + (titles.length > 5 ? '<span class="tchip">+' + (titles.length - 5) + ' more</span>' : '');
-    const chip = (val, label) => '<button class="chip" data-a="count" data-v="' + val + '" aria-pressed="' + (String(st.count) === String(val)) + '">' + label + '</button>';
-    const seg = (name, val, label) => '<button data-a="' + name + '" data-v="' + val + '" aria-pressed="' + (st[name] === val) + '">' + label + '</button>';
-    const timerChip = (val, label) => '<button class="chip" data-a="timer" data-v="' + val + '" aria-pressed="' + (st.timer === val) + '">' + label + '</button>';
-    const planned = st.count === 'all' ? n : st.count === 'custom' ? (parseInt(st.custom, 10) || 0) : st.count;
-    const body =
-      '<section class="card"><div class="setup-head"><div><h1 style="font-size:22px">Quiz setup</h1></div>' +
-      '<span class="dmcrow"><label class="xpo"><input type="checkbox" data-a="xpo"' + (st.xpo ? ' checked' : '') + '><span aria-hidden="true">🕶️</span> Agent DMC</label><button class="tinfo inl" data-a="dmcinfo" aria-label="What does Agent DMC do?">i</button></span></div>' +
-      '<p class="dmcsub">' + (st.xpo ? 'Agent DMC reacts as you answer: comments, streaks and a verdict at the end.' : 'Agent DMC is off: no comments, streaks or verdict.') + '</p>' +
-      '<div class="topicchips">' + shown + ' <button class="linkbtn" data-a="changetopics">Change</button></div>' +
-      '<div class="field"><span class="lbl">How many questions?</span><div class="chips">' + chip('all', 'All ' + n) + countOptions(n).map(v => chip(v, v)).join('') + chip('custom', 'Custom') + '</div>' +
-      (st.count === 'custom' ? '<div class="inline"><label for="custom" class="sr">Number of questions</label><input id="custom" class="num" type="number" inputmode="numeric" min="1" max="' + n + '" step="1" value="' + esc(st.custom) + '" placeholder="15"><span class="empty">of ' + n + '</span></div>' : '') +
+    const systems = [...new Set(sel.map(id => d.topics.find(t => t.id === id).sysTitle))];
+    const chip = (act, val, label, on) => '<button class="chip" data-a="' + act + '" data-v="' + val + '" aria-pressed="' + on + '">' + label + '</button>';
+    const count = (val, label) => chip('count', val, label, String(st.count) === String(val));
+    const timer = (val, label) => chip('timer', val, label, st.timer === val);
+    const seg = (val, label) => '<button data-a="markOn" data-v="' + val + '" aria-pressed="' + (st.markOn === val) + '">' + label + '</button>';
+    const sw = (key, label, note, extra) => '<div class="swrow"><label><span><b>' + label + '</b><small>' + note + '</small></span><input type="checkbox" role="switch" data-a="' + key + '"' + (st[key] ? ' checked' : '') + '></label>' + (extra || '') + '</div>';
+    const summary = [st.timer === 'off' ? 'No timer' : st.timer === 'auto' ? '1 min per question' : 'Custom timer', st.markOn === 'tap' ? 'Mark on tap' : 'Check answer', st.xpo ? 'Agent DMC on' : 'Agent DMC off'].concat(st.shuffle ? [] : 'In order', st.hideOpts ? 'Options hidden' : []).join(' · ');
+    return '<div class="overlay flush" data-a="closesheet"><div class="sheet setupsheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1">' +
+      '<div class="sshead"><div><h3 id="sh-t" tabindex="-1">' + esc(topicLabel(d, sel, r.coll)) + '</h3><p>' + COLL[r.coll] + ' · ' + esc(systems.length > 2 ? systems.length + ' systems' : systems.join(' + ')) + '</p></div><button class="iconbtn" data-a="closesheet" aria-label="Close">' + I.x + '</button></div>' +
+      '<p class="avail"><b>' + n + '</b> question' + (n === 1 ? '' : 's') + ' available</p>' +
+      '<div class="field"><span class="lbl" id="ss-n">How many?</span><div class="chips" role="group" aria-labelledby="ss-n">' + count('all', 'All ' + n) + countOptions(n).map(v => count(v, v)).join('') + count('custom', 'Custom') + '</div>' +
+      (st.count === 'custom' ? '<div class="inline"><label for="custom" class="sr">Number of questions</label><input id="custom" class="num" type="number" inputmode="numeric" min="1" max="' + n + '" step="1" value="' + esc(st.custom) + '" placeholder="' + Math.min(15, n) + '"><span class="empty">of ' + n + '</span></div>' : '') +
       (S.inlineErr ? '<p class="err" role="alert">' + esc(S.inlineErr) + '</p>' : '') + '</div>' +
-      '<div class="field"><span class="lbl">Single-answer questions</span><div class="seg">' +
-      seg('markOn', 'tap', 'Mark on tap') + seg('markOn', 'check', 'Check answer') +
-      '</div><p class="dmcsub">For sets of statements, finish the set and tap Check answer.</p></div>' +
-      '<div class="field"><span class="lbl">Timer</span><div class="chips">' + timerChip('off', 'Off') + timerChip('auto', 'Auto · 1 min per question') + timerChip('custom', 'Custom') + '</div>' +
-      (st.timer === 'custom' ? '<div class="inline"><label for="tmin" class="sr">Minutes</label><input id="tmin" class="num" type="number" inputmode="numeric" min="1" max="300" step="1" value="' + esc(st.timerMin) + '"><span class="empty">minutes</span></div>' : '') + '</div>' +
-      '</section>';
-    const dock = '<div class="dock"><div class="in"><div class="info"><b>' + (planned > 0 ? planned : '—') + ' question' + (planned === 1 ? '' : 's') + '</b> · ' + (st.markOn === 'tap' ? 'Mark on tap' : 'Check answer') + '</div><button class="btn primary" data-a="start">Start practice</button></div></div>';
-    return wrap(topbar() + crumbs(trail(r, 'setup')) + body) + dock + sheetHtml();
+      '<button class="moreopts" data-a="moreopts" aria-expanded="' + !!S.moreOpts + '"><span><b>More options</b><small>' + esc(summary) + '</small></span>' + I.chev + '</button>' +
+      (S.moreOpts ? '<div class="morebody">' +
+        '<div class="field"><span class="lbl">Timer</span><div class="chips">' + timer('off', 'Off') + timer('auto', '1 min per question') + timer('custom', 'Custom') + '</div>' +
+        (st.timer === 'custom' ? '<div class="inline"><label for="tmin" class="sr">Minutes</label><input id="tmin" class="num" type="number" inputmode="numeric" min="1" max="300" step="1" value="' + esc(st.timerMin) + '"><span class="empty">minutes</span></div>' : '') + '</div>' +
+        '<div class="field"><span class="lbl">Single-answer questions</span><div class="seg">' + seg('tap', 'Mark on tap') + seg('check', 'Check answer') + '</div><p class="dmcsub">For sets of statements, finish the set and tap Check answer.</p></div>' +
+        sw('shuffle', 'Shuffle questions', 'Mix the order each time') +
+        sw('hideOpts', 'Hide options initially', 'Recall the answer before you see the choices') +
+        sw('xpo', 'Agent DMC', 'Comments, streaks and a verdict', '<button class="tinfo inl" data-a="dmcinfo" aria-label="What does Agent DMC do?">i</button>') + '</div>' : '') +
+      '<div class="ssgo"><button class="btn primary" data-a="start">Start practice</button></div></div></div>';
+  }
+  function closeSetup() {
+    const r = S.route, back = baseHash(r, r.sys ? 'sys' : 'topics');
+    if (S.prevHash === back) history.back(); else location.replace(back);
   }
 
   /* ---------- building an attempt ---------- */
@@ -518,7 +615,7 @@
     const limit = st.timer === 'auto' ? qids.length * 60 : st.timer === 'custom' ? Math.max(1, parseInt(st.timerMin, 10) || 30) * 60 : null;
     return {
       courseKey: courseKeyOf(r), courseTitle: c.title, route: { year: r.year, sem: r.sem || null, course: r.course, courseSem: r.courseSem || null, coll: r.coll },
-      coll: r.coll, label, settings: { marking: 'go', checkSets: true, markOn: st.markOn, xpo: !!st.xpo, timer: st.timer },
+      coll: r.coll, label, settings: { marking: 'go', checkSets: true, markOn: st.markOn, xpo: !!st.xpo, timer: st.timer, hideOpts: !!st.hideOpts },
       qids, order, ans: {}, marked: {}, flags: {}, idx: 0, elapsed: 0, limit, warned: false, timeUp: false,
       streak: 0, best: 0, wrongRun: 0, markCount: 0, lastComment: -9, used: [], seen: {}, finished: false, started: Date.now()
     };
@@ -535,7 +632,7 @@
     let want = st.count === 'all' ? n : st.count === 'custom' ? parseInt(st.custom, 10) : st.count;
     if (st.count === 'custom' && (!Number.isInteger(want) || want < 1 || want > n)) { S.inlineErr = 'Enter a number from 1 to ' + n + '.'; render(); const el = document.getElementById('custom'); if (el) el.focus(); return; }
     if (st.timer === 'custom') { const m = parseInt(st.timerMin, 10); if (!Number.isInteger(m) || m < 1 || m > 300) { S.inlineErr = ''; toast('Enter timer minutes from 1 to 300'); return; } }
-    const qids = shuffle(p.map(q => q.id)).slice(0, want);
+    const ids = p.map(q => q.id), qids = (st.shuffle === false ? ids : shuffle(ids)).slice(0, want);
     const saved = store.get(saveKey(courseKeyOf(r)), null);
     if (saved && !saved.finished) {
       S.sheet = { kind: 'replace', qids, label: topicLabel(d, sel, r.coll) }; render(); return;
@@ -594,12 +691,15 @@
     return a.settings.marking === 'go' && a.settings.markOn === 'tap' &&
       !(q.type === 'tf' && a.settings.checkSets);
   }
+  // "Hide options initially": recall first, then reveal. Statement sets always show, since the statements are the question.
+  function optionsHidden(a, q) { return !!a.settings.hideOpts && q.type === 'sba' && a.ans[q.id] == null && !a.marked[q.id] && !(a.shown && a.shown[q.id]); }
+  function onReveal() { const a = S.attempt, id = a.qids[a.idx]; a.shown = Object.assign({}, a.shown, { [id]: true }); S.inlineErr = ''; persistAttempt(); render(); }
   function viewQuiz() {
     const a = S.attempt, q = qOf(a.qids[a.idx]); const n = a.qids.length;
     const go_ = a.settings.marking === 'go', marked = !!a.marked[q.id];
     const map = displayMap(a, q), order = a.order[q.id] || q.opts.map(o => o.k);
     const byKey = {}; q.opts.forEach(o => { byKey[o.k] = o; });
-    const ans = a.ans[q.id];
+    const ans = a.ans[q.id], hid = optionsHidden(a, q);
     const timer = a.limit ? '<span class="timer' + (a.limit - a.elapsed <= 60 ? ' low' : '') + '" id="timer" aria-live="off">' + fmtTime(a.limit - a.elapsed) + '</span>' : '';
     const top = '<div class="qtop"><div class="qbar"><button class="iconbtn" data-a="exit" aria-label="Exit quiz">' + I.x + '</button><div class="pos">' + (a.idx + 1) + ' of ' + n + '</div>' + timer +
       '<button class="iconbtn" data-a="sound" aria-pressed="' + SND.on() + '" aria-label="' + (SND.on() ? 'Turn sound off' : 'Turn sound on') + '">' + (SND.on() ? I.soundOn : I.soundOff) + '</button><button class="iconbtn" data-a="navigator" aria-label="Question navigator">' + I.grid + '</button><button class="iconbtn flagbtn" data-a="flag" aria-pressed="' + !!a.flags[q.id] + '" aria-label="' + (a.flags[q.id] ? 'Remove flag' : 'Flag for review') + '">' + I.star + '</button></div>' +
@@ -616,6 +716,8 @@
         const why = showMark ? '<p class="tfwhy"><b>' + tfWord(q.tf[k]) + '.</b> ' + esc(remapExp(q.notes[k] || '', map)) + '</p>' : '';
         return '<div class="tfrow" role="listitem"><span class="st"><b>' + map[k] + '.</b>' + esc(o.t) + '</span>' + sym + '<span class="tfsw' + cls + '" role="group" aria-label="Statement ' + map[k] + '"><button class="' + rightT + '" data-a="tf" data-k="' + k + '" data-v="T" aria-pressed="' + (v === 'T') + '"' + dis + '>True</button><button class="' + rightF + '" data-a="tf" data-k="' + k + '" data-v="F" aria-pressed="' + (v === 'F') + '"' + dis + '>False</button></span>' + why + '</div>';
       }).join('') + '</div>';
+    } else if (hid) {
+      body = '<p class="recall">Recall the answer first, then show the options.</p>';
     } else {
       body = '<div class="opts" role="radiogroup" aria-label="Options">' + order.map(k => {
         const o = byKey[k]; let cls = '';
@@ -631,8 +733,9 @@
     }
     const last = a.idx === n - 1;
     let primary;
-    const checking = go_ && !marked && !marksOnTap(a, q), three = checking && !last;
-    if (checking) primary = '<button class="btn primary" data-a="check">Check answer</button>' + (three ? '<button class="btn icon" data-a="next" aria-label="Next question" title="Next question">' + I.arrowR + '</button>' : '');
+    const checking = go_ && !marked && !marksOnTap(a, q), three = (checking || hid) && !last;
+    if (hid) primary = '<button class="btn primary" data-a="reveal">Show options</button>' + (three ? '<button class="btn icon" data-a="next" aria-label="Next question" title="Next question">' + I.arrowR + '</button>' : '');
+    else if (checking) primary = '<button class="btn primary" data-a="check">Check answer</button>' + (three ? '<button class="btn icon" data-a="next" aria-label="Next question" title="Next question">' + I.arrowR + '</button>' : '');
     else primary = '<button class="btn primary" data-a="' + (last ? 'finish' : 'next') + '">' + (last ? (go_ ? 'Finish' : 'Submit') : 'Next <span class="bi">' + I.arrowR + '</span>') + '</button>';
     const kbd = '<p class="kbd" aria-hidden="true">' + (q.type === 'sba' ? '<kbd>A</kbd>–<kbd>' + LET[Math.max(0, q.opts.length - 1)] + '</kbd> choose · ' : '<kbd>T</kbd>/<kbd>F</kbd> mark next statement · ') + '<kbd>Enter</kbd> ' + (go_ ? 'check / next' : 'next') + ' · <kbd>←</kbd><kbd>→</kbd> move</p>';
     const nav = '<div class="qnav' + (three ? ' three' : '') + '"><button class="btn' + (three ? ' icon' : '') + '" data-a="prev"' + (a.idx === 0 ? ' aria-disabled="true"' : '') + ' aria-label="Previous question" title="Previous question">' + (three ? I.arrowL : '<span class="bi">' + I.arrowL + '</span> Previous') + '</button>' + primary + '</div>' + (S.inlineErr ? '<p class="inline-err" role="alert">' + esc(S.inlineErr) + '</p>' : '') + kbd;
@@ -668,6 +771,12 @@
   function sheetHtml() {
     const sh = S.sheet; if (!sh) return '';
     const a = S.attempt;
+    if (sh.kind === 'appearance') {
+      const mode = themeMode(), mine = S.route && S.route.year;
+      return '<div class="overlay flush" data-a="closesheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><div class="sshead"><h3 id="sh-t" tabindex="-1">Class and appearance</h3><button class="iconbtn" data-a="closesheet" aria-label="Close">' + I.x + '</button></div>' +
+        '<div class="field"><span class="lbl">Class</span><div class="seg three">' + S.catalog.years.map(y => '<button data-a="setyear" data-v="' + y.id + '" aria-pressed="' + (y.id === mine) + '"' + (y.status === 'live' ? '' : ' disabled') + '>' + esc(y.title) + (y.status === 'live' ? '' : '<small>Soon</small>') + '</button>').join('') + '</div></div>' +
+        '<div class="field"><span class="lbl">Appearance</span><div class="seg three">' + [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']].map(([v, l]) => '<button data-a="setmode" data-v="' + v + '" aria-pressed="' + (mode === v) + '">' + l + '</button>').join('') + '</div></div></div></div>';
+    }
     if (sh.kind === 'exit') {
       return '<div class="overlay" data-a="closesheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><h3 id="sh-t">Leave this quiz?</h3><p>You\'re on question ' + (a.idx + 1) + ' of ' + a.qids.length + '.</p>' +
         '<label class="check"><input type="checkbox" id="keep" checked> Save my progress so I can continue later</label>' +
@@ -740,6 +849,7 @@
   function onPick(k) {
     const a = S.attempt, q = qOf(a.qids[a.idx]);
     if (a.settings.marking === 'go' && a.marked[q.id]) return;
+    if (optionsHidden(a, q)) return;
     SND.play('tap');
     a.ans[q.id] = k; S.inlineErr = '';
     if (marksOnTap(a, q)) markQuestion(q);
@@ -916,7 +1026,7 @@
       '<div class="score"><span class="scorebrand" aria-hidden="true">DOM<i>i</i>NANCE <b>Q BANK</b></span><div class="ring" style="--p:' + L.pct + '"><div>' + L.pct + '%</div></div><div>' + (xpo ? '<div class="verdict">🕶️ Agent DMC\'s verdict</div>' : '') + '<div class="msg">' + (xpo ? esc(L.msg) : 'Quiz complete') + '</div><div class="s">' + L.got + ' of ' + L.total + ' marks · ' + a.qids.length + ' questions</div></div></div>' +
       '<div class="metrics">' + metric('Correct', L.got) + metric('Wrong', L.wrong) + metric('Unanswered', L.missing) + metric('Time', fmtTime(a.elapsed)) + (xpo ? metric('Longest streak', L.best) : '') + '</div>' +
       byTopic +
-      '<div class="acts-col"><button class="btn primary" data-a="review">Review answers</button><button class="btn" data-a="retrywrong">Retry wrong ones</button></div>' +
+      '<div class="acts-col">' + (L.wrong + L.missing ? '<button class="btn primary" data-a="review" data-v="wrong">Review mistakes</button><button class="btn" data-a="review" data-v="all">Review all answers</button><button class="btn" data-a="retrywrong">Retry wrong ones</button>' : '<button class="btn primary" data-a="review" data-v="all">Review answers</button>') + '</div>' +
       '<div class="goto"><span>Go to</span><a class="btn small" href="' + baseHash(base, 'setup') + '">Setup</a><a class="btn small" href="' + baseHash(base, 'topics') + '">Topics</a><a class="btn small" href="#/home">Home</a></div>');
   }
   function viewReview() {
@@ -955,7 +1065,9 @@
     const r = S.route || { view: 'home' };
     let html = '';
     switch (r.view) {
-      case 'home': html = viewHome(); break;
+      case 'home': html = viewHome(r); break;
+      case 'qbank': html = viewQBank(r); break;
+      case 'study': case 'flashcards': case 'arena': html = viewSoon(r); break;
       case 'year': html = viewYear(r); break;
       case 'sem': html = viewSem(r); break;
       case 'courseSemesters': html = viewCourseSemesters(r); break;
@@ -966,8 +1078,12 @@
       case 'results': html = viewResults(); break;
       case 'review': html = viewReview(); break;
       case 'sc': html = S.scHtml || ''; break;
-      default: html = viewHome();
+      default: html = viewHome(r);
     }
+    const tab = navTab(r), old = document.querySelector('.sheet'), title = x => { const h = x && x.querySelector('h3'); return h ? h.textContent : ''; };
+    // redrawing an open sheet keeps its scroll place and the control in use
+    const keep = old && { title: title(old), top: old.scrollTop, a: old.contains(document.activeElement) ? document.activeElement.dataset : null };
+    html += navHtml(tab); document.body.toggleAttribute('data-nav', !!tab);
     document.body.dataset.view = r.view;
     const vk = r.view + (r.view === 'quiz' && S.attempt ? ':' + S.attempt.idx : '') + (r.view !== 'quiz' ? location.hash : '');
     $app.innerHTML = html;
@@ -978,7 +1094,7 @@
         const from = parseInt(was.slice(5), 10), to = S.attempt.idx, card = document.getElementById('qcard'), bar = document.querySelector('.progress div'), n = S.attempt.qids.length;
         if (card && !reduceMotion()) card.classList.add(to >= from ? 'slide-next' : 'slide-prev');
         if (bar && !reduceMotion()) { const w = bar.style.width; bar.style.transition = 'none'; bar.style.width = Math.round((from + 1) / n * 100) + '%'; void bar.offsetWidth; bar.style.transition = ''; bar.style.width = w; }
-      } else if (m) m.classList.add('enter');
+      } else if (m && !S.still) m.classList.add('enter');
       S.lastVk = vk;
     }
     if (S.sheet) clearBubbles();
@@ -988,7 +1104,13 @@
       S.last.celebrate = false; if (S.last.pct >= 50) SND.play('finish');
       if (S.last.a.settings.xpo) { if (S.last.pct === 100) confetti(70); else if (S.last.pct >= 80) confetti(40); }
     }
-    const sheet = document.querySelector('.sheet'); if (sheet) { const f = sheet.querySelector('input,button.primary,button'); if (f) f.focus(); }
+    const sheet = document.querySelector('.sheet');
+    if (sheet) {
+      const same = keep && keep.title === title(sheet);
+      if (same) { sheet.classList.add('still'); sheet.scrollTop = keep.top; }
+      const again = same && keep.a && keep.a.a && [...sheet.querySelectorAll('[data-a]')].find(x => x.dataset.a === keep.a.a && x.dataset.v === keep.a.v && x.dataset.id === keep.a.id);
+      const f = again || sheet.querySelector('h3[tabindex],input,button.primary,button'); if (f) f.focus({ preventScroll: same });
+    }
   }
 
   /* ---------- discreet administrator access ---------- */
@@ -1031,7 +1153,15 @@
     const r = S.route;
     switch (act) {
       case 'theme': toggleTheme(); break;
-      case 'changeyear': go('#/home'); break;
+      case 'appearance': S.sheet = { kind: 'appearance' }; render(); break;
+      case 'setyear': store.set('dq.year', el.dataset.v); S.sheet = null; go('#/home'); break;
+      case 'setmode': setTheme(el.dataset.v); render(); break;
+      case 'quick': { // straight to the setup sheet for the suggested topic
+        const q = QUICK[r.year], to = { year: r.year, course: q.course, coll: q.coll, sys: q.sys };
+        putSel(to, [q.topic]); go(baseHash(to)); break;
+      }
+      case 'moreopts': S.moreOpts = !S.moreOpts; render(); break;
+      case 'reveal': onReveal(); break;
       case 'resume': {
         const a = store.get(saveKey(el.dataset.k), null); if (!a) { render(); return; }
         const year = yearById(a.route.year), sem = a.route.sem ? year.semesters.find(s => s.id === a.route.sem) : null;
@@ -1055,7 +1185,6 @@
         putSel(r, ids.filter(id => sel.has(id))); render(); break;
       }
       case 'continue': if (!getSel(r).length) { toast('Pick at least one topic'); return; } go(baseHash(r, 'setup')); break;
-      case 'changetopics': go(baseHash(r, 'topics')); break;
       case 'count': { const st = getSetup(); const v = el.dataset.v; st.count = (v === 'all' || v === 'custom') ? v : parseInt(v, 10); S.inlineErr = ''; putSetup(st); render(); if (v === 'custom') { const c = document.getElementById('custom'); if (c) c.focus(); } break; }
       case 'markOn': case 'timer': { const st = getSetup(); st[act] = el.dataset.v; putSetup(st); render(); break; }
       case 'start': startFromSetup(); break;
@@ -1079,7 +1208,7 @@
       case 'jump': { clearBubble(); const a = S.attempt; a.idx = parseInt(el.dataset.i, 10) || 0; S.sheet = null; S.inlineErr = ''; persistAttempt(); render(); window.scrollTo(0, 0); break; }
       case 'exit': S.sheet = { kind: 'exit' }; render(); break;
       case 'clearhist': if (confirm('Clear your recent scores for this course?')) { store.del('dq.hist.' + el.dataset.k); toast('Recent scores cleared'); render(); } break;
-      case 'closesheet': S.sheet = null; render(); break;
+      case 'closesheet': if (r.view === 'setup' && !S.sheet) { closeSetup(); break; } S.sheet = null; render(); break;
       case 'dmcinfo': S.sheet = { kind: 'dmcinfo' }; render(); { const b = document.querySelector('.sheet .btn'); if (b) b.focus(); } break;
       case 'tinfo': S.sheet = { kind: 'tinfo', id: el.dataset.id }; render(); { const b = document.querySelector('.sheet .btn'); if (b) b.focus(); } break;
       case 'report': S.sheet = { kind: 'report', id: el.dataset.id, reason: '', note: '' }; render(); break;
@@ -1091,7 +1220,7 @@
         if (keep && keep.checked) { persistAttempt(); toast('Progress saved'); } else store.del(saveKey(a.courseKey));
         S.attempt = null; S.sheet = null; go(baseHash(a.route, 'topics')); break;
       }
-      case 'review': go('#/review'); break;
+      case 'review': S.reviewFilter = el.dataset.v || 'all'; go('#/review'); break;
       case 'rfilter': S.reviewFilter = el.dataset.v; render(); break;
       case 'retrywrong': retryWrong(); break;
       default: if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el);
@@ -1099,16 +1228,17 @@
   });
   document.addEventListener('change', e => {
     const t = e.target;
-    if (t.dataset && t.dataset.a === 'xpo') { const st = getSetup(); st.xpo = t.checked; putSetup(st); render(); }
+    if (t.dataset && ['xpo', 'shuffle', 'hideOpts'].includes(t.dataset.a)) { const st = getSetup(); st[t.dataset.a] = t.checked; putSetup(st); render(); }
   });
   document.addEventListener('input', e => {
     const t = e.target, st = getSetup();
-    if (t.id === 'custom') { st.custom = t.value; S.inlineErr = ''; putSetup(st); const info = document.querySelector('.dock .info b'); if (info) { const v = parseInt(t.value, 10) || 0; info.textContent = (v > 0 ? v : '—') + ' question' + (v === 1 ? '' : 's'); } const er = document.querySelector('.err'); if (er) er.remove(); }
+    if (t.id === 'custom') { st.custom = t.value; S.inlineErr = ''; putSetup(st); const er = document.querySelector('.err'); if (er) er.remove(); }
     if (t.id === 'tmin') { st.timerMin = t.value; putSetup(st); }
   });
   document.addEventListener('keydown', e => {
     if (S.route && S.route.view === 'sc' && window.DQSC) { window.DQSC.keydown(e); return; }
     if (e.key === 'Escape' && S.sheet) { S.sheet = null; render(); return; }
+    if (e.key === 'Escape' && S.route && S.route.view === 'setup') { closeSetup(); return; }
     if (!S.route || S.route.view !== 'quiz' || S.sheet || !S.attempt) return;
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
     const a = S.attempt, q = qOf(a.qids[a.idx]), key = e.key.toLowerCase();
@@ -1223,6 +1353,7 @@
 
   /* ---------- boot ---------- */
   applyTheme();
+  if (osDark && osDark.addEventListener) osDark.addEventListener('change', () => { if (themeMode() === 'system') { applyTheme(); if (S.route && S.route.view !== 'sc') render(); } });
   // Agent DMC's lines are not needed to draw the first screen, so they load alongside without holding it up
   S.comments = {}; getJSON('data/comments.json').then(com => { S.comments = com; }, () => {});
   getJSON('data/catalog.json').then(cat => {
