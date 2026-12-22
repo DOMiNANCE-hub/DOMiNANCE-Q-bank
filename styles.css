@@ -1,5 +1,7 @@
 @font-face{font-family:'Inter';src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Anton';src:url(fonts/anton.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'STIX Two Math';src:url(fonts/stix-two-math.woff2) format('woff2');font-weight:400;font-display:swap}
+math{font-family:'STIX Two Math',math}
 :root{color-scheme:dark;--bg:#11265c;--bg2:#1c3a85;--glow:#2c56b4;--panel:rgba(255,255,255,.08);--panel2:rgba(255,255,255,.12);--sheet:#1a3477;--field:rgba(8,22,64,.28);--text:#f4f7ff;--muted:#c8d5f6;--edge:rgba(255,255,255,.16);--edge2:rgba(255,255,255,.3);--gold:rgba(246,196,83,.94);--gold-solid:#f6c453;--gold-tint:rgba(246,196,83,.16);--gold-ink:#3a2a00;--good:#4ade80;--good-bg:rgba(74,222,128,.15);--good-ink:#dcfce7;--bad:#f87171;--bad-bg:rgba(248,113,113,.15);--bad-ink:#fee2e2;--accent:#a9c4ff;--focus:0 0 0 3px rgba(246,196,83,.55);--radius:14px}
 :root[data-theme="light"]{color-scheme:light;--bg:#e9f0ff;--bg2:#d9e6ff;--glow:#c3d6ff;--panel:rgba(255,255,255,.7);--panel2:rgba(37,86,214,.07);--sheet:#ffffff;--field:rgba(255,255,255,.85);--text:#0f2a63;--muted:#4d6290;--edge:rgba(37,86,214,.16);--edge2:rgba(37,86,214,.32);--gold:rgba(240,176,34,.94);--gold-solid:#f0b022;--gold-tint:rgba(240,176,34,.18);--gold-ink:#3a2a00;--good:#16a34a;--good-bg:rgba(22,163,74,.12);--good-ink:#14532d;--bad:#dc2626;--bad-bg:rgba(220,38,38,.1);--bad-ink:#7f1d1d;--accent:#2556d6}
 *{box-sizing:border-box}
@@ -114,7 +116,7 @@ h2{font-size:18px;margin:22px 0 10px}
 .qcard{border:1px solid var(--edge);background:var(--panel);border-radius:var(--radius);padding:18px;position:relative}
 .qtag{font-size:12px;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .qstem{font-size:18px;line-height:1.5;margin:0 0 16px;font-weight:550;white-space:pre-line}
-.opts{display:grid;gap:10px}
+.opts{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:12px;border:1.5px solid var(--edge);background:var(--field);font-size:16px;line-height:1.45;transition:border-color .12s,background .12s}
 .opt:hover:not([disabled]){border-color:var(--edge2)}
 .opt .L{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--edge2);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:-1px}
@@ -854,4 +856,6 @@ body[data-view="course"] .wrap>.list.qz .row .t{font-size:17px;margin-bottom:2px
 .working p{margin:0 0 10px}.working ul,.working ol{margin:0 0 10px;padding-left:20px}
 .working blockquote{margin:0 0 10px;padding-left:12px;border-left:3px solid var(--edge2)}
 .working .mth{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:0 0 10px}
-.working math{font-size:1.08em}
+.working math{font-size:1.08em}.nw{white-space:nowrap}.working p:has(mfrac),.qstem:has(mfrac){line-height:1.9}
+.opt>span:last-child,.qstem,.working p{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:3px}.qstem{padding-top:0}.opt>span:last-child{margin-block:-3px}.opt:has(math)>span:last-child{align-self:center}
+.qstem math,.opt math{font-size:1.05em;font-weight:400}

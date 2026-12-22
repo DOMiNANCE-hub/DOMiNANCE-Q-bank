@@ -294,13 +294,16 @@
   function normPast(q, sys) {
     const tf = q.type === 'true-false';
     return {
-      id: q.id, src: 'past', sys, type: tf ? 'tf' : q.type === 'typed' ? 'typed' : 'sba', stem: q.stem, parts: q.parts || null, whyHtml: q.whyHtml || '',
-      opts: (q.options || []).map((o, i) => ({ k: o.label || LET[i], t: o.text != null ? o.text : String(o) })),
+      id: q.id, src: 'past', sys, type: tf ? 'tf' : q.type === 'typed' ? 'typed' : 'sba', stem: q.stem, stemHtml: q.stemHtml || '', parts: q.parts || null, whyHtml: q.whyHtml || '',
+      opts: (q.options || []).map((o, i) => ({ k: o.label || LET[i], t: o.text != null ? o.text : String(o), html: o.html || '' })),
       ans: q.correctAnswer, tf: q.answerByOption || null,
       why: q.why || '', notes: q.notes || {}, topic: q.topicId, sub: q.subtopic || '',
       diff: q.difficulty || 'medium', lock: !!q.lockOrder, figs: normFigs(q), origin: q.origin || '',
     };
   }
+  // Maths questions carry MathML built with the data; the plain text stays for reports and older attempts.
+  function stemHtml(q) { return q.stemHtml || esc(q.stem); }
+  function optHtml(o) { return o.html || esc(o.t); }
   function normFigs(q) { return [].concat(q.images || q.image || []).map(x => typeof x === 'string' ? { src: x } : x).filter(x => x && x.src); }
   function figHtml(q, small) {
     if (!q.figs || !q.figs.length) return '';
@@ -836,7 +839,7 @@
         const o = byKey[k]; let cls = '';
         if (go_ && marked) { if (k === q.ans) cls = ' ok'; else if (k === ans) cls = ' no'; }
         else if (ans === k) cls = ' sel';
-        return '<button class="opt' + cls + '" data-a="pick" data-k="' + k + '" role="radio" aria-checked="' + (ans === k) + '"' + (go_ && marked ? ' disabled' : '') + '><span class="L">' + map[k] + '</span><span>' + esc(o.t) + '</span></button>';
+        return '<button class="opt' + cls + '" data-a="pick" data-k="' + k + '" role="radio" aria-checked="' + (ans === k) + '"' + (go_ && marked ? ' disabled' : '') + '><span class="L">' + map[k] + '</span><span>' + optHtml(o) + '</span></button>';
       }).join('') + '</div>';
     }
     let fb = '';
@@ -855,7 +858,7 @@
     const nav = '<div class="qnav' + (three ? ' three' : '') + '"><button class="btn' + (three ? ' icon' : '') + '" data-a="prev"' + (a.idx === 0 ? ' aria-disabled="true"' : '') + ' aria-label="Previous question" title="Previous question">' + (three ? I.arrowL : '<span class="bi">' + I.arrowL + '</span> Previous') + '</button>' + primary + '</div>' + (S.inlineErr ? '<p class="inline-err" role="alert">' + esc(S.inlineErr) + '</p>' : '') + kbd;
     const streak = a.settings.xpo && a.streak >= 3 ? '<span class="streak" aria-live="polite">🔥 ' + a.streak + ' in a row</span>' : '';
     const banner = a.timeUp && go_ ? '<p class="banner">Time\'s up. You can keep going at your own pace.</p>' : '';
-    return '<div class="wrap" id="main">' + top + banner + '<article class="qcard" id="qcard"><p class="qtag"><span>' + esc(topic) + (q.type === 'tf' ? ' · True or false' : '') + '</span>' + streak + '</p><p class="qstem">' + esc(q.stem) + '</p>' + figHtml(q) + body + fb + '</article>' + reportLink(q.id) + nav + '</div>' + sheetHtml();
+    return '<div class="wrap" id="main">' + top + banner + '<article class="qcard" id="qcard"><p class="qtag"><span>' + esc(topic) + (q.type === 'tf' ? ' · True or false' : '') + '</span>' + streak + '</p><p class="qstem">' + stemHtml(q) + '</p>' + figHtml(q) + body + fb + '</article>' + reportLink(q.id) + nav + '</div>' + sheetHtml();
   }
 
   /* ---------- question reports ---------- */
@@ -1168,9 +1171,9 @@
       else if (q.type === 'tf') {
         ansHtml = (a.order[q.id] || q.opts.map(o => o.k)).map(k => { const v = x.ans && x.ans[k]; const right = v === q.tf[k]; return '<p class="a"><b>' + map[k] + '.</b> ' + esc(byKey[k].t) + ' — ' + (v ? '<span class="' + (right ? 'c' : 'y') + '">You: ' + tfWord(v) + '</span>' : '<span class="y">Not answered</span>') + (right ? '' : ' · <span class="c">Answer: ' + tfWord(q.tf[k]) + '</span>') + '</p><p class="tfwhy">' + esc(remapExp(q.notes[k] || '', map)) + '</p>'; }).join('') + (q.why ? '<div class="feedback"><span class="k" style="margin-top:0">Key point</span><p>' + nl(remapExp(q.why, map)) + '</p></div>' : '');
       } else {
-        ansHtml = '<p class="a">You: ' + (x.ans ? '<span class="' + (x.g.correct ? 'c' : 'y') + '">' + map[x.ans] + '. ' + esc(byKey[x.ans].t) + '</span>' : '<span class="y">Not answered</span>') + '</p>' + '<div class="feedback">' + explainSBA(a, q, x.ans, false) + '</div>';
+        ansHtml = '<p class="a">You: ' + (x.ans ? '<span class="' + (x.g.correct ? 'c' : 'y') + '">' + map[x.ans] + '. ' + optHtml(byKey[x.ans]) + '</span>' : '<span class="y">Not answered</span>') + '</p>' + '<div class="feedback">' + explainSBA(a, q, x.ans, false) + '</div>';
       }
-      return '<article class="rv ' + st + '"><p class="q">' + (x.i + 1) + '. ' + esc(q.stem) + (x.flag ? ' ★' : '') + '</p>' + figHtml(q, true) + ansHtml + reportLink(q.id) + '</article>';
+      return '<article class="rv ' + st + '"><p class="q">' + (x.i + 1) + '. ' + stemHtml(q) + (x.flag ? ' ★' : '') + '</p>' + figHtml(q, true) + ansHtml + reportLink(q.id) + '</article>';
     }).join('');
     return wrap(topbar() + '<nav class="crumbs"><a class="back" href="#/results" aria-label="Back to results">' + I.back + '</a><a href="#/results">Results</a><span class="sep">›</span><span class="here">Review</span></nav><h1>Review answers</h1>' +
       '<div class="filters">' + fbtn('all', 'All ' + a.qids.length) + fbtn('wrong', 'Wrong') + fbtn('flagged', 'Flagged') + '</div>' +

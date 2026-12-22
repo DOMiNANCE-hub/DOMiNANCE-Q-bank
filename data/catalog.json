@@ -91,7 +91,24 @@
        "id": "algebra",
        "title": "Algebra",
        "icon": "math",
-       "status": "soon"
+       "status": "live",
+       "collSub": {
+        "past": "Course quizzes, with full working",
+        "curated": "Practice sets and sample questions, with full working. Not past questions."
+       },
+       "systems": [
+        {
+         "id": "algebra",
+         "title": "Algebra",
+         "topics": "data/algebra/topics.json",
+         "past": [
+          "data/algebra/algebra-past.json"
+         ],
+         "curated": [
+          "data/algebra/algebra-curated.json"
+         ]
+        }
+       ]
       },
       {
        "id": "communication-skills",

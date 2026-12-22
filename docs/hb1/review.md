@@ -83,3 +83,21 @@ Live: 56 past questions (mid-semester and lecturer quizzes 1 to 7) and 101 other
 |---|---|
 | Lecturer quiz 4, frequency table of 30 scores | the answer is a whole table, which cannot be typed and marked fairly yet |
 | Lecturer quiz 4, frequency table of 20 scores | same, and the variance given (92.34) divides by n while the mid-semester divides by n − 1 (97.20). The lecturer must say which is wanted |
+
+## Algebra (MATH 157)
+
+- Course quizzes: 15 questions, 11 from before the mid-semester exam and 4 calculus quizzes.
+- Practice: 107 questions. 51 come from two practice sets and 56 from a list of sample questions. None is confirmed as a past exam question.
+- Every answer was worked out again before release. The sample questions had no answers at source, so their working is DOMiNANCE's own.
+- Quiz 10 had a stray ", 0" after the value of sin α. It was removed.
+- Eight practice questions repeat a course quiz, so only the quiz version is kept.
+- Maths uses `fonts/stix-two-math.woff2`, a cut-down copy of STIX Two Math (SIL Open Font License 1.1). Many phones have no maths font, and brackets do not stretch without one. Add this file to the offline list in `sw.js` at release.
+
+| Held | Reason |
+|---|---|
+| Quiz on a rectangle whose perimeter grows by 5% | exact answer is 10.25%, listed answer is 10%, and "None of the other four" is also listed |
+| Practice, tangent to y = x³ + kx through (−1, 6) and (2, −15) | the gradient gives k = −10 but the point of contact gives k = −9 |
+| Practice, largest right-angled triangle | the listed options carry notes added by whoever copied them |
+| Sample 4 and 29 | wording is cut off at source |
+| Sample 53 | cancelling a factor and dividing first are both sound |
+| Sample 55 | repeats sample 52 |
