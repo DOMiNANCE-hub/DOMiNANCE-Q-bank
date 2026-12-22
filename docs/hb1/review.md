@@ -47,3 +47,25 @@ What is live, where it came from and what is held back. A held question is not i
 | 106 | the colon offered as the correction is also questioned after "include" |
 | 113 | repeats question 12 |
 | 124 | "jury" can be singular or plural |
+
+## Medical Genetics (BIOL 153)
+
+Live: four weekly quizzes from this year's class, 1,229 questions: Quiz 1 heredity and history (364), Quiz 2 inheritance and probability (382), Quiz 3 chromosomal aberrations (283), Quiz 4 cell division (200). The older supplementary-cohort bank is not used.
+
+- None of the quizzes came with a lecturer's key. Quizzes 1, 2 and 4 came with worked answers, which were read through one by one. Quiz 3 had no answers at all, so DOMiNANCE worked them out. Every question says its answer is not yet confirmed by the lecturer.
+- The quiz order for cell division (Quiz 4) is our reading; the first three follow the source bank.
+- Quiz 3 source numbering runs to 397 with 104 numbers absent from the file, so it may not be complete.
+- 16 exact or near repeats were dropped. Options printed twice in the source are shown once.
+- In Quiz 3, chromosome notation that had lost its brackets was written out again, for example t(9;22)(q34;q11). Question 92 had lost its notation and was rebuilt from its options.
+
+Held back:
+
+- Quiz 1, question 323: garbled options.
+- Quiz 1, question 347: garbled wording.
+- Quiz 1, question 355: correct value (21) is not among the options.
+- Quiz 1, question 364: garbled wording.
+- Quiz 2, question 88: option wording unclear.
+- Quiz 3, question 19: wording contradicts itself.
+- Quiz 3, question 50: karyotype missing from the stem.
+- Quiz 3, question 139: karyotype missing from the stem.
+- Quiz 3, question 198: karyotype missing from the stem.

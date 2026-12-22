@@ -101,7 +101,7 @@
     if (upto === 'sys') return '#/' + parts.join('/');
     return '#/' + parts.join('/') + '/setup';
   }
-  const COLL = { past: 'Past questions', curated: 'DOMiNANCE Originals' };
+  const COLL = { past: 'Past questions', curated: 'DOMiNANCE Originals', quiz: 'Weekly quizzes' };
   const COLL_SUB = { past: 'The questions they actually set', curated: 'Every slide covered. Every answer explained.' };
 
   /* ---------- main tabs ---------- */
@@ -141,6 +141,7 @@
         r.courseSem = courseSem.id; i++;
       }
     }
+    if (r.course && (courseRootObj(r) || {}).quizzes) return r; // weekly-quiz courses have one screen, no topic list or setup
     if (seg[i] === 'sc') { r.view = 'sc'; r.sc = seg.slice(i + 1); return r; }
     if (seg[i]) { r.coll = seg[i] === 'curated' ? 'curated' : 'past'; r.view = 'topics'; }
     if (seg[i + 1] === 'setup') r.view = 'setup';
@@ -211,7 +212,7 @@
     if (r.view === 'quiz' && !S.attempt) {
       // page was reloaded mid-quiz (phone dropped the tab): reopen the latest saved quiz instead of dumping the student on Home
       const last = savedAttempts().sort((x, y) => (y.savedAt || 0) - (x.savedAt || 0))[0];
-      if (last && last.courseKey && !S.autoResumed) { S.autoResumed = true; const b = document.createElement('button'); b.dataset.a = 'resume'; b.dataset.k = last.courseKey; b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); return; }
+      if (last && last.courseKey && !S.autoResumed) { S.autoResumed = true; const b = document.createElement('button'); b.dataset.a = 'resume'; b.dataset.k = slotOf(last); b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); return; }
       go('#/home'); return;
     }
     if ((r.view === 'results' || r.view === 'review') && !S.last) { go('#/home'); return; }
@@ -257,8 +258,8 @@
     ])));
     (course.systems || []).forEach((sys, si) => {
       const [topics, pastFiles, curFiles] = files[si];
-      topics.sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(t => { if (course.onlyTag ? t.tag !== course.onlyTag : t.tag) { if (!course.onlyTag) hidden.add(t.id); return; } data.topics.push({ id: t.id, title: t.title, short: t.short || t.title, tag: course.onlyTag ? '' : (t.tag || ''), sys: sys.id, sysTitle: sys.title }); });
-      pastFiles.forEach(j => (j.sets || []).forEach(set => (set.questions || []).forEach(q => data.past.push(normPast(q, sys.id)))));
+      topics.sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(t => { if (course.onlyTag ? t.tag !== course.onlyTag : t.tag) { if (!course.onlyTag) hidden.add(t.id); return; } data.topics.push({ id: t.id, title: t.title, short: t.short || t.title, subtitle: t.subtitle || '', tag: course.onlyTag ? '' : (t.tag || ''), sys: sys.id, sysTitle: sys.title }); });
+      pastFiles.forEach(j => (j.sets || []).forEach(set => (set.questions || []).forEach(q => data.past.push(normPast(set.origin ? Object.assign({ origin: set.origin }, q) : q, sys.id)))));
       curFiles.forEach(j => (j.questions || []).forEach(q => data.curated.push(normCurated(q, sys.id))));
     });
     const known = new Set(data.topics.map(t => t.id));
@@ -374,9 +375,10 @@
   }
   function wrap(inner, foot) { return '<div class="wrap" id="main">' + inner + (foot ? '<p class="foot">DOMiNANCE · Understand • Practise • Master</p>' : '') + '</div>'; }
 
-  /* ---------- saved quizzes (one per course) ---------- */
+  /* ---------- saved quizzes (one per course; weekly-quiz courses keep one per quiz) ---------- */
   const saveKey = ck => 'dq.save.' + ck;
-  function persistAttempt() { const a = S.attempt; if (a && !a.finished) { a.savedAt = Date.now(); store.set(saveKey(a.courseKey), a); } }
+  const slotOf = a => a.slot || a.courseKey;
+  function persistAttempt() { const a = S.attempt; if (a && !a.finished) { a.savedAt = Date.now(); store.set(saveKey(slotOf(a)), a); } }
   function savedAttempts() { return store.keys('dq.save.').map(k => store.get(k, null)).filter(a => a && a.qids && !a.finished && courseFromKey(a.courseKey || '')); }
   function myYear() { const y = store.get('dq.year', null); return y && yearLive(y) ? y : null; }
   function semOf(y) { return y.semesters ? y.semesters.find(s => s.id === store.get('dq.sem.' + y.id, '')) || y.semesters[0] : null; }
@@ -387,11 +389,11 @@
   }
   function yearLive(id) { const y = yearById(id); return !!y && y.status === 'live'; }
   function resumeCards(filterKey, exceptKey) {
-    const list = savedAttempts().filter(a => (!filterKey || a.courseKey === filterKey) && a.courseKey !== exceptKey);
+    const list = savedAttempts().filter(a => (!filterKey || a.courseKey === filterKey) && slotOf(a) !== exceptKey);
     return list.map(a => {
       const answered = a.qids.filter(id => isAnswered(id, a)).length;
       return '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(a.courseTitle) + ' · ' + esc(COLL[a.coll]) + '</span><span class="s">' + answered + ' of ' + a.qids.length + ' answered · ' + esc(a.label) + '</span></div>' +
-        '<button class="btn small" data-a="discard" data-k="' + esc(a.courseKey) + '">Discard</button><button class="btn primary small" data-a="resume" data-k="' + esc(a.courseKey) + '">' + I.play + 'Resume</button></div>';
+        '<button class="btn small" data-a="discard" data-k="' + esc(slotOf(a)) + '">Discard</button><button class="btn primary small" data-a="resume" data-k="' + esc(slotOf(a)) + '">' + I.play + 'Resume</button></div>';
     }).join('');
   }
 
@@ -437,7 +439,7 @@
     if (a) {
       const done = a.qids.filter(id => isAnswered(id, a)).length;
       return '<section class="hhero">' + (a.route && a.route.course === 'physiology' ? HEART : '') + '<p class="hl">Continue practice</p><h2>' + esc(a.label) + '</h2><p class="hs">' + esc(a.courseTitle) + ' · ' + esc(COLL[a.coll]) + '<br>' + done + ' of ' + a.qids.length + ' answered</p>' +
-        '<div class="ha"><button class="btn" data-a="resume" data-k="' + esc(a.courseKey) + '">Resume ' + I.arrowR + '</button><button class="hd" data-a="discard" data-k="' + esc(a.courseKey) + '">Discard</button></div></section>';
+        '<div class="ha"><button class="btn" data-a="resume" data-k="' + esc(slotOf(a)) + '">Resume ' + I.arrowR + '</button><button class="hd" data-a="discard" data-k="' + esc(slotOf(a)) + '">Discard</button></div></section>';
     }
     return q ? '<section class="hhero">' + (q.art ? HEART : '') + '<p class="hl">Quick practice</p><h2>' + esc(q.title) + '</h2><p class="hs">' + esc(q.courseTitle) + ' · ' + esc(COLL[q.coll]) + '</p><div class="ha"><button class="btn" data-a="quick">Practise ' + I.arrowR + '</button></div></section>' : '';
   }
@@ -448,7 +450,7 @@
     return wrap(headBar() + '<div class="hello"><h1>' + (saved.length || scores.length ? 'Welcome back' : 'Welcome') + '</h1><button class="classtag" data-a="appearance" aria-label="Class: ' + esc(y.title) + '. Change">' + esc(y.title) + '</button></div>' +
       homeHero(saved, y.id) +
       '<h2>My courses</h2>' + semSwitch(y) + courseGrid(y) +
-      (saved.length > 1 ? '<h2>Also in progress</h2>' + resumeCards(null, saved[0].courseKey) : '') +
+      (saved.length > 1 ? '<h2>Also in progress</h2>' + resumeCards(null, slotOf(saved[0])) : '') +
       (st ? '<h2>Practical exams</h2><a class="tile" href="#/' + y.id + '/' + st.id + '/sc"><span class="seal t-blue">' + I.microscope + '</span><span class="txt"><b>Steeplechase</b><small>Mock exams and practice stations</small></span>' + I.chev + '</a>' : '') +
       '<h2>Recent scores</h2>' + (scores.length ? '<div class="tiles">' + scores.map(h => '<a class="tile" href="' + h.c.href + '"><span class="pct">' + h.pct + '%</span><span class="txt"><b>' + esc(h.label) + '</b><small>' + esc(h.c.title) + ' · ' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span>' + I.chev + '</a>').join('') + '</div>'
         : '<p class="empty">Finish a practice session and your scores will show here.</p>') +
@@ -519,14 +521,51 @@
     }).join('');
     return wrap(topbar() + crumbs(trail(r, 'courseLanding')) + '<h1>' + esc(c.title) + '</h1><p class="lead">Choose a semester.</p><div class="list">' + rows + '</div>');
   }
+  function scoreList(hist, ck) {
+    return (hist.length ? '<div class="h2row"><h2>Your recent scores</h2><button class="linkbtn" data-a="clearhist" data-k="' + esc(ck) + '">Clear</button></div>' : '<h2>Your recent scores</h2>') + (hist.length ? '<div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(COLL[h.coll]) + ' · ' + esc(h.label) + '<br><small>' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : '<p class="empty">Finish a quiz and your scores will show here.</p>');
+  }
+  /* A course made of numbered weekly quizzes: tap one and it starts, or carries on where it stopped. */
+  const EXAM = { n: 400, min: 120 };
+  function quizMisses(d, ck) { const m = store.get('dq.miss.' + ck, {}); return Object.keys(m).filter(id => d.byId[id] && !facultyHolds.has(id)); }
+  function viewQuizCourse(r, d, c, ck, hist) {
+    const saved = savedAttempts().filter(a => a.courseKey === ck).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+    const miss = quizMisses(d, ck).length;
+    const row = (v, ico, title, sub, n) => {
+      const a = saved.find(x => x.slot === ck + '~' + v);
+      const s = a ? a.qids.filter(id => isAnswered(id, a)).length + ' of ' + a.qids.length + ' answered' : n;
+      return '<button class="row" data-a="qzstart" data-v="' + v + '"><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + esc(title) + '</span><span class="s">' + esc(sub) + '</span><span class="s n">' + s + '</span></span><span class="chev">' + I.chev + '</span></button>';
+    };
+    const last = saved[0], done = last ? last.qids.filter(id => isAnswered(id, last)).length : 0;
+    return wrap(topbar() + crumbs(trail(r, 'course')) + '<h1>' + esc(c.title) + '</h1>' +
+      (last ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(last.label) + '</span><span class="s">' + done + ' of ' + last.qids.length + ' answered</span></div><button class="btn small" data-a="discard" data-k="' + esc(slotOf(last)) + '">Discard</button><button class="btn primary small" data-a="resume" data-k="' + esc(slotOf(last)) + '">' + I.play + 'Resume</button></div>' : '') +
+      '<div class="list qz">' + d.topics.map((t, i) => row(t.id, '<b class="qzn">' + (i + 1) + '</b>', t.title, t.subtitle, d.past.filter(q => q.topic === t.id).length + ' questions')).join('') + '</div>' +
+      '<h2>Exam and review</h2><div class="list qz">' +
+      (d.past.length >= EXAM.n ? row('exam', emo('⏱️'), 'Exam simulation', EXAM.n + ' random questions from every quiz', '2 hours · marked at the end') : '') +
+      (miss || saved.some(x => x.slot === ck + '~mistakes') ? row('mistakes', I.archive, 'Review mistakes', 'Questions you last got wrong', miss + ' question' + (miss === 1 ? '' : 's'))
+        : '<div class="row soon" aria-disabled="true"><span class="ico">' + I.archive + '</span><span class="txt"><span class="t">Review mistakes</span><span class="s">Questions you get wrong will collect here</span></span></div>') + '</div>' +
+      scoreList(hist, ck));
+  }
+  function startQuizCourse(r, v) {
+    const d = currentData(), ck = courseKeyOf(r), slot = ck + '~' + v;
+    const old = store.get(saveKey(slot), null);
+    if (old && !old.finished) { resumeSaved(slot); return; }
+    const to = { year: r.year, sem: r.sem, course: r.course, courseSem: r.courseSem, coll: 'quiz' }, base = Object.assign(getSetup(), { markOn: 'tap', timer: 'off', hideOpts: false });
+    if (v === 'exam') {
+      const a = buildAttempt(to, shuffle(d.past.map(q => q.id)).slice(0, EXAM.n), Object.assign(base, { timer: 'custom', timerMin: EXAM.min, xpo: false }), 'Exam simulation', slot);
+      a.settings.marking = 'end'; beginAttempt(a); return;
+    }
+    if (v === 'mistakes') { const ids = quizMisses(d, ck); if (ids.length) beginAttempt(buildAttempt(to, shuffle(ids), base, 'Review mistakes', slot)); return; }
+    const t = d.topics.find(x => x.id === v); if (t) beginAttempt(buildAttempt(to, d.past.filter(q => q.topic === v).map(q => q.id), base, t.title, slot));
+  }
   function viewCourse(r) {
     const d = currentData(), c = courseObj(r), ck = courseKeyOf(r);
     const hist = store.get('dq.hist.' + ck, []).slice(0, 5);
+    if (c.quizzes) return viewQuizCourse(r, d, c, ck, hist);
     const coll = k => '<a class="row" href="' + baseHash(Object.assign({}, r, { coll: k }), 'topics') + '"><span class="ico">' + (k === 'past' ? I.archive : I.spark) + '</span><span class="txt"><span class="t">' + COLL[k] + '</span><span class="s">' + esc((c.collSub || {})[k] || COLL_SUB[k]) + '</span><span class="s n">' + d[k].length + ' questions</span></span><span class="chev">' + I.chev + '</span></a>';
     return wrap(topbar() + crumbs(trail(r, 'course')) + '<h1>' + esc(c.title) + '</h1><p class="lead">' + (d.past.length && d.curated.length ? 'Choose a collection. Both are sorted by topic.' : 'Questions are sorted by topic.') + '</p>' + resumeCards(ck) +
       '<div class="list">' + ['past', 'curated'].filter(k => d[k].length).map(coll).join('') +
       (c.steeplechase === 'live' ? '<a class="row" href="' + baseHash(r, 'course') + '/sc"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">HB2 mock, microanatomy, gross anatomy and theory stations</span></span><span class="chev">' + I.chev + '</span></a>' : c.steeplechase ? '<div class="row soon" aria-disabled="true"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Microanatomy, gross anatomy and theory stations</span><span class="s n">Coming soon</span></span></div>' : '') + '</div>' +
-      (hist.length ? '<div class="h2row"><h2>Your recent scores</h2><button class="linkbtn" data-a="clearhist" data-k="' + esc(ck) + '">Clear</button></div>' : '<h2>Your recent scores</h2>') + (hist.length ? '<div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(COLL[h.coll]) + ' · ' + esc(h.label) + '<br><small>' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : '<p class="empty">Finish a quiz and your scores will show here.</p>'));
+      scoreList(hist, ck));
   }
 
   const shortTitle = t => String(t).replace(/\s*\([^)]*\)/g, '').trim() || String(t);
@@ -610,13 +649,13 @@
   }
 
   /* ---------- building an attempt ---------- */
-  function buildAttempt(r, qids, st, label) {
+  function buildAttempt(r, qids, st, label, slot) {
     const d = currentData(), c = courseObj(r);
     const order = {};
     qids.forEach(id => { const q = d.byId[id]; const keys = q.opts.map(o => o.k); order[id] = q.lock ? keys : shuffle(keys); });
     const limit = st.timer === 'auto' ? qids.length * 60 : st.timer === 'custom' ? Math.max(1, parseInt(st.timerMin, 10) || 30) * 60 : null;
     return {
-      courseKey: courseKeyOf(r), courseTitle: c.title, route: { year: r.year, sem: r.sem || null, course: r.course, courseSem: r.courseSem || null, coll: r.coll },
+      slot: slot || undefined, courseKey: courseKeyOf(r), courseTitle: c.title, route: { year: r.year, sem: r.sem || null, course: r.course, courseSem: r.courseSem || null, coll: r.coll },
       coll: r.coll, label, settings: { marking: 'go', checkSets: true, markOn: st.markOn, xpo: !!st.xpo, timer: st.timer, hideOpts: !!st.hideOpts },
       qids, order, ans: {}, marked: {}, flags: {}, idx: 0, elapsed: 0, limit, warned: false, timeUp: false,
       streak: 0, best: 0, wrongRun: 0, markCount: 0, lastComment: -9, used: [], seen: {}, finished: false, started: Date.now()
@@ -642,6 +681,18 @@
     const label = topicLabel(d, sel, r.coll);
     putSel(r, []);
     beginAttempt(buildAttempt(r, qids, st, label));
+  }
+  function resumeSaved(key) {
+    const a = store.get(saveKey(key), null); if (!a) { render(); return; }
+    const year = yearById(a.route.year), sem = a.route.sem ? year.semesters.find(s => s.id === a.route.sem) : null;
+    const oldBioQuiz = a.route.course === 'biochemistry' && !a.route.courseSem;
+    // Older mixed Biochemistry quizzes remain resumable using the unchanged archive files.
+    const course = oldBioQuiz ? { title: 'Biochemistry', systems: [{
+      id: 'biochem', title: 'Metabolism, genetics and immunology',
+      topics: 'data/biochem/topics.json', past: ['data/biochem/past-questions.json'],
+      curated: ['data/biochem/biochem-curated.json']
+    }] } : courseObj(a.route);
+    loadCourse(a.courseKey, course).then(() => { a.qids = a.qids.filter(id => S.cache[a.courseKey].byId[id]); S.route = Object.assign({ view: 'setup' }, a.route); S.attempt = a; S.sheet = null; go('#/quiz'); }).catch(() => toast('Saved quiz could not load'));
   }
   function beginAttempt(a) { S.attempt = a; persistAttempt(); go('#/quiz'); }
 
@@ -831,10 +882,19 @@
   }
 
   /* ---------- answering + Agent DMC (setting key: xpo) ---------- */
+  // Weekly-quiz courses remember which questions were last answered wrong, for Review mistakes.
+  function noteMiss(a, id, right) {
+    if (!a.slot) return;
+    const k = 'dq.miss.' + a.courseKey, m = store.get(k, {});
+    if (right ? !m[id] : false) return;
+    if (right) delete m[id]; else m[id] = Date.now();
+    store.set(k, m);
+  }
   function markQuestion(q) {
     const a = S.attempt; if (a.marked[q.id]) return;
     a.marked[q.id] = true; a.markCount++;
     const g = grade(q, a.ans[q.id]);
+    noteMiss(a, q.id, g.correct);
     const fx = { kind: g.correct ? 'ok' : 'no', hard: g.correct && q.diff === 'hard', comment: null };
     if (g.correct) {
       a.streak++; a.best = Math.max(a.best, a.streak); a.wrongRun = 0;
@@ -1006,6 +1066,7 @@
     a.qids.forEach(id => {
       const q = d.byId[id], g = grade(q, a.ans[id]);
       got += g.got; total += g.total; wrong += g.wrongMarks; missing += g.missing;
+      if (a.settings.marking === 'end' && g.answered) noteMiss(a, id, g.correct);
       if (g.correct) { run++; best = Math.max(best, run); } else run = 0;
       const t = topics[q.topic] || (topics[q.topic] = { got: 0, total: 0 }); t.got += g.got; t.total += g.total;
     });
@@ -1014,7 +1075,7 @@
     S.last = { a, got, total, wrong, missing, pct, best: Math.max(best, a.best), topics, msg: pick(S.comments[group] || ['Quiz complete']), celebrate: true };
     const hk = 'dq.hist.' + a.courseKey, hist = store.get(hk, []);
     hist.unshift({ at: Date.now(), coll: a.coll, label: a.label, pct, got, total }); store.set(hk, hist.slice(0, 30));
-    store.del(saveKey(a.courseKey)); S.attempt = null; S.sheet = null; S.reviewFilter = 'all';
+    store.del(saveKey(slotOf(a))); S.attempt = null; S.sheet = null; S.reviewFilter = 'all';
     go('#/results');
   }
   function viewResults() {
@@ -1030,7 +1091,7 @@
       '<div class="metrics">' + metric('Correct', L.got) + metric('Wrong', L.wrong) + metric('Unanswered', L.missing) + metric('Time', fmtTime(a.elapsed)) + (xpo ? metric('Longest streak', L.best) : '') + '</div>' +
       byTopic +
       '<div class="acts-col">' + (L.wrong + L.missing ? '<button class="btn primary" data-a="review" data-v="wrong">Review mistakes</button><button class="btn" data-a="review" data-v="all">Review all answers</button><button class="btn" data-a="retrywrong">Retry wrong ones</button>' : '<button class="btn primary" data-a="review" data-v="all">Review answers</button>') + '</div>' +
-      '<div class="goto"><span>Go to</span><a class="btn small" href="' + baseHash(base, 'setup') + '">Setup</a><a class="btn small" href="' + baseHash(base, 'topics') + '">Topics</a><a class="btn small" href="#/home">Home</a></div>');
+      '<div class="goto"><span>Go to</span>' + (r.coll === 'quiz' ? '<a class="btn small" href="' + baseHash(base, 'course') + '">All quizzes</a>' : '<a class="btn small" href="' + baseHash(base, 'setup') + '">Setup</a><a class="btn small" href="' + baseHash(base, 'topics') + '">Topics</a>') + '<a class="btn small" href="#/home">Home</a></div>');
   }
   function viewReview() {
     const L = S.last, a = L.a, d = dataForAttempt(a);
@@ -1059,8 +1120,8 @@
     const ids = a.qids.filter(id => !facultyHolds.has(id) && !grade(d.byId[id], a.ans[id]).correct);
     if (!ids.length) { toast('No eligible questions to retry.'); return; }
     const r = Object.assign({}, a.route); S.route = Object.assign({ view: 'setup' }, r);
-    const st = Object.assign(getSetup(), { marking: a.settings.marking, markOn: a.settings.markOn, xpo: a.settings.xpo, timer: a.settings.timer === 'off' ? 'off' : 'auto' });
-    beginAttempt(buildAttempt(r, shuffle(ids), st, 'Retry: ' + a.label));
+    const st = Object.assign(getSetup(), { marking: 'go', markOn: a.settings.markOn, xpo: a.settings.xpo, timer: a.settings.timer === 'off' || a.slot ? 'off' : 'auto' });
+    beginAttempt(buildAttempt(r, shuffle(ids), st, (/^Retry: /.test(a.label) ? '' : 'Retry: ') + a.label, a.slot && a.courseKey + '~mistakes'));
   }
 
   /* ---------- render ---------- */
@@ -1165,19 +1226,8 @@
       }
       case 'moreopts': S.moreOpts = !S.moreOpts; render(); break;
       case 'reveal': onReveal(); break;
-      case 'resume': {
-        const a = store.get(saveKey(el.dataset.k), null); if (!a) { render(); return; }
-        const year = yearById(a.route.year), sem = a.route.sem ? year.semesters.find(s => s.id === a.route.sem) : null;
-        const oldBioQuiz = a.route.course === 'biochemistry' && !a.route.courseSem;
-        // Older mixed Biochemistry quizzes remain resumable using the unchanged archive files.
-        const course = oldBioQuiz ? { title: 'Biochemistry', systems: [{
-          id: 'biochem', title: 'Metabolism, genetics and immunology',
-          topics: 'data/biochem/topics.json', past: ['data/biochem/past-questions.json'],
-          curated: ['data/biochem/biochem-curated.json']
-        }] } : courseObj(a.route);
-        loadCourse(a.courseKey, course).then(() => { a.qids = a.qids.filter(id => S.cache[a.courseKey].byId[id]); S.route = Object.assign({ view: 'setup' }, a.route); S.attempt = a; S.sheet = null; go('#/quiz'); }).catch(() => toast('Saved quiz could not load'));
-        break;
-      }
+      case 'resume': resumeSaved(el.dataset.k); break;
+      case 'qzstart': startQuizCourse(r, el.dataset.v); break;
       case 'discard': store.del(saveKey(el.dataset.k)); toast('Saved quiz discarded'); render(); break;
       case 'topic': case 'topicall': {
         const d = currentData(), counts = {}; d[r.coll].forEach(q => { counts[q.topic] = 1; });
@@ -1204,7 +1254,8 @@
       case 'finishnow': { // stop here: score only the questions you answered
         const a = S.attempt, done = a.qids.filter(id => isAnswered(id, a));
         if (!done.length) { S.sheet = null; render(); toast('Answer at least one question first'); break; }
-        a.qids = done; S.sheet = null; finish(); break; }
+        if (a.settings.marking !== 'end' || !a.slot) a.qids = done; // an exam still counts what was left blank
+        S.sheet = null; finish(); break; }
       case 'submitnow': S.sheet = null; finish(); break;
       case 'flag': { const a = S.attempt, id = a.qids[a.idx]; a.flags[id] = !a.flags[id]; persistAttempt(); render(); break; }
       case 'navigator': S.sheet = { kind: 'nav' }; render(); break;
@@ -1220,7 +1271,7 @@
       case 'leave': {
         const a = S.attempt, keep = document.getElementById('keep');
         stopTimer();
-        if (keep && keep.checked) { persistAttempt(); toast('Progress saved'); } else store.del(saveKey(a.courseKey));
+        if (keep && keep.checked) { persistAttempt(); toast('Progress saved'); } else store.del(saveKey(slotOf(a)));
         S.attempt = null; S.sheet = null; go(baseHash(a.route, 'topics')); break;
       }
       case 'review': S.reviewFilter = el.dataset.v || 'all'; go('#/review'); break;

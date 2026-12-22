@@ -835,3 +835,8 @@ body[data-view="setup"]{overflow:hidden}
 @media(max-width:370px){.hhero{padding:16px}.hhero h2{font-size:20px}.cgrid{gap:6px}.tabbar{padding:7px 8px}.tabbar a{min-width:40px;gap:5px}.tabbar a[aria-current]{padding:0 11px}.big .folder .fc,.big .folder[data-a="topic"] .fc,.big .fwrap.hasinfo .fc{max-width:26%;font-size:12px}.big .folder.all .fi{display:none}.flush .sheet{padding-left:14px;padding-right:14px}.setupsheet .chip{padding:8px 12px}}
 .semseg{margin:0 0 14px}
 .origin{margin-top:10px;font-size:13px;color:var(--muted)}
+.qzn{font-size:19px;font-weight:750;color:var(--gold)}
+body[data-view="course"] .wrap>.list.qz{flex:none;max-height:none;grid-auto-rows:auto;gap:10px}
+body[data-view="course"] .wrap>.list.qz .row{min-height:0;padding:14px 16px;gap:14px}
+body[data-view="course"] .wrap>.list.qz .row .ico{width:46px;height:46px;border-radius:14px}
+body[data-view="course"] .wrap>.list.qz .row .t{font-size:17px;margin-bottom:2px}

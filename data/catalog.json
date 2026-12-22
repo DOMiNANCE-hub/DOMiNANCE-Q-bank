@@ -44,7 +44,19 @@
        "id": "medical-genetics",
        "title": "Medical Genetics",
        "icon": "dna",
-       "status": "soon"
+       "status": "live",
+       "quizzes": true,
+       "systems": [
+        {
+         "id": "genetics",
+         "title": "Weekly quizzes",
+         "topics": "data/genetics/topics.json",
+         "past": [
+          "data/genetics/quizzes.json"
+         ],
+         "curated": []
+        }
+       ]
       },
       {
        "id": "biological-chemistry",

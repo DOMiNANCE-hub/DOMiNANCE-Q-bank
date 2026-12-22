@@ -31,8 +31,11 @@ for c in SEM1:
         for q in past + extra:
             assert q['id'] not in KEYS, q['id']
             assert q['topicId'] in topics, q['id']
-            assert q['why'].strip() and q['origin'].strip(), q['id']
+            assert (c.get('quizzes') and q in past) or (q['why'].strip() and q['origin'].strip()), q['id']
+            assert q['correctAnswer'] in [o['label'] for o in q['options']] and len({o['text'] for o in q['options']}) == len(q["options"]) >= 2, q['id']
             KEYS[q['id']] = q['correctAnswer']
+        if c.get('quizzes'):
+            assert all(x['origin'].strip() for f in s['past'] for x in load(f)['sets'])
         assert not any('past exam' not in q['origin'] and 'post-test topics' not in q['origin'] for q in extra), 'extra practice must say it is not a past question'
 
 def run(browser, width, scheme):
@@ -76,7 +79,7 @@ def run(browser, width, scheme):
 
     # full sessions in each open topic course
     for c in SEM1:
-        if c['status'] != 'live' or not c.get('systems'):
+        if c['status'] != 'live' or c.get('quizzes'):
             continue
         for coll in ('past', 'curated'):
             base = f'#/hb1/sem1/{c["id"]}'
@@ -84,6 +87,7 @@ def run(browser, width, scheme):
             expect(p.locator('h1')).to_have_text(c['title'])
             shot('3-' + c['id'])
             p.locator(f'.row[href="{base}/{coll}"]').click()
+            expect(p.locator('.folder[data-a="topic"]').first).to_be_visible()
             expect(p.locator('.folder', has_text='Other ')).to_have_count(0)
             for b in p.locator('.folder[data-a="topic"]').all()[:4]:
                 b.click()
@@ -107,6 +111,60 @@ def run(browser, width, scheme):
             assert (h['got'], h['total']) == (9, 10), h
     p.goto(root + '#/home')
     expect(p.locator('.tile .pct').first).to_have_text('90%')
+    ctx.close()
+
+    # weekly quizzes: straight in, one saved session per quiz, a 400-question exam, and mistakes that clear when put right
+    ctx, p = fresh()
+    base, ck = '#/hb1/sem1/medical-genetics', 'hb1.sem1/medical-genetics'
+    sets = load('data/genetics/quizzes.json')['sets']
+    p.goto(root + base + '/past/setup')   # links to a topic list or setup still land on the quiz screen
+    expect(p.locator('h1')).to_have_text('Medical Genetics')
+    expect(p.locator('.resume')).to_have_count(0)
+    for i, x in enumerate(sets):
+        expect(act('qzstart', f'[data-v="gen-quiz-{i + 1}"]')).to_contain_text(f'{len(x["questions"])} questions')
+    expect(act('qzstart', '[data-v="mistakes"]')).to_have_count(0)
+    shot('6-genetics')
+    boxes = [b.bounding_box() for b in p.locator('.list.qz .row, .wrap>h2').all()]
+    assert all(x['y'] + x['height'] <= y['y'] for x, y in zip(boxes, boxes[1:])), 'rows and headings must not overlap'
+    def answer(slot, right):
+        a = get(f'dq.save.{ck}~{slot}'); qid = a['qids'][a['idx']]
+        p.locator(f'[data-a="pick"][data-k="{KEYS[qid] if right else next(k for k in a["order"][qid] if k != KEYS[qid])}"]').click()
+        return qid
+    act('qzstart', '[data-v="gen-quiz-3"]').click()
+    answer('gen-quiz-3', True); expect(p.locator('.origin')).to_contain_text('not yet confirmed'); shot('7-genetics-quiz')
+    act('next').click(); wrong = answer('gen-quiz-3', False)
+    expect(p.locator('.feedback')).to_be_visible()
+    p.reload(); expect(p.locator('.pos')).to_have_text(f'2 of {len(sets[2]["questions"])}')
+    act('exit').click(); act('leave').click()
+    expect(p.locator('.resume')).to_contain_text('Continue: Quiz 3')
+    act('qzstart', '[data-v="gen-quiz-1"]').click(); answer('gen-quiz-1', True)
+    act('exit').click(); act('leave').click()
+    expect(act('qzstart', '[data-v="gen-quiz-3"]')).to_contain_text('2 of ')
+    expect(act('qzstart', '[data-v="gen-quiz-1"]')).to_contain_text('1 of ')
+    shot('8-genetics-progress')
+    assert list(get('dq.miss.' + ck)) == [wrong]
+    act('qzstart', '[data-v="gen-quiz-3"]').click(); expect(p.locator('.pos')).to_contain_text('2 of')
+    act('exit').click(); act('finishnow').click(); p.wait_for_function('location.hash==="#/results"')
+    assert (lambda h: (h['got'], h['total'], h['label']))(get('dq.hist.' + ck)[0]) == (1, 2, 'Quiz 3')
+    shot('9-genetics-results')
+    p.locator('.goto a', has_text='All quizzes').click()
+    act('qzstart', '[data-v="mistakes"]').click(); assert answer('mistakes', True) == wrong
+    act('finish').click(); p.wait_for_function('location.hash==="#/results"'); assert get('dq.miss.' + ck) == {}
+    p.goto(root + base)
+    act('qzstart', '[data-v="exam"]').click()
+    a = get(f'dq.save.{ck}~exam')
+    assert len(set(a['qids'])) == 400 and a['limit'] == 7200 and a['settings']['marking'] == 'end' and len({q[:8] for q in a['qids']}) == 4
+    first = answer('exam', True); expect(p.locator('.feedback')).to_have_count(0); act('next').click()
+    miss = answer('exam', False); expect(p.locator('.feedback')).to_have_count(0); shot('10-genetics-exam')
+    act('exit').click(); act('finishnow').click(); p.wait_for_function('location.hash==="#/results"')
+    h = get('dq.hist.' + ck)[0]; assert (h['got'], h['total']) == (1, 400), h
+    assert list(get('dq.miss.' + ck)) == [miss]
+    p.goto(root + '#/home'); expect(p.locator('.hhero')).to_contain_text('Quiz 1'); shot('11-home-genetics')
+    act('discard').click(); assert get(f'dq.save.{ck}~gen-quiz-1') is None
+    # time up hands the exam in
+    p.goto(root + base); act('qzstart', '[data-v="exam"]').click(); answer('exam', True); act('exit').click(); act('leave').click()
+    p.evaluate("k=>{const a=JSON.parse(localStorage.getItem(k));a.elapsed=7199;localStorage.setItem(k,JSON.stringify(a))}", f'dq.save.{ck}~exam')
+    act('resume').click(); p.wait_for_function('location.hash==="#/results"'); assert get('dq.hist.' + ck)[0]['total'] == 400
     ctx.close()
 
     # a shared link sets the class and semester for someone new, and an HB2 student keeps their own class and session
