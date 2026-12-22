@@ -109,6 +109,7 @@
   // Which tab is lit, or '' where the bar stays out of the way (setup, quiz, results, Steeplechase, ticked topics).
   function navTab(r) {
     if (r.view === 'home') return r.year ? 'home' : '';
+    if (r.view === 'flashcards' && r.mode) return '';
     if (TABS.some(t => t.id === r.view)) return r.view;
     if (['sem', 'courseSemesters', 'course'].includes(r.view)) return 'qbank';
     if (r.view === 'learn' || r.view === 'topic') return 'study';
@@ -124,6 +125,7 @@
     const h = (location.hash || '').replace(/^#\/?/, '');
     const seg = h ? h.split('/').filter(Boolean) : [];
     if (!seg.length) return { view: 'init' };
+    if (seg[0] === 'flashcards') return { view: 'flashcards', deck: seg[1] || '', mode: seg[2] === 'review' || seg[2] === 'practice' ? seg[2] : '' };
     if (TABS.some(t => t.id === seg[0])) return { view: seg[0] };
     if (seg[0] === 'progress') return { view: 'progress' };
     if (seg[0] === 'quiz') return { view: 'quiz' };
@@ -213,6 +215,7 @@
       }
     }
     if (['study', 'learn', 'topic'].includes(r.view)) { await loadStudyLinks(); if (S.route !== r) return; }
+    if (r.view === 'flashcards') { try { await loadCards(); } catch (e) { $app.innerHTML = wrap(headBar('Flashcards') + '<p class="banner">Flashcards could not load. Check your connection and refresh.</p>') + navHtml('flashcards'); return; } if (S.route !== r) return; window.DQCards.enter(); }
     if (r.view === 'progress') {
       $app.innerHTML = wrap(headBar('My Progress') + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading your progress…</div>');
       await Promise.all(recordedCourses(r.year).map(ck => loadCourseOnce(ck, courseObj(routeFromKey(ck))).catch(() => null)));
@@ -478,7 +481,6 @@
   // Tabs whose features are not built yet say so plainly and point to what works today.
   function viewSoon(r) {
     const x = {
-      flashcards: ['Flashcards', 'cards', 'Flashcards are not ready yet', 'Until then, you can practise any topic from the Q Bank.', '<a class="btn primary" href="#/qbank">Go to Q Bank</a>'],
       arena: ['Arena', 'arena', 'Arena is not open yet', 'Challenges, leagues and friends will live here.', '<a class="btn primary" href="#/qbank">Go to Q Bank</a>']
     }[r.view];
     return wrap(headBar(x[0]) + '<section class="soonbox"><span class="seal t-blue">' + I[x[1]] + '</span><h2>' + x[2] + '</h2><p>' + x[3] + '</p>' + x[4] + '</section>') + sheetHtml();
@@ -542,11 +544,13 @@
   }
   function dueIds(ck) { const rec = recOf(ck), today = dayOf(Date.now()); return Object.keys(rec).filter(id => rec[id].due != null && rec[id].due <= today && !facultyHolds.has(id)).sort((a, b) => rec[a].due - rec[b].due); }
   function tally(rec, ids) { const seen = ids.filter(id => rec[id]), ok = seen.filter(id => rec[id].ok).length; return { seen: seen.length, ok, pct: seen.length ? Math.round(ok / seen.length * 100) : 0 }; }
-  function dayStreak(days) { let d = dayOf(Date.now()), n = 0; if ((days[d] || 0) < DAY_GOAL) d--; while ((days[d--] || 0) >= DAY_GOAL) n++; return n; }
+  // Five questions or five flashcards make a study day.
+  function dayStreak(days, cards) { const c = cards || {}, met = d => (days[d] || 0) >= DAY_GOAL || (c[d] || 0) >= DAY_GOAL; let d = dayOf(Date.now()), n = 0; if (!met(d)) d--; while (met(d--)) n++; return n; }
   const qs = n => n + ' question' + (n === 1 ? '' : 's');
   function dueTiles(year) {
     const list = recordedCourses(year).map(ck => ({ ck, n: dueIds(ck).length, c: courseFromKey(ck) })).filter(x => x.n);
-    return list.length ? '<h2>Due for review</h2><div class="tiles">' + list.map(x => '<button class="tile" data-a="reviewdue" data-k="' + esc(x.ck) + '"><span class="seal t-red">' + I.refresh + '</span><span class="txt"><b>' + esc(x.c.title) + '</b><small>' + qs(x.n) + ' you missed before</small></span>' + I.chev + '</button>').join('') + '</div>' : '';
+    const cards = cardsDue();
+    return list.length || cards ? '<h2>Due for review</h2><div class="tiles">' + (cards ? '<a class="tile" href="#/flashcards/due/review"><span class="seal t-violet">' + I.cards + '</span><span class="txt"><b>Flashcards</b><small>' + cards + ' card' + (cards === 1 ? '' : 's') + ' due today</small></span>' + I.chev + '</a>' : '') + list.map(x => '<button class="tile" data-a="reviewdue" data-k="' + esc(x.ck) + '"><span class="seal t-red">' + I.refresh + '</span><span class="txt"><b>' + esc(x.c.title) + '</b><small>' + qs(x.n) + ' you missed before</small></span>' + I.chev + '</button>').join('') + '</div>' : '';
   }
   function startReview(ck, topic) {
     const slot = ck + '~review' + (topic ? '.' + topic : ''), old = store.get(saveKey(slot), null);
@@ -602,7 +606,7 @@
         : '<p class="empty">' + (waiting ? qs(waiting) + ' will come back on a later day.' : 'Questions you miss come back here the next day, then after 3 and 7 days.') + '</p>'));
   }
   function viewProgress(r) {
-    const y = yearById(r.year), days = store.get('dq.days', {}), today = days[dayOf(Date.now())] || 0, streak = dayStreak(days), weak = [];
+    const y = yearById(r.year), days = store.get('dq.days', {}), today = days[dayOf(Date.now())] || 0, cdays = store.get('dq.carddays', {}), ctoday = cdays[dayOf(Date.now())] || 0, streak = dayStreak(days, cdays), weak = [];
     const list = recordedCourses(y.id).map(ck => {
       const d = S.cache[ck], rec = recOf(ck), ids = Object.keys(rec).filter(id => !d || d.byId[id]), k = tally(rec, ids), by = {};
       if (d) ids.forEach(id => { const t = d.byId[id].topic; (by[t] || (by[t] = [])).push(id); });
@@ -615,7 +619,7 @@
     weak.sort((a, b) => a.pct - b.pct || b.seen - a.seen);
     return wrap(headBar('My Progress') + '<p class="lead">' + (all.seen ? 'Only you can see this. It is saved on this device.' : 'Answer some questions and your progress will show here. It is saved on this device.') + '</p>' +
       (all.seen ? '<div class="metrics">' + metric('Questions answered', all.seen) + metric('Right last time', Math.round(all.ok / all.seen * 100) + '%') + metric('Topics practised', all.topics) + metric('Days in a row', streak) + '</div>' : '') +
-      '<p class="empty backsoon">' + (today >= DAY_GOAL ? 'Today counts. You have answered ' + qs(today) + '.' : 'Answer ' + (DAY_GOAL - today) + (today ? ' more' : '') + ' today for the day to count.') + '</p>' +
+      '<p class="empty backsoon">' + (today >= DAY_GOAL || ctoday >= DAY_GOAL ? 'Today counts as a study day.' : 'Answer ' + (DAY_GOAL - today) + (today ? ' more' : '') + ' question' + (DAY_GOAL - today === 1 ? '' : 's') + ' or review ' + (DAY_GOAL - ctoday) + (ctoday ? ' more' : '') + ' flashcard' + (DAY_GOAL - ctoday === 1 ? '' : 's') + ' today for the day to count.') + '</p>' +
       dueTiles(y.id) +
       (weak.length ? '<h2>Work on these</h2><div class="tiles">' + weak.slice(0, 3).map(x => '<a class="tile" href="' + (courseRootObj(routeFromKey(x.ck)).quizzes ? baseHash(routeFromKey(x.ck), 'course') : baseHash(routeFromKey(x.ck), 'course') + '/study/' + esc(x.t.id)) + '"><span class="pct">' + x.pct + '%</span><span class="txt"><b>' + esc(x.t.title) + '</b><small>' + esc(courseFromKey(x.ck).title) + ' · ' + x.ok + ' of ' + x.seen + ' right</small></span><span class="go">Practise</span></a>').join('') + '</div>' : '') +
       (list.length ? '<h2>By course</h2><div class="tiles">' + list.map(x => '<a class="tile" href="' + link(x) + '"><span class="pct">' + x.pct + '%</span><span class="txt"><b>' + esc(x.c.title) + '</b><small>' + qs(x.seen) + ' answered · ' + x.topics + ' topic' + (x.topics === 1 ? '' : 's') + '</small></span>' + I.chev + '</a>').join('') + '</div>' : '<div class="acts-col"><a class="btn primary" href="#/qbank">Go to Q Bank</a></div>')) + sheetHtml();
@@ -978,13 +982,26 @@
     const nav = '<div class="qnav' + (three ? ' three' : '') + '"><button class="btn' + (three ? ' icon' : '') + '" data-a="prev"' + (a.idx === 0 ? ' aria-disabled="true"' : '') + ' aria-label="Previous question" title="Previous question">' + (three ? I.arrowL : '<span class="bi">' + I.arrowL + '</span> Previous') + '</button>' + primary + '</div>' + (S.inlineErr ? '<p class="inline-err" role="alert">' + esc(S.inlineErr) + '</p>' : '') + kbd;
     const streak = a.settings.xpo && a.streak >= 3 ? '<span class="streak" aria-live="polite">🔥 ' + a.streak + ' in a row</span>' : '';
     const banner = a.timeUp && go_ ? '<p class="banner">Time\'s up. You can keep going at your own pace.</p>' : '';
-    return '<div class="wrap" id="main">' + top + banner + '<article class="qcard" id="qcard"><p class="qtag"><span>' + esc(topic) + (q.type === 'tf' ? ' · True or false' : '') + '</span>' + streak + '</p><p class="qstem">' + stemHtml(q) + '</p>' + figHtml(q) + body + fb + '</article>' + reportLink(q.id) + nav + '</div>' + sheetHtml();
+    return '<div class="wrap" id="main">' + top + banner + '<article class="qcard" id="qcard"><p class="qtag"><span>' + esc(topic) + (q.type === 'tf' ? ' · True or false' : '') + '</span>' + streak + '</p><p class="qstem">' + stemHtml(q) + '</p>' + figHtml(q) + body + fb + '</article>' + '<div class="qlinks">' + (go_ && marked ? cardLink(q) : '') + reportLink(q.id) + '</div>' + nav + '</div>' + sheetHtml();
   }
 
   /* ---------- question reports ---------- */
   const REPORT_REASONS = [['wrong', 'Wrong answer key'], ['explain', 'Explanation is wrong'], ['typo', 'Typo or wording'], ['unclear', 'Unclear or ambiguous'], ['image', 'Image problem'], ['other', 'Something else']];
   const reported = () => store.get('dq.reported', {});
   function reportLink(id) { return '<button class="reportlink" data-a="report" data-id="' + esc(id) + '"' + (reported()[id] ? ' aria-pressed="true"' : '') + '><span aria-hidden="true">🚩</span>' + (reported()[id] ? 'Reported. Thanks' : 'Report a problem with this question') + '</button>'; }
+  // Single-answer questions in plain text can become flashcards. Pictures and maths would not survive as text.
+  function cardLink(q) {
+    if (q.type !== 'sba' || q.stemHtml || q.opts.some(o => o.html) || figHtml(q)) return '';
+    const c = (store.get('dq.cards', null) || {}).cards || {}, on = Object.keys(c).some(k => c[k].q === q.id);
+    return '<button class="reportlink" data-a="savecard" data-id="' + esc(q.id) + '"' + (on ? ' aria-pressed="true"' : '') + '><span aria-hidden="true">🗂️</span>' + (on ? 'Saved as flashcard' : 'Save as flashcard') + '</button>';
+  }
+  function saveCard(id) {
+    const a = S.attempt, q = a && qOf(id, a); if (!q) return;
+    loadCards().then(() => { const t = window.DQCards.saveQuestion(q, a.courseTitle); toast(t ? 'Saved to ' + t : 'Already in your flashcards'); render(); }, () => toast('Flashcards could not load. Check your connection.'));
+  }
+  let cardsLoading = null;
+  function loadCards() { return window.DQCards ? Promise.resolve() : cardsLoading || (cardsLoading = new Promise((ok, no) => { const t = document.createElement('script'); t.src = './cards.js'; t.onload = ok; t.onerror = () => { cardsLoading = null; no(); }; document.head.appendChild(t); })); }
+  function cardsDue() { const c = (store.get('dq.cards', null) || {}).cards || {}, r = store.get('dq.cardrec', {}), t = dayOf(Date.now()); return Object.keys(c).filter(id => !r[id] || r[id].due <= t).length; }
   function reportCtx(id) {
     const a = S.attempt || (S.last && S.last.a), d = a ? dataForAttempt(a) : null, q = d && d.byId[id];
     const t = q && d.topics.find(x => x.id === q.topic);
@@ -1322,7 +1339,8 @@
       case 'learn': html = viewLearn(r); break;
       case 'topic': html = viewTopic(r); break;
       case 'progress': html = viewProgress(r); break;
-      case 'flashcards': case 'arena': html = viewSoon(r); break;
+      case 'flashcards': html = window.DQCards.view(r); break;
+      case 'arena': html = viewSoon(r); break;
       case 'sem': html = viewSem(r); break;
       case 'courseSemesters': html = viewCourseSemesters(r); break;
       case 'course': html = viewCourse(r); break;
@@ -1471,7 +1489,8 @@
       case 'review': S.reviewFilter = el.dataset.v || 'all'; go('#/review'); break;
       case 'rfilter': S.reviewFilter = el.dataset.v; render(); break;
       case 'retrywrong': retryWrong(); break;
-      default: if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el);
+      case 'savecard': saveCard(el.dataset.id); break;
+      default: if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el);
     }
   });
   document.addEventListener('change', e => {
@@ -1489,6 +1508,7 @@
   });
   document.addEventListener('keydown', e => {
     if (S.route && S.route.view === 'sc' && window.DQSC) { window.DQSC.keydown(e); return; }
+    if (S.route && S.route.view === 'flashcards' && window.DQCards && !S.sheet) { window.DQCards.keydown(e); return; }
     if (e.key === 'Escape' && S.sheet) { S.sheet = null; render(); return; }
     if (e.key === 'Escape' && S.route && S.route.view === 'setup') { closeSetup(); return; }
     if (!S.route || S.route.view !== 'quiz' || S.sheet || !S.attempt) return;
@@ -1526,6 +1546,7 @@
     if (S.route === r) render(); return true;
   }
   window.DQ = { esc, nl, wrap, topbar, crumbs, trail, baseHash, go, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
+    dayOf, headBar, wordsMatch: (answer, given) => partOk({ kind: 'text', answer }, given),
     route: () => S.route, render: () => (S.route && S.route.view === 'sc' ? scRefresh(false) : render()) };
   window.addEventListener('hashchange', route);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => {

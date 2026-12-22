@@ -43,3 +43,27 @@ These are working defaults and sit in one line of `app.js` (`GAPS`, `REVIEW_MAX`
 ## Tests
 
 `node tests/progress.test.cjs` and `python3 tests/study.py`.
+
+## Flashcards
+
+`cards.js`, loaded the first time Flashcards opens or a question is saved as a card. Tests: `node tests/cards.test.cjs`, `python3 tests/cards.py`.
+
+| Key | Holds |
+|---|---|
+| `dq.cards` | Decks and card content. A saved question keeps its choices and its question id |
+| `dq.cardrec` | Per card: step, due day, last day scheduled, last five marks, days a check was passed |
+| `dq.carddays` | Cards reviewed per day |
+
+Content and progress are separate so a deck can later be shared without anyone's progress.
+
+Smart Review
+- Gaps are 1, 3, 7, 16 and 35 days. Nailed it moves a card one step on, Almost keeps its gap, Missed it returns to the start and is due tomorrow. A missed card is also shown once more in the same session.
+- Only the first mark each day moves a card.
+- Saved questions are answered with their choices. A card whose back is five words or fewer is checked by typing once it has been reviewed well before. Longer answers are marked by the student.
+
+Status
+- New: never reviewed. Getting There: reviewed.
+- Locked In: a check DOMiNANCE marked was passed on three separate days. Tapping Nailed it never locks a card, so a card with a long written answer stays at Getting There.
+- Tricky Ones: missed in two of the last three reviews. This also clears the passed checks.
+
+Free Practice changes no dates or statuses. The gaps, the typed check rule and the Tricky Ones rule are defaults that the owner has not confirmed. A study day is five questions or five flashcards. Only single-answer text questions can be saved as cards; pictures, maths, typed answers and statement sets cannot. Sharing decks needs a server and is not built.
