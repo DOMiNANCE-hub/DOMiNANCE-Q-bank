@@ -48,8 +48,6 @@
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>',
     star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
-    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
-    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M5 12h3l2-3 3 6 2-3h4"/></svg>',
     flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
     bone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M17 3a3 3 0 0 0-2.8 4L7 14.2A3 3 0 1 0 4.2 17 3 3 0 1 0 7 19.8 3 3 0 0 0 9.8 17L17 9.8A3 3 0 1 0 19.8 7 3 3 0 0 0 17 3z"/></svg>',
@@ -65,6 +63,29 @@
     cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l13-4 4 13-13 4Z M9 20l11 1 1-12"/></svg>',
     arena: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0z M7 6H3q0 7 5 7m9-7h4q0 7-5 7M12 15v5m-4 0h8"/></svg>',
     sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h5m4 0h7M4 17h10m4 0h2 M9 4h4v6H9z M14 14h4v6h-4Z"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7M9.5 11.5 12 14l2.5-2.5M11 18.5h2"/></svg>',
+    timer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M12 2.5V6"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8.5 16v-4M12.5 16V8M16.5 16v-6"/></svg>',
+    math: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h5M7.5 4.5v5M14.5 7h5M5 15l5 5M10 15l-5 5M14.5 17.5h5M17 14.8h.01M17 20.2h.01"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-5 4v-4H4zM8.5 9h7M8.5 12h4.5"/></svg>',
+    computer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="11.5" rx="1.8"/><path d="M12 15.5V20M8 20h8"/></svg>',
+    hand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5V6.2a1.5 1.5 0 0 1 3 0V11M11 10.5V4.7a1.5 1.5 0 0 1 3 0V11M14 11V6.2a1.5 1.5 0 0 1 3 0V14c0 4.2-2.2 7-5.8 7-2.7 0-4.2-1.3-5.4-3.5L4 14.2a1.5 1.5 0 0 1 2.6-1.4L8 14.8"/></svg>',
+    bug: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="13.5" rx="4" ry="6"/><path d="M9 8.5a3 3 0 0 1 6 0M8 12H4M8 16l-3.5 2M16 12h4M16 16l3.5 2M12 11v8M9.5 5 8 3M14.5 5 16 3"/></svg>',
+    molecule: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16.5" r="2.7"/><circle cx="17.5" cy="17" r="2.2"/><circle cx="12.5" cy="6.5" r="3"/><path d="m7.4 14.2 3.6-5M13.6 9.3l3 5.6M8.7 16.6h6.6"/></svg>',
+    ear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9.5a5 5 0 0 1 10 0c0 4-4 4.5-4 8a3 3 0 0 1-5.5 1.6"/><path d="M10 10a2 2 0 0 1 4 0c0 1.6-1.6 1.8-1.6 3.4"/></svg>',
+    mouth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11c3-4.5 6-5 9-3 3-2 6-1.5 9 3-2.5 5-5.5 7-9 7s-6.5-2-9-7Z"/><path d="M3 11c4 1.6 14 1.6 18 0M9.5 17.4c.8-2 4.2-2 5 0"/></svg>',
+    liver: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c0-3 2.5-4 6-4h9c2.5 0 3.5 2 2.5 4-1.5 3-5 3.5-7 6-1.5 2-3 4-6 4-3.5 0-4.5-5-4.5-10Z"/><path d="M12 5c.5 3 0 5-1.5 7"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.5v6c0 4.5 3 7.5 7 9.5 4-2 7-5 7-9.5v-6zM12 8.5v6M9 11.5h6"/></svg>',
+    cells: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 12h16M10 5v7M15 12v7M7 8.5h.01M15 8.5h.01M9.5 15.5h.01M17.5 15.5h.01"/></svg>',
+    fibres: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c4-4 6 4 10 0s5 0 8-1M3 12.5c4-4 6 4 10 0s5 0 8-1M3 18c4-4 6 4 10 0s5 0 8-1"/></svg>',
+    muscle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg>',
+    leg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3c-.5 4 0 6 .5 8.5.4 2-.5 5-.5 7.5V21h9.5c0-1.8-1.5-2.5-3-3-1-.3-1.5-1-1.3-2.2.5-2.5 1.3-4.3 1.3-7.3L15 3"/></svg>',
+    female: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="5"/><path d="M12 13.5V21M8.5 17.5h7"/></svg>',
+    male: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5"/><path d="m13.6 10.4 6-6M14.5 4H20v5.5"/></svg>',
+    gland: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 8C9 4 4.5 5 4.5 9.5c0 4 2.5 7.5 4.5 7.5 1.5 0 2-1.5 2-3M13 8c2-4 6.5-3 6.5 1.5 0 4-2.5 7.5-4.5 7.5-1.5 0-2-1.5-2-3M11 11h2v3h-2zM12 3v5M12 14v7"/></svg>',
+    torso: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3c0 3 1.5 5 1.5 8S6 17 6 21M18 3c0 3-1.5 5-1.5 8s1.5 6 1.5 10M12 14.5h.01M8 8.5c2.5 1.5 5.5 1.5 8 0M8 19c2.5-1.5 5.5-1.5 8 0"/></svg>',
+    neck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v6c0 3-1 4-4.5 5.5V20M16 3v6c0 3 1 4 4.5 5.5V20M10 12.5c1.2 1 2.8 1 4 0M12 4v5"/></svg>',
+    flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4 0 6.5-2.5 6.5-6.5 0-4-3-5.5-4-11.5-3 2-4.5 5-4 8-1-.5-1.7-1.3-2-2.5-2 2-3 4-3 6C5.5 18.5 8 21 12 21Z"/></svg>',
     cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
   };
 
@@ -89,7 +110,6 @@
   function setLook(k, v) { if (LOOK[k][1].includes(v)) store.set(LOOK[k][0], v); else store.del(LOOK[k][0]); applyTheme(); }
   const BAR = { '': ['#f8fafd', '#1b3678'], amethyst: ['#faf8fe', '#35206e'], eden: ['#f6fcf9', '#13432f'], aurelia: ['#fdfaf3', '#402a17'], blossom: ['#fef8f9', '#52183a'] };
   function applyTheme() { const t = themeNow(), root = document.documentElement; root.dataset.theme = t; Object.keys(LOOK).forEach(k => { const v = look(k); if (v) root.dataset[k] = v; else delete root.dataset[k]; }); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = BAR[look('colour')][t === 'dark' ? 1 : 0]; }
-  function toggleTheme() { setTheme(themeNow() === 'dark' ? 'light' : 'dark'); render(); }
 
   /* ---------- catalog lookups ---------- */
   function yearById(id) { return S.catalog.years.find(y => y.id === id); }
@@ -111,13 +131,14 @@
 
   /* ---------- main tabs ---------- */
   const TABS = [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'study', label: 'Study', icon: 'study' }, { id: 'qbank', label: 'Q Bank', icon: 'qbank' }, { id: 'flashcards', label: 'Flashcards', icon: 'cards' }, { id: 'arena', label: 'Arena', icon: 'arena' }];
-  // Which tab is lit, or '' where the bar stays out of the way (setup, quiz, results, Steeplechase, ticked topics).
+  // Which tab is lit, or '' where the bar stays out of the way (setup, quiz, results, Steeplechase stations, ticked topics).
   function navTab(r) {
     if (r.view === 'home') return r.year ? 'home' : '';
     if (r.view === 'flashcards' && r.mode) return '';
     if (TABS.some(t => t.id === r.view)) return r.view;
     if (['sem', 'courseSemesters', 'course', 'learn', 'topic'].includes(r.view)) return S.tab;
     if (r.view === 'progress') return 'home';
+    if (r.view === 'sc') return r.scTop ? '' : S.tab; // menus keep the bar, stations do not
     return r.view === 'topics' && !getSel(r).length ? S.tab : '';
   }
   function navHtml(tab) {
@@ -370,10 +391,10 @@
   function syncAdminShortcut() { const el = document.getElementById('adminShortcut'); if (el) { el.hidden = !adminUnlocked(); el.style.display = el.hidden ? 'none' : ''; } }
   function openAdminReports() { location.assign('./reports.html'); }
   function adminMenuAvailable() { return !!S.route && !['quiz','sc'].includes(S.route.view) && !S.sheet; }
+  // The one header for every page: the DOMiNANCE wordmark and the settings button.
   function topbar() {
-    const dark = themeNow() === 'dark';
-    return '<header class="topbar"><a class="brand" href="#/home" style="-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" aria-label="DOMiNANCE Q Bank home"><span class="word">DOM<i>i</i>NANCE</span><span class="qb">Q BANK</span></a>' +
-      '<button class="iconbtn" data-a="theme" aria-label="Switch to ' + (dark ? 'light' : 'dark') + ' theme">' + (dark ? I.sun : I.moon) + '</button></header>';
+    return '<header class="topbar"><a class="brand" href="#/home" style="-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" aria-label="DOMiNANCE home"><span class="word" aria-hidden="true">DOM<i>i</i>NANCE</span></a>' +
+      '<button class="iconbtn" data-a="appearance" aria-label="Class and appearance">' + I.sliders + '</button></header>';
   }
   function crumbs(items) {
     const parent = (S.entry || {})[S.curHash] || (items.length > 1 ? items[items.length - 2].href : '#/home');
@@ -435,7 +456,7 @@
   }
 
   /* ---------- views: home / year / semester / course ---------- */
-  function installRow() { return window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">📲</span><span><b>Install the DQB app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : ''; }
+  function installRow() { return window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">' + I.phone + '</span><span><b>Install the DOMiNANCE app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : ''; }
   function adminFoot() { return '<p class="foot" id="adminShortcut"' + (adminUnlocked() ? '' : ' hidden style="display:none"') + '><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>'; }
   function viewWelcome() {
     const years = S.catalog.years.map(y => y.status === 'live'
@@ -448,15 +469,11 @@
   const QUICK = { hb2: { course: 'physiology', courseTitle: 'Physiology', coll: 'curated', sys: 'cvs', topic: 'grp-cv-cycle', title: 'Cardiac cycle and heart sounds', art: true },
     hb1: { sem: 'sem1', course: 'bmc', courseTitle: 'Basic Medical Chemistry', coll: 'curated', topic: 'bmc-alkenes', title: 'Alkenes' } };
   const HEART = '<svg class="art" viewBox="0 0 180 180" aria-hidden="true"><defs><linearGradient id="hh-red" x1="0" x2="1" y2=".4"><stop stop-color="#ffb098"/><stop offset=".42" stop-color="#fa5d65"/><stop offset="1" stop-color="#ae213f"/></linearGradient><linearGradient id="hh-blue"><stop stop-color="#c7f1ff"/><stop offset=".5" stop-color="#62b5ff"/><stop offset="1" stop-color="#315ad7"/></linearGradient></defs><circle cx="95" cy="90" r="77" stroke="#ffffff33" fill="none" stroke-dasharray="2 5"/><circle cx="95" cy="90" r="67" fill="#e0edff0a" stroke="#ffffff22"/><path d="M2 95h19l5-10 6 28 6-45 6 26h86l5-12 6 26 6-45 5 32h28" fill="none" stroke="#ffdb77" stroke-width="2"/><g transform="rotate(-12 93 93)"><path d="M60 84V37h15v44" fill="url(#hh-blue)"/><path d="M78 81Q65 25 108 38q21 6 14 43m-28-41-2-17m14 18 4-16m6 21 11-13" stroke="#e94e60" fill="none" stroke-width="10"/><path d="M78 78Q66 25 105 38q22 4 16 43" stroke="url(#hh-red)" fill="none" stroke-width="19"/><path d="M75 70C45 47 37 97 60 115C77 131 107 159 124 146C147 127 143 86 120 70Q102 51 75 70Z" fill="url(#hh-red)"/><path d="M74 78Q63 45 81 55L95 76C107 80 119 110 123 146Q93 119 75 105Q57 98 74 78" fill="#f85466"/><path d="M67 90Q101 95 106 71Q108 57 139 59L141 71Q122 70 120 79Q105 103 72 106Z" fill="#b82143"/><path d="M82 84Q102 50 133 54L138 66Q108 65 102 96Z" fill="url(#hh-blue)"/><path d="M68 86Q89 74 109 99T125 144M107 98L89 103 84 114M112 112L109 124M91 87Q74 104 63 98M120 130L128 122" stroke="#ffd6b3" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M58 75Q45 87 58 102M75 48Q77 40 87 38" stroke="#ffd5c9" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg>';
-  const TINTS = ['blue', 'red', 'green', 'gold', 'violet'];
-  function headBar(title) {
-    return '<header class="topbar">' + (title ? '<h1 class="tabtitle">' + esc(title) + '</h1>' : '<a class="brand wordmark" href="#/home" style="-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" aria-label="DOMiNANCE home"><span class="word" aria-hidden="true">DOM<i>ı</i>NANCE</span></a>') +
-      '<button class="iconbtn" data-a="appearance" aria-label="Class and appearance">' + I.sliders + '</button></header>';
-  }
+  function headBar(title) { return topbar() + (title ? '<h1>' + esc(title) + '</h1>' : ''); }
   function courseGrid(y) {
     const sem = semOf(y);
-    return '<div class="cgrid">' + coursesFor(y, sem).map(c => ({ href: '#/' + y.id + (sem ? '/' + sem.id : '') + '/' + c.id, title: c.title, icon: c.icon, live: c.status === 'live' })).map((c, i) => {
-      const inner = '<span class="seal t-' + TINTS[i % TINTS.length] + '">' + (I[c.icon] || I.book) + '</span><span class="ct">' + esc(c.title) + '</span>';
+    return '<div class="cgrid">' + coursesFor(y, sem).map(c => ({ href: '#/' + y.id + (sem ? '/' + sem.id : '') + '/' + c.id, title: c.title, seal: courseSeal(c, coursesFor(y, sem)), live: c.status === 'live' })).map(c => {
+      const inner = c.seal + '<span class="ct">' + esc(c.title) + '</span>';
       return c.live ? '<a class="ccard" href="' + c.href + '">' + inner + '</a>' : '<div class="ccard soon" aria-disabled="true">' + inner + '<span class="cs">Soon</span></div>';
     }).join('') + '</div>';
   }
@@ -507,35 +524,25 @@
     return wrap(headBar(x[0]) + '<section class="soonbox"><span class="seal t-blue">' + I[x[1]] + '</span><h2>' + x[2] + '</h2><p>' + x[3] + '</p>' + x[4] + '</section>') + sheetHtml();
   }
 
-  /* ---------- emoji icons for courses, systems and topics ---------- */
-  const EMO_RULES = [
-    [/electrocardio|ecg/, '📈'], [/sounds|murmur|arterial blood pressure|jugular/, '🩺'], [/oedema|body fluid|fluids/, '💧'], [/shock/, '⚡'],
-    [/temperature|thermo/, '🌡️'], [/exercise/, '🏃'], [/gravity|posture/, '🧍'], [/acid.base/, '⚗️'],
-    [/fetal|placenta|fetal membranes|bilaminar|trilaminar|cleavage|twins|implant/, '👶'], [/gametogen|fertili|menstrual|clon/, '🥚'], [/pregnan|reproduction/, '🤰'],
-    [/female/, '♀️'], [/male/, '♂️'], [/genital/, '🧬'],
-    [/eye|vision/, '👁️'], [/hearing|ear\b|balance/, '👂'], [/taste|smell/, '👅'], [/skin|cutaneous|pain/, '✋'], [/special senses/, '👁️'],
-    [/autonomic/, '⚡'], [/brain|cns|cerebral|spinal cord|sleep|cranial|nerv(?!e? tissue)|nervous system/, '🧠'], [/nervous tissue/, '🧠'],
-    [/respir|lung|breath|gas exchange|airway|pulmonary|altitude/, '🫁'],
-    [/mouth|saliva|oral|swallow/, '🦷'], [/digest|gi tract|stomach|intestin|gut/, '🍔'], [/liver|bile|hepatic|splanchnic/, '🟤'], [/pancrea|diabet/, '🍬'],
-    [/urin|kidney|renal|glomer|tubul|renin/, '🫘'],
-    [/thyroid|parathy|calcium/, '🦋'], [/adrenal/, '⚡'], [/endocrin|hormon|hypothal|pituit/, '🧪'],
-    [/lymph|immun|hypersens/, '🛡️'], [/haem|myoglobin|coagul|fibrino|porphyri/, '🩸'],
-    [/purine|pyrimidine|molecular|genetic|inborn/, '🧬'], [/fatty|cholesterol|lipid/, '🧈'], [/free radical|antioxid/, '🍊'], [/amino|nitrogen/, '🔗'],
-    [/metabolism|energy/, '🔥'], [/muscle tissue|muscle/, '💪'], [/bone|osteo|limbs|musculoskeletal/, '🦴'], [/joint/, '🦵'],
-    [/head and neck|face|palate|pharyngeal/, '🗣️'], [/epithel/, '🧱'], [/connective|cartilage/, '🧵'], [/introduction|terminology|overview/, '📘'],
-    [/heart|cardi|circul|vessel|blood flow|vein|venous|coronary|capillar|haemodynam|reflex|baroreflex/, '🫀']
+  /* ---------- one icon set for courses, systems and regions: a line icon on a tinted tile ---------- */
+  const ICON_RULES = [
+    [/fetal|embry|develop|placenta/, 'embryo'], [/female/, 'female'], [/male/, 'male'], [/genital|reproduc|genetic|molecular/, 'dna'],
+    [/eye|vision|senses/, 'eye'], [/hearing|ear\b/, 'ear'], [/skin/, 'hand'], [/brain|cns|nerv/, 'brain'], [/respir|lung/, 'lungs'],
+    [/mouth|oral/, 'mouth'], [/digest|gi tract|stomach|intestin/, 'stomach'], [/liver|hepatic/, 'liver'], [/urin|kidney|renal/, 'kidney'],
+    [/endocrin|hormon/, 'gland'], [/lymph|immun/, 'shield'], [/blood|haem/, 'drop'], [/metabolism|energy/, 'flame'], [/muscle/, 'muscle'], [/bone|osteo/, 'bone'],
+    [/heart|cardi|circul|vessel/, 'heart'], [/chem|acid/, 'flask'], [/statistic|data/, 'chart'], [/algebra|equation/, 'math'], [/introduction|overview/, 'book']
   ];
-  const SYSEMO = { gross: '🦴', micro: '🔬', embryo: '👶', cvs: '🫀', gi: '🍔', renal: '🫘', resp: '🫁', endocrine: '🧪', senses: '👁️', cns: '🧠', biochem: '🧬' };
-  const COURSEEMO = {
-    anatomy: '🩻', physiology: '🫀', biochemistry: '⚗️',
-    bmc: '⚗️', 'cell-structure': '🔬', 'medical-genetics': '🧬', 'biological-chemistry': '🧪',
-    'statistical-methods': '📊', algebra: '➗', 'communication-skills': '💬', 'computer-appreciation': '💻',
-    'gsl-1': '🤟', 'gsl-2': '🤟', 'behavioural-sciences': '💭', 'medical-entomology': '🦟'
-  };
-  const pickEmo = t => { const s = String(t || '').toLowerCase(); const r = EMO_RULES.find(([re]) => re.test(s)); return r ? r[1] : '📁'; };
-  const emo = ch => '<span class="emo" aria-hidden="true">' + ch + '</span>';
-  const SYSICO = { gross: 'body', micro: 'microscope', embryo: 'embryo', cvs: 'pulse', gi: 'stomach', renal: 'kidney', resp: 'lungs', endocrine: 'drop', senses: 'eye', cns: 'brain', biochem: 'dna' };
-  const sysIcon = g => emo(SYSEMO[g.id] || pickEmo(g.title));
+  const SYSICO = { gross: 'body', micro: 'microscope', embryo: 'embryo', cvs: 'heart', gi: 'stomach', renal: 'kidney', resp: 'lungs', endocrine: 'gland', senses: 'eye', cns: 'brain', biochem: 'dna' };
+  // Steeplechase data names its regions with an emoji; each one stands for an icon here.
+  const EMOICO = { '🦴': 'bone', '🔬': 'microscope', '🫀': 'heart', '🍔': 'stomach', '🍽️': 'stomach', '🫘': 'kidney', '🫁': 'lungs', '🧪': 'gland', '👁️': 'eye', '🧠': 'brain', '🧬': 'dna', '🧵': 'fibres', '🧱': 'cells', '🧫': 'cells',
+    '♀️': 'female', '♂️': 'male', '🟤': 'liver', '🛡️': 'shield', '💪': 'muscle', '👅': 'mouth', '✋': 'hand', '🫃': 'torso', '🦵': 'leg', '🧣': 'neck' };
+  const ICOTINT = { heart: 'red', drop: 'red', muscle: 'red', flame: 'red', mouth: 'red', stomach: 'gold', liver: 'gold', leg: 'gold', hand: 'gold', torso: 'gold', gland: 'green', flask: 'green', shield: 'green', cells: 'green', brain: 'violet', eye: 'violet', dna: 'violet', embryo: 'violet', female: 'violet', kidney: 'violet', fibres: 'violet' };
+  const seal = (icon, tint) => '<span class="seal t-' + (tint || ICOTINT[icon] || 'blue') + '" aria-hidden="true">' + (I[icon] || I.folder) + '</span>';
+  const emo = ch => seal(EMOICO[ch] || 'folder');
+  const sysIcon = g => { const t = String(g.title || '').toLowerCase(), hit = ICON_RULES.find(([re]) => re.test(t)); return seal(SYSICO[g.id] || (hit ? hit[1] : 'folder')); };
+  // A course keeps the same icon and colour on Home, Study and Q Bank: its place in the class list decides the colour.
+  const TINTS = ['blue', 'red', 'green', 'gold', 'violet'];
+  const courseSeal = (c, list) => seal(I[c.icon] ? c.icon : 'book', TINTS[Math.max(0, list.findIndex(x => x.id === c.id)) % TINTS.length]);
   /* ---------- progress: what this device remembers about each question ----------
      dq.rec.<courseKey> = { questionId: { n: times marked, c: times right, ok: right last time, at, due: day to review, r: reviews passed } }
      dq.days = { dayNumber: questions marked that day }. Contract and open points: docs/progress.md */
@@ -597,7 +604,7 @@
     const rows = coursesFor(y, sem).filter(c => c.status === 'live').flatMap(c => (c.semesters || [null]).map(s => {
       const to = Object.assign({}, base, { course: c.id, courseSem: s ? s.id : undefined }), ck = courseKeyOf(to), b = (S.links || {})[ck], seen = Object.keys(recOf(ck)).length;
       const sys = b && (c.systems || []).find(x => x.id === b.system);
-      return '<a class="row" href="' + baseHash(to, 'course') + (c.quizzes ? '' : '/study') + '"><span class="ico">' + emo(COURSEEMO[c.id] || pickEmo(c.title)) + '</span><span class="txt"><span class="t">' + esc(c.title + (s ? ' · ' + s.title : '')) + '</span><span class="s">' + (sys ? 'Breakdowns for ' + esc(sys.title) + ', and practice' : c.quizzes ? 'Weekly quizzes' : 'Practice by topic') + '</span>' + (seen ? '<span class="s n">' + qs(seen) + ' answered</span>' : '') + '</span><span class="chev">' + I.chev + '</span></a>';
+      return '<a class="row" href="' + baseHash(to, 'course') + (c.quizzes ? '' : '/study') + '"><span class="ico">' + courseSeal(c, coursesFor(y, sem)) + '</span><span class="txt"><span class="t">' + esc(c.title + (s ? ' · ' + s.title : '')) + '</span><span class="s">' + (sys ? 'Breakdowns for ' + esc(sys.title) + ', and practice' : c.quizzes ? 'Weekly quizzes' : 'Practice by topic') + '</span>' + (seen ? '<span class="s n">' + qs(seen) + ' answered</span>' : '') + '</span><span class="chev">' + I.chev + '</span></a>';
     }));
     return wrap(headBar('Study') + '<p class="lead">Pick a course, then a topic.</p>' + semSwitch(y) + '<div class="list">' + rows.join('') + '</div>' + dueTiles(y.id)) + sheetHtml();
   }
@@ -649,7 +656,7 @@
   function courseRows(r, list) {
     if (!list.length) return '<p class="empty">Courses for this year are coming soon.</p>';
     return '<div class="list">' + list.map(c => {
-      const ico = emo(COURSEEMO[c.id] || pickEmo(c.title));
+      const ico = courseSeal(c, list);
       if (c.status !== 'live') return '<div class="row soon" aria-disabled="true"><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + esc(c.title) + '</span><span class="s">Coming soon</span></span></div>';
       const href = '#/' + r.year + (r.sem ? '/' + r.sem : '') + '/' + c.id;
       const sys = c.semesters ? 'Choose a semester' : (c.systems || []).map(s => s.title).join(', ');
@@ -687,7 +694,7 @@
       (last ? '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(last.label) + '</span><span class="s">' + done + ' of ' + last.qids.length + ' answered</span></div><button class="btn small" data-a="discard" data-k="' + esc(slotOf(last)) + '">Discard</button><button class="btn primary small" data-a="resume" data-k="' + esc(slotOf(last)) + '">' + I.play + 'Resume</button></div>' : '') +
       '<div class="list qz">' + d.topics.map((t, i) => row(t.id, '<b class="qzn">' + (i + 1) + '</b>', t.title, t.subtitle, d.past.filter(q => q.topic === t.id).length + ' questions')).join('') + '</div>' +
       '<h2>Exam and review</h2><div class="list qz">' +
-      (d.past.length >= EXAM.n ? row('exam', emo('⏱️'), 'Exam simulation', EXAM.n + ' random questions from every quiz', '2 hours · marked at the end') : '') +
+      (d.past.length >= EXAM.n ? row('exam', I.timer, 'Exam simulation', EXAM.n + ' random questions from every quiz', '2 hours · marked at the end') : '') +
       (miss || saved.some(x => x.slot === ck + '~mistakes') ? row('mistakes', I.archive, 'Review mistakes', 'Questions you last got wrong', miss + ' question' + (miss === 1 ? '' : 's'))
         : '<div class="row soon" aria-disabled="true"><span class="ico">' + I.archive + '</span><span class="txt"><span class="t">Review mistakes</span><span class="s">Questions you get wrong will collect here</span></span></div>') + '</div>' +
       scoreList(hist, ck));
@@ -712,7 +719,7 @@
     return wrap(topbar() + crumbs(trail(r, 'course')) + '<h1>' + esc(c.title) + '</h1><p class="lead">' + (d.past.length && d.curated.length ? 'Choose a collection. Both are sorted by topic.' : 'Questions are sorted by topic.') + '</p>' + resumeCards(ck) +
       '<div class="list">' + ['past', 'curated'].filter(k => d[k].length).map(coll).join('') +
       '<a class="row" href="' + baseHash(r, 'course') + '/study"><span class="ico">' + I.study + '</span><span class="txt"><span class="t">Study by topic</span><span class="s">Everything for one topic in one place, with your progress</span></span><span class="chev">' + I.chev + '</span></a>' +
-      (c.steeplechase === 'live' ? '<a class="row" href="' + baseHash(r, 'course') + '/sc"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">HB2 mock, microanatomy, gross anatomy and theory stations</span></span><span class="chev">' + I.chev + '</span></a>' : c.steeplechase ? '<div class="row soon" aria-disabled="true"><span class="ico">' + emo('🔬') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Microanatomy, gross anatomy and theory stations</span><span class="s n">Coming soon</span></span></div>' : '') + '</div>' +
+      (c.steeplechase === 'live' ? '<a class="row" href="' + baseHash(r, 'course') + '/sc"><span class="ico">' + seal('microscope', 'blue') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">HB2 mock, microanatomy, gross anatomy and theory stations</span></span><span class="chev">' + I.chev + '</span></a>' : c.steeplechase ? '<div class="row soon" aria-disabled="true"><span class="ico">' + seal('microscope', 'blue') + '</span><span class="txt"><span class="t">Steeplechase</span><span class="s">Microanatomy, gross anatomy and theory stations</span><span class="s n">Coming soon</span></span></div>' : '') + '</div>' +
       scoreList(hist, ck));
   }
 
@@ -1315,7 +1322,7 @@
     const base = Object.assign({}, r);
     return wrap(topbar() +
       '<p class="lead" style="margin:0 0 4px">' + esc(a.courseTitle) + ' · ' + esc(COLL[a.coll]) + ' · ' + esc(a.label) + '</p><h1>Results</h1>' +
-      '<div class="score"><span class="scorebrand" aria-hidden="true">DOM<i>i</i>NANCE <b>Q BANK</b></span><div class="ring" style="--p:' + L.pct + '"><div>' + L.pct + '%</div></div><div>' + (xpo ? '<div class="verdict">🕶️ Agent DMC\'s verdict</div>' : '') + '<div class="msg">' + (xpo ? esc(L.msg) : 'Quiz complete') + '</div><div class="s">' + L.got + ' of ' + L.total + ' marks · ' + a.qids.length + ' questions</div></div></div>' +
+      '<div class="score"><span class="scorebrand" aria-hidden="true">DOM<i>i</i>NANCE</span><div class="ring" style="--p:' + L.pct + '"><div>' + L.pct + '%</div></div><div>' + (xpo ? '<div class="verdict">🕶️ Agent DMC\'s verdict</div>' : '') + '<div class="msg">' + (xpo ? esc(L.msg) : 'Quiz complete') + '</div><div class="s">' + L.got + ' of ' + L.total + ' marks · ' + a.qids.length + ' questions</div></div></div>' +
       '<div class="metrics">' + metric('Correct', L.got) + metric('Wrong', L.wrong) + metric('Unanswered', L.missing) + metric('Time', fmtTime(a.elapsed)) + (xpo ? metric('Longest streak', L.best) : '') + '</div>' +
       (L.wrong ? '<p class="empty backsoon">Questions you missed come back for review tomorrow.</p>' : '') + byTopic +
       '<div class="acts-col">' + (L.wrong + L.missing ? '<button class="btn primary" data-a="review" data-v="wrong">Review mistakes</button><button class="btn" data-a="review" data-v="all">Review all answers</button><button class="btn" data-a="retrywrong">Retry wrong ones</button>' : '<button class="btn primary" data-a="review" data-v="all">Review answers</button>') + '</div>' +
@@ -1380,6 +1387,7 @@
     const tab = navTab(r), old = document.querySelector('.sheet'), title = x => { const h = x && x.querySelector('h3'); return h ? h.textContent : ''; };
     // redrawing an open sheet keeps its scroll place and the control in use
     const keep = old && { title: title(old), top: old.scrollTop, a: old.contains(document.activeElement) ? document.activeElement.dataset : null };
+    if (S.sheet && S.sheet.kind === 'appearance' && html.indexOf('class="overlay') < 0) html += sheetHtml(); // settings open from any page
     html += navHtml(tab); document.body.toggleAttribute('data-nav', !!tab);
     document.body.dataset.view = r.view;
     const vk = r.view + (r.view === 'quiz' && S.attempt ? ':' + S.attempt.idx : '') + (r.view !== 'quiz' ? location.hash : '');
@@ -1450,7 +1458,6 @@
     if (act === 'closesheet' && el.classList.contains('overlay') && e.target !== el) return; // click inside sheet
     const r = S.route;
     switch (act) {
-      case 'theme': toggleTheme(); break;
       case 'appearance': S.sheet = { kind: 'appearance' }; render(); break;
       case 'setyear': store.set('dq.year', el.dataset.v); S.sheet = null; go('#/home'); break;
       case 'setsem': store.set('dq.sem.' + r.year, el.dataset.v); render(); prefetchCourses(r); break;
@@ -1569,7 +1576,7 @@
   function loadSC() { return window.DQSC ? Promise.resolve() : scLoading || (scLoading = new Promise((ok, no) => { const t = document.createElement('script'); t.src = './sc.js'; t.onload = ok; t.onerror = () => { scLoading = null; no(); }; document.head.appendChild(t); })); }
   async function scRefresh(first) {
     const r = S.route;
-    if (first && !window.DQSC) $app.innerHTML = wrap(topbar() + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading steeplechase…</div>');
+    if (first && !window.DQSC) $app.innerHTML = wrap(topbar() + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading Steeplechase…</div>');
     try { await loadSC(); S.scHtml = await window.DQSC.view(r); } catch (e) { $app.innerHTML = '<div class="wrap"><p class="banner">Steeplechase could not load. Check your connection and refresh.</p></div>'; return false; }
     if (S.scHtml == null) { go('#/home'); return false; }
     if (S.route === r) render(); return true;
@@ -1626,14 +1633,14 @@
     function dismiss() { const b = document.getElementById('dqinstall'); if (b) b.remove(); store.set('dq.installDismissed', Date.now()); }
     function helpSheet() {
       style();
-      const steps = inApp ? '<p>You opened DQB inside another app (WhatsApp, Instagram and similar), which cannot install apps.</p><ol><li>Tap the <b>⋮</b> or <b>…</b> menu at the top.</li><li>Choose <b>Open in Chrome</b> (or Open in browser / Safari).</li><li>Then tap <b>Install the DQB app</b> again.</li></ol>'
+      const steps = inApp ? '<p>You opened DOMiNANCE inside another app (WhatsApp, Instagram and similar), which cannot install apps.</p><ol><li>Tap the <b>⋮</b> or <b>…</b> menu at the top.</li><li>Choose <b>Open in Chrome</b> (or Open in browser / Safari).</li><li>Then tap <b>Install the DOMiNANCE app</b> again.</li></ol>'
         : isiOS ? '<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> icon (the square with an up-arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>'
         : samsung ? '<ol><li>Tap the <b>☰</b> menu at the bottom.</li><li>Tap <b>Add page to</b>, then <b>Home screen</b>.</li></ol>'
         : firefox ? '<ol><li>Tap the <b>⋮</b> menu.</li><li>Tap <b>Install</b> or <b>Add to Home screen</b>.</li></ol>'
         : opera ? '<ol><li>Tap the <b>⋮</b> menu.</li><li>Tap <b>Add to</b>, then <b>Home screen</b>.</li></ol>'
-        : '<ol><li>Tap the <b>⋮</b> menu at the top right of Chrome.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>, then <b>Install</b>).</li><li>If you see neither, the app may already be installed: look for DQB on your home screen.</li></ol>';
+        : '<ol><li>Tap the <b>⋮</b> menu at the top right of Chrome.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>, then <b>Install</b>).</li><li>If you see neither, the app may already be installed: look for DOMiNANCE on your home screen.</li></ol>';
       const ov = document.createElement('div'); ov.className = 'dqi-ov';
-      ov.innerHTML = '<div class="dqi-sheet"><h3>Install the DQB app</h3>' + steps + '<button class="dqi-close">Got it</button><p style="margin:12px 0 0;font-size:11px;opacity:.6;text-align:center"><a href="./credits.html" style="color:inherit">Image credits</a></p></div>';
+      ov.innerHTML = '<div class="dqi-sheet"><h3>Install the DOMiNANCE app</h3>' + steps + '<button class="dqi-close">Got it</button><p style="margin:12px 0 0;font-size:11px;opacity:.6;text-align:center"><a href="./credits.html" style="color:inherit">Image credits</a></p></div>';
       ov.addEventListener('click', ev => { if (ev.target === ov || ev.target.className === 'dqi-close') ov.remove(); });
       document.body.appendChild(ov);
     }
@@ -1641,7 +1648,7 @@
       if (document.getElementById('dqinstall')) return;
       style();
       const bar = document.createElement('div'); bar.id = 'dqinstall';
-      bar.innerHTML = '<span class="dqi-t"><b>Install DQB</b> — one tap, works offline</span>'
+      bar.innerHTML = '<span class="dqi-t"><b>Install DOMiNANCE</b> — one tap, works offline</span>'
         + '<button class="dqi-go">Install</button><button class="dqi-x" aria-label="Dismiss">×</button>';
       document.body.appendChild(bar);
       bar.querySelector('.dqi-x').onclick = dismiss;

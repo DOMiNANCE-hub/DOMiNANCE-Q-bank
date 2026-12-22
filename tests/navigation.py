@@ -42,6 +42,13 @@ def run(browser, width):
         if SHOTS and path == 'hb2/anatomy':
             p.screenshot(path=f'{SHOTS}/nav-anatomy-{width}.png', full_page=True)
 
+    # one header on every page: the wordmark and the settings button, which opens over any page
+    for path in ('', 'qbank', 'study', 'flashcards', 'arena', 'progress', 'hb1/sem1/bmc', 'hb2/biochemistry', 'hb2/physiology/study', 'hb2/physiology/curated', 'hb2/anatomy/sc', 'hb2/anatomy/sc/mock', 'hb2/anatomy/sc/past'):
+        p.goto(root + '#/' + (path or 'hb2')); expect(p.locator('.topbar .word')).to_have_text('DOMiNANCE'); expect(p.locator('.tabbar')).to_have_count(1)
+        p.locator('.topbar [data-a="appearance"]').click(); expect(p.locator('.sheet')).to_have_count(1)
+        p.locator('.sheet .iconbtn[data-a="closesheet"]').click(); expect(p.locator('.sheet')).to_have_count(0)
+        assert not p.evaluate("()=>[...document.querySelectorAll('.ico,.fi,.seal')].some(e=>/\\p{Extended_Pictographic}/u.test(e.textContent)||(!e.querySelector('svg')&&!e.querySelector('.qzn')))"), path
+
     P = '#/hb2/physiology'
     p.goto(root + '#/hb2'); at('#/hb2', 'Home')
     # Q Bank > course > collection, and back the same way

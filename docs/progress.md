@@ -80,3 +80,10 @@ Free Practice changes no dates or statuses. The gaps, the typed check rule and t
 The themes are CSS variables at the end of `styles.css`, one light and one dark set each. The shades are proposals. `python3 tests/look.py` checks that text stays readable in every theme and mode. "Restore default look and sound" clears these keys and nothing else.
 
 The opening screen (`#splash` in `index.html`) shows once per visit, lets taps through and leaves as soon as the first page is drawn. The app icon is the temporary DMC mark; replace the three files in `icons/` when the final logo is ready.
+
+## Header, icons and the way back
+
+- `topbar()` is the only header: the DOMiNANCE wordmark (gold i, no Q BANK tag) and the settings button. `headBar(title)` adds the page title under it.
+- `seal(icon)`, `sysIcon` and `courseSeal` draw every course, system and region icon from the `I` set. Steeplechase data still names regions with an emoji; `EMOICO` maps each one to an icon, so a new emoji needs a line there.
+- `noteWayIn()` remembers which main screen opened a page, for the back arrow and the lit tab. `sessionStorage` `dq.tab` keeps the tab through a reload. An attempt stores `from`, the page to return to when a quiz is left.
+- `python3 tests/navigation.py` checks the header, back arrows, lit tab, tab bar and that course rows never overlap.
