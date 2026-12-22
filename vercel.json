@@ -28,6 +28,13 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/breakdowns", "destination": "/breakdowns/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/breakdowns/", "destination": "https://dominance-breakdowns.vercel.app/" },
+    { "source": "/breakdowns/:path*", "destination": "https://dominance-breakdowns.vercel.app/:path*" }
+  ],
   "git": {
     "deploymentEnabled": {
       "steeplechase": false

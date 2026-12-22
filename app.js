@@ -605,7 +605,7 @@
   function loadStudyLinks() { return S.links ? Promise.resolve() : getJSON('data/study.json').then(j => { S.links = j.breakdowns || {}; }, () => {}); }
   function readingFor(ck, t) {
     const b = (S.links || {})[ck]; if (!b || t.sys !== b.system) return [];
-    return (t.includes || [t]).filter(x => b.topics.includes(x.id)).map(x => ({ title: x.title, href: b.site + x.id }));
+    return (t.includes || [t]).filter(x => b.topics.includes(x.id)).map(x => ({ title: x.title, href: b.site.replace('#', '?back=' + encodeURIComponent(location.hash) + '#') + x.id }));
   }
   // Study opens with the last topic read or practised, then a shelf of courses.
   function studyHero(y) {
@@ -659,7 +659,7 @@
     const act = (attr, ico, title, sub, n) => '<button class="row" ' + attr + '><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + title + '</span><span class="s">' + sub + '</span><span class="s n">' + n + '</span></span><span class="chev">' + I.chev + '</span></button>';
     return wrap(crumbs(trail(r, 'course').concat({ label: t.title })) + '<h1>' + esc(t.title) + '</h1>' +
       (k.seen ? '<p class="lead">' + k.seen + ' of ' + ids.length + ' questions answered. ' + k.pct + '% right last time.</p><div class="tbar" role="img" aria-label="' + k.seen + ' of ' + ids.length + ' answered"><div style="width:' + Math.round(k.seen / ids.length * 100) + '%"></div></div>' : '<p class="lead">You have not practised this topic yet.</p>') +
-      (read.length ? '<h2>Read the Breakdown</h2><div class="tiles">' + read.map(x => '<a class="tile" href="' + esc(x.href) + '" target="_blank" rel="noopener"><span class="seal t-violet">' + I.study + '</span><span class="txt"><b>' + esc(x.title) + '</b><small>Opens the Breakdowns site</small></span>' + I.chev + '</a>').join('') + '</div>' : '') +
+      (read.length ? '<h2>Read the Breakdown</h2><div class="tiles">' + read.map(x => '<a class="tile" href="' + esc(x.href) + '"><span class="seal t-violet">' + I.study + '</span><span class="txt"><b>' + esc(x.title) + '</b><small>Explained step by step</small></span>' + I.chev + '</a>').join('') + '</div>' : '') +
       '<h2>Practise</h2><div class="list">' + ['past', 'curated'].filter(x => of(x).length).map(x => act('data-a="topicgo" data-v="' + x + '"', x === 'past' ? I.archive : I.spark, COLL[x], esc((courseObj(r).collSub || {})[x] || COLL_SUB[x]), qs(of(x).length))).join('') + '</div>' +
       '<h2>Flashcards</h2>' + (cards.ids.length ? '<div class="list">' + act('data-a="topiccards" data-t="' + esc(t.id) + '"', I.cards, 'Your flashcards', 'Cards you saved from this topic', cards.ids.length + ' card' + (cards.ids.length === 1 ? '' : 's') + (cards.due ? ' · ' + cards.due + ' due' : '')) + '</div>' : '<p class="empty">Tap Save as flashcard after a question, and the card will wait for you here.</p>') +
       '<h2>Review</h2>' + (due ? '<div class="list">' + act('data-a="reviewdue" data-k="' + esc(ck) + '" data-t="' + esc(t.id) + '"', I.refresh, 'Review what you missed', 'Short and spaced, so it stays with you', qs(due) + ' due') + '</div>'

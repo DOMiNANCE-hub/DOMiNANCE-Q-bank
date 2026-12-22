@@ -48,8 +48,10 @@ def run(browser, width, scheme):
     p.locator('.tlist a:visible', has_text='Cardiac Cycle and Heart Sounds').wait_for(); page('learn')
     p.locator('.tlist a:visible', has_text='Cardiac Cycle and Heart Sounds').click()
     expect(p.locator('h1')).to_have_text('Cardiac Cycle and Heart Sounds')
-    hrefs = p.locator('a.tile[target="_blank"]').evaluate_all('a=>a.map(x=>x.href)')
-    assert hrefs == [links['hb2/physiology']['site'] + x for x in ('cardiac-cycle', 'heart-sounds', 'pulses')], hrefs
+    # Breakdowns open in the same window and carry the way back to this topic
+    tiles = p.locator('.tiles a.tile[href*="breakdowns"]'); assert not p.locator('a[target="_blank"]').count()
+    hrefs = tiles.evaluate_all('a=>a.map(x=>x.getAttribute("href"))')
+    assert hrefs == ['/breakdowns/?back=%23%2Fhb2%2Fphysiology%2Fstudy%2Fgrp-cv-cycle#/physiology/cvs/' + x for x in ('cardiac-cycle', 'heart-sounds', 'pulses')], hrefs
     page('topic-new')
     # back keeps the system open
     p.locator('.crumbs .back').click(); expect(p.locator('.tlist a:visible', has_text='Cardiac Cycle and Heart Sounds')).to_be_visible()

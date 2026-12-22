@@ -90,3 +90,7 @@ The opening screen (`#splash` in `index.html`) shows once per visit, lets taps t
 - `seal(icon)`, `sysIcon` and `courseSeal` draw every course, system and region icon from the `I` set. Steeplechase data still names regions with an emoji; `EMOICO` maps each one to an icon, so a new emoji needs a line there.
 - `noteWayIn()` remembers which main screen opened a page, for the back arrow and the lit tab. `sessionStorage` `dq.tab` keeps the tab through a reload. An attempt stores `from`, the page to return to when a quiz is left.
 - `python3 tests/navigation.py` checks the header, back arrows, lit tab, tab bar and that course rows never overlap.
+
+## Breakdowns inside the app
+
+`vercel.json` serves the Breakdowns project at `/breakdowns/`, so both share one address and the same `dq.theme`, `dq.colour`, `dq.text` and `dq.motion` settings. A topic opens `/breakdowns/?back=<this page>#/...` in the same window and the reader's back arrow returns to `back`. The service worker leaves `/breakdowns/` alone. Release the matching Breakdowns version first: until then this address shows its earlier design.
