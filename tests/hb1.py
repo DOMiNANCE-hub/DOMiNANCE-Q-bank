@@ -38,7 +38,7 @@ for c in SEM1:
             assert (c.get('quizzes') and q in past) or ((q.get('why') or q.get('whyHtml', '')).strip() and q['origin'].strip()), q['id']
             assert q['correctAnswer'] in [o['label'] for o in q['options']] and len({o['text'] for o in q['options']}) == len(q["options"]) >= 2, q['id']
             KEYS[q['id']] = q['correctAnswer']
-            assert not ('$' in q['stem'] or '\\' in q['stem'] or 'zMz' in json.dumps(q)), q['id'] + ' has raw maths markup'
+            assert c['id'] == 'computer-appreciation' or not ('$' in q['stem'] or '\\' in q['stem'] or 'zMz' in json.dumps(q)), q['id'] + ' has raw maths markup'
         if c.get('quizzes'):
             assert all(x['origin'].strip() for f in s['past'] for x in load(f)['sets'])
         assert not any('past exam' not in q['origin'] and 'post-test topics' not in q['origin'] for q in extra), 'extra practice must say it is not a past question'

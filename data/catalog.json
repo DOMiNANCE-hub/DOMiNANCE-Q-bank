@@ -171,7 +171,24 @@
        "id": "computer-appreciation",
        "title": "Computer Appreciation",
        "icon": "computer",
-       "status": "soon"
+       "status": "live",
+       "collSub": {
+        "past": "CSM 184 past paper on Excel and PowerPoint",
+        "curated": "Written from the lecture slides. Not past questions."
+       },
+       "systems": [
+        {
+         "id": "computer-appreciation",
+         "title": "Computer Appreciation",
+         "topics": "data/computer-appreciation/topics.json",
+         "past": [
+          "data/computer-appreciation/csm-past.json"
+         ],
+         "curated": [
+          "data/computer-appreciation/csm-curated.json"
+         ]
+        }
+       ]
       },
       {
        "id": "gsl-1",

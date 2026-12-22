@@ -174,3 +174,38 @@ Live: 56 past questions (mid-semester and lecturer quizzes 1 to 7) and 101 other
 | Exam 116 | milk and soy are both commonly called complete proteins |
 | Exam 130, 137, 151, 153 | two choices fit, or the cause is not in the slides |
 | Exam 197 | He + Be and three He nuclei both describe how carbon-12 forms |
+
+## Computer Appreciation (CSM 177)
+
+- Lecture slides used: the CSM 183 Excel and PowerPoint chapters 1 to 10, one topic for each chapter. The matrix gives the course as CSM 177. The slides say CSM 183 and the paper says CSM 184.
+- Past questions: 137, from one CSM 184 paper of 170 questions. The paper has no answer key, so every answer was worked out from the slides and Excel's rules. Two questions printed twice are shown once.
+- The paper was written for Excel and PowerPoint 2013. Questions that depend on older menus are held.
+- In question 161 the choice "Workbook bar" is printed twice. It is shown once.
+- Originals: 85, written from the slides. "Pictures, Objects, Sound and Video" and "Animations, Slide Shows and Printing" have Originals only.
+- Left out, because they are not shown to be course exam questions:
+  - "csm 2011": a public service computer operator test from another country, published on a website.
+  - "MCQs on excel" and "MCQs word": question sets from public MCQ websites.
+  - "Introduction to Computer Applications, Microsoft Excel Examination": its answer key does not line up with its questions.
+  - Two collections on hardware and computer basics: no key, missing diagrams, and the topic is not in the current slides.
+
+| Held | Reason |
+|---|---|
+| 9 | Excel changes a General cell to a date format when =NOW() is typed, so two choices fit |
+| 19 | the real limit, 32,767 characters, is not listed |
+| 27, 146 | describe menus from older versions of Windows and Excel |
+| 30 | Ctrl + E is Flash Fill, so two pairs do not match |
+| 33, 104 | two choices are not ways to edit a cell |
+| 34 | the default date format depends on the computer's region |
+| 42, 113 | no choice fits exactly |
+| 53 | two choices are not slide layouts |
+| 54, 98, 136 | two choices both work |
+| 55 | taking no arguments also means taking the same number of arguments |
+| 66 | 1 and 2 both appear four times |
+| 72 | the question gives B3 and B4 but the formula uses B2 |
+| 77 | all five statements are correct and no choice says so |
+| 79 to 83, 88 to 90 | the figure is needed |
+| 95 | statement I is also inaccurate, and no choice pairs it with III |
+| 97 | the number of protection types depends on what is counted |
+| 109 | "Character" and "Float" could both be the answer |
+| 111 | a workbook holds worksheets, and can also hold chart sheets |
+| 148 | cell B4 is given two different values |
