@@ -27,6 +27,14 @@ for file in bank:
     questions = data.get('questions',[]) + [q for s in data.get('sets',[]) for q in s['questions']]
     assert len({q['id'] for q in questions}) == len(questions), file
     for q in questions:
+        if q.get('type')=='typed':
+            assert q['stem'].strip() and q['parts'], (file,q['id'])
+            for p in q['parts']:
+                assert p['kind'] in ('number','text','expr') and p['answer'].strip(), (file,q['id'])
+                assert p['kind']!='number' or (float(p['answer']) is not None and p['dp']>=0), (file,q['id'])
+                assert p['kind']!='expr' or p['vars'], (file,q['id'])
+            counts['typed']+=1
+            continue
         labels = [o.get('label',chr(65+i)) if isinstance(o,dict) else chr(65+i) for i,o in enumerate(q['options'])]
         assert len(set(labels))==len(labels)>1 and q['stem'].strip(), (file,q['id'])
         if q.get('type')=='true-false':

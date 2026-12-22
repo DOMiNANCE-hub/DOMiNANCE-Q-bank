@@ -4,7 +4,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from shutil import which
-import json, os, sys
+import json, os, re, sys
 from playwright.sync_api import sync_playwright, expect
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -31,7 +31,11 @@ for c in SEM1:
         for q in past + extra:
             assert q['id'] not in KEYS, q['id']
             assert q['topicId'] in topics, q['id']
-            assert (c.get('quizzes') and q in past) or (q['why'].strip() and q['origin'].strip()), q['id']
+            if q['type'] == 'typed':
+                assert q['origin'].strip() and any(x.get('whyHtml') for x in q['parts']), q['id']
+                KEYS[q['id']] = [x['answer'] for x in q['parts']]
+                continue
+            assert (c.get('quizzes') and q in past) or ((q.get('why') or q.get('whyHtml', '')).strip() and q['origin'].strip()), q['id']
             assert q['correctAnswer'] in [o['label'] for o in q['options']] and len({o['text'] for o in q['options']}) == len(q["options"]) >= 2, q['id']
             KEYS[q['id']] = q['correctAnswer']
         if c.get('quizzes'):
@@ -77,6 +81,7 @@ def run(browser, width, scheme):
             p.goto(root + f'#/hb1/{sem}/{cid}/past')
             p.wait_for_function('h=>!location.hash.includes(h)', arg='/' + cid)
 
+    typed = []
     # full sessions in each open topic course
     for c in SEM1:
         if c['status'] != 'live' or c.get('quizzes'):
@@ -97,6 +102,21 @@ def run(browser, width, scheme):
             assert a['coll'] == coll and len(a['qids']) == 10
             for n, qid in enumerate(a['qids']):
                 want = KEYS[qid]
+                if isinstance(want, list):   # typed answers, one box per part
+                    boxes = p.locator('.tin')
+                    expect(boxes).to_have_count(len(want))
+                    for i, v in enumerate(want):
+                        boxes.nth(i).fill('99999' if n == 1 and i == 0 else v)
+                    if n == 1:
+                        p.reload(); expect(p.locator('.tin').first).to_have_value('99999')
+                    act('check').click()
+                    expect(p.locator('.tpart .tres')).to_have_count(len(want)); expect(p.locator('.origin')).to_be_visible()
+                    assert p.locator('.tpart.no').count() == (1 if n == 1 else 0), (qid, p.locator('.tpart.no').all_inner_texts())
+                    typed.append(qid)
+                    if len(typed) in (1, 2, 5):
+                        shot(f'5t-{len(typed)}-{coll}')
+                    p.locator('[data-a="next"],[data-a="finish"]').last.click()
+                    continue
                 if n == 1:
                     want = next(k for k in a['order'][qid] if k != want)
                     p.reload()   # a dropped tab reopens the same question
@@ -108,9 +128,10 @@ def run(browser, width, scheme):
                 p.locator('[data-a="next"],[data-a="finish"]').last.click()
             p.wait_for_function('location.hash==="#/results"')
             h = get(f'dq.hist.hb1.sem1/{c["id"]}')[0]
-            assert (h['got'], h['total']) == (9, 10), h
+            assert h['total'] - h['got'] == 1 and (h['total'] == 10 or c['id'] == 'statistical-methods'), h
     p.goto(root + '#/home')
-    expect(p.locator('.tile .pct').first).to_have_text('90%')
+    expect(p.locator('.tile .pct').first).to_have_text(re.compile(r'^9\d%$'))
+    assert typed
     ctx.close()
 
     # weekly quizzes: straight in, one saved session per quiz, a 400-question exam, and mistakes that clear when put right

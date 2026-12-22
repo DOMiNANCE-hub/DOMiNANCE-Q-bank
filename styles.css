@@ -840,3 +840,18 @@ body[data-view="course"] .wrap>.list.qz{flex:none;max-height:none;grid-auto-rows
 body[data-view="course"] .wrap>.list.qz .row{min-height:0;padding:14px 16px;gap:14px}
 body[data-view="course"] .wrap>.list.qz .row .ico{width:46px;height:46px;border-radius:14px}
 body[data-view="course"] .wrap>.list.qz .row .t{font-size:17px;margin-bottom:2px}
+/* typed answers and worked solutions */
+.typed{display:grid;gap:14px}
+.tpart label{display:block;font-weight:650;font-size:15px;margin-bottom:6px}
+.tpart label small{font-weight:500;color:var(--muted);font-size:13px;margin-left:4px}
+.tin{width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:17px;color:inherit;background:var(--panel);border:1.5px solid var(--edge2);border-radius:12px}
+.tin:focus{outline:2px solid var(--primary);outline-offset:1px}
+.tin:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.tpart.ok .tin{border-color:var(--good);background:var(--good-bg)}
+.tpart.no .tin{border-color:var(--bad);background:var(--bad-bg)}
+.tres{margin:8px 0 0;font-size:15px}
+.working{margin-top:8px;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.working p{margin:0 0 10px}.working ul,.working ol{margin:0 0 10px;padding-left:20px}
+.working blockquote{margin:0 0 10px;padding-left:12px;border-left:3px solid var(--edge2)}
+.working .mth{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:0 0 10px}
+.working math{font-size:1.08em}

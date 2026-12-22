@@ -8,9 +8,9 @@ const memory=new Map(),context={window:{},navigator:{},document:{getElementById:
 }};
 vm.runInNewContext(app.slice(0,stop)+`
 render=()=>{}; SND.play=()=>{};
-window.test={getSetup,putSetup,S,buildAttempt,onPick,onTF,onCheck,onReveal,marksOnTap,viewQuiz};
+window.test={getSetup,putSetup,S,buildAttempt,onPick,onTF,onCheck,onReveal,marksOnTap,viewQuiz,grade,partOk};
 })();`,context);
-const {getSetup,putSetup,S,buildAttempt,onPick,onTF,onCheck,onReveal,marksOnTap,viewQuiz}=context.window.test;
+const {getSetup,putSetup,S,buildAttempt,onPick,onTF,onCheck,onReveal,marksOnTap,viewQuiz,grade,partOk}=context.window.test;
 const r={year:'hb2',course:'physiology',coll:'curated'};
 const opts=[{k:'A',t:'alpha'},{k:'B',t:'beta'}];
 const x={id:'x',type:'sba',opts,ans:'A',stem:'test',notes:{}};
@@ -41,4 +41,17 @@ assert.equal(JSON.parse(memory.get('dq.save.hb2/physiology')).shown.x,true);onPi
 begin('y');assert.match(viewQuiz(),/data-a="tf"/);
 let legacy=begin('x');delete legacy.settings.hideOpts;assert.match(viewQuiz(),/data-a="pick"/);
 putSetup({markOn:'check'});assert.equal(getSetup().shuffle,true);assert.equal(getSetup().hideOpts,false);
-console.log('PASS • new practice defaults, lock, save, editable statement sets, explicit check, hidden options, legacy attempts');
+// typed answers: numbers by rounding, words by meaning, formulas by value
+const num=(answer,dp,o)=>Object.assign({kind:'number',answer,dp},o),yes=(p,...v)=>v.forEach(g=>assert.ok(partOk(p,g),p.answer+' should accept '+g)),no=(p,...v)=>v.forEach(g=>assert.ok(!partOk(p,g),p.answer+' should reject '+g));
+yes(num('0.479',3),'0.479','.479','0.4787',' 0.479 ','47.9%','0,479');no(num('0.479',3),'0.48','0.478','-0.479','abc','','0.479 or 0.5','1/0');
+yes(num('0.50',2),'0.5','1/2','50%','.5');no(num('0.50',2),'0.51','2');yes(num('4320',0),'4320','4,320','4320.0');no(num('4320',0),'4320.4','432');
+yes(num('95.45',2,{tol:0.5,pct:true}),'95%','95.45','0.9545','95.5%');no(num('95.45',2,{tol:0.5,pct:true}),'99.7','68%');
+const f=(answer,vars,accept)=>({kind:'expr',answer,vars,accept});
+yes(f('(x + z) / (x + y + z + w)','xyzw'),'(x+z)/(x+y+z+w)','(z+x)/(w+x+y+z)','(X + Z) ÷ (X+Y+Z+W)','[x+z]/[x+y+z+w]');no(f('(x + z) / (x + y + z + w)','xyzw'),'x+z/x+y+z+w','x/(x+z)','constructor','((x','');
+yes(f('(X − μ) / σ','xμσ'),'(x-μ)/σ','(X - mu)/sigma','x/σ-μ/σ');no(f('(X − μ) / σ','xμσ'),'(μ-x)/σ','x-μ/σ');yes(f('z²/2','z',['x²/2']),'z^2/2','½z²'.replace('½','0.5'),'x²/2','(1/2)z^2');
+const w={kind:'text',answer:'Interquartile Range',accept:['iqr']};yes(w,'interquartile range','Inter-quartile range','IQR','the interquartile range');no(w,'range','','quartile');
+const ty={id:'t',type:'typed',opts:[],stem:'test',notes:{},parts:[num('0.5',1,{whyHtml:'<math></math>'}),w]};S.cache['hb2/physiology'].byId.t=ty;
+let tq=begin('t');assert.match(viewQuiz(),/data-a="check"/);onCheck();assert.equal(tq.markCount,0);tq.ans.t={0:'0.5'};onCheck();assert.equal(tq.markCount,1);
+assert.deepEqual({...grade(ty,tq.ans.t)},{total:2,got:1,answered:1,correct:false,wrongMarks:0,missing:1});assert.match(viewQuiz(),/Left blank[^]*Interquartile Range/);
+tq.ans.t={0:'"><img src=x>'};assert.doesNotMatch(viewQuiz(),/<img/);
+console.log('PASS • typed answers, new practice defaults, lock, save, editable statement sets, explicit check, hidden options, legacy attempts');

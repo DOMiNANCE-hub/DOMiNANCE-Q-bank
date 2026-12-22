@@ -68,7 +68,24 @@
        "id": "statistical-methods",
        "title": "Statistical Methods",
        "icon": "chart",
-       "status": "soon"
+       "status": "live",
+       "collSub": {
+        "past": "Mid-semester and lecturer quizzes, with full working",
+        "curated": "Practice samples and worked problems. Not past questions."
+       },
+       "systems": [
+        {
+         "id": "statistics",
+         "title": "Statistical Methods",
+         "topics": "data/statistics/topics.json",
+         "past": [
+          "data/statistics/stat-past.json"
+         ],
+         "curated": [
+          "data/statistics/stat-curated.json"
+         ]
+        }
+       ]
       },
       {
        "id": "algebra",

@@ -69,3 +69,17 @@ Held back:
 - Quiz 3, question 50: karyotype missing from the stem.
 - Quiz 3, question 139: karyotype missing from the stem.
 - Quiz 3, question 198: karyotype missing from the stem.
+
+## Statistical Methods (MATH 153)
+
+Live: 56 past questions (mid-semester and lecturer quizzes 1 to 7) and 101 others (practice samples on the normal distribution, questionnaires and ethics, and 38 worked Poisson and normal problems). 81 are typed, the rest are multiple choice. Every calculated answer was worked out again independently and agrees.
+
+- Nine mid-semester questions that were set again in the lecturer quizzes appear once, and their source says so.
+- Typed numbers are marked by rounding to the places asked for. Fractions, percentages and extra decimals are accepted. Four normal-distribution answers have a little more room, because reading z from tables shifts the last digit.
+- The 2×2 table question (mid-semester) did not say which cell was which. The wording now states it.
+- The practice samples have no confirmed exam source, so they are listed as extra practice.
+
+| Held | Reason |
+|---|---|
+| Lecturer quiz 4, frequency table of 30 scores | the answer is a whole table, which cannot be typed and marked fairly yet |
+| Lecturer quiz 4, frequency table of 20 scores | same, and the variance given (92.34) divides by n while the mid-semester divides by n − 1 (97.20). The lecturer must say which is wanted |

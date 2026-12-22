@@ -294,7 +294,7 @@
   function normPast(q, sys) {
     const tf = q.type === 'true-false';
     return {
-      id: q.id, src: 'past', sys, type: tf ? 'tf' : 'sba', stem: q.stem,
+      id: q.id, src: 'past', sys, type: tf ? 'tf' : q.type === 'typed' ? 'typed' : 'sba', stem: q.stem, parts: q.parts || null, whyHtml: q.whyHtml || '',
       opts: (q.options || []).map((o, i) => ({ k: o.label || LET[i], t: o.text != null ? o.text : String(o) })),
       ans: q.correctAnswer, tf: q.answerByOption || null,
       why: q.why || '', notes: q.notes || {}, topic: q.topicId, sub: q.subtopic || '',
@@ -311,7 +311,7 @@
     for (let j = 1; j <= 2; j++) { const id = a.qids[a.idx + j]; if (!id) break; const q = qOf(id); (q && q.figs || []).forEach(f => { const im = new Image(); im.decoding = 'async'; im.src = f.src; }); }
   }
   function normCurated(q, sys) {
-    if (q.type === 'true-false' || q.type === 'single-best') return Object.assign(normPast(q, sys), { src: 'curated' });
+    if (q.type === 'true-false' || q.type === 'single-best' || q.type === 'typed') return Object.assign(normPast(q, sys), { src: 'curated' });
     return {
       id: q.id, src: 'curated', sys, type: 'sba', stem: q.stem,
       opts: (q.options || []).map((o, i) => ({ k: LET[i], t: typeof o === 'string' ? o : o.text })),
@@ -702,6 +702,7 @@
     const ans = a.ans[id]; if (ans == null) return false;
     const q = S.cache[a.courseKey] && S.cache[a.courseKey].byId[id];
     if (q && q.type === 'tf') return q.opts.every(o => ans[o.k]);
+    if (q && q.type === 'typed') return !!a.marked[id] || q.parts.every((p, i) => String(ans[i] || '').trim());
     return true;
   }
   function grade(q, ans) {
@@ -710,8 +711,63 @@
       q.opts.forEach(o => { const v = ans && ans[o.k]; if (v) { answered++; if (v === q.tf[o.k]) got++; } });
       return { total, got, answered, correct: got === total, wrongMarks: answered - got, missing: total - answered };
     }
+    if (q.type === 'typed') {
+      const total = q.parts.length; let got = 0, answered = 0;
+      q.parts.forEach((p, i) => { const v = ans && ans[i]; if (v && String(v).trim()) { answered++; if (partOk(p, v)) got++; } });
+      return { total, got, answered, correct: got === total, wrongMarks: answered - got, missing: total - answered };
+    }
     const answered = ans ? 1 : 0, got = ans && ans === q.ans ? 1 : 0;
     return { total: 1, got, answered, correct: !!got, wrongMarks: answered - got, missing: 1 - answered };
+  }
+  /* typed answers: numbers (rounded, with fractions or a % sign allowed), words, and simple formulas */
+  const plainMaths = s => String(s).toLowerCase().replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/\bmu\b/g, 'μ').replace(/\bsigma\b/g, 'σ').replace(/µ/g, 'μ');
+  function typedNumber(s) {
+    let t = plainMaths(s).replace(/\s+/g, '');
+    t = /^[+-]?[1-9]\d{0,2}(,\d{3})+(\D|$)/.test(t) ? t.replace(/,/g, '') : t.replace(',', '.'); // 4,320 is a thousand separator, 0,479 a decimal comma
+    const m = t.match(/^=?([+-]?(?:\d+\.?\d*|\.\d+))(?:\/(\d+\.?\d*|\.\d+))?(%?)$/);
+    if (!m || (m[2] && !+m[2])) return null;
+    return { v: m[2] ? m[1] / m[2] : +m[1], pct: !!m[3] };
+  }
+  // Value of a formula in single-letter variables, or NaN. Letters side by side multiply.
+  function formulaValue(s, vars) {
+    const t = plainMaths(s).replace(/\s+/g, '').replace(/[\[{]/g, '(').replace(/[\]}]/g, ')'); let i = 0;
+    const sum = () => { let v = product(); while (t[i] === '+' || t[i] === '-') v = t[i++] === '+' ? v + product() : v - product(); return v; };
+    const product = () => { let v = power(); while (i < t.length && !'+-)'.includes(t[i])) { if (t[i] === '/') { i++; v /= power(); } else { if (t[i] === '*') i++; v *= power(); } } return v; };
+    const power = () => { const v = atom(); if (t[i] === '^') { i++; return Math.pow(v, power()); } return v; };
+    const atom = () => {
+      const c = t[i];
+      if (c === '-') { i++; return -power(); }
+      if (c === '(') { i++; const v = sum(); if (t[i++] !== ')') throw 0; return v; }
+      if (c in vars) { i++; return vars[c]; }
+      const m = /^(\d+\.?\d*|\.\d+)/.exec(t.slice(i)); if (!m) throw 0; i += m[0].length; return +m[0];
+    };
+    try { const v = sum(); return i === t.length ? v : NaN; } catch (e) { return NaN; }
+  }
+  const plainWords = s => String(s).toLowerCase().replace(/^\s*(the|an?)\s+/, '').replace(/[^\p{L}\p{N}]+/gu, '');
+  function partOk(p, given) {
+    if (p.kind === 'number') {
+      const n = typedNumber(given); if (!n) return false;
+      const ans = +p.answer, v = p.pct ? (n.pct || n.v > 1 ? n.v : n.v * 100) : n.pct ? n.v / 100 : n.v;
+      return Math.abs(v - ans) <= (p.tol || 0.5 * Math.pow(10, -(p.dp || 0))) + 1e-9 && (p.dp || Number.isInteger(v));
+    }
+    if (p.kind === 'expr') {
+      const same = [2.3, 3.7, 5.9].every((k, j) => {
+        const vars = {}; [...p.vars].forEach((c, i) => { vars[c] = k + 1.7 * i * (j + 1) + i * i; });
+        const x = formulaValue(p.answer, vars), y = formulaValue(given, vars); return Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x));
+      });
+      return same || (p.accept || []).some(x => plainMaths(x).replace(/\s+/g, '') === plainMaths(given).replace(/\s+/g, ''));
+    }
+    return [p.answer].concat(p.accept || []).some(x => plainWords(x) && plainWords(x) === plainWords(given));
+  }
+  const dpHint = p => p.kind === 'number' && p.dp ? 'to ' + p.dp + ' decimal place' + (p.dp > 1 ? 's' : '') : p.kind === 'number' ? 'whole number' : p.kind === 'expr' ? 'formula' : '';
+  // One box per part. After checking, each part shows the right answer and its working.
+  function typedHtml(q, ans, marked) {
+    return '<div class="typed">' + q.parts.map((p, i) => {
+      const v = (ans && ans[i]) || '', ok = marked && partOk(p, v), id = 'tp-' + i, hint = dpHint(p);
+      return '<div class="tpart' + (marked ? ok ? ' ok' : ' no' : '') + '"><label for="' + id + '">' + esc(p.label || 'Your answer') + (hint ? ' <small>' + hint + '</small>' : '') + '</label>' +
+        '<input id="' + id + '" class="tin" data-part="' + i + '" type="text"' + (p.kind === 'number' ? ' inputmode="decimal"' : '') + ' enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80" value="' + esc(v) + '"' + (marked ? ' disabled' : '') + '>' +
+        (marked ? '<p class="tres">' + (ok ? 'Correct' : v ? 'Not quite' : 'Left blank') + '. Answer: <b>' + esc(p.answer) + (p.pct ? '%' : '') + '</b></p>' + (p.whyHtml ? '<div class="working">' + p.whyHtml + '</div>' : '') : '') + '</div>';
+    }).join('') + '</div>';
   }
   function displayMap(a, q) { const map = {}; (a.order[q.id] || q.opts.map(o => o.k)).forEach((k, i) => { map[k] = LET[i]; }); return map; }
   function remapExp(text, map) {
@@ -729,6 +785,7 @@
     const map = displayMap(a, q), order = a.order[q.id] || q.opts.map(o => o.k);
     let h = '<p class="ans">Answer: ' + map[q.ans] + '</p>';
     if (ans && ans !== q.ans && q.notes[ans]) h += '<span class="k">Your pick · ' + map[ans] + '</span><p>' + nl(remapExp(q.notes[ans], map)) + '</p>';
+    if (q.whyHtml) h += '<div class="working">' + q.whyHtml + '</div>';
     if (q.why) h += '<span class="k">Why ' + map[q.ans] + '</span><p>' + nl(remapExp(q.why, map)) + '</p>';
     const rest = order.filter(k => k !== q.ans && k !== ans && q.notes[k]);
     if (rest.length) {
@@ -742,7 +799,7 @@
   /* ---------- view: quiz ---------- */
   // Older in-progress attempts keep the behaviour saved when they began.
   function marksOnTap(a, q) {
-    return a.settings.marking === 'go' && a.settings.markOn === 'tap' &&
+    return a.settings.marking === 'go' && a.settings.markOn === 'tap' && q.type !== 'typed' &&
       !(q.type === 'tf' && a.settings.checkSets);
   }
   // "Hide options initially": recall first, then reveal. Statement sets always show, since the statements are the question.
@@ -770,6 +827,8 @@
         const why = showMark ? '<p class="tfwhy"><b>' + tfWord(q.tf[k]) + '.</b> ' + esc(remapExp(q.notes[k] || '', map)) + '</p>' : '';
         return '<div class="tfrow" role="listitem"><span class="st"><b>' + map[k] + '.</b>' + esc(o.t) + '</span>' + sym + '<span class="tfsw' + cls + '" role="group" aria-label="Statement ' + map[k] + '"><button class="' + rightT + '" data-a="tf" data-k="' + k + '" data-v="T" aria-pressed="' + (v === 'T') + '"' + dis + '>True</button><button class="' + rightF + '" data-a="tf" data-k="' + k + '" data-v="F" aria-pressed="' + (v === 'F') + '"' + dis + '>False</button></span>' + why + '</div>';
       }).join('') + '</div>';
+    } else if (q.type === 'typed') {
+      body = typedHtml(q, ans, go_ && marked);
     } else if (hid) {
       body = '<p class="recall">Recall the answer first, then show the options.</p>';
     } else {
@@ -783,6 +842,7 @@
     let fb = '';
     if (go_ && marked) {
       if (q.type === 'tf') { if (q.why) fb = '<div class="feedback" aria-live="polite"><span class="k" style="margin-top:0">Key point</span><p>' + nl(remapExp(q.why, map)) + '</p></div>'; }
+      else if (q.type === 'typed') fb = q.origin ? '<p class="origin">Source: ' + esc(q.origin) + '</p>' : '';
       else fb = '<div class="feedback" aria-live="polite">' + explainSBA(a, q, ans, false) + '</div>';
     }
     const last = a.idx === n - 1;
@@ -791,7 +851,7 @@
     if (hid) primary = '<button class="btn primary" data-a="reveal">Show options</button>' + (three ? '<button class="btn icon" data-a="next" aria-label="Next question" title="Next question">' + I.arrowR + '</button>' : '');
     else if (checking) primary = '<button class="btn primary" data-a="check">Check answer</button>' + (three ? '<button class="btn icon" data-a="next" aria-label="Next question" title="Next question">' + I.arrowR + '</button>' : '');
     else primary = '<button class="btn primary" data-a="' + (last ? 'finish' : 'next') + '">' + (last ? (go_ ? 'Finish' : 'Submit') : 'Next <span class="bi">' + I.arrowR + '</span>') + '</button>';
-    const kbd = '<p class="kbd" aria-hidden="true">' + (q.type === 'sba' ? '<kbd>A</kbd>–<kbd>' + LET[Math.max(0, q.opts.length - 1)] + '</kbd> choose · ' : '<kbd>T</kbd>/<kbd>F</kbd> mark next statement · ') + '<kbd>Enter</kbd> ' + (go_ ? 'check / next' : 'next') + ' · <kbd>←</kbd><kbd>→</kbd> move</p>';
+    const kbd = '<p class="kbd" aria-hidden="true">' + (q.type === 'sba' ? '<kbd>A</kbd>–<kbd>' + LET[Math.max(0, q.opts.length - 1)] + '</kbd> choose · ' : q.type === 'typed' ? '' : '<kbd>T</kbd>/<kbd>F</kbd> mark next statement · ') + '<kbd>Enter</kbd> ' + (go_ ? 'check / next' : 'next') + ' · <kbd>←</kbd><kbd>→</kbd> move</p>';
     const nav = '<div class="qnav' + (three ? ' three' : '') + '"><button class="btn' + (three ? ' icon' : '') + '" data-a="prev"' + (a.idx === 0 ? ' aria-disabled="true"' : '') + ' aria-label="Previous question" title="Previous question">' + (three ? I.arrowL : '<span class="bi">' + I.arrowL + '</span> Previous') + '</button>' + primary + '</div>' + (S.inlineErr ? '<p class="inline-err" role="alert">' + esc(S.inlineErr) + '</p>' : '') + kbd;
     const streak = a.settings.xpo && a.streak >= 3 ? '<span class="streak" aria-live="polite">🔥 ' + a.streak + ' in a row</span>' : '';
     const banner = a.timeUp && go_ ? '<p class="banner">Time\'s up. You can keep going at your own pace.</p>' : '';
@@ -931,6 +991,7 @@
   function onCheck() {
     const a = S.attempt, q = qOf(a.qids[a.idx]);
     if (q.type === 'tf') { if (!isAnswered(q.id, a)) { S.inlineErr = 'Answer every statement first.'; render(); return; } }
+    else if (q.type === 'typed') { if (!Object.values(a.ans[q.id] || {}).some(v => String(v).trim())) { S.inlineErr = 'Type an answer first.'; render(); return; } }
     else if (!a.ans[q.id]) { S.inlineErr = 'Pick an answer first.'; render(); return; }
     S.inlineErr = ''; markQuestion(q); persistAttempt(); render();
   }
@@ -975,7 +1036,7 @@
     setTimeout(() => {
       if (!S.attempt || S.attempt.idx !== idx || S.route.view !== 'quiz') return;
       const card = document.getElementById('qcard'); if (!card) return;
-      const t = card.querySelector('.tfrow .tfsw.no') ? card.querySelector('.tfsw.no').closest('.tfrow') : card.querySelector('.feedback');
+      const t = card.querySelector('.tfrow .tfsw.no') ? card.querySelector('.tfsw.no').closest('.tfrow') : card.querySelector('.tpart.no .tres') ? card.querySelector('.tpart.no .tres') : card.querySelector('.feedback');
       if (!t) return;
       const r = t.getBoundingClientRect(); if (r.top > 70 && r.bottom < window.innerHeight - 90) return;
       S.autoScrolling = true; t.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
@@ -1103,7 +1164,8 @@
       const q = x.q, map = displayMap(a, q), byKey = {}; q.opts.forEach(o => { byKey[o.k] = o; });
       const st = x.g.answered === 0 ? 'na' : x.g.correct ? 'ok' : 'no';
       let ansHtml;
-      if (q.type === 'tf') {
+      if (q.type === 'typed') ansHtml = typedHtml(q, x.ans, true).replace(/ id="tp-\d+"| for="tp-\d+"/g, '') + (q.origin ? '<p class="origin">Source: ' + esc(q.origin) + '</p>' : '');
+      else if (q.type === 'tf') {
         ansHtml = (a.order[q.id] || q.opts.map(o => o.k)).map(k => { const v = x.ans && x.ans[k]; const right = v === q.tf[k]; return '<p class="a"><b>' + map[k] + '.</b> ' + esc(byKey[k].t) + ' — ' + (v ? '<span class="' + (right ? 'c' : 'y') + '">You: ' + tfWord(v) + '</span>' : '<span class="y">Not answered</span>') + (right ? '' : ' · <span class="c">Answer: ' + tfWord(q.tf[k]) + '</span>') + '</p><p class="tfwhy">' + esc(remapExp(q.notes[k] || '', map)) + '</p>'; }).join('') + (q.why ? '<div class="feedback"><span class="k" style="margin-top:0">Key point</span><p>' + nl(remapExp(q.why, map)) + '</p></div>' : '');
       } else {
         ansHtml = '<p class="a">You: ' + (x.ans ? '<span class="' + (x.g.correct ? 'c' : 'y') + '">' + map[x.ans] + '. ' + esc(byKey[x.ans].t) + '</span>' : '<span class="y">Not answered</span>') + '</p>' + '<div class="feedback">' + explainSBA(a, q, x.ans, false) + '</div>';
@@ -1287,6 +1349,10 @@
   document.addEventListener('input', e => {
     const t = e.target, st = getSetup();
     if (t.id === 'custom') { st.custom = t.value; S.inlineErr = ''; putSetup(st); const er = document.querySelector('.err'); if (er) er.remove(); }
+    if (t.classList.contains('tin') && S.attempt) {
+      const a = S.attempt, id = a.qids[a.idx]; if (a.marked[id]) return;
+      a.ans[id] = Object.assign({}, a.ans[id], { [t.dataset.part]: t.value }); S.inlineErr = ''; persistAttempt();
+    }
     if (t.id === 'tmin') { st.timerMin = t.value; putSetup(st); }
   });
   document.addEventListener('keydown', e => {
@@ -1294,6 +1360,11 @@
     if (e.key === 'Escape' && S.sheet) { S.sheet = null; render(); return; }
     if (e.key === 'Escape' && S.route && S.route.view === 'setup') { closeSetup(); return; }
     if (!S.route || S.route.view !== 'quiz' || S.sheet || !S.attempt) return;
+    if (e.key === 'Enter' && !e.isComposing && e.target && e.target.classList.contains('tin')) { // next box, then check
+      const all = [...document.querySelectorAll('.tin')], n = all[all.indexOf(e.target) + 1]; e.preventDefault();
+      if (n) n.focus(); else onCheck();
+      return;
+    }
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
     const a = S.attempt, q = qOf(a.qids[a.idx]), key = e.key.toLowerCase();
     if (q.type === 'sba' && /^[a-h]$/.test(key)) { const order = a.order[q.id]; const i = key.charCodeAt(0) - 97; if (order[i]) { onPick(order[i]); e.preventDefault(); } }
