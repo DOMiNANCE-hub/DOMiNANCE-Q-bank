@@ -32,7 +32,7 @@ def run(browser, width, scheme='light'):
     get = lambda k: p.evaluate('k=>JSON.parse(localStorage.getItem(k))', k)
     def fits():
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), (width, p.url)
-        cut = p.evaluate("[...document.querySelectorAll('.folder,.ccard,.tile,.row,.tabbar a,.chip,.btn')].filter(e=>e.getBoundingClientRect().right>innerWidth).map(e=>e.innerText)")
+        cut = p.evaluate("[...document.querySelectorAll('.folder,.mc,.fy,.tile,.row,.tabbar a,.chip,.btn')].filter(e=>e.getBoundingClientRect().right>innerWidth).map(e=>e.innerText)")
         assert not cut, (width, p.url, cut)
     def shot(name):
         if SHOTS:
@@ -44,17 +44,22 @@ def run(browser, width, scheme='light'):
     expect(p.get_by_text('Choose your year')).to_be_visible()
     expect(p.locator('.tabbar')).to_have_count(0)
     shot('1-welcome')
-    p.locator('a.year', has_text='HB2').click()
-    expect(p.locator('.hello h1')).to_have_text('Welcome')
-    expect(p.get_by_text('your scores will show here')).to_be_visible()
-    for sample in ['XP', 'League', 'streak', 'challenged you']:
+    p.locator('#myname').fill(' Ama  Test '); p.locator('.year', has_text='HB2').click()
+    expect(p.locator('.hello h1')).to_contain_text(', Ama Test'); expect(p.locator('.hello p')).to_have_text('HB2'); assert get('dq.name') == 'Ama Test'
+    expect(p.locator('.pmore')).to_contain_text('your progress will show here')
+    expect(p.locator('.fy')).to_have_count(3); expect(p.locator('.fy').first).to_contain_text('Get Started'); expect(p.locator('.more')).to_have_count(0)
+    expect(p.locator('.fy.cards')).to_contain_text('All caught up'); expect(p.locator('.fy.arena')).to_contain_text('Challenge a friend')
+    expect(p.locator('.dayrun')).to_have_text('0'); expect(p.locator('.bell .dot')).to_have_count(0)
+    tops = [b.bounding_box() for b in p.locator('.fy').all()]; assert len({round(b['y']) for b in tops}) == 1 and all(b['x'] + b['width'] <= width for b in tops), tops
+    for sample in ['XP', 'League', 'Recent scores', 'Steeplechase', 'challenged you']:
         assert sample not in p.locator('#app').inner_text(), sample
     fits(); shot('2-home-new')
     p.reload()
-    expect(p.locator('.ccard')).to_have_count(3)
+    expect(p.locator('.mc')).to_have_count(3)
 
     # Home > Physiology > Originals > Cardiovascular > cardiac cycle > sheet
-    p.locator('.ccard', has_text='Physiology').click()
+    p.locator('.tabbar a[aria-label="Q Bank"]').click()
+    p.locator('.cover', has_text='Physiology').click()
     p.locator('.cseg a', has_text='Originals').click()
     p.locator('.folder.sys', has_text='Cardiovascular').click()
     fits(); shot('3-topics')
@@ -124,8 +129,7 @@ def run(browser, width, scheme='light'):
     expect(p.locator('.qstem')).to_have_count(0)
     p.goto(root + '#/home')
     p.reload()
-    expect(p.locator('.hello h1')).to_have_text('Welcome back')
-    expect(p.locator('.hhero')).to_contain_text('1 of 6 answered')
+    expect(p.locator('.fy.go')).to_contain_text('1 of 6 answered')
     fits(); shot('8-home-resume')
     act('resume').click()
     expect(p.locator('.qstem')).to_be_visible()
@@ -142,11 +146,12 @@ def run(browser, width, scheme='light'):
         expect(p.locator('.rv').first).to_be_visible()
         expect(act('rfilter', '[data-v="wrong"]')).to_have_attribute('aria-pressed', 'true')
         fits()
-    p.goto(root + '#/home')
-    expect(p.locator('.tile .pct')).to_have_text(f"{hist[0]['pct']}%")
+    p.goto(root + '#/progress')
+    expect(p.locator('.h2row + .tiles .pct')).to_have_text(f"{hist[0]['pct']}%")
+    p.goto(root + '#/home'); expect(p.locator('.fy.go')).not_to_contain_text('Get Started')
 
-    # quick practice opens the same sheet; an unfinished set asks before it is replaced
-    act('quick').click()
+    # an unfinished set asks before it is replaced
+    p.goto(root + '#/hb2/physiology/study/grp-cv-cycle'); act('topicgo', '[data-v="curated"]').click()
     expect(sheet).to_be_visible()
     act('count', '[data-v="10"]').click()
     act('start').click()
@@ -160,13 +165,12 @@ def run(browser, width, scheme='light'):
     expect(sheet).to_be_visible()
 
     # tabs and settings
-    for tab, text in [('qbank', 'Pick a course'), ('study', 'Pick a course, then a topic'), ('flashcards', 'Make your first deck'), ('arena', 'not open yet')]:
+    for tab, text in [('qbank', 'Pick a course'), ('study', 'Cardiovascular'), ('flashcards', 'Make your first deck'), ('arena', 'not open yet')]:
         p.goto(root + '#/' + tab)
         expect(p.locator('#app')).to_contain_text(text)
         expect(p.locator('.tabbar [aria-current]')).to_have_attribute('href', '#/' + tab)
         fits(); shot('t-' + tab)
-    p.goto(root + '#/home')
-    act('appearance').click()
+    p.goto(root + '#/settings')
     act('setmode', '[data-v="dark"]').click()
     assert get('dq.theme') == 'dark' and p.evaluate('document.documentElement.dataset.theme') == 'dark'
     act('setmode', '[data-v="system"]').click()
@@ -176,7 +180,7 @@ def run(browser, width, scheme='light'):
 
     # existing shared links, opened by someone new
     for link, text in [('hb2/physiology', 'Physiology'), ('hb2/biochemistry', 'Choose a semester'), ('hb2/biochemistry/sem1', '1st Semester'),
-                       ('hb2/biochemistry/sem2/past', 'Past questions'), ('hb2', 'My courses'), ('hb2/anatomy/sc', 'Steeplechase'), ('hb2/anatomy/sc/mock', 'mock')]:
+                       ('hb2/biochemistry/sem2/past', 'Past questions'), ('hb2', 'My Courses'), ('hb2/anatomy/sc', 'Steeplechase'), ('hb2/anatomy/sc/mock', 'mock')]:
         ctx, p = fresh()
         p.goto(root + '#/' + link)
         expect(p.locator('#app')).to_contain_text(text)
@@ -197,9 +201,9 @@ def run(browser, width, scheme='light'):
             'dq.hist.hb2/biochemistry.sem1': [{'at': 5, 'coll': 'past', 'label': 'Old score', 'pct': 70, 'got': 7, 'total': 10}], 'dq.sc.run': {'keep': 1}}
     ctx, p = fresh(seed)
     p.goto(root)
-    expect(p.locator('.hhero')).to_contain_text('Old save')
-    expect(p.locator('.hhero')).to_contain_text('1 of 3 answered')
-    expect(p.locator('.tile', has_text='Old score')).to_be_visible()
+    expect(p.locator('.fy.go')).to_contain_text('Old save')
+    expect(p.locator('.fy.go')).to_contain_text('1 of 3 answered')
+    p.goto(root + '#/progress'); expect(p.locator('.tile', has_text='Old score')).to_be_visible(); p.goto(root + '#/home')
     assert p.evaluate('document.documentElement.dataset.theme') == 'dark'
     act('resume').click()
     expect(p.locator('.pos')).to_have_text('2 of 3')
@@ -210,13 +214,33 @@ def run(browser, width, scheme='light'):
     for k in ['dq.theme', 'dq.setup', 'dq.hist.hb2/biochemistry.sem1', 'dq.sc.run']:
         assert get(k) == seed[k], k
     ctx.close()
+
+    # several unfinished activities: the newest leads, the count is its own target, and the sheet lists every kind
+    gen = json.load(open('data/genetics/quizzes.json'))['sets'][0]['questions'][:3]; gids = [q['id'] for q in gen]
+    run_ = {'v': 2, 'route': {'year': 'hb2', 'sem': None, 'course': 'anatomy'}, 'coll': 'gross', 'label': 'Upper limb', 'settings': {}, 'keys': ['gross|a', 'gross|b'], 'idx': 1, 'started': 3}
+    many = {'dq.year': 'hb2', SAVE: old, 'dq.sc.run': run_, 'dom-last': {'slug': 'shock', 'id': '2-haemorrhage-the-model-for-all-shock', 'at': 9},
+            'dq.save.hb1.sem1/medical-genetics~gen-quiz-1': dict(old, courseKey='hb1.sem1/medical-genetics', slot='hb1.sem1/medical-genetics~gen-quiz-1', courseTitle='Medical Genetics', coll='quiz', label='Quiz 1',
+                                                                 route={'year': 'hb1', 'sem': 'sem1', 'course': 'medical-genetics', 'courseSem': None, 'coll': 'quiz'}, qids=gids, order={q['id']: [o['label'] for o in q['options']] for q in gen}, ans={}, flags={}, idx=0)}
+    ctx, p = fresh(many); p.goto(root)
+    expect(p.locator('.fy.go')).to_contain_text('Circulatory Shock'); expect(p.locator('.fy.go')).to_contain_text('min left'); expect(p.locator('.more')).to_have_text('+2')
+    box = p.locator('.more').bounding_box(); assert box['width'] >= 44 and box['height'] >= 44, box
+    p.locator('.more').click(); expect(p.locator('.sheet .unf')).to_have_count(3); expect(p.locator('.sheet')).to_contain_text('Steeplechase'); assert 'Quiz 1' not in p.locator('.sheet').inner_text(); fits(); shot('b-unfinished')
+    act('discard').click(); expect(p.locator('.sheet .unf')).to_have_count(2); assert get(SAVE) is None
+    p.locator('.sheet .iconbtn[data-a="closesheet"]').click(); expect(p.locator('.more')).to_have_text('+1')
+    # the other class keeps its own work, and it comes back with the class
+    p.goto(root + '#/settings'); act('setyear', '[data-v="hb1"]').click(); expect(p.locator('.hello p')).to_contain_text('HB1'); expect(p.locator('.mc')).to_have_count(9)
+    expect(p.locator('.fy.go')).to_contain_text('Quiz 1'); expect(p.locator('.more')).to_have_count(0)
+    p.goto(root + '#/settings'); act('setsem', '[data-v="sem2"]').click(); assert 'Quiz 1' not in p.locator('.foryou').inner_text(); assert get('dq.save.hb1.sem1/medical-genetics~gen-quiz-1')['label'] == 'Quiz 1'
+    p.goto(root + '#/settings'); act('setsem', '[data-v="sem1"]').click(); act('resume').click(); expect(p.locator('.pos')).to_have_text('1 of 3')
+    act('exit').click(); act('leave').click(); p.goto(root + '#/settings'); act('setyear', '[data-v="hb2"]').click(); expect(p.locator('.fy.go')).to_contain_text('Circulatory Shock')
+    ctx.close()
     assert not errors, errors
     print('PASS', width, scheme)
 
 with sync_playwright() as pw:
     exe = os.environ.get('CHROME') or which('google-chrome') or which('chromium')
     b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
-    for width, scheme in [(320, 'light'), (390, 'light'), (390, 'dark'), (1280, 'light')]:
+    for width, scheme in [(320, 'light'), (390, 'light'), (390, 'dark'), (820, 'light'), (1280, 'light')]:
         if sys.argv[1:] and str(width) not in sys.argv[1:]: continue  # optional widths, to run them side by side
         run(b, width, scheme)
     b.close()

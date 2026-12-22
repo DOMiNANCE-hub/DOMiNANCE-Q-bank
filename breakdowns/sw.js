@@ -5,8 +5,8 @@
  * - Versioned files (content/*, *.js?v=, *.css?v=) never change, so they are served from the cache first.
  * - Pages always try the network first, so new content appears as soon as it is published. */
 'use strict';
-const VERSION = '32fbf56c6e';
-const SHELL = ["./", "assets/fonts/inter.woff2", "styles.css?v=c51f4630b9", "content/index.js?v=f746d36d42", "shell.js?v=071450bad1", "art.js?v=eb6cbbee0e", "app.js?v=fe55c1fc2c", "mobile-ui.js?v=a118d6e002", "offline.js?v=4b08806a2f", "reader.js?v=153c8617c4", "feedback.js?v=377ae94ca4", "figures.js?v=ff998896a1", "teaching-widgets.js?v=4dc01d2c63", "glossary.js?v=8f456f19ec", "media.js?v=9c30e13a5d", "image-viewer.js?v=52914a2cbb"];
+const VERSION = '79a86203c5';
+const SHELL = ["./", "assets/fonts/inter.woff2", "styles.css?v=12fe0d88f0", "content/index.js?v=58b5db3149", "shell.js?v=0116ec22cf", "place.js?v=40cfe3cd5f", "art.js?v=eb6cbbee0e", "app.js?v=8d25ccf2ee", "mobile-ui.js?v=f275e36713", "offline.js?v=f013519c40", "reader.js?v=dc4b092781", "feedback.js?v=377ae94ca4", "figures.js?v=ff998896a1", "teaching-widgets.js?v=4dc01d2c63", "tools.js?v=12c365becf", "glossary.js?v=f488a4b2a0", "media.js?v=173e4f0479", "image-viewer.js?v=52914a2cbb"];
 const SHELL_CACHE = 'dom-shell-' + VERSION;
 const CONTENT_CACHE = 'dom-content';       // chapters, widgets, images: kept across versions (file names are versioned)
 const HOME = new URL('./', self.location.href).pathname;   // '/' on this site, '/breakdowns/' inside the app
@@ -33,9 +33,24 @@ const localAsset = url => url.origin === self.location.origin && url.pathname.st
 async function cacheFirst(request, cacheName) {
   const hit = await caches.match(request);
   if (hit) return hit;
-  const response = await fetch(request);
+  let response;
+  try { response = await fetch(request); }
+  catch (error) {
+    const older = await olderCopy(request.url);   // offline just after an update: the version already on the device
+    if (older) return older;
+    throw error;
+  }
   if (response.ok) (await caches.open(cacheName)).put(request, response.clone());
   return response;
+}
+// content/<name>.<hash>.js: any saved version of the same chapter or test.
+async function olderCopy(href) {
+  const name = u => (new URL(u).pathname.match(/\/content\/([\w-]+)\.[0-9a-f]+\.js$/) || [])[1];
+  const wanted = name(href);
+  if (!wanted) return null;
+  const cache = await caches.open(CONTENT_CACHE);
+  const key = (await cache.keys()).reverse().find(r => name(r.url) === wanted);
+  return key ? cache.match(key) : null;
 }
 
 async function networkFirstPage(request) {

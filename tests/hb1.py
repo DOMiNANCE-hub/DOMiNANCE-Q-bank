@@ -62,33 +62,37 @@ def run(browser, width, scheme):
     # normal start: welcome > HB1 > nine first-semester courses, only checked ones open
     ctx, p = fresh()
     p.goto(root)
-    p.locator('a.year', has_text='HB1').click()
-    expect(p.locator('.ccard')).to_have_count(9)
+    p.locator('.year', has_text='HB1').click(); assert get('dq.year') is None
+    p.locator('.year').first.click(); expect(p.locator('.hello p')).to_contain_text('HB1')
+    expect(p.locator('.mc')).to_have_count(9); expect(p.locator('[data-a="setsem"]')).to_have_count(0)
+    assert len({round(b.bounding_box()['x']) for b in p.locator('.mc').all()}) == 3, 'three columns'
     live = [c['title'] for c in SEM1 if c['status'] == 'live']
-    expect(p.locator('a.ccard')).to_have_count(len(live))
+    expect(p.locator('a.mc')).to_have_count(len(live))
     shot('1-home')
-    act('setsem', '[data-v="sem2"]').click()
-    expect(p.locator('.ccard', has_text='Entomology')).to_be_visible()
-    p.reload()
-    expect(act('setsem', '[data-v="sem2"]')).to_have_attribute('aria-pressed', 'true')
+    p.goto(root + '#/hb1/sem2/anatomy'); expect(p.locator('h2')).to_contain_text('This page is for'); assert get('dq.sem.hb1') == 'sem1'
+    p.goto(root + '#/settings'); act('setsem', '[data-v="sem2"]').click()
+    expect(p.locator('.mc', has_text='Entomology')).to_be_visible()
+    p.reload(); expect(p.locator('.mc', has_text='Entomology')).to_be_visible()
     p.goto(root + '#/qbank')
     expect(p.locator('.soonrow', has_text='Entomology')).to_be_visible()
     # Anatomy lists first-year topics only and has no Steeplechase
     p.goto(root + '#/hb1/sem2/anatomy')
-    expect(p.locator('.cseg a', has_text='Originals')).to_contain_text('128')
+    p.locator('.sysbox').first.wait_for()
+    assert p.locator('.sysbox summary b').all_inner_texts() == ['Gross anatomy', 'Microscopic anatomy', 'Developmental anatomy']
     assert not p.get_by_text('Steeplechase').count(); shot('anatomy')
     p.goto(root + '#/hb1/sem2/anatomy/study') # the earlier address of the topic list
     expect(p.get_by_text('Bones (osteology)').first).to_be_attached()
     assert not p.get_by_text('Lymphatic system').count()
-    p.goto(root + '#/qbank')
-    act('setsem', '[data-v="sem1"]').click()
+    p.goto(root + '#/hb1/sem2/anatomy/past'); expect(p.locator('.cseg a', has_text='Originals')).to_contain_text('128')
+    p.goto(root + '#/settings'); act('setsem', '[data-v="sem1"]').click(); expect(p.locator('.mc')).to_have_count(9); p.goto(root + '#/qbank'); expect(p.locator('.cover').first).to_be_visible()
     shot('2-qbank')
     # closed courses cannot be reached by link
     for cid, c in COURSES.items():
         if c['status'] != 'live':
             sem = 'sem1' if c in SEM1 else 'sem2'
             p.goto(root + f'#/hb1/{sem}/{cid}/past')
-            p.wait_for_function('h=>!location.hash.includes(h)', arg='/' + cid)
+            if sem == 'sem1': p.wait_for_function('h=>!location.hash.includes(h)', arg='/' + cid)
+            else: expect(p.locator('h2')).to_contain_text('This page is for')
 
     typed = []
     # full sessions in each open topic course
@@ -100,7 +104,7 @@ def run(browser, width, scheme):
             p.goto(root + base)
             expect(p.locator('h1')).to_have_text(c['title'])
             shot('3-' + c['id'])
-            p.locator(f'.cseg a[href="{base}/{coll}"]').click()
+            p.goto(root + base + '/' + coll)
             expect(p.locator('.folder[data-a="topic"]').first).to_be_visible()
             expect(p.locator('.folder', has_text='Other ')).to_have_count(0)
             for b in p.locator('.folder[data-a="topic"]').all()[:None if (c['id'], coll) == ('algebra', 'past') else 4]:   # 15 quiz questions in all
@@ -138,8 +142,8 @@ def run(browser, width, scheme):
             p.wait_for_function('location.hash==="#/results"')
             h = get(f'dq.hist.hb1.sem1/{c["id"]}')[0]
             assert h['total'] - h['got'] == 1 and (h['total'] == 10 or c['id'] == 'statistical-methods'), h
-    p.goto(root + '#/home')
-    expect(p.locator('.tile .pct').first).to_have_text(re.compile(r'^9\d%$'))
+    p.goto(root + '#/progress')
+    expect(p.locator('.h2row + .tiles .pct').first).to_have_text(re.compile(r'^9\d%$'))
     assert typed
     ctx.close()
 
@@ -177,7 +181,7 @@ def run(browser, width, scheme):
     act('exit').click(); act('finishnow').click(); p.wait_for_function('location.hash==="#/results"')
     assert (lambda h: (h['got'], h['total'], h['label']))(get('dq.hist.' + ck)[0]) == (1, 2, 'Quiz 3')
     shot('9-genetics-results')
-    p.locator('.goto a', has_text='All quizzes').click()
+    p.locator('.goto button', has_text='All quizzes').click()
     act('qzstart', '[data-v="mistakes"]').click(); assert answer('mistakes', True) == wrong
     act('finish').click(); p.wait_for_function('location.hash==="#/results"'); assert get('dq.miss.' + ck) == {}
     p.goto(root + base)
@@ -189,8 +193,8 @@ def run(browser, width, scheme):
     act('exit').click(); act('finishnow').click(); p.wait_for_function('location.hash==="#/results"')
     h = get('dq.hist.' + ck)[0]; assert (h['got'], h['total']) == (1, 400), h
     assert list(get('dq.miss.' + ck)) == [miss]
-    p.goto(root + '#/home'); expect(p.locator('.hhero')).to_contain_text('Quiz 1'); shot('11-home-genetics')
-    act('discard').click(); assert get(f'dq.save.{ck}~gen-quiz-1') is None
+    p.goto(root + '#/home'); expect(p.locator('.fy.go')).to_contain_text('Quiz 1'); shot('11-home-genetics')
+    p.goto(root + base); act('discard').click(); assert get(f'dq.save.{ck}~gen-quiz-1') is None
     # time up hands the exam in
     p.goto(root + base); act('qzstart', '[data-v="exam"]').click(); answer('exam', True); act('exit').click(); act('leave').click()
     p.evaluate("k=>{const a=JSON.parse(localStorage.getItem(k));a.elapsed=7199;localStorage.setItem(k,JSON.stringify(a))}", f'dq.save.{ck}~exam')
@@ -202,7 +206,7 @@ def run(browser, width, scheme):
     p.goto(root + '#/hb1/sem1/bmc/curated')
     expect(p.locator('.folder').first).to_be_visible()
     assert get('dq.year') == 'hb1'
-    p.goto(root + '#/hb1'); expect(p.locator('.ccard')).to_have_count(9)
+    p.goto(root + '#/hb1'); expect(p.locator('.mc')).to_have_count(9)
     ctx.close()
     q = next(q for s in load('data/physiology/renal-past.json')['sets'] for q in s['questions'] if q['type'] == 'single-best')
     ks = [o['label'] for o in q['options']]
@@ -210,11 +214,11 @@ def run(browser, width, scheme):
                 qids=[q['id']], order={q['id']: ks}, idx=0, ans={}, setup=dict(marking='go', timer='off'), savedAt=5, elapsed=0)
     ctx, p = fresh({'dq.year': 'hb2', 'dq.save.hb2/physiology': save})
     p.goto(root + '#/hb1/sem1/bmc')
-    expect(p.locator('h1')).to_have_text('Basic Medical Chemistry')
+    expect(p.locator('h2')).to_have_text('This page is for HB1')
     assert get('dq.year') == 'hb2'
     p.goto(root + '#/home')
-    expect(p.locator('.hhero')).to_contain_text('Cardiac practice')
-    expect(p.locator('.ccard')).to_have_count(3)
+    expect(p.locator('.fy.go')).to_contain_text('Cardiac practice')
+    expect(p.locator('.mc')).to_have_count(3)
     assert get('dq.save.hb2/physiology') == save
     ctx.close()
     assert not errors, errors

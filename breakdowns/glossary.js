@@ -1,7 +1,6 @@
 /* DOMiNANCE Breakdowns — reusable, accessible inline glossary.
  * Entry format: [title, definition, dontConfuse?, learnHref?, learnLabel?].
- * Hover or keyboard focus previews a card; a click or tap opens it as a small dialog
- * (a bottom sheet on phones) whose "Learn it fully" link opens the section that owns the term. */
+ * This is the one list of definitions: the app's Glossary is built from it. tools.js shows them. */
 (() => {
   'use strict';
   const terms = Object.freeze({
@@ -232,158 +231,24 @@
     'heart-block': ["Heart block", "A delay or block of the signal at the AV node. First degree: every impulse gets through, but late. Second degree: some are dropped. Third degree: none get through.", null, "#/physiology/cvs/cardiac-conduction?section=8-clinical-significance-of-conduction-disturbances", "Cardiac Conduction §8"],
   });
   window.DOM_GLOSSARY = terms;
-
-  const main = document.getElementById('main');
-  if (!main) return;
-
-  const popup = document.createElement('div');
-  popup.id = 'dom-glossary-popup';
-  popup.className = 'glossary-popup';
-  popup.setAttribute('role', 'dialog');
-  popup.setAttribute('aria-modal', 'false');
-  popup.tabIndex = -1;
-  popup.hidden = true;
-  document.body.appendChild(popup);
-  let active = null;
-  let pinned = false;
-  let restoring = false;
-  const phone = () => window.matchMedia && matchMedia('(max-width: 560px)').matches;
-
-  function place(trigger) {
-    if (!trigger || popup.classList.contains('is-sheet')) return;
-    // A term that wraps has one box per line: sit above its first line, or below its last.
-    const rects = trigger.getClientRects();
-    const first = rects[0] || trigger.getBoundingClientRect(), last = rects[rects.length - 1] || first;
-    const p = popup.getBoundingClientRect();
-    const w = p.width;
-    const yAbove = first.top - p.height - 10;
-    const r = yAbove >= 8 ? first : last;
-    const left = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2));
-    const top = yAbove >= 8 ? yAbove : Math.min(innerHeight - p.height - 8, last.bottom + 10);
-    popup.style.left = left + 'px';
-    popup.style.top = Math.max(8, top) + 'px';
+  // Terms taught in the same section come first, then others from the same chapter.
+  const keys = Object.keys(terms), chapterOf = href => (href || '').split('?')[0];
+  function related(id) {
+    const href = terms[id][3], near = keys.filter(k => k !== id && href && terms[k][3] === href);
+    return near.concat(near.length ? [] : keys.filter(k => k !== id && href && chapterOf(terms[k][3]) === chapterOf(href))).slice(0, 5).map(k => ({id: k, t: terms[k][0]}));
   }
-  function hide(returnFocus = false) {
-    const trigger = active;
-    if (active) {active.removeAttribute('aria-describedby');active.setAttribute('aria-expanded','false');}
-    popup.hidden = true;
-    popup.classList.remove('is-sheet');
-    active = null;
-    pinned = false;
-    if (returnFocus && trigger && document.contains(trigger)) {restoring = true; trigger.focus({preventScroll: true}); restoring = false;}
-  }
-  function show(trigger, stick = false) {
-    const entry = terms[trigger?.dataset.glossary];
-    if (!entry) return;
-    if (active && active !== trigger) {active.removeAttribute('aria-describedby');active.setAttribute('aria-expanded','false');}
-    active = trigger; pinned = stick;
-    const [name, definition, confuse] = entry; let [, , , href, label] = entry;
-    popup.replaceChildren();
-    const title = document.createElement('strong');
-    title.className = 'gl-title';
-    title.id = 'dom-glossary-title';
-    title.textContent = name;
-    const body = document.createElement('span');
-    body.className = 'gl-def';
-    body.textContent = definition;
-    popup.append(title, body);
-    if (confuse) {
-      const c = document.createElement('span');
-      c.className = 'gl-confuse';
-      const b = document.createElement('b');
-      b.textContent = "Don't confuse with: ";
-      c.append(b, confuse);
-      popup.append(c);
+  // What tools.js shows for a term. "Learn it fully" is left out when it would open the section being read.
+  window.DOMTerm = (id, trigger) => {
+    if (!Object.hasOwn(terms, id)) return null;
+    const [t, d, x, link, label] = terms[id];
+    let href = link || '';
+    const target = href.match(/([a-z0-9-]+)(?:\?section=(.+))?$/);
+    const text = trigger?.closest('.article-text');
+    if (text && target && target[1] === (location.hash.split('?')[0].split('/')[3] || '')) {
+      let here = '';
+      for (const h of text.querySelectorAll('h2[id]')) if (h.compareDocumentPosition(trigger) & Node.DOCUMENT_POSITION_FOLLOWING) here = h.id;
+      if (!target[2] || target[2] === here) href = '';
     }
-    // "Learn it fully" is left out when it would open the section the student is already reading.
-    const here = (() => {
-      const route = (location.hash.split('?')[0].split('/')[3] || '');
-      const article = trigger.closest('.article-text') || document.querySelector('#main .article-text');
-      let id = '';
-      if (article && trigger.closest('.article-text')) { for (const h of article.querySelectorAll(':scope > h2[id]')) { if (h.compareDocumentPosition(trigger) & Node.DOCUMENT_POSITION_FOLLOWING) id = h.id; } }
-      return {route, id};
-    })();
-    const target = (href || '').match(/cvs\/([a-z0-9-]+)(?:\?section=(.+))?$/);
-    if (target && target[1] === here.route && (!target[2] || target[2] === here.id)) href = '';
-    if (href) {
-      const a = document.createElement('a');
-      a.className = 'gl-learn';
-      a.href = href;
-      a.textContent = 'Learn it fully → ' + (label || '');
-      a.addEventListener('click', () => hide());
-      popup.append(a);
-    }
-    const close = document.createElement('button');
-    close.type = 'button';
-    close.className = 'gl-close';
-    close.setAttribute('aria-label', 'Close definition');
-    close.textContent = '×';
-    close.addEventListener('click', () => hide(true));
-    popup.append(close);
-    popup.setAttribute('aria-labelledby', title.id);
-    popup.classList.toggle('is-sheet', stick && phone());
-    popup.hidden = false;
-    trigger.setAttribute('aria-describedby', popup.id);
-    trigger.setAttribute('aria-expanded', 'true');
-    place(trigger);
-    if (stick && (href || popup.classList.contains('is-sheet'))) popup.focus({preventScroll: true});
-  }
-  function enhance() {
-    // The marked word stays an inline span (not a <button>) so a multi-word term can wrap across lines
-    // and its dotted underline hugs the text. It is made keyboard- and screen-reader-operable here.
-    main.querySelectorAll('span[data-term]:not(.glossary-trigger)').forEach(span => {
-      if (!terms[span.dataset.term]) return;
-      span.classList.add('glossary-trigger');
-      span.dataset.glossary = span.dataset.term;
-      span.setAttribute('role', 'button');
-      span.tabIndex = 0;
-      span.setAttribute('aria-label', span.textContent + ', show glossary definition');
-      span.setAttribute('aria-expanded','false');
-      span.setAttribute('aria-haspopup','dialog');
-    });
-    if (active && !document.contains(active)) hide();
-  }
-  const observer = new MutationObserver(enhance);
-  observer.observe(main, {childList: true});   // a new page replaces main's children
-  enhance();
-
-  main.addEventListener('pointerover', e => {
-    if (e.pointerType === 'touch') return;
-    const target = e.target.closest?.('.glossary-trigger');
-    if (target && !pinned) show(target);
-  });
-  main.addEventListener('pointerout', e => {
-    if (pinned || !active || e.pointerType === 'touch') return;
-    if (!active.contains(e.relatedTarget) && !popup.contains(e.relatedTarget)) hide();
-  });
-  popup.addEventListener('pointerleave', e => {
-    if (!pinned && e.pointerType !== 'touch' && !(active && active.contains(e.relatedTarget))) hide();
-  });
-  main.addEventListener('focusin', e => {
-    if (e.target.matches?.('.glossary-trigger') && !pinned && !restoring) show(e.target);
-  });
-  main.addEventListener('focusout', e => {
-    if (active === e.target && !pinned && !popup.contains(e.relatedTarget)) hide();
-  });
-  main.addEventListener('click', e => {
-    const target = e.target.closest?.('.glossary-trigger');
-    if (!target) return;
-    e.preventDefault();
-    if (active === target && pinned) hide();
-    else show(target, true);
-  });
-  main.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    const target = e.target.closest?.('.glossary-trigger');
-    if (!target) return;
-    e.preventDefault();
-    if (active === target && pinned) hide();
-    else show(target, true);
-  });
-  document.addEventListener('pointerdown', e => {
-    if (pinned && active && !active.contains(e.target) && !popup.contains(e.target)) hide();
-  });
-  document.addEventListener('keydown', e => {if (e.key === 'Escape' && active) hide(popup.contains(document.activeElement));});
-  window.addEventListener('scroll', () => {if (active) place(active);}, {passive:true});
-  window.addEventListener('resize', () => {if (active) place(active);}, {passive:true});
+    return {t, d, x, href, label, related: related(id)};
+  };
 })();

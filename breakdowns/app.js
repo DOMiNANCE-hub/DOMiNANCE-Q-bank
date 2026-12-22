@@ -3,7 +3,7 @@
   const topics = window.DOMINANCE_TOPICS || [];
   const bySlug = new Map(topics.map(t => [t.slug, t]));
   const main = document.getElementById('main');
-  const {icons, inApp, setPage, appTopic} = window.DOMShell;
+  const {icons, inApp, setPage, appTopic, appBack} = window.DOMShell, Place = window.DOMPlace;
   // Subjects, their parts (groups) and lecture documents come from subjects/<id>.json via the build.
   const subjects = window.DOM_SUBJECTS || [];
   const subjectById = new Map(subjects.map(s => [s.id, s]));
@@ -95,7 +95,7 @@
     const t = going ? bySlug.get(last.slug) : subjectTopics(S || subjects[0])[0];
     if (!t) return '';
     const s = going && t.sections.find(x => x.id === last.id);
-    return `<section class="hhero c-${S ? S.tone || 'blue' : 'study'}${going ? ' resume-card' : ''}">${window.DOMArt?.[S ? S.icon : 'study'] || ''}<p class="hl">${going ? 'Continue reading' : 'Start here'}</p><h2>${esc(t.title)}</h2><p class="hs">${esc(s ? s.title : subjectOf(t).name)}</p><div class="ha"><a class="btn" href="${topicUrl(t.slug)}${s ? '?section=' + encodeURIComponent(s.id) : ''}">${going ? 'Resume' : 'Read'} ${icons.arrowR}</a></div></section>`;
+    return `<section class="hhero c-${S ? S.tone || 'blue' : 'study'}${going ? ' resume-card' : ''}">${window.DOMArt?.[S ? S.icon : 'study'] || ''}<p class="hl">${going ? 'Continue reading' : 'Start here'}</p><h2>${esc(t.title)}</h2><p class="hs">${esc(s ? s.title : subjectOf(t).name)}</p><div class="ha"><a class="btn" href="${topicUrl(t.slug)}">${going ? 'Resume' : 'Read'} ${icons.arrowR}</a></div></section>`;
   }
   // Lecture PDFs that repeat another one are shown on that lecture's card, not as a card of their own.
   const twins = l => lectures.filter(d => d.duplicateOf === l.slug);
@@ -200,7 +200,8 @@
       renderArticle(t);
       done();
       const html = chapterHtml(t.slug);
-      Promise.all([loadCore(), loadWidgetsFor(html)]).catch(() => {});
+      loadCore().then(() => window.dispatchEvent(new CustomEvent('dom:tools')), () => {});
+      loadWidgetsFor(html).catch(() => {});
       const next = topics[topics.indexOf(t) + 1];
       if (next) idle(() => prefetch(bundle.chapters[next.slug]));
     };
@@ -220,8 +221,6 @@
     const lecture = [from, ...lectures].find(l => { const tt = l && testFor(l); return tt && bundle.tests[tt.slug].chapters.slice(-1)[0] === t.slug; });
     return lecture ? testCard(lecture, `You’ve finished ${esc(lecture.name)}`) : '';
   }
-  // Inside the app, the end of a chapter leads to its past questions, Originals and review.
-  const practiseCard = (S, t) => S.app?.topics && inApp ? `<a class="practise-card" href="${appTopic(S, t.slug)}"><span class="seal t-blue">${icons.qbank}</span><span class="txt"><strong>Practise this topic</strong><small>Past questions, DOMiNANCE Originals and review</small></span>${icons.chev}</a>` : '';
   let lastLibrary = '';   // the last library page opened in this visit
   function renderArticle(t, skeleton = false) {
     const sourceLecture = getFrom();
@@ -235,80 +234,63 @@
     const chapterNo = planIdx >= 0 ? planIdx + 1 : idx + 1, chapterOf = plan.length || sTopics.length;
     const scope = sourceLecture?.modules.find(m => m[0] === t.slug);
     const parent = sourceLecture ? {href: lectureUrl(sourceLecture.slug), label: sourceLecture.name} : {href: baseUrl, label: 'All ' + S.short + ' topics'};
-    const toc = t.sections.map(s => `<a href="#${esc(s.id)}" data-scroll="${esc(s.id)}"${s.depth === 'deep' ? ' class="depth-deep"' : ''}>${esc(s.title)}</a>`).join('');
+    const toc = t.sections.map((s, i) => `<a href="#${esc(s.id)}" data-scroll="${esc(s.id)}"${s.depth === 'deep' ? ' class="is-deep"' : ''}>${/^\d+\./.test(s.title) ? '' : i + 1 + '. '}${esc(s.title)}</a>`).join('');
     const html = skeleton ? '' : chapterHtml(t.slug);
-    const minutes = Math.max(3, Math.round(html.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 200));
-    const questions = (html.match(/class="mcq-answer"/g) || []).length;
-    const meta = [`${t.sections.length} sections`, html ? `about ${minutes} min` : '', questions ? `${questions} questions` : ''].filter(Boolean).join(' · ');
-    const groupName = groupInfo(S, t.group).label || t.group;
-    // Back goes to the library page the student came from, or else to this chapter's topic page in the app.
-    setPage({view: 'reader', crumbs: [{label: sourceLecture ? sourceLecture.name : S.name, href: parent.href}], back: sourceLecture ? parent.href : lastLibrary || appTopic(S, t.slug) || parent.href});
+    const core = html.replace(/<!--deep-->[\s\S]*?<!--\/deep-->/g, ''), dives = (html.match(/<!--deep-->/g) || []).length;
+    const minutes = Math.max(3, Math.round(core.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 200));
+    const questions = (core.match(/class="mcq-answer"/g) || []).length;
+    const meta = [`${t.sections.length} sections`, html ? `about ${minutes} min` : '', questions ? `${questions} questions` : '', dives ? `${dives} Deep Dives` : ''].filter(Boolean).join(' · ');
+    // Back returns to where reading began: the library page, or the exact page of the app that opened the chapter.
+    setPage({view: 'reader', title: t.title, sub: `Chapter ${chapterNo} of ${chapterOf} · ${sourceLecture ? sourceLecture.name : S.name.replace(/ Physiology$/, '')}`,
+      back: sourceLecture ? parent.href : lastLibrary || (appBack ? '/' + appBack : appTopic(S, t.slug)) || parent.href});
     main.innerHTML =
-      `<div class="article-layout"><article class="article-sheet${skeleton ? ' is-skeleton' : ''}"${skeleton ? ' aria-busy="true"' : ''}>` +
-      `<p class="article-kicker">${esc(groupName)} · Chapter ${chapterNo} of ${chapterOf}</p><h1>${esc(t.title)}</h1>` +
-      (t.depth ? depthSwitch() : '') +
+      `<div class="article-layout"><article class="article-sheet${skeleton ? ' is-skeleton' : ''}" data-slug="${esc(t.slug)}"${skeleton ? ' aria-busy="true"' : ''}>` +
+      `<h1>${esc(t.title)}</h1>` +
       `<div class="article-summary"><span class="article-meta">${meta}</span>${sourceLecture ? `<span class="article-source">From ${esc(sourceLecture.file)}${scope ? `, slides ${esc(scope[1])}` : ''}</span>` : ''}</div>` +
-      `<div class="mobile-sections"><label for="sections-select" class="group-label">Jump to a section</label><select id="sections-select"><option value="">Select section…</option>${t.sections.map(s => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('')}</select></div>` +
       `<div class="article-text${S.depthModes ? ' auto-number' : ''}">${window.DOM_DIAGRAMS?.[t.slug] || ''}${skeleton ? '<p class="skeleton-note" role="status">Loading this breakdown…</p><div class="skeleton-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' : html}</div>` +
-      `<footer class="article-end">${next ? `<a class="next-card" href="${topicUrl(next.slug, sourceLecture?.slug)}"><span class="next-label">Next breakdown</span><span class="next-title">${esc(next.title)}</span></a>` : `<a class="next-card" href="${baseUrl}"><span class="next-label">You’ve reached the last breakdown</span><span class="next-title">Back to all ${esc(S.short)} topics</span></a>`}` +
-      `${practiseCard(S, t)}${endTest(t, sourceLecture)}<div class="end-actions"><button id="mark-read" class="btn">${completed.has(t.slug) ? '✓ Reviewed' : 'Mark as reviewed'}</button>${sourceLecture ? `<a class="btn" href="${lectureUrl(sourceLecture.slug)}">Back to the lecture outline</a>` : ''}</div></footer></article>` +
-      `<aside class="toc">${t.depth ? depthSwitch(true) : ''}<h2>In this breakdown</h2>${toc}<div class="nav-bottom">${prev ? `<a href="${topicUrl(prev.slug, sourceLecture?.slug)}">← ${esc(prev.title)}</a>` : ''}${next ? `<a href="${topicUrl(next.slug, sourceLecture?.slug)}">${esc(next.title)} →</a>` : ''}</div></aside></div>`;
+      // reader.js fills .chapter-next: the Understanding Check and what to do after it.
+      `<footer class="article-end"><div class="chapter-next" data-home="${esc(baseUrl)}"${next ? ` data-next="${esc(topicUrl(next.slug, sourceLecture?.slug))}" data-title="${esc(next.title)}" data-label="Next chapter"` : ` data-title="All ${esc(S.short)} chapters" data-label="You’ve reached the last chapter"`}></div>` +
+      `${endTest(t, sourceLecture)}<div class="end-actions"><button id="mark-read" class="btn">${completed.has(t.slug) ? '✓ Reviewed' : 'Mark as reviewed'}</button>${sourceLecture ? `<a class="btn" href="${lectureUrl(sourceLecture.slug)}">Back to the lecture outline</a>` : ''}</div></footer></article>` +
+      `<aside class="toc"><h2>In this chapter</h2>${toc}<div class="nav-bottom">${prev ? `<a href="${topicUrl(prev.slug, sourceLecture?.slug)}" data-turn>← ${esc(prev.title)}</a>` : ''}${next ? `<a href="${topicUrl(next.slug, sourceLecture?.slug)}" data-turn>${esc(next.title)} →</a>` : ''}</div></aside></div>`;
     if (skeleton) return;
-    setDepth(currentDepth(), {remember: false});
+    startDeep(t.slug);
     document.getElementById('mark-read').addEventListener('click', () => {
       if (completed.has(t.slug)) completed.delete(t.slug); else completed.add(t.slug);
       writeStore('dom-completed', JSON.stringify([...completed]));
       document.getElementById('mark-read').textContent = completed.has(t.slug) ? '✓ Reviewed' : 'Mark as reviewed';
     });
     document.querySelectorAll('[data-scroll]').forEach(a => a.addEventListener('click', e => {e.preventDefault();document.getElementById(a.dataset.scroll)?.scrollIntoView({behavior:'smooth'});}));
-    document.getElementById('sections-select')?.addEventListener('change', e => document.getElementById(e.target.value)?.scrollIntoView({behavior:'smooth'}));
   }
 
-  // ---------- Learning depth: Core Breakdown or Deep Dive ----------
-  // One chapter holds both depths; <html data-depth> decides what shows. The choice is remembered on this
-  // device, a link can carry ?depth=deep, and switching keeps the paragraph you were reading in place.
+  // ---------- Deep Dives ----------
+  // Every Deep Dive is on the page, closed or open. <html data-depth> is how they start: core = closed, deep = open.
+  // The preference is remembered (dom-depth), and so are the ones a student opens or closes by hand
+  // (dom-deep = {chapter: {id: 1 open | 0 closed}}) until the preference changes. A link can carry ?depth=deep.
   const currentDepth = () => document.documentElement.getAttribute('data-depth') === 'deep' ? 'deep' : 'core';
-  const depthSwitch = (compact = false) => `<div class="depth-switch${compact ? ' depth-switch-compact' : ''}" role="group" aria-label="Learning mode"><button type="button" data-depth-set="core"><strong>${compact ? 'Core' : 'Core Breakdown'}</strong><small>Your lecture, fully explained</small></button><button type="button" data-depth-set="deep"><strong>Deep Dive</strong><small>Lecture + syllabus + beyond</small></button></div>`;
-  function keepPlace(change) {
-    const text = main.querySelector('.article-text');
-    const top = 70;
-    let anchor = null, offset = 0;
-    if (text) for (const el of text.querySelectorAll('h2, h3, p, li, figure, table, .equation-block')) {
-      if (el.closest('.depth-deep, .depth-core')) continue;
-      const r = el.getBoundingClientRect();
-      if (r.height && r.bottom > top) { anchor = el; offset = r.top; break; }
-    }
-    change();
-    if (anchor) window.scrollTo({top: window.scrollY + anchor.getBoundingClientRect().top - offset, behavior: 'instant'});
-  }
-  function refreshArticleMeta() {
-    const text = main.querySelector('.article-text'), meta = main.querySelector('.article-meta');
-    if (!text || !meta || !main.querySelector('.depth-switch')) return;   // only chapters written in two learning modes
-    const visible = el => !el.closest(currentDepth() === 'core' ? '.depth-deep' : '.depth-core');
-    const words = (text.innerText || text.textContent || '').split(/\s+/).filter(Boolean).length;
-    const sections = [...text.querySelectorAll('h2[id]')].filter(visible).length;
-    const qs = [...main.querySelectorAll('.check-body details:not(.figure-attribution)')].filter(visible).length;
-    meta.textContent = [`${sections} sections`, `about ${Math.max(3, Math.round(words / 200))} min`, qs ? `${qs} questions` : ''].filter(Boolean).join(' · ');
-    const select = document.getElementById('sections-select');
-    if (select) [...select.options].forEach(o => { if (o.value) { const h = document.getElementById(o.value); o.hidden = o.disabled = !!(h && !visible(h)); } });
-  }
-  function setDepth(depth, {remember = true} = {}) {
-    document.documentElement.setAttribute('data-depth', depth);
-    if (remember) writeStore('dom-depth', depth);
-    document.querySelectorAll('[data-depth-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.depthSet === depth)));
-    refreshArticleMeta();
-    window.dispatchEvent(new CustomEvent('dom:depth', {detail: depth}));
-  }
-  function openExplore(block, open) {
+  const byHand = () => { try { const x = JSON.parse(readStore('dom-deep')); return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; } catch { return {}; } };
+  function openDeep(block, open) {
     block.classList.toggle('is-open', open);
     block.querySelector('.explore-toggle')?.setAttribute('aria-expanded', String(open));
   }
+  function startDeep(slug) {
+    const mine = byHand()[slug] || {}, open = currentDepth() === 'deep';
+    main.querySelectorAll('.explorable').forEach(b => openDeep(b, b.id in mine ? !!mine[b.id] : open));
+  }
+  function setDepth(depth) {
+    document.documentElement.setAttribute('data-depth', depth);
+    writeStore('dom-depth', depth); writeStore('dom-deep', '{}');
+    document.querySelectorAll('.explorable').forEach(b => openDeep(b, depth === 'deep'));
+  }
+  // Opens the Deep Dive that holds an element, so that a link or a note can lead into it.
+  function reveal(el) { const block = el?.closest?.('.explorable'); if (block && block.querySelector('.deep-body')?.contains(el)) openDeep(block, true); }
+  window.DOMDepth = {set: setDepth, reveal};
   document.documentElement.setAttribute('data-depth', readStore('dom-depth') === 'deep' ? 'deep' : 'core');
   document.addEventListener('click', e => {
-    const set = e.target.closest?.('[data-depth-set]');
-    if (set) { const d = set.dataset.depthSet; if (d !== currentDepth()) keepPlace(() => setDepth(d)); return; }
-    const toggle = e.target.closest?.('.explore-toggle');
-    if (toggle) { const block = toggle.closest('.explorable'); openExplore(block, !block.classList.contains('is-open')); refreshArticleMeta(); }
+    const block = e.target.closest?.('.explore-toggle')?.closest('.explorable');
+    if (!block) return;
+    const open = !block.classList.contains('is-open'), all = byHand(), slug = main.querySelector('.article-sheet')?.dataset.slug;
+    openDeep(block, open);
+    if (slug) writeStore('dom-deep', JSON.stringify({...all, [slug]: {...all[slug], [block.id]: open ? 1 : 0}}));
   });
 
   // ---------- Practice questions ----------
@@ -330,20 +312,47 @@
   }
 
 
+  // Where to stand once a page is ready: where this step of the history was left, or the section a link names,
+  // or, for a chapter opened again, where the student stopped reading.
+  function settle(at, section, slug) {
+    if (!slug) { Place.jump(at?.y || 0); return; }
+    if (at && Place.hold(() => Place.restore(at))) return;
+    if (section && Place.hold(() => goToSection(section))) return;
+    const saved = Place.saved(slug);
+    if (saved && !(saved.pct >= 99) && (saved.pct == null || saved.pct > 1 || saved.b > 2) && Place.hold(() => Place.restore(saved))) {
+      if (scrollY > innerHeight) window.DOMNotify?.('Back where you stopped reading.', {action: 'Start from the top', onAction: () => Place.jump(0)});
+      return;
+    }
+    Place.jump(0);
+  }
+  let shown = '';   // the chapter on screen, with the lecture it was opened from
   function navigate() {
-    const path = (location.hash || '').replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
-    const section = new URLSearchParams((location.hash || '').split('?')[1] || '').get('section');
+    const [route, query] = (location.hash || '').replace(/^#\/?/, '').split('?');
+    const path = route.split('/').filter(Boolean), asked = new URLSearchParams(query || ''), section = asked.get('section');
+    const at = Place.arrive();
+    let slug = '';
     const done = () => {
       markRendered();
       window.dispatchEvent(new CustomEvent('dom:rendered'));
-      updateProgress();
-      if (section) setTimeout(() => goToSection(section), 0);
+      settle(at, section, slug);
+      Place.open(slug, !!section && !at);
+      paint();
     };
-    window.scrollTo({top:0, behavior:'instant'});
-    const requestedDepth = new URLSearchParams((location.hash || '').split('?')[1] || '').get('depth');
+    const requestedDepth = asked.get('depth');
     if (requestedDepth === 'core' || requestedDepth === 'deep') setDepth(requestedDepth);
     const S = path[0] === 'physiology' ? subjectByRoute.get(path[1]) : null;
-    if (S && bySlug.has(path[2]) && bySlug.get(path[2]).subject === S.id && path[2] !== 'lecture') { article(bySlug.get(path[2]), done); return; }
+    if (S && bySlug.has(path[2]) && bySlug.get(path[2]).subject === S.id && path[2] !== 'lecture') {
+      slug = path[2];
+      const key = slug + '|' + (asked.get('from') || '');
+      // Moving within the chapter on screen (a link to one of its sections, or Back from one) does not draw it again.
+      if (key === shown && main.querySelector('.article-sheet:not(.is-skeleton)')) {
+        main.dataset.route = location.hash; if (at || section) settle(at, section, slug); else Place.jump(0); Place.open(slug, !!section && !at); paint();
+        return;
+      }
+      shown = key; Place.jump(0);
+      article(bySlug.get(slug), done); return;
+    }
+    shown = ''; Place.jump(0);
     ++routeToken;
     if (path[4] !== 'test') lastLibrary = location.hash || '#/';
     if (path[0] === 'practice') { practiceHome(); done(); return; }
@@ -356,37 +365,34 @@
   // Deep links: #/physiology/cvs/<slug>?section=<heading-id> opens a chapter at that section.
   function goToSection(id) {
     const target = document.getElementById(id);
-    if (!target || !main.contains(target)) return;
-    if (currentDepth() === 'core' && target.closest('.depth-deep')) {
-      const block = target.closest('.explorable');
-      if (block) openExplore(block, true); else setDepth('deep');
-    }
-    window.dispatchEvent(new CustomEvent('dom:section', {detail: id}));
+    if (!target || !main.contains(target)) return false;
+    reveal(target);
     target.scrollIntoView({behavior: 'instant', block: 'start'});
-    updateProgress();
+    return true;
   }
-  // A link to a section of the chapter already open scrolls in place instead of re-rendering it.
+  const plainClick = e => !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
   document.addEventListener('click', e => {
-    const link = e.target.closest?.('a[href^="#/physiology/"]');
-    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const [path, query] = link.getAttribute('href').slice(1).split('?');
-    const section = new URLSearchParams(query || '').get('section');
-    const current = (location.hash || '').replace(/^#/, '').split('?')[0];
-    if (!section || path !== current || !document.getElementById(section)) return;
-    e.preventDefault();
-    try { history.replaceState(null, '', link.getAttribute('href')); } catch {}
-    goToSection(section);
+    if (!plainClick(e)) return;
+    const link = e.target.closest?.('a[href]');
+    if (!link) return;
+    if (link.matches('.top-back') && document.documentElement.dataset.view === 'reader') {
+      // Back retraces the steps taken here, then returns to the app's page that opened the chapter, as it was left.
+      const from = (() => { try { const u = new URL(document.referrer); return inApp && u.origin === location.origin && !/\/breakdowns\//.test(u.pathname); } catch { return false; } })();
+      if (Place.steps() > 0 || (from && history.length > 1)) { e.preventDefault(); history.back(); }
+      return;
+    }
+    if (link.matches('[data-turn]')) { e.preventDefault(); Place.turn(link.getAttribute('href')); return; }
+    // The same section link pressed twice: the address does not change, so go there directly.
+    if (link.getAttribute('href') === location.hash) { const id = new URLSearchParams(location.hash.split('?')[1] || '').get('section'); if (id && goToSection(id)) e.preventDefault(); }
   });
-  // Reading progress bar: one update per frame, page height measured only when it can change.
+  window.addEventListener('dom:open-deep', e => openDeep(e.detail, true));
+  // Reading progress: one update per frame.
   const bar = document.getElementById('scroll-progress');
-  let maxScroll = 0, framePending = false;
-  const measure = () => { maxScroll = document.documentElement.scrollHeight - window.innerHeight; };
-  const paint = () => { framePending = false; bar.style.transform = `scaleX(${maxScroll > 0 ? Math.min(1, window.scrollY / maxScroll) : 0})`; };
-  function updateProgress() { measure(); paint(); }
+  let framePending = false;
+  const paint = () => { framePending = false; bar.style.transform = `scaleX(${shown ? Place.progress() : 0})`; };
   const onScroll = () => { if (!framePending) { framePending = true; requestAnimationFrame(paint); } };
   window.addEventListener('hashchange', navigate);
   window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize', updateProgress, {passive:true});
-  if (window.ResizeObserver) new ResizeObserver(measure).observe(main);
+  window.addEventListener('resize', onScroll, {passive:true});
   navigate();
 })();

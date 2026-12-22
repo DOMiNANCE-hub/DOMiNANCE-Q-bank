@@ -10,17 +10,22 @@
 
   // ---------- small notices ----------
   let toast = null, toastTimer = 0;
-  function notify(html, {action, onAction, persist} = {}) {
+  let standing = null;   // a lasting notice (an update is ready) comes back after a short one has gone
+  function notify(html, options = {}) {
+    const {action, onAction, persist} = options;
     toast?.remove(); clearTimeout(toastTimer);
-    toast = document.createElement('div');
-    toast.className = 'dom-toast';
-    toast.setAttribute('role', 'status');
-    toast.innerHTML = `<span>${html}</span>` + (action ? `<button type="button">${action}</button>` : '') + '<button type="button" class="dom-toast-close" aria-label="Dismiss">✕</button>';
-    if (action) toast.querySelector('button').addEventListener('click', onAction);
-    toast.querySelector('.dom-toast-close').addEventListener('click', () => toast.remove());
-    document.body.append(toast);
-    if (!persist) toastTimer = setTimeout(() => toast?.remove(), 5000);
+    if (persist) standing = [html, options];
+    const mine = toast = document.createElement('div');
+    mine.className = 'dom-toast';
+    mine.setAttribute('role', 'status');
+    mine.innerHTML = `<span>${html}</span>` + (action ? `<button type="button">${action}</button>` : '') + '<button type="button" class="dom-toast-close" aria-label="Dismiss">✕</button>';
+    const gone = () => { mine.remove(); if (toast === mine) { toast = null; if (persist) standing = null; else if (standing) notify(...standing); } };
+    if (action) mine.querySelector('button').addEventListener('click', () => { if (!persist) gone(); onAction(); });
+    mine.querySelector('.dom-toast-close').addEventListener('click', gone);
+    document.body.append(mine);
+    if (!persist) toastTimer = setTimeout(gone, 5000);
   }
+  window.DOMNotify = notify;
   window.addEventListener('offline', () => notify('You’re offline. Chapters you’ve opened or saved still work.'));
   window.addEventListener('online', () => notify('Back online.'));
 
@@ -82,6 +87,23 @@
     if (!failed) write('dom-offline-saved', bundle().search || '1');
     return failed;
   }
+
+  // After an update, chapters saved on this device are replaced by their new version, in the background.
+  async function refreshSaved() {
+    if (!supported || !navigator.onLine || navigator.connection?.saveData) return;
+    const cache = await caches.open('dom-content');
+    const name = path => (path.match(/([\w-]+)\.[0-9a-f]+\.js$/) || [])[1];
+    const now = new Map(allFiles().filter(name).map(f => [name(f), new URL(f, document.baseURI).pathname]));
+    for (const key of await cache.keys()) {
+      const path = new URL(key.url).pathname, slug = /\/content\//.test(path) && name(path), latest = now.get(slug);
+      if (!latest || latest === path) continue;
+      try {
+        if (!(await cache.match(latest))) { const r = await fetch(latest); if (!r.ok) continue; await cache.put(latest, r); }
+        await cache.delete(key);
+      } catch { return; }   // the connection went: the saved version stays and this runs again next time
+    }
+  }
+  window.addEventListener('load', () => setTimeout(() => refreshSaved().catch(() => {}), 4000));
 
   // The "Study offline" card on the CVS home page (app.js leaves an empty #offline-card).
   async function mountCard() {

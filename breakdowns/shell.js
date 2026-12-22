@@ -34,6 +34,9 @@
     pulse: svg('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/>', 1.8),
     lungs: svg('<path d="M12 4v9M12 11l-3 2M12 11l3 2"/><path d="M8.5 7C6 7 3 11 3 16c0 2.5 1.5 4 3.5 4S10 18.5 10 16v-4.5C10 9 9.5 7 8.5 7ZM15.5 7C18 7 21 11 21 16c0 2.5-1.5 4-3.5 4S14 18.5 14 16v-4.5C14 9 14.5 7 15.5 7Z"/>', 1.8),
     list: svg('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>', 2),
+    mark: svg('<path d="M6 3h12v18l-6-4.5L6 21Z"/>'),
+    more: svg('<path d="M5 12h.01M12 12h.01M19 12h.01"/>', 3.4),
+    pen: svg('<path d="m9 15-4 4H3v-2l4-4M8 12l8-8 5 5-8 8zM12 20h9"/>'),
     down: svg('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', 2)
   };
 
@@ -63,25 +66,27 @@
 
   // ---------- the way back into the app ----------
   // The app opens a chapter as /breakdowns/?back=%23%2Fhb2%2Fphysiology%2Fstudy%2Fcardiac-cycle#/physiology/cvs/cardiac-cycle
-  const back = (() => { const b = new URLSearchParams(location.search).get('back') || ''; return /^#\/[\w./~-]*$/.test(b) ? b : ''; })();
+  const back = (() => { const b = new URLSearchParams(location.search).get('back') || ''; return inApp && /^#\/[\w./~?=&,%-]*$/.test(b) ? b : ''; })();
   // The app's page for this chapter: chapter ids are the app's topic ids.
   function appTopic(subject, slug) {
     if (!inApp || !subject?.app) return '';
-    const course = (back.match(/^#\/(.+)\/study(\/|$)/) || [])[1] || subject.app.course;
+    const course = (back.match(/^#\/([\w./~-]+)\/(?:study|summary|check)(?:[/?]|$)/) || [])[1] || subject.app.course;
     return '/#/' + course + '/study' + (slug && subject.app.topics ? '/' + slug : '');
   }
 
   // ---------- header and tab bar ----------
   const bar = document.querySelector('.topbar');
   const TABS = [['home', 'Home', 'home'], ['study', 'Study', 'study'], ['qbank', 'Q Bank', 'qbank'], ['flashcards', 'Flashcards', 'cards'], ['arena', 'Arena', 'arena']];
-  // page: {crumbs: [{label, href}], back: href, view: 'library' | 'reader' | 'test'}
+  // page: {crumbs: [{label, href}], back: href, view: 'library' | 'reader' | 'test', title, sub}  (title and sub: the reader)
   function setPage(page) {
     reading = page.view === 'reader';
     applyTheme();
     root.dataset.view = page.view;
     const crumbs = (inApp ? [{label: 'Study', href: '/#/study'}] : []).concat(page.crumbs || []);
     const up = page.back || (crumbs.length ? crumbs[crumbs.length - 1].href : '');
-    bar.querySelector('.topbar-lead').innerHTML = up
+    bar.querySelector('.topbar-lead').innerHTML = page.view === 'reader'
+      ? `<a class="top-back" href="${esc(up)}" aria-label="Back">${icons.back}</a><button type="button" class="reader-title" aria-haspopup="dialog" aria-label="${esc(page.title)}. Contents"><span class="rt-name">${esc(page.title)}</span><small>${esc(page.sub)}</small></button>`
+      : up
       ? `<a class="top-back" href="${esc(up)}" aria-label="Back">${icons.back}</a><nav class="breadcrumb" aria-label="Breadcrumb">${crumbs.map(c => `<a href="${esc(c.href)}">${esc(c.label)}</a>`).join('<span class="sep" aria-hidden="true">›</span>')}</nav>`
       : '<a class="brand" href="#/" aria-label="DOMiNANCE Breakdowns home"><span class="brand-word">DOM<i>i</i>NANCE</span></a>';
     let tabs = document.querySelector('.tabbar');
@@ -98,7 +103,7 @@
   // ---------- bringing saved progress from the old address ----------
   // Browsers keep each address's saved data apart. The old address passes this site's own records in the part of
   // the link after "#", which is never sent to a server; the app's copy adds them to what it already has.
-  const MOVABLE = /^dom-(completed|last|depth|library-view|reader-(mode|scale|width|space|bg)|last-section-[a-z0-9-]+|test-[a-z0-9-]+)$/;
+  const MOVABLE = /^dom-(completed|last|places|later|deep|depth|library-view|reader-(scale|width|space|font|bg)|last-section-[a-z0-9-]+|test-[a-z0-9-]+)$/;
   const parse = v => { try { return JSON.parse(v); } catch { return null; } };
   function pack() {
     const out = {};
@@ -113,7 +118,11 @@
     const a = parse(mine), b = parse(value);
     if (key === 'dom-completed' && Array.isArray(b)) write(key, JSON.stringify([...new Set([...(Array.isArray(a) ? a : []), ...b])]));
     else if (key === 'dom-last' && (b?.at || 0) > (a?.at || 0)) write(key, value);
-    else if (key.startsWith('dom-test-') && b && typeof b === 'object') {
+    else if ((key === 'dom-places' || key === 'dom-later') && b && typeof b === 'object') {
+      const all = {...a}, when = x => Number(x?.at ?? x) || 0;   // each chapter keeps its newer record
+      for (const [slug, x] of Object.entries(b)) if (!Object.hasOwn(all, slug) || when(x) > when(all[slug])) all[slug] = x;
+      write(key, JSON.stringify(all));
+    } else if (key.startsWith('dom-test-') && b && typeof b === 'object') {
       const best = Math.max(a?.best ?? -1, b.best ?? -1);
       write(key, JSON.stringify({...b, ...a, run: a?.run || b.run || null, ...(best >= 0 ? {best} : {})}));
     }

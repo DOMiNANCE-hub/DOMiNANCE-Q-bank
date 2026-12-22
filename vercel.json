@@ -28,9 +28,11 @@
       ]
     }
   ],
-  "git": {
-    "deploymentEnabled": {
-      "steeplechase": false
+  "redirects": [
+    {
+      "source": "/breakdowns",
+      "destination": "/breakdowns/",
+      "permanent": false
     }
-  }
+  ]
 }

@@ -56,7 +56,7 @@
     });
     document.body.append(viewer);
     document.documentElement.classList.add('video-open');
-    try { history.pushState({domSheet: 'video'}, ''); } catch { /* back button closes nothing */ }
+    try { history.pushState({...history.state, domSheet: 'video'}, ''); } catch { /* back button closes nothing */ }
     viewer.querySelector('.vv-close').focus({preventScroll: true});
   }
   window.addEventListener('popstate', () => closeVideo(true));
