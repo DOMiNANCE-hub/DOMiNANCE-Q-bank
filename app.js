@@ -63,6 +63,11 @@
     cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l13-4 4 13-13 4Z M9 20l11 1 1-12"/></svg>',
     arena: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0z M7 6H3q0 7 5 7m9-7h4q0 7-5 7M12 15v5m-4 0h8"/></svg>',
     sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h5m4 0h7M4 17h10m4 0h2 M9 4h4v6H9z M14 14h4v6h-4Z"/></svg>',
+    find: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.8 3.7-6 7.5-6s6.7 2.2 7.5 6"/></svg>',
+    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+    mark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11v16.5l-5.5-4-5.5 4z"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7M9.5 11.5 12 14l2.5-2.5M11 18.5h2"/></svg>',
     timer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M12 2.5V6"/></svg>',
     chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8.5 16v-4M12.5 16V8M16.5 16v-6"/></svg>',
@@ -131,42 +136,36 @@
 
   /* ---------- main tabs ---------- */
   const TABS = [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'study', label: 'Study', icon: 'study' }, { id: 'qbank', label: 'Q Bank', icon: 'qbank' }, { id: 'flashcards', label: 'Flashcards', icon: 'cards' }, { id: 'arena', label: 'Arena', icon: 'arena' }];
-  // Which tab is lit, or '' where the bar stays out of the way (setup, quiz, results, Steeplechase stations, ticked topics).
+  // The lit tab, or '' where the bar stays out of the way (setup, quiz, results, Steeplechase stations, ticked topics).
   function navTab(r) {
     if (r.view === 'home') return r.year ? 'home' : '';
-    if (r.view === 'flashcards' && r.mode) return '';
-    if (TABS.some(t => t.id === r.view)) return r.view;
-    if (['sem', 'courseSemesters', 'course', 'topic'].includes(r.view)) return S.tab;
-    if (r.view === 'progress') return 'home';
-    if (r.view === 'sc') return r.scTop ? '' : S.tab; // menus keep the bar, stations do not
-    return r.view === 'topics' && !getSel(r).length ? S.tab : '';
+    if (r.view === 'flashcards') return r.mode ? '' : 'flashcards';
+    if (['setup', 'quiz', 'results', 'review'].includes(r.view) || (r.view === 'sc' && r.scTop) || (r.view === 'topics' && getSel(r).length)) return '';
+    return nav.tab();
   }
   function navHtml(tab) {
-    return tab ? '<nav class="tabbar" aria-label="Main">' + TABS.map(t => '<a href="#/' + t.id + '" aria-label="' + t.label + '"' + (t.id === tab ? ' aria-current="page"' : '') + '>' + I[t.icon] + (t.id === tab ? '<span>' + t.label + '</span>' : '') + '</a>').join('') + '</nav>' : '';
+    return tab ? '<nav class="tabbar" aria-label="Main"><i class="pill" aria-hidden="true"></i>' + TABS.map(t => '<a href="#/' + t.id + '" data-tab="' + t.id + '" aria-label="' + t.label + '"' + (t.id === tab ? ' aria-current="page"' : '') + '>' + I[t.icon] + (t.id === tab ? '<span>' + t.label + '</span>' : '') + '</a>').join('') + '</nav>' : '';
   }
-
-  // Remember the way in, so the back arrow and the lit tab match where the student came from.
-  // S.tab is the last of Home, Study or Q Bank; S.entry maps a page to the main screen that opened it.
-  function noteWayIn(r, was) {
-    const cur = S.curHash, prev = S.prevHash, keep = t => { S.tab = t; try { sessionStorage.setItem('dq.tab', t); } catch (e) { } };
-    if (r.view !== 'setup') S.from = '';
-    if (['home', 'study', 'qbank', 'progress'].includes(r.view)) { S.entry = {}; keep(r.view === 'progress' ? 'home' : r.view); return; }
-    if (!S.entry) S.entry = {};
-    if (r.course && !S.tab) { let t = ''; try { t = sessionStorage.getItem('dq.tab'); } catch (e) { } keep(['home', 'study', 'qbank'].includes(t) ? t : r.view === 'topic' ? 'study' : 'qbank'); }
-    if (!was || !prev || prev === cur) return;
-    if (['home', 'study', 'qbank', 'progress'].includes(was.view)) S.entry[cur] = prev;
-    else if (r.view === 'sc' && cur === prev + '/mcq') S.entry[cur] = S.entry[prev];
-    else if (cur.indexOf(prev + '/') === 0) delete S.entry[cur]; // opened from its own parent page
-  }
+  // Tabs, Back, swiping and what each page had open live in nav.js.
+  const snaps = {};
+  const nav = window.DQNav({
+    tabs: TABS.map(t => t.id), still: () => reduceMotion(),
+    covers: h => ['topic', 'setup'].includes(parseHash(h).view),
+    base: h => h.replace(/\/setup$|\/study\/[^/]+$/, ''),
+    // the tab an address belongs to when it is opened from outside; '' keeps the tab in use
+    tabFor: h => { const v = parseHash(h).view; return TABS.some(t => t.id === v) ? v : v === 'topics' || v === 'setup' ? 'qbank' : ['quiz', 'results', 'review', 'sc'].includes(v) ? '' : 'home'; },
+    preview: t => snaps[t] || (t === 'qbank' && S.route && S.route.year ? viewQBank(S.route) : wrap(t === 'home' ? '<div class="topbar"></div>' : '<header class="topbar"><h1 class="tabtitle">' + TABS.find(x => x.id === t).label + '</h1></header>')),
+    show: how => route(how)
+  });
 
   /* ---------- routing ---------- */
-  function parseHash() {
-    const h = (location.hash || '').replace(/^#\/?/, '');
+  function parseHash(from) {
+    const h = ((from != null ? from : location.hash) || '').replace(/^#\/?/, '');
     const seg = h ? h.split('/').filter(Boolean) : [];
     if (!seg.length) return { view: 'init' };
     if (seg[0] === 'flashcards') return { view: 'flashcards', deck: seg[1] || '', mode: seg[2] === 'review' || seg[2] === 'practice' ? seg[2] : '' };
     if (TABS.some(t => t.id === seg[0])) return { view: seg[0] };
-    if (seg[0] === 'progress') return { view: 'progress' };
+    if (['progress', 'profile', 'settings'].includes(seg[0])) return { view: seg[0] };
     if (seg[0] === 'quiz') return { view: 'quiz' };
     if (seg[0] === 'results') return { view: 'results' };
     if (seg[0] === 'review') return { view: 'review' };
@@ -193,7 +192,10 @@
     else if (seg[i + 1]) { r.sys = seg[i + 1]; if (seg[i + 2] === 'setup') r.view = 'setup'; }
     return r;
   }
-  function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+  const go = (hash, opt) => nav.go(hash, opt), swap = hash => nav.swap(hash);
+  // Which class and semester a page belongs to. This keeps the app tidy for students; it is not a lock, because the
+  // question files themselves can be downloaded by anyone who knows their address.
+  function mineOnly(r) { const y = myYear(); return !y || !r.year || (r.year === y && (!r.sem || r.sem === semOf(yearById(y)).id)); }
   /* ---------- sound (Web Audio, no files) ---------- */
   const SND = (() => {
     let ctx = null;
@@ -217,36 +219,35 @@
     return { on, set, play: k => { if (on() && fx[k]) try { fx[k](); } catch (e) { } }, unlock: () => { try { ac(); } catch (e) { } } };
   })();
   function clearBubbles() { clearTimeout(S.bubbleT); document.querySelectorAll('.bubble,.floaty').forEach(b => b.remove()); }
-  async function route() {
-    if (!S.catalog) return; // still loading; boot calls route() when ready
+  async function route(how) {
+    if (!S.catalog) return; // still loading; boot starts navigation when ready
     stopTimer(); clearBubbles(); if (window.DQSC) window.DQSC.stop();
-    S.sheet = null; S.inlineErr = '';
-    const r = parseHash();
-    if (r.view === 'init') {
-      location.replace('#/home');
-      return;
-    }
+    const was = S.route, entry = nav.entry(), r = parseHash(entry.h), shown = $app.querySelector(':scope > .wrap');
+    if (how === 'tab' && was && shown && S.shownTab) snaps[S.shownTab] = shown.outerHTML.replace(/ id="[^"]*"/g, '');
+    S.shownTab = nav.tab();
+    S.sheet = entry.sheet || null; S.inlineErr = '';
     const mine = myYear();
-    if (r.view === 'progress' || TABS.some(t => t.id === r.view)) {
+    if (['progress', 'profile', 'settings'].includes(r.view) || TABS.some(t => t.id === r.view)) {
       if (mine) r.year = mine;
-      else if (r.view !== 'home') { location.replace('#/home'); return; } // choose a class first
+      else if (r.view !== 'home') { swap('#/home'); return; } // choose a class first
     }
-    if (r.year && (!yearById(r.year) || yearById(r.year).status !== 'live')) { location.replace('#/home'); return; } // years marked 'soon' (e.g. HB1 while its content is rebuilt) cannot be opened
-    // a shared course link also settles the class of someone who has not chosen one yet
-    if (r.year && (r.view === 'year' || r.view === 'sem' || !mine)) store.set('dq.year', r.year);
-    if (r.sem) store.set('dq.sem.' + r.year, r.sem); // Home and Q Bank reopen the semester last used
-    if (r.view === 'year') r.view = 'home'; // #/hb2 opens Home for that class
-    // the setup sheet slides over the topic list, so the list keeps its place underneath
-    const was = S.route, over = v => v === 'topics' || v === 'setup';
-    S.still = !!was && over(was.view) && over(r.view) && was.view !== r.view && selKey(was) === selKey(r) && was.sys === r.sys;
+    if (r.year && (!yearById(r.year) || yearById(r.year).status !== 'live')) { swap('#/home'); return; } // years marked 'soon' cannot be opened
+    // a shared link also settles the class and semester of someone who has not chosen yet
+    if (r.year && !mine) { store.set('dq.year', r.year); if (r.sem) store.set('dq.sem.' + r.year, r.sem); }
+    const scRun = r.view === 'sc' && r.scTop === 'run' ? (store.get('dq.sc.run', null) || {}).route : null;
+    if (!mineOnly(r) || (scRun && !mineOnly(scRun))) { S.route = { view: 'other', year: mine, to: scRun || r }; render(); nav.settled(0); return; }
+    if (r.view === 'year' || r.view === 'sem') { swap('#/home'); return; } // the old class and semester pages are Home now
+    // a sheet or panel slides over its page, so the page keeps its place underneath
+    const over = v => v === 'topics' || v === 'setup', base = v => v === 'course' || v === 'topic';
+    S.still = how === 'stay' || (!!was && ((over(was.view) && over(r.view) && was.view !== r.view && selKey(was) === selKey(r) && was.sys === r.sys) || (base(was.view) && base(r.view) && courseKeyOf(was) === courseKeyOf(r)) || (S.curHash === entry.h && how !== 'tab')));
+    S.focusBack = was && was.view === 'topic' && r.view === 'course' ? was.topic : '';
     if (r.view === 'setup' && (!was || was.view !== 'setup')) S.moreOpts = false;
-    S.prevHash = S.curHash; S.curHash = location.hash;
-    noteWayIn(r, was);
+    S.curHash = entry.h;
     S.route = r;
     if (r.course) {
       const year = yearById(r.year), sem = r.sem ? (year.semesters || []).find(s => s.id === r.sem) : null;
       const course = coursesFor(year, sem).find(c => c.id === r.course);
-      if (!course || course.status !== 'live') { go(baseHash(r, 'year')); return; }
+      if (!course || course.status !== 'live') { swap('#/home'); return; }
       if (r.view !== 'courseSemesters' && r.view !== 'sc') {
         if (!S.cache[courseKeyOf(r)] && !S_loading[courseKeyOf(r)] && S.prefetchTok) { S.prefetchTok.abort(); S.prefetchTok = null; } // your tap beats background preloading
         if (!S.cache[courseKeyOf(r)]) $app.innerHTML = wrap('<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading ' + esc(course.title) + ' questions…</div>');
@@ -254,24 +255,27 @@
         try { await loadCourseOnce(courseKeyOf(r), selectedCourse); } catch (e) { $app.innerHTML = '<div class="wrap"><p class="banner">Questions could not load. Check your connection and refresh.</p></div>'; return; }
       }
     }
-    if (['study', 'course', 'topic'].includes(r.view)) { await loadStudyLinks(); if (S.route !== r) return; }
-    if (r.view === 'flashcards') { try { await loadCards(); } catch (e) { $app.innerHTML = wrap(tabHead('Flashcards') + '<p class="banner">Flashcards could not load. Check your connection and refresh.</p>') + navHtml('flashcards'); return; } if (S.route !== r) return; window.DQCards.enter(); }
+    if (['home', 'course', 'topic'].includes(r.view)) { await loadStudyLinks(); if (S.route !== r) return; }
+    if (r.view === 'study') { try { await Promise.all([loadStudyLinks(), loadStudy()]); if (S.route === r) await window.DQStudy.ready(r); } catch (e) { if (S.route === r) { $app.innerHTML = wrap(tabHead('Study') + '<p class="banner">Study could not load. Check your connection and refresh.</p>') + navHtml('study'); nav.lit(); } return; } if (S.route !== r) return; }
+    if (r.view === 'flashcards') { try { await loadCards(); } catch (e) { $app.innerHTML = wrap(tabHead('Flashcards') + '<p class="banner">Flashcards could not load. Check your connection and refresh.</p>') + navHtml('flashcards'); nav.lit(); return; } if (S.route !== r) return; if (how !== 'stay') window.DQCards.enter(); }
     if (r.view === 'progress') {
       $app.innerHTML = wrap(progressHead() + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading your progress…</div>');
       await Promise.all(recordedCourses(r.year).map(ck => loadCourseOnce(ck, courseObj(routeFromKey(ck))).catch(() => null)));
       if (S.route !== r) return;
     }
-    if (r.view === 'sc') { if (!(await scRefresh(true))) return; window.scrollTo(0, 0); return; }
+    if (r.view === 'sc') { if (!(await scRefresh(true)) || S.route !== r) return; nav.settled(entry.y); return; }
     if (r.view === 'quiz' && !S.attempt) {
       // page was reloaded mid-quiz (phone dropped the tab): reopen the latest saved quiz instead of dumping the student on Home
-      const last = savedAttempts().sort((x, y) => (y.savedAt || 0) - (x.savedAt || 0))[0];
+      const last = savedAttempts().filter(a => mineOnly(a.route)).sort((x, y) => (y.savedAt || 0) - (x.savedAt || 0))[0];
       if (last && last.courseKey && !S.autoResumed) { S.autoResumed = true; const b = document.createElement('button'); b.dataset.a = 'resume'; b.dataset.k = slotOf(last); b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); return; }
-      go('#/home'); return;
+      nav.back(); return;
     }
-    if ((r.view === 'results' || r.view === 'review') && !S.last) { go('#/home'); return; }
+    if ((r.view === 'results' || r.view === 'review') && !S.last) { nav.back(); return; }
     render();
-    if (!S.still) window.scrollTo(0, 0);
-    if (r.year && (r.view === 'home' || r.view === 'qbank' || r.view === 'sem')) prefetchCourses(r);
+    nav.settled(entry.y);
+    if (S.focusBack) { const el = document.querySelector('[data-topic="' + CSS.escape(S.focusBack) + '"]'); if (el) el.focus({ preventScroll: true }); }
+    if (S.afterRoute) S.afterRoute();
+    if (r.year && (r.view === 'home' || r.view === 'qbank')) prefetchCourses(r);
     if (r.view === 'quiz') startTimer();
   }
 
@@ -392,26 +396,28 @@
   function openAdminReports() { location.assign('./reports.html'); }
   function adminMenuAvailable() { return !!S.route && !['quiz','sc'].includes(S.route.view) && !S.sheet; }
   // The logo is on Home only. Each main tab has its own title (tabHead); pages inside a tab start with the back arrow.
-  const SETBTN = '<button class="iconbtn" data-a="appearance" aria-label="Class and appearance">' + I.sliders + '</button>';
+  const SETBTN = '<button class="iconbtn" data-a="appearance" aria-label="Appearance">' + I.sliders + '</button>';
   function topbar() {
     if (S.route && S.route.view !== 'home') return '';
     return '<header class="topbar"><a class="brand" href="#/home" style="-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" aria-label="DOMiNANCE home"><span class="word" aria-hidden="true">DOM<i>i</i>NANCE</span></a>' + SETBTN + '</header>';
   }
-  function tabHead(title) { return '<header class="topbar"><h1 class="tabtitle">' + title + '</h1>' + SETBTN + '</header>'; }
+  function tabHead(title, right) { return '<header class="topbar"><h1 class="tabtitle">' + title + '</h1>' + (right || SETBTN) + '</header>'; }
   function crumbs(items) {
-    const parent = (S.entry || {})[S.curHash] || (items.length > 1 ? items[items.length - 2].href : '#/home');
+    const parent = items.length > 1 ? items[items.length - 2].href : '#/home';
     const up = items.slice(0, -1);
-    return '<nav class="crumbs" aria-label="Breadcrumb"><a class="back" href="' + parent + '" aria-label="Back">' + I.back + '</a>' +
+    return '<nav class="crumbs" aria-label="Breadcrumb"><a class="back" data-a="back" href="' + parent + '" aria-label="Back">' + I.back + '</a>' +
       up.map((it, i) => '<a href="' + it.href + '">' + esc(it.label) + '</a>' + (i < up.length - 1 ? '<span class="sep">›</span>' : '')).join('') + '</nav>';
   }
   function trail(r, upto) {
-    const year = yearById(r.year), tab = TABS.find(t => t.id === S.tab) || TABS[0], out = [{ label: tab.label, href: '#/' + tab.id }];
+    const year = yearById(r.year), tab = TABS.find(t => t.id === nav.tab()) || TABS[0], out = [{ label: tab.label, href: '#/' + tab.id }];
     if (upto === 'year') return out;
     if (upto === 'sem') { const sem = year.semesters.find(s => s.id === r.sem); return out.concat({ label: sem ? sem.title : r.sem, href: '#/' + year.id + '/' + r.sem }); }
     const root = courseRootObj(r);
-    out.push({ label: root.title, href: baseHash(r, 'courseLanding') });
+    // in the Q Bank a course opens on its questions, so there is no course page in between
+    const direct = nav.tab() === 'qbank' && upto !== 'courseLanding' && upto !== 'course';
+    if (!direct || root.semesters) out.push({ label: root.title, href: baseHash(r, 'courseLanding') });
     if (upto === 'courseLanding') return out;
-    if (r.courseSem) {
+    if (r.courseSem && !direct) {
       const sem = (root.semesters || []).find(s => s.id === r.courseSem);
       out.push({ label: sem ? sem.title : r.courseSem, href: baseHash(r, 'course') });
     }
@@ -440,14 +446,9 @@
   function savedAttempts() { return store.keys('dq.save.').map(k => store.get(k, null)).filter(a => a && a.qids && !a.finished && courseFromKey(a.courseKey || '')); }
   function myYear() { const y = store.get('dq.year', null); return y && yearLive(y) ? y : null; }
   function semOf(y) { return y.semesters ? y.semesters.find(s => s.id === store.get('dq.sem.' + y.id, '')) || y.semesters[0] : null; }
-  function semSwitch(y) {
-    if (!y.semesters) return '';
-    const cur = semOf(y).id;
-    return '<div class="seg semseg" role="group" aria-label="Semester">' + y.semesters.map(s => '<button data-a="setsem" data-v="' + esc(s.id) + '" aria-pressed="' + (s.id === cur) + '">' + esc(s.title) + '</button>').join('') + '</div>';
-  }
   function yearLive(id) { const y = yearById(id); return !!y && y.status === 'live'; }
   function resumeCards(filterKey, exceptKey) {
-    const list = savedAttempts().filter(a => (!filterKey || a.courseKey === filterKey) && slotOf(a) !== exceptKey);
+    const list = savedAttempts().filter(a => mineOnly(a.route) && (!filterKey || a.courseKey === filterKey) && slotOf(a) !== exceptKey);
     return list.map(a => {
       const answered = a.qids.filter(id => isAnswered(id, a)).length;
       return '<div class="resume"><div class="txt"><span class="t">Continue: ' + esc(a.courseTitle) + ' · ' + esc(COLL[a.coll]) + '</span><span class="s">' + answered + ' of ' + a.qids.length + ' answered · ' + esc(a.label) + '</span></div>' +
@@ -458,22 +459,26 @@
   /* ---------- views: home / year / semester / course ---------- */
   function installRow() { return window.DQI && !window.DQI.standalone() ? '<button class="installrow" data-a="install"><span class="ii">' + I.phone + '</span><span><b>Install the DOMiNANCE app</b><small>Opens from your home screen, full screen, and works offline</small></span></button>' : ''; }
   function adminFoot() { return '<p class="foot" id="adminShortcut"' + (adminUnlocked() ? '' : ' hidden style="display:none"') + '><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>'; }
+  // First visit: class, then semester where the class has two. The name is optional.
   function viewWelcome() {
-    const years = S.catalog.years.map(y => y.status === 'live'
-      ? '<a class="year" href="#/' + y.id + '"><b>' + esc(y.title) + '</b><span>' + esc(y.subtitle) + '</span></a>'
-      : '<div class="year soon" aria-disabled="true"><b>' + esc(y.title) + '</b><span>' + esc(y.subtitle) + '</span><span class="badge" style="margin-top:6px;align-self:flex-start">Soon</span></div>').join('');
+    const y = S.pickYear && yearById(S.pickYear), name = store.get('dq.name', '');
+    const choices = y ? y.semesters.map(s => '<button class="year" data-a="picksem" data-v="' + esc(s.id) + '"><b>' + esc(s.title.replace(/ semester/i, '')) + '</b><span>semester</span></button>').join('')
+      : S.catalog.years.map(x => x.status === 'live'
+        ? '<button class="year" data-a="pickyear" data-v="' + x.id + '"><b>' + esc(x.title) + '</b><span>' + esc(x.subtitle) + '</span></button>'
+        : '<div class="year soon" aria-disabled="true"><b>' + esc(x.title) + '</b><span>' + esc(x.subtitle) + '</span><span class="badge" style="margin-top:6px;align-self:flex-start">Soon</span></div>').join('');
     return wrap(topbar() + '<section class="hero"><h1>Study, Practise, <span>Excel.</span></h1><p class="lead">Past questions and DOMiNANCE Originals, sorted by topic, with every answer explained.</p></section>' +
-      resumeCards() + '<h2>Choose your year</h2><div class="years">' + years + '</div>' + installRow() + adminFoot(), true);
+      (y ? '' : '<label class="lbl" for="myname">First name (optional)</label><input id="myname" class="tin namein" maxlength="24" autocomplete="given-name" value="' + esc(name) + '">') +
+      '<h2>' + (y ? 'Which semester are you in?' : 'Choose your year') + '</h2><div class="years' + (y ? ' two' : '') + '">' + choices + '</div><p class="empty backsoon">' + (y ? 'You can change this in Settings.' : 'Your name stays on this device.') + '</p>' + installRow() + adminFoot(), true);
   }
   // Suggested first session for each class. Every id here must exist in the catalogue and topic groups.
   const QUICK = { hb2: { course: 'physiology', courseTitle: 'Physiology', coll: 'curated', sys: 'cvs', topic: 'grp-cv-cycle', title: 'Cardiac cycle and heart sounds', art: true },
     hb1: { sem: 'sem1', course: 'bmc', courseTitle: 'Basic Medical Chemistry', coll: 'curated', topic: 'bmc-alkenes', title: 'Alkenes' } };
   const HEART = '<svg class="art" viewBox="0 0 180 180" aria-hidden="true"><defs><linearGradient id="hh-red" x1="0" x2="1" y2=".4"><stop stop-color="#ffb098"/><stop offset=".42" stop-color="#fa5d65"/><stop offset="1" stop-color="#ae213f"/></linearGradient><linearGradient id="hh-blue"><stop stop-color="#c7f1ff"/><stop offset=".5" stop-color="#62b5ff"/><stop offset="1" stop-color="#315ad7"/></linearGradient></defs><circle cx="95" cy="90" r="77" stroke="#ffffff33" fill="none" stroke-dasharray="2 5"/><circle cx="95" cy="90" r="67" fill="#e0edff0a" stroke="#ffffff22"/><path d="M2 95h19l5-10 6 28 6-45 6 26h86l5-12 6 26 6-45 5 32h28" fill="none" stroke="#ffdb77" stroke-width="2"/><g transform="rotate(-12 93 93)"><path d="M60 84V37h15v44" fill="url(#hh-blue)"/><path d="M78 81Q65 25 108 38q21 6 14 43m-28-41-2-17m14 18 4-16m6 21 11-13" stroke="#e94e60" fill="none" stroke-width="10"/><path d="M78 78Q66 25 105 38q22 4 16 43" stroke="url(#hh-red)" fill="none" stroke-width="19"/><path d="M75 70C45 47 37 97 60 115C77 131 107 159 124 146C147 127 143 86 120 70Q102 51 75 70Z" fill="url(#hh-red)"/><path d="M74 78Q63 45 81 55L95 76C107 80 119 110 123 146Q93 119 75 105Q57 98 74 78" fill="#f85466"/><path d="M67 90Q101 95 106 71Q108 57 139 59L141 71Q122 70 120 79Q105 103 72 106Z" fill="#b82143"/><path d="M82 84Q102 50 133 54L138 66Q108 65 102 96Z" fill="url(#hh-blue)"/><path d="M68 86Q89 74 109 99T125 144M107 98L89 103 84 114M112 112L109 124M91 87Q74 104 63 98M120 130L128 122" stroke="#ffd6b3" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M58 75Q45 87 58 102M75 48Q77 40 87 38" stroke="#ffd5c9" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg>';
   function courseGrid(y) {
-    const sem = semOf(y);
-    return '<div class="cgrid">' + coursesFor(y, sem).map(c => ({ href: '#/' + y.id + (sem ? '/' + sem.id : '') + '/' + c.id, title: c.title, seal: courseSeal(c, coursesFor(y, sem)), live: c.status === 'live' })).map(c => {
-      const inner = c.seal + '<span class="ct">' + esc(c.title) + '</span>';
-      return c.live ? '<a class="ccard" href="' + c.href + '">' + inner + '</a>' : '<div class="ccard soon" aria-disabled="true">' + inner + '<span class="cs">Soon</span></div>';
+    const sem = semOf(y), list = coursesFor(y, sem);
+    return '<div class="mycourses">' + list.map(c => {
+      const inner = artOf(c) + '<span class="ct">' + esc(c.title) + '</span>', cls = 'mc c-' + tintOf(c, list);
+      return c.status === 'live' ? '<a class="' + cls + '" href="#/' + y.id + (sem ? '/' + sem.id : '') + '/' + c.id + '">' + inner + '</a>' : '<div class="' + cls + ' soon" aria-disabled="true">' + inner + '<span class="cs">Soon</span></div>';
     }).join('') + '</div>';
   }
   // 'hb2/biochemistry.sem1' → { title, href }
@@ -487,42 +492,106 @@
       .flatMap(ck => { const c = courseFromKey(ck); return c ? (store.get('dq.hist.' + ck, []) || []).map(h => Object.assign({ c }, h)) : []; })
       .sort((a, b) => b.at - a.at).slice(0, limit);
   }
-  function homeHero(saved, year) {
-    const a = saved[0], q = QUICK[year];
-    if (a) {
-      const done = a.qids.filter(id => isAnswered(id, a)).length;
-      return '<section class="hhero">' + (a.route && a.route.course === 'physiology' ? HEART : '') + '<p class="hl">Continue practice</p><h2>' + esc(a.label) + '</h2><p class="hs">' + esc(a.courseTitle) + ' · ' + esc(COLL[a.coll]) + '<br>' + done + ' of ' + a.qids.length + ' answered</p>' +
-        '<div class="ha"><button class="btn" data-a="resume" data-k="' + esc(slotOf(a)) + '">Resume ' + I.arrowR + '</button><button class="hd" data-a="discard" data-k="' + esc(slotOf(a)) + '">Discard</button></div></section>';
+  /* Everything the student started and has not finished, newest first. Only real records count:
+     saved quizzes (Genetics included), a Steeplechase run, and the last Breakdown read. */
+  function unfinished(year, ck) {
+    const out = savedAttempts().filter(a => mineOnly(a.route) && a.route.year === year && (!ck || a.courseKey === ck)).map(a => {
+      const c = courseRootObj(a.route), done = a.qids.filter(id => isAnswered(id, a)).length;
+      return { icon: I[c && c.icon] ? c.icon : 'book', title: a.label, sub: a.courseTitle + ' · ' + COLL[a.coll], done, total: a.qids.length, text: done + ' of ' + a.qids.length + ' answered', at: a.savedAt || 0, act: 'resume', k: slotOf(a), drop: true };
+    });
+    const R = store.get('dq.sc.run', null);
+    if (R && R.v === 2 && R.route && R.keys && mineOnly(R.route) && R.route.year === year && (!ck || courseKeyOf(R.route) === ck)) {
+      const total = R.flat ? R.flat.length : R.keys.length, at = Math.min(total, (R.flat ? R.pos : R.idx) || 0);
+      out.push({ icon: 'microscope', title: R.label, sub: 'Steeplechase', done: at, total, text: (R.flat ? 'Question ' : 'Station ') + Math.min(total, at + 1) + ' of ' + total, at: R.started || 0, act: 'scgo', k: '' });
     }
-    return q ? '<section class="hhero">' + (q.art ? HEART : '') + '<p class="hl">Quick practice</p><h2>' + esc(q.title) + '</h2><p class="hs">' + esc(q.courseTitle) + ' · ' + esc(COLL[q.coll]) + '</p><div class="ha"><button class="btn" data-a="quick">Practise ' + I.arrowR + '</button></div></section>' : '';
+    const b = readingNow(year); if (b && (!ck || b.ck === ck)) out.push({ icon: 'study', title: b.title, sub: 'Breakdown', done: b.pct, total: 100, text: b.left, at: b.at, act: 'read', k: b.href });
+    return out.sort((a, b) => b.at - a.at);
   }
+  // The reader saves the last chapter and section. The time left is worked out from the words after that section.
+  function readingNow(year) {
+    let last = null, seen = []; try { last = JSON.parse(localStorage.getItem('dom-last')); seen = JSON.parse(localStorage.getItem('dom-completed')) || []; } catch (e) { }
+    const ch = last && S.reading && S.reading[last.slug], ck = ch && Object.keys(S.links || {}).find(k => S.links[k].topics.includes(last.slug));
+    if (!ck || routeFromKey(ck).year !== year || !mineOnly(routeFromKey(ck)) || (Array.isArray(seen) && seen.includes(last.slug))) return null;
+    const at = ch.sections.findIndex(x => x[0] === last.id); if (at < 0 || at === ch.sections.length - 1) return null; // finished, or not really started
+    const words = l => l.reduce((n, x) => n + x[1], 0), all = words(ch.sections), rest = words(ch.sections.slice(at)), min = Math.max(1, Math.round(rest / 200));
+    return { ck, slug: last.slug, title: ch.title, pct: Math.round((all - rest) / all * 100), left: 'About ' + min + ' min left', at: last.at || 0, href: readHref(ck, last.slug, last.id) };
+  }
+  const readHref = (ck, slug, sec) => S.links[ck].site.replace('#', '?back=' + encodeURIComponent(location.hash) + '#') + slug + (sec ? '?section=' + encodeURIComponent(sec) : '');
+  const dueCourses = year => recordedCourses(year).filter(ck => mineOnly(routeFromKey(ck))).map(ck => ({ ck, n: dueIds(ck).length, c: courseFromKey(ck) })).filter(x => x.n).sort((a, b) => b.n - a.n);
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  // Arena is not built. When it is, it can set window.DQArena.home() to { title, sub, href } for a live challenge.
+  function arenaNow() { try { const a = window.DQArena && window.DQArena.home && window.DQArena.home(); if (a && a.title && a.href) return a; } catch (e) { } return { title: 'Challenge a friend', sub: 'Opening later', href: '#/arena' }; }
+  function forYou(y) {
+    const open = unfinished(y.id), now = open[0], due = dueCourses(y.id), n = due.reduce((k, x) => k + x.n, 0), cards = cardsDue(), any = recordedCourses(y.id).length, arena = arenaNow();
+    const card = (cls, attr, icon, label, title, sub, bar) => '<button class="fy ' + cls + '" ' + attr + '><span class="fi">' + icon + '</span><span class="fl">' + label + '</span><b>' + esc(title) + '</b><small>' + esc(sub) + '</small>' + (bar == null ? '' : '<i class="fbar" aria-hidden="true"><i style="width:' + Math.max(3, bar) + '%"></i></i>') + '</button>';
+    const first = now ? card('go', 'data-a="' + now.act + '" data-k="' + esc(now.k) + '"', I.play, 'Continue', now.title, now.text, Math.round(now.done / Math.max(1, now.total) * 100))
+      : n ? card('go', due.length === 1 ? 'data-a="reviewdue" data-k="' + esc(due[0].ck) + '"' : 'data-a="sheet" data-v="due"', I.refresh, 'Review', 'Review mistakes', qs(n) + ' due')
+      : any || !QUICK[y.id] ? card('go', 'data-a="go" data-k="#/qbank"', I.play, 'Practise', 'Pick a topic', 'Nothing unfinished')
+      : card('go', 'data-a="quick"', I.play, 'Start', 'Get Started', QUICK[y.id].title);
+    return '<div class="foryou"><div class="fywrap">' + first + (open.length > 1 ? '<button class="more" data-a="sheet" data-v="unfinished" aria-label="' + plural(open.length - 1, 'more unfinished activity').replace('activitys', 'activities') + '. Show all">+' + (open.length - 1) + '</button>' : '') + '</div>' +
+      card('cards', 'data-a="go" data-k="' + (cards ? '#/flashcards/due/review' : '#/flashcards') + '"', I.cards, 'Flashcards', cards ? plural(cards, 'card') + ' due' : 'All caught up', cards ? 'Review now' : 'Open your decks') +
+      card('arena', 'data-a="go" data-k="' + esc(arena.href) + '"', I.arena, 'Arena', arena.title, arena.sub) + '</div>';
+  }
+  function unfinishedRows(list) {
+    return '<div class="tiles">' + list.map(x => '<div class="unf"><button class="tile" data-a="' + x.act + '" data-k="' + esc(x.k) + '">' + seal(x.icon) + '<span class="txt"><b>' + esc(x.title) + '</b><small>' + esc(x.sub) + ' · ' + esc(x.text) + '</small></span>' + I.chev + '</button>' + (x.drop ? '<button class="iconbtn" data-a="discard" data-k="' + esc(x.k) + '" aria-label="Discard ' + esc(x.title) + '">' + I.x + '</button>' : '') + '</div>').join('') + '</div>';
+  }
+  // Locked In is the flashcard status for a card checked right on three days (cards.js, statusOf).
+  function lockedCards() { const c = (store.get('dq.cards', null) || {}).cards || {}, r = store.get('dq.cardrec', {}); return Object.keys(c).filter(id => r[id] && (r[id].v || []).length >= 3 && (r[id].h || '').slice(-3).split('m').length <= 2).length; }
+  function progressCard(y) {
+    const all = recordedCourses(y.id).reduce((s, ck) => { const rec = recOf(ck), k = tally(rec, Object.keys(rec)); return { seen: s.seen + k.seen, ok: s.ok + k.ok }; }, { seen: 0, ok: 0 });
+    const q = store.get('dq.days', {}), c = store.get('dq.carddays', {}), t = dayOf(Date.now()), week = [6, 5, 4, 3, 2, 1, 0].map(k => ({ d: t - k, n: (q[t - k] || 0) + (c[t - k] || 0) })), top = Math.max(DAY_GOAL, ...week.map(x => x.n));
+    const day = d => new Date(d * DAY + 432e5).toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
+    const stat = (v, l) => '<span><b>' + v + '</b><small>' + l + '</small></span>';
+    return '<a class="progcard" href="#/progress" aria-label="My Progress. ' + qs(all.seen) + ' answered. See details"><span class="pstats">' + stat(all.seen, 'Questions answered') + stat(all.seen ? Math.round(all.ok / all.seen * 100) + '%' : '–', 'Accuracy') + stat(lockedCards(), 'Mastered cards') + '</span>' +
+      '<span class="pweek" role="img" aria-label="Last 7 days: ' + week.map(x => day(x.d) + ' ' + x.n).join(', ') + '">' + week.map(x => '<span><i style="height:' + Math.round(x.n / top * 100) + '%"></i><small>' + day(x.d).slice(0, 1) + '</small></span>').join('') + '</span><span class="pmore">' + (all.seen ? 'See details' : 'Answer some questions and your progress will show here') + I.chev + '</span></a>';
+  }
+  function bellNow() { const y = myYear(), cards = cardsDue(), due = y ? dueCourses(y) : [], n = cards + due.reduce((k, x) => k + x.n, 0); return { cards, due, n, mark: dayOf(Date.now()) + ':' + n }; }
+  function homeBar(y) {
+    const b = bellNow(), days = dayStreak(store.get('dq.days', {}), store.get('dq.carddays', {})), name = store.get('dq.name', ''), unread = b.n && store.get('dq.bell', '') !== b.mark;
+    return '<header class="topbar homebar"><a class="brand" href="#/home" style="-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" aria-label="DOMiNANCE home"><span class="word" aria-hidden="true">DOM<i>i</i>NANCE</span></a><span class="hbtns">' +
+      '<a class="streak' + (days ? '' : ' off') + '" href="#/progress" aria-label="' + plural(days, 'day') + ' in a row">' + I.flame + '<b>' + days + '</b></a>' +
+      '<button class="iconbtn bell" data-a="sheet" data-v="bell" aria-label="Notifications' + (unread ? ', new' : '') + '">' + I.bell + (unread ? '<i class="dot" aria-hidden="true"></i>' : '') + '</button>' +
+      '<a class="avatar" href="#/profile" aria-label="Profile">' + (name ? esc([...name][0].toUpperCase()) : I.user) + '</a></span></header>';
+  }
+  function greeting() { const h = new Date().getHours(), name = store.get('dq.name', ''); return (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + (name ? ', ' + name : ''); }
+  const classLabel = y => esc(y.title) + (y.semesters ? ' · ' + esc(semOf(y).title) : '');
   function viewHome(r) {
     const y = r.year && yearById(r.year); if (!y) return viewWelcome();
-    const saved = savedAttempts().sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0)), scores = recentScores(y.id, 3);
-    const st = (y.courses || []).find(c => c.steeplechase === 'live');
-    return wrap(topbar() + '<div class="hello"><h1>' + (saved.length || scores.length ? 'Welcome back' : 'Welcome') + '</h1><button class="classtag" data-a="appearance" aria-label="Class: ' + esc(y.title) + '. Change">' + esc(y.title) + '</button></div>' +
-      homeHero(saved, y.id) +
-      dueTiles(y.id) +
-      '<h2>My courses</h2>' + semSwitch(y) + courseGrid(y) +
-      (saved.length > 1 ? '<h2>Also in progress</h2>' + resumeCards(null, slotOf(saved[0])) : '') +
-      (st ? '<h2>Practical exams</h2><a class="tile" href="#/' + y.id + '/' + st.id + '/sc"><span class="seal t-blue">' + I.microscope + '</span><span class="txt"><b>Steeplechase</b><small>Mock exams and practice stations</small></span>' + I.chev + '</a>' : '') +
-      '<h2>Recent scores</h2>' + (scores.length ? '<div class="tiles">' + scores.map(h => '<a class="tile" href="' + h.c.href + '"><span class="pct">' + h.pct + '%</span><span class="txt"><b>' + esc(h.label) + '</b><small>' + esc(h.c.title) + ' · ' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span>' + I.chev + '</a>').join('') + '</div>'
-        : '<p class="empty">Finish a practice session and your scores will show here.</p>') +
-      '<div class="tiles after"><a class="tile" href="#/progress"><span class="seal t-gold">' + I.pulse + '</span><span class="txt"><b>My Progress</b><small>Accuracy, topics to work on and study days</small></span>' + I.chev + '</a></div>' +
-      installRow() + adminFoot()) + sheetHtml();
+    return wrap(homeBar(y) + '<div class="hello"><h1>' + esc(greeting()) + '</h1><p>' + classLabel(y) + '</p></div>' +
+      '<div class="dash"><div class="dmain"><h2>For You</h2>' + forYou(y) + '<h2>My Courses</h2>' + courseGrid(y) + '</div><div class="dside"><h2>My Progress</h2>' + progressCard(y) + installRow() + adminFoot() + '</div></div>') + sheetHtml();
+  }
+  // One identity: Profile is private and leads to Settings.
+  function viewProfile(r) {
+    const y = yearById(r.year), name = store.get('dq.name', '');
+    const row = (href, icon, t, s) => '<a class="tile" href="' + href + '">' + seal(icon) + '<span class="txt"><b>' + t + '</b><small>' + s + '</small></span>' + I.chev + '</a>';
+    return wrap(crumbs([{ label: 'Home', href: '#/home' }, { label: 'Profile' }]) + '<h1>Profile</h1><section class="idcard"><span class="avatar big" aria-hidden="true">' + (name ? esc([...name][0].toUpperCase()) : I.user) + '</span><div><label class="lbl" for="myname">First name</label><input id="myname" class="tin namein" maxlength="24" autocomplete="given-name" placeholder="Add your name" value="' + esc(name) + '"><p>' + classLabel(y) + '</p></div></section>' +
+      '<div class="tiles">' + row('#/progress', 'pulse', 'My Progress', 'Accuracy, topics to work on, scores and study days') + row('#/settings', 'sliders', 'Settings', 'Class, appearance, sound and motion') + '</div>' +
+      '<h2>Privacy</h2><p class="empty">Only you can see this page. Your name, answers and progress are saved on this device. There are no accounts yet, so nothing moves to another phone.</p><h2>Arena card</h2><p class="empty">Your public card will appear here when Arena opens.</p>') + sheetHtml();
+  }
+  function viewSettings(r) {
+    const y = yearById(r.year), pick = (act, v, label, on, off) => '<button data-a="' + act + '" data-v="' + v + '" aria-pressed="' + on + '"' + (off ? ' disabled' : '') + '>' + label + '</button>';
+    return wrap(crumbs([{ label: 'Profile', href: '#/profile' }, { label: 'Settings' }]) + '<h1>Settings</h1>' +
+      '<div class="field"><span class="lbl">Class</span><div class="seg three">' + S.catalog.years.map(x => pick('setyear', x.id, esc(x.title) + (x.status === 'live' ? '' : '<small>Soon</small>'), x.id === y.id, x.status !== 'live')).join('') + '</div></div>' +
+      (y.semesters ? '<div class="field"><span class="lbl">Semester</span><div class="seg">' + y.semesters.map(s => pick('setsem', esc(s.id), esc(s.title), s.id === semOf(y).id)).join('') + '</div><p class="empty backsoon">Work from your other semester is kept and comes back when you switch.</p></div>' : '') + lookFields()) + sheetHtml();
+  }
+  // A link to another class or semester. Honest about why it does not open, with the way to change it.
+  function viewOther(r) {
+    const to = yearById(r.to.year), mine = yearById(r.year), sem = to.semesters && to.semesters.find(s => s.id === r.to.sem), same = to.id === mine.id;
+    return wrap('<section class="soonbox">' + seal('book', 'blue') + '<h2>This page is for ' + esc(same ? sem.title : to.title) + '</h2><p>You are set to ' + classLabel(mine) + '. You can change this in Settings.</p><a class="btn primary" href="#/home">Go to Home</a><a class="btn" href="#/settings">Open Settings</a></section>');
   }
   // Artwork is decoration: without it the cards still work.
   function courseArt(icon) { return window.DQART ? window.DQART.course(icon) || '' : ''; }
   function tabArt(id) { return window.DQART ? window.DQART.tab(id) : ''; }
   const artOf = c => c.icon === 'heart' ? HEART : courseArt(c.icon); // the heart is also Home's picture
+  const firstColl = c => (c.systems || []).some(s => (s.past || []).length) ? 'past' : 'curated';
   function viewQBank(r) {
     const y = yearById(r.year), sem = semOf(y), all = coursesFor(y, sem), live = all.filter(c => c.status === 'live'), soon = all.filter(c => c.status !== 'live');
     const card = c => {
-      const seen = Object.keys(store.get('dq.rec.' + y.id + (sem ? '.' + sem.id : '') + '/' + c.id, {})).length + (c.semesters || []).reduce((n, s) => n + Object.keys(store.get('dq.rec.' + y.id + (sem ? '.' + sem.id : '') + '/' + c.id + '.' + s.id, {})).length, 0);
-      const sys = c.quizzes ? 'Weekly quizzes and an exam simulation' : c.semesters ? c.semesters.map(s => s.title).join(', ') : (c.systems || []).map(s => s.title).join(', ');
-      return '<a class="cover c-' + tintOf(c, all) + '" href="#/' + y.id + (sem ? '/' + sem.id : '') + '/' + c.id + '">' + artOf(c) + '<span class="at">' + esc(c.title) + '</span><span class="as">' + esc(sys) + '</span><span class="an">' + (seen ? qs(seen) + ' answered' : 'Start') + I.arrowR + '</span></a>';
+      const at = y.id + (sem ? '.' + sem.id : '') + '/' + c.id, count = k => Object.keys(recOf(k)).length;
+      const seen = count(at) + (c.semesters || []).reduce((n, s) => n + count(at + '.' + s.id), 0), sys = c.quizzes ? 'Weekly quizzes and an exam simulation' : c.semesters ? c.semesters.map(s => s.title).join(', ') : (c.systems || []).map(s => s.title).join(', ');
+      return '<a class="cover c-' + tintOf(c, all) + '" href="#/' + y.id + (sem ? '/' + sem.id : '') + '/' + c.id + (c.quizzes || c.semesters ? '' : '/' + firstColl(c)) + '">' + artOf(c) + '<span class="at">' + esc(c.title) + '</span><span class="as">' + esc(sys) + '</span><span class="an">' + (seen ? qs(seen) + ' answered' : 'Start') + I.arrowR + '</span></a>';
     };
-    return wrap(tabHead('Q Bank') + '<p class="lead">Past questions and DOMiNANCE Originals. Pick a course.</p>' + resumeCards() + semSwitch(y) +
+    return wrap(tabHead('Q Bank') + '<p class="lead">Past questions and DOMiNANCE Originals. Pick a course.</p>' + resumeCards() +
       (live.length ? '<div class="covers' + (live.length > 4 ? ' many' : '') + '">' + live.map(card).join('') + '</div>' : '<p class="empty">Courses for this semester are coming soon.</p>') +
       (soon.length ? '<h2>Coming soon</h2><div class="soonrow">' + soon.map(c => '<span>' + seal(I[c.icon] ? c.icon : 'book', tintOf(c, all)) + esc(c.title) + '</span>').join('') + '</div>' : '')) + sheetHtml();
   }
@@ -584,88 +653,76 @@
   function dayStreak(days, cards) { const c = cards || {}, met = d => (days[d] || 0) >= DAY_GOAL || (c[d] || 0) >= DAY_GOAL; let d = dayOf(Date.now()), n = 0; if (!met(d)) d--; while (met(d--)) n++; return n; }
   const qs = n => n + ' question' + (n === 1 ? '' : 's');
   function dueTiles(year) {
-    const list = recordedCourses(year).map(ck => ({ ck, n: dueIds(ck).length, c: courseFromKey(ck) })).filter(x => x.n);
+    const list = dueCourses(year);
     const cards = cardsDue();
-    return list.length || cards ? '<h2>Due for review</h2><div class="tiles">' + (cards ? '<a class="tile" href="#/flashcards/due/review"><span class="seal t-violet">' + I.cards + '</span><span class="txt"><b>Flashcards</b><small>' + cards + ' card' + (cards === 1 ? '' : 's') + ' due today</small></span>' + I.chev + '</a>' : '') + list.map(x => '<button class="tile" data-a="reviewdue" data-k="' + esc(x.ck) + '"><span class="seal t-red">' + I.refresh + '</span><span class="txt"><b>' + esc(x.c.title) + '</b><small>' + qs(x.n) + ' you missed before</small></span>' + I.chev + '</button>').join('') + '</div>' : '';
+    return list.length || cards ? '<h2>Due for review</h2><div class="tiles">' + (cards ? '<a class="tile" href="#/flashcards/due/review"><span class="seal t-violet">' + I.cards + '</span><span class="txt"><b>Flashcards</b><small>' + plural(cards, 'card') + ' due today</small></span>' + I.chev + '</a>' : '') + dueRows(list) + '</div>' : '';
   }
   function startReview(ck, topic) {
     const slot = ck + '~review' + (topic ? '.' + topic : ''), old = store.get(saveKey(slot), null);
     if (old && !old.finished) { resumeSaved(slot); return; }
-    const r = Object.assign(routeFromKey(ck), { coll: 'review' }), from = S.curHash;
+    const r = Object.assign(routeFromKey(ck), { coll: 'review' });
     loadCourseOnce(ck, courseObj(r)).then(d => {
       const ids = dueIds(ck).filter(id => d.byId[id] && (!topic || d.byId[id].topic === topic)).slice(0, REVIEW_MAX);
       if (!ids.length) { toast('Nothing is due right now'); return; }
-      S.route = Object.assign({ view: 'setup' }, r); S.from = from;
+      S.route = Object.assign({ view: 'setup' }, r);
       const t = topic && d.topics.find(x => x.id === topic);
       beginAttempt(buildAttempt(r, shuffle(ids), Object.assign(getSetup(), { timer: 'off' }), t ? t.title : 'Due questions', slot));
     }).catch(() => toast('Review could not load. Check your connection.'));
   }
 
   /* ---------- views: Study (course, then topic, then activity) and My Progress ---------- */
-  function loadStudyLinks() { return S.links ? Promise.resolve() : getJSON('data/study.json').then(j => { S.links = j.breakdowns || {}; }, () => {}); }
+  function loadStudyLinks() { return Promise.all([loadReading(), S.links ? 0 : getJSON('data/study.json').then(j => { S.links = j.breakdowns || {}; }, () => {})]); }
+  const loadReading = () => S.reading ? Promise.resolve() : getJSON('data/reading.json').then(j => { S.reading = j.chapters; }, () => {});
+  let studyLoading = null;
+  function loadStudy() { return window.DQStudy ? Promise.resolve() : studyLoading || (studyLoading = new Promise((ok, no) => { const t = document.createElement('script'); t.src = './study.js'; t.onload = ok; t.onerror = () => { studyLoading = null; no(); }; document.head.appendChild(t); })); }
   function readingFor(ck, t) {
     const b = (S.links || {})[ck]; if (!b || t.sys !== b.system) return [];
-    return (t.includes || [t]).filter(x => b.topics.includes(x.id)).map(x => ({ title: x.title, href: b.site.replace('#', '?back=' + encodeURIComponent(location.hash) + '#') + x.id }));
+    return (t.includes || [t]).filter(x => b.topics.includes(x.id)).map(x => ({ id: x.id, title: ((S.reading || {})[x.id] || x).title, summary: ((S.reading || {})[x.id] || {}).summary }));
   }
-  // Study opens with the last topic read or practised, then a shelf of courses.
-  function studyHero(y) {
-    const last = store.get('dq.last.' + y.id, null), q = QUICK[y.id], c = last && routeFromKey(last.ck), ok = c && c.year === y.id && courseRootObj(c);
-    if (!ok && !q) return '';
-    const href = ok ? baseHash(c, 'course') + '/study/' + last.t : '#/' + [y.id, q.sem, q.course, 'study', q.topic].filter(Boolean).join('/');
-    return '<section class="hhero h-study">' + tabArt('study') + '<p class="hl">' + (ok ? 'Back to your topic' : 'A good place to start') + '</p><h2>' + esc(ok ? last.title : q.title) + '</h2><p class="hs">' + esc(ok ? courseObj(c).title : q.courseTitle) + '</p><div class="ha"><a class="btn" href="' + esc(href) + '">Open topic ' + I.arrowR + '</a></div></section>';
+  // Every topic of a course that has something to open, grouped by system and numbered. The page remembers what is open.
+  function courseSystems(r) {
+    const d = currentData(), ck = courseKeyOf(r), has = new Set([...d.curated, ...d.past].map(q => q.topic)), systems = [];
+    d.topics.forEach(t => { if (!has.has(t.id) && !readingFor(ck, t).length) return; let g = systems.find(x => x.id === t.sys); if (!g) systems.push(g = { id: t.sys, title: t.sysTitle, topics: [] }); g.topics.push(t); });
+    return systems;
   }
-  function viewStudy(r) {
-    const y = yearById(r.year), sem = semOf(y), base = { year: y.id, sem: sem ? sem.id : undefined }, all = coursesFor(y, sem);
-    const books = all.filter(c => c.status === 'live').flatMap(c => (c.semesters || [null]).map(s => {
-      const to = Object.assign({}, base, { course: c.id, courseSem: s ? s.id : undefined }), ck = courseKeyOf(to), b = (S.links || {})[ck], seen = Object.keys(recOf(ck)).length;
-      const sys = b && (c.systems || []).find(x => x.id === b.system);
-      return '<a class="book c-' + tintOf(c, all) + '" href="' + baseHash(to, 'course') + '"><span class="spine">' + (I[c.icon] || I.book) + '</span><span class="txt"><b>' + esc(c.title + (s ? ' · ' + s.title : '')) + '</b><small>' + (sys ? 'Breakdowns for ' + esc(sys.title) + ', and practice' : c.quizzes ? 'Weekly quizzes' : 'Practice by topic') + '</small>' + (seen ? '<small class="n">' + qs(seen) + ' answered</small>' : '') + '</span>' + I.chev + '</a>';
-    }));
-    return wrap(tabHead('Study') + studyHero(y) + dueTiles(y.id) + '<h2>Pick a course, then a topic</h2>' + semSwitch(y) + '<div class="shelf">' + books.join('') + '</div>') + sheetHtml();
-  }
-  // Every topic of a course, grouped by system. The first system starts open.
   function topicList(r) {
-    const d = currentData(), ck = courseKeyOf(r), rec = recOf(ck), today = dayOf(Date.now()), systems = [];
-    const qsBy = {}; [...d.curated, ...d.past].forEach(q => { (qsBy[q.topic] || (qsBy[q.topic] = [])).push(q.id); });
-    d.topics.forEach(t => { if (!qsBy[t.id] && !readingFor(ck, t).length) return; let g = systems.find(x => x.id === t.sys); if (!g) systems.push(g = { id: t.sys, title: t.sysTitle, topics: [] }); g.topics.push(t); });
-    if (systems.length && String(S.openSys || '').indexOf(ck) !== 0 && S.openSys !== '') S.openSys = ck + systems[0].id;
-    const list = g => '<ol class="tlist">' + g.topics.map((t, i) => {
-      const ids = qsBy[t.id] || [], k = tally(rec, ids), due = ids.filter(id => rec[id] && rec[id].due <= today && !facultyHolds.has(id)).length;
-      return '<li><a href="' + baseHash(r, 'course') + '/study/' + esc(t.id) + '"><span class="tn">' + (i + 1) + '</span><span class="txt"><b>' + esc(t.title) + '</b><small>' + (readingFor(ck, t).length ? 'Breakdown · ' : '') + (k.seen ? k.seen + ' of ' + ids.length + ' answered' : qs(ids.length)) + (due ? ' · <em>' + due + ' due</em>' : '') + '</small></span>' + I.chev + '</a></li>';
-    }).join('') + '</ol>';
-    return systems.length > 1 ? systems.map(g => '<details class="sysbox"' + (S.openSys === ck + g.id ? ' open' : '') + ' data-sysbox="' + esc(ck + g.id) + '"><summary><span class="fi">' + sysIcon(g) + '</span><span class="txt"><b>' + esc(g.title) + '</b><small>' + g.topics.length + ' topic' + (g.topics.length === 1 ? '' : 's') + '</small></span>' + I.chev + '</summary>' + list(g) + '</details>').join('') : systems.map(list).join('');
+    const ck = courseKeyOf(r), ui = nav.ui(), all = courseSystems(r), q = norm(ui.q), last = store.get('dq.last.' + r.year, null) || {};
+    if (!ui.open) { const g = all.find(x => last.ck === ck && x.topics.some(t => t.id === last.t)) || all[0]; ui.open = g ? [g.id] : []; }
+    const list = g => '<ol class="tlist">' + g.topics.map((t, i) => !q || norm(t.title + ' ' + (t.includes || []).map(x => x.title).join(' ')).includes(q) ? '<li><a href="' + baseHash(r, 'course') + '/study/' + esc(t.id) + '" data-topic="' + esc(t.id) + '"><span class="tn">' + (i + 1) + '</span><span class="txt"><b>' + esc(t.title) + '</b></span>' + I.chev + '</a></li>' : '').join('') + '</ol>';
+    const shown = all.map((g, i) => ({ g, n: i + 1, html: list(g) })).filter(x => x.html.includes('<li>'));
+    if (!shown.length) return '<p class="empty">No topic matches “' + esc(ui.q || '') + '”.</p>';
+    return all.length > 1 ? shown.map(({ g, n, html }) => '<details class="sysbox"' + (q || ui.open.includes(g.id) ? ' open' : '') + ' data-sysbox="' + esc(g.id) + '"><summary><span class="tn">' + n + '</span><span class="fi">' + sysIcon(g) + '</span><span class="txt"><b>' + esc(g.title) + '</b></span>' + I.chev + '</summary>' + html + '</details>').join('') : shown[0].html;
   }
+  const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   // The course banner and the switch between its topics and its two question collections.
   function courseHead(r) {
-    const d = currentData(), c = courseObj(r), root = courseRootObj(r), y = yearById(r.year), ids = [...d.past, ...d.curated].map(q => q.id), k = tally(recOf(courseKeyOf(r)), ids);
-    const list = coursesFor(y, r.sem ? y.semesters.find(s => s.id === r.sem) : null), on = r.coll || '';
-    const seg = [['', 'Topics', ''], ...['past', 'curated'].filter(x => d[x].length).map(x => [x, x === 'past' ? 'Past questions' : 'Originals', d[x].length])];
-    return '<section class="cband c-' + tintOf(root, list) + '">' + artOf(root) + '<h1>' + esc(c.title) + '</h1><p>' + (k.seen ? k.seen + ' of ' + qs(ids.length) + ' answered' : qs(ids.length)) + '</p>' + (k.seen ? '<div class="cbar"><div style="width:' + Math.max(2, Math.round(k.seen / ids.length * 100)) + '%"></div></div>' : '') + '</section>' + (c.quizzes ? '' :
-      '<nav class="seg cseg" aria-label="' + esc(c.title) + '">' + seg.map(([id, l, n]) => '<a href="' + (id ? baseHash(Object.assign({}, r, { coll: id }), 'topics') : baseHash(r, 'course')) + '"' + (id === on ? ' aria-current="page"' : '') + '>' + l + (n ? '<small>' + n + '</small>' : '') + '</a>').join('') + '</nav>');
+    const d = currentData(), c = courseObj(r), root = courseRootObj(r), y = yearById(r.year), list = coursesFor(y, r.sem ? y.semesters.find(s => s.id === r.sem) : null), on = r.coll || '';
+    const colls = ['past', 'curated'].filter(x => d[x].length);
+    return '<section class="cband c-' + tintOf(root, list) + '">' + artOf(root) + '<h1>' + esc(c.title) + '</h1></section>' + (!on || colls.length < 2 ? '' :
+      '<nav class="seg cseg" aria-label="' + esc(c.title) + '">' + colls.map(x => '<a data-a="swapto" href="' + baseHash(Object.assign({}, r, { coll: x, sys: undefined }), 'topics') + '"' + (x === on ? ' aria-current="page"' : '') + '>' + (x === 'past' ? 'Past questions' : 'Originals') + '<small>' + d[x].length + '</small></a>').join('') + '</nav>');
   }
   const ids0 = (d, topic) => [...d.past, ...d.curated].filter(q => q.topic === topic).map(q => q.id);
   function topicCards(ids) { // flashcards the student saved from these questions
     const c = (store.get('dq.cards', null) || {}).cards || {}, rec = store.get('dq.cardrec', {}), t = dayOf(Date.now()), mine = Object.keys(c).filter(id => ids.includes(c[id].q));
     return { ids: mine, due: mine.filter(id => !rec[id] || rec[id].due <= t).length };
   }
+  // A topic opens over its course: a bottom sheet on phones, a side panel on computers. Only what can be opened is listed.
   function viewTopic(r) {
     const d = currentData(), ck = courseKeyOf(r); if (S.tmap[r.topic]) r.topic = S.tmap[r.topic];
-    const t = d.topics.find(x => x.id === r.topic); if (!t) { setTimeout(() => go(baseHash(r, 'course')), 0); return ''; }
-    S.openSys = ck + t.sys;
-    store.set('dq.last.' + r.year, { ck, t: t.id, title: t.title }); // Study reopens here
-    const cards = topicCards(ids0(d, t.id));
-    const rec = recOf(ck), of = k => d[k].filter(q => q.topic === t.id).map(q => q.id), ids = [...of('past'), ...of('curated')], k = tally(rec, ids), read = readingFor(ck, t);
-    const due = dueIds(ck).filter(id => ids.includes(id)).length, waiting = ids.filter(id => rec[id] && rec[id].due != null).length;
-    const act = (attr, ico, title, sub, n) => '<button class="row" ' + attr + '><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + title + '</span><span class="s">' + sub + '</span><span class="s n">' + n + '</span></span><span class="chev">' + I.chev + '</span></button>';
-    return wrap(crumbs(trail(r, 'course').concat({ label: t.title })) + '<h1>' + esc(t.title) + '</h1>' +
-      (k.seen ? '<p class="lead">' + k.seen + ' of ' + ids.length + ' questions answered. ' + k.pct + '% right last time.</p><div class="tbar" role="img" aria-label="' + k.seen + ' of ' + ids.length + ' answered"><div style="width:' + Math.round(k.seen / ids.length * 100) + '%"></div></div>' : '<p class="lead">You have not practised this topic yet.</p>') +
-      (read.length ? '<h2>Read the Breakdown</h2><div class="tiles">' + read.map(x => '<a class="tile" href="' + esc(x.href) + '"><span class="seal t-violet">' + I.study + '</span><span class="txt"><b>' + esc(x.title) + '</b><small>Explained step by step</small></span>' + I.chev + '</a>').join('') + '</div>' : '') +
-      '<h2>Practise</h2><div class="list">' + ['past', 'curated'].filter(x => of(x).length).map(x => act('data-a="topicgo" data-v="' + x + '"', x === 'past' ? I.archive : I.spark, COLL[x], esc((courseObj(r).collSub || {})[x] || COLL_SUB[x]), qs(of(x).length))).join('') + '</div>' +
-      '<h2>Flashcards</h2>' + (cards.ids.length ? '<div class="list">' + act('data-a="topiccards" data-t="' + esc(t.id) + '"', I.cards, 'Your flashcards', 'Cards you saved from this topic', cards.ids.length + ' card' + (cards.ids.length === 1 ? '' : 's') + (cards.due ? ' · ' + cards.due + ' due' : '')) + '</div>' : '<p class="empty">Tap Save as flashcard after a question, and the card will wait for you here.</p>') +
-      '<h2>Review</h2>' + (due ? '<div class="list">' + act('data-a="reviewdue" data-k="' + esc(ck) + '" data-t="' + esc(t.id) + '"', I.refresh, 'Review what you missed', 'Short and spaced, so it stays with you', qs(due) + ' due') + '</div>'
-        : '<p class="empty">' + (waiting ? qs(waiting) + ' will come back on a later day.' : 'Questions you miss come back here the next day, then after 3 and 7 days.') + '</p>'));
+    const t = d.topics.find(x => x.id === r.topic); if (!t) { setTimeout(() => swap(baseHash(r, 'course')), 0); return ''; }
+    const ui = nav.ui(); if (!ui.open || !ui.open.includes(t.sys)) ui.open = (ui.open || []).concat(t.sys);
+    store.set('dq.last.' + r.year, { ck, t: t.id, title: t.title });
+    const cards = topicCards(ids0(d, t.id)), read = readingFor(ck, t), many = read.length > 1, has = k => d[k].some(q => q.topic === t.id);
+    const row = (tag, icon, title, sub) => '<' + tag + ' class="tile">' + icon + '<span class="txt"><b>' + title + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + I.chev + '</' + tag.split(' ')[0] + '>';
+    const link = (x, sec) => 'a data-read href="' + esc(readHref(ck, x.id, sec).replace(encodeURIComponent(location.hash), encodeURIComponent(baseHash(r, 'course')))) + '"';
+    return '<div inert>' + viewCourse(r) + '</div><div class="overlay flush side" data-a="closesheet"><div class="sheet topicsheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><div class="sshead"><div><h3 id="sh-t" tabindex="-1">' + esc(t.title) + '</h3><p>' + esc(t.sysTitle) + '</p></div><button class="iconbtn" data-a="closesheet" aria-label="Close">' + I.x + '</button></div><div class="tiles">' +
+      read.map(x => row(link(x), seal('study', 'blue'), 'Breakdown', many ? x.title : 'Explained step by step')).join('') +
+      read.filter(x => x.summary).map(x => row(link(x, x.summary), seal('list', 'green'), 'Summary', many ? x.title : 'The chapter essentials')).join('') +
+      ['past', 'curated'].filter(has).map(x => row('button data-a="topicgo" data-v="' + x + '"', seal(x === 'past' ? 'archive' : 'spark', x === 'past' ? 'gold' : 'violet'), x === 'past' ? 'Past Questions' : COLL[x], (courseObj(r).collSub || {})[x] || COLL_SUB[x])).join('') +
+      (cards.ids.length ? row('button data-a="topiccards" data-t="' + esc(t.id) + '"', seal('cards', 'red'), 'Flashcards', 'Cards you saved from this topic') : '') +
+      (window.DQArena && window.DQArena.challenge ? row('a href="' + esc(window.DQArena.challenge(ck, t.id)) + '"', seal('arena', 'gold'), 'Challenge a friend', '') : '') + '</div></div></div>';
   }
-  function progressHead() { return crumbs([{ label: 'Home', href: '#/home' }, { label: 'My Progress' }]) + '<h1>My Progress</h1>'; }
+  function progressHead() { return crumbs([{ label: 'Profile', href: '#/profile' }, { label: 'My Progress' }]) + '<h1>My Progress</h1>'; }
   function viewProgress(r) {
     const y = yearById(r.year), days = store.get('dq.days', {}), today = days[dayOf(Date.now())] || 0, cdays = store.get('dq.carddays', {}), ctoday = cdays[dayOf(Date.now())] || 0, streak = dayStreak(days, cdays), weak = [];
     const list = recordedCourses(y.id).map(ck => {
@@ -683,38 +740,25 @@
       '<p class="empty backsoon">' + (today >= DAY_GOAL || ctoday >= DAY_GOAL ? 'Today counts as a study day.' : 'Answer ' + (DAY_GOAL - today) + (today ? ' more' : '') + ' question' + (DAY_GOAL - today === 1 ? '' : 's') + ' or review ' + (DAY_GOAL - ctoday) + (ctoday ? ' more' : '') + ' flashcard' + (DAY_GOAL - ctoday === 1 ? '' : 's') + ' today for the day to count.') + '</p>' +
       dueTiles(y.id) +
       (weak.length ? '<h2>Work on these</h2><div class="tiles">' + weak.slice(0, 3).map(x => '<a class="tile" href="' + (courseRootObj(routeFromKey(x.ck)).quizzes ? baseHash(routeFromKey(x.ck), 'course') : baseHash(routeFromKey(x.ck), 'course') + '/study/' + esc(x.t.id)) + '"><span class="pct">' + x.pct + '%</span><span class="txt"><b>' + esc(x.t.title) + '</b><small>' + esc(courseFromKey(x.ck).title) + ' · ' + x.ok + ' of ' + x.seen + ' right</small></span><span class="go">Practise</span></a>').join('') + '</div>' : '') +
-      (list.length ? '<h2>By course</h2><div class="tiles">' + list.map(x => '<a class="tile" href="' + link(x) + '"><span class="pct">' + x.pct + '%</span><span class="txt"><b>' + esc(x.c.title) + '</b><small>' + qs(x.seen) + ' answered · ' + x.topics + ' topic' + (x.topics === 1 ? '' : 's') + '</small></span>' + I.chev + '</a>').join('') + '</div>' : '<div class="acts-col"><a class="btn primary" href="#/qbank">Go to Q Bank</a></div>')) + sheetHtml();
+      (list.length ? '<h2>By course</h2><div class="tiles">' + list.map(x => '<a class="tile" href="' + link(x) + '"><span class="pct">' + x.pct + '%</span><span class="txt"><b>' + esc(x.c.title) + '</b><small>' + qs(x.seen) + ' answered · ' + x.topics + ' topic' + (x.topics === 1 ? '' : 's') + '</small></span>' + I.chev + '</a>').join('') + '</div>' : '<div class="acts-col"><a class="btn primary" href="#/qbank">Go to Q Bank</a></div>') + scoresHtml(y.id)) + sheetHtml();
   }
 
-  function courseRows(r, list) {
-    if (!list.length) return '<p class="empty">Courses for this year are coming soon.</p>';
-    return '<div class="list">' + list.map(c => {
-      const ico = courseSeal(c, list);
-      if (c.status !== 'live') return '<div class="row soon" aria-disabled="true"><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + esc(c.title) + '</span><span class="s">Coming soon</span></span></div>';
-      const href = '#/' + r.year + (r.sem ? '/' + r.sem : '') + '/' + c.id;
-      const sys = c.semesters ? 'Choose a semester' : (c.systems || []).map(s => s.title).join(', ');
-      return '<a class="row" href="' + href + '"><span class="ico">' + ico + '</span><span class="txt"><span class="t">' + esc(c.title) + '</span><span class="s">' + esc(sys) + '</span></span><span class="chev">' + I.chev + '</span></a>';
-    }).join('') + '</div>';
-  }
-  function viewSem(r) {
-    const y = yearById(r.year), sem = y.semesters.find(s => s.id === r.sem);
-    return wrap(crumbs(trail(r, 'sem')) + '<h1>' + esc(sem ? sem.title : '') + '</h1><p class="lead">Pick a course.</p>' + courseRows(r, sem ? sem.courses || [] : []));
+  function scoresHtml(year) {
+    const scores = recentScores(year, 10); if (!scores.length) return '';
+    return '<div class="h2row"><h2>Recent scores</h2><button class="linkbtn" data-a="clearhist">Clear</button></div><div class="tiles">' + scores.map(h => '<a class="tile" href="' + h.c.href + '"><span class="pct">' + h.pct + '%</span><span class="txt"><b>' + esc(h.label) + '</b><small>' + esc(h.c.title) + ' · ' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString('en-GB')) + '</small></span>' + I.chev + '</a>').join('') + '</div>';
   }
   function viewCourseSemesters(r) {
     const c = courseRootObj(r);
     const rows = (c.semesters || []).map(s => {
-      const href = baseHash(Object.assign({}, r, { courseSem: s.id }), 'course');
+      const to = Object.assign({}, r, { courseSem: s.id }), href = nav.tab() === 'qbank' ? baseHash(Object.assign(to, { coll: firstColl(s) }), 'topics') : baseHash(to, 'course');
       return '<a class="row" href="' + href + '"><span class="ico">' + I.cal + '</span><span class="txt"><span class="t">' + esc(s.title) + '</span><span class="s">' + esc(s.subtitle || 'Browse questions by topic') + '</span></span><span class="chev">' + I.chev + '</span></a>';
     }).join('');
     return wrap(crumbs(trail(r, 'courseLanding')) + '<h1>' + esc(c.title) + '</h1><p class="lead">Choose a semester.</p><div class="list">' + rows + '</div>');
   }
-  function scoreList(hist, ck) {
-    return (hist.length ? '<div class="h2row"><h2>Your recent scores</h2><button class="linkbtn" data-a="clearhist" data-k="' + esc(ck) + '">Clear</button></div>' : '<h2>Your recent scores</h2>') + (hist.length ? '<div class="history">' + hist.map(h => '<div class="hi"><b>' + h.pct + '%</b><span>' + esc(COLL[h.coll]) + ' · ' + esc(h.label) + '<br><small>' + h.got + '/' + h.total + ' marks · ' + esc(new Date(h.at).toLocaleDateString()) + '</small></span></div>').join('') + '</div>' : '<p class="empty">Finish a quiz and your scores will show here.</p>');
-  }
   /* A course made of numbered weekly quizzes: tap one and it starts, or carries on where it stopped. */
   const EXAM = { n: 400, min: 120 };
   function quizMisses(d, ck) { const m = store.get('dq.miss.' + ck, {}); return Object.keys(m).filter(id => d.byId[id] && !facultyHolds.has(id)); }
-  function viewQuizCourse(r, d, c, ck, hist) {
+  function viewQuizCourse(r, d, c, ck) {
     const saved = savedAttempts().filter(a => a.courseKey === ck).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
     const miss = quizMisses(d, ck).length;
     const row = (v, ico, title, sub, n) => {
@@ -729,8 +773,7 @@
       '<h2>Exam and review</h2><div class="list qz">' +
       (d.past.length >= EXAM.n ? row('exam', I.timer, 'Exam simulation', EXAM.n + ' random questions from every quiz', '2 hours · marked at the end') : '') +
       (miss || saved.some(x => x.slot === ck + '~mistakes') ? row('mistakes', I.archive, 'Review mistakes', 'Questions you last got wrong', miss + ' question' + (miss === 1 ? '' : 's'))
-        : '<div class="row soon" aria-disabled="true"><span class="ico">' + I.archive + '</span><span class="txt"><span class="t">Review mistakes</span><span class="s">Questions you get wrong will collect here</span></span></div>') + '</div>' +
-      scoreList(hist, ck));
+        : '<div class="row soon" aria-disabled="true"><span class="ico">' + I.archive + '</span><span class="txt"><span class="t">Review mistakes</span><span class="s">Questions you get wrong will collect here</span></span></div>') + '</div>') + sheetHtml();
   }
   function startQuizCourse(r, v) {
     const d = currentData(), ck = courseKeyOf(r), slot = ck + '~' + v;
@@ -744,12 +787,16 @@
     if (v === 'mistakes') { const ids = quizMisses(d, ck); if (ids.length) beginAttempt(buildAttempt(to, shuffle(ids), base, 'Review mistakes', slot)); return; }
     const t = d.topics.find(x => x.id === v); if (t) beginAttempt(buildAttempt(to, d.past.filter(q => q.topic === v).map(q => q.id), base, t.title, slot));
   }
+  function continueRow(ck, year) {
+    const open = unfinished(year, ck); if (!open.length) return '';
+    return '<section class="contin"><h2>Continue</h2>' + unfinishedRows(open) + '</section>';
+  }
+  const steepleTile = r => courseObj(r).steeplechase === 'live' ? '<h2>Practical exam</h2><a class="tile" href="' + baseHash(r, 'course') + '/sc">' + seal('microscope', 'blue') + '<span class="txt"><b>Steeplechase</b><small>Mock, microanatomy, gross anatomy and theory stations</small></span>' + I.chev + '</a>' : '';
   function viewCourse(r) {
     const d = currentData(), c = courseObj(r), ck = courseKeyOf(r);
-    const hist = store.get('dq.hist.' + ck, []).slice(0, 5);
-    if (c.quizzes) return viewQuizCourse(r, d, c, ck, hist);
-    const sc = c.steeplechase === 'live' ? '<h2>Practical exam</h2><a class="tile" href="' + baseHash(r, 'course') + '/sc">' + seal('microscope', 'blue') + '<span class="txt"><b>Steeplechase</b><small>HB2 mock, microanatomy, gross anatomy and theory stations</small></span>' + I.chev + '</a>' : '';
-    return wrap(crumbs(trail(r, 'course')) + courseHead(r) + resumeCards(ck) + topicList(r) + sc + scoreList(hist, ck));
+    if (c.quizzes) return viewQuizCourse(r, d, c, ck);
+    return wrap(crumbs(trail(r, 'course')) + courseHead(r) + '<label class="searchbox">' + I.find + '<input type="search" id="cq" placeholder="Search topics" aria-label="Search topics in ' + esc(c.title) + '" autocomplete="off" value="' + esc(nav.ui().q || '') + '"></label>' +
+      continueRow(ck, r.year) + '<h2 class="sr">Topics</h2><div id="topics">' + topicList(r) + '</div>' + steepleTile(r)) + (r.view === 'course' ? sheetHtml() : '');
   }
 
   const shortTitle = t => String(t).replace(/\s*\([^)]*\)/g, '').trim() || String(t);
@@ -765,7 +812,7 @@
     topics.forEach(t => { let g = systems.find(x => x.id === t.sys); if (!g) systems.push(g = { id: t.sys, title: t.sysTitle, topics: [] }); g.topics.push(t); });
     const grouped = systems.length > 1;
     const cur = grouped && r.sys ? systems.find(x => x.id === r.sys) : null;
-    if (grouped && r.sys && !cur) { setTimeout(() => go(baseHash(r, 'topics')), 0); return ''; }
+    if (grouped && r.sys && !cur) { setTimeout(() => swap(baseHash(r, 'topics')), 0); return ''; }
     const qn = k => k + ' question' + (k === 1 ? '' : 's');
     const sum = list => list.reduce((a, t) => a + counts[t.id], 0);
     const sub = (courseObj(r).collSub || {})[r.coll] || COLL_SUB[r.coll], about = esc(/[.!?]$/.test(sub) ? sub : sub + '.');
@@ -799,7 +846,7 @@
   function countOptions(n) { return [10, 20, 50].filter(v => v < n); }
   function viewSetup(r) {
     const d = currentData(), sel = getSel(r).filter(id => d.topics.some(t => t.id === id));
-    if (!sel.length) { setTimeout(() => go(baseHash(r, r.sys ? 'sys' : 'topics')), 0); return ''; }
+    if (!sel.length) { setTimeout(() => swap(baseHash(r, r.sys ? 'sys' : 'topics')), 0); return ''; }
     return '<div inert>' + viewTopics(r) + '</div>' + (S.sheet ? sheetHtml() : setupSheet(r, d, sel));
   }
   function setupSheet(r, d, sel) {
@@ -828,10 +875,7 @@
         sw('xpo', 'Agent DMC', 'Comments, streaks and a verdict', '<button class="tinfo inl" data-a="dmcinfo" aria-label="What does Agent DMC do?">i</button>') + '</div>' : '') +
       '<div class="ssgo"><button class="btn primary" data-a="start">Start practice</button></div></div></div>';
   }
-  function closeSetup() {
-    const r = S.route, back = S.from || baseHash(r, r.sys ? 'sys' : 'topics');
-    if (S.prevHash === back) history.back(); else location.replace(back);
-  }
+  function closeSetup() { const r = S.route; nav.back(baseHash(r, r.sys ? 'sys' : 'topics')); }
 
   /* ---------- building an attempt ---------- */
   function buildAttempt(r, qids, st, label, slot) {
@@ -840,7 +884,7 @@
     qids.forEach(id => { const q = d.byId[id]; const keys = q.opts.map(o => o.k); order[id] = q.lock ? keys : shuffle(keys); });
     const limit = st.timer === 'auto' ? qids.length * 60 : st.timer === 'custom' ? Math.max(1, parseInt(st.timerMin, 10) || 30) * 60 : null;
     return {
-      slot: slot || undefined, from: S.from || undefined, courseKey: courseKeyOf(r), courseTitle: c.title, route: { year: r.year, sem: r.sem || null, course: r.course, courseSem: r.courseSem || null, coll: r.coll },
+      slot: slot || undefined, courseKey: courseKeyOf(r), courseTitle: c.title, route: { year: r.year, sem: r.sem || null, course: r.course, courseSem: r.courseSem || null, coll: r.coll },
       coll: r.coll, label, settings: { marking: 'go', checkSets: true, markOn: st.markOn, xpo: !!st.xpo, timer: st.timer, hideOpts: !!st.hideOpts },
       qids, order, ans: {}, marked: {}, flags: {}, idx: 0, elapsed: 0, limit, warned: false, timeUp: false,
       logged: {}, streak: 0, best: 0, wrongRun: 0, markCount: 0, lastComment: -9, used: [], seen: {}, finished: false, started: Date.now()
@@ -877,9 +921,10 @@
       topics: 'data/biochem/topics.json', past: ['data/biochem/past-questions.json'],
       curated: ['data/biochem/biochem-curated.json']
     }] } : courseObj(a.route);
-    loadCourse(a.courseKey, course).then(() => { a.qids = a.qids.filter(id => S.cache[a.courseKey].byId[id]); S.route = Object.assign({ view: 'setup' }, a.route); S.attempt = a; S.sheet = null; go('#/quiz'); }).catch(() => toast('Saved quiz could not load'));
+    loadCourse(a.courseKey, course).then(() => { a.qids = a.qids.filter(id => S.cache[a.courseKey].byId[id]); S.route = Object.assign({ view: 'setup' }, a.route); S.attempt = a; S.sheet = null; openQuiz(); }).catch(() => toast('Saved quiz could not load'));
   }
-  function beginAttempt(a) { S.attempt = a; persistAttempt(); go('#/quiz'); }
+  function openQuiz() { go('#/quiz', { replace: /\/setup$|^#\/(results|review)$/.test(nav.entry().h) }); } // the quiz takes the place of its setup
+  function beginAttempt(a) { S.attempt = a; persistAttempt(); openQuiz(); }
 
   /* ---------- grading ---------- */
   function qOf(id, a) { const d = dataForAttempt(a || S.attempt); return d && d.byId[id]; }
@@ -1079,20 +1124,32 @@
     } catch (e) { sh.sending = false; sh.err = e && e.message && !/fetch/i.test(e.message) ? e.message : 'Couldn\'t send. Check your connection and try again.'; render(); }
   }
 
+  const dueRows = list => list.map(x => '<button class="tile" data-a="reviewdue" data-k="' + esc(x.ck) + '"><span class="seal t-red">' + I.refresh + '</span><span class="txt"><b>' + esc(x.c.title) + '</b><small>' + qs(x.n) + ' you missed before</small></span>' + I.chev + '</button>').join('');
+  // Names on screen, saved value, and the two swatch colours. The saved values are older than the names and must stay.
+  const THEMES = [['', 'Classic', '#2556d6', '#11265c'], ['amethyst', 'Violet', '#e2d6fb', '#472d8a'], ['eden', 'Emerald', '#cdeedd', '#155041'], ['aurelia', 'Amber', '#f2dfb8', '#573716'], ['blossom', 'Rose', '#f9d3de', '#6a2347']];
+  function lookFields() {
+    const mode = themeMode(), three = (list, attr, on) => '<div class="seg three">' + list.map(([v, l]) => '<button ' + attr + ' data-v="' + v + '" aria-pressed="' + (on === v) + '">' + l + '</button>').join('') + '</div>';
+    return '<div class="field"><span class="lbl">Appearance</span>' + three([['light', 'Light'], ['dark', 'Dark'], ['system', 'System']], 'data-a="setmode"', mode) + '</div>' +
+      '<div class="field"><span class="lbl">Colour theme</span><div class="themes">' + THEMES.map(([v, l, x, y]) => '<button data-a="setlook" data-k="colour" data-v="' + v + '" aria-pressed="' + (look('colour') === v) + '"><i style="--a:' + x + ';--b:' + y + '" aria-hidden="true"></i>' + l + '</button>').join('') + '</div></div>' +
+      '<div class="field"><span class="lbl">Question text size</span>' + three([['', 'Standard'], ['large', 'Large'], ['larger', 'Larger']], 'data-a="setlook" data-k="text"', look('text')) + '</div>' +
+      '<div class="setlist"><label class="check"><input type="checkbox" data-a="setsound"' + (SND.on() ? ' checked' : '') + '> Sounds</label><label class="check"><input type="checkbox" data-a="setmotion"' + (look('motion') ? ' checked' : '') + '> Reduce motion</label></div>' +
+      '<button class="linkbtn" data-a="resetlook">Restore default look and sound</button>';
+  }
+
   /* ---------- sheets (exit, navigator, submit, replace) ---------- */
   function sheetHtml() {
     const sh = S.sheet; if (!sh) return '';
     const a = S.attempt;
-    if (sh.kind === 'appearance') {
-      const mode = themeMode(), mine = S.route && S.route.year;
-      return '<div class="overlay flush" data-a="closesheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><div class="sshead"><h3 id="sh-t" tabindex="-1">Class and appearance</h3><button class="iconbtn" data-a="closesheet" aria-label="Close">' + I.x + '</button></div>' +
-        '<div class="field"><span class="lbl">Class</span><div class="seg three">' + S.catalog.years.map(y => '<button data-a="setyear" data-v="' + y.id + '" aria-pressed="' + (y.id === mine) + '"' + (y.status === 'live' ? '' : ' disabled') + '>' + esc(y.title) + (y.status === 'live' ? '' : '<small>Soon</small>') + '</button>').join('') + '</div></div>' +
-        '<div class="field"><span class="lbl">Appearance</span><div class="seg three">' + [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']].map(([v, l]) => '<button data-a="setmode" data-v="' + v + '" aria-pressed="' + (mode === v) + '">' + l + '</button>').join('') + '</div></div>' +
-        '<div class="field"><span class="lbl">Colour theme</span><div class="themes">' + [['', 'Classic', '#2556d6', '#11265c'], ['amethyst', 'Amethyst', '#e2d6fb', '#472d8a'], ['eden', 'Eden', '#cdeedd', '#155041'], ['aurelia', 'Aurelia', '#f2dfb8', '#573716'], ['blossom', 'Blossom', '#f9d3de', '#6a2347']].map(([v, l, x, y]) => '<button data-a="setlook" data-k="colour" data-v="' + v + '" aria-pressed="' + (look('colour') === v) + '"><i style="--a:' + x + ';--b:' + y + '" aria-hidden="true"></i>' + l + '</button>').join('') + '</div></div>' +
-        '<div class="field"><span class="lbl">Question text size</span><div class="seg three">' + [['', 'Standard'], ['large', 'Large'], ['larger', 'Larger']].map(([v, l]) => '<button data-a="setlook" data-k="text" data-v="' + v + '" aria-pressed="' + (look('text') === v) + '">' + l + '</button>').join('') + '</div></div>' +
-        '<div class="setlist"><label class="check"><input type="checkbox" data-a="setsound"' + (SND.on() ? ' checked' : '') + '> Sounds</label><label class="check"><input type="checkbox" data-a="setmotion"' + (look('motion') ? ' checked' : '') + '> Reduce motion</label></div>' +
-        '<button class="linkbtn" data-a="resetlook">Restore default look and sound</button></div></div>';
+    const panel = (title, inner, cls) => '<div class="overlay flush" data-a="closesheet"><div class="sheet' + (cls ? ' ' + cls : '') + '" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><div class="sshead"><h3 id="sh-t" tabindex="-1">' + title + '</h3><button class="iconbtn" data-a="closesheet" aria-label="Close">' + I.x + '</button></div>' + inner + '</div></div>';
+    if (sh.kind === 'appearance') return panel('Appearance', lookFields());
+    if (sh.kind === 'unfinished') { const list = unfinished(myYear()); return panel('Unfinished', list.length ? unfinishedRows(list) : '<p class="empty">Nothing is waiting for you.</p>'); }
+    if (sh.kind === 'due') return panel('Review mistakes', '<div class="tiles">' + dueRows(dueCourses(myYear())) + '</div>');
+    if (sh.kind === 'bell') {
+      const b = bellNow();
+      return panel('Notifications', (b.n ? '<div class="tiles">' + (b.cards ? '<button class="tile" data-a="go" data-k="#/flashcards/due/review">' + seal('cards', 'violet') + '<span class="txt"><b>Flashcards</b><small>' + plural(b.cards, 'card') + ' due today</small></span>' + I.chev + '</button>' : '') + dueRows(b.due) + '</div>' : '<p class="empty">Nothing new. Cards and questions due for review will show here.</p>') +
+        '<p class="empty backsoon">Challenges, friend requests and league updates will come here when Arena opens.</p>');
     }
+    if (sh.kind.indexOf('st') === 0) return window.DQStudy ? window.DQStudy.sheet(sh, panel) : '';
     if (sh.kind === 'exit') {
       return '<div class="overlay" data-a="closesheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><h3 id="sh-t">Leave this quiz?</h3><p>You\'re on question ' + (a.idx + 1) + ' of ' + a.qids.length + '.</p>' +
         '<label class="check"><input type="checkbox" id="keep" checked> Save my progress so I can continue later</label>' +
@@ -1341,7 +1398,11 @@
     const hk = 'dq.hist.' + a.courseKey, hist = store.get(hk, []);
     hist.unshift({ at: Date.now(), coll: a.coll, label: a.label, pct, got, total }); store.set(hk, hist.slice(0, 30));
     store.del(saveKey(slotOf(a))); S.attempt = null; S.sheet = null; S.reviewFilter = 'all';
-    go('#/results');
+    go('#/results', { replace: true });
+  }
+  function backName(r) {
+    const v = parseHash(nav.under() || '#/home').view; if (v === 'home') return 'Back';
+    return v === 'topics' ? 'Topics' : v === 'course' ? r.coll === 'quiz' ? 'All quizzes' : 'Course' : 'Back';
   }
   function viewResults() {
     const L = S.last, a = L.a, d = dataForAttempt(a), r = a.route;
@@ -1356,7 +1417,7 @@
       '<div class="metrics">' + metric('Correct', L.got) + metric('Wrong', L.wrong) + metric('Unanswered', L.missing) + metric('Time', fmtTime(a.elapsed)) + (xpo ? metric('Longest streak', L.best) : '') + '</div>' +
       (L.wrong ? '<p class="empty backsoon">Questions you missed come back for review tomorrow.</p>' : '') + byTopic +
       '<div class="acts-col">' + (L.wrong + L.missing ? '<button class="btn primary" data-a="review" data-v="wrong">Review mistakes</button><button class="btn" data-a="review" data-v="all">Review all answers</button><button class="btn" data-a="retrywrong">Retry wrong ones</button>' : '<button class="btn primary" data-a="review" data-v="all">Review answers</button>') + '</div>' +
-      '<div class="goto"><span>Go to</span>' + (r.coll === 'quiz' ? '<a class="btn small" href="' + baseHash(base, 'course') + '">All quizzes</a>' : r.coll === 'review' ? '<a class="btn small" href="' + baseHash(base, 'course') + '">Course</a><a class="btn small" href="#/progress">My Progress</a>' : '<a class="btn small" href="' + baseHash(base, 'setup') + '">Setup</a><a class="btn small" href="' + esc(a.from || baseHash(base, 'topics')) + '">' + (a.from ? 'Topic' : 'Topics') + '</a>') + '<a class="btn small" href="#/home">Home</a></div>');
+      '<div class="goto"><span>Go to</span><button class="btn small" data-a="back">' + backName(r) + '</button>' + (r.coll === 'review' ? '<a class="btn small" href="#/progress">My Progress</a>' : '') + '<a class="btn small" href="#/home">Home</a></div>');
   }
   function viewReview() {
     const L = S.last, a = L.a, d = dataForAttempt(a);
@@ -1376,7 +1437,7 @@
       }
       return '<article class="rv ' + st + '"><p class="q">' + (x.i + 1) + '. ' + stemHtml(q) + (x.flag ? ' ★' : '') + '</p>' + figHtml(q, true) + ansHtml + reportLink(q.id) + '</article>';
     }).join('');
-    return wrap('<nav class="crumbs"><a class="back" href="#/results" aria-label="Back to results">' + I.back + '</a><a href="#/results">Results</a><span class="sep">›</span><span class="here">Review</span></nav><h1>Review answers</h1>' +
+    return wrap('<nav class="crumbs"><a class="back" data-a="back" href="#/results" aria-label="Back to results">' + I.back + '</a><a href="#/results">Results</a><span class="sep">›</span><span class="here">Review</span></nav><h1>Review answers</h1>' +
       '<div class="filters">' + fbtn('all', 'All ' + a.qids.length) + fbtn('wrong', 'Wrong') + fbtn('flagged', 'Flagged') + '</div>' +
       (items.length ? '<div class="review">' + list + '</div>' : '<p class="empty">' + (f === 'wrong' ? 'Nothing wrong. Clean sheet!' : 'You didn\'t flag any questions.') + '</p>') +
       '<div class="acts-col"><button class="btn" data-a="retrywrong">Retry wrong ones</button><a class="btn" href="#/results">Back to results</a></div>') + sheetHtml();
@@ -1385,7 +1446,7 @@
     const L = S.last, a = L.a, d = dataForAttempt(a);
     const ids = a.qids.filter(id => !facultyHolds.has(id) && !grade(d.byId[id], a.ans[id]).correct);
     if (!ids.length) { toast('No eligible questions to retry.'); return; }
-    const r = Object.assign({}, a.route); S.route = Object.assign({ view: 'setup' }, r); S.from = a.from || '';
+    const r = Object.assign({}, a.route); S.route = Object.assign({ view: 'setup' }, r);
     const st = Object.assign(getSetup(), { marking: 'go', markOn: a.settings.markOn, xpo: a.settings.xpo, timer: a.settings.timer === 'off' || a.slot ? 'off' : 'auto' });
     beginAttempt(buildAttempt(r, shuffle(ids), st, (/^Retry: /.test(a.label) ? '' : 'Retry: ') + a.label, a.slot && a.courseKey + (r.coll === 'review' ? '~review' : '~mistakes')));
   }
@@ -1397,12 +1458,14 @@
     switch (r.view) {
       case 'home': html = viewHome(r); break;
       case 'qbank': html = viewQBank(r); break;
-      case 'study': html = viewStudy(r); break;
+      case 'study': html = window.DQStudy.view(r) + sheetHtml(); break;
+      case 'profile': html = viewProfile(r); break;
+      case 'settings': html = viewSettings(r); break;
+      case 'other': html = viewOther(r); break;
       case 'topic': html = viewTopic(r); break;
       case 'progress': html = viewProgress(r); break;
       case 'flashcards': html = window.DQCards.view(r); break;
       case 'arena': html = viewArena(); break;
-      case 'sem': html = viewSem(r); break;
       case 'courseSemesters': html = viewCourseSemesters(r); break;
       case 'course': html = viewCourse(r); break;
       case 'topics': html = viewTopics(r); break;
@@ -1416,11 +1479,11 @@
     const tab = navTab(r), old = document.querySelector('.sheet'), title = x => { const h = x && x.querySelector('h3'); return h ? h.textContent : ''; };
     // redrawing an open sheet keeps its scroll place and the control in use
     const keep = old && { title: title(old), top: old.scrollTop, a: old.contains(document.activeElement) ? document.activeElement.dataset : null };
-    if (S.sheet && S.sheet.kind === 'appearance' && html.indexOf('class="overlay') < 0) html += sheetHtml(); // settings open from any page
+    if (S.sheet && html.indexOf('class="overlay') < 0) html += sheetHtml(); // settings open from any page
     html += navHtml(tab); document.body.toggleAttribute('data-nav', !!tab);
     document.body.dataset.view = r.view;
     const vk = r.view + (r.view === 'quiz' && S.attempt ? ':' + S.attempt.idx : '') + (r.view !== 'quiz' ? location.hash : '');
-    $app.innerHTML = html;
+    $app.innerHTML = html; nav.lit();
     if (vk !== S.lastVk) {
       const was = S.lastVk || '', m = $app.firstElementChild;
       if (r.view === 'quiz' && was.indexOf('quiz:') === 0) {
@@ -1471,7 +1534,20 @@
   }, true);
 
   /* ---------- events ---------- */
-  document.addEventListener('toggle', e => { const b = e.target.dataset && e.target.dataset.sysbox; if (b) { if (e.target.open) S.openSys = b; else if (S.openSys === b) S.openSys = ''; } }, true);
+  document.addEventListener('toggle', e => {
+    const b = e.target.dataset && e.target.dataset.sysbox; if (!b || e.target.closest('[inert]')) return;
+    const ui = nav.ui(); if (ui.q) return; // a search opens every section it finds something in
+    ui.open = (ui.open || []).filter(x => x !== b).concat(e.target.open ? b : []);
+  }, true);
+  // Links inside the app go through nav.js, so Back always knows the way.
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]'); if (!a || a.target) return;
+    if (a.dataset.read != null) { nav.leaving(); return; }
+    const h = a.getAttribute('href'); if (h[0] !== '#' || h[1] !== '/' || !S.catalog) return;
+    if (a.dataset.a && !a.dataset.tab) return; // has its own action below
+    e.preventDefault(); if (a.dataset.tab) nav.tap(a.dataset.tab); else go(h);
+  });
   let lpT = 0, lpFired = false;
   document.addEventListener('pointerdown', e => {
     const w = e.target.closest('.fwrap.hasinfo'); clearTimeout(lpT); lpFired = false; if (!w || e.target.closest('.tinfo')) return;
@@ -1487,9 +1563,24 @@
     if (act === 'closesheet' && el.classList.contains('overlay') && e.target !== el) return; // click inside sheet
     const r = S.route;
     switch (act) {
-      case 'appearance': S.sheet = { kind: 'appearance' }; render(); break;
-      case 'setyear': store.set('dq.year', el.dataset.v); S.sheet = null; go('#/home'); break;
-      case 'setsem': store.set('dq.sem.' + r.year, el.dataset.v); render(); prefetchCourses(r); break;
+      case 'back': e.preventDefault(); nav.back(el.getAttribute('href')); break;
+      case 'swapto': e.preventDefault(); if (!el.hasAttribute('aria-current')) go(el.getAttribute('href'), { replace: true }); break;
+      case 'go': go(el.dataset.k); break;
+      case 'read': nav.leaving(); location.href = el.dataset.k; break;
+      case 'scgo': go('#/sc/run'); break;
+      case 'sheet': if (el.dataset.v === 'bell') store.set('dq.bell', bellNow().mark); nav.sheet({ kind: el.dataset.v }); break;
+      case 'appearance': nav.sheet({ kind: 'appearance' }); break;
+      case 'pickyear': case 'picksem': {
+        const y = act === 'pickyear' ? el.dataset.v : S.pickYear; saveName();
+        if (act === 'picksem') store.set('dq.sem.' + y, el.dataset.v); else if (yearById(y).semesters) { S.pickYear = y; render(); window.scrollTo(0, 0); break; }
+        store.set('dq.year', y); S.pickYear = ''; nav.reset(); break;
+      }
+      case 'setyear': case 'setsem': {
+        if (el.getAttribute('aria-pressed') === 'true') break;
+        if (act === 'setyear') store.set('dq.year', el.dataset.v); else store.set('dq.sem.' + r.year, el.dataset.v);
+        Object.keys(snaps).forEach(k => delete snaps[k]); if (S.prefetchTok) S.prefetchTok.abort();
+        nav.reset(); toast('Now showing ' + classLabel(yearById(myYear())) + '. Your progress is kept.'); break;
+      }
       case 'setmode': setTheme(el.dataset.v); render(); break;
       case 'setlook': setLook(el.dataset.k, el.dataset.v); render(); break;
       case 'setmotion': setLook('motion', el.checked ? 'reduce' : ''); break;
@@ -1503,8 +1594,8 @@
       case 'reveal': onReveal(); break;
       case 'resume': resumeSaved(el.dataset.k); break;
       case 'reviewdue': startReview(el.dataset.k, el.dataset.t || ''); break;
-      case 'topiccards': { const mine = topicCards(ids0(currentData(), el.dataset.t)); loadCards().then(() => window.DQCards.openSet(mine.ids, mine.due > 0, S.curHash)).catch(() => toast('Flashcards could not load. Check your connection.')); break; }
-      case 'topicgo': { const to = Object.assign({}, r, { coll: el.dataset.v, sys: undefined }); putSel(to, [r.topic]); S.from = S.curHash; go(baseHash(to)); break; }
+      case 'topiccards': { const mine = topicCards(ids0(currentData(), el.dataset.t)); loadCards().then(() => window.DQCards.openSet(mine.ids, mine.due > 0)).catch(() => toast('Flashcards could not load. Check your connection.')); break; }
+      case 'topicgo': { const to = Object.assign({}, r, { coll: el.dataset.v, sys: undefined }); putSel(to, [r.topic]); go(baseHash(to)); break; }
       case 'qzstart': startQuizCourse(r, el.dataset.v); break;
       case 'discard': store.del(saveKey(el.dataset.k)); toast('Saved quiz discarded'); render(); break;
       case 'topic': case 'topicall': {
@@ -1539,8 +1630,8 @@
       case 'navigator': S.sheet = { kind: 'nav' }; render(); break;
       case 'jump': { clearBubble(); const a = S.attempt; a.idx = parseInt(el.dataset.i, 10) || 0; S.sheet = null; S.inlineErr = ''; persistAttempt(); render(); window.scrollTo(0, 0); break; }
       case 'exit': S.sheet = { kind: 'exit' }; render(); break;
-      case 'clearhist': if (confirm('Clear your recent scores for this course?')) { store.del('dq.hist.' + el.dataset.k); toast('Recent scores cleared'); render(); } break;
-      case 'closesheet': if (r.view === 'setup' && !S.sheet) { closeSetup(); break; } S.sheet = null; render(); break;
+      case 'clearhist': if (confirm('Clear your recent scores?')) { store.keys('dq.hist.').filter(k => k.slice(8).split(/[./]/)[0] === r.year).forEach(k => store.del(k)); toast('Recent scores cleared'); render(); } break;
+      case 'closesheet': closeTop(); break;
       case 'dmcinfo': S.sheet = { kind: 'dmcinfo' }; render(); { const b = document.querySelector('.sheet .btn'); if (b) b.focus(); } break;
       case 'tinfo': S.sheet = { kind: 'tinfo', id: el.dataset.id }; render(); { const b = document.querySelector('.sheet .btn'); if (b) b.focus(); } break;
       case 'report': S.sheet = { kind: 'report', id: el.dataset.id, reason: '', note: '' }; render(); break;
@@ -1550,21 +1641,30 @@
         const a = S.attempt, keep = document.getElementById('keep');
         stopTimer();
         if (keep && keep.checked) { persistAttempt(); toast('Progress saved'); } else store.del(saveKey(slotOf(a)));
-        S.attempt = null; S.sheet = null; go(a.from || baseHash(a.route, a.coll === 'review' ? 'course' : 'topics')); break;
+        S.attempt = null; S.sheet = null; nav.back(baseHash(a.route, a.coll === 'review' || a.coll === 'quiz' ? 'course' : 'topics')); break;
       }
       case 'review': S.reviewFilter = el.dataset.v || 'all'; go('#/review'); break;
       case 'rfilter': S.reviewFilter = el.dataset.v; render(); break;
       case 'retrywrong': retryWrong(); break;
       case 'savecard': saveCard(el.dataset.id); break;
-      default: if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el);
+      default: if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el); else if (act.indexOf('st') === 0 && window.DQStudy) window.DQStudy.click(act, el);
     }
   });
+  // Close whatever is on top. Sheets opened over a page are a step in the tab, so closing one is a step back.
+  function closeTop() {
+    const r = S.route, own = S.sheet && nav.entry().sheet !== S.sheet;
+    if (own) { S.sheet = null; render(); } else if (S.sheet) nav.back(); else if (r.view === 'setup') closeSetup(); else if (r.view === 'topic') nav.back(baseHash(r, 'course'));
+  }
+  function saveName() { const el = document.getElementById('myname'); if (!el) return; const v = el.value.trim().replace(/\s+/g, ' ').slice(0, 24); if (v) store.set('dq.name', v); else store.del('dq.name'); }
   document.addEventListener('change', e => {
     const t = e.target;
+    if (t.id === 'myname') saveName();
     if (t.dataset && ['xpo', 'shuffle', 'hideOpts'].includes(t.dataset.a)) { const st = getSetup(); st[t.dataset.a] = t.checked; putSetup(st); render(); }
   });
   document.addEventListener('input', e => {
     const t = e.target, st = getSetup();
+    if (t.id === 'cq') { nav.ui().q = t.value; document.getElementById('topics').innerHTML = topicList(S.route); return; }
+    if (t.dataset.st != null && window.DQStudy) { window.DQStudy.input(t); return; }
     if (t.id === 'custom') { st.custom = t.value; S.inlineErr = ''; putSetup(st); const er = document.querySelector('.err'); if (er) er.remove(); }
     if (t.classList.contains('tin') && S.attempt) {
       const a = S.attempt, id = a.qids[a.idx]; if (a.marked[id]) return;
@@ -1575,8 +1675,7 @@
   document.addEventListener('keydown', e => {
     if (S.route && S.route.view === 'sc' && window.DQSC) { window.DQSC.keydown(e); return; }
     if (S.route && S.route.view === 'flashcards' && window.DQCards && !S.sheet) { window.DQCards.keydown(e); return; }
-    if (e.key === 'Escape' && S.sheet) { S.sheet = null; render(); return; }
-    if (e.key === 'Escape' && S.route && S.route.view === 'setup') { closeSetup(); return; }
+    if (e.key === 'Escape' && (S.sheet || (S.route && ['setup', 'topic'].includes(S.route.view)))) { closeTop(); return; }
     if (!S.route || S.route.view !== 'quiz' || S.sheet || !S.attempt) return;
     if (e.key === 'Enter' && !e.isComposing && e.target && e.target.classList.contains('tin')) { // next box, then check
       const all = [...document.querySelectorAll('.tin')], n = all[all.indexOf(e.target) + 1]; e.preventDefault();
@@ -1608,13 +1707,14 @@
     const r = S.route;
     if (first && !window.DQSC) $app.innerHTML = wrap('<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading Steeplechase…</div>');
     try { await loadSC(); S.scHtml = await window.DQSC.view(r); } catch (e) { $app.innerHTML = '<div class="wrap"><p class="banner">Steeplechase could not load. Check your connection and refresh.</p></div>'; return false; }
-    if (S.scHtml == null) { go('#/home'); return false; }
+    if (S.scHtml == null) { nav.back('#/home'); return false; }
     if (S.route === r) render(); return true;
   }
-  window.DQ = { esc, nl, wrap, topbar, crumbs, trail, baseHash, go, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
-    dayOf, tabHead, crumbs, tabArt: id => tabArt(id), wordsMatch: (answer, given) => partOk({ kind: 'text', answer }, given),
+  // a Steeplechase run, its results and a repeat of it take each other's place, so Back leaves them together
+  const scGo = h => go(h, { replace: /^#\/sc\//.test(h) && /^#\/sc\//.test(nav.entry().h) });
+  window.DQ = { esc, nl, wrap, topbar, crumbs, trail, baseHash, go: scGo, nav, seal, norm, plural, readHref, readingNow, mineOnly, routeFromKey, courseRootObj, loadCards, state: () => S, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
+    dayOf, tabHead, tabArt: id => tabArt(id), wordsMatch: (answer, given) => partOk({ kind: 'text', answer }, given),
     route: () => S.route, render: () => (S.route && S.route.view === 'sc' ? scRefresh(false) : render()) };
-  window.addEventListener('hashchange', route);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => {
     // when a new version takes over, reload once so the student is not left on old files
     // (straight away on menu pages; after the quiz or station, at the next page change)
@@ -1622,7 +1722,7 @@
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!hadSW || S.reloading) return; S.reloading = true;
       const busy = () => S.route && (S.route.view === 'quiz' || (S.route.view === 'sc' && (S.route.scTop === 'run')));
-      if (!busy()) location.reload(); else addEventListener('hashchange', () => { if (!busy()) location.reload(); });
+      if (!busy()) location.reload(); else S.afterRoute = () => { if (!busy()) location.reload(); };
     });
     navigator.serviceWorker.register('./sw.js').then(reg => {
       reg.update().catch(() => {});
@@ -1694,6 +1794,8 @@
   }
   setupInstall();
   window.addEventListener('pagehide', persistAttempt);
+  // back from the reader: the page was kept alive, but what is unfinished has changed
+  window.addEventListener('pageshow', e => { if (e.persisted && S.route && ['home', 'study', 'course'].includes(S.route.view)) route('stay'); });
 
   /* ---------- boot ---------- */
   // The opening screen leaves the moment the first page is drawn
@@ -1703,6 +1805,6 @@
   // Agent DMC's lines are not needed to draw the first screen, so they load alongside without holding it up
   S.comments = {}; getJSON('data/comments.json').then(com => { S.comments = com; }, () => {});
   getJSON('data/catalog.json').then(cat => {
-    S.catalog = cat; return route();
+    S.catalog = cat; nav.start();
   }).then(splashOut).catch(() => { splashOut(); $app.innerHTML = '<div class="wrap"><p class="banner">The question bank could not load. Check your connection and refresh.</p></div>'; });
 })();

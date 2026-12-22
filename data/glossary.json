@@ -1,0 +1,1865 @@
+{
+"about": "The reader's own definitions: t title, d definition, x do not confuse with, c course, s chapter, h section, l where it is taught. Built by editor/reading.py.",
+"terms": {
+"functional-syncytium": {
+"t": "Functional syncytium",
+"d": "Heart muscle cells remain separate cells, but electrical signals pass between them so they contract together as one coordinated unit.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "2-intercalated-discs-how-separate-cells-function-together",
+"l": "Cardiac Muscle §2"
+},
+"ecc": {
+"t": "Excitation–contraction coupling (ECC)",
+"d": "How an electrical impulse makes heart muscle contract: it triggers a rise in calcium inside the cell, allowing the contractile proteins to work.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "4-excitation-contraction-coupling-from-electrical-signal-to-force",
+"l": "Cardiac Muscle §4"
+},
+"cicr": {
+"t": "Calcium-induced calcium release (CICR)",
+"d": "A small amount of calcium entering a heart cell opens RyR2 channels, releasing much more calcium from its internal store to strengthen contraction.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "4-excitation-contraction-coupling-from-electrical-signal-to-force",
+"l": "Cardiac Muscle §4"
+},
+"serca": {
+"t": "SERCA2a",
+"d": "A pump that uses ATP to return calcium to the heart cell’s internal store, allowing the muscle to relax.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "5-how-does-cardiac-muscle-relax",
+"l": "Cardiac Muscle §5"
+},
+"ncx": {
+"t": "Na⁺–Ca²⁺ exchanger (NCX)",
+"d": "A protein in the heart-cell membrane that usually moves calcium out of the cell by using the energy stored in the sodium gradient.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "5-how-does-cardiac-muscle-relax",
+"l": "Cardiac Muscle §5"
+},
+"phospholamban": {
+"t": "Phospholamban",
+"d": "A protein that normally slows the SERCA calcium pump. When phosphorylated, it releases this brake, so calcium is stored faster and the heart relaxes sooner.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "7-how-do-the-sympathetic-and-vagal-nerves-change-cardiac-muscle",
+"l": "Cardiac Muscle §7"
+},
+"inotropy": {
+"t": "Inotropy",
+"d": "How strongly heart muscle contracts at a given filling level. Positive inotropy means a stronger contraction without needing extra filling.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "7-how-do-the-sympathetic-and-vagal-nerves-change-cardiac-muscle",
+"l": "Cardiac Muscle §7"
+},
+"lusitropy": {
+"t": "Lusitropy",
+"d": "How quickly heart muscle relaxes after contracting. Faster relaxation helps the ventricles fill between beats.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "7-how-do-the-sympathetic-and-vagal-nerves-change-cardiac-muscle",
+"l": "Cardiac Muscle §7"
+},
+"automaticity": {
+"t": "Automaticity",
+"d": "The ability of some heart cells to fire on their own, without a nerve signal. It is why the heart beats even when its nerves are cut.",
+"x": "Heart rate control by the nerves, which only speed up or slow down this built-in rhythm.",
+"c": "hb2/physiology",
+"s": "cardiac-conduction",
+"h": "3-why-is-the-sa-node-the-normal-pacemaker",
+"l": "Cardiac Conduction §3"
+},
+"pacemaker-potential": {
+"t": "Pacemaker potential",
+"d": "The slow, automatic climb in a pacemaker cell's voltage between beats, until it reaches threshold and fires. Also called phase 4 or spontaneous diastolic depolarisation.",
+"x": "The resting potential of a working muscle cell, which stays flat until a neighbour excites it.",
+"c": "hb2/physiology",
+"s": "cardiac-conduction",
+"h": "3-why-is-the-sa-node-the-normal-pacemaker",
+"l": "Cardiac Conduction §3"
+},
+"funny-current": {
+"t": "Funny current (I_f)",
+"d": "A leak of positive ions, mainly Na⁺, into SA node cells through HCN channels. It starts the slow climb to threshold. 'Funny' because the channels open when the cell becomes more negative.",
+"c": "hb2/physiology",
+"s": "cardiac-conduction",
+"h": "3-why-is-the-sa-node-the-normal-pacemaker",
+"l": "Cardiac Conduction §3"
+},
+"overdrive-suppression": {
+"t": "Overdrive suppression",
+"d": "When a slower pacemaker is repeatedly fired by a faster one, its own firing is temporarily suppressed. It explains the short pause before a backup pacemaker takes over.",
+"c": "hb2/physiology",
+"s": "cardiac-conduction",
+"h": "4-if-other-conducting-cells-can-fire-spontaneously-why-doesn-t-each-set-its-own-rhythm",
+"l": "Cardiac Conduction §4"
+},
+"dromotropy": {
+"t": "Dromotropy",
+"d": "An effect on how fast the electrical signal travels, especially through the AV node (dromo = running). Positive dromotropy means faster conduction and a shorter PR interval.",
+"x": "Chronotropy, which is an effect on heart rate.",
+"c": "hb2/physiology",
+"s": "cardiac-conduction",
+"h": "7-how-does-the-autonomic-nervous-system-influence-pacemaker-activity",
+"l": "Cardiac Conduction §7"
+},
+"bruit": {
+"t": "Bruit",
+"d": "A whooshing sound heard over a blood vessel, made by turbulent flow: for example over a narrowed artery or an AV fistula.",
+"x": "A murmur, the same kind of sound heard over the heart.",
+"c": "hb2/physiology",
+"s": "heart-sounds",
+"h": "9-why-can-bruits-or-murmurs-arise-elsewhere",
+"l": "Heart Sounds §9"
+},
+"ecg": {
+"t": "Electrocardiogram (ECG)",
+"d": "A tracing of the heart’s electrical activity recorded from electrodes on the skin. It shows electrical activation and recovery, not the pumping force directly.",
+"c": "hb2/physiology",
+"s": "ecg",
+"h": "1-what-does-an-ecg-actually-record",
+"l": "ECG §1"
+},
+"ecg-vector": {
+"t": "Cardiac electrical vector",
+"d": "An arrow representing the overall strength and direction of the heart’s electrical activity at a moment. Each ECG lead records how much of that arrow points along its viewing direction.",
+"c": "hb2/physiology",
+"s": "ecg",
+"h": "2-why-can-the-tracing-move-upwards-or-downwards",
+"l": "ECG §2"
+},
+"preload": {
+"t": "Preload",
+"d": "How stretched the ventricular muscle is just before contraction. It depends mainly on ventricular filling; end-diastolic volume and pressure help estimate it.",
+"c": "hb2/physiology",
+"s": "cardiac-output",
+"h": "3-what-determines-stroke-volume",
+"l": "Cardiac Output §3"
+},
+"afterload": {
+"t": "Afterload",
+"d": "The force or load the ventricle must overcome to eject blood. It depends on arterial pressure and ventricular wall stress, not just vascular resistance.",
+"c": "hb2/physiology",
+"s": "cardiac-output",
+"h": "3-what-determines-stroke-volume",
+"l": "Cardiac Output §3"
+},
+"chronotropy": {
+"t": "Chronotropy",
+"d": "A change in heart rate. Positive chronotropy makes the heart beat faster; negative chronotropy slows it.",
+"c": "hb2/physiology",
+"s": "cardiac-conduction",
+"h": "7-how-does-the-autonomic-nervous-system-influence-pacemaker-activity",
+"l": "Cardiac Conduction §7"
+},
+"systole-diastole": {
+"t": "Systole and diastole",
+"d": "Systole means contraction; diastole means relaxation. Always say which chambers: atrial systole and ventricular systole happen at different times.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "1-one-heartbeat-what-the-atria-and-ventricles-are-doing",
+"l": "Cardiac Cycle §1"
+},
+"sa-node": {
+"t": "SA node (sinoatrial node)",
+"d": "A small patch of pacemaker cells in the wall of the right atrium. It fires on its own and starts every normal heartbeat.",
+"c": "hb2/physiology",
+"s": "cardiac-conduction",
+"h": "3-why-is-the-sa-node-the-normal-pacemaker",
+"l": "Cardiac Conduction §3"
+},
+"av-node": {
+"t": "AV node (atrioventricular node)",
+"d": "The normal electrical gateway from the atria to the ventricles. It holds the impulse back briefly, so the atria finish contracting before the ventricles start.",
+"x": "The AV valves, which are valves, not electrical tissue.",
+"c": "hb2/physiology",
+"s": "cardiac-conduction",
+"h": "5-why-does-the-av-node-delay-electrical-conduction",
+"l": "Cardiac Conduction §5"
+},
+"his-purkinje": {
+"t": "His–Purkinje system",
+"d": "Fast-conducting fibres that carry the impulse from the AV node through both ventricles, so the ventricular muscle is activated almost all at once.",
+"c": "hb2/physiology",
+"s": "cardiac-conduction",
+"h": "6-why-is-ventricular-conduction-so-rapid",
+"l": "Cardiac Conduction §6"
+},
+"av-valves": {
+"t": "AV valves (atrioventricular valves)",
+"d": "The valves between each atrium and its ventricle: the mitral valve on the left and the tricuspid valve on the right. They let blood into the ventricles.",
+"x": "Semilunar valves, which let blood out of the ventricles.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "2-the-one-rule-every-valve-follows",
+"l": "Cardiac Cycle §2"
+},
+"semilunar-valves": {
+"t": "Semilunar valves",
+"d": "The valves between each ventricle and its artery: the aortic valve on the left and the pulmonary valve on the right. They let blood out of the ventricles.",
+"x": "AV valves, which let blood into the ventricles.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "2-the-one-rule-every-valve-follows",
+"l": "Cardiac Cycle §2"
+},
+"papillary-muscles": {
+"t": "Papillary muscles",
+"d": "Small muscles in the ventricle wall, tied to the AV valve cusps by cords called chordae tendineae. They stop the cusps being pushed back into the atria.",
+"x": "Valve openers. Valves open and shut by pressure alone.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "2-the-one-rule-every-valve-follows",
+"l": "Cardiac Cycle §2"
+},
+"atrial-kick": {
+"t": "Atrial kick",
+"d": "The final push of blood into the ventricles when the atria contract at the end of diastole. Most filling has already happened before it.",
+"x": "The main source of filling, which is passive inflow.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "3-filling-how-blood-enters-the-relaxed-ventricle",
+"l": "Cardiac Cycle §3"
+},
+"diastasis": {
+"t": "Diastasis",
+"d": "The slow part of ventricular filling after the early rush. Atrial and ventricular pressures are now close, so blood only trickles in.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "3-filling-how-blood-enters-the-relaxed-ventricle",
+"l": "Cardiac Cycle §3"
+},
+"edv": {
+"t": "EDV (end-diastolic volume)",
+"d": "The blood in a ventricle at the end of filling, just before it contracts. About 130 mL in the lecture's example.",
+"x": "Stroke volume, the part that is then ejected.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "3-filling-how-blood-enters-the-relaxed-ventricle",
+"l": "Cardiac Cycle §3"
+},
+"esv": {
+"t": "ESV (end-systolic volume)",
+"d": "The blood left in a ventricle after it finishes ejecting. A ventricle never empties completely.",
+"x": "Stroke volume, the part that left.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "5-ejection-why-blood-finally-leaves",
+"l": "Cardiac Cycle §5"
+},
+"isovolumetric": {
+"t": "Isovolumetric phase",
+"d": "\"Iso\" means same, while \"volumetric\" refers to volume. It describes a period in the cardiac cycle when the inlet and outlet valves of each ventricle are closed, so no blood enters or leaves the ventricles. As a result, ventricular volume remains constant even though ventricular pressure changes.",
+"x": "Ejection. It happens twice each beat, as isovolumetric contraction and isovolumetric relaxation, and blood only leaves once the outflow valves open: the aortic valve for the left ventricle and the pulmonary valve for the right.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "4-isovolumetric-contraction-contracting-but-no-blood-leaves",
+"l": "Cardiac Cycle §4"
+},
+"rapid-reduced-ejection": {
+"t": "Rapid and reduced ejection",
+"d": "Ejection starts fast, while the muscle is strong and the push is biggest (rapid). It then slows as the muscle weakens and the aorta fills (reduced).",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "5-ejection-why-blood-finally-leaves",
+"l": "Cardiac Cycle §5"
+},
+"s1": {
+"t": "S1 (first heart sound)",
+"d": "The \"lub\", heard as the mitral and tricuspid valves shut at the start of ventricular contraction.",
+"x": "S2, heard when the aortic and pulmonary valves shut.",
+"c": "hb2/physiology",
+"s": "heart-sounds",
+"h": "2-why-does-s1-occur-before-s2",
+"l": "Heart Sounds §2"
+},
+"s2": {
+"t": "S2 (second heart sound)",
+"d": "The \"dub\", heard as the aortic and pulmonary valves shut at the end of ejection.",
+"x": "S1, heard when the mitral and tricuspid valves shut.",
+"c": "hb2/physiology",
+"s": "heart-sounds",
+"h": "2-why-does-s1-occur-before-s2",
+"l": "Heart Sounds §2"
+},
+"p-wave": {
+"t": "P wave",
+"d": "The ECG wave made as the impulse spreads across the atria. The atria contract just after it.",
+"x": "The a wave, the pressure rise caused by that contraction.",
+"c": "hb2/physiology",
+"s": "ecg",
+"h": "5-connect-the-ecg-to-mechanical-events",
+"l": "Electrocardiography §5"
+},
+"qrs": {
+"t": "QRS complex",
+"d": "The tall ECG spike made as the impulse spreads through the ventricles. The ventricles contract just after it.",
+"x": "S1, the sound that follows once the AV valves shut.",
+"c": "hb2/physiology",
+"s": "ecg",
+"h": "5-connect-the-ecg-to-mechanical-events",
+"l": "Electrocardiography §5"
+},
+"t-wave": {
+"t": "T wave",
+"d": "The ECG wave made as the ventricles recover electrically (repolarise). It appears during late ejection; the muscle's force fades over the moments after.",
+"x": "The end of ejection. Blood is still leaving during the T wave.",
+"c": "hb2/physiology",
+"s": "ecg",
+"h": "5-connect-the-ecg-to-mechanical-events",
+"l": "Electrocardiography §5"
+},
+"a-wave": {
+"t": "a wave",
+"d": "A small rise in atrial pressure caused by the atria contracting at the end of diastole.",
+"x": "The P wave, the electrical signal that comes just before it.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "9-reading-the-wiggers-diagram-one-trace-at-a-time",
+"l": "Cardiac Cycle §9"
+},
+"c-wave": {
+"t": "c wave",
+"d": "A small bump in atrial pressure just as the ventricles start contracting. The rising ventricular pressure pushes the shut tricuspid and mitral valves so they bulge back into the atria. The atria themselves are not contracting.",
+"x": "The a wave (the atria contracting) or the v wave (the atria filling up with blood).",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "4-isovolumetric-contraction-contracting-but-no-blood-leaves",
+"l": "Cardiac Cycle §4"
+},
+"x-descent": {
+"t": "x descent",
+"d": "A dip in atrial pressure early in ejection. The atria are relaxing, and the contracting ventricles pull the AV valve ring down, making the atria bigger.",
+"x": "The y descent, which happens when the AV valves open.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "5-ejection-why-blood-finally-leaves",
+"l": "Cardiac Cycle §5"
+},
+"v-wave": {
+"t": "v wave",
+"d": "A slow rise in atrial pressure while the AV valves are shut, as blood returning from the veins fills the atria. The atria are not contracting.",
+"x": "The a wave, caused by the atria contracting.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "6-closing-the-outflow-valves-and-isovolumetric-relaxation",
+"l": "Cardiac Cycle §6"
+},
+"y-descent": {
+"t": "y descent",
+"d": "A drop in atrial pressure when the AV valves open and the blood stored in the atria rushes into the ventricles.",
+"x": "The x descent, which happens while the AV valves are still shut.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "6-closing-the-outflow-valves-and-isovolumetric-relaxation",
+"l": "Cardiac Cycle §6"
+},
+"protodiastole": {
+"t": "Protodiastole",
+"d": "The brief moment at the end of ejection when forward flow stops and briefly reverses, pushing the aortic and pulmonary valves shut.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "6-closing-the-outflow-valves-and-isovolumetric-relaxation",
+"l": "Cardiac Cycle §6"
+},
+"dicrotic-notch": {
+"t": "Dicrotic notch",
+"d": "A small dip on the aortic pressure curve the moment the aortic valve snaps shut. For an instant blood moves backwards, causing the dip. Then the stretched aorta springs back against the closed valve, causing the small bump after it.",
+"x": "A second heartbeat. The heart has not contracted again.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "6-closing-the-outflow-valves-and-isovolumetric-relaxation",
+"l": "Cardiac Cycle §6"
+},
+"stroke-volume": {
+"t": "Stroke volume (SV)",
+"d": "The blood one ventricle ejects in one beat: SV = EDV − ESV. About 70–90 mL in the lecture.",
+"x": "EDV, what the ventricle holds before ejecting.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "7-how-much-blood-does-the-ventricle-pump",
+"l": "Cardiac Cycle §7"
+},
+"ejection-fraction": {
+"t": "Ejection fraction (EF)",
+"d": "The share of a ventricle's filled volume that it ejects each beat: EF = SV ÷ EDV × 100%. About 65% in the lecture.",
+"x": "Stroke volume, which is a volume in mL, not a percentage.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "7-how-much-blood-does-the-ventricle-pump",
+"l": "Cardiac Cycle §7"
+},
+"wiggers": {
+"t": "Wiggers diagram",
+"d": "One chart that lines up the ECG, heart pressures, ventricular volume and heart sounds on the same timeline for one heartbeat.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "9-reading-the-wiggers-diagram-one-trace-at-a-time",
+"l": "Cardiac Cycle §9"
+},
+"pulmonary-impedance": {
+"t": "Pulmonary impedance",
+"d": "How much the lung blood vessels oppose blood flow. It falls when the lungs expand on inspiration, so blood keeps flowing into the pulmonary artery for longer.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "10-right-versus-left-heart-s2-splitting-and-heart-rate",
+"l": "Cardiac Cycle §10"
+},
+"s2-splitting": {
+"t": "Physiological splitting of S2",
+"d": "S2 has two parts: A2 (aortic valve shutting) and P2 (pulmonary valve shutting). On inspiration, more blood returns to the right heart and the pulmonary vessels offer less opposition to flow, so right ventricular ejection lasts longer, P2 is delayed and the A2–P2 gap widens.",
+"x": "A sign of disease. This widening on inspiration is normal.",
+"c": "hb2/physiology",
+"s": "cardiac-cycle",
+"h": "10-right-versus-left-heart-s2-splitting-and-heart-rate",
+"l": "Cardiac Cycle §10"
+},
+"s3": {
+"t": "S3 (third heart sound)",
+"d": "A low sound just after S2, early in diastole, when the rush of blood filling the ventricle is suddenly slowed. Often normal in young people.",
+"x": "S4, which comes just before S1 and needs the atria to contract.",
+"c": "hb2/physiology",
+"s": "heart-sounds",
+"h": "4-what-causes-s3-and-s4",
+"l": "Heart Sounds §4"
+},
+"s4": {
+"t": "S4 (fourth heart sound)",
+"d": "A low sound just before S1, when the atria contract and push blood into a stiff ventricle. Absent in atrial fibrillation.",
+"x": "S3, which comes just after S2, from rapid passive filling.",
+"c": "hb2/physiology",
+"s": "heart-sounds",
+"h": "4-what-causes-s3-and-s4",
+"l": "Heart Sounds §4"
+},
+"murmur": {
+"t": "Murmur",
+"d": "A whooshing sound heard over the heart, made by turbulent (swirling) blood flow. It lasts longer than the short thud of a heart sound.",
+"x": "A heart sound (S1 to S4), which is a short thud.",
+"c": "hb2/physiology",
+"s": "heart-sounds",
+"h": "6-what-makes-a-murmur",
+"l": "Heart Sounds §6"
+},
+"laminar-flow": {
+"t": "Laminar flow",
+"d": "Normal, smooth blood flow: the blood moves in layers sliding past one another. It makes no sound.",
+"x": "Turbulent flow, which swirls and can be heard.",
+"c": "hb2/physiology",
+"s": "hemodynamics",
+"h": "5-laminar-flow-turbulence-and-reynolds-number",
+"l": "Haemodynamics §5"
+},
+"turbulent-flow": {
+"t": "Turbulent flow",
+"d": "Blood flow that swirls and tumbles instead of moving in smooth layers. More likely when flow is fast, blood is thin or the channel narrows suddenly. It can be heard.",
+"x": "Laminar flow, which is smooth and silent.",
+"c": "hb2/physiology",
+"s": "hemodynamics",
+"h": "5-laminar-flow-turbulence-and-reynolds-number",
+"l": "Haemodynamics §5"
+},
+"stenosis": {
+"t": "Stenosis",
+"d": "A narrowed valve that opens only partly. Blood is squeezed through as a fast forward jet, making a murmur while the valve should be open.",
+"x": "Regurgitation, where the valve does not shut and blood leaks backwards.",
+"c": "hb2/physiology",
+"s": "heart-sounds",
+"h": "7-predict-a-murmur-s-timing-without-memorising-a-list",
+"l": "Heart Sounds §7"
+},
+"regurgitation": {
+"t": "Regurgitation (incompetence)",
+"d": "A valve that does not shut fully, so blood leaks backwards through it as a jet, making a murmur while the valve should be shut.",
+"x": "Stenosis, where the valve does not open fully.",
+"c": "hb2/physiology",
+"s": "heart-sounds",
+"h": "7-predict-a-murmur-s-timing-without-memorising-a-list",
+"l": "Heart Sounds §7"
+},
+"flow-murmur": {
+"t": "Flow murmur",
+"d": "A murmur from fast or thin blood moving through normal valves, for example in anaemia, exercise, fever or pregnancy. It does not mean the valves are damaged.",
+"x": "A murmur from a narrowed or leaking valve.",
+"c": "hb2/physiology",
+"s": "heart-sounds",
+"h": "6-what-makes-a-murmur",
+"l": "Heart Sounds §6"
+},
+"auscultation-areas": {
+"t": "Auscultation areas",
+"d": "The four chest spots where each valve is heard best: aortic (2nd right intercostal space), pulmonary (2nd left), tricuspid (lower left sternal border) and mitral (the apex).",
+"x": "Where the valves actually sit: close together behind the sternum.",
+"c": "hb2/physiology",
+"s": "heart-sounds",
+"h": "8-where-do-we-listen-to-each-heart-valve",
+"l": "Heart Sounds §8"
+},
+"bulk-flow": {
+"t": "Bulk flow",
+"d": "Moving substances by carrying them along in a flowing fluid, the way blood carries oxygen, instead of letting them drift by diffusion. It is fast over long distances.",
+"x": "Diffusion, which is fast only over a few micrometres.",
+"c": "hb2/physiology",
+"s": "cv-introduction",
+"h": "1-why-do-we-need-a-circulatory-system",
+"l": "Introduction §1"
+},
+"in-series": {
+"t": "In series",
+"d": "Arranged one after another, so everything that passes through the first must then pass through the second. The pulmonary and systemic circuits are in series.",
+"x": "In parallel, where branches sit side by side.",
+"c": "hb2/physiology",
+"s": "cv-introduction",
+"h": "2-the-two-major-circulatory-pathways",
+"l": "Introduction §2"
+},
+"in-parallel": {
+"t": "In parallel",
+"d": "Arranged side by side, each with its own supply. The systemic organs are in parallel: each gets its own branch of fresh arterial blood.",
+"x": "In series, where blood passes through one part and then the next.",
+"c": "hb2/physiology",
+"s": "cv-introduction",
+"h": "2-the-two-major-circulatory-pathways",
+"l": "Introduction §2"
+},
+"coronary-arteries": {
+"t": "Coronary arteries",
+"d": "The heart muscle's own arteries, branching from the aorta just above the aortic valve. The heart cannot feed itself from the blood inside its chambers.",
+"c": "hb2/physiology",
+"s": "coronary",
+"h": "1-why-does-the-heart-need-a-separate-blood-supply",
+"l": "Coronary Circulation §1"
+},
+"resistance": {
+"t": "Resistance (to blood flow)",
+"d": "How much the vessels oppose flow. The higher the resistance, the bigger the pressure difference needed for the same flow: flow = pressure difference ÷ resistance.",
+"x": "Pressure, which is the push; resistance is what opposes it.",
+"c": "hb2/physiology",
+"s": "hemodynamics",
+"h": "2-what-actually-determines-flow",
+"l": "Haemodynamics §2"
+},
+"pulmonary-oedema": {
+"t": "Pulmonary oedema",
+"d": "Fluid that has leaked out of the lung capillaries into the lung tissue and air spaces. It makes gas exchange harder.",
+"c": "hb2/physiology",
+"s": "cv-introduction",
+"h": "4-why-is-the-left-ventricular-wall-thicker-than-the-right",
+"l": "Introduction §4"
+},
+"sarcomere": {
+"t": "Sarcomere",
+"d": "The repeating unit of a muscle fibre, made of overlapping actin and myosin filaments. Sarcomeres shorten when the muscle contracts.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "1-what-makes-cardiac-muscle-different",
+"l": "Cardiac Muscle §1"
+},
+"refractory-period": {
+"t": "Refractory period",
+"d": "The time after an action potential when a heart cell cannot fire again. In heart muscle it lasts almost as long as the contraction, so beats cannot merge into tetanus.",
+"x": "The plateau, the flat part of the action potential that causes most of this delay.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "6-why-can-t-cardiac-muscle-undergo-normal-tetanus",
+"l": "Cardiac Muscle §6"
+},
+"t-tubules": {
+"t": "T-tubules",
+"d": "Tubes of surface membrane that dive deep into a muscle cell, carrying the electrical signal close to the cell's calcium store.",
+"x": "The sarcoplasmic reticulum, the calcium store inside the cell.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "4-excitation-contraction-coupling-from-electrical-signal-to-force",
+"l": "Cardiac Muscle §4"
+},
+"sarcoplasmic-reticulum": {
+"t": "Sarcoplasmic reticulum (SR)",
+"d": "The muscle cell's internal calcium store. It releases calcium to start contraction and takes it back so the muscle can relax.",
+"x": "T-tubules, which carry the electrical signal into the cell.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "4-excitation-contraction-coupling-from-electrical-signal-to-force",
+"l": "Cardiac Muscle §4"
+},
+"xanthines": {
+"t": "Xanthines",
+"d": "Drugs such as caffeine and theophylline. They block phosphodiesterase, the enzyme that breaks down cAMP, so cAMP builds up and heart muscle contracts more strongly.",
+"c": "hb2/physiology",
+"s": "cardiac-muscle",
+"h": "7-how-do-the-sympathetic-and-vagal-nerves-change-cardiac-muscle",
+"l": "Cardiac Muscle §7"
+},
+"escape-rhythm": {
+"t": "Escape rhythm",
+"d": "A slower backup rhythm from the AV junction (about 40–60/min) or the ventricles (about 20–40/min) that takes over when the SA node's signal stops reaching them.",
+"c": "hb2/physiology",
+"s": "cardiac-conduction",
+"h": "4-if-other-conducting-cells-can-fire-spontaneously-why-doesn-t-each-set-its-own-rhythm",
+"l": "Cardiac Conduction §4"
+},
+"vagal-tone": {
+"t": "Vagal tone",
+"d": "The constant braking of the heart by the vagus nerve at rest. It holds the SA node below its own rate of about 100/min; blocking it with atropine raises the heart rate.",
+"c": "hb2/physiology",
+"s": "cardiac-conduction",
+"h": "7-how-does-the-autonomic-nervous-system-influence-pacemaker-activity",
+"l": "Cardiac Conduction §7"
+},
+"einthoven": {
+"t": "Einthoven's triangle",
+"d": "The triangle formed by Leads I, II and III around the heart, using the right arm, left arm and left leg electrodes. Because they share electrodes, Lead II = Lead I + Lead III at any instant.",
+"c": "hb2/physiology",
+"s": "ecg",
+"h": "3-why-can-ten-electrodes-produce-twelve-ecg-leads",
+"l": "Electrocardiography §3"
+},
+"unipolar-lead": {
+"t": "Unipolar lead",
+"d": "A lead with one electrode as its positive end, compared with an average of other electrodes rather than a single partner. aVR, aVL, aVF and V1–V6 are unipolar.",
+"x": "Bipolar leads (I, II, III), which compare two single limb electrodes.",
+"c": "hb2/physiology",
+"s": "ecg",
+"h": "3-why-can-ten-electrodes-produce-twelve-ecg-leads",
+"l": "Electrocardiography §3"
+},
+"j-point": {
+"t": "J point",
+"d": "The point where the QRS complex ends and the ST segment begins.",
+"c": "hb2/physiology",
+"s": "ecg",
+"h": "4-waves-segments-and-intervals-what-is-the-difference",
+"l": "Electrocardiography §4"
+},
+"qt-interval": {
+"t": "QT interval",
+"d": "From the start of the QRS to the end of the T wave: the ventricles switching on and resetting. About 0.2–0.4 s, shorter at faster heart rates.",
+"c": "hb2/physiology",
+"s": "ecg",
+"h": "4-waves-segments-and-intervals-what-is-the-difference",
+"l": "Electrocardiography §4"
+},
+"rr-interval": {
+"t": "RR interval",
+"d": "The time between two R waves: the length of one heartbeat. Heart rate = 60 ÷ RR (in seconds).",
+"c": "hb2/physiology",
+"s": "ecg",
+"h": "7-calculate-heart-rate-from-the-tracing",
+"l": "Electrocardiography §7"
+},
+"heterometric": {
+"t": "Heterometric regulation",
+"d": "hetero = different, metric = length. The heart changes its output because its starting fibre length changed: the Frank–Starling mechanism.",
+"x": "Homometric regulation, which changes force at the same length.",
+"c": "hb2/physiology",
+"s": "cardiac-output",
+"h": "5-how-do-we-read-frank-starling-curves",
+"l": "Cardiac Output §5"
+},
+"homometric": {
+"t": "Homometric regulation",
+"d": "homo = same. The heart changes its force at the same starting length, for example when sympathetic stimulation raises contractility.",
+"x": "Heterometric regulation (Frank–Starling), which works by changing the starting length.",
+"c": "hb2/physiology",
+"s": "cardiac-output",
+"h": "5-how-do-we-read-frank-starling-curves",
+"l": "Cardiac Output §5"
+},
+"cardiac-index": {
+"t": "Cardiac index",
+"d": "Cardiac output divided by body surface area (L/min/m²), so people of different sizes can be compared. About 3 L/min/m² at rest.",
+"c": "hb2/physiology",
+"s": "cardiac-output",
+"h": "1-what-is-cardiac-output-and-why-does-it-matter",
+"l": "Cardiac Output §1"
+},
+"fick": {
+"t": "Fick's principle",
+"d": "Oxygen used by the body per minute = blood flow × oxygen dropped off by each mL of blood. So cardiac output = O₂ use ÷ (arterial − mixed venous O₂ content).",
+"c": "hb2/physiology",
+"s": "co-measurement",
+"h": "2-fick-s-principle-working-out-flow-from-oxygen-use",
+"l": "Measuring Cardiac Output §2"
+},
+"mixed-venous": {
+"t": "Mixed venous blood",
+"d": "Venous blood from the whole body after it has mixed in the right heart, sampled from the pulmonary artery before it reaches the lungs.",
+"x": "Blood from one peripheral vein, which shows only what that region used.",
+"c": "hb2/physiology",
+"s": "co-measurement",
+"h": "3-where-do-the-oxygen-measurements-come-from",
+"l": "Measuring Cardiac Output §3"
+},
+"o2-saturation": {
+"t": "Oxygen saturation",
+"d": "The percentage of haemoglobin carrying oxygen. It is not the amount of oxygen in the blood: with little haemoglobin, saturation can be normal while content is low.",
+"x": "Oxygen content, the actual mL of O₂ in each mL of blood.",
+"c": "hb2/physiology",
+"s": "co-measurement",
+"h": "2-fick-s-principle-working-out-flow-from-oxygen-use",
+"l": "Measuring Cardiac Output §2"
+},
+"thermodilution": {
+"t": "Thermodilution",
+"d": "Measuring cardiac output by injecting cold saline through a pulmonary artery catheter and recording how the blood temperature changes downstream. Faster flow gives a smaller, shorter dip.",
+"c": "hb2/physiology",
+"s": "co-measurement",
+"h": "4-other-ways-to-measure-flow-indicator-dilution-supplementary",
+"l": "Measuring Cardiac Output §4"
+},
+"stroke-work": {
+"t": "Stroke work",
+"d": "The work done by the ventricle in one beat to push blood against pressure: about stroke volume × pressure, or exactly the area inside the pressure–volume loop.",
+"x": "The heart's total oxygen use, which also includes calcium pumping and other costs.",
+"c": "hb2/physiology",
+"s": "co-measurement",
+"h": "5-what-does-it-mean-for-the-heart-to-perform-work",
+"l": "Measuring Cardiac Output §5"
+},
+"wall-tension": {
+"t": "Wall tension (wall stress)",
+"d": "The force stretched across the ventricular wall. It rises with the pressure inside and the size of the chamber, and is the biggest driver of the heart muscle's oxygen use.",
+"c": "hb2/physiology",
+"s": "co-measurement",
+"h": "7-why-does-pressure-loading-increase-the-heart-s-oxygen-demand",
+"l": "Measuring Cardiac Output §7"
+},
+"venous-valves": {
+"t": "Venous valves",
+"d": "Flaps inside many veins, especially in the legs, that let blood flow only towards the heart. When muscles squeeze the veins, the valves stop blood being pushed backwards.",
+"c": "hb2/physiology",
+"s": "hemodynamics",
+"h": "1-what-propels-blood-around-the-circulation",
+"l": "Haemodynamics §1"
+},
+"reynolds": {
+"t": "Reynolds number (Re)",
+"d": "A number with no units that predicts how likely flow is to become turbulent: Re = density × velocity × diameter ÷ viscosity. Higher Re, more likely turbulence.",
+"x": "Resistance (R), which is a different quantity.",
+"c": "hb2/physiology",
+"s": "hemodynamics",
+"h": "5-laminar-flow-turbulence-and-reynolds-number",
+"l": "Haemodynamics §5"
+},
+"poiseuille": {
+"t": "Poiseuille's equation",
+"d": "Describes smooth flow through a tube. Its key message: resistance depends on radius to the fourth power, so halving the radius raises resistance 16-fold.",
+"c": "hb2/physiology",
+"s": "hemodynamics",
+"h": "6-why-is-vessel-radius-such-a-powerful-determinant-of-flow",
+"l": "Haemodynamics §6"
+},
+"haematocrit": {
+"t": "Haematocrit",
+"d": "The percentage of blood volume made up of red cells (about 40–45%). A higher haematocrit makes blood thicker (more viscous).",
+"c": "hb2/physiology",
+"s": "hemodynamics",
+"h": "7-viscosity-haematocrit-and-blood-cells",
+"l": "Haemodynamics §7"
+},
+"compliance": {
+"t": "Compliance",
+"d": "How much a vessel's volume rises for each rise in pressure (C = ΔV ÷ ΔP). Veins are very compliant, so they store most of the blood.",
+"x": "Resistance, which is about how hard it is for blood to flow through.",
+"c": "hb2/physiology",
+"s": "hemodynamics",
+"h": "10-why-can-veins-hold-more-blood-than-arteries",
+"l": "Haemodynamics §10"
+},
+"windkessel": {
+"t": "Windkessel effect",
+"d": "The aorta stretches as blood is ejected and springs back between beats, pushing blood onwards. It turns the heart's spurts into steadier flow.",
+"c": "hb2/physiology",
+"s": "blood-pressure",
+"h": "2-why-doesn-t-blood-stop-moving-during-diastole",
+"l": "Blood Pressure §2"
+},
+"svr": {
+"t": "Systemic vascular resistance (SVR)",
+"d": "The total resistance of all the body's vessels (outside the lungs), set mainly by the arterioles. MAP ≈ cardiac output × SVR.",
+"c": "hb2/physiology",
+"s": "blood-pressure",
+"h": "3-why-do-systolic-and-diastolic-pressure-depend-on-more-than-heart-rate",
+"l": "Blood Pressure §3"
+},
+"map": {
+"t": "Mean arterial pressure (MAP)",
+"d": "The average arterial pressure over a whole beat, about diastolic + one-third of the pulse pressure. It is the pressure that drives blood into the tissues.",
+"x": "The midpoint between systolic and diastolic, which is higher.",
+"c": "hb2/physiology",
+"s": "blood-pressure",
+"h": "5-what-is-mean-arterial-pressure-and-why-isn-t-it-simply-the-midpoint",
+"l": "Blood Pressure §5"
+},
+"korotkoff": {
+"t": "Korotkoff sounds",
+"d": "Taps heard over the brachial artery below a deflating cuff, made by blood spurting through the squeezed artery. First tap = systolic; disappearance = diastolic.",
+"x": "Heart sounds (S1, S2), which come from the heart valves.",
+"c": "hb2/physiology",
+"s": "blood-pressure",
+"h": "7-how-does-a-cuff-and-stethoscope-reveal-systolic-and-diastolic-pressure",
+"l": "Blood Pressure §7"
+},
+"auscultatory-gap": {
+"t": "Auscultatory gap",
+"d": "A silent stretch between systolic and diastolic in some people, when the Korotkoff taps fade and return. Feeling the pulse first stops you mistaking it for the start.",
+"c": "hb2/physiology",
+"s": "blood-pressure",
+"h": "8-how-should-bp-actually-be-measured-accurately",
+"l": "Blood Pressure §8"
+},
+"oscillometric": {
+"t": "Oscillometric monitor",
+"d": "An automatic BP machine. It senses small pressure wobbles in the cuff as the artery pulses, and calculates the BP instead of listening for sounds.",
+"c": "hb2/physiology",
+"s": "blood-pressure",
+"h": "8-how-should-bp-actually-be-measured-accurately",
+"l": "Blood Pressure §8"
+},
+"venous-return": {
+"t": "Venous return",
+"d": "The volume of blood flowing back into the right atrium each minute. Over time it equals cardiac output.",
+"c": "hb2/physiology",
+"s": "venous-return",
+"h": "1-what-is-venous-return-and-why-is-it-essential",
+"l": "Venous Return §1"
+},
+"venoconstriction": {
+"t": "Venoconstriction",
+"d": "Tightening of the smooth muscle in vein walls by sympathetic nerves. The veins hold less, so stored blood is pushed back to the heart.",
+"x": "Arteriolar constriction, which mainly raises resistance and cuts flow to organs.",
+"c": "hb2/physiology",
+"s": "venous-return",
+"h": "2-why-are-veins-called-capacitance-vessels",
+"l": "Venous Return §2"
+},
+"pmsf": {
+"t": "Mean systemic filling pressure",
+"d": "How full the circulation is: the pressure everywhere if the heart stopped and pressures evened out. It rises with more blood volume or tighter veins, and drives venous return.",
+"x": "Central venous pressure, measured next to the right atrium.",
+"c": "hb2/physiology",
+"s": "venous-return",
+"h": "3-what-pressure-actually-drives-venous-return",
+"l": "Venous Return §3"
+},
+"cvp": {
+"t": "Central venous pressure (CVP)",
+"d": "Pressure in the large veins beside the right atrium, a few mmHg. High CVP can mean fluid overload or a failing right ventricle.",
+"x": "Blood volume, which CVP does not measure directly.",
+"c": "hb2/physiology",
+"s": "venous-return",
+"h": "6-what-does-central-venous-pressure-tell-us",
+"l": "Venous Return §6"
+},
+"dural-sinus": {
+"t": "Dural venous sinuses",
+"d": "Venous channels inside the skull, held open by tough dura, so they can't collapse when their pressure falls below atmospheric.",
+"c": "hb2/physiology",
+"s": "venous-return",
+"h": "7-what-happens-to-veins-in-the-head-when-standing",
+"l": "Venous Return §7"
+},
+"air-embolism": {
+"t": "Air embolism",
+"d": "Air bubbles entering the circulation, for example sucked into an open vein with below-atmospheric pressure. They can block blood flow in the heart or lungs.",
+"c": "hb2/physiology",
+"s": "venous-return",
+"h": "7-what-happens-to-veins-in-the-head-when-standing",
+"l": "Venous Return §7"
+},
+"microcirculation": {
+"t": "Microcirculation",
+"d": "The smallest vessels in a tissue: arterioles, capillaries and venules, where blood exchanges with the cells.",
+"c": "hb2/physiology",
+"s": "microcirculation",
+"h": "1-why-is-the-microcirculation-necessary",
+"l": "Microcirculation §1"
+},
+"pericytes": {
+"t": "Pericytes",
+"d": "Cells wrapped around the outside of capillaries that support and stabilise the capillary wall.",
+"c": "hb2/physiology",
+"s": "microcirculation",
+"h": "2-what-is-a-capillary-wall-made-of",
+"l": "Microcirculation §2"
+},
+"fenestrated": {
+"t": "Fenestrated capillary",
+"d": "A capillary whose endothelial cells have tiny pores (fenestra = window), letting water and small solutes cross quickly. Found in the gut, glands and kidney.",
+"x": "Sinusoidal capillaries, which have much larger gaps.",
+"c": "hb2/physiology",
+"s": "microcirculation",
+"h": "2-what-is-a-capillary-wall-made-of",
+"l": "Microcirculation §2"
+},
+"precapillary-sphincter": {
+"t": "Precapillary sphincter",
+"d": "A ring of smooth muscle at the entrance to a capillary that can open or close it. Classic teaching; not every capillary has one.",
+"c": "hb2/physiology",
+"s": "microcirculation",
+"h": "4-what-decides-which-capillaries-receive-more-blood",
+"l": "Microcirculation §4"
+},
+"hydrostatic-pressure": {
+"t": "Hydrostatic pressure",
+"d": "The push of a fluid against its container. In a capillary, blood pressure (Pc) pushes water out.",
+"x": "Oncotic pressure, the pull of proteins.",
+"c": "hb2/physiology",
+"s": "microcirculation",
+"h": "5-why-does-fluid-leave-capillaries-even-when-protein-stays-in-blood",
+"l": "Microcirculation §5"
+},
+"oncotic-pressure": {
+"t": "Oncotic pressure",
+"d": "The pull of proteins that can't cross the capillary wall. Plasma albumin pulls water into the blood (πc).",
+"x": "Hydrostatic pressure, the push of the fluid itself.",
+"c": "hb2/physiology",
+"s": "microcirculation",
+"h": "5-why-does-fluid-leave-capillaries-even-when-protein-stays-in-blood",
+"l": "Microcirculation §5"
+},
+"glycocalyx": {
+"t": "Endothelial glycocalyx",
+"d": "A gel-like layer coating the inside of capillaries. It keeps the protein pull strong along the capillary, so little fluid is reabsorbed and the lymph returns most of it.",
+"c": "hb2/physiology",
+"s": "microcirculation",
+"h": "6-classic-starling-model-versus-revised-understanding",
+"l": "Microcirculation §6"
+},
+"oedema": {
+"t": "Oedema",
+"d": "Too much fluid in the spaces between cells: more leaves the capillaries than the lymphatics can carry away.",
+"c": "hb2/physiology",
+"s": "edema",
+"h": "1-what-exactly-is-oedema",
+"l": "Oedema §1"
+},
+"kf": {
+"t": "Filtration coefficient (Kf)",
+"d": "How leaky the capillary wall is, together with how much wall area there is. Inflammation raises it.",
+"c": "hb2/physiology",
+"s": "edema",
+"h": "2-what-physical-forces-govern-filtration",
+"l": "Oedema §2"
+},
+"reflection-coefficient": {
+"t": "Reflection coefficient (σ)",
+"d": "How well the capillary wall holds back protein: 1 = none crosses, 0 = all crosses. It falls in leaky, inflamed capillaries, so the protein pull is lost.",
+"c": "hb2/physiology",
+"s": "edema",
+"h": "2-what-physical-forces-govern-filtration",
+"l": "Oedema §2"
+},
+"nephrotic": {
+"t": "Nephrotic syndrome",
+"d": "A kidney disorder in which large amounts of protein leak into the urine, so plasma albumin falls and oedema develops.",
+"c": "hb2/physiology",
+"s": "edema",
+"h": "5-why-can-low-plasma-proteins-cause-oedema",
+"l": "Oedema §5"
+},
+"lymphoedema": {
+"t": "Lymphoedema",
+"d": "Swelling caused by blocked or missing lymphatics. Protein-rich fluid builds up and, over time, the tissue becomes firm and scarred.",
+"c": "hb2/physiology",
+"s": "edema",
+"h": "7-why-does-lymphatic-obstruction-cause-persistent-swelling",
+"l": "Oedema §7"
+},
+"pitting": {
+"t": "Pitting oedema",
+"d": "Swelling where firm thumb pressure leaves a dent, because the extra fluid is free to move. Typical of heart failure, low albumin and venous causes.",
+"x": "Non-pitting oedema, where scarred tissue resists the dent.",
+"c": "hb2/physiology",
+"s": "edema",
+"h": "8-why-are-pitting-and-non-pitting-oedema-different",
+"l": "Oedema §8"
+},
+"lymphatic-system": {
+"t": "Lymphatic system",
+"d": "A one-way network of vessels and nodes that collects excess tissue fluid and protein and returns them to the veins at the base of the neck.",
+"c": "hb2/physiology",
+"s": "lymphatics",
+"h": "1-why-do-we-need-lymphatic-vessels-if-we-already-have-veins",
+"l": "Lymphatics §1"
+},
+"anchoring-filaments": {
+"t": "Anchoring filaments",
+"d": "Fine strands tying lymph capillary cells to the surrounding tissue. When tissue swells they pull the overlapping flaps open, letting fluid in.",
+"c": "hb2/physiology",
+"s": "lymphatics",
+"h": "2-how-does-lymph-enter-a-lymphatic-capillary",
+"l": "Lymphatics §2"
+},
+"venous-angle": {
+"t": "Venous angle",
+"d": "The junction of the internal jugular and subclavian veins at the base of the neck, where the main lymph ducts empty into the blood.",
+"c": "hb2/physiology",
+"s": "lymphatics",
+"h": "4-where-does-lymph-finally-return-to-blood",
+"l": "Lymphatics §4"
+},
+"lacteal": {
+"t": "Lacteal",
+"d": "The lymph capillary inside each intestinal villus. It takes up chylomicrons (absorbed long-chain fats), which are too big for blood capillaries.",
+"c": "hb2/physiology",
+"s": "lymphatics",
+"h": "5-why-is-the-intestinal-lymphatic-system-important-in-fat-absorption",
+"l": "Lymphatics §5"
+},
+"chylomicron": {
+"t": "Chylomicron",
+"d": "A large droplet of absorbed dietary fat wrapped in protein, made by gut cells and carried away in the lymph.",
+"c": "hb2/physiology",
+"s": "lymphatics",
+"h": "5-why-is-the-intestinal-lymphatic-system-important-in-fat-absorption",
+"l": "Lymphatics §5"
+},
+"chyle": {
+"t": "Chyle",
+"d": "Milky, fat-rich lymph from the intestine after a meal, full of chylomicrons.",
+"c": "hb2/physiology",
+"s": "lymphatics",
+"h": "5-why-is-the-intestinal-lymphatic-system-important-in-fat-absorption",
+"l": "Lymphatics §5"
+},
+"elephantiasis": {
+"t": "Elephantiasis",
+"d": "Gross, thickened swelling of a limb or the scrotum from long-standing lymphatic blockage, usually by filarial worms.",
+"c": "hb2/physiology",
+"s": "lymphatics",
+"h": "7-why-does-lymphatic-obstruction-cause-lymphoedema",
+"l": "Lymphatics §7"
+},
+"heart-failure": {
+"t": "Heart failure",
+"d": "The heart can't pump enough blood for the body's needs, or can only do so at abnormally high filling pressures.",
+"c": "hb2/physiology",
+"s": "heart-failure",
+"h": "1-what-is-heart-failure",
+"l": "Heart Failure §1"
+},
+"forward-failure": {
+"t": "Forward failure",
+"d": "Too little blood pumped out, so organs are underperfused: tiredness, poor exercise tolerance, salt and water retention.",
+"x": "Backward failure, which is congestion behind the failing chamber.",
+"c": "hb2/physiology",
+"s": "heart-failure",
+"h": "1-what-is-heart-failure",
+"l": "Heart Failure §1"
+},
+"backward-failure": {
+"t": "Backward failure",
+"d": "Blood backs up behind a failing chamber, congesting the veins upstream: the lungs for the left side, the body for the right.",
+"x": "Forward failure, which is too little output.",
+"c": "hb2/physiology",
+"s": "heart-failure",
+"h": "1-what-is-heart-failure",
+"l": "Heart Failure §1"
+},
+"orthopnoea": {
+"t": "Orthopnoea",
+"d": "Breathlessness when lying flat, relieved by sitting up. Lying down returns pooled blood to the chest, which a failing left ventricle cannot handle.",
+"c": "hb2/physiology",
+"s": "heart-failure",
+"h": "3-left-versus-right-failure-where-does-the-blood-back-up",
+"l": "Heart Failure §3"
+},
+"ascites": {
+"t": "Ascites",
+"d": "Fluid collecting in the abdominal cavity, for example from high venous pressure in right heart failure or liver disease.",
+"c": "hb2/physiology",
+"s": "heart-failure",
+"h": "3-left-versus-right-failure-where-does-the-blood-back-up",
+"l": "Heart Failure §3"
+},
+"remodelling": {
+"t": "Ventricular remodelling",
+"d": "Long-term changes in the shape and size of a failing ventricle (dilating or thickening) that make it pump less efficiently.",
+"c": "hb2/physiology",
+"s": "heart-failure",
+"h": "4-what-does-the-body-do-about-it-and-why-does-that-make-it-worse",
+"l": "Heart Failure §4"
+},
+"aortic-sinuses": {
+"t": "Aortic sinuses",
+"d": "Small pouches in the aortic wall just above the aortic valve cusps. The right and left coronary arteries arise from them.",
+"c": "hb2/physiology",
+"s": "coronary",
+"h": "1-why-does-the-heart-need-a-separate-blood-supply",
+"l": "Coronary §1"
+},
+"coronary-dominance": {
+"t": "Coronary dominance",
+"d": "Which artery gives off the posterior descending artery: usually the right coronary artery (right dominant).",
+"c": "hb2/physiology",
+"s": "coronary",
+"h": "2-trace-coronary-inflow-and-venous-drainage",
+"l": "Coronary §2"
+},
+"coronary-sinus": {
+"t": "Coronary sinus",
+"d": "The large vein on the back of the heart that collects most coronary venous blood and empties into the right atrium.",
+"c": "hb2/physiology",
+"s": "coronary",
+"h": "2-trace-coronary-inflow-and-venous-drainage",
+"l": "Coronary §2"
+},
+"subendocardium": {
+"t": "Subendocardium",
+"d": "The inner layer of the ventricular wall, squeezed hardest in systole, so it is the first to become ischaemic.",
+"c": "hb2/physiology",
+"s": "coronary",
+"h": "3-why-is-left-ventricular-coronary-perfusion-greatest-during-diastole",
+"l": "Coronary §3"
+},
+"adenosine": {
+"t": "Adenosine",
+"d": "A breakdown product of ATP released by working or oxygen-starved heart muscle. It dilates coronary arterioles, matching flow to work.",
+"c": "hb2/physiology",
+"s": "coronary",
+"h": "4-how-does-coronary-flow-match-changing-myocardial-work",
+"l": "Coronary §4"
+},
+"active-hyperaemia": {
+"t": "Active hyperaemia",
+"d": "A rise in blood flow to a tissue because it is working harder, driven by local metabolites that dilate its arterioles.",
+"x": "Reactive hyperaemia, the extra flow after a blockage is released.",
+"c": "hb2/physiology",
+"s": "coronary",
+"h": "4-how-does-coronary-flow-match-changing-myocardial-work",
+"l": "Coronary §4"
+},
+"flow-reserve": {
+"t": "Coronary flow reserve",
+"d": "How much coronary flow can rise above resting when the arterioles fully dilate, normally about 4 to 5 times. A narrowed artery uses it up.",
+"c": "hb2/physiology",
+"s": "coronary",
+"h": "6-coronary-flow-reserve-angina-and-myocardial-infarction",
+"l": "Coronary §6"
+},
+"angina": {
+"t": "Angina",
+"d": "Chest pain from temporary myocardial ischaemia: oxygen supply falls short of demand. It is reversible, unlike infarction.",
+"x": "Myocardial infarction, where heart muscle dies.",
+"c": "hb2/physiology",
+"s": "coronary",
+"h": "6-coronary-flow-reserve-angina-and-myocardial-infarction",
+"l": "Coronary §6"
+},
+"placenta": {
+"t": "Placenta",
+"d": "The organ where fetal and maternal blood come close enough to exchange gases and nutrients. It does the fetus's gas exchange, not the lungs.",
+"x": "The umbilical cord, which only carries blood to and from it.",
+"c": "hb2/physiology",
+"s": "fetal",
+"h": "1-why-does-the-fetus-need-shortcuts",
+"l": "Fetal Circulation §1"
+},
+"ductus-venosus": {
+"t": "Ductus venosus",
+"d": "A fetal vessel that carries umbilical venous blood past the liver, straight into the inferior vena cava.",
+"x": "The ductus arteriosus, which bypasses the lungs.",
+"c": "hb2/physiology",
+"s": "fetal",
+"h": "2-trace-the-fetal-circuit",
+"l": "Fetal Circulation §2"
+},
+"foramen-ovale": {
+"t": "Foramen ovale",
+"d": "An opening in the fetal atrial septum. Oxygen-rich blood crosses from the right atrium to the left atrium through it.",
+"x": "The fossa ovalis, the shallow dip it leaves after closing.",
+"c": "hb2/physiology",
+"s": "fetal",
+"h": "2-trace-the-fetal-circuit",
+"l": "Fetal Circulation §2"
+},
+"ductus-arteriosus": {
+"t": "Ductus arteriosus",
+"d": "A fetal vessel linking the pulmonary trunk to the descending aorta, so most right ventricular output bypasses the lungs.",
+"x": "The ductus venosus, which bypasses the liver.",
+"c": "hb2/physiology",
+"s": "fetal",
+"h": "2-trace-the-fetal-circuit",
+"l": "Fetal Circulation §2"
+},
+"fetal-haemoglobin": {
+"t": "Fetal haemoglobin (HbF)",
+"d": "The haemoglobin of the fetus. It binds 2,3-BPG less strongly, so it holds oxygen more tightly than adult haemoglobin and can take oxygen from maternal blood.",
+"c": "hb2/physiology",
+"s": "fetal",
+"h": "3-fetal-haemoglobin-grabbing-oxygen-from-the-mother",
+"l": "Fetal Circulation §3"
+},
+"bpg": {
+"t": "2,3-BPG",
+"d": "A molecule in red cells that loosens haemoglobin's grip on oxygen. Fetal haemoglobin binds it weakly.",
+"c": "hb2/physiology",
+"s": "fetal",
+"h": "3-fetal-haemoglobin-grabbing-oxygen-from-the-mother",
+"l": "Fetal Circulation §3"
+},
+"fossa-ovalis": {
+"t": "Fossa ovalis",
+"d": "The shallow dip in the adult atrial septum where the foramen ovale used to be.",
+"x": "The foramen ovale, the open fetal channel.",
+"c": "hb2/physiology",
+"s": "fetal",
+"h": "4-what-closes-after-delivery",
+"l": "Fetal Circulation §4"
+},
+"ligamentum-arteriosum": {
+"t": "Ligamentum arteriosum",
+"d": "The fibrous cord left when the ductus arteriosus closes, joining the pulmonary trunk to the aorta.",
+"x": "The ligamentum venosum, the remnant of the ductus venosus.",
+"c": "hb2/physiology",
+"s": "fetal",
+"h": "4-what-closes-after-delivery",
+"l": "Fetal Circulation §4"
+},
+"coeliac-trunk": {
+"t": "Coeliac trunk",
+"d": "The first unpaired branch of the abdominal aorta. It supplies the stomach, liver, spleen and upper duodenum.",
+"x": "The superior mesenteric artery, which supplies most of the small intestine.",
+"c": "hb2/physiology",
+"s": "splanchnic",
+"h": "1-an-unusual-route-through-two-capillary-beds",
+"l": "Splanchnic Circulation §1"
+},
+"portal-vein": {
+"t": "Portal vein",
+"d": "The vein that carries blood from the gut and spleen to the liver, so it passes a second capillary bed before reaching the heart.",
+"x": "The hepatic veins, which drain the liver into the inferior vena cava.",
+"c": "hb2/physiology",
+"s": "splanchnic",
+"h": "1-an-unusual-route-through-two-capillary-beds",
+"l": "Splanchnic Circulation §1"
+},
+"sinusoid": {
+"t": "Sinusoid",
+"d": "A wide, very leaky capillary. In the liver, portal and arterial blood mix in the sinusoids as they flow towards the central vein.",
+"x": "An ordinary continuous capillary, which leaks far less.",
+"c": "hb2/physiology",
+"s": "splanchnic",
+"h": "2-the-liver-s-double-blood-supply-and-its-zones",
+"l": "Splanchnic Circulation §2"
+},
+"portal-triad": {
+"t": "Portal triad",
+"d": "The group of three channels at the edge of a liver lobule: a portal vein branch, a hepatic artery branch and a bile duct.",
+"x": "The central vein, at the other end of the sinusoids.",
+"c": "hb2/physiology",
+"s": "splanchnic",
+"h": "2-the-liver-s-double-blood-supply-and-its-zones",
+"l": "Splanchnic Circulation §2"
+},
+"hepatic-zones": {
+"t": "Liver zones",
+"d": "Zone 1 lies near the portal triad and gets the most oxygen. Zone 3 lies near the central vein and gets the least, so it is damaged first when flow falls.",
+"c": "hb2/physiology",
+"s": "splanchnic",
+"h": "2-the-liver-s-double-blood-supply-and-its-zones",
+"l": "Splanchnic Circulation §2"
+},
+"space-of-disse": {
+"t": "Space of Disse",
+"d": "The narrow gap between the sinusoid lining and the liver cells, where plasma touches the cells. Fluid here drains as hepatic lymph.",
+"c": "hb2/physiology",
+"s": "splanchnic",
+"h": "2-the-liver-s-double-blood-supply-and-its-zones",
+"l": "Splanchnic Circulation §2"
+},
+"postprandial-hyperaemia": {
+"t": "Postprandial hyperaemia",
+"d": "The rise in gut blood flow after a meal, as the working gut dilates its arterioles.",
+"c": "hb2/physiology",
+"s": "splanchnic",
+"h": "3-blood-flow-after-meals-and-in-shock",
+"l": "Splanchnic Circulation §3"
+},
+"cirrhosis": {
+"t": "Cirrhosis",
+"d": "Scarring of the liver that obstructs blood flow through it, raising portal pressure.",
+"c": "hb2/physiology",
+"s": "splanchnic",
+"h": "4-why-does-fluid-collect-as-ascites",
+"l": "Splanchnic Circulation §4"
+},
+"ava": {
+"t": "Arteriovenous anastomosis (AVA)",
+"d": "A direct shortcut from a small artery to a vein, mainly in the fingers, toes, ears and nose. When open, it sends warm blood under the skin to lose heat.",
+"x": "A capillary, where exchange happens. AVAs are for heat, not exchange.",
+"c": "hb2/physiology",
+"s": "skin",
+"h": "1-skin-blood-flow-is-mainly-about-heat-not-nutrition",
+"l": "Skin Circulation §1"
+},
+"flare": {
+"t": "Flare",
+"d": "The spreading, blotchy redness around a firm skin stroke. It is caused by the axon reflex.",
+"x": "The red line, which stays exactly along the stroke.",
+"c": "hb2/physiology",
+"s": "skin",
+"h": "3-the-triple-response-of-lewis",
+"l": "Skin Circulation §3"
+},
+"axon-reflex": {
+"t": "Axon reflex",
+"d": "A response that runs within the branches of one sensory nerve fibre: an impulse from one branch travels back down the others, whose endings release vasodilators. No spinal cord is needed.",
+"x": "A true reflex arc, which passes through the spinal cord.",
+"c": "hb2/physiology",
+"s": "skin",
+"h": "3-the-triple-response-of-lewis",
+"l": "Skin Circulation §3"
+},
+"wheal": {
+"t": "Wheal",
+"d": "A raised, pale swelling along a firm skin stroke. Histamine makes the capillaries leaky, so fluid leaks into the tissue.",
+"x": "The flare, which is redness without swelling.",
+"c": "hb2/physiology",
+"s": "skin",
+"h": "3-the-triple-response-of-lewis",
+"l": "Skin Circulation §3"
+},
+"substance-p": {
+"t": "Substance P",
+"d": "A peptide released from sensory nerve endings. It dilates arterioles and makes mast cells release histamine.",
+"c": "hb2/physiology",
+"s": "skin",
+"h": "3-the-triple-response-of-lewis",
+"l": "Skin Circulation §3"
+},
+"cgrp": {
+"t": "CGRP",
+"d": "Calcitonin gene-related peptide: a strong vasodilator released from sensory nerve endings, for example in the axon reflex.",
+"c": "hb2/physiology",
+"s": "skin",
+"h": "3-the-triple-response-of-lewis",
+"l": "Skin Circulation §3"
+},
+"mast-cell": {
+"t": "Mast cell",
+"d": "A tissue immune cell that stores histamine and releases it when stimulated.",
+"c": "hb2/physiology",
+"s": "skin",
+"h": "3-the-triple-response-of-lewis",
+"l": "Skin Circulation §3"
+},
+"recruitment": {
+"t": "Recruitment",
+"d": "Opening of capillaries that were closed or barely perfused, as flow rises. It lowers pulmonary resistance in exercise.",
+"x": "Distension, the widening of capillaries that were already open.",
+"c": "hb2/physiology",
+"s": "pulmonary",
+"h": "2-same-flow-much-lower-pressure",
+"l": "Pulmonary Circulation §2"
+},
+"distension": {
+"t": "Distension",
+"d": "Widening of pulmonary capillaries that were already open, as pressure and flow rise.",
+"x": "Recruitment, the opening of closed capillaries.",
+"c": "hb2/physiology",
+"s": "pulmonary",
+"h": "2-same-flow-much-lower-pressure",
+"l": "Pulmonary Circulation §2"
+},
+"west-zones": {
+"t": "West zones",
+"d": "Lung regions defined by comparing alveolar, arterial and venous pressures. They decide whether capillaries are shut, intermittently open or always open.",
+"x": "Fixed anatomical regions: the zones shift with posture and pressure.",
+"c": "hb2/physiology",
+"s": "pulmonary",
+"h": "4-gravity-posture-and-the-lung-s-blood-reservoir",
+"l": "Pulmonary Circulation §4"
+},
+"hpv": {
+"t": "Hypoxic pulmonary vasoconstriction",
+"d": "Constriction of small pulmonary arteries supplying a poorly oxygenated alveolus, which diverts blood to better-ventilated alveoli.",
+"x": "Systemic arterioles, which dilate when oxygen is low.",
+"c": "hb2/physiology",
+"s": "pulmonary",
+"h": "5-low-oxygen-constricts-lung-vessels",
+"l": "Pulmonary Circulation §5"
+},
+"vq-ratio": {
+"t": "Ventilation–perfusion ratio",
+"d": "How much air an alveolus receives compared with how much blood. Gas exchange works best when the two are matched.",
+"c": "hb2/physiology",
+"s": "pulmonary",
+"h": "5-low-oxygen-constricts-lung-vessels",
+"l": "Pulmonary Circulation §5"
+},
+"pulmonary-hypertension": {
+"t": "Pulmonary hypertension",
+"d": "Abnormally high pressure in the pulmonary arteries, for example from widespread hypoxic constriction. It strains the right ventricle.",
+"x": "Systemic hypertension, high pressure in the body's arteries.",
+"c": "hb2/physiology",
+"s": "pulmonary",
+"h": "5-low-oxygen-constricts-lung-vessels",
+"l": "Pulmonary Circulation §5"
+},
+"basal-ganglia": {
+"t": "Basal ganglia",
+"d": "Deep groups of neurons that help control movement. With the thalamus and cortex, they are among the parts of the brain most sensitive to low oxygen.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "1-why-the-brain-can-t-wait-for-blood",
+"l": "Cerebral Circulation §1"
+},
+"ketone-bodies": {
+"t": "Ketone bodies",
+"d": "Small fuel molecules the liver makes from fat during prolonged starvation. The brain can use them when glucose is scarce.",
+"x": "Ordinary fatty acids, which the brain uses very little.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "1-why-the-brain-can-t-wait-for-blood",
+"l": "Cerebral Circulation §1"
+},
+"circle-of-willis": {
+"t": "Circle of Willis",
+"d": "A ring of arteries at the base of the brain linking the internal carotid and vertebrobasilar systems. It can sometimes reroute blood if one feeding artery narrows.",
+"x": "The middle cerebral artery, which branches from it but is not part of the ring.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "2-where-does-the-blood-come-from",
+"l": "Cerebral Circulation §2"
+},
+"anastomosis": {
+"t": "Anastomosis",
+"d": "A connection between two blood vessels that lets blood reach a tissue by more than one route.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "2-where-does-the-blood-come-from",
+"l": "Cerebral Circulation §2"
+},
+"autoregulation": {
+"t": "Autoregulation",
+"d": "A tissue's ability to keep its blood flow nearly constant when perfusion pressure changes, by adjusting its arteriolar resistance.",
+"x": "Hyperaemia, a rise in flow because a tissue needs more.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "3-how-does-the-brain-keep-its-blood-flow-steady",
+"l": "Cerebral Circulation §3"
+},
+"icp": {
+"t": "Intracranial pressure (ICP)",
+"d": "The pressure inside the skull. When it rises, it compresses cerebral vessels and lowers cerebral perfusion pressure.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "4-a-rigid-box-intracranial-pressure-and-perfusion",
+"l": "Cerebral Circulation §4"
+},
+"cpp": {
+"t": "Cerebral perfusion pressure (CPP)",
+"d": "The pressure that drives blood through the brain: approximately mean arterial pressure minus intracranial pressure.",
+"x": "Mean arterial pressure, which can be normal while CPP is low.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "4-a-rigid-box-intracranial-pressure-and-perfusion",
+"l": "Cerebral Circulation §4"
+},
+"cushing-triad": {
+"t": "Cushing triad",
+"d": "Hypertension, bradycardia and irregular breathing caused by severely raised intracranial pressure. A late, dangerous sign.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "4-a-rigid-box-intracranial-pressure-and-perfusion",
+"l": "Cerebral Circulation §4"
+},
+"choroid-plexus": {
+"t": "Choroid plexus",
+"d": "Tufts of capillaries covered by specialised epithelium in the ventricles, which make most of the CSF.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "5-the-coverings-the-ventricles-and-csf",
+"l": "Cerebral Circulation §5"
+},
+"arachnoid-villi": {
+"t": "Arachnoid villi",
+"d": "Small projections of the arachnoid into the venous sinuses, through which CSF is absorbed into the blood.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "5-the-coverings-the-ventricles-and-csf",
+"l": "Cerebral Circulation §5"
+},
+"hydrocephalus": {
+"t": "Hydrocephalus",
+"d": "Build-up of CSF in the ventricles. Non-communicating: the pathway is blocked. Communicating: absorption fails.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "5-the-coverings-the-ventricles-and-csf",
+"l": "Cerebral Circulation §5"
+},
+"bbb": {
+"t": "Blood–brain barrier",
+"d": "The seal formed by tight junctions between brain capillary endothelial cells, which tightly controls what passes from blood into brain tissue.",
+"x": "The blood–CSF barrier, formed by choroid plexus epithelium.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "6-the-blood-brain-barrier",
+"l": "Cerebral Circulation §6"
+},
+"tight-junctions": {
+"t": "Tight junctions",
+"d": "Seals that join neighbouring cells so substances cannot pass between them, only through them.",
+"c": "hb2/physiology",
+"s": "cerebral",
+"h": "6-the-blood-brain-barrier",
+"l": "Cerebral Circulation §6"
+},
+"transmural-pressure": {
+"t": "Transmural pressure",
+"d": "The pressure inside a vessel minus the pressure in the tissue around it. It is what stretches the vessel wall.",
+"c": "hb2/physiology",
+"s": "local-regulation",
+"h": "3-two-mechanisms-myogenic-and-metabolic",
+"l": "Local Regulation §3"
+},
+"reactive-hyperaemia": {
+"t": "Reactive hyperaemia",
+"d": "A surge of blood flow after a period when flow was cut off. Metabolites that built up during the blockage have dilated the arterioles.",
+"x": "Active hyperaemia, the extra flow during increased activity.",
+"c": "hb2/physiology",
+"s": "local-regulation",
+"h": "4-active-and-reactive-hyperaemia",
+"l": "Local Regulation §4"
+},
+"shear-stress": {
+"t": "Shear stress",
+"d": "The dragging force of flowing blood on the endothelium. It makes the endothelium release nitric oxide.",
+"c": "hb2/physiology",
+"s": "local-regulation",
+"h": "5-signals-from-the-endothelium",
+"l": "Local Regulation §5"
+},
+"nitric-oxide": {
+"t": "Nitric oxide (NO)",
+"d": "A gas released by the endothelium that diffuses into vascular smooth muscle, raises cGMP and relaxes it, dilating the vessel.",
+"c": "hb2/physiology",
+"s": "local-regulation",
+"h": "5-signals-from-the-endothelium",
+"l": "Local Regulation §5"
+},
+"prostacyclin": {
+"t": "Prostacyclin",
+"d": "An endothelial signal that dilates vessels and stops platelets clumping.",
+"c": "hb2/physiology",
+"s": "local-regulation",
+"h": "5-signals-from-the-endothelium",
+"l": "Local Regulation §5"
+},
+"endothelin": {
+"t": "Endothelin-1",
+"d": "A powerful vasoconstrictor peptide released by the endothelium.",
+"x": "Nitric oxide, which the endothelium releases to dilate vessels.",
+"c": "hb2/physiology",
+"s": "local-regulation",
+"h": "5-signals-from-the-endothelium",
+"l": "Local Regulation §5"
+},
+"bradykinin": {
+"t": "Bradykinin",
+"d": "A kinin made in plasma and tissues. It dilates arterioles by making the endothelium release nitric oxide, and makes capillaries leakier.",
+"c": "hb2/physiology",
+"s": "local-regulation",
+"h": "5-signals-from-the-endothelium",
+"l": "Local Regulation §5"
+},
+"vasomotor-centre": {
+"t": "Vasomotor centre",
+"d": "Groups of neurons in the medulla that control sympathetic outflow to the heart and blood vessels. Its pressor area raises blood pressure; its depressor area inhibits the pressor area.",
+"c": "hb2/physiology",
+"s": "neural-humoral",
+"h": "2-the-control-centre-in-the-medulla",
+"l": "Neural and Hormonal Control §2"
+},
+"nts": {
+"t": "Nucleus tractus solitarius (NTS)",
+"d": "The relay station in the medulla that receives signals from baroreceptors and chemoreceptors and adjusts sympathetic and vagal output.",
+"c": "hb2/physiology",
+"s": "neural-humoral",
+"h": "2-the-control-centre-in-the-medulla",
+"l": "Neural and Hormonal Control §2"
+},
+"sympathetic-tone": {
+"t": "Sympathetic tone",
+"d": "The constant low-level firing of sympathetic constrictor fibres that keeps arterioles partly constricted. Less firing dilates them.",
+"c": "hb2/physiology",
+"s": "neural-humoral",
+"h": "3-sympathetic-control-of-the-blood-vessels",
+"l": "Neural and Hormonal Control §3"
+},
+"sympathetic-cholinergic": {
+"t": "Sympathetic cholinergic dilator fibres",
+"d": "Sympathetic fibres to skeletal muscle that release acetylcholine and dilate its vessels, for example in anticipation of exercise. Their importance in humans is uncertain.",
+"c": "hb2/physiology",
+"s": "neural-humoral",
+"h": "3-sympathetic-control-of-the-blood-vessels",
+"l": "Neural and Hormonal Control §3"
+},
+"atropine": {
+"t": "Atropine",
+"d": "A drug that blocks muscarinic acetylcholine receptors. It removes the vagal brake on the SA node, so the heart rate rises.",
+"c": "hb2/physiology",
+"s": "neural-humoral",
+"h": "4-control-of-the-heart-sympathetic-and-vagus",
+"l": "Neural and Hormonal Control §4"
+},
+"angiotensin-ii": {
+"t": "Angiotensin II",
+"d": "A hormone formed when the kidney releases renin. It constricts arterioles and triggers aldosterone, thirst and ADH.",
+"c": "hb2/physiology",
+"s": "neural-humoral",
+"h": "5-hormones-that-act-on-the-circulation",
+"l": "Neural and Hormonal Control §5"
+},
+"aldosterone": {
+"t": "Aldosterone",
+"d": "An adrenal cortex hormone that makes the kidneys keep sodium, so water follows and blood volume rises over hours to days.",
+"c": "hb2/physiology",
+"s": "neural-humoral",
+"h": "5-hormones-that-act-on-the-circulation",
+"l": "Neural and Hormonal Control §5"
+},
+"adh": {
+"t": "ADH (vasopressin)",
+"d": "A posterior pituitary hormone that makes the kidneys keep water. At high levels it also constricts arterioles.",
+"c": "hb2/physiology",
+"s": "neural-humoral",
+"h": "5-hormones-that-act-on-the-circulation",
+"l": "Neural and Hormonal Control §5"
+},
+"anp": {
+"t": "ANP",
+"d": "Atrial natriuretic peptide, released when the atria are stretched. It dilates vessels and makes the kidneys lose salt and water.",
+"c": "hb2/physiology",
+"s": "neural-humoral",
+"h": "5-hormones-that-act-on-the-circulation",
+"l": "Neural and Hormonal Control §5"
+},
+"baroreceptors": {
+"t": "Baroreceptors",
+"d": "Stretch-sensitive nerve endings in the carotid sinus and aortic arch. They fire faster when blood pressure stretches the arterial wall.",
+"x": "Chemoreceptors, which sense blood O₂, CO₂ and H⁺.",
+"c": "hb2/physiology",
+"s": "reflexes",
+"h": "2-baroreceptors-the-body-s-pressure-sensors",
+"l": "Reflexes §2"
+},
+"volume-receptors": {
+"t": "Volume receptors",
+"d": "Stretch receptors in the atria and pulmonary vessels. Pressure there depends mainly on how full the circulation is.",
+"c": "hb2/physiology",
+"s": "reflexes",
+"h": "4-low-pressure-receptors-sensing-how-full-the-circulation-is",
+"l": "Reflexes §4"
+},
+"bainbridge": {
+"t": "Bainbridge reflex",
+"d": "A rise in heart rate when the atria are stretched by extra volume, helping pump the excess onwards. Weak in humans.",
+"x": "The baroreflex, which slows the heart when arterial pressure rises.",
+"c": "hb2/physiology",
+"s": "reflexes",
+"h": "4-low-pressure-receptors-sensing-how-full-the-circulation-is",
+"l": "Reflexes §4"
+},
+"chemoreceptors": {
+"t": "Peripheral chemoreceptors",
+"d": "Sensors in the carotid and aortic bodies that detect low O₂, high CO₂ and high H⁺. They mainly drive breathing.",
+"x": "Baroreceptors, which sense stretch.",
+"c": "hb2/physiology",
+"s": "reflexes",
+"h": "5-chemoreceptors",
+"l": "Reflexes §5"
+},
+"carotid-body": {
+"t": "Carotid body",
+"d": "A small cluster of chemoreceptor cells near the carotid bifurcation that senses blood O₂, CO₂ and H⁺.",
+"x": "The carotid sinus, the nearby baroreceptor site.",
+"c": "hb2/physiology",
+"s": "reflexes",
+"h": "5-chemoreceptors",
+"l": "Reflexes §5"
+},
+"vasovagal": {
+"t": "Vasovagal syncope",
+"d": "The common faint: a reflex that switches off sympathetic tone and switches on vagal tone, so vessels dilate, the heart slows and cerebral flow drops.",
+"x": "The normal response to standing, which speeds the heart.",
+"c": "hb2/physiology",
+"s": "gravity",
+"h": "4-when-compensation-fails-prolonged-standing-and-fainting",
+"l": "Gravity §4"
+},
+"carotid-sinus-syncope": {
+"t": "Carotid sinus syncope",
+"d": "Fainting when pressure on a sensitive carotid sinus (a tight collar, turning the head) triggers a strong baroreflex.",
+"c": "hb2/physiology",
+"s": "gravity",
+"h": "4-when-compensation-fails-prolonged-standing-and-fainting",
+"l": "Gravity §4"
+},
+"orthostatic-hypotension": {
+"t": "Orthostatic hypotension",
+"d": "A fall in blood pressure on standing of at least 20 mmHg systolic or 10 mmHg diastolic within 3 minutes, because compensation fails.",
+"c": "hb2/physiology",
+"s": "gravity",
+"h": "5-orthostatic-postural-hypotension",
+"l": "Gravity §5"
+},
+"autonomic-neuropathy": {
+"t": "Autonomic neuropathy",
+"d": "Damage to autonomic nerves, for example in diabetes. The sympathetic response to standing fails, so blood pressure falls.",
+"c": "hb2/physiology",
+"s": "gravity",
+"h": "5-orthostatic-postural-hypotension",
+"l": "Gravity §5"
+},
+"anti-g-suit": {
+"t": "Anti-g suit",
+"d": "A suit that inflates around a pilot's abdomen and legs under high positive g, reducing pooling and keeping venous return up.",
+"c": "hb2/physiology",
+"s": "gravity",
+"h": "6-acceleration-when-gravity-gets-stronger",
+"l": "Gravity §6"
+},
+"shock": {
+"t": "Shock",
+"d": "A failure of the circulation to deliver enough blood to keep tissues working normally. It is not defined by one blood pressure value.",
+"c": "hb2/physiology",
+"s": "shock",
+"h": "1-what-is-shock",
+"l": "Shock §1"
+},
+"tamponade": {
+"t": "Cardiac tamponade",
+"d": "Fluid in the pericardial sac compressing the heart so it cannot fill: a cause of obstructive shock.",
+"c": "hb2/physiology",
+"s": "shock",
+"h": "1-what-is-shock",
+"l": "Shock §1"
+},
+"tension-pneumothorax": {
+"t": "Tension pneumothorax",
+"d": "Air trapped under pressure in the chest, squeezing the great veins and heart: a cause of obstructive shock.",
+"c": "hb2/physiology",
+"s": "shock",
+"h": "6-the-other-types-of-shock",
+"l": "Shock §6"
+},
+"gfr": {
+"t": "GFR",
+"d": "Glomerular filtration rate: how much fluid the kidneys filter per minute. It falls when renal arterioles constrict in shock, so urine output falls.",
+"c": "hb2/physiology",
+"s": "shock",
+"h": "3-what-you-see-and-why",
+"l": "Shock §3"
+},
+"anaerobic-glycolysis": {
+"t": "Anaerobic glycolysis",
+"d": "Making ATP without oxygen. It produces lactic acid, so underperfused tissues become acidotic.",
+"c": "hb2/physiology",
+"s": "shock",
+"h": "3-what-you-see-and-why",
+"l": "Shock §3"
+},
+"erythropoietin": {
+"t": "Erythropoietin",
+"d": "A kidney hormone that drives red cell production. After a bleed, it restores haemoglobin over about 4–5 weeks.",
+"c": "hb2/physiology",
+"s": "shock",
+"h": "4-how-the-body-fights-back",
+"l": "Shock §4"
+},
+"haemoconcentration": {
+"t": "Haemoconcentration",
+"d": "A rise in haematocrit and Hb concentration because plasma is lost while red cells stay behind, as in burns.",
+"x": "The normal Hb seen straight after a bleed, where whole blood is lost.",
+"c": "hb2/physiology",
+"s": "shock",
+"h": "6-the-other-types-of-shock",
+"l": "Shock §6"
+},
+"myoglobin": {
+"t": "Myoglobin",
+"d": "The oxygen-storing protein of muscle. Crushed muscle releases it into the blood, where it can damage the kidneys.",
+"c": "hb2/physiology",
+"s": "shock",
+"h": "6-the-other-types-of-shock",
+"l": "Shock §6"
+},
+"pr-interval": {
+"t": "PR interval",
+"d": "On the ECG, the time from the start of the P wave to the start of the QRS complex, normally 0.12–0.20 s. It includes the spread across the atria and the hold-up in the AV node.",
+"x": "The PR segment, the flat line between the end of the P wave and the QRS.",
+"c": "hb2/physiology",
+"s": "ecg",
+"h": "4-waves-segments-and-intervals-what-is-the-difference",
+"l": "Electrocardiography §4"
+},
+"pulse-wave": {
+"t": "Pulse wave",
+"d": "The ripple of stretch and pressure that runs along the artery walls after each ejection. It travels many times faster than the blood itself.",
+"x": "Blood flow, the actual movement of blood, which is far slower.",
+"c": "hb2/physiology",
+"s": "pulses",
+"h": "1-what-is-an-arterial-pulse",
+"l": "Pulses and JVP §1"
+},
+"pulse-pressure": {
+"t": "Pulse pressure",
+"d": "Systolic minus diastolic pressure: how far arterial pressure rises with each beat. A bigger stroke volume or a stiffer aorta makes it larger.",
+"x": "Mean arterial pressure, the average pressure across the whole beat.",
+"c": "hb2/physiology",
+"s": "pulses",
+"h": "2-what-do-we-assess-when-palpating-a-pulse",
+"l": "Pulses and JVP §2"
+},
+"pulse-deficit": {
+"t": "Pulse deficit",
+"d": "When the wrist counts fewer beats than the heart makes. Some beats come so early that the ventricle has barely filled, so they are too weak to reach the wrist.",
+"c": "hb2/physiology",
+"s": "pulses",
+"h": "2-what-do-we-assess-when-palpating-a-pulse",
+"l": "Pulses and JVP §2"
+},
+"jvp": {
+"t": "JVP (jugular venous pressure/pulse)",
+"d": "The height and flicker of blood in the internal jugular vein. No valve separates it from the right atrium, so it shows right atrial pressure.",
+"x": "The carotid pulse, which you can feel and which comes from the left ventricle.",
+"c": "hb2/physiology",
+"s": "pulses",
+"h": "3-why-is-the-jugular-venous-pulse-visible-in-the-neck",
+"l": "Pulses and JVP §3"
+},
+"sternal-angle": {
+"t": "Sternal angle (angle of Louis)",
+"d": "The ridge you can feel where the manubrium meets the body of the sternum, level with the second rib. It sits about 5 cm above the middle of the right atrium.",
+"c": "hb2/physiology",
+"s": "pulses",
+"h": "6-how-is-the-jvp-estimated-at-the-bedside",
+"l": "Pulses and JVP §6"
+},
+"cannon-a-wave": {
+"t": "Cannon a wave",
+"d": "A giant a wave: the atrium contracts while the tricuspid valve is shut, so blood is forced back up the neck veins. Seen now and then in complete heart block.",
+"x": "The giant v wave of tricuspid regurgitation, which comes from the ventricle pushing blood back.",
+"c": "hb2/physiology",
+"s": "pulses",
+"h": "7-which-abnormal-jvp-waves-are-most-important",
+"l": "Pulses and JVP §7"
+},
+"heart-block": {
+"t": "Heart block",
+"d": "A delay or block of the signal at the AV node. First degree: every impulse gets through, but late. Second degree: some are dropped. Third degree: none get through.",
+"c": "hb2/physiology",
+"s": "cardiac-conduction",
+"h": "8-clinical-significance-of-conduction-disturbances",
+"l": "Cardiac Conduction §8"
+}
+}
+}

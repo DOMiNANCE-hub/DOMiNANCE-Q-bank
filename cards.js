@@ -79,7 +79,7 @@
   function viewDeck(r) {
     const x = load(), d = x.decks.find(y => y.id === r.deck); if (!d) { setTimeout(() => go('#/flashcards'), 0); return ''; }
     const rec = recs(), ids = cardsOf(x, d.id), due = ids.filter(id => isDue(rec[id])).length, by = [0, 0, 0, 0]; ids.forEach(id => by[statusOf(rec[id])]++);
-    return wrap('<nav class="crumbs" aria-label="Breadcrumb"><a class="back" href="#/flashcards" aria-label="Back">' + I.back + '</a><a href="#/flashcards">Flashcards</a></nav><h1>' + esc(d.title) + '</h1>' +
+    return wrap('<nav class="crumbs" aria-label="Breadcrumb"><a class="back" data-a="back" href="#/flashcards" aria-label="Back">' + I.back + '</a><a href="#/flashcards">Flashcards</a></nav><h1>' + esc(d.title) + '</h1>' +
       (ids.length ? '<div class="fcstat">' + STATUS.map((s, i) => '<div class="metric"><span>' + s + '</span><b>' + by[i] + '</b></div>').join('') + '</div><div class="fcgo">' + (due ? '<a class="btn primary" href="#/flashcards/' + esc(d.id) + '/review">Smart Review · ' + due + ' due</a>' : '<p class="empty">Nothing due today.</p>') + '<a class="btn" href="#/flashcards/' + esc(d.id) + '/practice">Free Practice</a></div>' : '<p class="lead">This deck is empty. Add your first card.</p>') +
       '<div class="h2row"><h2>' + n(ids.length, 'card') + '</h2><button class="linkbtn" data-a="fcnewcard">Add a card</button></div>' +
       '<ul class="fclist">' + ids.map(id => { const c = x.cards[id], s = statusOf(rec[id]); return '<li><button data-a="fceditcard" data-id="' + esc(id) + '"><b>' + esc(c.f) + '</b><small>' + esc(c.b.split('\n')[0]) + '</small><em class="s' + s + '">' + STATUS[s] + '</em></button><button class="iconbtn" data-a="fcaskcard" data-id="' + esc(id) + '" aria-label="Delete card">' + I.x + '</button></li>'; }).join('') + '</ul>' +
@@ -88,15 +88,15 @@
   function viewRun(r) {
     if (!run || run.key !== r.deck + '/' + r.mode) begin(r);
     if (r.deck === 'topic' && !set) { setTimeout(() => go('#/flashcards'), 0); return ''; } // a reload forgets which topic it was
-    const back = r.deck === 'topic' ? esc(set.back) : r.deck === 'due' ? '#/flashcards' : '#/flashcards/' + esc(r.deck);
+    const back = r.deck === 'due' || r.deck === 'topic' ? '#/flashcards' : '#/flashcards/' + esc(r.deck);
     if (!run.ids.length || run.i >= run.ids.length) {
       const c = run.count, total = c.n + c.a + c.m, free = run.free;
       const more = !free && total && r.deck !== 'topic' && cardsOf(load(), r.deck === 'due' ? '' : r.deck).some(id => isDue(recs()[id]));
       return wrap('<section class="soonbox"><span class="seal t-green">' + I.check + '</span><h2>' + (total ? 'Done for now' : 'Nothing is due') + '</h2>' + (total ? '<div class="fcstat three"><div class="metric"><span>Nailed it</span><b>' + c.n + '</b></div><div class="metric"><span>Almost</span><b>' + c.a + '</b></div><div class="metric"><span>Missed it</span><b>' + c.m + '</b></div></div><p>' + (free ? 'Free Practice does not change your review dates.' : 'Missed cards come back tomorrow.') + '</p>' : '<p>Come back tomorrow, or use Free Practice.</p>') +
-        (more ? '<button class="btn primary" data-a="fcmore">Review more</button>' : '') + '<a class="btn' + (more ? '' : ' primary') + '" href="' + back + '">Back to ' + (r.deck === 'due' ? 'Flashcards' : r.deck === 'topic' ? 'the topic' : 'the deck') + '</a></section>');
+        (more ? '<button class="btn primary" data-a="fcmore">Review more</button>' : '') + '<a class="btn' + (more ? '' : ' primary') + '" data-a="back" href="' + back + '">Done</a></section>');
     }
     const id = run.ids[run.i], c = load().cards[id]; if (!c) { run.ids.splice(run.i, 1); if (run.i < run.ids.length) prepare(); return viewRun(r); }
-    const top = '<div class="qtop"><div class="qbar"><a class="iconbtn" href="' + back + '" aria-label="Leave">' + I.x + '</a><div class="pos">' + (run.i + 1) + ' of ' + run.ids.length + '</div><span class="fcmode">' + (run.free ? 'Free Practice' : 'Smart Review') + '</span></div><div class="progress" aria-hidden="true"><div style="width:' + Math.round((run.i + 1) / run.ids.length * 100) + '%"></div></div></div>';
+    const top = '<div class="qtop"><div class="qbar"><a class="iconbtn" data-a="back" href="' + back + '" aria-label="Leave">' + I.x + '</a><div class="pos">' + (run.i + 1) + ' of ' + run.ids.length + '</div><span class="fcmode">' + (run.free ? 'Free Practice' : 'Smart Review') + '</span></div><div class="progress" aria-hidden="true"><div style="width:' + Math.round((run.i + 1) / run.ids.length * 100) + '%"></div></div></div>';
     let body = '', nav = '';
     if (run.check === 'choice') {
       body = '<div class="opts" role="group" aria-label="Choices">' + c.o.map((_, o) => '<button class="opt' + (run.open ? o === c.a ? ' ok' : o === run.given ? ' no' : '' : '') + '" data-a="fcpick" data-i="' + o + '"' + (run.open ? ' disabled' : '') + '><span class="L">' + 'ABCDEFGH'[o] + '</span><span>' + esc(c.o[o]) + '</span></button>').join('') + '</div>';
@@ -171,6 +171,14 @@
     x.cards[uid('c')] = { d: d.id, f: q.stem, b: q.opts[right].t + (why ? '\n' + why : ''), o: q.opts.map(o => o.t), a: right, q: q.id };
     save(x); return d.title;
   }
-  function openSet(ids, due, back) { set = { ids, back }; go('#/flashcards/topic/' + (due ? 'review' : 'practice')); }
-  window.DQCards = { enter, openSet, view, click, keydown, saveQuestion, mark, statusOf, checkFor };
+  // From the Glossary: one deck for terms, one card per term.
+  function saveTerm(id, front, back) {
+    const x = load(); if (Object.values(x.cards).some(c => c.g === id)) return false;
+    let d = x.decks.find(y => y.from === 'glossary');
+    if (!d) x.decks.push(d = { id: uid('d'), title: 'Glossary terms', from: 'glossary', at: Date.now() });
+    x.cards[uid('c')] = { d: d.id, f: front, b: back, g: id };
+    save(x); return d.title;
+  }
+  function openSet(ids, due) { set = { ids }; go('#/flashcards/topic/' + (due ? 'review' : 'practice')); }
+  window.DQCards = { enter, openSet, view, click, keydown, saveQuestion, saveTerm, mark, statusOf, checkFor };
 })();

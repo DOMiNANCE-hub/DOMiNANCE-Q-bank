@@ -30,7 +30,7 @@ def run(browser, width, scheme):
     def add(f, b):
         act('fcnewcard').click(); p.fill('#fc-f', f); p.fill('#fc-b', b); act('fcsavecard').click(); expect(p.locator('.fcsheet')).to_have_count(0)
 
-    p.goto(root + '#/hb2'); expect(p.locator('.ccard')).to_have_count(3)
+    p.goto(root + '#/hb2'); expect(p.locator('.mc')).to_have_count(3)
     p.goto(root + '#/flashcards'); expect(p.get_by_text('Make your first deck')).to_be_visible(); page('cards-empty')
     act('fcnewdeck').click(); act('fcsavedeck').click(); expect(p.locator('#fc-err')).to_have_text('Give the deck a name.')
     p.fill('#fc-title', 'Heart <b>bold</b>'); page('cards-newdeck'); act('fcsavedeck').click()
@@ -45,7 +45,7 @@ def run(browser, width, scheme):
     act('fcflip', '.fccard').click(); act('fcrate', '[data-v="n"]').click()
     expect(p.locator('.qstem')).to_have_text(first); act('fcflip', '.btn').click(); act('fcrate', '[data-v="n"]').click()
     expect(p.get_by_text('Done for now')).to_be_visible(); page('cards-done')
-    p.get_by_text('Back to Flashcards').or_(p.get_by_text('Back to the deck')).click(); expect(p.get_by_text('Nothing due today')).to_be_visible()
+    p.locator('.soonbox [data-a="back"]').click(); expect(p.get_by_text('Nothing due today')).to_be_visible()
 
     # after a few good days a short answer is checked by typing
     for _ in range(2):
@@ -62,17 +62,17 @@ def run(browser, width, scheme):
     act('fcflip', '.btn').click(); act('fcrate', '[data-v="m"]').click(); assert p.evaluate("localStorage.getItem('dq.cardrec')") == before
 
     # save a Q Bank question, then review it with its choices
-    p.goto(root + '#/hb2/physiology/study/grp-cv-cycle'); p.locator('.row', has_text='DOMiNANCE Originals').click(); act('start').click()
+    p.goto(root + '#/hb2/physiology/study/grp-cv-cycle'); p.locator('[data-a="topicgo"][data-v="curated"]').click(); act('start').click()
     p.locator('.opt').first.click(); stem = p.locator('.qstem').inner_text(); act('savecard').click(); expect(act('savecard')).to_contain_text('Saved as flashcard'); page('cards-save')
     act('savecard').click(); assert p.evaluate("Object.keys(JSON.parse(localStorage.getItem('dq.cards')).cards).length") == 3
-    p.goto(root + '#/home'); p.locator('.tile', has_text='Flashcards').click(); expect(p.locator('.qstem')).to_have_text(stem)
+    p.goto(root + '#/home'); p.locator('.fy.cards').click(); expect(p.locator('.qstem')).to_have_text(stem)
     p.locator('.opt').first.click(); expect(p.locator('.fcback')).to_be_visible(); page('cards-choice'); act('fcnext').click()
 
     # edit, delete a card, delete a deck
     # the topic page opens the cards saved from that topic, and leaving returns to the topic
-    p.goto(root + '#/hb2/physiology/study/grp-cv-cycle'); p.locator('.row', has_text='Your flashcards').click()
+    p.goto(root + '#/hb2/physiology/study/grp-cv-cycle'); act('topiccards').click()
     expect(p.locator('.fccard')).to_be_visible(); p.locator('.qtop a[aria-label="Leave"]').click()
-    expect(p.locator('h1')).to_have_text('Cardiac Cycle and Heart Sounds')
+    expect(p.locator('h1')).to_have_text('Physiology')
     p.goto(root + '#/flashcards/topic/practice'); p.reload(); expect(p.locator('.tabtitle')).to_have_text('Flashcards')
     p.goto(root + '#/flashcards'); p.locator('a.deck', has_text='Heart').click()
     act('fceditcard').first.click(); p.fill('#fc-b', 'Bicuspid valve'); act('fcsavecard').click(); expect(p.locator('.fclist')).to_contain_text('Bicuspid valve')
