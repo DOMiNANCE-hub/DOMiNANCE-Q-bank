@@ -58,7 +58,7 @@ def run(browser, width, scheme):
         p.goto(root + '#/flashcards'); expect(p.get_by_text('Nothing is due today')).to_be_visible()
     assert typed
     # Free Practice leaves the schedule alone
-    before = p.evaluate("localStorage.getItem('dq.cardrec')"); p.locator('a.tile', has_text='Heart').click(); p.get_by_text('Free Practice').click()
+    before = p.evaluate("localStorage.getItem('dq.cardrec')"); p.locator('a.deck', has_text='Heart').click(); p.get_by_text('Free Practice').click()
     act('fcflip', '.btn').click(); act('fcrate', '[data-v="m"]').click(); assert p.evaluate("localStorage.getItem('dq.cardrec')") == before
 
     # save a Q Bank question, then review it with its choices
@@ -69,11 +69,16 @@ def run(browser, width, scheme):
     p.locator('.opt').first.click(); expect(p.locator('.fcback')).to_be_visible(); page('cards-choice'); act('fcnext').click()
 
     # edit, delete a card, delete a deck
-    p.goto(root + '#/flashcards'); p.locator('a.tile', has_text='Heart').click()
+    # the topic page opens the cards saved from that topic, and leaving returns to the topic
+    p.goto(root + '#/hb2/physiology/study/grp-cv-cycle'); p.locator('.row', has_text='Your flashcards').click()
+    expect(p.locator('.fccard')).to_be_visible(); p.locator('.qtop a[aria-label="Leave"]').click()
+    expect(p.locator('h1')).to_have_text('Cardiac Cycle and Heart Sounds')
+    p.goto(root + '#/flashcards/topic/practice'); p.reload(); expect(p.locator('.tabtitle')).to_have_text('Flashcards')
+    p.goto(root + '#/flashcards'); p.locator('a.deck', has_text='Heart').click()
     act('fceditcard').first.click(); p.fill('#fc-b', 'Bicuspid valve'); act('fcsavecard').click(); expect(p.locator('.fclist')).to_contain_text('Bicuspid valve')
     act('fcaskcard').first.click(); act('fcclose', '.btn').click(); expect(p.locator('.fclist li')).to_have_count(2)
     act('fcaskcard').first.click(); act('fcdelcard').click(); expect(p.locator('.fclist li')).to_have_count(1)
-    act('fcaskdeck').click(); page('cards-delete'); act('fcdeldeck').click(); expect(p.locator('a.tile')).to_have_count(1); page('cards-home')
+    act('fcaskdeck').click(); page('cards-delete'); act('fcdeldeck').click(); expect(p.locator('a.deck')).to_have_count(1); page('cards-home')
     p.goto(root + '#/flashcards/none'); expect(p.locator('h1')).to_have_text('Flashcards')
     assert not errors, errors
     ctx.close(); print('cards', width, scheme, 'ok')

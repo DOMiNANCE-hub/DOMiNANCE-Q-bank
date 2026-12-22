@@ -43,9 +43,8 @@ def run(browser, width, scheme):
 
     # Study tab > course > system > topic
     p.locator('.tabbar a', has_text='').nth(1).click()
-    expect(p.locator('.row')).to_have_count(4); page('study')
-    p.locator('.row', has_text='Physiology').click()
-    p.locator('.sysbox summary', has_text='Cardiovascular').click()
+    expect(p.locator('.book')).to_have_count(4); page('study')
+    p.locator('.book', has_text='Physiology').click() # the first system is already open
     p.locator('.tlist a:visible', has_text='Cardiac Cycle and Heart Sounds').wait_for(); page('learn')
     p.locator('.tlist a:visible', has_text='Cardiac Cycle and Heart Sounds').click()
     expect(p.locator('h1')).to_have_text('Cardiac Cycle and Heart Sounds')

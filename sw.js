@@ -1,11 +1,11 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant start, even on slow data), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v190'; // v187 is used by two unmerged branches
+const CACHE = 'dq-v191'; // v187 is used by two unmerged branches
 const TOPICS = CACHE + '-topics';
 const IMAGE_CACHE = CACHE + '-images';
 const IMAGE_LIMIT = 240;
-const CORE = ['./', './index.html', './styles.css', './app.js', './sc.js', './cards.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json',
+const CORE = ['./', './index.html', './styles.css', './app.js', './art.js', './sc.js', './cards.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 const DATA = [
@@ -125,7 +125,7 @@ async function specimenImage(req, url) {
 }
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.endsWith('reports.html') || (url.pathname.startsWith('/data/') && url.searchParams.has('reportReview'))) return;
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/breakdowns/') || url.pathname.endsWith('reports.html') || (url.pathname.startsWith('/data/') && url.searchParams.has('reportReview'))) return;
   // Keep protected preview behavior unchanged; production can cache visited specimen images.
   if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) {
     if (supportsPhotos() && url.pathname.startsWith('/img/sc/')) e.respondWith(specimenImage(req, url));

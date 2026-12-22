@@ -355,14 +355,6 @@ h1,h2,.hero h1,.row .t,.qstem,.year b{letter-spacing:-.015em}
   body[data-view="year"] .row .ico svg,body[data-view="sem"] .row .ico svg{width:28px;height:28px}
   body[data-view="year"] .row .t,body[data-view="sem"] .row .t{font-size:22px;margin-bottom:4px}
   body[data-view="year"] .row .s,body[data-view="sem"] .row .s{font-size:14px;line-height:1.45}
-  body[data-view="course"] .wrap>.list{gap:12px}
-  body[data-view="course"] .wrap>.list .row{min-height:104px;padding:18px}
-  body[data-view="course"] .wrap>.list .row .ico{width:54px;height:54px;border-radius:16px}
-  body[data-view="course"] .wrap>.list .row .ico svg{width:26px;height:26px}
-  body[data-view="course"] .wrap>.list .row .t{font-size:18.5px}
-  body[data-view="course"] .jump{min-height:72px;padding:14px 16px}
-  body[data-view="course"] .jump .fi{width:44px;height:44px}
-  body[data-view="course"] .jump .jt{font-size:16px}
 }
 /* Q BANK badge beside the logo */
 @media (max-width:360px){.brand .word{font-size:20px;letter-spacing:1.2px}}
@@ -406,16 +398,6 @@ h1,h2,.hero h1,.row .t,.qstem,.year b{letter-spacing:-.015em}
 .sq .folder.sys .fc b{color:var(--gold-solid);font-weight:700}
 .sq .folder.all .ft{color:var(--gold-solid)}
 .sq .folder.sys .ft{font-size:12.5px;overflow-wrap:normal}
-/* course page: the two collections are big tiles that fill the screen */
-@media (max-width:700px){
-  body[data-view="course"] .wrap>.list{flex:1 1 auto;grid-auto-rows:minmax(150px,1fr);max-height:470px;gap:12px}
-  body[data-view="course"] .wrap>.list:has(>:nth-child(3)){flex:none;max-height:none} /* three or more rows keep their full height, so what follows never slides over them */
-  body[data-view="course"] .wrap>.list .row{min-height:0;padding:22px 20px;gap:16px}
-  body[data-view="course"] .wrap>.list .row .ico{width:60px;height:60px;border-radius:18px}
-  body[data-view="course"] .wrap>.list .row .ico svg{width:28px;height:28px}
-  body[data-view="course"] .wrap>.list .row .t{font-size:19.5px;margin-bottom:4px}
-  body[data-view="course"] .wrap>.list .row .s{font-size:14px}
-}
 /* comments as TikTok-style comments: words first */
 .bubble{left:14px;right:auto;top:auto;bottom:calc(112px + env(safe-area-inset-bottom));transform:none;animation:none;display:flex;align-items:flex-start;gap:10px;width:auto;max-width:min(86vw,420px);padding:10px 16px 11px 10px;border-radius:18px;background:rgba(8,16,44,.78);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.12);color:#fff;box-shadow:0 14px 34px -12px rgba(0,0,0,.6);font-weight:600;font-size:15.5px;line-height:1.35}
 .bubble .bav{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:850;font-size:15px;color:#3a2a00;background:linear-gradient(180deg,#ffd97a,#f0b022);box-shadow:0 0 0 2px rgba(255,255,255,.18)}
@@ -944,3 +926,65 @@ button.tile{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer
 [data-theme="light"] :is(.feedback .k,.hero h1 span,.year b,.folder.all .ft,.folder .fc b,.tfrow .st b,.reportlink[aria-pressed="true"],.row .s.n,.verdict,.scresult .qb,.scnum,.scqs .qk,.sheetcard h3,.ptsh,.resrow .rw.now,.qzn,.tlist em){color:#855800}
 @media(max-width:359px){.themes{gap:4px}.themes button{font-size:10.5px;letter-spacing:-.03em}}
 .seg button[aria-pressed="true"] small{color:inherit}
+
+/* ---------- each tab has its own space, built from the same dark art card ---------- */
+.tabtitle{font-size:28px;font-weight:800;letter-spacing:-.04em;margin:0}
+:is(.cover,.cband,.book,.hhero){--tail:var(--hero2)}
+.c-blue{--tail:#2f6df0}.c-red{--tail:#cf3a5c}.c-green{--tail:#0c9a79}.c-gold{--tail:#bd7a0a}.c-violet{--tail:#7d50e2}
+:is(.cover,.cband){position:relative;isolation:isolate;overflow:hidden;color:#fff;text-decoration:none;background:linear-gradient(112deg,var(--hero1) 30%,color-mix(in srgb,var(--tail) 88%,var(--hero1)) 118%);box-shadow:0 12px 22px -16px var(--hero1)}
+[data-theme="dark"] :is(.cover,.cband,.stage){border:1px solid var(--edge2)}
+:is(.cover,.cband):before{content:'';position:absolute;inset:0;z-index:-2;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:23px 23px;-webkit-mask-image:linear-gradient(90deg,transparent 20%,#000);mask-image:linear-gradient(90deg,transparent 20%,#000)}
+:is(.cover,.cband) .art{position:absolute;z-index:-1;right:-8px;top:50%;height:112%;max-height:186px;width:auto;aspect-ratio:1;transform:translateY(-50%)}
+
+/* Q Bank: a big picture card for each course */
+.covers{display:grid;gap:12px;flex:1 1 auto;grid-auto-rows:minmax(150px,1fr);max-height:660px}
+.cover{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px 20px;border-radius:24px;transition:transform .12s}
+.cover:active{transform:scale(.985)}
+.cover .at{max-width:62%;font-size:23px;font-weight:800;letter-spacing:-.035em;line-height:1.12;overflow-wrap:break-word}
+.cover .as{max-width:50%;font-size:13px;line-height:1.4;color:#e6edff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cover .an{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:700;color:#ffdc86}.cover .an svg{width:15px;height:15px}
+.covers.many{flex:none;max-height:none;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px}
+.many .cover{justify-content:flex-end;min-height:176px;padding:14px;border-radius:20px;gap:3px;background:linear-gradient(168deg,color-mix(in srgb,var(--tail) 80%,var(--hero1)) -20%,var(--hero1) 78%)}
+.many .cover .art{right:6px;top:4px;height:104px;transform:none}
+.many .cover .at{max-width:none;font-size:16.5px}.many .cover .as{display:none}
+.soonrow{display:flex;flex-wrap:wrap;gap:8px}
+.soonrow span:not(.seal){display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px dashed var(--edge2);border-radius:14px;color:var(--muted);font-size:13px;font-weight:600}
+.soonrow .seal{width:30px;height:30px;border-radius:10px}.soonrow .seal svg{width:17px;height:17px}
+@media(min-width:700px){.covers:not(.many){flex:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:300px;max-height:none}.covers:not(.many) .cover{justify-content:flex-end}.covers:not(.many) .cover .art{top:8px;right:50%;height:168px;transform:translateX(50%)}.covers:not(.many) .cover :is(.at,.as){max-width:none}.covers.many{grid-template-columns:repeat(3,1fr)}}
+
+/* Study: a shelf of books */
+.h-study{--tail:#1593b5}.h-cards{--tail:#7d50e2}
+:is(.h-study,.h-cards){background:linear-gradient(117deg,var(--hero1) 14%,color-mix(in srgb,var(--tail) 88%,var(--hero1)) 128%)}
+.shelf{display:grid;gap:10px}
+.book{display:flex;align-items:center;gap:14px;min-height:78px;padding-right:14px;overflow:hidden;border:1px solid var(--edge);border-radius:8px 18px 18px 8px;background:var(--card);text-decoration:none;box-shadow:0 3px 10px -4px rgba(19,38,85,.12)}
+.book:active,.deck:active{transform:scale(.985)}
+.book .spine{position:relative;align-self:stretch;flex:none;display:grid;place-items:center;width:62px;color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--tail) 60%,var(--hero1)),color-mix(in srgb,var(--tail) 88%,var(--hero1)))}
+.book .spine:before{content:'';position:absolute;inset:0 auto 0 7px;width:2px;background:#ffffff4d}.book .spine:after{content:'';position:absolute;inset:0 0 0 auto;width:5px;background:linear-gradient(90deg,#0003,#0000)}
+.book .spine svg{width:26px;height:26px}
+.book .txt{flex:1;min-width:0;display:grid;gap:3px;padding:12px 0}.book b{font-size:16px;line-height:1.25;letter-spacing:-.02em}.book small{font-size:13px;color:var(--muted)}.book small.n{font-weight:700;color:var(--accent)}
+.book>svg{flex:none;width:17px;height:17px;color:var(--muted)}
+
+/* Flashcards: decks look like piles of cards */
+.decks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;padding:4px 4px 10px 0}
+.deck{position:relative;display:flex;flex-direction:column;gap:4px;min-height:132px;padding:14px;border:1px solid var(--edge2);border-radius:18px;background:var(--sheet);text-decoration:none;box-shadow:4px 5px 0 -1px var(--sheet),4px 5px 0 0 var(--edge2),8px 10px 0 -2px var(--sheet),8px 10px 0 -1px var(--edge2)}
+.deck b{font-size:16px;line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.deck small{margin-top:auto;font-size:13px;color:var(--muted)}
+.deck em{align-self:flex-start;font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:9px;background:var(--primary);color:var(--on-primary)}
+.fchow{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}.fchow li{padding:14px 16px;border:1px solid var(--edge);border-left:5px solid var(--good);border-radius:14px;background:var(--card);font-size:14.5px;line-height:1.45}
+.fchow li:nth-child(2){border-left-color:var(--gold-solid)}.fchow li:nth-child(3){border-left-color:var(--bad)}
+
+/* Arena: a lit stage */
+.stage{position:relative;overflow:hidden;flex:1 1 auto;max-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:26px 20px 30px;border-radius:28px;color:#fff;text-align:center;background:radial-gradient(75% 45% at 50% 34%,color-mix(in srgb,#ffc94d 30%,var(--hero2)),transparent),linear-gradient(180deg,var(--hero1),color-mix(in srgb,var(--hero1) 70%,#000))}
+.stage .art{width:min(74%,270px);height:auto;margin-bottom:8px}
+.stage h2{margin:0;font-size:24px;letter-spacing:-.035em}.stage p{margin:0 0 12px;max-width:30ch;font-size:15px;line-height:1.5;color:#e6edff}
+.stage .btn{border:0;background:#fff;color:var(--hero1);font-weight:700}
+
+/* a course: its banner, then topics or a question collection */
+.cband{padding:18px 20px;border-radius:22px;margin-bottom:12px}
+.cband h1{max-width:64%;margin:0;font-size:25px;font-weight:800;letter-spacing:-.04em;overflow-wrap:break-word}
+.cband p{margin:5px 0 0;font-size:13.5px;color:#e6edff}
+.cbar{width:56%;height:6px;margin-top:12px;border-radius:6px;background:#ffffff33;overflow:hidden}.cbar div{height:100%;border-radius:6px;background:#ffdb77}
+.cseg{flex-wrap:nowrap;margin-bottom:14px;padding:4px;gap:4px;border-radius:16px;background:var(--panel2);border:0}
+.cseg a{flex:1 1 auto;display:grid;place-content:center;justify-items:center;min-height:46px;padding:5px 8px;border-radius:12px;font-size:14px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--text)}
+.cseg a small{font-size:12px;font-weight:500;color:var(--muted)}
+.cseg a[aria-current]{background:var(--primary);color:var(--on-primary)}.cseg a[aria-current] small{color:inherit}
+@media(max-width:359px){.cseg a{font-size:13px;padding:5px 4px}.cover .at{font-size:20px}.tabtitle{font-size:25px}}

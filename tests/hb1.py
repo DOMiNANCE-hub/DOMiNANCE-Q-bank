@@ -72,12 +72,12 @@ def run(browser, width, scheme):
     p.reload()
     expect(act('setsem', '[data-v="sem2"]')).to_have_attribute('aria-pressed', 'true')
     p.goto(root + '#/qbank')
-    expect(p.locator('.row', has_text='Entomology')).to_be_visible()
+    expect(p.locator('.soonrow', has_text='Entomology')).to_be_visible()
     # Anatomy lists first-year topics only and has no Steeplechase
     p.goto(root + '#/hb1/sem2/anatomy')
-    expect(p.locator('a.row', has_text='DOMiNANCE Originals')).to_contain_text('128 questions')
+    expect(p.locator('.cseg a', has_text='Originals')).to_contain_text('128')
     assert not p.get_by_text('Steeplechase').count(); shot('anatomy')
-    p.goto(root + '#/hb1/sem2/anatomy/study')
+    p.goto(root + '#/hb1/sem2/anatomy/study') # the earlier address of the topic list
     expect(p.get_by_text('Bones (osteology)').first).to_be_attached()
     assert not p.get_by_text('Lymphatic system').count()
     p.goto(root + '#/qbank')
@@ -100,7 +100,7 @@ def run(browser, width, scheme):
             p.goto(root + base)
             expect(p.locator('h1')).to_have_text(c['title'])
             shot('3-' + c['id'])
-            p.locator(f'.row[href="{base}/{coll}"]').click()
+            p.locator(f'.cseg a[href="{base}/{coll}"]').click()
             expect(p.locator('.folder[data-a="topic"]').first).to_be_visible()
             expect(p.locator('.folder', has_text='Other ')).to_have_count(0)
             for b in p.locator('.folder[data-a="topic"]').all()[:None if (c['id'], coll) == ('algebra', 'past') else 4]:   # 15 quiz questions in all

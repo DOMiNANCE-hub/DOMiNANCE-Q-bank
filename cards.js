@@ -4,10 +4,11 @@
    Cards and progress are kept apart so that a shared deck can later carry the cards only. See docs/progress.md. */
 (() => {
   'use strict';
-  const { esc, nl, store, I, wrap, toast, go, shuffle, snd, dayOf, wordsMatch, headBar } = window.DQ;
+  const { esc, nl, store, I, wrap, toast, go, shuffle, snd, dayOf, wordsMatch, tabHead, tabArt } = window.DQ;
   const STEPS = [1, 3, 7, 16, 35], SESSION_MAX = 30;
   const STATUS = ['New', 'Getting There', 'Tricky Ones', 'Locked In'];
-  let sheet = null, run = null; // run: the session on screen. Every mark is saved at once, so leaving loses nothing.
+  let sheet = null, run = null, set = null; // set: the cards of one topic, opened from its page.
+  // run: the session on screen. Every mark is saved at once, so leaving loses nothing.
 
   const load = () => { const x = store.get('dq.cards', null) || {}; return { decks: x.decks || [], cards: x.cards || {} }; };
   const save = x => store.set('dq.cards', x);
@@ -36,7 +37,7 @@
   /* ---------- sessions ---------- */
   function begin(r) {
     const x = load(), rec = recs(), free = r.mode === 'practice';
-    let ids = cardsOf(x, r.deck === 'due' ? '' : r.deck).filter(id => free || isDue(rec[id]));
+    let ids = (r.deck === 'topic' ? set ? set.ids.filter(id => x.cards[id]) : [] : cardsOf(x, r.deck === 'due' ? '' : r.deck)).filter(id => free || isDue(rec[id]));
     if (!free) ids = shuffle(ids).sort((a, b) => (rec[a] ? 0 : 1) - (rec[b] ? 0 : 1)).slice(0, SESSION_MAX); // earlier cards before new ones
     else ids = shuffle(ids);
     run = { key: r.deck + '/' + r.mode, free, ids, i: 0, open: false, given: null, count: { n: 0, a: 0, m: 0 }, again: {} };
@@ -66,18 +67,19 @@
     if (sheet.kind === 'deldeck') return overlay('<p>This removes the deck, its ' + n(cardsOf(x, sheet.id).length, 'card') + ' and their review history from this device.</p>' + acts('fcdeldeck', 'Delete', 'danger'), 'Delete this deck?');
     return '';
   }
-  const tile = (attr, seal, title, sub, end) => '<' + (attr.startsWith('href') ? 'a' : 'button') + ' class="tile" ' + attr + '><span class="seal t-' + seal + '">' + I.cards + '</span><span class="txt"><b>' + title + '</b><small>' + sub + '</small></span>' + (end || I.chev) + '</' + (attr.startsWith('href') ? 'a' : 'button') + '>';
   function viewDecks() {
     const x = load(), rec = recs(), ids = cardsOf(x), due = ids.filter(id => isDue(rec[id])).length;
-    return wrap(headBar('Flashcards') +
-      (ids.length ? due ? '<section class="hhero"><p class="hl">Smart Review</p><h2>' + n(due, 'card') + ' due today</h2><p class="hs">Hard cards come back sooner. Easy ones wait longer.</p><div class="ha"><a class="btn" href="#/flashcards/due/review">Start ' + I.arrowR + '</a></div></section>' : '<p class="lead">Nothing is due today. You can still practise any deck.</p>'
-        : '<section class="soonbox"><span class="seal t-violet">' + I.cards + '</span><h2>Make your first deck</h2><p>Write your own cards, or tap Save as flashcard after a question in the Q Bank.</p><button class="btn primary" data-a="fcnewdeck">New deck</button></section>') +
-      (x.decks.length ? '<div class="h2row"><h2>My decks</h2><button class="linkbtn" data-a="fcnewdeck">New deck</button></div><div class="tiles">' + x.decks.map(d => { const c = cardsOf(x, d.id), k = c.filter(id => isDue(rec[id])).length; return tile('href="#/flashcards/' + esc(d.id) + '"', 'violet', esc(d.title), n(c.length, 'card') + (k ? ' · ' + k + ' due' : '')); }).join('') + '</div><p class="empty backsoon">Your cards are saved on this device only.</p>' : '')) + sheetHtml();
+    const hero = (label, title, text, button) => '<section class="hhero h-cards">' + tabArt('flashcards') + '<p class="hl">' + label + '</p><h2>' + title + '</h2><p class="hs">' + text + '</p>' + (button ? '<div class="ha">' + button + '</div>' : '') + '</section>';
+    return wrap(tabHead('Flashcards') +
+      (!ids.length && !x.decks.length ? hero('Flashcards', 'Make your first deck', 'Write your own cards, or tap Save as flashcard after a question.', '<button class="btn" data-a="fcnewdeck">New deck</button>') + '<ol class="fchow"><li><b>Nailed it</b> moves a card further away.</li><li><b>Almost</b> keeps it at the same gap.</li><li><b>Missed it</b> brings it back tomorrow.</li></ol>'
+        : due ? hero('Smart Review', n(due, 'card') + ' due today', 'Hard cards come back sooner. Easy ones wait longer.', '<a class="btn" href="#/flashcards/due/review">Start ' + I.arrowR + '</a>')
+        : hero('Smart Review', ids.length ? 'Nothing is due today' : 'Your decks are empty', ids.length ? 'You can still practise any deck.' : 'Open a deck to add its first card.', '')) +
+      (x.decks.length ? '<div class="h2row"><h2>My decks</h2><button class="linkbtn" data-a="fcnewdeck">New deck</button></div><div class="decks">' + x.decks.map(d => { const c = cardsOf(x, d.id), k = c.filter(id => isDue(rec[id])).length; return '<a class="deck" href="#/flashcards/' + esc(d.id) + '"><b>' + esc(d.title) + '</b><small>' + n(c.length, 'card') + '</small>' + (k ? '<em>' + k + ' due</em>' : '') + '</a>'; }).join('') + '</div><p class="empty backsoon">Your cards are saved on this device only.</p>' : '')) + sheetHtml();
   }
   function viewDeck(r) {
     const x = load(), d = x.decks.find(y => y.id === r.deck); if (!d) { setTimeout(() => go('#/flashcards'), 0); return ''; }
     const rec = recs(), ids = cardsOf(x, d.id), due = ids.filter(id => isDue(rec[id])).length, by = [0, 0, 0, 0]; ids.forEach(id => by[statusOf(rec[id])]++);
-    return wrap(headBar('') + '<nav class="crumbs" aria-label="Breadcrumb"><a class="back" href="#/flashcards" aria-label="Back">' + I.back + '</a><a href="#/flashcards">Flashcards</a></nav><h1>' + esc(d.title) + '</h1>' +
+    return wrap('<nav class="crumbs" aria-label="Breadcrumb"><a class="back" href="#/flashcards" aria-label="Back">' + I.back + '</a><a href="#/flashcards">Flashcards</a></nav><h1>' + esc(d.title) + '</h1>' +
       (ids.length ? '<div class="fcstat">' + STATUS.map((s, i) => '<div class="metric"><span>' + s + '</span><b>' + by[i] + '</b></div>').join('') + '</div><div class="fcgo">' + (due ? '<a class="btn primary" href="#/flashcards/' + esc(d.id) + '/review">Smart Review · ' + due + ' due</a>' : '<p class="empty">Nothing due today.</p>') + '<a class="btn" href="#/flashcards/' + esc(d.id) + '/practice">Free Practice</a></div>' : '<p class="lead">This deck is empty. Add your first card.</p>') +
       '<div class="h2row"><h2>' + n(ids.length, 'card') + '</h2><button class="linkbtn" data-a="fcnewcard">Add a card</button></div>' +
       '<ul class="fclist">' + ids.map(id => { const c = x.cards[id], s = statusOf(rec[id]); return '<li><button data-a="fceditcard" data-id="' + esc(id) + '"><b>' + esc(c.f) + '</b><small>' + esc(c.b.split('\n')[0]) + '</small><em class="s' + s + '">' + STATUS[s] + '</em></button><button class="iconbtn" data-a="fcaskcard" data-id="' + esc(id) + '" aria-label="Delete card">' + I.x + '</button></li>'; }).join('') + '</ul>' +
@@ -85,12 +87,13 @@
   }
   function viewRun(r) {
     if (!run || run.key !== r.deck + '/' + r.mode) begin(r);
-    const back = r.deck === 'due' ? '#/flashcards' : '#/flashcards/' + esc(r.deck);
+    if (r.deck === 'topic' && !set) { setTimeout(() => go('#/flashcards'), 0); return ''; } // a reload forgets which topic it was
+    const back = r.deck === 'topic' ? esc(set.back) : r.deck === 'due' ? '#/flashcards' : '#/flashcards/' + esc(r.deck);
     if (!run.ids.length || run.i >= run.ids.length) {
       const c = run.count, total = c.n + c.a + c.m, free = run.free;
-      const more = !free && total && cardsOf(load(), r.deck === 'due' ? '' : r.deck).some(id => isDue(recs()[id]));
-      return wrap(headBar('') + '<section class="soonbox"><span class="seal t-green">' + I.check + '</span><h2>' + (total ? 'Done for now' : 'Nothing is due') + '</h2>' + (total ? '<div class="fcstat three"><div class="metric"><span>Nailed it</span><b>' + c.n + '</b></div><div class="metric"><span>Almost</span><b>' + c.a + '</b></div><div class="metric"><span>Missed it</span><b>' + c.m + '</b></div></div><p>' + (free ? 'Free Practice does not change your review dates.' : 'Missed cards come back tomorrow.') + '</p>' : '<p>Come back tomorrow, or use Free Practice.</p>') +
-        (more ? '<button class="btn primary" data-a="fcmore">Review more</button>' : '') + '<a class="btn' + (more ? '' : ' primary') + '" href="' + back + '">Back to ' + (r.deck === 'due' ? 'Flashcards' : 'the deck') + '</a></section>');
+      const more = !free && total && r.deck !== 'topic' && cardsOf(load(), r.deck === 'due' ? '' : r.deck).some(id => isDue(recs()[id]));
+      return wrap('<section class="soonbox"><span class="seal t-green">' + I.check + '</span><h2>' + (total ? 'Done for now' : 'Nothing is due') + '</h2>' + (total ? '<div class="fcstat three"><div class="metric"><span>Nailed it</span><b>' + c.n + '</b></div><div class="metric"><span>Almost</span><b>' + c.a + '</b></div><div class="metric"><span>Missed it</span><b>' + c.m + '</b></div></div><p>' + (free ? 'Free Practice does not change your review dates.' : 'Missed cards come back tomorrow.') + '</p>' : '<p>Come back tomorrow, or use Free Practice.</p>') +
+        (more ? '<button class="btn primary" data-a="fcmore">Review more</button>' : '') + '<a class="btn' + (more ? '' : ' primary') + '" href="' + back + '">Back to ' + (r.deck === 'due' ? 'Flashcards' : r.deck === 'topic' ? 'the topic' : 'the deck') + '</a></section>');
     }
     const id = run.ids[run.i], c = load().cards[id]; if (!c) { run.ids.splice(run.i, 1); if (run.i < run.ids.length) prepare(); return viewRun(r); }
     const top = '<div class="qtop"><div class="qbar"><a class="iconbtn" href="' + back + '" aria-label="Leave">' + I.x + '</a><div class="pos">' + (run.i + 1) + ' of ' + run.ids.length + '</div><span class="fcmode">' + (run.free ? 'Free Practice' : 'Smart Review') + '</span></div><div class="progress" aria-hidden="true"><div style="width:' + Math.round((run.i + 1) / run.ids.length * 100) + '%"></div></div></div>';
@@ -168,5 +171,6 @@
     x.cards[uid('c')] = { d: d.id, f: q.stem, b: q.opts[right].t + (why ? '\n' + why : ''), o: q.opts.map(o => o.t), a: right, q: q.id };
     save(x); return d.title;
   }
-  window.DQCards = { enter, view, click, keydown, saveQuestion, mark, statusOf, checkFor };
+  function openSet(ids, due, back) { set = { ids, back }; go('#/flashcards/topic/' + (due ? 'review' : 'practice')); }
+  window.DQCards = { enter, openSet, view, click, keydown, saveQuestion, mark, statusOf, checkFor };
 })();

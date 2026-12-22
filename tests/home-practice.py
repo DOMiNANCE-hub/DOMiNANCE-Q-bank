@@ -55,7 +55,7 @@ def run(browser, width, scheme='light'):
 
     # Home > Physiology > Originals > Cardiovascular > cardiac cycle > sheet
     p.locator('.ccard', has_text='Physiology').click()
-    p.locator('.row', has_text='DOMiNANCE Originals').click()
+    p.locator('.cseg a', has_text='Originals').click()
     p.locator('.folder.sys', has_text='Cardiovascular').click()
     fits(); shot('3-topics')
     cycle = act('topic', '[data-id="grp-cv-cycle"]')

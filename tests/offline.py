@@ -33,7 +33,7 @@ with sync_playwright() as pw:
     for c in courses:
         p.goto(root + '#/home'); p.goto(root + '#/hb1/' + c); p.reload()
         expect(p.locator('h1')).to_be_visible(); assert not p.get_by_text('could not load').count(), c
-        expect(p.locator('a.row,button.row,.tile').first).to_be_visible()
+        expect(p.locator('.tlist a,button.row').first).to_be_visible()
     p.goto(root + '#/hb2/physiology/study/cardiac-cycle'); expect(p.locator('h1')).to_be_visible()
     p.goto(root + '#/flashcards'); p.reload(); expect(p.get_by_text('Make your first deck')).to_be_visible()
     assert p.evaluate("async()=>(await fetch('img/hb1/tlc.svg')).ok")

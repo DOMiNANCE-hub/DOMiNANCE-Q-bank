@@ -290,7 +290,7 @@ def check(browser, width):
         else:
             for opt in p.locator('[data-a=tf][data-v=T]').all():
                 opt.click()
-        if mode=='check':
+        if mode=='check' or p.locator('[data-a=check]').count(): # statements always need Check
             action('check')
         action('finish')
         expect(sel('.score')).to_be_visible()

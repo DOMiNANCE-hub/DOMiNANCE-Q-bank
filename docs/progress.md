@@ -83,7 +83,10 @@ The opening screen (`#splash` in `index.html`) shows once per visit, lets taps t
 
 ## Header, icons and the way back
 
-- `topbar()` is the only header: the DOMiNANCE wordmark (gold i, no Q BANK tag) and the settings button. `headBar(title)` adds the page title under it.
+- `topbar()` shows the DOMiNANCE wordmark on Home only. `tabHead(title)` is the title row of the other main tabs. Pages inside a tab start with `crumbs()`.
+- A course opens on its topics (`topicList`), under a banner and a switch to its two question collections (`courseHead`). The earlier address `.../study` still opens the same page. A topic holds its Breakdown, questions, saved flashcards and review.
+- `art.js` draws the pictures for courses and tabs. The pages work without it. A new live course needs an icon in the catalogue and a picture under the same name in `COURSE`.
+- `dq.last.<year>` holds the last topic opened, `{ ck, t, title }`; Study offers to reopen it.
 - `seal(icon)`, `sysIcon` and `courseSeal` draw every course, system and region icon from the `I` set. Steeplechase data still names regions with an emoji; `EMOICO` maps each one to an icon, so a new emoji needs a line there.
 - `noteWayIn()` remembers which main screen opened a page, for the back arrow and the lit tab. `sessionStorage` `dq.tab` keeps the tab through a reload. An attempt stores `from`, the page to return to when a quiz is left.
 - `python3 tests/navigation.py` checks the header, back arrows, lit tab, tab bar and that course rows never overlap.
