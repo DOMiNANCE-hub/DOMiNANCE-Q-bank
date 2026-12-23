@@ -30,7 +30,7 @@ for file in bank:
         if q.get('type')=='typed':
             assert q['stem'].strip() and q['parts'], (file,q['id'])
             for p in q['parts']:
-                assert p['kind'] in ('number','text','expr') and p['answer'].strip(), (file,q['id'])
+                assert p['kind'] in ('number','text','expr','strict') and p['answer'].strip(), (file,q['id'])
                 assert p['kind']!='number' or (float(p['answer']) is not None and p['dp']>=0), (file,q['id'])
                 assert p['kind']!='expr' or p['vars'], (file,q['id'])
             counts['typed']+=1

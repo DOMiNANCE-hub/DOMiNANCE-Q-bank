@@ -83,8 +83,8 @@ def run(browser, width):
     # sheets are a step too
     tab('Home'); at('#/home'); p.locator('.bell').click(); expect(p.locator('.sheet')).to_have_count(1); system(); expect(p.locator('.sheet')).to_have_count(0); at('#/home', 'Home')
     p.locator('.avatar').click(); at('#/profile', 'Home'); p.locator('.tile', has_text='Settings').click(); at('#/settings', 'Home'); system(); at('#/profile', 'Home'); up(); at('#/home', 'Home')
-    # Steeplechase sits inside Anatomy
-    p.locator('.mc', has_text='Anatomy').click(); p.locator('.tile', has_text='Steeplechase').click(); at('#/hb2/anatomy/sc', 'Home'); up(); at('#/hb2/anatomy', 'Home')
+    # The practicals sit inside Anatomy
+    p.locator('.mc', has_text='Anatomy').click(); p.locator('.tile', has_text='Anatomy practicals').click(); at('#/hb2/anatomy/sc', 'Home'); up(); at('#/hb2/anatomy', 'Home')
     ctx.close()
 
     # a direct link opened cold is honoured and has a way up; a plain opening starts on Home

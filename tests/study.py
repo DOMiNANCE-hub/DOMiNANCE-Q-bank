@@ -114,7 +114,7 @@ def run(browser, width, scheme):
     p.goto(root + '#/hb2/biochemistry/sem1/study'); expect(p.locator('.tlist a').first).to_be_visible(); page('course-flat')
     # a class with nothing to read is told so, and is not shown another class's chapters
     p.evaluate("()=>{localStorage.setItem('dq.year','\"hb1\"');localStorage.setItem('dq.sem.hb1','\"sem1\"')}"); p.goto('about:blank')
-    p.goto(root + '#/study'); expect(p.locator('.soonbox')).to_contain_text('Nothing to read here yet'); assert not p.locator('.tlist').count(); page('study-hb1')
+    p.goto(root + '#/study'); expect(p.locator('.modtile')).to_contain_text('Ghanaian Sign Language'); expect(p.locator('#app')).to_contain_text('have not been released yet'); assert not p.locator('.tlist').count(); page('study-hb1')
     p.goto(root + '#/hb1/sem1/algebra/study'); expect(p.locator('.tlist a').first).to_be_visible()
     p.goto(root + '#/hb1/sem1/medical-genetics/study'); expect(p.locator('.list.qz').first).to_be_visible()
     assert not errors, errors

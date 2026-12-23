@@ -70,7 +70,7 @@ Run from the repository root with Node, Python, Pillow, Playwright and Chromium 
 ```sh
 node tests/steeplechase-regression.cjs
 python tests/bank_audit.py
-python tests/browser.py
+python tests/practicals.py
 ```
 
 - 19 Node tests passed. The catalog check validated option references in 37 files containing 6,210 single-best and 554 true-false records. These are file counts before course visibility filtering.

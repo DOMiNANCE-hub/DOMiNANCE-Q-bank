@@ -25,6 +25,7 @@ for c in SEM1:
     if c['status'] != 'live':
         assert not c.get('systems'), c['id']
         continue
+    if c.get('module'): continue # Sign Language has its own test, tests/gsl.py
     for s in c.get('systems', []):
         topics = {t['id'] for t in load(s['topics'])}
         past = [q for f in s['past'] for x in load(f)['sets'] for q in x['questions']]
@@ -113,7 +114,7 @@ def run(browser, width, scheme):
     typed = []
     # full sessions in each open topic course
     for c in SEM1:
-        if c['status'] != 'live' or c.get('quizzes'):
+        if c['status'] != 'live' or c.get('quizzes') or c.get('module'):
             continue
         for coll in ('past', 'curated'):
             base = f'#/hb1/sem1/{c["id"]}'

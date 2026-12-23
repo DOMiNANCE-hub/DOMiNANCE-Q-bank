@@ -94,7 +94,7 @@ def run(browser, width, scheme='light'):
 
     # existing shared links, opened by someone new
     for link, text in [('hb2/physiology', 'Physiology'), ('hb2/biochemistry', 'Semester 2'), ('hb2/biochemistry/sem1', 'Semester 1'),
-                       ('hb2/biochemistry/sem2/past', 'Past Questions'), ('hb2', 'My Courses'), ('hb2/anatomy/sc', 'Steeplechase'), ('hb2/anatomy/sc/mock', 'mock')]:
+                       ('hb2/biochemistry/sem2/past', 'Past Questions'), ('hb2', 'My Courses'), ('hb2/anatomy/sc', 'Anatomy practicals'), ('hb2/anatomy/sc/mock', 'Exam Simulation')]:
         ctx, p = fresh()
         p.goto(root + '#/' + link)
         expect(p.locator('#app')).to_contain_text(text)

@@ -32,9 +32,9 @@ with sync_playwright() as pw:
     courses = p.evaluate("""async()=>{const c=await(await fetch('data/catalog.json')).json();const o=[];c.years.find(y=>y.id==='hb1').semesters.forEach(s=>s.courses.forEach(x=>{if(x.status==='live')o.push(s.id+'/'+x.id)}));return o}""")
     for c in courses:
         p.evaluate("s=>{localStorage.setItem('dq.year','\"hb1\"');localStorage.setItem('dq.sem.hb1',JSON.stringify(s))}", c.split('/')[0])
-        p.goto(root + '#/home'); p.goto(root + '#/hb1/' + c); p.locator('.tlist a,button.row').first.wait_for(); p.reload()
+        p.goto(root + '#/home'); p.goto(root + '#/hb1/' + c); p.locator('.tlist a,button.row,.gshero').first.wait_for(); p.reload()
         expect(p.locator('h1')).to_be_visible(); assert not p.get_by_text('could not load').count(), c
-        assert p.locator('.tlist a,button.row').first.wait_for() is None, c
+        assert p.locator('.tlist a,button.row,.gshero').first.wait_for() is None, c
     p.evaluate("localStorage.setItem('dq.year','\"hb2\"')"); p.goto(root + '#/hb2/physiology/study/cardiac-cycle'); expect(p.locator('.topicsheet h3')).to_be_visible()
     p.goto(root + '#/study'); p.reload(); expect(p.locator('.tlist a').first).to_be_visible(); p.locator('[data-v="gloss"]').click(); expect(p.locator('.terms button').first).to_be_visible()
     p.goto(root + '#/flashcards'); p.reload(); expect(p.get_by_text('Your first cards')).to_be_visible()

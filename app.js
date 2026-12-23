@@ -291,7 +291,7 @@
       await Promise.all(recordedCourses(r.year).map(ck => loadCourseOnce(ck, courseObj(routeFromKey(ck))).catch(() => null)));
       if (S.route !== r) return;
     }
-    if ((r.course && (courseRootObj(r) || {}).module) || (r.view === 'progress' && store.get('dq.gsl', null))) {
+    if ((r.course && (courseRootObj(r) || {}).module) || (r.view === 'progress' && (store.get('dq.gsl', null) || store.keys('dq.rec.').some(k => /\/gsl-1$/.test(k))))) {
       try { await loadGSL(); await window.DQGSL.ready(r); } catch (e) { if (S.route === r && r.view !== 'progress') $app.innerHTML = wrap(crumbs([{ label: 'Study', href: '#/study' }, { label: '' }]) + '<p class="banner">Sign Language could not load. Check your connection and try again.</p>'); if (r.view !== 'progress') return; }
       if (S.route !== r) return;
     }

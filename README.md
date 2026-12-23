@@ -7,8 +7,8 @@ A static, mobile-first question bank for KNUST medical students (HB1, HB2 and HB
 `Home → Course (HB1 and HB2 Biochemistry: semester first) → Past questions or DOMiNANCE Originals → Topics (pick one or more) → Setup sheet → Practice → Results → Review`
 
 - **First visit** asks for the class. Only live years open; others show "Soon". The class is remembered, and a shared course link also sets it.
-- **Home** shows the latest unfinished session (or a suggested first topic), the class's courses, Steeplechase where it is live, and recent scores. It never shows sample names, streaks or points. `#/hb2` opens Home for HB2.
-- **Tabs:** Home, Study, Q Bank, Flashcards, Arena. Tabs that are not built yet say so. The bar is hidden while topics are picked and during setup, practice, results and Steeplechase.
+- **Home** shows the latest unfinished session (or a suggested first topic), the class's courses, Anatomy practicals where they are live, and recent scores. It never shows sample names, streaks or points. `#/hb2` opens Home for HB2.
+- **Tabs:** Home, Study, Q Bank, Flashcards, Arena. Tabs that are not built yet say so. The bar is hidden while topics are picked and during setup, practice, results and practicals.
 - **Both collections are by topic only.** Collections are never mixed in one quiz.
 - **Setup** is a sheet over the topic list (`…/setup`, or `…/<system>/setup`): available total, question count and Start practice. More options holds timer, marking (Mark on tap or Check answer), shuffle, Hide options initially and Agent DMC. All are remembered.
 - **Hide options initially** applies to single-answer questions: recall, tap Show options, then answer.
@@ -53,3 +53,5 @@ Each question carries only what students need: stem, options, answer, `why` (the
 ## Running and deployment
 
 Static HTML/CSS/JS with no build step. Serve the repository root over HTTP (e.g. `python -m http.server 8000`); opening `index.html` directly won't work because data is loaded with `fetch()`. On Vercel use the **Other** preset, the repository root as output directory, and no build command.
+
+More notes: [practicals](docs/practicals.md), [Sign Language](docs/gsl.md), [companions](docs/companions.md), [offline packs](docs/offline.md).

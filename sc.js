@@ -1003,6 +1003,8 @@
       if (r.scTop === 'run') {
         const R = SC.run;
         if (!R) return null;
+        // A station withdrawn since this session was saved is left out. Answers to the others stay, and the place moves with them.
+        if (!mcqMode(R) && R.keys.some(k => !byKey(k)) && R.keys.every(k => SC.data[k.split('|')[0]]) && R.keys.some(byKey)) { const gone = R.keys.slice(0, R.idx).filter(k => !byKey(k)).length; R.keys = R.keys.filter(byKey); R.idx = Math.min(R.idx - gone, R.keys.length - 1); store.set(SAVE, R); }
         if (!byKey(R.keys[R.idx]) || R.keys.some(k => !byKey(k)) ||
             (mcqMode(R) && (!mqFlat(R).length || !R.flat[R.pos] ||
               R.flat.some(([i,k]) => !byKey(R.keys[i])?.questions.some(q => q.k === k && choicesFor(q)))))) {

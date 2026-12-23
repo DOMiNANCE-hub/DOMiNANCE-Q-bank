@@ -59,7 +59,7 @@ Papers: `editor/papers.py` decides which questions belong to one paper and write
 
 Reports go to `/api/report`, which needs Vercel Blob (`BLOB_READ_WRITE_TOKEN`) and says `stored: true` only after the file is written. The app calls a report delivered on that answer alone; otherwise it stays on the device and is sent again with the same id, which the service stores once. `/api/reports` and `reports.html` are the administrators' side and need `ADMIN_KEY`.
 
-Agent DMC: lines are in `data/comments.json`. `offDuty` holds the sharper lines; `_only` lists baseline lines that are now used in Off Duty alone. Pictures are in `img/dmc/`; `PORTRAIT` in `app.js` maps each expression to the picture available. Only two of the eight expressions have artwork.
+Agent DMC: lines are in `data/comments.json`. `offDuty` holds the sharper lines; `_only` lists baseline lines that are now used in Off Duty alone. Pictures: see [companions.md](companions.md).
 
 ## Open before accounts
 
