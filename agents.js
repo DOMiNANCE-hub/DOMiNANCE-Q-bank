@@ -25,7 +25,7 @@
      looks over the glasses once. Then the page is still. */
   function drawn() {
     clearTimeout(timer); const el = document.querySelector('.agent.ag-landing'); if (!el) return; const id = el.dataset.agent;
-    if (!arrived.has(id)) { arrived.add(id); if (!still()) el.classList.add('arrive'); }
+    if (!arrived.has(id)) { arrived.add(id); if (!still()) { el.classList.add('arrive'); el.addEventListener('animationend', () => el.classList.remove('arrive'), { once: true }); } }
     let n = 0; const go = () => { if (!el.isConnected || document.querySelector('.overlay')) return; if (!still()) { if (n === 1) frame(el, 'glasses', 900); else frame(el, 'blink', 140); } if (++n < 4) timer = setTimeout(go, 6000 + n * 1500); };
     if (own(id, 'landing', 'blink') || own(id, 'landing', 'glasses')) timer = setTimeout(go, 3500);
   }

@@ -259,7 +259,7 @@ def nova(b, w=390):
     for day in range(7):
         a.act('fclearn').click() if day == 0 else a.act('fcfree').click(); a.play(lambda i, t: 'n', stop=4); assert a.core('C.cardStreak()') == day; a.play(lambda i, t: 'n', stop=1); assert a.core('C.cardStreak()') == day + 1; assert bool(a.get('dq.nova')) == (day == 6); a.act('fcexit').click(); a.act('fcfinish').click()
         if day < 6: a.days(1); a.go()
-    a.go(); expect(p.locator('.novabtn.here')).to_be_visible(); assert p.evaluate("getComputedStyle(document.querySelector('.novapic')).animationName") == 'nova-breathe'; a.shot('home-nova'); a.act('fcnova').click(); expect(p.locator('.novahas')).to_be_visible(); a.shot('nova-unlocked'); a.act('closesheet', '.iconbtn').click()
+    a.go(); expect(p.locator('.novabtn.here')).to_be_visible(); p.wait_for_function("getComputedStyle(document.querySelector('.novapic')).animationName === 'nova-breathe'"); a.shot('home-nova'); a.act('fcnova').click(); expect(p.locator('.novahas')).to_be_visible(); a.shot('nova-unlocked'); a.act('closesheet', '.iconbtn').click()
     p.emulate_media(reduced_motion='reduce'); assert p.evaluate("getComputedStyle(document.querySelector('.novapic')).animationName") == 'none'
     a.days(4); a.go(); assert a.get('dq.nova'); expect(p.locator('.novabtn.here')).to_be_visible(); expect(p.locator('.hs')).to_contain_text('“') # unlocked for good; a line on return
     a.go('/settings'); p.locator('[data-fc="set"][data-k="nova"]').uncheck(); a.go(); expect(p.locator('.novapic')).to_have_count(0); a.shot('home-nova-off')
