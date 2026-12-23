@@ -9,13 +9,13 @@
   let dr = null, key = 'new', restored = false; // the draft on screen
 
   /* ---------- drafts ---------- */
-  const drafts = () => store.get('dq.fcdraft', {}) || {};
+  let kt = 0; const drafts = () => store.get('dq.fcdraft', {}) || {};
   const text = h => C.plain(C.clean(h || ''));
   const started = d => !!(text(d.fh) || text(d.bh) || text(d.xh) || text(d.zh) || d.fi || d.bi || d.img || (d.o || []).some(Boolean));
-  function keep() { if (!dr) return; const all = drafts(); if (started(dr)) { delete all[key]; all[key] = dr; Object.keys(all).slice(0, -6).forEach(k => delete all[k]); } else delete all[key]; if (!C.commit({ 'dq.fcdraft': all })) toast('There is no room left on this device to keep this draft.'); }
-  let kt = 0; const soon = () => { clearTimeout(kt); kt = setTimeout(keep, 350); };
-  const drop = () => { clearTimeout(kt); const all = drafts(); delete all[key]; store.set('dq.fcdraft', all); };
-  window.addEventListener('pagehide', () => { if (kt) { clearTimeout(kt); keep(); } });
+  function keep() { clearTimeout(kt); kt = 0; if (!dr) return; const all = drafts(); if (changed()) { delete all[key]; all[key] = dr; Object.keys(all).slice(0, -6).forEach(k => delete all[k]); } else delete all[key]; if (!C.commit({ 'dq.fcdraft': all })) toast('There is no room left on this device to keep this draft.'); }
+  const soon = () => { clearTimeout(kt); kt = setTimeout(keep, 350); };
+  const drop = () => { clearTimeout(kt); kt = 0; const all = drafts(); delete all[key]; store.set('dq.fcdraft', all); };
+  window.addEventListener('pagehide', () => { if (kt) keep(); });
   function blank(deck) { const last = store.get('dq.fclast', {}), own = C.own().decks, d = own.find(x => x.id === (deck || last.d)) || own.filter(x => !x.from || x.from === 'shared')[0]; return { fmt: last.fmt || 'basic', d: d ? d.id : '', nd: '', c: (d && d.c) || last.c || '', topic: (d && d.topic) || '', fh: '', bh: '', xh: '' }; }
   const html = (c, k) => c[k + 'h'] || esc(c[k] || '').replace(/\n/g, '<br>');
   // A saved card as a draft. Linked cards (both directions, the blanks of one text, the labels of one picture) are edited together.
@@ -53,7 +53,7 @@
     const typed = d.fmt === 'cloze' || (d.fmt === 'basic' && !mcq) || d.fmt === 'rev';
     return wrap('<div class="reshead fcehead"><button class="iconbtn" data-a="fceclose" aria-label="Close">' + I.x + '</button><div><h1>' + (edit ? 'Edit card' : 'New card') + '</h1></div>' + btn('fcsave', 'Save', {}, 'primary small') + '</div>' + (restored ? '<p class="banner soft fcrest">We kept what you were writing. <button class="linkbtn" data-a="fcstartover">' + (edit ? 'Undo these changes' : 'Start fresh') + '</button></p>' : '') +
       '<div class="fctwo2">' + deck + '</div>' + (edit ? '' : '<div class="chips scroll" role="group" aria-label="Kind of card">' + FORMATS.map(([v, t]) => '<button class="chip" data-a="fcfmt" data-v="' + v + '" aria-pressed="' + (d.fmt === v) + '">' + t + '</button>').join('') + '</div>') +
-      '<div class="fctools" role="toolbar" aria-label="Text style">' + BAR.map(([v, l, t]) => '<button data-a="fcstyle" data-v="' + v + '" aria-label="' + t + '" title="' + t + '">' + l + '</button>').join('') + '</div>' + body +
+      (d.fmt === 'occ' ? body : '') + '<div class="fctools" role="toolbar" aria-label="Text style">' + BAR.map(([v, l, t]) => '<button data-a="fcstyle" data-v="' + v + '" aria-label="' + t + '" title="' + t + '">' + l + '</button>').join('') + '</div>' + (d.fmt === 'occ' ? d.img ? rich('fh', 'Prompt', 'Optional, for example: Name this vessel') + '<button class="linkbtn" data-a="fcunocc">Use another picture</button>' : '' : body) +
       '<details class="fcmore"' + (nav.ui().more ? ' open' : '') + '><summary data-a="fcmoreopen">More: explanation, course, marking' + I.chev + '</summary>' + rich('xh', 'Explanation', 'Optional') + '<div class="fctwo2">' + sel('course', courses(), d.c, 'No course', 'Course') + (topicList(d.c).length ? sel('topic', topicList(d.c), d.topic, 'No topic', 'Topic') : '') + '</div>' +
       (d.fmt === 'cloze' || d.fmt === 'basic' ? '<label class="fcsel">Hint while learning<input class="tin" data-fc="h" maxlength="200" value="' + esc(d.h || '') + '" placeholder="Never shown in a check"></label>' : '') + (typed ? '<label class="fcsel">Other answers to accept, one on each line<textarea class="fcta" rows="2" data-fc="alt">' + esc(d.alt || '') + '</textarea></label>' + sel('ty', [['0', 'I judge myself'], ['1', 'I type it and DOMiNANCE marks it']], String(d.ty === '' || d.ty == null ? '' : d.ty), 'Automatic: short answers are marked', 'Checking') + chk('exact', 'Spelling must be exact', d.exact, 'For names where spelling is examined') : '') + '</details>' +
       '<div class="fcgo">' + btn('fcpreview', 'Preview') + (edit ? '' : btn('fcsaveanother', 'Save &amp; Create Another')) + '</div>');
@@ -81,7 +81,7 @@
       '<div class="fcz">' + btn('fcaddbox', 'Add a box') + '<button class="btn" data-a="fcgroup"' + (pickd.length > 1 ? '' : ' disabled') + '>Group</button><button class="btn" data-a="fcungroup"' + (pickd.some(i => d.masks.filter(m => m.g === d.masks[i].g).length > 1) ? '' : ' disabled') + '>Ungroup</button><button class="btn" data-a="fcdelmask"' + (pickd.length ? '' : ' disabled') + '>Remove</button><button class="btn" data-a="fcundomask"' + (past.length ? '' : ' disabled') + '>Undo</button></div>' +
       '<p class="empty">' + (tool === 'move' ? 'Tap a cover to choose it, drag to move it. Tap several to group them.' : tool === 'rect' ? 'Drag over a label to cover it.' : 'Draw around a label to cover it.') + '</p>' +
       (groups().length ? '<ol class="occlab">' + groups().map((g, i) => '<li><span class="tn">' + (i + 1) + '</span><input class="tin" data-fc="lab" data-g="' + g + '" value="' + esc(d.lab[g] || '') + '" placeholder="What is under it" aria-label="Answer for cover ' + (i + 1) + '" autocomplete="off"></li>').join('') + '</ol>' : '') +
-      '<div class="field"><span class="lbl">On each card</span><div class="seg">' + [['all', 'Hide all labels'], ['one', 'Hide only one']].map(([v, t]) => '<button data-a="fcocc" data-v="' + v + '" aria-pressed="' + (d.mode === v) + '">' + t + '</button>').join('') + '</div></div>' + chk('ask', 'Type the answer and have it marked', d.ask, 'Works for labels of up to five words') + rich('fh', 'Prompt', 'Optional, for example: Name this vessel') + '<button class="linkbtn" data-a="fcunocc">Use another picture</button>';
+      '<div class="field"><span class="lbl">On each card</span><div class="seg">' + [['all', 'Hide all labels'], ['one', 'Hide only one']].map(([v, t]) => '<button data-a="fcocc" data-v="' + v + '" aria-pressed="' + (d.mode === v) + '">' + t + '</button>').join('') + '</div></div>' + chk('ask', 'Type the answer and have it marked', d.ask, 'Works for labels of up to five words');
   }
   const mark = () => { past.push(JSON.stringify([dr.masks, dr.lab])); if (past.length > 30) past.shift(); };
   function redraw() { const s = document.getElementById('occsvg'); if (s) s.innerHTML = dr.masks.map(shape).join(''); }

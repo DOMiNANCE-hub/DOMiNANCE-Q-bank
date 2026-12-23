@@ -79,7 +79,7 @@ def run(browser, width, scheme='light'):
     p.goto(root + '#/home'); expect(p.locator('.fy.go')).not_to_contain_text('Get Started')
 
     # tabs and settings
-    for tab, text in [('qbank', 'Originals'), ('study', 'Cardiovascular'), ('flashcards', 'Make your first deck'), ('arena', 'not open yet')]:
+    for tab, text in [('qbank', 'Originals'), ('study', 'Cardiovascular'), ('flashcards', 'Your first cards'), ('arena', 'not open yet')]:
         p.goto(root + '#/' + tab)
         expect(p.locator('#app')).to_contain_text(text)
         expect(p.locator('.tabbar [aria-current]')).to_have_attribute('href', '#/' + tab)

@@ -544,8 +544,8 @@
       const total = R.flat ? R.flat.length : R.keys.length, at = Math.min(total, (R.flat ? R.pos : R.idx) || 0);
       out.push({ icon: 'microscope', title: R.label, sub: 'Steeplechase', done: at, total, text: (R.flat ? 'Question ' : 'Station ') + Math.min(total, at + 1) + ' of ' + total, at: R.started || 0, act: 'scgo', k: '' });
     }
-    const F = window.DQCore.current(); // a flashcard session, kept card by card
-    if (F && F.n && !ck) { const free = F.mode === 'free', total = free ? F.list.length : F.rn || 1, done = free ? F.pos : F.rd || 0; out.push({ icon: 'cards', title: F.label || (F.mode === 'learn' ? 'New cards' : 'Smart Review'), sub: 'Flashcards', done, total, text: F.stage === 'round' ? 'Round ' + F.round + ' done' : 'Card ' + Math.min(total, done + 1) + ' of ' + total, at: F.tick || F.at, act: 'go', k: '#/flashcards/run' }); }
+    const F = window.DQCore.pending(); // a flashcard session, kept card by card
+    if (F && !ck) { const free = F.mode === 'free', total = free ? F.list.length : F.rn || 1, done = free ? F.pos : F.rd || 0; out.push({ icon: 'cards', title: F.label || (F.mode === 'learn' ? 'New cards' : 'Smart Review'), sub: 'Flashcards', done, total, text: F.stage === 'round' ? 'Round ' + F.round + ' done' : 'Card ' + Math.min(total, done + 1) + ' of ' + total, at: F.tick || F.at, act: 'go', k: '#/flashcards/run' }); }
     readingAll(year).filter(b => !ck || b.ck === ck).forEach(b => out.push({ icon: 'study', title: b.title, sub: 'Breakdown', done: b.pct, total: 100, text: b.left, at: b.at, act: 'read', k: b.href }));
     const v = store.get('dq.revise.' + year, null); // a Rapid Revision session that was read into and not finished
     if (v && !v.end && v.at && Array.isArray(v.ids) && (!ck || v.ids.some(k => k.startsWith(ck + '/')))) {

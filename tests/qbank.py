@@ -203,7 +203,7 @@ def results(b, w):
     a.tap('reviewgrid'); expect(p.locator('.gridsheet .dot')).to_have_count(10); a.shot('qb-grid'); a.tap('rjump', '[data-i="9"]'); expect(p.locator('#rv-9')).to_be_in_viewport(); expect(p.locator('.rv')).to_have_count(10)
     # a flashcard from the review, then a chapter and back to the same place
     card = p.locator('.rv [data-a="savecard"]')
-    if card.count(): card.first.click(); expect(p.locator('.rv [data-a="savecard"][aria-pressed="true"]').first).to_be_visible(); assert a.get('dq.cards')
+    if card.count(): card.first.click(); p.locator('[data-a="fcqas"][data-v="mcq"]').click(); p.locator('[data-a="fcqsave"]').click(); expect(p.locator('.rv [data-a="savecard"][aria-pressed="true"]').first).to_be_visible(); assert a.get('dq.cards')
     link = p.locator('#rv-9 a[data-read]'); expect(link).to_be_visible(); link.scroll_into_view_if_needed(); y = p.evaluate('scrollY'); p.route('**/breakdowns/**', lambda r: r.fulfill(content_type='text/html', body='<h1>chapter</h1>')); link.click(); p.wait_for_url('**/breakdowns/**'); p.go_back(); expect(p.locator('#rv-9')).to_be_in_viewport(); assert abs(p.evaluate('scrollY') - y) < 60
     # retry only the two, in a session of its own
     a.go(f'#/results/{rid}'); expect(p.locator('.ring b')).to_have_text('75%'); a.tap('retrywrong'); expect(p.locator('.qcard')).to_be_visible(); assert sorted(a.attempt()['qids']) == sorted(wrong); a.answer(); a.answer(); a.finish(); expect(p.locator('.ring b')).to_have_text('100%'); assert p.url != url; assert a.get('dq.att.' + rid) == kept

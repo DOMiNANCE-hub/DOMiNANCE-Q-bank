@@ -37,7 +37,7 @@ with sync_playwright() as pw:
         assert p.locator('.tlist a,button.row').first.wait_for() is None, c
     p.evaluate("localStorage.setItem('dq.year','\"hb2\"')"); p.goto(root + '#/hb2/physiology/study/cardiac-cycle'); expect(p.locator('.topicsheet h3')).to_be_visible()
     p.goto(root + '#/study'); p.reload(); expect(p.locator('.tlist a').first).to_be_visible(); p.locator('[data-v="gloss"]').click(); expect(p.locator('.terms button').first).to_be_visible()
-    p.goto(root + '#/flashcards'); p.reload(); expect(p.get_by_text('Make your first deck')).to_be_visible()
+    p.goto(root + '#/flashcards'); p.reload(); expect(p.get_by_text('Your first cards')).to_be_visible()
     assert p.evaluate("async()=>(await fetch('img/hb1/tlc.svg')).ok")
     assert not errors, errors
     print('offline ok:', ', '.join(courses)); b.close()

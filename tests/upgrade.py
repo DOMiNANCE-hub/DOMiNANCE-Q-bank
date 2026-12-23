@@ -45,6 +45,10 @@ with sync_playwright() as pw:
     p.evaluate("()=>{localStorage.setItem('dq.year','\"hb2\"');localStorage.setItem('dq.theme','\"dark\"');localStorage.setItem('dq.sc.deck','{\"kept\":{\"r\":\"got\",\"due\":1,\"n\":1,\"streak\":1}}')}")
     p.goto(root + '#/hb2/physiology/curated'); p.reload(); p.locator('.folder, details').first.wait_for()
     p.evaluate("""([ids])=>localStorage.setItem('dq.save.hb2/physiology',JSON.stringify({courseKey:'hb2/physiology',courseTitle:'Physiology',route:{year:'hb2',sem:null,course:'physiology',courseSem:null,coll:'curated'},coll:'curated',label:'Before the update',settings:{marking:'go',markOn:'tap',xpo:false,timer:'off'},qids:ids,order:{},ans:{[ids[0]]:'A'},marked:{},flags:{},idx:1,elapsed:42,limit:null,seen:{},used:[],finished:false,started:1,savedAt:Date.now()}))""", [[q['id'] for q in qs]])
+    # flashcards as the earlier versions kept them: two decks, a question with its explanation under the answer, one card Locked In
+    p.evaluate("""()=>{const t=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),s=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+      s('dq.cards',{decks:[{id:'dA',title:'Physiology questions',from:'Physiology',at:1},{id:'dB',title:'Glossary terms',from:'glossary',at:2}],cards:{c1:{d:'dA',f:'Old question',b:'Right\\nBecause it is',o:['Wrong','Right'],a:1,q:'old-1'},c2:{d:'dB',f:'Preload',b:'Stretch before contraction',g:'preload'},c3:{d:'dB',f:'New one',b:'Never opened by anyone at all'}}});
+      s('dq.cardrec',{c1:{s:3,due:t,d:t-16,h:'nnn',v:[t-30,t-23,t-16]},c2:{s:1,due:t+2,d:t-1,h:'mna',v:[]}});s('dq.carddays',{[t-1]:6,[t-2]:5})}""")
     before = p.evaluate('()=>Object.assign({},localStorage)'); assert name(old) in caches(), caches()
     p.evaluate("caches.open('dq-v187').then(c=>c.put('/app.js',new Response('broken')))") # another branch used this number
 
@@ -54,7 +58,9 @@ with sync_playwright() as pw:
     p.wait_for_timeout(1500); p.reload(); expect(p.locator('.fy.go')).to_contain_text('Before the update') # the app reloads itself once
     p.wait_for_timeout(500)
     after = p.evaluate('()=>Object.assign({},localStorage)')
-    lost = {k for k, v in before.items() if after.get(k) != v}; assert not lost, lost
+    lost = {k for k, v in before.items() if after.get(k) != v and k != 'dq.cardrec'}; assert not lost, lost
+    was, now = json.loads(before['dq.cardrec']), json.loads(after['dq.cardrec']); assert json.loads(after['dq.cardrec.v1']) == was and {k: (r['due'], r['d']) for k, r in now.items()} == {k: (r['due'], r['d']) for k, r in was.items()} and now['c1']['lk'] and now['c2']['h'] == 'mnp', now
+    assert p.evaluate('[DQCore.dueCount(),DQCore.freshCount(),DQCore.lockedCount(),DQCore.streaks(5).now]') == [1, 1, 1, 2]
     # the connection goes straight after the update, before this question file is saved again: the earlier copy answers
     assert p.evaluate("n=>caches.open(n).then(c=>c.match('./data/physiology/cvs-curated.json')).then(r=>!!r)", name(old))
     ctx.set_offline(True); p.evaluate("n=>caches.open(n).then(c=>c.delete('./data/physiology/cvs-curated.json'))", name(new))
@@ -64,6 +70,8 @@ with sync_playwright() as pw:
     until('u=>caches.match(u).then(r=>!!r)', './img/hb1/tlc.svg')
     ctx.set_offline(True); p.reload(); expect(p.locator('.fy.go')).to_contain_text('Before the update')
     p.locator('.fy.go').click(); expect(p.locator('.qstem')).to_be_visible()
+    # flashcards with no connection: the due card is marked, its old explanation is behind it, and the answer is kept
+    p.goto(root + '#/flashcards'); expect(p.locator('.fchero h2')).to_have_text('1 card due'); p.locator('[data-a="fcreview"]').click(); p.locator('.fccard .opt', has_text='Right').click(); expect(p.locator('.fcres2')).to_contain_text('Correct'); p.locator('.fcx summary').first.click(); expect(p.locator('.fcx[open]')).to_contain_text('Because it is'); p.reload(); expect(p.locator('.fcres2')).to_be_visible(); assert p.evaluate("JSON.parse(localStorage.getItem('dq.cardrec')).c1.s") == 4; p.locator('[data-a="fccontinue"]').click(); p.locator('[data-a="fcfinish"]').click()
     p.goto(root + '#/study'); expect(p.locator('.tlist a').first).to_be_visible()
     p.locator('[data-a="stcat"][data-v="gloss"]').click(); expect(p.locator('.az')).to_be_visible()
     assert not errors, errors

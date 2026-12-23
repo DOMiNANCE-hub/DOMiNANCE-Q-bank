@@ -235,6 +235,8 @@
   const tick = run => { const t = now(); run.secs += Math.min(60, Math.max(0, (t - (run.tick || t)) / 1000)); run.tick = t; };
   const save = run => { try { put(K.run, run); return run; } catch (e) { return null; } };
   const current = () => { const r = peek(K.run, null); return r && r.v === 2 && r.id ? r : null; }, mine = () => read(K.run, null);
+  // A session with something left in it. One that ended with nothing more to study is over, also when nobody pressed Finish.
+  const pending = () => { const r = current(); if (!r || !r.n) return null; if (r.stage !== 'round') return r; return (r.mode === 'learn' && freshCount(r.scope)) || (r.mode === 'review' && dueCount(r.scope)) ? r : null; };
   const changed = run => { const s = peek(K.run, null); return !s || s.id !== run.id || s.n !== run.n; }; // another tab moved it on
 
   /* ---------- one answer ---------- */
@@ -317,7 +319,7 @@
     x.decks.forEach(d => { if (d.refs) d.refs = d.refs.filter(id => !ids.includes(id)); }); const left = new Set(Object.values(x.cards).map(c => c.n)); Object.keys(x.notes).forEach(n => { if (!left.has(n)) delete x.notes[n]; });
     return commit({ [K.cards]: x, [K.rec]: rec, [K.meta]: m, [K.undo]: null });
   }
-  function activate(d, ids) { const on = read(K.on, {}), was = on[d.id] || {}; on[d.id] = { on: 1, at: was.at || now(), rev: d.rev || 1, title: d.title, c: d.c, sys: d.sys, topic: d.topic, tier: d.tier || 'core', ids: ids || was.ids || [] }; return commit({ [K.on]: on }); }
+  function activate(d, ids) { const on = read(K.on, {}), was = on[d.id] || {}; on[d.id] = { on: 1, at: was.at || now(), rev: d.rev || 1, title: d.title, c: d.c, sys: d.sys, sysTitle: d.sysTitle, topic: d.topic, topicTitle: d.topicTitle, group: d.group, tier: d.tier || 'core', ids: ids || was.ids || [] }; return commit({ [K.on]: on }); }
   function deactivate(id) { const on = read(K.on, {}); if (!on[id]) return true; on[id].on = 0; return commit({ [K.on]: on }); }
 
   /* ---------- sharing: what leaves the device, and what is accepted from outside ----------
@@ -367,5 +369,5 @@
   recover(); migrate();
   window.DQCore = { GAPS, LEARN_N, REVIEW_N, CATCHUP_N, CATCHUP_OVER, DAY_CARDS, LOCK_DAYS, NOVA_DAYS, NOVA_CARDS, STATUS, K, read, peek, commit, recover, migrate, dayOf, today, uid, shuffle, esc, clean, plain, isRich, flat, hash,
     grade, statusOf, isDue, counts, upgrade, matches, checkOf, markCheck, blanksOf, clozeHtml, clozeFace, own, load, card, isCurated, setCurated, live, metas, recs, active, deckIds, deckOf, scopeIds, tallyOf, dueCount, freshCount, lockedCount, available,
-    begin, nextRound, drill, answer, carryOn, canUndo, undo, flip, jump, again, skip, save, current, mine, hardOf, summary, finish, setMeta, reset, bringForward, remove, activate, deactivate, toShare, fromShare, saveShared, cardStreak, studyDay, streaks, nova, reminder, nearLock, poolFor };
+    begin, nextRound, drill, answer, carryOn, canUndo, undo, flip, jump, again, skip, save, current, pending, mine, hardOf, summary, finish, setMeta, reset, bringForward, remove, activate, deactivate, toShare, fromShare, saveShared, cardStreak, studyDay, streaks, nova, reminder, nearLock, poolFor };
 })();
