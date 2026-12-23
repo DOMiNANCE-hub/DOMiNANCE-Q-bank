@@ -36,6 +36,8 @@ All existing keys keep their meaning. An answer counts once per session, however
 
 The tab opens on the course used last. `bankBody` draws the same list for the tab and for the shared address `#/<course>/past`. `tree` draws every folding list of topics (Q Bank, My Courses, Study): systems and subgroups have headings, only topics have numbers, and a number belongs to the topic, whatever is hidden. Subgroups come from `groups` in `data/study.json`.
 
+**Crossing out options.** The button beside a choice, or Shift and its letter, crosses it out. An attempt keeps `el: { questionId: [option keys] }`, by the option itself and not its place, so mixing the choices changes nothing; it is saved, resumed and kept in `dq.att.<id>`. Marking, records, XP and time never read it. Before marking nothing hints whether a crossed-out choice is right. The review shows what was crossed out, says when it was the right answer, and can list only those questions. Retry Mistakes and every new attempt start clean. It works in practice, simulations, weekly quizzes, Understanding Checks and the Sign Language questions with one answer; flashcard checks and older Steeplechase follow-ups do not have it.
+
 Papers: `editor/papers.py` decides which questions belong to one paper and writes `data/papers.json` with ids only. Students see Paper 01, Paper 02. The years and exam names stay in the Python file. A set that is a compilation, or whose origin is not recorded, is not a paper; its questions are under By Topic.
 
 | Key | Holds |
@@ -63,7 +65,7 @@ Agent DMC: lines are in `data/comments.json`. `offDuty` holds the sharper lines;
 
 ## Open before accounts
 
-- `dq.rec` holds totals, not a list of events. Importing it to an account should happen once per device, with a unique import id. A shared event format (attempt id, event id, question id, result, time) must be agreed before any upload code is written.
+- The list of events to upload is described in [record.md](record.md). An import must happen once per device, with a unique import id.
 - Older mixed Biochemistry sessions store records under `hb2/biochemistry`. They are kept but not shown, because that key has no semester.
 - Offline: `data/study.json` must join the service worker's list at release. Breakdowns open on their own site.
 
@@ -115,7 +117,7 @@ Times: 200 words a minute for summaries. Checks add 15 seconds a question for th
 
 - Reading, doing a check, passing a check, question results and flashcard mastery are five separate records. None sets another.
 - A pass is `got * 5 >= total * 4`, never a rounded percentage.
-- Rewards: a finished attempt fires `dq:event` on `window` and stays in `dq.events` with its own id. No points are given anywhere. A rewards system should credit each id once.
+- Rewards: see [rewards.md](rewards.md). A finished attempt still fires `dq:event` on `window` and stays in `dq.events` with its own id.
 - `tools.js` (terms, highlights, notes, cards from text) belongs to the Breakdowns repository. Copy it here unchanged.
 - In a session every section id starts with the chapter, so no id appears twice. Highlights are saved per chapter and show in both views.
 - A page opened from a chapter is marked `ext` in `nav.js`; Back from it, on screen or on the phone, returns to that chapter.

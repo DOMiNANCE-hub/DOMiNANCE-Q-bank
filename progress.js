@@ -10,7 +10,9 @@
   const longDate = d => date(d, { weekday: 'long', day: 'numeric', month: 'long' }), clock = t => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   const spent = s => { const m = Math.round(s / 60); return !s ? '0 min' : m < 1 ? 'Under 1 min' : m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : ''); };
   const pc = v => v == null ? '–' : v + '%', titleOf = ck => (D.courseFromKey(ck) || {}).title || '';
-  const load = ck => D.loadCourseOnce(ck, D.courseObj(D.routeFromKey(ck)));
+  const lost = {}, load = ck => D.loadCourseOnce(ck, D.courseObj(D.routeFromKey(ck))).then(d => { delete lost[ck]; return d; }, e => { lost[ck] = 1; throw e; });
+  // A Rewind is made once and kept, so it waits for another day when a subject the student used has not loaded.
+  const rewinds = y => { const used = P.stats(0, dayOf(Date.now())).courses; if (!Object.keys(lost).some(ck => used[ck] && D.classCourses(y).includes(ck))) window.DQRecap.catchUp(y); };
   const merged = tp => S().tmap[tp] || tp, topicOf = (ck, tp) => { const d = S().cache[ck]; return d && d.topics.find(t => t.id === merged(tp)); };
   P.setTopics((ck, id) => { const d = S().cache[ck], q = d && d.byId[id]; return q ? q.topic : ''; });
 
@@ -37,7 +39,7 @@
   async function homeNext(y) {
     const box = document.getElementById('nextstep'); if (!box) return; const t = dayOf(Date.now()), hot = Object.keys(P.stats(t - 29, t).courses).filter(ck => D.classCourses(y).includes(ck)).slice(0, 3); await Promise.all(hot.map(ck => load(ck).catch(() => 0)).concat(D.loadLinks())); if (!box.isConnected) return;
     const busy = D.unfinished(y).length, x = suggestions(y).find(z => z.id !== 'cards' && (busy || z.id !== 'due')); if (x) box.innerHTML = '<h2>Suggested</h2>' + sugRow(x, true);
-    if (looked !== t) { looked = t; await D.script('recap.js', () => window.DQRecap); if (window.DQRecap.catchUp(y, true).length) { await Promise.all(D.classCourses(y).map(ck => load(ck).catch(() => 0))); window.DQRecap.catchUp(y); D.bell(); } }
+    if (looked !== t) { looked = t; await D.script('recap.js', () => window.DQRecap); if (window.DQRecap.catchUp(y, true).length) { await Promise.all(D.classCourses(y).map(ck => load(ck).catch(() => 0))); rewinds(y); D.bell(); } }
   }
 
   /* ---------- pieces ---------- */
@@ -200,7 +202,7 @@
   /* ---------- opening pages and taps ---------- */
   async function ready(r) {
     const page = r.page || '', need = page === 'subject' ? [ckOf(r.id)].filter(ck => D.courseFromKey(ck)) : ['', 'charts', 'goals', 'rewind', 'report', 'day', 'calendar'].includes(page) ? D.classCourses(r.year) : []; // the subject bars need each bank's own list
-    await Promise.all(need.map(ck => load(ck).catch(() => 0)).concat(D.loadLinks(), D.loadBank(), page === 'rewind' || page === 'report' ? D.script('recap.js', () => window.DQRecap) : 0)); if (window.DQRecap) window.DQRecap.catchUp(r.year);
+    await Promise.all(need.map(ck => load(ck).catch(() => 0)).concat(D.loadLinks(), D.loadBank(), page === 'rewind' || page === 'report' ? D.script('recap.js', () => window.DQRecap) : 0)); if (window.DQRecap) rewinds(r.year);
   }
   function view(r) {
     const p = r.page || ''; return p === 'subject' ? subject(r) : p === 'calendar' ? calendar() : p === 'day' ? dayPage(r) : p === 'charts' ? charts(r) : p === 'records' ? recordsPage() : p === 'goals' ? goalsPage(r) : p === 'rewind' || p === 'report' ? window.DQRecap.view(r) : overview(r);
