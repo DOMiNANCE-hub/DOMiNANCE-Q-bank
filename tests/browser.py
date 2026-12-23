@@ -276,13 +276,12 @@ def check(browser, width):
     reset()
     for mode in ['check','tap']:
         p.goto(url+'hb2/anatomy/curated')
-        sel('a.folder.sys').click()
-        action('topic')
-        action('continue')
-        sel('[data-a=count][data-v=custom]').click()
+        action('opentopic')
+        sel('[data-a=setupcount][data-v=custom]').click()
         sel('#custom').fill('1')
-        action('moreopts')
-        sel(f'[data-a=markOn][data-v={mode}]').click()
+        action('setupprefs')
+        if mode=='check':
+            sel('[data-pref=instant]').evaluate('e=>e.click()')
         action('start')
         sel('[data-a=pick],[data-a=tf]').wait_for()
         if p.locator('[data-a=pick]').count():
@@ -292,10 +291,10 @@ def check(browser, width):
                 opt.click()
         if mode=='check' or p.locator('[data-a=check]').count(): # statements always need Check
             action('check')
-        action('finish')
-        expect(sel('.score')).to_be_visible()
-        action('review')
-        p.wait_for_url('**/#/review')
+        sel('.qnav .main').click()
+        expect(sel('.scorecard')).to_be_visible()
+        action('reviewall')
+        p.wait_for_url('**/#/review/**')
         fits()
         reset()
     print(width,'general quiz check, tap and review')

@@ -21,7 +21,7 @@ CONTRAST = """()=>{const c=document.createElement('canvas').getContext('2d',{wil
 const px=(s,b)=>{c.fillStyle=b?`rgb(${b})`:'#fff';c.fillRect(0,0,1,1);c.fillStyle=s;c.fillRect(0,0,1,1);return [...c.getImageData(0,0,1,1).data].slice(0,3)};
 const L=r=>{const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;return .2126*f(r[0])+.7152*f(r[1])+.0722*f(r[2])};
 const page=px(getComputedStyle(document.documentElement).getPropertyValue('--bg2').trim());let low=[99,''];
-document.querySelectorAll('#app *').forEach(e=>{if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||!e.offsetParent||e.closest('.hhero,.brand,.tabbar,[aria-hidden=true],[disabled],.soon'))return;
+document.querySelectorAll('#app *').forEach(e=>{if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||!e.offsetParent||e.closest('.sr,.hhero,.brand,.tabbar,[aria-hidden=true],[disabled],.soon'))return;
 let chain=[],x=e,skip=false;while(x&&x!==document.body){const s=getComputedStyle(x);if(s.backgroundImage!=='none')skip=true;chain.unshift(s.backgroundColor);x=x.parentElement}if(skip)return;
 let b=page;chain.forEach(k=>{b=px(k,b)});const t=px(getComputedStyle(e).color,b),a=L(t),d=L(b);let r=(Math.max(a,d)+.05)/(Math.min(a,d)+.05);const f=getComputedStyle(e),z=parseFloat(f.fontSize);if(z>=24||z>=18.66&&+f.fontWeight>=700)r*=1.5;if(r<low[0])low=[+r.toFixed(2),e.textContent.trim().slice(0,30)]});return low}"""
 
@@ -57,7 +57,7 @@ with sync_playwright() as pw:
     p.locator('[data-a="topicgo"][data-v="curated"]').click(); p.locator('[data-a="start"]').click()
     assert p.locator('.qstem').evaluate('e=>getComputedStyle(e).fontSize') == '22.5px'
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-    p.goto(root + '#/qbank'); p.locator('[data-a="appearance"]').first.click(); p.locator('[data-a="resetlook"]').click()
+    p.goto(root + '#/settings'); p.locator('[data-a="resetlook"]').click()
     assert [get(p, 'dq.' + k) for k in ('colour', 'theme', 'text', 'motion', 'sound')] == [None, None, None, None, '1'] and get(p, 'dq.hist.keep') == '[1]'
 
     lows = []
@@ -72,6 +72,9 @@ with sync_playwright() as pw:
                 low = p.evaluate(CONTRAST); lows.append((round(low[0], 1), colour or 'classic', mode, name, low[1])); assert low[0] >= 4.5, (colour, mode, name, low)
 
                 if SHOTS: p.wait_for_timeout(60); p.screenshot(path=f'{SHOTS}/{colour or "classic"}-{mode}-{name}.png')
+                if name == 'quiz': # leaving, the result and its review
+                    for step, sel in (('leave', '[data-a="exit"]'), ('confirm', '[data-a="finishnow"]'), ('result', '[data-a="submitnow"]'), ('review', '[data-a="reviewall"]')):
+                        p.locator(sel).first.click(); p.wait_for_timeout(150); low = p.evaluate(CONTRAST); lows.append((round(low[0], 1), colour or 'classic', mode, step, low[1])); assert low[0] >= 4.5, (colour, mode, step, low)
             p.context.close()
     # System follows the device while the app is open, and a chosen mode does not
     p = new(color_scheme='light'); p.goto(root + '#/hb2'); mode = lambda: p.evaluate('document.documentElement.dataset.theme'); assert mode() == 'light'

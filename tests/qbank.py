@@ -277,11 +277,11 @@ def dmc(b, w):
     words = json.loads(Path('data/comments.json').read_text(encoding='utf8')); flat = lambda o: [y for v in o.values() for y in flat(v)] if isinstance(o, dict) else o if isinstance(o, list) else []
     only = set(words['offDuty']['_only'])
     for mode in ('normal', 'duty', 'off'):
-        a = App(b, w, seed={'dq.setup': {'xpo': mode != 'off', 'dmc': mode if mode != 'off' else 'normal'}}, motion='no-preference'); p = a.p; a.start(sel='cardiac-cycle', n=17); said = []
+        a = App(b, w, seed={'dq.setup': {'xpo': mode != 'off', 'dmc': mode if mode != 'off' else 'normal'}}, motion='no-preference'); p = a.p; a.start(sel='cardiac-cycle', n=17); said = []; seen = False
         for i in range(17):
             a.answer(i % 3 == 0, None)
             for t in p.locator('.bubble .bx').all_inner_texts(): said.append(t)
-            if i == 0 and p.locator('.bubble').count(): a.shot('qb-dmc-' + mode)
+            if not seen and p.locator('.bubble').count(): seen = True; p.wait_for_timeout(1300); a.shot('qb-dmc-' + mode)
             box = p.locator('.bubble')
             if box.count(): assert p.evaluate("()=>{const b=document.querySelector('.bubble').getBoundingClientRect();return [...document.querySelectorAll('.opt,.expl')].every(e=>{const r=e.getBoundingClientRect();return r.bottom<=b.top+1||r.top>=b.bottom-1})}"), 'covers the question'
             p.locator('.qnav .main').click()
