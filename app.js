@@ -386,7 +386,7 @@
       id: q.id, src: 'past', sys, type: tf ? 'tf' : q.type === 'typed' ? 'typed' : 'sba', stem: q.stem, stemHtml: q.stemHtml || '', parts: q.parts || null, whyHtml: q.whyHtml || '',
       opts: (q.options || []).map((o, i) => ({ k: o.label || LET[i], t: o.text != null ? o.text : String(o), html: o.html || '' })),
       ans: q.correctAnswer, tf: q.answerByOption || null, note: answerNote(q.origin),
-      why: q.why || '', remember: q.remember || '', checking: !!q.checking, notes: q.notes || {}, topic: q.topicId, sub: q.subtopic || '',
+      why: q.why || '', remember: q.remember || '', checking: !!q.checking, also: q.alsoCorrect || [], notes: q.notes || {}, topic: q.topicId, sub: q.subtopic || '',
       diff: q.difficulty || 'medium', lock: lockedOrder(q), figs: normFigs(q),
     };
   }
@@ -1071,9 +1071,11 @@
       q.parts.forEach((p, i) => { const v = ans && ans[i]; if (v && String(v).trim()) { answered++; if (partOk(p, v)) got++; } });
       return { total, got, answered, correct: got === total, wrongMarks: answered - got, missing: total - answered };
     }
-    const answered = ans ? 1 : 0, got = ans && ans === q.ans ? 1 : 0;
+    const answered = ans ? 1 : 0, got = accepts(q, ans) ? 1 : 0;
     return { total: 1, got, answered, correct: !!got, wrongMarks: answered - got, missing: 1 - answered };
   }
+  // A choice that means the same as the keyed answer counts as correct too.
+  function accepts(q, k) { return !!k && (k === q.ans || (q.also || []).includes(k)); }
   /* typed answers: numbers (rounded, with fractions or a % sign allowed), words, and simple formulas */
   const plainMaths = s => String(s).toLowerCase().replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/\bmu\b/g, 'μ').replace(/\bsigma\b/g, 'σ').replace(/µ/g, 'μ');
   function typedNumber(s) {
@@ -1140,9 +1142,10 @@
   // *word* in the data is emphasis. These texts never name a choice by its letter, so nothing is remapped.
   const rich = t => nl(t).replace(/\*([^*]+)\*/g, '<b>$1</b>');
   function explainMemory(q, ans, map, order) {
-    const mix = order.filter(k => k !== q.ans && q.notes[k]).sort((x, y) => (y === ans) - (x === ans));
+    const list = (title, ks) => ks.length ? '<span class="k">' + title + '</span><ul class="oth">' + ks.map(k => '<li><b class="ol">' + map[k] + (k === ans ? ' · your pick' : '') + '</b>' + rich(q.notes[k]) + '</li>').join('') + '</ul>' : '';
+    const noted = order.filter(k => k !== q.ans && q.notes[k]).sort((x, y) => (y === ans) - (x === ans));
     return '<span class="k">Remember</span><p class="rem">' + rich(q.remember) + '</p><span class="k">Why ' + map[q.ans] + '</span><p>' + rich(q.why) + '</p>' +
-      (mix.length ? '<span class="k">Don\'t confuse with</span><ul class="oth">' + mix.map(k => '<li><b class="ol">' + map[k] + (k === ans ? ' · your pick' : '') + '</b>' + rich(q.notes[k]) + '</li>').join('') + '</ul>' : '') +
+      list('Also correct', noted.filter(k => accepts(q, k))) + list('Don\'t confuse with', noted.filter(k => !accepts(q, k))) +
       (q.note ? '<p class="origin">' + esc(q.note) + '</p>' : '');
   }
   function explainSBA(a, q, ans, openOthers) {
@@ -1190,7 +1193,7 @@
     }).join('') + '</div>';
     else if (q.type === 'typed') { body = typedHtml(q, ans, o.show, o.open); if (o.read) body = body.replace(/ id="tp-\d+"| for="tp-\d+"/g, ''); }
     else body = '<div class="opts" role="' + (o.read ? 'list' : 'radiogroup') + '" aria-label="Options">' + order.map(k => {
-      const right = o.show && k === q.ans, wrong = o.show && k === ans && k !== q.ans, inner = '<span class="L">' + map[k] + '</span><span class="ot">' + optHtml(byKey[k]) + '</span>' + (right ? '<span class="om">' + I.check + said(k === ans ? 'your answer, correct' : 'correct answer') + '</span>' : wrong ? '<span class="om">' + I.x + said('your answer, incorrect') + '</span>' : '');
+      const right = o.show && accepts(q, k), wrong = o.show && k === ans && !right, inner = '<span class="L">' + map[k] + '</span><span class="ot">' + optHtml(byKey[k]) + '</span>' + (right ? '<span class="om">' + I.check + said(k === ans ? 'your answer, correct' : 'correct answer') + '</span>' : wrong ? '<span class="om">' + I.x + said('your answer, incorrect') + '</span>' : '');
       const cls = 'opt' + (right ? ' ok' : wrong ? ' no' : !o.show && ans === k ? ' sel' : '') + (o.show && k === ans ? ' picked' : '');
       return o.read ? '<div class="' + cls + '" role="listitem">' + inner + '</div>' : '<button class="' + cls + '" data-a="pick" data-k="' + k + '" role="radio" aria-checked="' + (ans === k) + '"' + (o.show ? ' disabled' : '') + '>' + inner + '</button>';
     }).join('') + '</div>';

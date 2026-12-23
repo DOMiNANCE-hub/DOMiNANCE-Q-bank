@@ -20,6 +20,7 @@ year = next(y for y in load('data/catalog.json')['years'] if y['id'] == 'hb1')
 COURSES = {c['id']: c for s in year['semesters'] for c in s['courses']}
 SEM1 = year['semesters'][0]['courses']
 KEYS = {}   # question id -> correct label
+ALSO = {}   # question id -> other labels that mean the same and count as correct
 for c in SEM1:
     if c['status'] != 'live':
         assert not c.get('systems'), c['id']
@@ -41,7 +42,8 @@ for c in SEM1:
                 assert all(t.strip() and t.count('*') % 2 == 0 and not re.search(r'\b(option|choice) [A-E]\b', t, re.I) for t in texts), q['id']
                 assert set(q.get('notes', {})) <= {o['label'] for o in q['options']} - {q['correctAnswer']} and len(q.get('notes', {})) <= 2, q['id']
             assert q['correctAnswer'] in [o['label'] for o in q['options']] and len({o['text'] for o in q['options']}) == len(q["options"]) >= 2, q['id']
-            KEYS[q['id']] = q['correctAnswer']
+            KEYS[q['id']] = q['correctAnswer']; ALSO[q['id']] = q.get('alsoCorrect', [])
+            assert set(ALSO[q['id']]) < {o['label'] for o in q['options']} - {q['correctAnswer']}, q['id']
             assert c['id'] == 'computer-appreciation' or not ('$' in q['stem'] or '\\' in q['stem'] or 'zMz' in json.dumps(q)), q['id'] + ' has raw maths markup'
         if c.get('quizzes'):
             assert all(x['origin'].strip() for f in s['past'] for x in load(f)['sets'])
@@ -178,7 +180,7 @@ def run(browser, width, scheme):
     assert all(x['y'] + x['height'] <= y['y'] for x, y in zip(boxes, boxes[1:])), 'rows and headings must not overlap'
     def answer(slot, right):
         a = running(); assert a['slot'] == f'{ck}~{slot}'; qid = a['qids'][a['idx']]
-        p.locator(f'[data-a="pick"][data-k="{KEYS[qid] if right else next(k for k in a["order"][qid] if k != KEYS[qid])}"]').click()
+        p.locator(f'[data-a="pick"][data-k="{KEYS[qid] if right else next(k for k in a["order"][qid] if k != KEYS[qid] and k not in ALSO[qid])}"]').click()
         return qid
     act('qzstart', '[data-v="gen-quiz-3"]').click()
     answer('gen-quiz-3', True); act('explain').click(); expect(p.locator('.origin')).to_contain_text('not yet confirmed'); shot('7-genetics-quiz')
@@ -187,12 +189,6 @@ def run(browser, width, scheme):
     q3 = next(q for q in sets[2]['questions'] if q['id'] == wrong)
     expect(p.locator('.feedback .rem')).to_have_text(q3['remember'].replace('*', '')); expect(p.locator('.feedback .ol')).to_have_count(len(q3.get('notes', {}))); assert '*' not in p.locator('.feedback').inner_text(); shot('7-genetics-missed')
     p.reload(); expect(p.locator('.pos')).to_have_text(f'2 of {len(sets[2]["questions"])}')
-    # a doubtful answer says so once marked, even with the explanation folded; other questions do not
-    expect(p.locator('.checking')).to_have_count(0)
-    doubt = next(q['id'] for q in sets[2]['questions'] if q.get('checking'))
-    p.evaluate("id=>{const a=DQ.state().attempt;window.was=a.idx;a.idx=a.qids.indexOf(id)-1}", doubt); act('next').click(); expect(p.locator('.checking')).to_have_count(0)
-    assert answer('gen-quiz-3', True) == doubt; expect(p.locator('.feedback')).to_have_count(0); expect(p.locator('.checking')).to_be_visible(); shot('7-genetics-checking')
-    p.evaluate("id=>{const a=DQ.state().attempt;delete a.ans[id];delete a.marked[id];a.idx=window.was-1}", doubt); act('next').click()
     keep()
     expect(p.locator('.resume')).to_contain_text('Continue: Quiz 3')
     act('qzstart', '[data-v="gen-quiz-1"]').click(); answer('gen-quiz-1', True)
@@ -223,6 +219,21 @@ def run(browser, width, scheme):
     p.goto(root + base); act('qzstart', '[data-v="exam"]').click(); answer('exam', True); keep()
     p.evaluate("k=>{const a=JSON.parse(localStorage.getItem(k));a.elapsed=7199;localStorage.setItem(k,JSON.stringify(a))}", f'dq.save.{ck}~exam')
     act('resume').click(); expect(p.locator('.scorecard')).to_be_visible(); assert get('dq.hist.' + ck)[0]['total'] == 400
+    ctx.close()
+
+    # an unsettled answer says so once marked, even with the explanation folded. A choice that means the same as the answer is marked correct
+    ctx, p = fresh({'dq.year': 'hb1'})
+    def jump(quiz, qid):
+        p.goto(root + base); act('qzstart', f'[data-v="gen-quiz-{quiz}"]').click(); p.locator('.qstem').wait_for()
+        p.evaluate("id=>{const a=DQ.state().attempt;a.idx=a.qids.indexOf(id)-1}", qid); act('next').click(); expect(p.locator('.checking')).to_have_count(0)
+    unsure = [q['id'] for x in sets for q in x['questions'] if q.get('checking')]; assert unsure == ['gen26-q1-038', 'gen26-q1-351']
+    jump(1, unsure[0]); answer('gen-quiz-1', True); expect(p.locator('.feedback')).to_have_count(0); expect(p.locator('.checking')).to_be_visible(); shot('12-genetics-checking'); keep()
+    twin = [q for q in sets[1]['questions'] if q.get('alsoCorrect')]; assert len(twin) == 3
+    for q in twin:
+        jump(2, q['id']); p.locator(f'[data-a="pick"][data-k="{q["alsoCorrect"][0]}"]').click()
+        expect(p.locator('.opt.ok')).to_have_count(2); expect(p.locator('.opt.no')).to_have_count(0)
+        act('explain').click(); expect(p.locator('.feedback')).to_contain_text('Also correct'); shot('13-' + q['id']); keep()
+    assert not get('dq.miss.' + ck)
     ctx.close()
 
     # a shared link sets the class and semester for someone new, and an HB2 student keeps their own class and session
