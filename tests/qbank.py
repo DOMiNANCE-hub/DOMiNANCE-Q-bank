@@ -49,8 +49,10 @@ class App:
         if tick: tick()
         self.tap('start'); expect(self.p.locator('.qcard')).to_be_visible(); return self
     def reveal(self, topic):
-        self.p.evaluate("""t=>{const e=document.querySelector('[data-a="opentopic"][data-id="'+t+'"],[data-a="picktopic"][data-id="'+t+'"]');for(let d=e.closest('details');d;d=d.parentElement.closest('details'))if(!d.open)d.querySelector('summary').click()}""", topic)
-        self.p.wait_for_timeout(120)
+        for _ in range(5):  # a tap within milliseconds of a redraw can lose to the group that was open before
+            self.p.evaluate("""t=>{const e=document.querySelector('[data-a="opentopic"][data-id="'+t+'"],[data-a="picktopic"][data-id="'+t+'"]');for(let d=e.closest('details');d;d=d.parentElement.closest('details'))if(!d.open)d.querySelector('summary').click()}""", topic)
+            self.p.wait_for_timeout(120)
+            if self.p.locator(f'[data-a="opentopic"][data-id="{topic}"]:visible,[data-a="picktopic"][data-id="{topic}"]:visible').count(): return
     def answer(self, right=True, then='next'):
         """Answers the question on screen through its own controls."""
         p = self.p; q = p.evaluate("()=>{const a=DQ.state().attempt,q=DQ.state().cache[a.courseKey].byId[a.qids[a.idx]];return{id:q.id,type:q.type,ans:q.ans,tf:q.tf,opts:q.opts.map(o=>o.k),parts:(q.parts||[]).map(x=>x.answer)}}")
@@ -184,7 +186,8 @@ def solving(b, w):
     if sba(): a.answer(False, None); p.wait_for_timeout(1800); assert a.attempt()['idx'] == i, 'a wrong answer stays'; a.tap('next')
     i = a.attempt()['idx']
     if sba(): a.answer(True, None); a.tap('navigator'); p.wait_for_timeout(1800); assert a.attempt()['idx'] == i, 'opening the list stops it'; p.keyboard.press('Escape')
-    # finishing early counts only what was answered
+    # finishing early counts only what was answered; the draw is random, so make sure something was
+    if not a.attempt()['marked']: a.answer(True, None)
     a.tap('exit'); a.tap('finishnow'); a.finish(); assert a.p.evaluate('DQ.state().last.blank') > 0; a.done()
     # simulation: nothing given away, one clear way to submit
     a = App(b, w, year='hb1', seed={'dq.sem.hb1': 'sem1'}); p = a.p; a.go('#/hb1/sem1/medical-genetics'); a.tap('qzstart', '[data-v="exam"]'); expect(p.locator('.qcard')).to_be_visible(); a.answer(False, None)
