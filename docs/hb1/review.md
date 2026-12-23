@@ -57,6 +57,28 @@ Live: four weekly quizzes from this year's class, 1,229 questions: Quiz 1 heredi
 - Quiz 3 source numbering runs to 397 with 104 numbers absent from the file, so it may not be complete.
 - 16 exact or near repeats were dropped. Options printed twice in the source are shown once.
 - In Quiz 3, chromosome notation that had lost its brackets was written out again, for example t(9;22)(q34;q11). Question 92 had lost its notation and was rebuilt from its options.
+- Every question has a memory-first explanation in our own words: `remember` (clue to answer), `why` (one sentence, or steps for a calculation) and `notes` for at most two choices that are easy to mix up. `*word*` is emphasis. The texts never name a choice by its letter, because the app shuffles them.
+- The Quiz 2 calculations and ratios were worked out again by script and agree with the answers.
+- An editing note printed inside the right choice of Quiz 1, question 305 was removed, because it gave the answer away.
+
+Live, with points to confirm. Quiz 1, 38 and 351 could go either way, so they have `"checking": true`, which shows students "Answer being checked" once the question is marked. Remove the field when an answer is settled. The other answers are judged sound or the best fit. `"alsoCorrect"` lists a choice that means the same as the keyed answer and is marked correct too.
+
+Quiz 2 as a whole: the source file says its questions are "in short form", and no fuller version has been found. The original wording is still unconfirmed.
+
+| Question | Reason |
+|---|---|
+| Quiz 1, 38 | 9:7 is keyed as complementary interaction. Many books, and one published key, call it epistasis |
+| Quiz 1, 351 | keyed as "All of the above". One published key gives only "They had contrasting characters" |
+| Quiz 2, 2 and 76 | a plain recessive lethal leaves survivors that look alike. A visible 2:1 needs an allele with a dominant visible effect, as in yellow mice |
+| Quiz 2, 60 | two choices say the same thing, one in the singular and one in the plural. Either is marked correct |
+| Quiz 2, 101 | 1/8 and 8/64 are both listed and are equal. Either is marked correct |
+| Quiz 2, 114, 313 and 362 | 3:1 is right only when both dominant alleles are on the same chromosome. Otherwise it is 1:2:1, which is also listed |
+| Quiz 2, 245 | "Smooth" and "Round" are both listed and mean the same. Either is marked correct |
+| Quiz 3, 40 | the right choice is cut off at source ("arrested in Diplotene o") |
+| Quiz 3, 74 | the child usually also has an extra piece of the other chromosome, so "pure" deletion is not exact |
+| Quiz 3, 185 | a wrong choice is cut off at source |
+| Quiz 3, 269 | the stem writes 46 for a balanced Robertsonian carrier. The usual count is 45 |
+| Quiz 4, 160 | rare crossing over does happen in mitosis. The quiz answer is the usual teaching |
 
 Held back:
 

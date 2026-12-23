@@ -57,115 +57,29 @@ def run(browser, width, scheme='light'):
     p.reload()
     expect(p.locator('.mc')).to_have_count(3)
 
-    # Home > Physiology > Originals > Cardiovascular > cardiac cycle > sheet
-    p.locator('.tabbar a[aria-label="Q Bank"]').click()
-    p.locator('.cover', has_text='Physiology').click()
-    p.locator('.cseg a', has_text='Originals').click()
-    p.locator('.folder.sys', has_text='Cardiovascular').click()
-    fits(); shot('3-topics')
-    cycle = act('topic', '[data-id="grp-cv-cycle"]')
-    cycle.click()
-    expect(p.locator('.tabbar')).to_have_count(0)
-    scroll = p.evaluate('scrollY')
-    act('continue').click()
-    sheet = p.locator('.setupsheet')
-    expect(sheet).to_be_visible()
-    assert p.evaluate('scrollY') == scroll
-    n = int(p.locator('.avail b').inner_text())
-    assert n > 10
-    expect(act('timer')).to_have_count(0)
-    fits(); shot('4-sheet')
-    p.keyboard.press('Escape')
-    expect(sheet).to_have_count(0)
-    expect(cycle).to_have_attribute('aria-pressed', 'true')
-    act('continue').click()
-    act('closesheet', '.iconbtn').click()
-    expect(sheet).to_have_count(0)
-    act('continue').click()
-    act('count', '[data-v="custom"]').click()
-    p.locator('#custom').fill(str(n + 1))
-    act('start').click()
-    expect(p.locator('.err')).to_be_visible()
-    p.locator('#custom').fill('6')
-    act('moreopts').click()
-    for name in ['timer', 'markOn', 'shuffle', 'hideOpts', 'xpo']:
-        expect(act(name)).to_be_attached()
-    act('hideOpts').check()
-    assert get('dq.setup')['hideOpts'] is True
-    fits(); shot('5-more')
-    act('start').click()
-
-    # recall first, then answer; statement sets still use Check answer
-    qid = lambda: (lambda a: a['qids'][a['idx']])(get(SAVE))
-    def hidden_or_set():
-        return p.locator('.recall').count() + p.locator('.tfrow').count() > 0
-    expect(p.locator('.qstem')).to_be_visible()
-    assert hidden_or_set()
-    expect(p.locator('.tabbar')).to_have_count(0)
-    def answer():
-        if p.locator('.recall').count():
-            p.keyboard.press('a')
-            assert qid() not in get(SAVE)['ans']
-            act('reveal').click()
-        if p.locator('.tfrow').count():
-            for i in range(p.locator('.tfrow').count()):
-                p.locator('.tfrow').nth(i).locator('[data-v="T"]').click()
-            act('check').click()
-        else:
-            p.locator('.opt').first.click()
-        assert get(SAVE)['marked'][qid()] is True
-    shot('6-recall')
-    answer()
-    fits(); shot('7-answered')
-    act('next').click()
-    while not p.locator('.recall').count():
-        act('next').click()
-    act('reveal').click()
-    before = (p.locator('.pos').inner_text(), p.locator('.qstem').inner_text(), p.locator('.opt').all_inner_texts(), get(SAVE)['order'])
-
-    # leave, reload, resume: same question, same option order
-    act('exit').click()
-    act('leave').click()
-    expect(p.locator('.qstem')).to_have_count(0)
-    p.goto(root + '#/home')
-    p.reload()
-    expect(p.locator('.fy.go')).to_contain_text('1 of 6 answered')
-    fits(); shot('8-home-resume')
-    act('resume').click()
-    expect(p.locator('.qstem')).to_be_visible()
-    assert before == (p.locator('.pos').inner_text(), p.locator('.qstem').inner_text(), p.locator('.opt').all_inner_texts(), get(SAVE)['order'])
-    p.reload()
-    expect(p.locator('.pos')).to_have_text(before[0])
-    act('exit').click(); act('finishnow').click()
-    expect(p.locator('h1')).to_have_text('Results')
-    hist = get('dq.hist.hb2/physiology')
-    assert len(hist) == 1 and get(SAVE) is None
-    shot('9-results')
-    if act('review', '[data-v="wrong"]').count():
-        act('review', '[data-v="wrong"]').click()
-        expect(p.locator('.rv').first).to_be_visible()
-        expect(act('rfilter', '[data-v="wrong"]')).to_have_attribute('aria-pressed', 'true')
-        fits()
-    p.goto(root + '#/progress')
-    expect(p.locator('.h2row + .tiles .pct')).to_have_text(f"{hist[0]['pct']}%")
+    # practise from the Q Bank, save it, and carry on from Home (choosing, solving and results are covered by qbank.py)
+    p.locator('.tabbar a[aria-label="Q Bank"]').click(); p.locator('.cover', has_text='Physiology').click(); act('bankcoll', '[data-v="curated"]').click()
+    act('opentopic', ':visible').click(); act('setupcount', '[data-v="custom"]').click()
+    n = int(p.locator('.avail b').inner_text()); p.locator('#custom').fill(str(n + 1)); act('start').click(); expect(p.locator('.err')).to_be_visible(); p.locator('#custom').fill('5'); fits(); act('start').click()
+    expect(p.locator('.qstem')).to_be_visible(); act('next').click(); act('next').click()
+    before = (p.locator('.pos').inner_text(), p.locator('.qstem').inner_text())
+    if p.locator('.tfrow').count():
+        for i in range(p.locator('.tfrow').count()): p.locator('.tfrow').nth(i).locator('[data-v="T"]').click()
+        act('check').click()
+    else: p.locator('.opt').first.click()
+    act('exit').click(); p.locator('#keep').check(); act('leave').click(); expect(p.locator('.qstem')).to_have_count(0)
+    p.goto(root + '#/home'); p.reload(); expect(p.locator('.fy.go')).to_contain_text('1 of 5 answered'); fits(); shot('8-home-resume')
+    act('resume').click(); expect(p.locator('.qstem')).to_be_visible(); assert before == (p.locator('.pos').inner_text(), p.locator('.qstem').inner_text())
+    p.reload(); expect(p.locator('.pos')).to_have_text(before[0]); act('exit').click()
+    if p.locator('[data-a="finishnow"]').count(): act('finishnow').click()
+    else: act('resume').click(); act('next').click(); act('exit').click(); act('finishnow').click()
+    if p.locator('[data-a="submitnow"]').count(): act('submitnow').click()
+    expect(p.locator('h1')).to_have_text('Results'); hist = get('dq.hist.hb2/physiology'); assert len(hist) == 1
+    p.goto(root + '#/progress'); expect(p.locator('.h2row + .tiles .pct')).to_have_text(f"{hist[0]['pct']}%")
     p.goto(root + '#/home'); expect(p.locator('.fy.go')).not_to_contain_text('Get Started')
 
-    # an unfinished set asks before it is replaced
-    p.goto(root + '#/hb2/physiology/study/grp-cv-cycle'); act('topicgo', '[data-v="curated"]').click()
-    expect(sheet).to_be_visible()
-    act('count', '[data-v="10"]').click()
-    act('start').click()
-    expect(p.locator('.pos')).to_have_text('1 of 10')
-    first = get(SAVE)['qids']
-    p.goto(root + '#/hb2/physiology/curated/cvs')
-    act('topicall').click(); act('continue').click(); act('start').click()
-    expect(p.get_by_text('Replace your saved quiz?')).to_be_visible()
-    assert get(SAVE)['qids'] == first
-    act('closesheet', '.overlay').click(position={'x': 5, 'y': 5})
-    expect(sheet).to_be_visible()
-
     # tabs and settings
-    for tab, text in [('qbank', 'Pick a course'), ('study', 'Cardiovascular'), ('flashcards', 'Make your first deck'), ('arena', 'not open yet')]:
+    for tab, text in [('qbank', 'Originals'), ('study', 'Cardiovascular'), ('flashcards', 'Your first cards'), ('arena', 'not open yet')]:
         p.goto(root + '#/' + tab)
         expect(p.locator('#app')).to_contain_text(text)
         expect(p.locator('.tabbar [aria-current]')).to_have_attribute('href', '#/' + tab)
@@ -179,8 +93,8 @@ def run(browser, width, scheme='light'):
     ctx.close()
 
     # existing shared links, opened by someone new
-    for link, text in [('hb2/physiology', 'Physiology'), ('hb2/biochemistry', 'Choose a semester'), ('hb2/biochemistry/sem1', '1st Semester'),
-                       ('hb2/biochemistry/sem2/past', 'Past questions'), ('hb2', 'My Courses'), ('hb2/anatomy/sc', 'Steeplechase'), ('hb2/anatomy/sc/mock', 'mock')]:
+    for link, text in [('hb2/physiology', 'Physiology'), ('hb2/biochemistry', 'Semester 2'), ('hb2/biochemistry/sem1', 'Semester 1'),
+                       ('hb2/biochemistry/sem2/past', 'Past Questions'), ('hb2', 'My Courses'), ('hb2/anatomy/sc', 'Anatomy practicals'), ('hb2/anatomy/sc/mock', 'Exam Simulation')]:
         ctx, p = fresh()
         p.goto(root + '#/' + link)
         expect(p.locator('#app')).to_contain_text(text)
@@ -207,6 +121,7 @@ def run(browser, width, scheme='light'):
     assert p.evaluate('document.documentElement.dataset.theme') == 'dark'
     act('resume').click()
     expect(p.locator('.pos')).to_have_text('2 of 3')
+    assert list(get('dq.saved')) == [ids[1]] and get(SAVE)['qids'] == ids  # a flag from the old version becomes a bookmark
     texts = {o['label']: o['text'] for o in qs[1]['options']}
     assert [t.split('\n')[-1].strip() for t in p.locator('.opt').all_inner_texts()] == [texts[k].strip() for k in order[ids[1]]]
     p.locator('.opt').first.click()
@@ -232,7 +147,7 @@ def run(browser, width, scheme='light'):
     expect(p.locator('.fy.go')).to_contain_text('Quiz 1'); expect(p.locator('.more')).to_have_count(0)
     p.goto(root + '#/settings'); act('setsem', '[data-v="sem2"]').click(); assert 'Quiz 1' not in p.locator('.foryou').inner_text(); assert get('dq.save.hb1.sem1/medical-genetics~gen-quiz-1')['label'] == 'Quiz 1'
     p.goto(root + '#/settings'); act('setsem', '[data-v="sem1"]').click(); act('resume').click(); expect(p.locator('.pos')).to_have_text('1 of 3')
-    act('exit').click(); act('leave').click(); p.goto(root + '#/settings'); act('setyear', '[data-v="hb2"]').click(); expect(p.locator('.fy.go')).to_contain_text('Circulatory Shock')
+    act('exit').click(); expect(p.locator('.qstem')).to_have_count(0); p.goto(root + '#/settings'); act('setyear', '[data-v="hb2"]').click(); expect(p.locator('.fy.go')).to_contain_text('Circulatory Shock')
     ctx.close()
     assert not errors, errors
     print('PASS', width, scheme)

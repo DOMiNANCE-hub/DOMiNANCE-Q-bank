@@ -17,7 +17,7 @@
        "icon": "flask",
        "status": "live",
        "collSub": {
-        "past": "Lecturer post-test, with every answer explained",
+        "past": "Set questions, with every answer explained",
         "curated": "More practice on each topic. Not past exam questions."
        },
        "systems": [
@@ -40,7 +40,7 @@
        "icon": "microscope",
        "status": "live",
        "collSub": {
-        "past": "2021 mid-semester and an end of semester paper",
+        "past": "Set questions, with every answer explained",
         "curated": "Written from the lecture slides. Not past questions."
        },
        "systems": [
@@ -81,7 +81,7 @@
        "icon": "molecule",
        "status": "live",
        "collSub": {
-        "past": "2021 mid-semester, two lecture quizzes and a BCHEM 151 exam",
+        "past": "Set questions, with every answer explained",
         "curated": "Written from the lecture slides. Not past questions."
        },
        "systems": [
@@ -104,7 +104,7 @@
        "icon": "chart",
        "status": "live",
        "collSub": {
-        "past": "Mid-semester and lecturer quizzes, with full working",
+        "past": "Set questions, with full working",
         "curated": "Practice samples and worked problems. Not past questions."
        },
        "systems": [
@@ -127,7 +127,7 @@
        "icon": "math",
        "status": "live",
        "collSub": {
-        "past": "Course quizzes, with full working",
+        "past": "Set questions, with full working",
         "curated": "Practice sets and sample questions, with full working. Not past questions."
        },
        "systems": [
@@ -150,7 +150,7 @@
        "icon": "chat",
        "status": "live",
        "collSub": {
-        "past": "2017/2018 mid-semester paper. Answers worked out by DOMiNANCE.",
+        "past": "Set questions. Answers worked out by DOMiNANCE.",
         "curated": "More practice on each topic. Not past exam questions."
        },
        "systems": [
@@ -173,7 +173,7 @@
        "icon": "computer",
        "status": "live",
        "collSub": {
-        "past": "CSM 184 past paper on Excel and PowerPoint",
+        "past": "Set questions on Excel and PowerPoint",
         "curated": "Written from the lecture slides. Not past questions."
        },
        "systems": [
@@ -194,7 +194,29 @@
        "id": "gsl-1",
        "title": "Ghanaian Sign Language I",
        "icon": "hand",
-       "status": "soon"
+       "status": "live",
+       "module": "gsl",
+       "collSub": {
+        "curated": "Drawings and theory from the course book"
+       },
+       "systems": [
+        {
+         "id": "signs",
+         "title": "Sign Identification",
+         "topics": "data/gsl/bank-topics.json",
+         "curated": [
+          "data/gsl/bank-signs.json"
+         ]
+        },
+        {
+         "id": "theory",
+         "title": "Theory",
+         "topics": "data/gsl/bank-theory-topics.json",
+         "curated": [
+          "data/gsl/bank-theory.json"
+         ]
+        }
+       ]
       }
      ]
     },

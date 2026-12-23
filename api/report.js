@@ -1,8 +1,10 @@
 // POST /api/report — a student reports a problem with a question.
 // Saves one small JSON file per report in Vercel Blob (store must be connected to this project).
-const { put } = require('@vercel/blob');
+const { put, list } = require('@vercel/blob');
 
-const REASONS = ['Wrong answer key', 'Explanation is wrong', 'Typo or wording', 'Unclear or ambiguous', 'Image problem', 'Something else'];
+const REASONS = ['Incorrect answer', 'Incorrect explanation', 'Ambiguous question', 'Typographical error', 'Missing or incorrect image', 'Duplicate question', 'Other',
+  // sent by the Steeplechase and by phones that have not updated yet
+  'Wrong answer key', 'Explanation is wrong', 'Typo or wording', 'Unclear or ambiguous', 'Image problem', 'Something else'];
 const clip = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, n);
 
 // Optional instant phone alert through ntfy.sh (free, no account): set NTFY_TOPIC to a secret topic name.
@@ -33,12 +35,17 @@ module.exports = async (req, res) => {
     collection: clip(b.collection, 20), page: clip(b.page, 300), at: new Date().toISOString()
   };
   if (!/^[\w.:-]{1,80}$/.test(r.qid) || !REASONS.includes(r.reason)) return res.status(400).json({ ok: false, error: 'bad fields' });
+  // The app gives every report an id and sends it again when it never heard back, so the id is the file name: a report
+  // that did arrive the first time is not stored twice. `stored` tells the app the report is really kept.
+  const id = /^[\w-]{8,60}$/.test(b.id || '') ? b.id : '', path = id && 'reports/' + id + '.json';
   try {
     const safe = r.qid.replace(/[^\w-]/g, '_');
-    await put('reports/' + Date.now() + '-' + safe + '.json', JSON.stringify(r), { access: 'public', addRandomSuffix: true, contentType: 'application/json' });
+    if (id && (await list({ prefix: path, limit: 1 })).blobs.length) return res.status(200).json({ ok: true, stored: true, duplicate: true });
+    await put(path || 'reports/' + Date.now() + '-' + safe + '.json', JSON.stringify(r), { access: 'public', addRandomSuffix: !id, allowOverwrite: false, contentType: 'application/json' });
     await notify(r);
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, stored: true });
   } catch (e) {
+    if (id && /already exists/i.test((e && e.message) || '')) return res.status(200).json({ ok: true, stored: true, duplicate: true }); // two sends at once
     console.error('report save failed', e && e.message);
     return res.status(500).json({ ok: false, error: 'save failed' });
   }

@@ -59,7 +59,7 @@ def run(browser, width):
         for n in range(stop):
             q = KEY[p.evaluate("()=>{const a=JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('dq.save.')&&k.includes('~check.'))));return a.qids[a.idx]}")]
             k = q['correctAnswer']; k = next(o['label'] for o in q['options'] if o['label'] != k) if n < wrong else k
-            p.locator(f'.opt[data-k="{k}"]').click(); expect(p.locator('.feedback')).to_be_visible(); expect(p.locator('.feedback .ans, .feedback')).not_to_have_count(0)
+            p.locator(f'.opt[data-k="{k}"]').click(); expect(p.locator('.expl')).to_be_visible()
             last = p.locator('.qfoot, .dock, .foot').count(); b = p.get_by_role('button', name=re.compile(r'^(Next|Finish|See result|Submit)')).last
             fin = 'Next' not in b.inner_text(); b.click()
             if fin: return
@@ -103,18 +103,18 @@ def run(browser, width):
     p.evaluate("window.DQLearn.revise('hb2',['hb2/physiology/heart-sounds','hb2/physiology/cardiac-cycle'])"); at('#/study/revise'); expect(p.locator('#cardiac-cycle .dm-mark')).to_have_count(1); expect(p.locator('.dm-mark')).to_have_count(1) # the same highlight in a session
     p.go_back(); p.locator('.rdend').wait_for(); p.wait_for_timeout(300)
     p.locator('[data-a="lnpractise"]').click(); fits('practise'); p.locator('[data-a="lnbegin"]').first.click(); p.locator('.opt, .tfrow').first.wait_for()
-    topics = p.evaluate("()=>{const k=Object.keys(localStorage).find(k=>k.startsWith('dq.save.')&&k.endsWith('.cardiac-cycle')&&!k.includes('check'));return JSON.parse(localStorage.getItem(k)).qids.length}"); assert topics > 0
+    topics = p.evaluate("()=>{const k=Object.keys(localStorage).find(k=>k.startsWith('dq.save.')&&!k.includes('check.'));return JSON.parse(localStorage.getItem(k)).qids.length}"); assert topics > 0
     p.goto(root + P + '/summary/cardiac-cycle'); p.locator('.ssec').first.wait_for(); p.locator('[data-a="lncards"]').click(); p.locator('[data-a="lnterms"]').click(); expect(p.locator('[data-a="lnterms"]')).to_have_count(0); expect(p.locator('[data-a="lnopen"]')).to_be_visible(); p.locator('[data-a="lnopen"]').click(); p.wait_for_timeout(300); assert '/flashcards' in p.url or p.locator('.fcard,.flip,[class*=card]').count(); fits()
     ctx.close()
 
     # Rapid Revision: choose, read a whole system in order, leave from anywhere and come back
     ctx, p = open_(); p.goto(root + '#/study'); p.locator('[data-v="sum"]').click(); p.locator('.pickgo').click(); go = p.locator('[data-a="stpickgo"]'); expect(go).to_be_disabled(); fits('select')
     pick = lambda s: p.locator(f'[data-a="stpick"][data-v="hb2/physiology/{s}"]')
-    pick(ORDER[4]).click(); pick(ORDER[1]).click(); expect(p.locator('.sysall')).to_have_attribute('aria-checked', 'mixed'); expect(p.locator('.dock b')).to_have_text('2 topics')
-    p.locator('.sysbox summary').click(); expect(pick(ORDER[1])).to_be_hidden(); p.locator('.sysbox summary').click(); expect(pick(ORDER[1])).to_have_attribute('aria-checked', 'true'); fits('select-two')
+    pick(ORDER[4]).click(); pick(ORDER[1]).click(); expect(p.locator('.sysall').first).to_have_attribute('aria-checked', 'mixed'); expect(p.locator('.dock b')).to_have_text('2 topics')
+    p.locator('.sysbox>summary').click(); expect(pick(ORDER[1])).to_be_hidden(); p.locator('.sysbox>summary').click(); expect(pick(ORDER[1])).to_have_attribute('aria-checked', 'true'); fits('select-two')
     p.locator('[data-a="stpickclear"]').click(); expect(go).to_be_disabled(); pick(ORDER[4]).click(); pick(ORDER[1]).click()
     p.reload(); expect(p.locator('.dock b')).to_have_text('2 topics'); go.click(); at('#/study/revise'); expect(p.locator('.revhead h2')).to_have_text([CHAPTERS[ORDER[1]]['title'], CHAPTERS[ORDER[4]]['title']]); fits('revise')
-    p.go_back(); expect(p.locator('.dock b')).to_have_text('2 topics'); p.locator('[data-a="stpickoff"]').click(); expect(p.locator('.dock')).to_have_count(0); p.locator('.pickgo').click(); p.locator('.sysall').click(); expect(p.locator('.sysall')).to_have_attribute('aria-checked', 'true')
+    p.go_back(); expect(p.locator('.dock b')).to_have_text('2 topics'); p.locator('[data-a="stpickoff"]').click(); expect(p.locator('.dock')).to_have_count(0); p.locator('.pickgo').click(); p.locator('.sysall').first.click(); expect(p.locator('.sysall').first).to_have_attribute('aria-checked', 'true')
     total = round(sum(SUMS[s]['words'] for s in ORDER if s in SUMS) / 200); expect(p.locator('.dock')).to_contain_text(f'{len(SUMS)} topics'); expect(p.locator('.dock')).to_contain_text(f'about {total} min')
     go.click(); expect(p.locator('.revhead')).to_have_count(len(SUMS)); fits(); assert p.locator('.revhead h2').all_inner_texts() == [CHAPTERS[s]['title'] for s in ORDER if s in SUMS]; assert p.locator('[data-end]').count() == 1
     p.locator('.chapnav').click(); fits('chapters'); p.locator('[data-a="lnjump"]').nth(14).click(); p.wait_for_timeout(500); expect(p.locator('#rdn')).to_have_text(f'Rapid Revision, 15 of {len(SUMS)}')

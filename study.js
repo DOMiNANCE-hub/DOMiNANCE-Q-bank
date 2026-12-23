@@ -29,13 +29,17 @@
   // While picking, a row is a tick box and opens nothing, so a tap can never lose the selection.
   const pickRow = (ck, s, n) => { const k = ck + '/' + s; return !hasSum(ck, s) ? '' : '<li><button data-a="stpick" data-v="' + esc(k) + '" role="checkbox" aria-checked="' + ui().sel.includes(k) + '"><span class="tick">' + I.check + '</span><span class="tn">' + n + '</span><span class="txt"><b>' + esc(S().reading[s].title) + '</b><small>' + L.info(ck, s).summary.min + ' min</small></span></button></li>'; };
   const ready4 = ck => S().links[ck].topics.filter(s => hasSum(ck, s)).map(s => ck + '/' + s);
+  // The same folding list as the Q Bank and My Courses: a long system shows its subgroups, one open at a time.
+  function systems(ck) {
+    const b = S().links[ck], sys = (D.courseRootObj(D.routeFromKey(ck)).systems || []).find(x => x.id === b.system), group = {};
+    Object.keys(b.groups || {}).forEach(g => b.groups[g].forEach(s => { group[s] = g; }));
+    return [{ id: b.system, title: sys ? sys.title : 'Topics', topics: b.topics.map(s => ({ id: ck + '/' + s, s, title: (S().reading[s] || {}).title || s, group: group[s] || '' })) }];
+  }
   function sections(ck) {
-    const b = S().links[ck], sys = (D.courseRootObj(D.routeFromKey(ck)).systems || []).find(x => x.id === b.system), open = ui().open || (ui().open = [b.system]), sum = cat() === 'sum', sel = sum && ui().sel;
-    const have = ready4(ck), on = sel ? have.filter(k => sel.includes(k)).length : 0, title = esc(sys ? sys.title : 'Topics');
-    const note = sel ? (on ? on + ' of ' + have.length + ' selected' : plural(have.length, 'summary').replace('summarys', 'summaries')) : sum && have.length < b.topics.length ? 'Summaries ready for ' + have.length + ' of ' + b.topics.length + ' topics' : '';
+    const sum = cat() === 'sum', sel = sum && ui().sel, have = ready4(ck), ok = t => have.includes(t.id);
     if (sum && !have.length) return '<p class="empty">There are no summaries for this course yet. The Breakdowns are ready to read.</p>';
-    return '<div class="sysrow' + (sel ? ' picking' : '') + '">' + (sel ? '<button class="sysall" data-a="stpickall" data-v="' + esc(ck) + '" role="checkbox" aria-checked="' + (on === have.length ? 'true' : on ? 'mixed' : 'false') + '" aria-label="All of ' + title + '"><span class="tick">' + (on && on < have.length ? '<i></i>' : I.check) + '</span></button>' : '') +
-      '<details class="sysbox"' + (open.includes(b.system) ? ' open' : '') + ' data-sysbox="' + esc(b.system) + '"><summary><span class="tn">1</span><span class="txt"><b>' + title + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</span>' + I.chev + '</summary><ol class="tlist">' + b.topics.map((s, i) => (sel ? pickRow : chapter)(ck, s, i + 1)).join('') + '</ol></details></div>';
+    return D.tree({ year: D.route().year }, systems(ck), { heads: true, pick: !!sel, on: sel || [], can: ok, act: 'stpickgroup', row: (t, n) => (sel ? pickRow : chapter)(ck, t.s, n),
+      note: l => { const n = l.filter(ok).length, k = sel ? l.filter(t => sel.includes(t.id)).length : 0; return sel && k ? k + ' of ' + n + ' selected' : sum ? n < l.length ? 'Summaries ready for ' + n + ' of ' + l.length + ' topics' : plural(n, 'summary').replace('summarys', 'summaries') : plural(l.length, 'topic'); } });
   }
   // Summaries: read one, or pick several for Rapid Revision.
   function revision(y) {
@@ -81,16 +85,19 @@
     const words = order.filter(id => courses(y).includes(terms[id].c) && norm(terms[id].t).includes(q)).slice(0, 12);
     return (texts.length ? '<h2>Breakdowns</h2><ol class="tlist boxed">' + texts.map(x => x.html).join('') + '</ol>' : '') + (words.length ? '<h2>Glossary</h2><ul class="terms">' + words.map(termRow).join('') + '</ul>' : '') || '<p class="empty">Nothing matches “' + esc(ui().q) + '”.</p>';
   }
-  function nothing() {
+  // A course with its own study pages inside the app, such as Sign Language, opens from here even when there is nothing to read.
+  const modules = y => D.classCourses(y).map(D.routeFromKey).filter(r => (D.courseRootObj(r) || {}).module).map(r => '<a class="tile modtile" href="' + D.baseHash(r, 'course') + '">' + seal('hand', 'gold') + '<span class="txt"><b>' + esc(D.courseRootObj(r).title) + '</b><small>Learn signs, sentences and theory</small></span>' + I.chev + '</a>').join('');
+  function nothing(y) {
+    const m = modules(y); if (m) return '<div class="tiles">' + m + '</div><p class="empty">Breakdowns, Summaries and the Glossary for your other courses have not been released yet. Their questions and explanations are in the <a href="#/qbank">Q Bank</a>.</p>';
     return '<section class="soonbox">' + seal('study', 'blue') + '<h2>Nothing to read here yet</h2><p>Breakdowns, Summaries and the Glossary have not reached your class and semester. Your questions and their explanations are ready.</p><a class="btn primary" href="#/qbank">Open the Q Bank</a><a class="btn" href="#/flashcards">Open Flashcards</a></section>';
   }
   function view(r) {
     const y = r.year, all = courses(y), u = ui(), c = cat(), ck = chosen(y);
-    if (!all.length || !S().reading) return wrap(tabHead('Study', '<span></span>') + (all.length ? '<p class="banner">The reading list could not load. Check your connection and refresh.</p>' : nothing()));
+    if (!all.length || !S().reading) return wrap(tabHead('Study', '<span></span>') + (all.length ? '<p class="banner">The reading list could not load. Check your connection and refresh.</p>' : nothing(y)));
     const head = tabHead('Study', '<span class="hbtns"><button class="iconbtn" data-a="stfind" aria-pressed="' + !!u.find + '" aria-label="Search Study">' + I.find + '</button><button class="iconbtn" data-a="stmarks" aria-pressed="' + !!u.marks + '" aria-label="Bookmarks">' + I.mark + '</button></span>');
     if (u.find) return wrap(head + box('stq', 'q', 'Search topics and terms', u.q) + '<div id="stout">' + found(y) + '</div>');
     if (u.marks) return wrap(head + bookmarks(y));
-    return wrap(head + '<div class="seg three cats" role="group" aria-label="Study">' + CATS.map(([v, l]) => '<button data-a="stcat" data-v="' + v + '" aria-pressed="' + (c === v) + '">' + l + '</button>').join('') + '</div>' +
+    return wrap(head + '<div class="seg three cats" role="group" aria-label="Study">' + CATS.map(([v, l]) => '<button data-a="stcat" data-v="' + v + '" aria-pressed="' + (c === v) + '">' + l + '</button>').join('') + '</div>' + (c === 'read' ? modules(y) : '') +
       (c === 'gloss' ? box('stgq', 'gq', 'Search terms', u.gq) + picker(all, u.gc || '', true) + '<div id="stout">' + glossList(y) + '</div>'
         : picker(all, ck) + (c === 'read' ? reading(y) : revision(y)) + sections(ck))) + (c === 'sum' && u.sel ? dock() : '');
   }
@@ -116,7 +123,7 @@
     else if (act === 'stpickoff') { u.sel = null; redraw(); }
     else if (act === 'stpickclear') { u.sel = []; redraw(); }
     else if (act === 'stpick') { u.sel = u.sel.includes(v) ? u.sel.filter(k => k !== v) : u.sel.concat(v); redraw(); }
-    else if (act === 'stpickall') { const all = ready4(v), on = all.every(k => u.sel.includes(k)); u.sel = u.sel.filter(k => !all.includes(k)).concat(on ? [] : all); redraw(); }
+    else if (act === 'stpickgroup') { const have = ready4(chosen(y)), all = systems(chosen(y)).flatMap(g => g.id === v ? g.topics : (D.subgroups(g) || []).filter(x => g.id + '/' + x.title === v).flatMap(x => x.topics)).map(t => t.id).filter(k => have.includes(k)), on = all.every(k => u.sel.includes(k)); u.sel = u.sel.filter(k => !all.includes(k)).concat(on ? [] : all); redraw(); }
     else if (act === 'stpickgo') { nav.save(); L.revise(y, u.sel); }
     else if (act === 'stjump') { const h = document.getElementById('az-' + (v === '#' ? 'n' : v)); if (h) { h.scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true }); } }
     else if (act === 'stcard') { const t = terms[v]; D.loadCards().then(() => { const d = window.DQCards.saveTerm(v, t.t, t.d); D.toast(d ? 'Saved to ' + d : 'Already in your flashcards'); }).catch(() => D.toast('Flashcards could not load. Check your connection.')); }

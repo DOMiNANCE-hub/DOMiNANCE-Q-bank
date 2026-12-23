@@ -43,36 +43,35 @@ def run(browser, width):
     tab = lambda name: p.locator(f'.tabbar a[aria-label="{name}"]').click()
     up = lambda: p.locator('.crumbs .back').click()
     system = lambda n=1: [p.evaluate('history.back()'), p.wait_for_timeout(120)] # Android's Back button
-    opened = lambda: p.locator('.sysbox[open] summary b').all_inner_texts()
+    opened = lambda: [x for x in p.locator('.sysbox[open]>summary b,.subbox[open]>summary b').all_inner_texts() if x]
     at('#/home', 'Home')
 
     # a course: open a section, choose a topic, practise, and come back to the same place
     p.locator('.mc', has_text='Physiology').click(); at(P, 'Home')
     p.locator('.sysbox summary', has_text='Renal').click(); row = p.locator('[data-topic]:visible', has_text='').last; row.evaluate("e=>e.scrollIntoView({block:'center'})")
-    p.wait_for_timeout(80); place, topic = p.evaluate('scrollY'), p.locator('[data-topic]:visible').last.get_attribute('data-topic'); was = opened(); assert len(was) == 2, was
+    p.wait_for_timeout(80); place, topic = p.evaluate('scrollY'), p.locator('[data-topic]:visible').last.get_attribute('data-topic'); was = opened(); assert was == ['Renal'], was
     p.locator(f'[data-topic="{topic}"]').click(); at(f'{P}/study/{topic}'); y(place)
     side = p.locator('.topicsheet').bounding_box(); assert (side['x'] > width / 2 and side['height'] >= 790) if width >= 900 else side['x'] < 2 + (width >= 620) * 200, side
     p.keyboard.press('Escape'); at(P, 'Home'); y(place); assert opened() == was
     assert p.evaluate('document.activeElement.dataset.topic') == topic, 'focus returns to the topic'
     p.locator(f'[data-topic="{topic}"]').click(); p.locator('.topicsheet').wait_for(); system(); at(P, 'Home'); y(place)
-    p.locator(f'[data-topic="{topic}"]').click(); p.locator('.topicsheet [data-a="topicgo"]').first.click(); p.locator('[data-a="start"]').wait_for(); expect(p.locator('.tabbar')).to_have_count(0)
-    system(); at(P, 'Home'); y(place); assert opened() == was
+    p.locator(f'[data-topic="{topic}"]').click(); p.locator('.topicsheet [data-a="topicgo"]').first.click(); p.locator('[data-a="start"]').wait_for()
+    system(); expect(p.locator('.setupsheet')).to_have_count(0); at(P, 'Home'); y(place); assert opened() == was
     p.locator(f'[data-topic="{topic}"]').click(); p.locator('.topicsheet [data-a="topicgo"]').first.click(); p.locator('[data-a="start"]').click(); p.locator('.qstem').wait_for()
-    p.locator('[data-a="exit"]').click(); p.locator('[data-a="leave"]').click(); at(P, 'Home'); y(place); assert opened() == was
+    p.locator('[data-a="exit"]').click(); at(P, 'Home'); y(place); assert opened() == was
     # the Home visit did not disturb the Q Bank, and each tab keeps its own place
-    tab('Q Bank'); at('#/qbank', 'Q Bank'); p.locator('.cover', has_text='Biochemistry').click(); p.locator('.row', has_text='1st Semester').click(); at('#/hb2/biochemistry/sem1/past', 'Q Bank')
-    p.locator('.cseg a', has_text='Originals').click(); at('#/hb2/biochemistry/sem1/curated', 'Q Bank')
+    tab('Q Bank'); at('#/qbank', 'Q Bank'); p.locator('.cover', has_text='Biochemistry').click(); p.locator('[data-a="csem"][data-v="sem2"]').click(); p.locator('[data-a="bankcoll"][data-v="curated"]').click(); p.locator('.tlist button').nth(1).click(); p.locator('.setupsheet').wait_for(); system(); expect(p.locator('.setupsheet')).to_have_count(0)
     tab('Study'); at('#/study', 'Study'); p.evaluate('scrollTo(0,500)'); p.wait_for_timeout(60); s = p.evaluate('scrollY')
     tab('Home'); at(P, 'Home'); y(place); assert opened() == was
-    tab('Study'); at('#/study', 'Study'); y(s); assert opened() == ['Cardiovascular']
-    tab('Q Bank'); at('#/hb2/biochemistry/sem1/curated', 'Q Bank'); expect(p.locator('.cseg [aria-current]')).to_contain_text('Originals')
+    tab('Study'); at('#/study', 'Study'); y(s); assert opened() == ['Cardiovascular', 'Heart'], opened()
+    tab('Q Bank'); at('#/qbank', 'Q Bank'); expect(p.locator('.cp[aria-pressed="true"]')).to_have_text('Biochemistry'); expect(p.locator('.cseg [aria-pressed="true"]')).to_contain_text('Originals'); expect(p.locator('.semseg [aria-pressed="true"]')).to_have_text('Semester 2')
     # Back stays inside the tab, step by step, then goes to Home's own place
-    system(); at('#/hb2/biochemistry', 'Q Bank'); system(); at('#/qbank', 'Q Bank'); system(); at(P, 'Home'); y(place); system(); at('#/home', 'Home')
+    p.locator('.hbtns a').last.click(); at('#/qbank/history', 'Q Bank'); system(); at('#/qbank', 'Q Bank'); system(); at(P, 'Home'); y(place); system(); at('#/home', 'Home')
     # tapping the lit tab: main screen first, then the top
     p.locator('.mc', has_text='Physiology').click(); at(P, 'Home'); tab('Home'); at('#/home', 'Home')
     p.evaluate('scrollTo(0,200)'); tab('Home'); y(0)
     # a reload keeps the tab, its Back and the other tabs
-    tab('Q Bank'); p.locator('.cover', has_text='Physiology').click(); at(P + '/past', 'Q Bank'); p.reload(); at(P + '/past', 'Q Bank'); up(); at('#/qbank', 'Q Bank')
+    tab('Q Bank'); p.locator('.hbtns a').nth(1).click(); at('#/qbank/saved', 'Q Bank'); p.reload(); at('#/qbank/saved', 'Q Bank'); p.locator('.reshead .iconbtn').click(); at('#/qbank', 'Q Bank')
     tab('Study'); at('#/study', 'Study'); y(s)
     # Study: category, course and place are kept; reader and back
     p.locator('[data-v="sum"]').evaluate('e=>e.click()'); expect(p.locator('.cats [aria-pressed="true"]')).to_have_text('Summaries'); y(s)
@@ -80,16 +79,16 @@ def run(browser, width):
     p.locator('.tlist a', has_text='The Cardiac Cycle').click(); p.locator('.srcs a').first.click(); p.locator('h1', has_text='reader').wait_for(); p.locator('#up').click(); p.wait_for_timeout(700); at(P + '/summary/cardiac-cycle'); system(); at('#/study', 'Study'); expect(p.locator('.cats [aria-pressed="true"]')).to_have_text('Summaries')
     system(); p.wait_for_timeout(300); assert '/breakdowns/' not in p.url; expect(p.locator('.tabbar')).to_have_count(1) # not back into the reader
     tab('Home') if p.evaluate('location.hash') != '#/home' else None; at('#/home', 'Home')
-    p.goto(root + P + '/study/grp-cv-cycle'); p.locator('.topicsheet a[data-read]').first.click(); p.locator('h1', has_text='reader').wait_for(); p.go_back(); at(P + '/study/grp-cv-cycle', 'Home'); expect(p.locator('.topicsheet')).to_be_visible(); system(); at(P, 'Home'); expect(p.locator('.topicsheet')).to_have_count(0)
+    p.goto(root + P + '/study/cardiac-cycle'); p.locator('.topicsheet a[data-read]').first.click(); p.locator('h1', has_text='reader').wait_for(); p.go_back(); at(P, 'Home'); expect(p.locator('.topicsheet')).to_have_count(0)
     # sheets are a step too
     tab('Home'); at('#/home'); p.locator('.bell').click(); expect(p.locator('.sheet')).to_have_count(1); system(); expect(p.locator('.sheet')).to_have_count(0); at('#/home', 'Home')
     p.locator('.avatar').click(); at('#/profile', 'Home'); p.locator('.tile', has_text='Settings').click(); at('#/settings', 'Home'); system(); at('#/profile', 'Home'); up(); at('#/home', 'Home')
-    # Steeplechase sits inside Anatomy
-    p.locator('.mc', has_text='Anatomy').click(); p.locator('.tile', has_text='Steeplechase').click(); at('#/hb2/anatomy/sc', 'Home'); up(); at('#/hb2/anatomy', 'Home')
+    # The practicals sit inside Anatomy
+    p.locator('.mc', has_text='Anatomy').click(); p.locator('.tile', has_text='Anatomy practicals').click(); at('#/hb2/anatomy/sc', 'Q Bank'); up(); at('#/hb2/anatomy', 'Home')
     ctx.close()
 
     # a direct link opened cold is honoured and has a way up; a plain opening starts on Home
-    ctx, p = open_(None); p.goto(root + P + '/study/cardiac-cycle'); expect(p.locator('.topicsheet h3')).to_have_text('Cardiac Cycle and Heart Sounds')
+    ctx, p = open_(None); p.goto(root + P + '/study/cardiac-cycle'); expect(p.locator('.topicsheet h3')).to_have_text('The Cardiac Cycle')
     p.keyboard.press('Escape'); p.wait_for_function('h=>location.hash===h', arg=P); p.locator('.crumbs .back').click(); at('#/home', 'Home'); ctx.close()
     # the other class and the other semester do not open; nothing is loaded or changed
     for year, sem, link, words in (('hb1', 'sem1', 'hb2/physiology', 'This page is for HB2'), ('hb1', 'sem1', 'hb1/sem2/anatomy', 'This page is for'), ('hb2', None, 'hb1/sem1/bmc', 'This page is for HB1')):
@@ -140,6 +139,19 @@ def run(browser, width):
             p.locator('[data-topic]:visible').first.click(); p.locator('.topicsheet').wait_for(); swipe(L, R); expect(p.locator('.topicsheet')).to_have_count(1) # off while a panel is open
             p.locator('[data-a="topicgo"]').first.click(); p.locator('[data-a="start"]').click(); p.locator('.qstem').wait_for(); swipe(L, R); expect(p.locator('.qstem')).to_have_count(1); at('#/quiz')
             ctx.close()
+
+    # slow data: the address changes, or the student leaves, before the course list has loaded
+    ctx, p = open_(); p.goto(root + P); p.locator('.mc,.sysbox').first.wait_for(); tab('Study'); at('#/study', 'Study')
+    held = []; p.route('**/data/catalog.json', lambda r: held.append(r))
+    def wait_held(n):
+        while len(held) < n: p.wait_for_timeout(30)
+    p.reload(wait_until='commit'); wait_held(1); before = p.evaluate("sessionStorage.getItem('dq.nav')")
+    held[0].abort(); p.reload(wait_until='commit'); wait_held(2); assert p.evaluate("sessionStorage.getItem('dq.nav')") == before, 'leaving early keeps the saved tabs'
+    p.evaluate("location.hash='#/qbank'"); p.wait_for_timeout(80); held[1].continue_(); at('#/qbank', 'Q Bank'); expect(p.locator('h1')).to_have_text('Q Bank')
+    tab('Home'); at(P, 'Home'); ctx.close()
+    ctx, p = open_(); held = []; p.route('**/data/catalog.json', lambda r: held.append(r)) # first visit
+    p.goto(root, wait_until='commit'); wait_held(1); p.evaluate("location.hash='#/hb2/physiology'"); p.wait_for_timeout(80); held[0].continue_()
+    at(P, 'Home'); p.locator('.sysbox').first.wait_for(); ctx.close()
     assert not errors, errors
 
 with sync_playwright() as pw:

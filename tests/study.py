@@ -75,11 +75,11 @@ def run(browser, width, scheme):
 
     # course page > topic panel; the panel offers only what exists
     p.goto(root + '#/hb2/physiology')
-    topic = p.locator('.tlist a:visible', has_text='Cardiac Cycle and Heart Sounds'); topic.wait_for(); page('course'); topic.click()
-    panel = p.locator('.topicsheet'); expect(panel.locator('h3')).to_have_text('Cardiac Cycle and Heart Sounds')
+    topic = p.locator('.tlist a:visible', has_text='The Cardiac Cycle'); topic.wait_for(); page('course'); topic.click()
+    panel = p.locator('.topicsheet'); expect(panel.locator('h3')).to_have_text('The Cardiac Cycle')
     hrefs = panel.locator('a[href*="breakdowns"]').evaluate_all('a=>a.map(x=>x.getAttribute("href"))')
-    lead = '/breakdowns/?back=%23%2Fhb2%2Fphysiology%2Fstudy%2Fgrp-cv-cycle'
-    assert [h for h in hrefs if 'section=' not in h] == [lead + '#/physiology/cvs/' + x for x in ('cardiac-cycle', 'heart-sounds', 'pulses')], hrefs
+    lead = '/breakdowns/?back=%23%2Fhb2%2Fphysiology%2Fstudy%2Fcardiac-cycle'
+    assert [h for h in hrefs if 'section=' not in h] == [lead + '#/physiology/cvs/' + x for x in ('cardiac-cycle',)], hrefs
     assert all(h.startswith(lead) for h in hrefs) and not panel.get_by_text('Challenge a friend').count()
     page('panel')
     p.keyboard.press('Escape'); expect(panel).to_have_count(0); expect(topic).to_be_visible(); topic.click()
@@ -90,29 +90,31 @@ def run(browser, width, scheme):
     answer(True); p.locator('[data-a="next"]').click(); answer(False)
     rec = get('dq.rec.hb2/physiology'); assert len(rec) == 2 and sum(e['ok'] for e in rec.values()) == 1, rec
     p.reload(); expect(p.locator('.qstem')).to_be_visible()
-    p.locator('[data-a="exit"]').click(); p.locator('[data-a="finishnow"]').click()
-    expect(p.get_by_text('come back for review tomorrow')).to_be_visible(); page('results')
+    p.locator('[data-a="exit"]').click()
+    if not p.locator('[data-a="finishnow"]').count(): p.locator('[data-a="resume"]').first.click(); answer(True); p.locator('[data-a="exit"]').click()
+    p.locator('[data-a="finishnow"]').click(); p.locator('[data-a="submitnow"]').click()
+    expect(p.get_by_text('come back in Review Mistakes tomorrow')).to_be_visible(); page('results')
     assert get('dq.rec.hb2/physiology') == rec, 'finishing must not count answers twice'
 
     # an ordinary quiz is under way when the review comes due; the two are kept apart
-    p.goto(root + '#/hb2/physiology/study/grp-cv-cycle'); page('topic-used')
+    p.goto(root + '#/hb2/physiology/study/grp-cv-cycle'); expect(panel.locator('h3')).to_have_text('The Cardiac Cycle'); page('topic-used')
     p.locator('[data-a="topicgo"][data-v="curated"]').click(); p.locator('[data-a="start"]').click(); answer(True)
     p.evaluate("()=>{const k='dq.rec.hb2/physiology',r=JSON.parse(localStorage.getItem(k));for(const i in r)if(r[i].due)r[i].due-=1;localStorage.setItem(k,JSON.stringify(r))}")
     p.goto(root + '#/progress'); tile = p.locator('[data-a="reviewdue"]'); expect(tile).to_contain_text('1 question'); page('home-due')
-    tile.click(); expect(p.locator('.qstem')).to_be_visible(); assert p.evaluate("()=>Object.keys(localStorage).filter(k=>k.startsWith('dq.save.')).sort().join()") == 'dq.save.hb2/physiology,dq.save.hb2/physiology~review'
-    answer(True); p.locator('[data-a="next"],[data-a="finish"]').last.click()
+    tile.click(); expect(p.locator('.qstem')).to_be_visible(); assert p.evaluate("()=>Object.keys(localStorage).filter(k=>k.startsWith('dq.save.')).length") == 2
+    answer(True); p.locator('.qnav .main').click()
     expect(p.locator('h1')).to_have_text('Results')
     e = next(v for k, v in get('dq.rec.hb2/physiology').items() if v.get('due')); assert e['r'] == 1, e
-    p.locator('.goto a', has_text='My Progress').click(); expect(p.locator('.metric').first).to_be_visible(); page('progress')
+    p.goto(root + '#/progress'); expect(p.locator('.metric').first).to_be_visible(); page('progress')
     p.goto(root + '#/home'); expect(p.locator('[data-a="reviewdue"]')).to_have_count(0); expect(p.locator('.fy.go')).to_be_visible()
 
     # direct links, an old topic id, an unknown topic, and a course with weekly quizzes
-    p.goto(root + '#/hb2/physiology/study/cardiac-cycle'); expect(panel.locator('h3')).to_have_text('Cardiac Cycle and Heart Sounds')
+    p.goto(root + '#/hb2/physiology/study/cardiac-cycle'); expect(panel.locator('h3')).to_have_text('The Cardiac Cycle')
     p.goto(root + '#/hb2/physiology/study/nothing'); expect(p.locator('.sysbox').first).to_be_visible(); expect(panel).to_have_count(0)
     p.goto(root + '#/hb2/biochemistry/sem1/study'); expect(p.locator('.tlist a').first).to_be_visible(); page('course-flat')
     # a class with nothing to read is told so, and is not shown another class's chapters
     p.evaluate("()=>{localStorage.setItem('dq.year','\"hb1\"');localStorage.setItem('dq.sem.hb1','\"sem1\"')}"); p.goto('about:blank')
-    p.goto(root + '#/study'); expect(p.locator('.soonbox')).to_contain_text('Nothing to read here yet'); assert not p.locator('.tlist').count(); page('study-hb1')
+    p.goto(root + '#/study'); expect(p.locator('.modtile')).to_contain_text('Ghanaian Sign Language'); expect(p.locator('#app')).to_contain_text('have not been released yet'); assert not p.locator('.tlist').count(); page('study-hb1')
     p.goto(root + '#/hb1/sem1/algebra/study'); expect(p.locator('.tlist a').first).to_be_visible()
     p.goto(root + '#/hb1/sem1/medical-genetics/study'); expect(p.locator('.list.qz').first).to_be_visible()
     assert not errors, errors

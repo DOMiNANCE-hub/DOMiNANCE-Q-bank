@@ -17,22 +17,49 @@ Everything here is stored on the student's device. No account, server or upload 
 
 | Key | Content |
 |---|---|
-| `dq.rec.<courseKey>` | `{ questionId: { n, c, ok, at, due, r } }`: times marked, times right, right last time (0 or 1), time of last answer, day the review is due, reviews passed |
+| `dq.rec.<courseKey>` | `{ questionId: { n, c, ok, at, due, r, m, ev } }`: times marked, times right, right last time (0 or 1), time of last answer, day the review is due, reviews passed, times it was mastered, the last four sessions that counted |
 | `dq.days` | `{ dayNumber: questions marked }`, in the device's own time zone |
-| `dq.save.<courseKey>~review[.<topic>]` | A review session. It does not replace the ordinary saved quiz |
 
-All existing keys keep their meaning. A saved attempt gains `logged`, the question ids already counted. An answer counts once per attempt, at marking or at the finish. A session saved by an older version has no `logged`, so its answers are counted once when it finishes.
+All existing keys keep their meaning. An answer counts once per session, however many times the session is handed in. A session saved by an older version has no `logged`, so its answers are counted once when it finishes. One record per question id serves every way of reaching it: topic, paper, quick practice, saved questions or review.
 
-## Rules to confirm
+## Review Mistakes
 
-These are working defaults and sit in one line of `app.js` (`GAPS`, `REVIEW_MAX`, `DAY_GOAL`).
+`GAPS`, `REVIEW_MAX`, `QUICK_N` and `DAY_GOAL` sit on one line of `app.js`.
 
-- Only missed questions are reviewed. They come back after 1 day, then 3, then 7. Three passes on their due days clear them. A miss starts again.
-- Answering again before the due day changes nothing in the schedule.
-- A review holds at most 20 questions, oldest first.
-- A study day needs five answers.
-- "Right last time" uses the latest answer to each question. A topic is listed to work on after five answers with under 60% right.
-- This is personal revision. It gives no points and does not claim mastery.
+- A miss is due the next day. Passed in a scheduled review it comes back after 3 days, then 7, then 14; the fourth pass takes it out of the list and is added to `m`. Missed on day 0 and passed on time, that is days 1, 4, 11 and 25.
+- Only a session started by Review Mistakes (`sched`) on or after the due day moves a question on. Retrying at once, practising early, opening an explanation and skipping do not. A late review counts from the day it was done.
+- Any miss, anywhere, starts it again. Days change at midnight on the phone.
+- A session holds at most 20, oldest first, and then offers the next. "Practise all mistakes" is ordinary practice.
+- A study day needs five answers. A topic is listed to work on after five answers with under 60% right.
+
+## Q Bank
+
+The tab opens on the course used last. `bankBody` draws the same list for the tab and for the shared address `#/<course>/past`. `tree` draws every folding list of topics (Q Bank, My Courses, Study): systems and subgroups have headings, only topics have numbers, and a number belongs to the topic, whatever is hidden. Subgroups come from `groups` in `data/study.json`.
+
+Papers: `editor/papers.py` decides which questions belong to one paper and writes `data/papers.json` with ids only. Students see Paper 01, Paper 02. The years and exam names stay in the Python file. A set that is a compilation, or whose origin is not recorded, is not a paper; its questions are under By Topic.
+
+| Key | Holds |
+|---|---|
+| `dq.setup` | Preferences shared by Settings, the setup sheet and a session: `shuffle, markOn, shuffleOpts, hideOpts, advance, xpo, dmc`. Count, filter and timer start fresh each time |
+| `dq.qbank.<class>`, `dq.csem.<course>` | Course, collection and view used last; semester used last, shared by My Courses and Q Bank |
+| `dq.save.<course>~<id>` | One unfinished session. `keep: true` was saved by the student, `false` is only there in case of an interruption, absent is a save from an older version |
+| `dq.left` | Ids of sessions the student left without saving. They are never offered again |
+| `dq.att.<id>` | One finished session: questions, order of choices, answers, result. Written once. The newest 200 are kept |
+| `dq.hist.<course>` | The list of finished sessions, newest 400 with their scores. Entries from older versions have no `id` and open as a score only |
+| `dq.saved`, `dq.folders` | Bookmarks by question id; folders that point at them. Removing a question from a folder keeps the bookmark. Flags of an older saved session become bookmarks when it is resumed |
+| `dq.quick` | The last 120 questions Quick Practice served per course and collection |
+| `dq.reports` | Reports and their state: `waiting`, `failed`, `sent` |
+| `dq.dmc` | The last 60 lines Agent DMC used, so they are not repeated |
+
+- Accuracy is right answers over questions attempted. A simulation and an Understanding Check are scored on marks, with nothing for a blank.
+- Two results are compared only for the same questions, chosen and marked the same way, with nothing left blank in either.
+- Choices keep the bank's order unless the student turns on Shuffle options. `lockedOrder` keeps questions whose choices refer to each other ("A and B", "None of these") in their order even then. Weekly quizzes always mix choices, as before.
+- `holdQuiz` lets `nav.js` ask before Back leaves a session.
+- `bank.js`, loaded when first needed, draws Search, Saved Questions, Practice History and one question on its own.
+
+Reports go to `/api/report`, which needs Vercel Blob (`BLOB_READ_WRITE_TOKEN`) and says `stored: true` only after the file is written. The app calls a report delivered on that answer alone; otherwise it stays on the device and is sent again with the same id, which the service stores once. `/api/reports` and `reports.html` are the administrators' side and need `ADMIN_KEY`.
+
+Agent DMC: lines are in `data/comments.json`. `offDuty` holds the sharper lines; `_only` lists baseline lines that are now used in Off Duty alone. Pictures: see [companions.md](companions.md).
 
 ## Open before accounts
 
@@ -45,6 +72,7 @@ These are working defaults and sit in one line of `app.js` (`GAPS`, `REVIEW_MAX`
 `nav.js` gives each tab its own stack of pages, with scroll place, open sections, filters and searches, in `sessionStorage` `dq.nav`. Nothing in it is a student record. The browser gets one history entry per step inside a tab and none for a change of tab, so Back always means one step back in this tab; from a tab's main page it goes to Home, and from Home it leaves the app. Tapping the lit tab returns to its main page, then to the top.
 
 - Call `DQ.nav.go(address)` or use an ordinary `#/` link. Never set `location.hash` or call `history.pushState` elsewhere.
+- Home opens other tabs' pages as a **visit** (`visit` in `nav.js`, `owner` in `app.js` says whose page it is): the owning tab lights up at the exact page, the panel it came from closes, and the tab's own screens are put aside in `visits`. Back at the first page of a visit returns to Home where it was left; reaching Home any other way ends every visit; tapping the lit tab ends its own. A visit never changes the Q Bank's saved course, collection or semester. Links from outside are never visits. `tests/home-routes.py` covers every route.
 - Sheets and side panels are entries too (`over: true`), so Back closes them first. Keep small choices a page should remember in `nav.ui()`.
 - An address from outside gets the page under it (`arrive`). A panel address opens its course below the panel.
 - Swiping starts from a touch, not within 24 px of the edge (the phone's own Back gesture), and not on inputs, wide tables, open sheets or images. Add `data-noswipe` to anything new that uses a sideways finger.
@@ -103,31 +131,11 @@ The new version saves the app itself at once and the question files a few second
 
 `tests/navigation.py` covers tabs, Back and swiping, `tests/study.py` Study and the topic panel, and `tests/upgrade.py [commit]` a student moving from the live version or from any commit.
 
-`node tests/progress.test.cjs` and `python3 tests/study.py`.
+`python3 tests/qbank.py [widths] [names]` covers the Q Bank from choosing to history. `node tests/progress.test.cjs` checks the review plan with a clock of its own, `node tests/reports.test.cjs` the report service with stand-in storage.
 
 ## Flashcards
 
-`cards.js`, loaded the first time Flashcards opens or a question is saved as a card. Tests: `node tests/cards.test.cjs`, `python3 tests/cards.py`.
-
-| Key | Holds |
-|---|---|
-| `dq.cards` | Decks and card content. A saved question keeps its choices and its question id |
-| `dq.cardrec` | Per card: step, due day, last day scheduled, last five marks, days a check was passed |
-| `dq.carddays` | Cards reviewed per day |
-
-Content and progress are separate so a deck can later be shared without anyone's progress.
-
-Smart Review
-- Gaps are 1, 3, 7, 16 and 35 days. Nailed it moves a card one step on, Almost keeps its gap, Missed it returns to the start and is due tomorrow. A missed card is also shown once more in the same session.
-- Only the first mark each day moves a card.
-- Saved questions are answered with their choices. A card whose back is five words or fewer is checked by typing once it has been reviewed well before. Longer answers are marked by the student.
-
-Status
-- New: never reviewed. Getting There: reviewed.
-- Locked In: a check DOMiNANCE marked was passed on three separate days. Tapping Nailed it never locks a card, so a card with a long written answer stays at Getting There.
-- Tricky Ones: missed in two of the last three reviews. This also clears the passed checks.
-
-Free Practice changes no dates or statuses. The gaps, the typed check rule and the Tricky Ones rule are defaults that the owner has not confirmed. A study day is five questions or five flashcards. Only single-answer text questions can be saved as cards; pictures, maths, typed answers and statement sets cannot. Sharing decks needs a server and is not built.
+See [flashcards.md](flashcards.md): pages, saved records, schedule, checks, deck files, sharing, Agent NOVA and reminders.
 
 ## Appearance and opening screen
 

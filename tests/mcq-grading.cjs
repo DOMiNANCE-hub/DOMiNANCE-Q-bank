@@ -52,7 +52,7 @@ test('every regular question scores the intended original option at every displa
               checks++;
             }
           } else {
-            assert.equal(quiz.grade(q,key).correct,key===(raw.correctAnswer??raw.answer),q.id);
+            assert.equal(quiz.grade(q,key).correct,key===(raw.correctAnswer??raw.answer)||(raw.alsoCorrect||[]).includes(key),q.id);
             checks++;
           }
         }

@@ -1,0 +1,4155 @@
+{
+ "id": "gsl1-curated",
+ "title": "Ghanaian Sign Language I, DOMiNANCE questions",
+ "source": "Introduction to Sign Language (R. Adade) and richmousclasses course site; reviewed Dec 2026 (see docs/gsl/DRS159_AUDIT.md for changes)",
+ "questions": [
+  {
+   "id": "dq-gsl1-0001",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "Which statement about sign languages is correct according to the course book?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Sign languages copy the grammar of spoken languages"
+    },
+    {
+     "label": "B",
+     "text": "Almost every country has its own sign language"
+    },
+    {
+     "label": "C",
+     "text": "One universal sign language is used by all deaf people"
+    },
+    {
+     "label": "D",
+     "text": "Sign languages were invented by hearing teachers"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The book stresses there is no universal sign language: hundreds of sign languages arose naturally wherever deaf communities exist, so almost every country has its own. The idea of one world sign language is the classic misconception.",
+   "notes": {
+    "A": "Sign languages have their own grammar; they do not copy the spoken language.",
+    "C": "The book says the opposite: there is no universal sign language, only hundreds of national ones.",
+    "D": "Sign languages arose naturally in deaf communities; hearing people did not invent them."
+   },
+   "difficulty": "medium",
+   "source": "Book p4"
+  },
+  {
+   "id": "dq-gsl1-0002",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "Although sign languages are not universal, users of different sign languages can understand each other quickly because:",
+   "options": [
+    {
+     "label": "A",
+     "text": "All sign languages descend from French Sign Language"
+    },
+    {
+     "label": "B",
+     "text": "Sign languages share some universal features"
+    },
+    {
+     "label": "C",
+     "text": "All sign languages follow English word order"
+    },
+    {
+     "label": "D",
+     "text": "All sign languages use the same vocabulary"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The book says sign languages have universal features, which let signers of different sign languages understand each other far faster than speakers of unrelated spoken languages. Their vocabularies still differ.",
+   "notes": {
+    "A": "Only some families (e.g. ASL, NGT) descend from French Sign Language, not all of them.",
+    "C": "Sign languages have their own word orders; they do not follow English grammar.",
+    "D": "Vocabularies differ between sign languages; it is shared features, not shared words, that help."
+   },
+   "difficulty": "medium",
+   "source": "Book p4"
+  },
+  {
+   "id": "dq-gsl1-0003",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "American Sign Language (ASL) and the Sign Language of the Netherlands (NGT) are mainly descended from:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Australian Sign Language"
+    },
+    {
+     "label": "B",
+     "text": "Irish Sign Language"
+    },
+    {
+     "label": "C",
+     "text": "French Sign Language"
+    },
+    {
+     "label": "D",
+     "text": "British Sign Language"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "The book gives ASL and NGT as examples of a sign language family descended mainly from French Sign Language. British Sign Language is the parent of a different family (New Zealand and Australian sign languages).",
+   "notes": {
+    "A": "Australian Sign Language is a daughter language of BSL, not the parent of ASL.",
+    "B": "Irish Sign Language is related to French Sign Language, but it is not the parent of ASL or NGT.",
+    "D": "BSL heads a different family that includes New Zealand and Australian sign languages."
+   },
+   "difficulty": "medium",
+   "source": "Book p4"
+  },
+  {
+   "id": "dq-gsl1-0004",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "New Zealand Sign Language and Australian Sign Language are described in the book as daughter languages of:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Irish Sign Language"
+    },
+    {
+     "label": "B",
+     "text": "American Sign Language"
+    },
+    {
+     "label": "C",
+     "text": "British Sign Language"
+    },
+    {
+     "label": "D",
+     "text": "French Sign Language"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "The book says BSL is quite different from ASL but not from New Zealand and Australian Sign Languages, which are its daughter languages. ASL belongs to the French Sign Language family instead.",
+   "notes": {
+    "A": "Irish Sign Language is related to French Sign Language and is used by Catholic signers in Ireland.",
+    "B": "ASL is descended from French Sign Language and is quite different from BSL.",
+    "D": "French Sign Language is the parent of ASL and NGT, not of the New Zealand or Australian languages."
+   },
+   "difficulty": "medium",
+   "source": "Book p4"
+  },
+  {
+   "id": "dq-gsl1-0005",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "In Ireland, Irish Sign Language is traditionally used by Catholic signers. Protestant signers traditionally use:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Signed English"
+    },
+    {
+     "label": "B",
+     "text": "French Sign Language"
+    },
+    {
+     "label": "C",
+     "text": "American Sign Language"
+    },
+    {
+     "label": "D",
+     "text": "British Sign Language"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The book uses Ireland to show that sign languages can follow social divisions: Irish Sign Language (related to French SL) for Catholic signers and British Sign Language for Protestant signers.",
+   "notes": {
+    "A": "Signed English is English grammar with signs; the book does not link it to Irish Protestants.",
+    "B": "French Sign Language is related to Irish Sign Language, which Catholic signers use.",
+    "C": "ASL is not mentioned as a language of Ireland; it is used in America."
+   },
+   "difficulty": "medium",
+   "source": "Book p4"
+  },
+  {
+   "id": "dq-gsl1-0006",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "Which statement about sign languages is correct?",
+   "options": [
+    {
+     "label": "A",
+     "text": "They are spoken languages turned into hand signs"
+    },
+    {
+     "label": "B",
+     "text": "They are a limited system of gestures and mime"
+    },
+    {
+     "label": "C",
+     "text": "They take their grammar from the local spoken language"
+    },
+    {
+     "label": "D",
+     "text": "They are real languages with their own grammar"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The book rejects both common myths: sign languages are not mime or limited gestures, and they are not a direct copy of the spoken language. They are real languages with their own grammar.",
+   "notes": {
+    "A": "The book rejects this too: sign languages are not spoken language turned into signs.",
+    "B": "The book rejects this myth: sign languages are full languages, not limited gesture or mime.",
+    "C": "Sign languages are not derived from the spoken language of the country where they are used."
+   },
+   "difficulty": "medium",
+   "source": "Book p4"
+  },
+  {
+   "id": "dq-gsl1-0007",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "Using GSL signs arranged in English word order is called:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Initialization"
+    },
+    {
+     "label": "B",
+     "text": "Ghanaian Sign Language"
+    },
+    {
+     "label": "C",
+     "text": "Signed English"
+    },
+    {
+     "label": "D",
+     "text": "Fingerspelling"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "When signs are combined with the grammar of a spoken language (GSL vocabulary in English word order), the result is Signed English. The book says this is completely different from GSL, which has its own grammar.",
+   "notes": {
+    "A": "Initialization uses a first-letter handshape in a sign; it is not about word order.",
+    "B": "GSL has its own grammar; putting signs in English word order is not GSL.",
+    "D": "Fingerspelling spells words letter by letter; it is not about word order."
+   },
+   "difficulty": "medium",
+   "source": "Book p5"
+  },
+  {
+   "id": "dq-gsl1-0008",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "The English word \"right\" can mean the opposite of \"wrong\" or the opposite of \"left\". In GSL these two meanings are:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Expressed by one sign plus a facial marker"
+    },
+    {
+     "label": "B",
+     "text": "Expressed by one sign with two meanings"
+    },
+    {
+     "label": "C",
+     "text": "Expressed only by fingerspelling R-I-G-H-T"
+    },
+    {
+     "label": "D",
+     "text": "Expressed by two different signs"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The book uses this example to show that GSL signs stand for meanings, not English words. If signs simply stood for English words, one sign would carry both meanings, but GSL uses two different signs.",
+   "notes": {
+    "A": "The two meanings are separate signs, not one sign changed by a facial marker.",
+    "B": "If GSL signs stood for English words, one sign would carry both meanings, but they don't.",
+    "C": "Both meanings have their own full signs, so fingerspelling is not needed."
+   },
+   "difficulty": "medium",
+   "source": "Book p5"
+  },
+  {
+   "id": "dq-gsl1-0009",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "Which statement about GSL and English is correct?",
+   "options": [
+    {
+     "label": "A",
+     "text": "GSL is independent of English but influenced by it"
+    },
+    {
+     "label": "B",
+     "text": "GSL uses English grammar with Ghanaian signs"
+    },
+    {
+     "label": "C",
+     "text": "GSL is a signed copy of the English language"
+    },
+    {
+     "label": "D",
+     "text": "GSL has never been influenced by English at all"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "GSL is a separate language with its own grammar, but like any minority language surrounded by a majority language, it has still been influenced by English.",
+   "notes": {
+    "B": "Using English grammar with signs is Signed English, which is different from GSL.",
+    "C": "GSL is a separate language with its own grammar, not a signed copy of English.",
+    "D": "The book says English has still influenced GSL, as majority languages influence minority ones."
+   },
+   "difficulty": "medium",
+   "source": "Book p5"
+  },
+  {
+   "id": "dq-gsl1-0010",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "According to the course book, roughly what proportion of deaf people in Ghana use GSL?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Probably about 40%"
+    },
+    {
+     "label": "B",
+     "text": "Probably over 75%"
+    },
+    {
+     "label": "C",
+     "text": "Probably under 50%"
+    },
+    {
+     "label": "D",
+     "text": "Probably about 25%"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The book says data on Deaf users of GSL are scanty, but much more than half of deaf people use GSL, probably over 75%.",
+   "notes": {
+    "A": "40% is below half, but the book says much more than half use GSL.",
+    "C": "The book says much more than half, probably over 75%, not under half.",
+    "D": "The book says much more than half of deaf people use GSL, so 25% is far too low."
+   },
+   "difficulty": "medium",
+   "source": "Book p5"
+  },
+  {
+   "id": "dq-gsl1-0011",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "What is the official status of GSL in Ghana according to the course book?",
+   "options": [
+    {
+     "label": "A",
+     "text": "It is recognized only in schools for the deaf"
+    },
+    {
+     "label": "B",
+     "text": "It is one of Ghana's official national languages"
+    },
+    {
+     "label": "C",
+     "text": "It was made official by the Nursing Council"
+    },
+    {
+     "label": "D",
+     "text": "It is yet to be recognized as an official language"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "Both the introduction and the history section say GSL is yet to be recognized as an official language in Ghana, even though its use keeps growing. This is the book's position. In December 2025 the Minister of Education announced plans to make GSL an official language; ask the lecturer which answer the exam expects.",
+   "notes": {
+    "A": "The book does not describe any limited recognition for schools; GSL is simply not yet official.",
+    "B": "The book states GSL is not yet an official language of Ghana.",
+    "C": "The Nursing and Midwifery Council added GSL to its curriculum; it cannot make a language official."
+   },
+   "difficulty": "medium",
+   "source": "Book p5-6"
+  },
+  {
+   "id": "dq-gsl1-0012",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "The course site defines sign language as a visual means of communicating using:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Gestures, facial expressions and body language"
+    },
+    {
+     "label": "B",
+     "text": "Written words, pictures and lip-reading only"
+    },
+    {
+     "label": "C",
+     "text": "Spoken words supported by hand gestures"
+    },
+    {
+     "label": "D",
+     "text": "Hand signs alone, without any facial movement"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The lecturer's Week 2 notes define sign language as a visual means of communication using gestures, facial expressions and body language. Facial and body movements are part of the language, not extras.",
+   "notes": {
+    "B": "Sign language is visual and signed, not based on written words or lip-reading.",
+    "C": "Sign language does not need spoken words; it is a complete visual language.",
+    "D": "Facial expressions and body language are part of sign language, not left out."
+   },
+   "difficulty": "medium",
+   "source": "Course site Week 2"
+  },
+  {
+   "id": "dq-gsl1-0013",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "Which is NOT one of the reasons given for health students learning GSL?",
+   "options": [
+    {
+     "label": "A",
+     "text": "It is useful where the voice cannot be used"
+    },
+    {
+     "label": "B",
+     "text": "It replaces the need for interpreters in court"
+    },
+    {
+     "label": "C",
+     "text": "It breaks barriers between health workers and Deaf clients"
+    },
+    {
+     "label": "D",
+     "text": "It helps Ghana implement its disability policy"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The course site lists: breaking communication barriers with Deaf clients, helping implement disability policy, use where voice fails (noise, distance, voice problems), and having two ways to communicate. Court interpreting is not on the list.",
+   "notes": {
+    "A": "This is a listed reason: signing works in noise, over distance or with voice problems.",
+    "C": "This is a listed reason: GSL breaks barriers between health workers and Deaf clients.",
+    "D": "This is a listed reason: learning GSL helps Ghana implement its disability policy."
+   },
+   "difficulty": "hard",
+   "source": "Course site Week 2"
+  },
+  {
+   "id": "dq-gsl1-0014",
+   "type": "single-best",
+   "topicId": "gsl-sign-language-and-gsl-basics",
+   "subtopic": "",
+   "stem": "A nurse needs to communicate across a very noisy ward. Which benefit of knowing sign language does this show?",
+   "options": [
+    {
+     "label": "A",
+     "text": "It removes the need to learn Deaf culture"
+    },
+    {
+     "label": "B",
+     "text": "It works where the voice cannot be used"
+    },
+    {
+     "label": "C",
+     "text": "It helps implement national disability policy"
+    },
+    {
+     "label": "D",
+     "text": "It makes fingerspelling unnecessary"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The course site lists noisy environments, distance and voice problems as situations where sign language helps because speech cannot be used.",
+   "notes": {
+    "A": "Knowing signs does not remove the need to understand Deaf culture.",
+    "C": "Disability policy is a real reason for learning GSL, but noise is not about policy.",
+    "D": "Fingerspelling is still needed for names and technical words, noise or not."
+   },
+   "difficulty": "hard",
+   "source": "Course site Week 2"
+  },
+  {
+   "id": "dq-gsl1-0015",
+   "type": "single-best",
+   "topicId": "gsl-history-of-gsl",
+   "subtopic": "",
+   "stem": "Although Ghana was colonized by the British, the birth of sign language and deaf education in Ghana is credited to:",
+   "options": [
+    {
+     "label": "A",
+     "text": "The British"
+    },
+    {
+     "label": "B",
+     "text": "The French"
+    },
+    {
+     "label": "C",
+     "text": "The Dutch"
+    },
+    {
+     "label": "D",
+     "text": "The Americans"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The book notes the irony: Britain colonized Ghana, but sign language and deaf education in Ghana began with an American, Andrew Foster.",
+   "notes": {
+    "A": "Britain colonized Ghana, but the book credits deaf education to an American, not the British.",
+    "B": "The French are linked to ASL's history, but not to deaf education in Ghana.",
+    "C": "The Dutch are mentioned only for NGT; they did not start deaf education in Ghana."
+   },
+   "difficulty": "medium",
+   "source": "Book p6"
+  },
+  {
+   "id": "dq-gsl1-0016",
+   "type": "single-best",
+   "topicId": "gsl-history-of-gsl",
+   "subtopic": "",
+   "stem": "Who is called the \"Father of Sign Language in Ghana\"?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Dr Richard Adade"
+    },
+    {
+     "label": "B",
+     "text": "Dr Kwame Nkrumah"
+    },
+    {
+     "label": "C",
+     "text": "Dr Andrew Foster"
+    },
+    {
+     "label": "D",
+     "text": "Dr Thomas Gallaudet"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Andrew Foster, a black deaf American, started sign language and deaf education in Ghana, so the book calls him the Father of Sign Language in Ghana. Richard Adade is the author of the course book.",
+   "notes": {
+    "A": "Richard Adade wrote the course book; he is not the Father of Sign Language in Ghana.",
+    "B": "Kwame Nkrumah led Ghana's independence; he did not found deaf education.",
+    "D": "Thomas Gallaudet is linked to deaf education in America, not in Ghana."
+   },
+   "difficulty": "medium",
+   "source": "Book p6-7"
+  },
+  {
+   "id": "dq-gsl1-0017",
+   "type": "single-best",
+   "topicId": "gsl-history-of-gsl",
+   "subtopic": "",
+   "stem": "When did Andrew Foster come to Ghana?",
+   "options": [
+    {
+     "label": "A",
+     "text": "June 1957"
+    },
+    {
+     "label": "B",
+     "text": "March 1966"
+    },
+    {
+     "label": "C",
+     "text": "June 1960"
+    },
+    {
+     "label": "D",
+     "text": "March 1957"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The book says Foster came to Ghana in June 1957, shortly after independence. March 1957 is Ghana's independence date, which makes it a tempting wrong answer.",
+   "notes": {
+    "B": "1966 is far too late; Foster came in June 1957.",
+    "C": "The book gives 1957, not 1960, as the year Foster came to Ghana.",
+    "D": "March 1957 is Ghana's independence date; Foster arrived after independence, in June 1957."
+   },
+   "difficulty": "medium",
+   "source": "Book p6"
+  },
+  {
+   "id": "dq-gsl1-0018",
+   "type": "single-best",
+   "topicId": "gsl-history-of-gsl",
+   "subtopic": "",
+   "stem": "Which best describes Andrew Foster?",
+   "options": [
+    {
+     "label": "A",
+     "text": "A white hearing British missionary and teacher"
+    },
+    {
+     "label": "B",
+     "text": "A hearing American doctor working in Accra"
+    },
+    {
+     "label": "C",
+     "text": "A black deaf American with three university degrees"
+    },
+    {
+     "label": "D",
+     "text": "A Ghanaian deaf teacher trained in Britain"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Foster was a black deaf American. When it became known that he was an educated deaf man with three university degrees, he was given the respect needed to carry out his plans.",
+   "notes": {
+    "A": "Foster was black, deaf and American, not a white hearing British missionary.",
+    "B": "Foster was deaf, not hearing, and he was an educator, not a doctor.",
+    "D": "Foster was American, not Ghanaian, and taught with ASL, not British sign language."
+   },
+   "difficulty": "medium",
+   "source": "Book p6"
+  },
+  {
+   "id": "dq-gsl1-0019",
+   "type": "single-best",
+   "topicId": "gsl-history-of-gsl",
+   "subtopic": "",
+   "stem": "What challenge did Andrew Foster first face when he tried to start a school for the deaf?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The government refused to allow any deaf school"
+    },
+    {
+     "label": "B",
+     "text": "Officials said there were few deaf children"
+    },
+    {
+     "label": "C",
+     "text": "Deaf children could not learn sign language"
+    },
+    {
+     "label": "D",
+     "text": "Teachers refused to learn American Sign Language"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The ministries told Foster there were not many deaf children to start a school. It was later revealed that hundreds of deaf children were being hidden by their families.",
+   "notes": {
+    "A": "The book does not say the government refused; officials only said there were few deaf children.",
+    "C": "Deaf children could learn sign language; the problem was finding them.",
+    "D": "The book does not mention teachers refusing to learn ASL."
+   },
+   "difficulty": "medium",
+   "source": "Book p6"
+  },
+  {
+   "id": "dq-gsl1-0020",
+   "type": "single-best",
+   "topicId": "gsl-history-of-gsl",
+   "subtopic": "",
+   "stem": "Why were many deaf children hidden when Foster arrived in Ghana?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Doctors advised that they stay indoors"
+    },
+    {
+     "label": "B",
+     "text": "Families wanted them to learn spoken language"
+    },
+    {
+     "label": "C",
+     "text": "The law did not allow deaf children in school"
+    },
+    {
+     "label": "D",
+     "text": "Families feared stigma from society"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The book explains that hundreds of deaf children had been concealed by their families because of fear of stigma from society.",
+   "notes": {
+    "A": "The book does not say doctors advised hiding them; stigma was the reason.",
+    "B": "Families hid the children out of fear of stigma, not to teach them speech.",
+    "C": "The book does not mention any law keeping deaf children out of school."
+   },
+   "difficulty": "medium",
+   "source": "Book p6"
+  },
+  {
+   "id": "dq-gsl1-0021",
+   "type": "single-best",
+   "topicId": "gsl-history-of-gsl",
+   "subtopic": "",
+   "stem": "Which sign language did Andrew Foster use to teach the deaf in Ghana?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Signed English"
+    },
+    {
+     "label": "B",
+     "text": "American Sign Language"
+    },
+    {
+     "label": "C",
+     "text": "French Sign Language"
+    },
+    {
+     "label": "D",
+     "text": "British Sign Language"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "Because Foster was American, he taught using American Sign Language. That is why GSL is still influenced by ASL, with small variations from local culture.",
+   "notes": {
+    "A": "Signed English is English grammar with signs; Foster used ASL.",
+    "C": "French Sign Language is an ancestor of ASL, but Foster taught ASL itself.",
+    "D": "Ghana was a British colony, but Foster, being American, did not use BSL."
+   },
+   "difficulty": "medium",
+   "source": "Book p6; Course site Week 2"
+  },
+  {
+   "id": "dq-gsl1-0022",
+   "type": "single-best",
+   "topicId": "gsl-history-of-gsl",
+   "subtopic": "",
+   "stem": "How did Andrew Foster die?",
+   "options": [
+    {
+     "label": "A",
+     "text": "In a plane crash in 1977"
+    },
+    {
+     "label": "B",
+     "text": "In a road accident in 1987"
+    },
+    {
+     "label": "C",
+     "text": "In a plane crash in 1987"
+    },
+    {
+     "label": "D",
+     "text": "From illness in 1997"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "The book states that Andrew Foster died in a plane crash in 1987. After his death, GSL gained wider recognition.",
+   "notes": {
+    "A": "The crash was in 1987, not 1977.",
+    "B": "The book says a plane crash, not a road accident.",
+    "D": "Foster died in a plane crash in 1987, not from illness in 1997."
+   },
+   "difficulty": "medium",
+   "source": "Book p6"
+  },
+  {
+   "id": "dq-gsl1-0023",
+   "type": "single-best",
+   "topicId": "gsl-history-of-gsl",
+   "subtopic": "",
+   "stem": "Which body recently added sign language to its curriculum to raise recognition of GSL?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The Nursing and Midwifery Council"
+    },
+    {
+     "label": "B",
+     "text": "The Ghana Medical and Dental Council"
+    },
+    {
+     "label": "C",
+     "text": "The National Commission on Culture"
+    },
+    {
+     "label": "D",
+     "text": "The Ghana Education Service Council"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The book says the Nursing and Midwifery Council recently added sign language to its curriculum to heighten recognition of the language.",
+   "notes": {
+    "B": "The book names the Nursing and Midwifery Council, not the Medical and Dental Council.",
+    "C": "The National Commission on Culture is not mentioned in the book's history section.",
+    "D": "The Ghana Education Service is not named as adding sign language to a curriculum."
+   },
+   "difficulty": "medium",
+   "source": "Book p6"
+  },
+  {
+   "id": "dq-gsl1-0024",
+   "type": "single-best",
+   "topicId": "gsl-history-of-gsl",
+   "subtopic": "",
+   "stem": "According to the book, what most importantly ensured that GSL did not go extinct?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The establishment of deaf schools across Ghana"
+    },
+    {
+     "label": "B",
+     "text": "Its adoption as an official language of Ghana"
+    },
+    {
+     "label": "C",
+     "text": "Its inclusion in all secondary school syllabi"
+    },
+    {
+     "label": "D",
+     "text": "Its use in national television news"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The book says the establishment of deaf schools across the nation played the key role in keeping the language alive.",
+   "notes": {
+    "B": "GSL is still not an official language, so official status could not have saved it.",
+    "C": "GSL is not in all secondary school syllabi; deaf schools kept it alive.",
+    "D": "Television is not mentioned; the book credits the deaf schools."
+   },
+   "difficulty": "medium",
+   "source": "Book p7"
+  },
+  {
+   "id": "dq-gsl1-0025",
+   "type": "single-best",
+   "topicId": "gsl-deaf-culture-and-views-of-deafness",
+   "subtopic": "",
+   "stem": "According to the book, what is the relationship between sign language and Deaf culture?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The language replaces the need for a culture"
+    },
+    {
+     "label": "B",
+     "text": "The culture is responsible for the life of the language"
+    },
+    {
+     "label": "C",
+     "text": "The language exists separately from the culture"
+    },
+    {
+     "label": "D",
+     "text": "The culture depends only on hearing interpreters"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "Sign language binds the Deaf community and helps maintain the culture, but the book says it is the culture that is responsible for the life of the language.",
+   "notes": {
+    "A": "The language does not replace culture; it helps maintain the culture.",
+    "C": "The book links the two closely: the culture keeps the language alive.",
+    "D": "Interpreters are not what keeps Deaf culture alive; the community and its culture do."
+   },
+   "difficulty": "medium",
+   "source": "Book p7"
+  },
+  {
+   "id": "dq-gsl1-0026",
+   "type": "single-best",
+   "topicId": "gsl-deaf-culture-and-views-of-deafness",
+   "subtopic": "",
+   "stem": "Writing \"Deaf\" with a capital D refers to:",
+   "options": [
+    {
+     "label": "A",
+     "text": "A person who is hard of hearing"
+    },
+    {
+     "label": "B",
+     "text": "The medical degree of hearing loss"
+    },
+    {
+     "label": "C",
+     "text": "A person who became deaf after birth"
+    },
+    {
+     "label": "D",
+     "text": "Deaf people as a cultural group"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "Capital-D \"Deaf\" identifies people as a cultural group rather than describing a medical condition. Lower-case \"deaf\" is used for the hearing loss (the impairment).",
+   "notes": {
+    "A": "Hard of hearing describes the degree of loss, not the cultural Deaf identity.",
+    "B": "Capital-D Deaf is a cultural identity, not a medical measure of hearing loss.",
+    "C": "Capital-D Deaf is about culture, not about when someone became deaf."
+   },
+   "difficulty": "medium",
+   "source": "Book p7"
+  },
+  {
+   "id": "dq-gsl1-0027",
+   "type": "single-best",
+   "topicId": "gsl-deaf-culture-and-views-of-deafness",
+   "subtopic": "",
+   "stem": "Writing \"deaf\" with a lower-case d is used to describe:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Pride in a Deaf identity"
+    },
+    {
+     "label": "B",
+     "text": "The impairment of hearing loss"
+    },
+    {
+     "label": "C",
+     "text": "Membership of the Deaf community"
+    },
+    {
+     "label": "D",
+     "text": "A person who uses sign language"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "Lower-case \"deaf\" is a label for the impairment (hearing loss). Capital-D \"Deaf\" is the cultural identity.",
+   "notes": {
+    "A": "Pride in a Deaf identity is part of capital-D Deaf culture.",
+    "C": "Membership of the Deaf community is shown by capital-D Deaf.",
+    "D": "Using sign language links to the cultural (capital-D) identity, not the lower-case label."
+   },
+   "difficulty": "medium",
+   "source": "Book p7"
+  },
+  {
+   "id": "dq-gsl1-0028",
+   "type": "single-best",
+   "topicId": "gsl-deaf-culture-and-views-of-deafness",
+   "subtopic": "",
+   "stem": "How do members of the Deaf community tend to view deafness?",
+   "options": [
+    {
+     "label": "A",
+     "text": "As a difference in human experience"
+    },
+    {
+     "label": "B",
+     "text": "As a disease that should be treated"
+    },
+    {
+     "label": "C",
+     "text": "As a handicap that limits learning"
+    },
+    {
+     "label": "D",
+     "text": "As a disability that needs a cure"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The book says Deaf community members tend to see deafness as a difference in human experience, not a disability or disease, and many take pride in their Deaf identity.",
+   "notes": {
+    "B": "The Deaf community does not see deafness as a disease; that is a medical framing.",
+    "C": "The book says the community sees deafness as a difference, not a handicap.",
+    "D": "Seeing deafness as needing a cure is the medical view, which the Deaf community rejects."
+   },
+   "difficulty": "medium",
+   "source": "Book p7"
+  },
+  {
+   "id": "dq-gsl1-0029",
+   "type": "single-best",
+   "topicId": "gsl-deaf-culture-and-views-of-deafness",
+   "subtopic": "",
+   "stem": "Which feature makes Deaf culture different from most other cultures?",
+   "options": [
+    {
+     "label": "A",
+     "text": "A person may join it later in life"
+    },
+    {
+     "label": "B",
+     "text": "Its members must be born into it"
+    },
+    {
+     "label": "C",
+     "text": "It does not use any shared language"
+    },
+    {
+     "label": "D",
+     "text": "It has no shared history or values"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "Unlike most cultures, a deaf person may join the Deaf community later in life rather than being born into it, for example after losing hearing or meeting other Deaf people.",
+   "notes": {
+    "B": "The book says the opposite: unlike other cultures, you need not be born into Deaf culture.",
+    "C": "Deaf culture is built around a shared language: sign language.",
+    "D": "Deaf culture does have shared history, values, art and institutions."
+   },
+   "difficulty": "medium",
+   "source": "Book p7"
+  },
+  {
+   "id": "dq-gsl1-0030",
+   "type": "single-best",
+   "topicId": "gsl-deaf-culture-and-views-of-deafness",
+   "subtopic": "",
+   "stem": "Which view encourages surgery and may urge parents not to learn sign language?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The educational view"
+    },
+    {
+     "label": "B",
+     "text": "The social view"
+    },
+    {
+     "label": "C",
+     "text": "The medical view"
+    },
+    {
+     "label": "D",
+     "text": "The cultural-linguistic view"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "The medical view is linked with doctors. It encourages surgery and may tell parents not to learn sign language, believing it will distract the child from developing hearing and speech skills.",
+   "notes": {
+    "A": "The book describes three views: medical, social and cultural-linguistic; there is no educational view.",
+    "B": "The social view offers accommodations such as interpreters; it does not push surgery.",
+    "D": "The cultural-linguistic view supports sign language and Deaf culture, the opposite of this."
+   },
+   "difficulty": "medium",
+   "source": "Book p8"
+  },
+  {
+   "id": "dq-gsl1-0031",
+   "type": "single-best",
+   "topicId": "gsl-deaf-culture-and-views-of-deafness",
+   "subtopic": "",
+   "stem": "Under the medical view, why might parents be told not to learn sign language?",
+   "options": [
+    {
+     "label": "A",
+     "text": "It may distract the child from speech skills"
+    },
+    {
+     "label": "B",
+     "text": "It has no grammar of its own"
+    },
+    {
+     "label": "C",
+     "text": "It is too difficult for hearing parents"
+    },
+    {
+     "label": "D",
+     "text": "It is not used in Ghanaian schools"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The medical view believes signing will distract the deaf child from developing his or her auditory and speech skills, so it pushes surgery and speech instead.",
+   "notes": {
+    "B": "The medical view's reason is about speech development, not claims about grammar.",
+    "C": "Difficulty for parents is not the reason the medical view gives.",
+    "D": "The medical view's reason is about speech, not where sign language is used."
+   },
+   "difficulty": "medium",
+   "source": "Book p8"
+  },
+  {
+   "id": "dq-gsl1-0032",
+   "type": "single-best",
+   "topicId": "gsl-deaf-culture-and-views-of-deafness",
+   "subtopic": "",
+   "stem": "Which view welcomes Deaf people into the hearing world and provides accommodations such as interpreters?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The social view"
+    },
+    {
+     "label": "B",
+     "text": "The medical view"
+    },
+    {
+     "label": "C",
+     "text": "The cultural-linguistic view"
+    },
+    {
+     "label": "D",
+     "text": "The religious view"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The social view brings Deaf people into the hearing world with accommodations like interpreters. Critics say it puts the duty on the Deaf person to fit into a hearing society.",
+   "notes": {
+    "B": "The medical view focuses on surgery and speech, not on interpreters.",
+    "C": "The cultural-linguistic view stresses a Deaf minority culture, not fitting into the hearing world.",
+    "D": "The book's three views are medical, social and cultural-linguistic; there is no religious view."
+   },
+   "difficulty": "medium",
+   "source": "Book p8"
+  },
+  {
+   "id": "dq-gsl1-0033",
+   "type": "single-best",
+   "topicId": "gsl-deaf-culture-and-views-of-deafness",
+   "subtopic": "",
+   "stem": "What is the main criticism of the social view of Deaf people?",
+   "options": [
+    {
+     "label": "A",
+     "text": "It leaves the Deaf person to fit into hearing society"
+    },
+    {
+     "label": "B",
+     "text": "It treats Deaf people as a minority culture"
+    },
+    {
+     "label": "C",
+     "text": "It refuses to provide sign language interpreters"
+    },
+    {
+     "label": "D",
+     "text": "It forces every deaf child to undergo surgery"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "Detractors say the social view fails to understand Deaf culture and treats it as the Deaf individual's duty to find their own way into a mainly hearing society.",
+   "notes": {
+    "B": "Treating Deaf people as a minority culture is the cultural-linguistic view.",
+    "C": "The social view does provide interpreters; that is its main feature.",
+    "D": "Pushing surgery is the medical view, not the social view."
+   },
+   "difficulty": "medium",
+   "source": "Book p8"
+  },
+  {
+   "id": "dq-gsl1-0034",
+   "type": "single-best",
+   "topicId": "gsl-deaf-culture-and-views-of-deafness",
+   "subtopic": "",
+   "stem": "Which view recognizes Deaf people as a minority culture with their own language?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The medical view"
+    },
+    {
+     "label": "B",
+     "text": "The social view"
+    },
+    {
+     "label": "C",
+     "text": "The cultural-linguistic view"
+    },
+    {
+     "label": "D",
+     "text": "The rehabilitation-based view"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "The cultural-linguistic view sees Deaf people as a minority with their own language and culture, and supports their right to pass these on to future generations.",
+   "notes": {
+    "A": "The medical view sees deafness as something to fix with surgery and speech.",
+    "B": "The social view tries to fit Deaf people into the hearing world.",
+    "D": "The book's three views are medical, social and cultural-linguistic; there is no rehabilitation view."
+   },
+   "difficulty": "medium",
+   "source": "Book p8"
+  },
+  {
+   "id": "dq-gsl1-0035",
+   "type": "single-best",
+   "topicId": "gsl-deaf-culture-and-views-of-deafness",
+   "subtopic": "",
+   "stem": "According to the book, identifying as culturally Deaf has been shown to:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Lower self-esteem in deaf people"
+    },
+    {
+     "label": "B",
+     "text": "Reduce contact with deaf peers"
+    },
+    {
+     "label": "C",
+     "text": "Slow down language development"
+    },
+    {
+     "label": "D",
+     "text": "Contribute positively to self-esteem"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "Being involved in the Deaf community and identifying as Deaf boosts self-esteem. Deaf people forced to conform to the hearing world tend to have lower self-esteem.",
+   "notes": {
+    "A": "The book says being forced to conform to the hearing world lowers self-esteem, not Deaf identity.",
+    "B": "Identifying as Deaf increases involvement with the Deaf community, not less contact.",
+    "C": "The book links Deaf identity with better self-esteem, not slower language development."
+   },
+   "difficulty": "medium",
+   "source": "Book p8"
+  },
+  {
+   "id": "dq-gsl1-0036",
+   "type": "single-best",
+   "topicId": "gsl-deaf-culture-and-views-of-deafness",
+   "subtopic": "",
+   "stem": "Deaf culture is recognized under which international provision?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Article 24(1), African Charter on Human and Peoples' Rights"
+    },
+    {
+     "label": "B",
+     "text": "Article 30(4), UN Convention on Rights of Persons with Disabilities"
+    },
+    {
+     "label": "C",
+     "text": "Article 13(2), UN Convention on the Rights of the Child"
+    },
+    {
+     "label": "D",
+     "text": "Article 30(4), UN Universal Declaration of Human Rights"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The book cites Article 30, Paragraph 4 of the UN Convention on the Rights of Persons with Disabilities, which entitles persons with disabilities to recognition of their cultural and linguistic identity, including sign languages and deaf culture.",
+   "notes": {
+    "A": "The African Charter is not cited; the book names the UN Disability Convention.",
+    "C": "The Rights of the Child Convention is not the source the book cites.",
+    "D": "The Universal Declaration is a different document; Article 30(4) is in the Disability Convention."
+   },
+   "difficulty": "medium",
+   "source": "Book p8"
+  },
+  {
+   "id": "dq-gsl1-0037",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "How many handshapes are used in the GSL manual alphabet?",
+   "options": [
+    {
+     "label": "A",
+     "text": "24"
+    },
+    {
+     "label": "B",
+     "text": "22"
+    },
+    {
+     "label": "C",
+     "text": "26"
+    },
+    {
+     "label": "D",
+     "text": "20"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "There are 26 letter signs (the same as the English alphabet) but only 22 handshapes, because some letters share a handshape and differ by orientation or movement.",
+   "notes": {
+    "A": "24 is not the book's figure; the GSL alphabet uses 22 handshapes.",
+    "C": "26 is the number of letters, not handshapes; some letters share a handshape.",
+    "D": "20 is too few; the book gives 22 handshapes."
+   },
+   "difficulty": "medium",
+   "source": "Book p9"
+  },
+  {
+   "id": "dq-gsl1-0038",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "If several GSL letters share the same handshape, how are they told apart?",
+   "options": [
+    {
+     "label": "A",
+     "text": "By using both hands"
+    },
+    {
+     "label": "B",
+     "text": "By location and facial expression"
+    },
+    {
+     "label": "C",
+     "text": "By the speed of signing"
+    },
+    {
+     "label": "D",
+     "text": "By orientation and movement"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "Letters such as H and U, or K and P, use the same handshape and are distinguished by palm orientation and movement.",
+   "notes": {
+    "A": "The manual alphabet is signed with one hand, not both.",
+    "B": "Location and facial expression do not separate letters that share a handshape.",
+    "C": "Speed does not distinguish letters; orientation and movement do."
+   },
+   "difficulty": "medium",
+   "source": "Book p9"
+  },
+  {
+   "id": "dq-gsl1-0039",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "Which pair of letters shares the same handshape in the GSL manual alphabet?",
+   "options": [
+    {
+     "label": "A",
+     "text": "K and P"
+    },
+    {
+     "label": "B",
+     "text": "M and W"
+    },
+    {
+     "label": "C",
+     "text": "P and D"
+    },
+    {
+     "label": "D",
+     "text": "K and B"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The book lists H/U, K/P, G/L and I/J as pairs sharing a handshape, told apart by orientation and movement.",
+   "notes": {
+    "B": "M and W are not listed as sharing a handshape.",
+    "C": "P pairs with K in the book's list, not with D.",
+    "D": "K and B do not share a handshape in the book's list."
+   },
+   "difficulty": "medium",
+   "source": "Book p9"
+  },
+  {
+   "id": "dq-gsl1-0040",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "Which two letters of the GSL manual alphabet involve motion?",
+   "options": [
+    {
+     "label": "A",
+     "text": "H and Z"
+    },
+    {
+     "label": "B",
+     "text": "J and U"
+    },
+    {
+     "label": "C",
+     "text": "J and Z"
+    },
+    {
+     "label": "D",
+     "text": "Z and Y"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "J and Z are the letters that involve motion. U is sometimes signed with a slight motion, which makes it a tempting distractor.",
+   "notes": {
+    "A": "H is not a motion letter; it shares a handshape with U.",
+    "B": "U is sometimes signed with slight motion, but the letters that involve motion are J and Z.",
+    "D": "Y is not listed as a motion letter; only J and Z are."
+   },
+   "difficulty": "medium",
+   "source": "Book p9"
+  },
+  {
+   "id": "dq-gsl1-0041",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "Which hand is normally used to sign the manual alphabet?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Both hands together"
+    },
+    {
+     "label": "B",
+     "text": "Always the right hand, for everyone"
+    },
+    {
+     "label": "C",
+     "text": "The signer's dominant hand"
+    },
+    {
+     "label": "D",
+     "text": "Always the left hand, for everyone"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "The alphabet can be signed with either hand but normally with the dominant one: right for right-handers, left for left-handers.",
+   "notes": {
+    "A": "The manual alphabet is signed with one hand, not both hands together.",
+    "B": "Left-handers use their left hand, so it is not always the right hand.",
+    "D": "Right-handers use their right hand, so it is not always the left hand."
+   },
+   "difficulty": "medium",
+   "source": "Book p9"
+  },
+  {
+   "id": "dq-gsl1-0042",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "What is the main purpose of the manual alphabet?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Showing the tense of every signed sentence"
+    },
+    {
+     "label": "B",
+     "text": "Correct meaning in technical words and titles"
+    },
+    {
+     "label": "C",
+     "text": "Marking yes/no and WH questions clearly"
+    },
+    {
+     "label": "D",
+     "text": "Replacing the signs for all everyday words"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The manual alphabet enhances communication and ensures the correct meaning in technical language, titles and the correct mode of address.",
+   "notes": {
+    "A": "Tense is shown with time signs, not with the manual alphabet.",
+    "C": "Questions are marked with facial expressions, not the manual alphabet.",
+    "D": "Fingerspelling does not replace everyday signs; it supports them."
+   },
+   "difficulty": "medium",
+   "source": "Book p9"
+  },
+  {
+   "id": "dq-gsl1-0043",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "Fingerspelling is mainly used for:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Common everyday verbs and nouns"
+    },
+    {
+     "label": "B",
+     "text": "Names, places and technical words"
+    },
+    {
+     "label": "C",
+     "text": "Showing the plural form of nouns"
+    },
+    {
+     "label": "D",
+     "text": "Asking WH questions politely"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "Fingerspelling spells out words letter by letter, for example a person's name, a place or a technical word. Beginners also use it to ask \"sign how?\" for new words.",
+   "notes": {
+    "A": "Everyday verbs and nouns usually have their own signs, so they are not fingerspelled.",
+    "C": "Plurals are shown with methods like quantifiers and reduplication, not fingerspelling.",
+    "D": "WH questions use WH signs and lowered eyebrows, not fingerspelling."
+   },
+   "difficulty": "medium",
+   "source": "Book p9"
+  },
+  {
+   "id": "dq-gsl1-0044",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "According to the fingerspelling rules, when may you bounce your hand between letters?",
+   "options": [
+    {
+     "label": "A",
+     "text": "When a letter appears twice in a row"
+    },
+    {
+     "label": "B",
+     "text": "When the viewer looks confused"
+    },
+    {
+     "label": "C",
+     "text": "When spelling a person's name"
+    },
+    {
+     "label": "D",
+     "text": "When spelling a very long word"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The first rule says don't bounce or punch your hand with each letter, unless a letter appears twice in a row. Otherwise keep the hand steady in one point.",
+   "notes": {
+    "B": "A confused viewer calls for slower, clearer spelling, not bouncing.",
+    "C": "Names are spelled with a steady hand; there is no bouncing rule for names.",
+    "D": "Word length does not allow bouncing; only a double letter does."
+   },
+   "difficulty": "medium",
+   "source": "Book p10"
+  },
+  {
+   "id": "dq-gsl1-0045",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "While fingerspelling, where should your eyes be?",
+   "options": [
+    {
+     "label": "A",
+     "text": "On the viewer, keeping eye contact"
+    },
+    {
+     "label": "B",
+     "text": "On the ceiling, to aid recall"
+    },
+    {
+     "label": "C",
+     "text": "On your hand, checking each letter"
+    },
+    {
+     "label": "D",
+     "text": "On the floor, to avoid distraction"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "Rule 2: don't look at your hand when fingerspelling; keep eye contact with your viewers.",
+   "notes": {
+    "B": "You should keep eye contact, not look away at the ceiling.",
+    "C": "Rule 2 says don't look at your hand while fingerspelling.",
+    "D": "You should keep eye contact, not look at the floor."
+   },
+   "difficulty": "medium",
+   "source": "Book p10"
+  },
+  {
+   "id": "dq-gsl1-0046",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "Which letters are allowed a change in palm orientation while fingerspelling?",
+   "options": [
+    {
+     "label": "A",
+     "text": "L, M, N, R and S"
+    },
+    {
+     "label": "B",
+     "text": "G, H, J, P and Q"
+    },
+    {
+     "label": "C",
+     "text": "B, C, D, F and K"
+    },
+    {
+     "label": "D",
+     "text": "A, E, I, O and U"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "Rule 3 says keep the palm facing outward, but some letters (G, H, J, P, Q) need a different orientation; keep that change minimal.",
+   "notes": {
+    "A": "These letters keep the usual outward palm; they are not the listed exceptions.",
+    "C": "These letters keep the usual outward palm; G, H, J, P and Q are the exceptions.",
+    "D": "The vowels are not the letters listed as needing a different orientation."
+   },
+   "difficulty": "medium",
+   "source": "Book p10"
+  },
+  {
+   "id": "dq-gsl1-0047",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "When fingerspelling more than one word, you should:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Switch hands for each new word"
+    },
+    {
+     "label": "B",
+     "text": "Use the same hand throughout"
+    },
+    {
+     "label": "C",
+     "text": "Use both hands at once"
+    },
+    {
+     "label": "D",
+     "text": "Move the hand sideways"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "Rule 4: use the same hand to fingerspell more than one word; don't switch between right and left hands.",
+   "notes": {
+    "A": "Rule 4 says don't switch between right and left hands.",
+    "C": "Fingerspelling uses one hand, not both.",
+    "D": "Rule 5 says don't move the hand horizontally; keep it in one spot."
+   },
+   "difficulty": "medium",
+   "source": "Book p10"
+  },
+  {
+   "id": "dq-gsl1-0048",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "Why should you not block your face when fingerspelling?",
+   "options": [
+    {
+     "label": "A",
+     "text": "It makes the letters look reversed"
+    },
+    {
+     "label": "B",
+     "text": "It slows the overall speed of spelling"
+    },
+    {
+     "label": "C",
+     "text": "It hides facial expression and eye contact"
+    },
+    {
+     "label": "D",
+     "text": "It changes the shapes of the letters"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Rule 6: blocking your face blocks your facial expression and eye contact with the viewer, which carry meaning in sign language.",
+   "notes": {
+    "A": "Blocking the face does not reverse letters; it hides facial expression.",
+    "B": "The rule is about visibility of the face, not spelling speed.",
+    "D": "Blocking the face does not change handshapes; it hides expression and eye contact."
+   },
+   "difficulty": "medium",
+   "source": "Book p10"
+  },
+  {
+   "id": "dq-gsl1-0049",
+   "type": "single-best",
+   "topicId": "gsl-manual-alphabet-and-fingerspelling",
+   "subtopic": "",
+   "stem": "Which advice about fingerspelling speed is correct?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Speed up when introducing a new word"
+    },
+    {
+     "label": "B",
+     "text": "Keep exactly the same speed every time"
+    },
+    {
+     "label": "C",
+     "text": "Start slowly, then gradually increase pace"
+    },
+    {
+     "label": "D",
+     "text": "Spell fast so the word is not forgotten"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Rule 8: start slowly, especially the first time you introduce a word, perhaps pausing slightly between letters, then gradually increase the pace. The book adds that it is better to be slow and understood than fast and sloppy.",
+   "notes": {
+    "A": "New words should be spelled more slowly, not faster.",
+    "B": "You may gradually increase the pace, so the speed need not stay fixed.",
+    "D": "The book says slow and understood is better than fast and sloppy."
+   },
+   "difficulty": "medium",
+   "source": "Book p10"
+  },
+  {
+   "id": "dq-gsl1-0050",
+   "type": "single-best",
+   "topicId": "gsl-indexing-and-possession",
+   "subtopic": "",
+   "stem": "Pointing your index finger at a person who is in, or not in, the signing area is called:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Fingerspelling"
+    },
+    {
+     "label": "B",
+     "text": "Initialization"
+    },
+    {
+     "label": "C",
+     "text": "Classifying"
+    },
+    {
+     "label": "D",
+     "text": "Indexing"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "Indexing is pointing with the index finger to a person, present or absent. It is how pronouns are signed in GSL.",
+   "notes": {
+    "A": "Fingerspelling spells letters; pointing with the index finger is indexing.",
+    "B": "Initialization uses a first-letter handshape; it is not pointing.",
+    "C": "Classifiers are handshapes for categories of objects, not pointing to people."
+   },
+   "difficulty": "medium",
+   "source": "Book p20"
+  },
+  {
+   "id": "dq-gsl1-0051",
+   "type": "single-best",
+   "topicId": "gsl-indexing-and-possession",
+   "subtopic": "",
+   "stem": "A signer spells an absent friend's name, then points to a spot in space for him. That spot is called:",
+   "options": [
+    {
+     "label": "A",
+     "text": "An absent referent"
+    },
+    {
+     "label": "B",
+     "text": "A present referent"
+    },
+    {
+     "label": "C",
+     "text": "A name sign"
+    },
+    {
+     "label": "D",
+     "text": "A classifier"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "If the person is not there, you identify them (by name, name sign, etc.) and index them to a point in space. That point is an absent referent, and you point back to it each time you mention them.",
+   "notes": {
+    "B": "A present referent is someone actually in the signing area.",
+    "C": "A name sign may identify the person, but the point in space is the referent.",
+    "D": "A classifier represents a category of objects, not a set-up point for a person."
+   },
+   "difficulty": "hard",
+   "source": "Book p20"
+  },
+  {
+   "id": "dq-gsl1-0052",
+   "type": "single-best",
+   "topicId": "gsl-indexing-and-possession",
+   "subtopic": "",
+   "stem": "How do GSL personal pronouns show possession (e.g. \"me\" → \"my\")?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The palm orientation is reversed"
+    },
+    {
+     "label": "B",
+     "text": "The index finger changes to a flat hand"
+    },
+    {
+     "label": "C",
+     "text": "The eyebrows are raised during the sign"
+    },
+    {
+     "label": "D",
+     "text": "The sign is repeated twice quickly"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "Personal pronouns become possessive by changing the handshape from an index finger to a flat hand, e.g. MY/MINE is a flat palm on the chest.",
+   "notes": {
+    "A": "Reversing orientation is used for negation (e.g. LIKE → DON'T LIKE), not possession.",
+    "C": "Raised eyebrows mark yes/no questions, not possession.",
+    "D": "Repeating a sign is used for plurals (reduplication), not possession."
+   },
+   "difficulty": "medium",
+   "source": "Book p20"
+  },
+  {
+   "id": "dq-gsl1-0053",
+   "type": "single-best",
+   "topicId": "gsl-indexing-and-possession",
+   "subtopic": "",
+   "stem": "How is THEIRS signed in GSL?",
+   "options": [
+    {
+     "label": "A",
+     "text": "A flat palm is placed on the chest"
+    },
+    {
+     "label": "B",
+     "text": "An index finger sweeps across the group"
+    },
+    {
+     "label": "C",
+     "text": "A flat palm makes a sweeping motion"
+    },
+    {
+     "label": "D",
+     "text": "A flat palm faces one single person"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Possession uses a flat hand. MINE is a flat palm on the chest, HIS/HERS is a flat palm toward the person, and THEIRS is a sweeping palm showing who is meant.",
+   "notes": {
+    "A": "A flat palm on the chest means MY/MINE, not THEIRS.",
+    "B": "Possession uses a flat hand; an index finger is for pronouns like THEM.",
+    "D": "A flat palm toward one person is HIS/HERS."
+   },
+   "difficulty": "medium",
+   "source": "Book p20"
+  },
+  {
+   "id": "dq-gsl1-0054",
+   "type": "single-best",
+   "topicId": "gsl-questions-and-facial-expressions",
+   "subtopic": "",
+   "stem": "What is the facial expression for a yes/no question in GSL?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Lowered eyebrows with a frown"
+    },
+    {
+     "label": "B",
+     "text": "Puffed cheeks with a head tilt back"
+    },
+    {
+     "label": "C",
+     "text": "Raised eyebrows with widened eyes"
+    },
+    {
+     "label": "D",
+     "text": "A shaking head with closed eyes"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Yes/no questions are marked by raising the eyebrows, widening the eyes and possibly tilting the head/body forward. Lowered eyebrows mark WH questions.",
+   "notes": {
+    "A": "Lowered eyebrows mark WH questions, not yes/no questions.",
+    "B": "The book does not describe puffed cheeks or tilting back for yes/no questions.",
+    "D": "Shaking the head marks negation; the eyes should be widened, not closed."
+   },
+   "difficulty": "medium",
+   "source": "Book p25"
+  },
+  {
+   "id": "dq-gsl1-0055",
+   "type": "single-best",
+   "topicId": "gsl-questions-and-facial-expressions",
+   "subtopic": "",
+   "stem": "What is the facial expression for a WH question (who, what, where…)?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Shoulders raised with a head tilt"
+    },
+    {
+     "label": "B",
+     "text": "A nod of the head with a smile"
+    },
+    {
+     "label": "C",
+     "text": "Eyebrows raised with eyes wide open"
+    },
+    {
+     "label": "D",
+     "text": "Eyebrows lowered (\"eyebrows down\")"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "Questions needing more than a yes/no answer use the \"eyebrows down\" expression. Raised eyebrows are for yes/no questions.",
+   "notes": {
+    "A": "Shoulder raising is a general non-manual marker, not the WH question expression.",
+    "B": "A nod accompanies a YES answer; it does not mark a WH question.",
+    "C": "Raised eyebrows and wide eyes are for yes/no questions."
+   },
+   "difficulty": "medium",
+   "source": "Book p25"
+  },
+  {
+   "id": "dq-gsl1-0056",
+   "type": "single-best",
+   "topicId": "gsl-questions-and-facial-expressions",
+   "subtopic": "",
+   "stem": "Which of these questions would be signed with lowered eyebrows?",
+   "options": [
+    {
+     "label": "A",
+     "text": "YOUR FRIEND WHERE"
+    },
+    {
+     "label": "B",
+     "text": "YOU STUDENT NURSE"
+    },
+    {
+     "label": "C",
+     "text": "TEACHER SAD TODAY"
+    },
+    {
+     "label": "D",
+     "text": "YOU HAPPY NOW"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "WHERE makes it a WH question, which uses lowered eyebrows. The other three are yes/no questions, signed with raised eyebrows.",
+   "notes": {
+    "B": "\"Are you a student nurse?\" is a yes/no question, so it takes raised eyebrows.",
+    "C": "\"Is the teacher sad today?\" is a yes/no question, so it takes raised eyebrows.",
+    "D": "\"Are you happy now?\" is a yes/no question, so it takes raised eyebrows."
+   },
+   "difficulty": "hard",
+   "source": "Book p25, p34"
+  },
+  {
+   "id": "dq-gsl1-0057",
+   "type": "single-best",
+   "topicId": "gsl-questions-and-facial-expressions",
+   "subtopic": "",
+   "stem": "Which of these questions would be signed with raised eyebrows?",
+   "options": [
+    {
+     "label": "A",
+     "text": "YOU FROM KUMASI"
+    },
+    {
+     "label": "B",
+     "text": "YOUR ANSWER WHAT"
+    },
+    {
+     "label": "C",
+     "text": "MY BIG BOOK WHERE"
+    },
+    {
+     "label": "D",
+     "text": "YOU WORRY WHY"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "\"Are you from Kumasi?\" expects yes or no, so it takes raised eyebrows. The others contain WH signs (WHAT, WHY, WHERE) and take lowered eyebrows.",
+   "notes": {
+    "B": "WHAT makes this a WH question, which takes lowered eyebrows.",
+    "C": "WHERE makes this a WH question, which takes lowered eyebrows.",
+    "D": "WHY makes this a WH question, which takes lowered eyebrows."
+   },
+   "difficulty": "hard",
+   "source": "Book p25, p49"
+  },
+  {
+   "id": "dq-gsl1-0058",
+   "type": "single-best",
+   "topicId": "gsl-questions-and-facial-expressions",
+   "subtopic": "",
+   "stem": "When answering a yes/no question, a positive answer (YES) is accompanied by:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Puffed cheeks"
+    },
+    {
+     "label": "B",
+     "text": "A shake of the head"
+    },
+    {
+     "label": "C",
+     "text": "Lowered eyebrows"
+    },
+    {
+     "label": "D",
+     "text": "A nod of the head"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "A positive nod accompanies YES; a negative marker (head shake) accompanies NO.",
+   "notes": {
+    "A": "Puffed cheeks are not described as the YES marker.",
+    "B": "A head shake goes with NO, not YES.",
+    "C": "Lowered eyebrows mark WH questions, not a YES answer."
+   },
+   "difficulty": "medium",
+   "source": "Book p25"
+  },
+  {
+   "id": "dq-gsl1-0059",
+   "type": "single-best",
+   "topicId": "gsl-questions-and-facial-expressions",
+   "subtopic": "",
+   "stem": "The question signs WHO, WHAT, WHERE, WHY, WHICH and HOW are taught in Lesson 2 as:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Interrogative pronouns"
+    },
+    {
+     "label": "B",
+     "text": "Possessive pronouns"
+    },
+    {
+     "label": "C",
+     "text": "Personal pronouns"
+    },
+    {
+     "label": "D",
+     "text": "Agreement verbs"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "Lesson 2's objective is to recognize and apply the request signs, i.e. interrogative pronouns, in GSL.",
+   "notes": {
+    "B": "Possessive pronouns (my, his) use a flat hand; they are not question signs.",
+    "C": "Personal pronouns (I, you, he) are signed by indexing; they are not question signs.",
+    "D": "Agreement verbs like HELP show subject and object; they are not question words."
+   },
+   "difficulty": "medium",
+   "source": "Book p22"
+  },
+  {
+   "id": "dq-gsl1-0060",
+   "type": "single-best",
+   "topicId": "gsl-grammar-and-word-order",
+   "subtopic": "",
+   "stem": "According to the book, who decides the grammar of a language?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Teachers who write the grammar textbooks"
+    },
+    {
+     "label": "B",
+     "text": "Linguists who study the language"
+    },
+    {
+     "label": "C",
+     "text": "The group of people who use the language"
+    },
+    {
+     "label": "D",
+     "text": "A national committee of language experts"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Grammar is decided by its users. New rules arise when enough members sign in a particular way often enough and long enough that other ways seem odd.",
+   "notes": {
+    "A": "Textbook writers record grammar, but the community of users decides it.",
+    "B": "Linguists describe grammar, but the book says users decide it.",
+    "D": "No committee decides grammar; it comes from how the community signs."
+   },
+   "difficulty": "medium",
+   "source": "Book p33"
+  },
+  {
+   "id": "dq-gsl1-0061",
+   "type": "single-best",
+   "topicId": "gsl-grammar-and-word-order",
+   "subtopic": "",
+   "stem": "GSL grammar has its own rules for which areas?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Spelling, punctuation, tense and articles"
+    },
+    {
+     "label": "B",
+     "text": "Handshape, location, colour and size"
+    },
+    {
+     "label": "C",
+     "text": "Vocabulary, idioms, accent and dialect"
+    },
+    {
+     "label": "D",
+     "text": "Phonology, morphology, syntax and pragmatics"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The book says GSL has its own grammar separate from English, with its own rules for phonology, morphology, syntax and pragmatics.",
+   "notes": {
+    "A": "Punctuation and articles belong to written English; GSL drops articles.",
+    "B": "These are mixed parameters and descriptions, not areas of grammar.",
+    "C": "Idioms and accent are not the areas the book lists."
+   },
+   "difficulty": "medium",
+   "source": "Book p33"
+  },
+  {
+   "id": "dq-gsl1-0062",
+   "type": "single-best",
+   "topicId": "gsl-grammar-and-word-order",
+   "subtopic": "",
+   "stem": "Normal GSL conversation tends to follow which word order?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Verb-Object-Subject"
+    },
+    {
+     "label": "B",
+     "text": "Object-Verb-Subject"
+    },
+    {
+     "label": "C",
+     "text": "Subject-Verb-Object"
+    },
+    {
+     "label": "D",
+     "text": "Verb-Subject-Object"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Normal conversation follows Subject-Verb-Object or Subject-Verb order. It looks like English, but GSL still differs from English in other ways.",
+   "notes": {
+    "A": "Verb-Object-Subject is not one of the orders the book gives.",
+    "B": "Object-Verb-Subject is not one of the orders the book gives.",
+    "D": "Verb-first order is not GSL's normal conversational order."
+   },
+   "difficulty": "medium",
+   "source": "Book p33"
+  },
+  {
+   "id": "dq-gsl1-0063",
+   "type": "single-best",
+   "topicId": "gsl-grammar-and-word-order",
+   "subtopic": "",
+   "stem": "Which English words are normally left out of GSL sentences?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Nouns and verbs"
+    },
+    {
+     "label": "B",
+     "text": "Question words and numbers"
+    },
+    {
+     "label": "C",
+     "text": "BE verbs and articles"
+    },
+    {
+     "label": "D",
+     "text": "Pronouns and adjectives"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "GSL does not use BE verbs (am, is, are, was, were) or articles (a, an, the). So \"The teacher is good\" becomes TEACHER GOOD. The dictionary still has signs for IS, AM, BE and WAS (pp.182-183), so this means they are normally left out of GSL sentences, not that no sign exists.",
+   "notes": {
+    "A": "Nouns and verbs are the core of GSL sentences, e.g. TEACHER BUY COMPUTER.",
+    "B": "GSL uses WH signs and numbers; only BE verbs and articles are dropped.",
+    "D": "GSL uses pronouns (by indexing) and adjectives like GOOD and SAD."
+   },
+   "difficulty": "hard",
+   "source": "Book p33-34"
+  },
+  {
+   "id": "dq-gsl1-0064",
+   "type": "single-best",
+   "topicId": "gsl-grammar-and-word-order",
+   "subtopic": "",
+   "stem": "\"The teacher is sad\" is correctly signed in GSL as:",
+   "options": [
+    {
+     "label": "A",
+     "text": "TEACHER IS SAD"
+    },
+    {
+     "label": "B",
+     "text": "TEACHER SAD"
+    },
+    {
+     "label": "C",
+     "text": "THE TEACHER IS SAD"
+    },
+    {
+     "label": "D",
+     "text": "THE TEACHER SAD"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "GSL drops articles (the) and BE verbs (is), leaving TEACHER SAD.",
+   "notes": {
+    "A": "GSL drops BE verbs, so IS is not signed.",
+    "C": "GSL drops both the article THE and the BE verb IS.",
+    "D": "GSL drops articles, so THE is not signed."
+   },
+   "difficulty": "medium",
+   "source": "Book p33-34"
+  },
+  {
+   "id": "dq-gsl1-0065",
+   "type": "single-best",
+   "topicId": "gsl-grammar-and-word-order",
+   "subtopic": "",
+   "stem": "When talking about past or future events, GSL signers usually place the time sign:",
+   "options": [
+    {
+     "label": "A",
+     "text": "At the beginning of the sentence"
+    },
+    {
+     "label": "B",
+     "text": "At the end of the sentence"
+    },
+    {
+     "label": "C",
+     "text": "After the verb"
+    },
+    {
+     "label": "D",
+     "text": "Between subject and object"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "GSL often uses Time-Subject-Verb-Object order: the time frame comes first, e.g. YESTERDAY I GO HOME.",
+   "notes": {
+    "B": "The book's pattern is Time-Subject-Verb, so time does not go last.",
+    "C": "Time sets the frame first; it is not placed after the verb.",
+    "D": "Time comes before the subject, not between subject and object."
+   },
+   "difficulty": "medium",
+   "source": "Book p33"
+  },
+  {
+   "id": "dq-gsl1-0066",
+   "type": "single-best",
+   "topicId": "gsl-grammar-and-word-order",
+   "subtopic": "",
+   "stem": "\"I went home yesterday\" in Time-Subject-Verb order is:",
+   "options": [
+    {
+     "label": "A",
+     "text": "I YESTERDAY GO HOME"
+    },
+    {
+     "label": "B",
+     "text": "GO HOME I YESTERDAY"
+    },
+    {
+     "label": "C",
+     "text": "I GO HOME YESTERDAY"
+    },
+    {
+     "label": "D",
+     "text": "YESTERDAY I GO HOME"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The book's example of Time-Subject-Verb order is YESTERDAY I GO HOME; the time is set first.",
+   "notes": {
+    "A": "The time sign comes before the subject in Time-Subject-Verb order.",
+    "B": "This order does not match any of the book's patterns.",
+    "C": "This is English order; GSL puts the time sign first."
+   },
+   "difficulty": "medium",
+   "source": "Book p33"
+  },
+  {
+   "id": "dq-gsl1-0067",
+   "type": "single-best",
+   "topicId": "gsl-grammar-and-word-order",
+   "subtopic": "",
+   "stem": "In GSL, using the SUBJECT as the topic of a sentence gives:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Question form"
+    },
+    {
+     "label": "B",
+     "text": "Passive voice"
+    },
+    {
+     "label": "C",
+     "text": "Active voice"
+    },
+    {
+     "label": "D",
+     "text": "Negative form"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Subject as topic = active voice: TEACHER BUY COMPUTER (the teacher bought the computer). Object as topic = passive voice.",
+   "notes": {
+    "A": "Questions are marked by facial expression, not by choosing the subject as topic.",
+    "B": "Passive voice uses the object as the topic, not the subject.",
+    "D": "Negation uses a head shake, NOT or NONE, not a choice of topic."
+   },
+   "difficulty": "medium",
+   "source": "Book p33"
+  },
+  {
+   "id": "dq-gsl1-0068",
+   "type": "single-best",
+   "topicId": "gsl-grammar-and-word-order",
+   "subtopic": "",
+   "stem": "\"COMPUTER, TEACHER BUY\" is an example of:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Active voice with Verb-Subject-Object order"
+    },
+    {
+     "label": "B",
+     "text": "Active voice with Subject-Verb-Object order"
+    },
+    {
+     "label": "C",
+     "text": "Passive voice with Object, Subject-Verb order"
+    },
+    {
+     "label": "D",
+     "text": "Passive voice with Subject-Verb-Object order"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Using the object (COMPUTER) as the topic gives passive voice: \"The computer was bought by the teacher\", in Object, Subject-Verb order.",
+   "notes": {
+    "A": "The book gives no Verb-Subject-Object order; this sentence starts with the object.",
+    "B": "Active voice uses the subject first: TEACHER BUY COMPUTER.",
+    "D": "Passive voice puts the object first, not Subject-Verb-Object order."
+   },
+   "difficulty": "medium",
+   "source": "Book p33-34"
+  },
+  {
+   "id": "dq-gsl1-0069",
+   "type": "single-best",
+   "topicId": "gsl-grammar-and-word-order",
+   "subtopic": "",
+   "stem": "Both TEACHER BUY COMPUTER and COMPUTER, TEACHER BUY are examples of:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Time-subject format"
+    },
+    {
+     "label": "B",
+     "text": "Topic-comment format"
+    },
+    {
+     "label": "C",
+     "text": "Classifier format"
+    },
+    {
+     "label": "D",
+     "text": "Directional format"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The book says both sentences are in topic-comment format, which can use either SVO or OSV order. Many students find SVO easier because it resembles English.",
+   "notes": {
+    "A": "Time-first order needs a time sign such as YESTERDAY, which these sentences lack.",
+    "C": "Classifiers are handshapes for objects, not a sentence format.",
+    "D": "Directionality is about verb movement, not sentence structure."
+   },
+   "difficulty": "medium",
+   "source": "Book p34"
+  },
+  {
+   "id": "dq-gsl1-0070",
+   "type": "single-best",
+   "topicId": "gsl-grammar-and-word-order",
+   "subtopic": "",
+   "stem": "The sign added to a word to make it mean \"a person who does it\" (e.g. TEACH → TEACHER) is called the:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Initialized sign"
+    },
+    {
+     "label": "B",
+     "text": "Classifier sign"
+    },
+    {
+     "label": "C",
+     "text": "Agent sign"
+    },
+    {
+     "label": "D",
+     "text": "Index sign"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "The agent sign (also called the person affix or agent affix) turns an action into a person. Not all person signs use it: STUDENT and TEACHER do, DOCTOR doesn't.",
+   "notes": {
+    "A": "Initialized signs use a first-letter handshape; this is different from the agent sign.",
+    "B": "Classifiers show categories of objects; they don't turn an action into a person.",
+    "D": "Indexing means pointing to people; it does not create person nouns."
+   },
+   "difficulty": "medium",
+   "source": "Book p34"
+  },
+  {
+   "id": "dq-gsl1-0071",
+   "type": "single-best",
+   "topicId": "gsl-grammar-and-word-order",
+   "subtopic": "",
+   "stem": "Which person sign does NOT use the agent (person) sign?",
+   "options": [
+    {
+     "label": "A",
+     "text": "WRITER"
+    },
+    {
+     "label": "B",
+     "text": "STUDENT"
+    },
+    {
+     "label": "C",
+     "text": "TEACHER"
+    },
+    {
+     "label": "D",
+     "text": "DOCTOR"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The book's examples: STUDENT and TEACHER use the agent sign, but DOCTOR does not (it is signed with a D hand on the wrist).",
+   "notes": {
+    "A": "WRITER/AUTHOR adds the person sign after the WRITE movement.",
+    "B": "The book gives STUDENT as an example that uses the agent sign.",
+    "C": "The book gives TEACHER as an example that uses the agent sign."
+   },
+   "difficulty": "hard",
+   "source": "Book p34"
+  },
+  {
+   "id": "dq-gsl1-0072",
+   "type": "single-best",
+   "topicId": "gsl-inflection-and-verb-types",
+   "subtopic": "",
+   "stem": "How would you sign \"I am very sad\" in GSL without using a sign for VERY?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Sign I SAD with the palm orientation reversed"
+    },
+    {
+     "label": "B",
+     "text": "Sign I SAD twice quickly with no facial expression"
+    },
+    {
+     "label": "C",
+     "text": "Sign I SAD and then fingerspell V-E-R-Y after it"
+    },
+    {
+     "label": "D",
+     "text": "Sign I SAD, exaggerated, with stronger facial expression"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "This is inflection: you modify the sign SAD by exaggerating it and increasing the facial expression. Reversing the orientation would instead change the meaning to the opposite.",
+   "notes": {
+    "A": "Reversing orientation changes a sign to its opposite (e.g. GOOD → BAD), not \"very\".",
+    "B": "Repetition without facial expression does not give \"very\"; the face is key.",
+    "C": "GSL does not fingerspell VERY here; it inflects the sign itself."
+   },
+   "difficulty": "hard",
+   "source": "Book p41"
+  },
+  {
+   "id": "dq-gsl1-0073",
+   "type": "single-best",
+   "topicId": "gsl-inflection-and-verb-types",
+   "subtopic": "",
+   "stem": "In GSL, \"adverbs\" are mostly created by:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Using the agent sign"
+    },
+    {
+     "label": "B",
+     "text": "Fingerspelling the adverb"
+    },
+    {
+     "label": "C",
+     "text": "Adding new adverb signs"
+    },
+    {
+     "label": "D",
+     "text": "Inflecting existing signs"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The book says GSL adverbs are mostly made by inflecting existing signs, e.g. signing SLOW more slowly to mean \"very slow\".",
+   "notes": {
+    "A": "The agent sign makes person nouns, not adverbs.",
+    "B": "Fingerspelling is for names and technical words, not adverbs.",
+    "C": "GSL mostly modifies existing signs instead of adding new adverb signs."
+   },
+   "difficulty": "medium",
+   "source": "Book p41"
+  },
+  {
+   "id": "dq-gsl1-0074",
+   "type": "single-best",
+   "topicId": "gsl-inflection-and-verb-types",
+   "subtopic": "",
+   "stem": "Which is NOT one of the ways inflection is made in GSL?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Changing the sign to a fingerspelled word"
+    },
+    {
+     "label": "B",
+     "text": "Changing the accompanying facial expression"
+    },
+    {
+     "label": "C",
+     "text": "Changing the way the sign moves in space"
+    },
+    {
+     "label": "D",
+     "text": "Changing how often it is repeated"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "Inflections are made with facial expression, changes in movement, how long a sign is held in place, and repetition. Fingerspelling is not inflection.",
+   "notes": {
+    "B": "Facial expression is one of the listed ways to inflect a sign.",
+    "C": "Changing the movement is one of the listed ways to inflect a sign.",
+    "D": "Repetition is one of the listed ways to inflect a sign."
+   },
+   "difficulty": "hard",
+   "source": "Book p41"
+  },
+  {
+   "id": "dq-gsl1-0075",
+   "type": "single-best",
+   "topicId": "gsl-inflection-and-verb-types",
+   "subtopic": "",
+   "stem": "Verbs that show their subject or object by changing palm orientation and/or location are called:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Agreement (inflecting) verbs"
+    },
+    {
+     "label": "B",
+     "text": "Initialized (letter-based) verbs"
+    },
+    {
+     "label": "C",
+     "text": "Spatial/locative verbs"
+    },
+    {
+     "label": "D",
+     "text": "Plain verbs"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "Inflecting verbs indicate subject or object through palm orientation, location or both. They are also called agreement verbs, e.g. HELP, SHOW, LOOK, HATE, TEACH.",
+   "notes": {
+    "B": "\"Initialized verbs\" is not a verb type the book describes.",
+    "C": "Spatial/locative verbs (PUT, PAIN) are a different category in the book.",
+    "D": "Plain verbs (LOVE, LIKE, LEARN) do not change to show subject or object."
+   },
+   "difficulty": "medium",
+   "source": "Book p41"
+  },
+  {
+   "id": "dq-gsl1-0076",
+   "type": "single-best",
+   "topicId": "gsl-inflection-and-verb-types",
+   "subtopic": "",
+   "stem": "Which of these is an agreement (inflecting) verb?",
+   "options": [
+    {
+     "label": "A",
+     "text": "LOVE"
+    },
+    {
+     "label": "B",
+     "text": "HELP"
+    },
+    {
+     "label": "C",
+     "text": "LIKE"
+    },
+    {
+     "label": "D",
+     "text": "LEARN"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "HELP is one of the book's agreement verbs (with SHOW, LOOK, HATE, TEACH). LOVE, LIKE and LEARN are given as plain verbs.",
+   "notes": {
+    "A": "LOVE is listed as a plain verb, which does not show subject or object.",
+    "C": "LIKE is listed as a plain verb; it can be reversed, but it is not an agreement verb.",
+    "D": "LEARN is listed as a plain verb."
+   },
+   "difficulty": "medium",
+   "source": "Book p41"
+  },
+  {
+   "id": "dq-gsl1-0077",
+   "type": "single-best",
+   "topicId": "gsl-inflection-and-verb-types",
+   "subtopic": "",
+   "stem": "Which of these is a plain verb in GSL?",
+   "options": [
+    {
+     "label": "A",
+     "text": "LEARN"
+    },
+    {
+     "label": "B",
+     "text": "TEACH"
+    },
+    {
+     "label": "C",
+     "text": "HATE"
+    },
+    {
+     "label": "D",
+     "text": "SHOW"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The book lists LOVE, LIKE and LEARN as plain verbs. TEACH, SHOW and HATE are agreement verbs.",
+   "notes": {
+    "B": "TEACH is listed as an agreement verb.",
+    "C": "HATE is listed as an agreement verb.",
+    "D": "SHOW is listed as an agreement verb."
+   },
+   "difficulty": "medium",
+   "source": "Book p41"
+  },
+  {
+   "id": "dq-gsl1-0078",
+   "type": "single-best",
+   "topicId": "gsl-inflection-and-verb-types",
+   "subtopic": "",
+   "stem": "PUT and PAIN are examples of which verb type?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Directional verbs"
+    },
+    {
+     "label": "B",
+     "text": "Plain verbs"
+    },
+    {
+     "label": "C",
+     "text": "Spatial/locative verbs"
+    },
+    {
+     "label": "D",
+     "text": "Agreement verbs"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "The book gives PUT and PAIN as spatial/locative verbs, a separate group from plain verbs and agreement verbs.",
+   "notes": {
+    "A": "Directionality describes agreement verbs, not PUT and PAIN.",
+    "B": "The book's plain verbs are LOVE, LIKE and LEARN.",
+    "D": "The book's agreement verbs are HELP, SHOW, LOOK, HATE and TEACH."
+   },
+   "difficulty": "medium",
+   "source": "Book p41"
+  },
+  {
+   "id": "dq-gsl1-0079",
+   "type": "single-best",
+   "topicId": "gsl-inflection-and-verb-types",
+   "subtopic": "",
+   "stem": "A signer starts GIVE near their own body and moves it toward you. This means:",
+   "options": [
+    {
+     "label": "A",
+     "text": "\"We give them\""
+    },
+    {
+     "label": "B",
+     "text": "\"I give you\""
+    },
+    {
+     "label": "C",
+     "text": "\"You give me\""
+    },
+    {
+     "label": "D",
+     "text": "\"Give it to him\""
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "This is directionality: the movement shows who does what to whom. From me toward you = \"I give you\"; from you toward me = \"You give me\".",
+   "notes": {
+    "A": "No group is shown here; the movement is from me to you.",
+    "C": "Moving from you toward me would mean \"You give me\".",
+    "D": "Moving GIVE out to the right or left means \"Give it to him\"."
+   },
+   "difficulty": "hard",
+   "source": "Book p41"
+  },
+  {
+   "id": "dq-gsl1-0080",
+   "type": "single-best",
+   "topicId": "gsl-inflection-and-verb-types",
+   "subtopic": "",
+   "stem": "Directionality is also known as:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Numeral incorporation"
+    },
+    {
+     "label": "B",
+     "text": "Verb agreement"
+    },
+    {
+     "label": "C",
+     "text": "Initialization"
+    },
+    {
+     "label": "D",
+     "text": "Reversal of orientation"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The book says directionality is also known as verb agreement or inflecting verbs: the sign's movement shows the subject and object.",
+   "notes": {
+    "A": "Numeral incorporation puts a number into a sign; it is not directionality.",
+    "C": "Initialization uses a first-letter handshape; it is not directionality.",
+    "D": "Reversal of orientation changes a sign to its opposite, e.g. LIKE → DON'T LIKE."
+   },
+   "difficulty": "medium",
+   "source": "Book p41"
+  },
+  {
+   "id": "dq-gsl1-0081",
+   "type": "single-best",
+   "topicId": "gsl-inflection-and-verb-types",
+   "subtopic": "",
+   "stem": "WANT is not a directional verb. How do you sign \"SHE WANT BOOK\"?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Move WANT from the girl toward the book"
+    },
+    {
+     "label": "B",
+     "text": "Move WANT from yourself toward the girl"
+    },
+    {
+     "label": "C",
+     "text": "Sign WANT with the palm reversed"
+    },
+    {
+     "label": "D",
+     "text": "Point at the girl, sign WANT, then sign BOOK"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "Because WANT doesn't show who wants what through movement, you identify the person separately: point at the girl, sign WANT, then BOOK.",
+   "notes": {
+    "A": "WANT is not directional, so its movement cannot show who wants what.",
+    "B": "Moving WANT toward the girl treats it as directional, which it is not.",
+    "C": "Reversing WANT would change its meaning; it does not show the subject."
+   },
+   "difficulty": "hard",
+   "source": "Book p41"
+  },
+  {
+   "id": "dq-gsl1-0082",
+   "type": "single-best",
+   "topicId": "gsl-inflection-and-verb-types",
+   "subtopic": "",
+   "stem": "According to the course site, inflections are signs that:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Show which hand is the signer's dominant one"
+    },
+    {
+     "label": "B",
+     "text": "Replace fingerspelling for all technical terms"
+    },
+    {
+     "label": "C",
+     "text": "Turn an action into the person who does it"
+    },
+    {
+     "label": "D",
+     "text": "Modify the meaning or grammatical structure of signs"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The Week 11 overview describes inflections as modifying the meaning or grammatical structure of signs. Turning an action into a person is the agent sign.",
+   "notes": {
+    "A": "Which hand to use is a fingerspelling rule, not inflection.",
+    "B": "Replacing fingerspelling is not what inflection does.",
+    "C": "Turning an action into a person is the agent sign."
+   },
+   "difficulty": "medium",
+   "source": "Course site Week 11"
+  },
+  {
+   "id": "dq-gsl1-0083",
+   "type": "single-best",
+   "topicId": "gsl-negation-reversal-and-non-manual-markers",
+   "subtopic": "",
+   "stem": "LIKE can be changed to mean \"don't like\" by:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Raising the eyebrows"
+    },
+    {
+     "label": "B",
+     "text": "Adding the agent sign"
+    },
+    {
+     "label": "C",
+     "text": "Repeating the sign"
+    },
+    {
+     "label": "D",
+     "text": "Reversing the orientation"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "Reversal of orientation changes LIKE to its opposite. Other examples are KNOW → DON'T-KNOW and GOOD → BAD.",
+   "notes": {
+    "A": "Raised eyebrows mark yes/no questions, not negation.",
+    "B": "The agent sign makes a person noun (e.g. TEACHER), not a negative.",
+    "C": "Repeating a sign is used for plurals or emphasis, not to make LIKE negative."
+   },
+   "difficulty": "medium",
+   "source": "Book p48"
+  },
+  {
+   "id": "dq-gsl1-0084",
+   "type": "single-best",
+   "topicId": "gsl-negation-reversal-and-non-manual-markers",
+   "subtopic": "",
+   "stem": "Which pair is an example of reversal of orientation for negation?",
+   "options": [
+    {
+     "label": "A",
+     "text": "SLOW → VERY SLOW"
+    },
+    {
+     "label": "B",
+     "text": "TEACH → TEACHER"
+    },
+    {
+     "label": "C",
+     "text": "PERSON → PEOPLE"
+    },
+    {
+     "label": "D",
+     "text": "GOOD → BAD"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "GOOD → BAD (with KNOW → DON'T-KNOW and LIKE → DON'T LIKE) are the book's examples. PERSON → PEOPLE is pluralization, TEACH → TEACHER uses the agent sign, and SLOW → VERY SLOW is inflection.",
+   "notes": {
+    "A": "SLOW → VERY SLOW is inflection by signing more slowly.",
+    "B": "TEACH → TEACHER uses the agent (person) sign.",
+    "C": "PERSON → PEOPLE is pluralizing by movement."
+   },
+   "difficulty": "medium",
+   "source": "Book p48"
+  },
+  {
+   "id": "dq-gsl1-0085",
+   "type": "single-best",
+   "topicId": "gsl-negation-reversal-and-non-manual-markers",
+   "subtopic": "",
+   "stem": "Which is NOT a way to make a GSL sentence negative?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Using the sign NOT"
+    },
+    {
+     "label": "B",
+     "text": "Shaking your head"
+    },
+    {
+     "label": "C",
+     "text": "Frowning"
+    },
+    {
+     "label": "D",
+     "text": "Raising the eyebrows"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "Negation uses a head shake, a frown, or the signs NOT/NONE. Raised eyebrows mark yes/no questions, not negation.",
+   "notes": {
+    "A": "NOT is one of the two manual negating signs.",
+    "B": "A head shake is a listed way to negate.",
+    "C": "Frowning is a listed way to negate."
+   },
+   "difficulty": "hard",
+   "source": "Book p48"
+  },
+  {
+   "id": "dq-gsl1-0086",
+   "type": "single-best",
+   "topicId": "gsl-negation-reversal-and-non-manual-markers",
+   "subtopic": "",
+   "stem": "How is \"I'm not happy\" signed in GSL?",
+   "options": [
+    {
+     "label": "A",
+     "text": "I HAPPY repeated twice"
+    },
+    {
+     "label": "B",
+     "text": "I HAPPY while shaking your head"
+    },
+    {
+     "label": "C",
+     "text": "I HAPPY with the sign reversed"
+    },
+    {
+     "label": "D",
+     "text": "I HAPPY with raised eyebrows"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The book's example: sign I HAPPY while shaking your head negatively. The head shake alone makes it negative without a separate manual sign.",
+   "notes": {
+    "A": "Repetition doesn't make a sign negative.",
+    "C": "Reversing orientation works for some signs (LIKE, GOOD, KNOW), but the book signs this with a head shake.",
+    "D": "Raised eyebrows would turn it into a yes/no question."
+   },
+   "difficulty": "medium",
+   "source": "Book p48"
+  },
+  {
+   "id": "dq-gsl1-0087",
+   "type": "single-best",
+   "topicId": "gsl-negation-reversal-and-non-manual-markers",
+   "subtopic": "",
+   "stem": "NONE is typically used to negate sentences about:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Location"
+    },
+    {
+     "label": "B",
+     "text": "Possession"
+    },
+    {
+     "label": "C",
+     "text": "Questions"
+    },
+    {
+     "label": "D",
+     "text": "Time"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "NONE is typically used when talking about possession, e.g. \"I don't have any book\" = BOOK I HAVE NONE. NOT negates a verb.",
+   "notes": {
+    "A": "NONE is not described as negating location.",
+    "C": "Questions use facial expressions; NONE is for possession.",
+    "D": "Negation of time is not linked to NONE in the book."
+   },
+   "difficulty": "medium",
+   "source": "Book p49"
+  },
+  {
+   "id": "dq-gsl1-0088",
+   "type": "single-best",
+   "topicId": "gsl-negation-reversal-and-non-manual-markers",
+   "subtopic": "",
+   "stem": "\"I don't have any book\" in GSL is:",
+   "options": [
+    {
+     "label": "A",
+     "text": "BOOK I HAVE NOT"
+    },
+    {
+     "label": "B",
+     "text": "I NOT HAVE BOOK"
+    },
+    {
+     "label": "C",
+     "text": "NONE BOOK I HAVE"
+    },
+    {
+     "label": "D",
+     "text": "BOOK I HAVE NONE"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "NONE is used for possession and comes at the end: BOOK I HAVE NONE. NOT is used to negate a verb.",
+   "notes": {
+    "A": "NOT negates a verb; NONE is used for possession.",
+    "B": "This follows English order and uses NOT instead of NONE.",
+    "C": "NONE comes at the end of the sentence, not the start."
+   },
+   "difficulty": "medium",
+   "source": "Book p49"
+  },
+  {
+   "id": "dq-gsl1-0089",
+   "type": "single-best",
+   "topicId": "gsl-negation-reversal-and-non-manual-markers",
+   "subtopic": "",
+   "stem": "The two manual signs that can negate a GSL sentence are:",
+   "options": [
+    {
+     "label": "A",
+     "text": "NOT and NEVER"
+    },
+    {
+     "label": "B",
+     "text": "NO and NONE"
+    },
+    {
+     "label": "C",
+     "text": "NO and NEVER"
+    },
+    {
+     "label": "D",
+     "text": "NOT and NONE"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The book names NOT and NONE as the two manual negating signs, usually accompanied by a head shake.",
+   "notes": {
+    "A": "NEVER is a sign, but the pair in the book is NOT and NONE.",
+    "B": "NO is an answer sign; the book's pair is NOT and NONE.",
+    "C": "NO and NEVER are signs, but the book names NOT and NONE as the negating pair."
+   },
+   "difficulty": "medium",
+   "source": "Book p49"
+  },
+  {
+   "id": "dq-gsl1-0090",
+   "type": "single-best",
+   "topicId": "gsl-negation-reversal-and-non-manual-markers",
+   "subtopic": "",
+   "stem": "The two forms of signing described in the book are:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Plain and directional"
+    },
+    {
+     "label": "B",
+     "text": "Iconic and arbitrary"
+    },
+    {
+     "label": "C",
+     "text": "Present and absent"
+    },
+    {
+     "label": "D",
+     "text": "Manual and non-manual"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The manual form relies on the hands; the non-manual form relies on facial expression and other body gestures.",
+   "notes": {
+    "A": "Plain vs directional describes verb types, not forms of signing.",
+    "B": "Iconic vs arbitrary describes how signs relate to meaning, not forms of signing.",
+    "C": "Present vs absent describes referents in indexing."
+   },
+   "difficulty": "medium",
+   "source": "Book p49"
+  },
+  {
+   "id": "dq-gsl1-0091",
+   "type": "single-best",
+   "topicId": "gsl-negation-reversal-and-non-manual-markers",
+   "subtopic": "",
+   "stem": "Which is a non-manual marker?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Finger movement"
+    },
+    {
+     "label": "B",
+     "text": "Handshape"
+    },
+    {
+     "label": "C",
+     "text": "Shoulder raising"
+    },
+    {
+     "label": "D",
+     "text": "Palm orientation"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Non-manual markers are facial expressions, head tilting, shoulder raising, mouthing and similar signals added to hand signs. Handshape and palm orientation are manual parameters.",
+   "notes": {
+    "A": "Finger movement uses the hands, so it is manual.",
+    "B": "Handshape is a manual parameter made with the hand.",
+    "D": "Palm orientation is a manual parameter made with the hand."
+   },
+   "difficulty": "medium",
+   "source": "Book p49"
+  },
+  {
+   "id": "dq-gsl1-0092",
+   "type": "single-best",
+   "topicId": "gsl-negation-reversal-and-non-manual-markers",
+   "subtopic": "",
+   "stem": "Non-manual features can be produced by:",
+   "options": [
+    {
+     "label": "A",
+     "text": "The head and the hands together"
+    },
+    {
+     "label": "B",
+     "text": "Any part of the body except the hands"
+    },
+    {
+     "label": "C",
+     "text": "The hands, fingers and wrists only"
+    },
+    {
+     "label": "D",
+     "text": "The face and the eyebrows only"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The book defines non-manual features as produced by any part of the body other than the hands, e.g. face, head, shoulders, body posture.",
+   "notes": {
+    "A": "The hands are excluded; non-manual means not made by the hands.",
+    "C": "Hands and fingers are the manual part, so they are excluded.",
+    "D": "The face is important, but non-manual features also use the head, shoulders and body."
+   },
+   "difficulty": "medium",
+   "source": "Book p64"
+  },
+  {
+   "id": "dq-gsl1-0093",
+   "type": "single-best",
+   "topicId": "gsl-negation-reversal-and-non-manual-markers",
+   "subtopic": "",
+   "stem": "What can non-manual features do to a sign or message?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Spell it or classify it"
+    },
+    {
+     "label": "B",
+     "text": "Pluralize it or initialize it"
+    },
+    {
+     "label": "C",
+     "text": "Repeat it or relocate it"
+    },
+    {
+     "label": "D",
+     "text": "Amplify it or negate it"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "The book says non-manual features help amplify or negate the sign or message, e.g. a stronger face makes SAD \"very sad\" and a head shake makes it negative.",
+   "notes": {
+    "A": "Spelling is manual (fingerspelling), and classifiers are handshapes.",
+    "B": "Pluralizing and initialization are done with handshape and movement, not non-manual features.",
+    "C": "Repetition and relocation are manual changes, not non-manual features."
+   },
+   "difficulty": "medium",
+   "source": "Book p64"
+  },
+  {
+   "id": "dq-gsl1-0094",
+   "type": "single-best",
+   "topicId": "gsl-pluralization-and-numeral-incorporation",
+   "subtopic": "",
+   "stem": "Which is NOT a method of pluralizing in GSL?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Reduplication"
+    },
+    {
+     "label": "B",
+     "text": "Numeral incorporation"
+    },
+    {
+     "label": "C",
+     "text": "Adding the agent sign"
+    },
+    {
+     "label": "D",
+     "text": "Using a quantifier"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "The book's methods are numeral incorporation, quantifiers (MANY, FEW, SEVERAL), classifiers, reduplication, movement and reposition. The agent sign makes a person, not a plural.",
+   "notes": {
+    "A": "Reduplication (repeating the movement) is a listed method.",
+    "B": "Numeral incorporation is the first listed method.",
+    "D": "Quantifiers such as MANY, FEW and SEVERAL are a listed method."
+   },
+   "difficulty": "hard",
+   "source": "Book p55"
+  },
+  {
+   "id": "dq-gsl1-0095",
+   "type": "single-best",
+   "topicId": "gsl-pluralization-and-numeral-incorporation",
+   "subtopic": "",
+   "stem": "Repeating the movement of a sign to show plural is called:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Reduplication"
+    },
+    {
+     "label": "B",
+     "text": "Reposition"
+    },
+    {
+     "label": "C",
+     "text": "Inflection"
+    },
+    {
+     "label": "D",
+     "text": "Initialization"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "Reduplication (also called repetition or duplication) repeats the sign's movement. Reposition is similar but places the sign in different locations.",
+   "notes": {
+    "B": "Reposition uses different locations, not repeated movement in one place.",
+    "C": "Inflection modifies meaning (e.g. \"very\"), not plurals specifically.",
+    "D": "Initialization uses a first-letter handshape, not repetition."
+   },
+   "difficulty": "medium",
+   "source": "Book p55"
+  },
+  {
+   "id": "dq-gsl1-0096",
+   "type": "single-best",
+   "topicId": "gsl-pluralization-and-numeral-incorporation",
+   "subtopic": "",
+   "stem": "Making the same sign in several different locations to show plural is called:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Reposition"
+    },
+    {
+     "label": "B",
+     "text": "Indexing"
+    },
+    {
+     "label": "C",
+     "text": "Directionality"
+    },
+    {
+     "label": "D",
+     "text": "Reduplication"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "Reposition repeats the sign in a different location or several locations. The book says it is like reduplication, but you use different locations.",
+   "notes": {
+    "B": "Indexing points to people; it is not a pluralizing method.",
+    "C": "Directionality shows who does what to whom, not plurals.",
+    "D": "Reduplication repeats the movement in the same place."
+   },
+   "difficulty": "medium",
+   "source": "Book p55"
+  },
+  {
+   "id": "dq-gsl1-0097",
+   "type": "single-best",
+   "topicId": "gsl-pluralization-and-numeral-incorporation",
+   "subtopic": "",
+   "stem": "PERSON becoming PEOPLE is given as an example of pluralizing by:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Movement"
+    },
+    {
+     "label": "B",
+     "text": "Quantifier"
+    },
+    {
+     "label": "C",
+     "text": "Classifier"
+    },
+    {
+     "label": "D",
+     "text": "Reposition"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The book's example of the movement method is the initialized sign PERSON changing its movement to become PEOPLE.",
+   "notes": {
+    "B": "Quantifiers are separate signs like MANY or FEW.",
+    "C": "Classifiers are category handshapes, not used for PERSON → PEOPLE.",
+    "D": "Reposition repeats the sign in different places; PERSON → PEOPLE changes movement."
+   },
+   "difficulty": "medium",
+   "source": "Book p55"
+  },
+  {
+   "id": "dq-gsl1-0098",
+   "type": "single-best",
+   "topicId": "gsl-pluralization-and-numeral-incorporation",
+   "subtopic": "",
+   "stem": "MANY, FEW and SEVERAL are used in pluralizing as:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Agreement verbs"
+    },
+    {
+     "label": "B",
+     "text": "Quantifiers"
+    },
+    {
+     "label": "C",
+     "text": "Classifiers"
+    },
+    {
+     "label": "D",
+     "text": "Non-manual markers"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "Using a quantifier such as MANY, FEW or SEVERAL is one of the book's methods for showing plural.",
+   "notes": {
+    "A": "Agreement verbs show subject and object; MANY and FEW are not verbs.",
+    "C": "Classifiers are category handshapes, not words like MANY or FEW.",
+    "D": "Non-manual markers come from the face and body, not separate signs like MANY."
+   },
+   "difficulty": "medium",
+   "source": "Book p55"
+  },
+  {
+   "id": "dq-gsl1-0099",
+   "type": "single-best",
+   "topicId": "gsl-pluralization-and-numeral-incorporation",
+   "subtopic": "",
+   "stem": "Putting a number directly into a sign (e.g. \"three weeks\") is called:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Numeral initialization"
+    },
+    {
+     "label": "B",
+     "text": "Numeral incorporation"
+    },
+    {
+     "label": "C",
+     "text": "Numeral classification"
+    },
+    {
+     "label": "D",
+     "text": "Numeral reduplication"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "Numeral incorporation combines the number with the sign itself. It is a Lesson 6 objective and the first pluralizing method in the book.",
+   "notes": {
+    "A": "Initialization uses a first letter, not a number.",
+    "C": "Classification uses category handshapes, not numbers.",
+    "D": "Reduplication repeats the movement; it does not insert a number."
+   },
+   "difficulty": "medium",
+   "source": "Book p52, p55"
+  },
+  {
+   "id": "dq-gsl1-0100",
+   "type": "single-best",
+   "topicId": "gsl-five-parameters",
+   "subtopic": "",
+   "stem": "The five parameters of GSL are similar to which part of a spoken language?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Semantics"
+    },
+    {
+     "label": "B",
+     "text": "Pragmatics"
+    },
+    {
+     "label": "C",
+     "text": "Phonology"
+    },
+    {
+     "label": "D",
+     "text": "Syntax"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "The book says the five parameters are similar to phonology in spoken language: they are the sound-like building blocks of a sign.",
+   "notes": {
+    "A": "Semantics is meaning; parameters are the form units, like sounds.",
+    "B": "Pragmatics is language in context, not the building blocks of signs.",
+    "D": "Syntax is word order, which grammar rules govern, not the parameters."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0101",
+   "type": "single-best",
+   "topicId": "gsl-five-parameters",
+   "subtopic": "",
+   "stem": "Which list gives the five parameters of GSL?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Handshape, location, palm orientation, movement, non-manual features"
+    },
+    {
+     "label": "B",
+     "text": "Handshape, classifier, palm orientation, movement, non-manual features"
+    },
+    {
+     "label": "C",
+     "text": "Handshape, location, direction, speed, facial expression only"
+    },
+    {
+     "label": "D",
+     "text": "Handshape, location, palm orientation, movement, fingerspelling"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The five parameters are handshape, location, palm orientation, movement and non-manual features. Fingerspelling and classifiers are not parameters.",
+   "notes": {
+    "B": "Classifier is not a parameter; location is.",
+    "C": "Direction and speed are parts of movement, and palm orientation is missing.",
+    "D": "Fingerspelling is not a parameter; the fifth parameter is non-manual features."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0102",
+   "type": "single-best",
+   "topicId": "gsl-five-parameters",
+   "subtopic": "",
+   "stem": "What is the smallest element of a sign?",
+   "options": [
+    {
+     "label": "A",
+     "text": "A parameter"
+    },
+    {
+     "label": "B",
+     "text": "A classifier"
+    },
+    {
+     "label": "C",
+     "text": "A letter"
+    },
+    {
+     "label": "D",
+     "text": "A handshape"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The book says the smallest element of a sign is a parameter. Changing one parameter almost always changes the meaning.",
+   "notes": {
+    "B": "A classifier is a type of sign, not the smallest element.",
+    "C": "Letters belong to fingerspelling, not the structure of every sign.",
+    "D": "Handshape is one parameter, not the general name for the smallest element."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0103",
+   "type": "single-best",
+   "topicId": "gsl-five-parameters",
+   "subtopic": "",
+   "stem": "What usually happens if one parameter of a sign is changed?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The meaning of the sign changes"
+    },
+    {
+     "label": "B",
+     "text": "The sign becomes negative"
+    },
+    {
+     "label": "C",
+     "text": "The sign becomes plural"
+    },
+    {
+     "label": "D",
+     "text": "Nothing changes"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "Parameters are like sounds in spoken words: change one and the meaning almost always changes (just as \"bat\" and \"pat\" differ by one sound).",
+   "notes": {
+    "B": "Negation uses head shakes or NOT/NONE; a parameter change usually gives a new meaning.",
+    "C": "Plurals use specific methods; changing any parameter does not just pluralize.",
+    "D": "Changing a parameter almost always changes the meaning."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0104",
+   "type": "single-best",
+   "topicId": "gsl-five-parameters",
+   "subtopic": "",
+   "stem": "\"Handshape\" refers to:",
+   "options": [
+    {
+     "label": "A",
+     "text": "The direction the palm faces during a sign"
+    },
+    {
+     "label": "B",
+     "text": "The shape the hand takes when forming a sign"
+    },
+    {
+     "label": "C",
+     "text": "The place in signing space where a sign is made"
+    },
+    {
+     "label": "D",
+     "text": "The direction in which the hand moves"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "Handshape is the shape(s) your hand(s) take when a sign is formed. It may stay the same or change during a sign. The other options describe orientation, location and movement.",
+   "notes": {
+    "A": "The direction the palm faces is palm orientation.",
+    "C": "The place in signing space is location.",
+    "D": "The direction the hand moves is movement."
+   },
+   "difficulty": "medium",
+   "source": "Book p63; DRS 159 exam sample"
+  },
+  {
+   "id": "dq-gsl1-0105",
+   "type": "single-best",
+   "topicId": "gsl-five-parameters",
+   "subtopic": "",
+   "stem": "Which statement about handshape is correct?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Every sign uses exactly one handshape"
+    },
+    {
+     "label": "B",
+     "text": "A sign can contain more than one handshape"
+    },
+    {
+     "label": "C",
+     "text": "Handshape never changes during a sign"
+    },
+    {
+     "label": "D",
+     "text": "Handshape is a non-manual feature"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "The book says the handshape sometimes stays the same throughout a sign and sometimes changes, so a sign can have more than one handshape.",
+   "notes": {
+    "A": "The book says a sign can have more than one handshape.",
+    "C": "The book says the handshape sometimes changes during a sign.",
+    "D": "Handshape is manual; non-manual features come from parts other than the hands."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0106",
+   "type": "single-best",
+   "topicId": "gsl-five-parameters",
+   "subtopic": "",
+   "stem": "\"Palm orientation\" refers to:",
+   "options": [
+    {
+     "label": "A",
+     "text": "The shape the fingers take during a sign"
+    },
+    {
+     "label": "B",
+     "text": "The speed and repetition of the sign"
+    },
+    {
+     "label": "C",
+     "text": "The direction the palm faces when making a sign"
+    },
+    {
+     "label": "D",
+     "text": "The body part the sign touches or is near"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Palm orientation is where the palm faces: up, down, sideways, forward, backward or diagonally. With movement (parameter 4) it can change direction.",
+   "notes": {
+    "A": "The shape of the fingers is handshape.",
+    "B": "Speed and repetition are parts of movement.",
+    "D": "Where the sign is made, on or near the body, is location."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0107",
+   "type": "single-best",
+   "topicId": "gsl-five-parameters",
+   "subtopic": "",
+   "stem": "According to the book, the signing space usually extends from:",
+   "options": [
+    {
+     "label": "A",
+     "text": "The waist to just above the head"
+    },
+    {
+     "label": "B",
+     "text": "The waist to the shoulders"
+    },
+    {
+     "label": "C",
+     "text": "The chest to the chin"
+    },
+    {
+     "label": "D",
+     "text": "The knees to the shoulders"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "Location is where a sign is formed in signing space, which usually runs from the waist to just above the head. Signs are rarely made outside it.",
+   "notes": {
+    "B": "The signing space goes above the head, not just to the shoulders.",
+    "C": "The signing space is larger than chest to chin; it reaches above the head.",
+    "D": "The signing space does not start at the knees; it runs from the waist up."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0108",
+   "type": "single-best",
+   "topicId": "gsl-five-parameters",
+   "subtopic": "",
+   "stem": "\"Location\" as a parameter refers to:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Where in signing space the sign is formed"
+    },
+    {
+     "label": "B",
+     "text": "The direction in which the palm faces"
+    },
+    {
+     "label": "C",
+     "text": "The direction in which the hand moves"
+    },
+    {
+     "label": "D",
+     "text": "The country where the sign is used"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "Location is the place in the signing space where a sign is formed, whether touching a body part or not.",
+   "notes": {
+    "B": "The direction the palm faces is palm orientation.",
+    "C": "The direction the hand travels is movement.",
+    "D": "Location is a place in signing space, not a country."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0109",
+   "type": "single-best",
+   "topicId": "gsl-five-parameters",
+   "subtopic": "",
+   "stem": "Which can be part of the movement parameter?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Letters, numbers and classifiers"
+    },
+    {
+     "label": "B",
+     "text": "Eyebrows, mouth and shoulders"
+    },
+    {
+     "label": "C",
+     "text": "Direction, speed and repetition"
+    },
+    {
+     "label": "D",
+     "text": "Handshape, location and orientation"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Movement is the direction the handshape moves; the book says direction, speed and repetition can all be part of it. A sign may also have no movement at all.",
+   "notes": {
+    "A": "Letters, numbers and classifiers are types of signs, not parts of movement.",
+    "B": "Eyebrows, mouth and shoulders are non-manual features.",
+    "D": "Handshape, location and orientation are separate parameters."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0110",
+   "type": "single-best",
+   "topicId": "gsl-iconicity-and-arbitrariness",
+   "subtopic": "",
+   "stem": "A sign whose form closely resembles the concept it represents is called:",
+   "options": [
+    {
+     "label": "A",
+     "text": "A classifier sign"
+    },
+    {
+     "label": "B",
+     "text": "An arbitrary sign"
+    },
+    {
+     "label": "C",
+     "text": "An initialized sign"
+    },
+    {
+     "label": "D",
+     "text": "An iconic sign"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "Iconic signs have the same form as the concepts they represent (e.g. HOUSE, TREE, VOTE). Arbitrary signs have no such link.",
+   "notes": {
+    "A": "Classifiers represent categories of objects; resemblance alone makes a sign iconic.",
+    "B": "Arbitrary signs have no visual link to their meaning.",
+    "C": "Initialized signs use a first-letter handshape, which is not the same as resemblance."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0111",
+   "type": "single-best",
+   "topicId": "gsl-iconicity-and-arbitrariness",
+   "subtopic": "",
+   "stem": "Which sign is given in the book as an example of an iconic sign?",
+   "options": [
+    {
+     "label": "A",
+     "text": "HOUSE"
+    },
+    {
+     "label": "B",
+     "text": "MORNING"
+    },
+    {
+     "label": "C",
+     "text": "EASY"
+    },
+    {
+     "label": "D",
+     "text": "EVENING"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "The book's iconic examples are HOUSE, TREE and VOTE. EASY, MORNING and EVENING are its arbitrary examples.",
+   "notes": {
+    "B": "MORNING is the book's example of an arbitrary sign.",
+    "C": "EASY is the book's example of an arbitrary sign.",
+    "D": "EVENING is the book's example of an arbitrary sign."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0112",
+   "type": "single-best",
+   "topicId": "gsl-iconicity-and-arbitrariness",
+   "subtopic": "",
+   "stem": "Which sign is given in the book as an example of an arbitrary sign?",
+   "options": [
+    {
+     "label": "A",
+     "text": "VOTE"
+    },
+    {
+     "label": "B",
+     "text": "TREE"
+    },
+    {
+     "label": "C",
+     "text": "EASY"
+    },
+    {
+     "label": "D",
+     "text": "HOUSE"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "Arbitrary signs have no relation between the sign and what it means: EASY, MORNING, EVENING. TREE, VOTE and HOUSE are iconic.",
+   "notes": {
+    "A": "VOTE is one of the book's iconic examples.",
+    "B": "TREE is one of the book's iconic examples.",
+    "D": "HOUSE is one of the book's iconic examples."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0113",
+   "type": "single-best",
+   "topicId": "gsl-iconicity-and-arbitrariness",
+   "subtopic": "",
+   "stem": "An arbitrary sign is one in which:",
+   "options": [
+    {
+     "label": "A",
+     "text": "The sign has no relation to what it means"
+    },
+    {
+     "label": "B",
+     "text": "The sign looks like the object it names"
+    },
+    {
+     "label": "C",
+     "text": "The sign uses the first letter of the word"
+    },
+    {
+     "label": "D",
+     "text": "The sign shows the size and shape of things"
+    }
+   ],
+   "correctAnswer": "A",
+   "why": "Arbitrary signs have no relation between the sign and its meaning, so they must be memorized. Using the first letter is initialization, and showing size/shape is what classifiers do.",
+   "notes": {
+    "B": "A sign that looks like what it names is iconic, the opposite of arbitrary.",
+    "C": "Using the first letter is initialization, a different idea.",
+    "D": "Showing size and shape is what classifiers do."
+   },
+   "difficulty": "medium",
+   "source": "Book p63"
+  },
+  {
+   "id": "dq-gsl1-0114",
+   "type": "single-best",
+   "topicId": "gsl-initialization-and-classifiers",
+   "subtopic": "",
+   "stem": "Using the fingerspelled first letter of an English word as the handshape of a sign is called:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Inflection"
+    },
+    {
+     "label": "B",
+     "text": "Indexing"
+    },
+    {
+     "label": "C",
+     "text": "Classification"
+    },
+    {
+     "label": "D",
+     "text": "Initialization"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "Initialization uses the GSL fingerspelled letter for the first letter of the English word as the sign's handshape.",
+   "notes": {
+    "A": "Inflection changes meaning through movement, face or repetition.",
+    "B": "Indexing is pointing with the index finger.",
+    "C": "Classifiers are handshapes for categories of objects."
+   },
+   "difficulty": "medium",
+   "source": "Book p70"
+  },
+  {
+   "id": "dq-gsl1-0115",
+   "type": "single-best",
+   "topicId": "gsl-initialization-and-classifiers",
+   "subtopic": "",
+   "stem": "ORGANIZATION and FAMILY share the same basic sign. How are they told apart?",
+   "options": [
+    {
+     "label": "A",
+     "text": "ORGANIZATION is signed higher than FAMILY"
+    },
+    {
+     "label": "B",
+     "text": "ORGANIZATION uses an O handshape, FAMILY an F"
+    },
+    {
+     "label": "C",
+     "text": "ORGANIZATION is repeated, FAMILY is not"
+    },
+    {
+     "label": "D",
+     "text": "ORGANIZATION uses an F handshape, FAMILY an O"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "This is the book's example of initialization: the basic sign means \"group of people\", and the first letter (O or F) shows which word is meant.",
+   "notes": {
+    "A": "The book separates them by handshape, not by height.",
+    "C": "Repetition is not what separates the two signs; the initial letter does.",
+    "D": "The letters are the other way round: O for ORGANIZATION, F for FAMILY."
+   },
+   "difficulty": "medium",
+   "source": "Book p70"
+  },
+  {
+   "id": "dq-gsl1-0116",
+   "type": "single-best",
+   "topicId": "gsl-initialization-and-classifiers",
+   "subtopic": "",
+   "stem": "Classifiers are best described as:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Signs that point to people placed in signing space"
+    },
+    {
+     "label": "B",
+     "text": "Facial expressions that turn a sign negative"
+    },
+    {
+     "label": "C",
+     "text": "Signs made by fingerspelling the first letter"
+    },
+    {
+     "label": "D",
+     "text": "Handshapes representing categories of nouns and verbs"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "Classifiers are designated handshapes and/or rule-grounded body pantomime that represent nouns and verbs, giving extra information about location, action, size, shape and manner.",
+   "notes": {
+    "A": "Pointing to people is indexing.",
+    "B": "Facial expressions that negate are non-manual markers.",
+    "C": "Fingerspelled first letters describe initialization."
+   },
+   "difficulty": "medium",
+   "source": "Book p76"
+  },
+  {
+   "id": "dq-gsl1-0117",
+   "type": "single-best",
+   "topicId": "gsl-initialization-and-classifiers",
+   "subtopic": "",
+   "stem": "Which is NOT a type of information classifiers add about nouns and verbs?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Shape"
+    },
+    {
+     "label": "B",
+     "text": "Size"
+    },
+    {
+     "label": "C",
+     "text": "Tense"
+    },
+    {
+     "label": "D",
+     "text": "Manner"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "The book says classifiers add information about location, kind of action, size, shape and manner. Tense is shown by time signs placed at the start of the sentence.",
+   "notes": {
+    "A": "Shape is listed as information classifiers add.",
+    "B": "Size is listed as information classifiers add.",
+    "D": "Manner is listed as information classifiers add."
+   },
+   "difficulty": "hard",
+   "source": "Book p76, p33"
+  },
+  {
+   "id": "dq-gsl1-0118",
+   "type": "single-best",
+   "topicId": "gsl-initialization-and-classifiers",
+   "subtopic": "",
+   "stem": "Which classifier represents flat things such as a roof or wall?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CL-F"
+    },
+    {
+     "label": "B",
+     "text": "CL-R"
+    },
+    {
+     "label": "C",
+     "text": "CL-C"
+    },
+    {
+     "label": "D",
+     "text": "CL-B"
+    }
+   ],
+   "correctAnswer": "D",
+   "why": "CL-B is for flat things (roof, flat surface, wall). CL-C is for thick or round pole-like things, CL-F for small round things, and CL-R for rope-like things.",
+   "notes": {
+    "A": "CL-F is for small round things like buttons.",
+    "B": "CL-R is for rope-like, braided or twisted things.",
+    "C": "CL-C is for thick or round pole-like things."
+   },
+   "difficulty": "medium",
+   "source": "Book p76"
+  },
+  {
+   "id": "dq-gsl1-0119",
+   "type": "single-best",
+   "topicId": "gsl-initialization-and-classifiers",
+   "subtopic": "",
+   "stem": "Which classifier represents small round things like buttons, tokens or eyeballs?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CL-L"
+    },
+    {
+     "label": "B",
+     "text": "CL-F"
+    },
+    {
+     "label": "C",
+     "text": "CL-C"
+    },
+    {
+     "label": "D",
+     "text": "CL-B"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "CL-F is for small round things (buttons, quarters, tokens, eyeballs) and holding small things. CL-C is for thick, pole-like things.",
+   "notes": {
+    "A": "CL-L is for checks, cards and squares.",
+    "C": "CL-C is for thick, pole-like things, not small round ones.",
+    "D": "CL-B is for flat things like roofs and walls."
+   },
+   "difficulty": "medium",
+   "source": "Book p76"
+  },
+  {
+   "id": "dq-gsl1-0120",
+   "type": "single-best",
+   "topicId": "gsl-initialization-and-classifiers",
+   "subtopic": "",
+   "stem": "Which classifier represents a person walking, standing or jumping?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CL-R"
+    },
+    {
+     "label": "B",
+     "text": "CL-B"
+    },
+    {
+     "label": "C",
+     "text": "CL-V"
+    },
+    {
+     "label": "D",
+     "text": "CL-F"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "CL-V represents legs: a person walking (upside-down V), standing, lying down, jumping, etc. With bent fingers it shows a small animal or a larger animal sitting.",
+   "notes": {
+    "A": "CL-R is for rope-like, braided or twisted things.",
+    "B": "CL-B is for flat things like roofs and walls.",
+    "D": "CL-F is for small round things and holding small objects."
+   },
+   "difficulty": "medium",
+   "source": "Book p77"
+  },
+  {
+   "id": "dq-gsl1-0121",
+   "type": "single-best",
+   "topicId": "gsl-initialization-and-classifiers",
+   "subtopic": "",
+   "stem": "Which classifier represents rope-like, braided, rolled or twisted things?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CL-L"
+    },
+    {
+     "label": "B",
+     "text": "CL-R"
+    },
+    {
+     "label": "C",
+     "text": "CL-C"
+    },
+    {
+     "label": "D",
+     "text": "CL-V"
+    }
+   ],
+   "correctAnswer": "B",
+   "why": "CL-R is for rope-like, braided, rolled and twisted things. CL-L is for checks, cards and squares.",
+   "notes": {
+    "A": "CL-L is for checks, cards and squares.",
+    "C": "CL-C is for thick, round pole-like things.",
+    "D": "CL-V is for legs and people walking or standing."
+   },
+   "difficulty": "medium",
+   "source": "Book p77"
+  },
+  {
+   "id": "dq-gsl1-0122",
+   "type": "single-best",
+   "topicId": "gsl-initialization-and-classifiers",
+   "subtopic": "",
+   "stem": "Which classifier represents thick or round pole-like things?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CL-F"
+    },
+    {
+     "label": "B",
+     "text": "CL-L"
+    },
+    {
+     "label": "C",
+     "text": "CL-C"
+    },
+    {
+     "label": "D",
+     "text": "CL-B"
+    }
+   ],
+   "correctAnswer": "C",
+   "why": "CL-C (curved C hand) is for thick things and round pole-like objects. CL-F is for small round things.",
+   "notes": {
+    "A": "CL-F is for small round things like buttons and eyeballs.",
+    "B": "CL-L is for checks, cards and squares.",
+    "D": "CL-B is for flat things like roofs and walls."
+   },
+   "difficulty": "medium",
+   "source": "Book p76"
+  }
+ ]
+}
