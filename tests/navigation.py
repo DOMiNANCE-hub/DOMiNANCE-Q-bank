@@ -139,6 +139,19 @@ def run(browser, width):
             p.locator('[data-topic]:visible').first.click(); p.locator('.topicsheet').wait_for(); swipe(L, R); expect(p.locator('.topicsheet')).to_have_count(1) # off while a panel is open
             p.locator('[data-a="topicgo"]').first.click(); p.locator('[data-a="start"]').click(); p.locator('.qstem').wait_for(); swipe(L, R); expect(p.locator('.qstem')).to_have_count(1); at('#/quiz')
             ctx.close()
+
+    # slow data: the address changes, or the student leaves, before the course list has loaded
+    ctx, p = open_(); p.goto(root + P); p.locator('.mc,.sysbox').first.wait_for(); tab('Study'); at('#/study', 'Study')
+    held = []; p.route('**/data/catalog.json', lambda r: held.append(r))
+    def wait_held(n):
+        while len(held) < n: p.wait_for_timeout(30)
+    p.reload(wait_until='commit'); wait_held(1); before = p.evaluate("sessionStorage.getItem('dq.nav')")
+    held[0].abort(); p.reload(wait_until='commit'); wait_held(2); assert p.evaluate("sessionStorage.getItem('dq.nav')") == before, 'leaving early keeps the saved tabs'
+    p.evaluate("location.hash='#/qbank'"); p.wait_for_timeout(80); held[1].continue_(); at('#/qbank', 'Q Bank'); expect(p.locator('h1')).to_have_text('Q Bank')
+    tab('Home'); at(P, 'Home'); ctx.close()
+    ctx, p = open_(); held = []; p.route('**/data/catalog.json', lambda r: held.append(r)) # first visit
+    p.goto(root, wait_until='commit'); wait_held(1); p.evaluate("location.hash='#/hb2/physiology'"); p.wait_for_timeout(80); held[0].continue_()
+    at(P, 'Home'); p.locator('.sysbox').first.wait_for(); ctx.close()
     assert not errors, errors
 
 with sync_playwright() as pw:

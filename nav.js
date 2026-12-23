@@ -8,7 +8,7 @@ window.DQNav = host => {
   'use strict';
   const KEY = 'dq.nav', roots = host.tabs.map(t => '#/' + t), root = t => '#/' + t;
   const fresh = t => ({ h: root(t), y: 0, ui: {} });
-  let i = 0, tab = 'home', stacks = {}, settled = false;
+  let i = 0, tab = 'home', stacks = {}, settled = false, started = false;
   const stack = () => stacks[tab] || (stacks[tab] = [fresh(tab)]);
   const top = () => stack()[stack().length - 1];
   const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ i, tab, stacks, key: window.navigation && navigation.currentEntry ? navigation.currentEntry.key : '' })); } catch (e) { } };
@@ -37,6 +37,7 @@ window.DQNav = host => {
     push(h, { over: true, same: true, ui: top().ui, y: top().y });
   }
   function moved() {
+    if (!started) return; // the course list is still loading; start() reads whatever address is there by then
     const st = history.state, h = location.hash;
     if (st && st.i != null) {
       if (st.i === i) { if (h !== top().h) url(top().h); return; }
@@ -54,7 +55,7 @@ window.DQNav = host => {
   }
   window.addEventListener('popstate', moved);
   window.addEventListener('hashchange', moved);
-  window.addEventListener('pagehide', () => { remember(); keep(); });
+  window.addEventListener('pagehide', () => { if (started) { remember(); keep(); } }); // leaving before the start must not wipe the saved tabs
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   function swap(h, more) {
@@ -97,6 +98,7 @@ window.DQNav = host => {
     },
     reset(t) { stacks = {}; tab = t || 'home'; url(top().h); show('new'); }, // class or semester changed: old pages no longer apply
     start() {
+      started = true;
       let was = null, back = false, far = false; const reader = !(history.state && history.state.i != null) && /\/breakdowns\//.test(document.referrer); try { was = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { }
       const st = history.state, h = location.hash.length > 2 ? location.hash : '';
       if (was && was.stacks && host.tabs.includes(was.tab) && (was.stacks[was.tab] || []).length) {
