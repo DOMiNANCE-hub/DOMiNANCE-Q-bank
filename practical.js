@@ -121,7 +121,8 @@
   }
 
   /* ---------- a run ---------- */
-  const put = () => { if (P.run) store.set(RUN, P.run); };
+  // Each change adds the time since the last one, at most a minute, so a phone left on the table does not count as study.
+  const put = () => { const R = P.run; if (!R) return; const n = Date.now(); R.act = (R.act || 0) + Math.min(6e4, Math.max(0, n - (R.touch || n))); R.touch = n; store.set(RUN, R); };
   function begin(r, o, ids, label, secs) {
     P.run = { v: 1, id: D.newId(), route: { year: r.year, sem: r.sem || null, course: r.course, courseSem: r.courseSem || null }, d: o.d, mode: o.mode, fu: !!o.fu, ids, label, idx: 0, ans: {}, shown: {}, rate: {}, started: Date.now() };
     if (o.mode === 'exam') { P.run.secs = secs; P.run.t0 = Date.now(); }
@@ -207,11 +208,11 @@
   /* ---------- the result ---------- */
   function finish() {
     const R = P.run; if (!R || R.done) return; R.done = true; stop(); const now = R.mode === 'exam' ? Math.min(Date.now(), R.t0 + R.secs * 1000 * R.ids.length) : Date.now(), ex = R.mode === 'exam', rc = R.mode === 'recall';
-    const res = {}, r = rec(); let got = 0, tried = 0, total = 0;
+    const res = {}, r = rec(), did1 = []; let got = 0, tried = 0, total = 0;
     R.ids.forEach((id, i) => {
       const ps = partsOf(st(R.d, id), R.fu); if (rc && !R.shown[id]) return; let ok = 0, seen = 0, own = 0; if (ex && i > R.idx) { /* ended early: these stations were never opened */ }
       ps.forEach(q => { const t = (R.ans[id + '|' + q.k] || '').trim(); if (q.t !== 's') { if (t) own++; return; } total++; if (t) { tried++; seen++; } const m = M.mark(q, t); if (t) res[id + '|' + q.k] = m.ok ? 1 : 0; if (m.ok) { got++; ok++; } });
-      const nS = ps.filter(q => q.t === 's').length, did = seen || own || (rc && R.shown[id]); if (!did) return; const e = r[id] || { n: 0 }; e.n = (e.n || 0) + 1; e.at = now; if (nS && (seen || ex)) e.ok = ok === (ex ? nS : seen) ? 1 : 0; if (R.rate[id]) e.self = R.rate[id]; r[id] = e;
+      const nS = ps.filter(q => q.t === 's').length, did = seen || own || (rc && R.shown[id]); if (!did) return; const e = r[id] || { n: 0 }; e.n = (e.n || 0) + 1; e.at = now; if (nS && (seen || ex)) e.ok = ok === (ex ? nS : seen) ? 1 : 0; if (R.rate[id]) e.self = R.rate[id]; r[id] = e; did1.push([id, ok, nS]);
     });
     const a = { v: 1, id: R.id, route: R.route, d: R.d, mode: R.mode, fu: R.fu, label: R.label, ids: R.ids, ans: R.ans, shown: R.shown, rate: R.rate, self: {}, res, got, tried, total, secs: R.secs, started: R.started, ended: now };
     a.pct = ex ? total ? Math.round(got / total * 100) : null : tried ? Math.round(got / tried * 100) : null;
@@ -220,6 +221,8 @@
       const list = [{ id: a.id, d: a.d, mode: a.mode, label: a.label, pct: a.pct, got, total: ex ? total : tried, at: now, n: R.ids.length }].concat(h).slice(0, 60);
       store.set(ATT + a.id, a); store.set(HIST, list); list.slice(25).forEach(x => store.del(ATT + x.id)); store.set(REC, r);
       const days = store.get('dq.days', {}), t = D.dayOf(now), n = tried + (rc ? Object.keys(R.rate).length : 0); if (n) { days[t] = (days[t] || 0) + n; store.set('dq.days', days); }
+      const DP = window.DQP, ck = D.courseKeyOf(R.route), secs = ((R.act || 0) + Math.min(6e4, Math.max(0, now - (R.touch || now)))) / 1000 / Math.max(1, did1.length);
+      DP.record(did1.map(([id, ok, k]) => ({ k: 's', ses: R.id, q: id, ck, tp: st(R.d, id).t, md: R.mode, t: now, secs: Math.min(900, secs), x: [ok, k, R.rate[id] || 0] })).concat(ex ? { k: 'm', ses: R.id, q: DP.seed(R.ids), ck, md: 'px', t: now, x: [got, total, did1.length, R.ids.length] } : []));
     }
     if (ex && P.at >= 0) bell(R.ids.length, R.ids.length);
     P.run = null; store.del(RUN); D.state().sheet = null; P.last = a; D.nav.go('#/practical/results/' + a.id, { replace: true });
@@ -233,7 +236,7 @@
     return D.wrap('<div class="reshead"><a class="iconbtn" data-a="back" href="' + D.baseHash(a.route, 'course') + '/sc" aria-label="Close results">' + I.x + '</a><div><h1>Results</h1><p>' + esc(a.label) + '</p><small>' + full(a.d) + ' · ' + modeName(a.mode) + '</small></div></div><section class="scorecard">' +
       (a.pct == null ? '<h2 class="none">Nothing was marked</h2><p>No short answer was typed, so there is no score.</p>' : '<div class="ring big" style="--p:' + a.pct + '" role="img" aria-label="Score ' + a.pct + '%"><div><b>' + a.pct + '%</b><small>' + (ex ? 'Score' : 'Accuracy') + '</small></div></div><p>' + a.got + ' of ' + many(tot, 'short answer') + ' right' + (ex && blank ? '. Blank answers score zero.' : '.') + '</p>') + '<div class="stats3">' + stat(a.got, 'Correct', 'c') + stat(a.tried - a.got, 'Incorrect', 'y') + stat(blank, 'Blank') + '</div></section>' +
       '<div class="resacts"><a class="btn primary" href="#/practical/review/' + esc(a.id) + '">Review stations</a>' + (bad ? '<button class="btn" data-a="pxretry">Retry ' + many(bad, 'missed station') + '</button>' : '') + '<a class="btn" data-a="swapto" href="' + D.baseHash(a.route, 'course') + '/sc">Back to practicals</a></div>' +
-      (own && a.mode !== 'recall' ? '<p class="empty">' + many(own, 'descriptive answer') + ' cannot be marked by the app. Compare ' + (own === 1 ? 'it' : 'them') + ' with the approved answers in the review and rate yourself there.</p>' : '') + selfTally(a) +
+      (own && a.mode !== 'recall' ? '<p class="empty">' + many(own, 'descriptive answer') + ' cannot be marked by the app. Compare ' + (own === 1 ? 'it' : 'them') + ' with the approved answers in the review and rate yourself there.</p>' : '') + selfTally(a) + D.xpBox(a.id) +
       (rows.length ? '<h2>By topic</h2><div class="perf">' + rows.map(t => '<div class="bt"><span>' + esc(t.title) + '</span><b>' + by[t.id].got + ' of ' + by[t.id].n + '</b><div class="bar"><div style="width:' + Math.round(by[t.id].got / by[t.id].n * 100) + '%"></div></div></div>').join('') + '</div>' : ''));
   }
   const RV = [['all', 'All'], ['wrong', 'To redo'], ['saved', 'Saved']];

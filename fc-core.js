@@ -265,12 +265,13 @@
   function history(id, ch, rec) {
     const all = index(), t = today(), h = read(K.hist, {}); Object.keys(all).filter(d => all[d].includes(id)).forEach(d => { let a = 0, b = 0; all[d].forEach(x => { if (rec[x]) { a++; if (rec[x].lk) b++; } }); h[d] = (h[d] || []).filter(p => p[0] !== t).concat([[t, a, b]]).slice(-40); }); ch[K.hist] = h;
   }
+  const deckInfo = id => { const d = deckOf(id); return own().decks.find(x => x.id === d) || active()[d] || {}; };
   /* m: 'm' 'p' 's' 'n'. checked: marked by DOMiNANCE, not by the student.
      Returns { run, locked, nova } or { error: 'full' | 'moved' }. */
   function answer(run, m, checked) {
     if (changed(run)) return { error: 'moved' }; if (!run.cur || run.cur.done) return { error: 'moved' };
     const cur = run.cur, id = cur.id, before = JSON.parse(JSON.stringify(run)), all = read(K.rec, {}), r0 = all[id] || null, t = today(), ch = {}, sched = run.mode !== 'free' && counts(r0, t), day0 = raw(K.today), days0 = raw(K.days), met0 = raw(K.met), hist0 = raw(K.hist), nova0 = raw(K.nova);
-    tick(run); run.n++; const act = activity(id, ch); let locked = false, led = null;
+    const secs0 = run.secs, had = (peek(K.credit, { n: 0 }) || {}).n || 0; tick(run); run.n++; const act = activity(id, ch); let locked = false, led = null;
     if (run.mode !== 'free') { all[id] = grade(r0, m, t, checked && sched && !!r0); locked = !!all[id].lk && !(r0 && r0.lk); ch[K.rec] = all; ch[K.ver] = 2; if (locked) led = award(id, card(id), ch); history(id, ch, all); }
     const s = run.seen[id] || (run.seen[id] = { f: m, n: 0 }); s.l = m; s.n++; if (checked) s.chk = m === 'n' ? 1 : 0; else s.self = m; if (!r0 && run.mode !== 'free') { s.fresh = 1; run.intro++; } else if (sched) s.sched = 1; if (locked) s.lock = 1;
     if (run.rseen) run.rseen[id] = m; if (!cur.repeat && run.mode !== 'free') run.rd = (run.rd || 0) + 1;
@@ -281,7 +282,9 @@
     const nv = nova(ch, act, led); ch[K.run] = run;
     // Undo puts back exactly what was there: the session, this card's record, the day and anything the day unlocked.
     ch[K.undo] = checked ? null : { run: before, n: run.n, id, rec: r0, days: days0, today: day0, met: met0, hist: hist0, nova: nova0 };
-    if (!commit(ch)) return { error: 'full' };
+    // One event for the study record, in the same step. Undo takes it out again.
+    const P = window.DQP, F = P && P.FLAGS, c = card(id) || {}, credited = led && led.n > had, add = P ? P.join([{ k: 'c', ses: run.id, n: run.n, q: id, ck: c.c || deckInfo(id).c || '', tp: deckInfo(id).topic || '', md: run.mode, out: 'mpsn'.indexOf(m), secs: run.secs - secs0, t: now(), fl: (checked ? F.CHECKED : 0) | (sched ? F.SCHED : 0) | (credited ? F.LOCK : 0) | (credited && !c.edited && (isCurated(id) || c.q) ? F.APPROVED : 0) | (act.met[t] && (act.days[t] || 0) < DAY_CARDS ? F.SMALL : 0) }], ch) : [];
+    if (!commit(ch)) return { error: 'full' }; if (P) P.settle(add);
     return { run, locked, nova: nv };
   }
   function step(run) { if (run.mode === 'free') { if (run.pos < run.list.length - 1) serve(run, run.list[++run.pos]); else { run.cur = null; run.stage = 'round'; } } else pick(run); }
@@ -291,7 +294,8 @@
     const u = read(K.undo, null); if (!u || !run || u.run.id !== run.id || u.n !== run.n) return null;
     const all = read(K.rec, {}); if (u.rec) all[u.id] = u.rec; else delete all[u.id]; u.run.tick = now(); u.run.secs = run.secs;
     const ch = { [K.rec]: all, [K.run]: u.run, [K.undo]: null, [K.days]: parse(u.days, null), [K.today]: parse(u.today, null), [K.met]: parse(u.met, null), [K.hist]: parse(u.hist, null), [K.nova]: parse(u.nova, null) };
-    return commit(ch) ? u.run : null;
+    const P = window.DQP; if (P) P.drop(['c:' + run.id + ':' + run.n], ch);
+    if (!commit(ch)) return null; if (P) P.settle([]); return u.run;
   }
   function flip(run, open) { run.cur.open = open; tick(run); return save(run); }
   function jump(run, by) { const p = run.pos + by; if (p < 0 || p >= run.list.length) return run; tick(run); run.pos = p; run.stage = 'card'; serve(run, run.list[p]); return save(run); }
@@ -361,7 +365,7 @@
   function reminder(prefs, state, date, lastDay) {
     if (!prefs || !prefs.on || lastDay === dayOf(date.getTime()) || state.met) return null; const m = date.getHours() * 60 + date.getMinutes(), a = mins(prefs.from), b = mins(prefs.to);
     if (m < mins(prefs.at) || (a !== b && (a < b ? m >= a && m < b : m >= a || m < b))) return null;
-    const l = []; if (prefs.due && state.due) l.push(state.due + (state.due === 1 ? ' card is' : ' cards are') + ' ready to review.'); if (prefs.near && state.near) l.push(state.near + (state.near === 1 ? ' card needs' : ' cards need') + ' one more check to be Locked In.'); if (prefs.streak && state.streak) l.push('A few minutes keeps your ' + state.streak + '-day streak going.');
+    const l = []; if (prefs.due && state.due) l.push(state.due + (state.due === 1 ? ' card is' : ' cards are') + ' ready to review.'); if (prefs.near && state.near) l.push(state.near + (state.near === 1 ? ' card needs' : ' cards need') + ' one more check to be Locked In.'); if (prefs.streak && state.streak) l.push('A few minutes keeps your ' + state.streak + '-day streak going.'); if (prefs.goal && state.goal) l.push(state.goal);
     return l.length ? { title: 'DOMiNANCE', body: l.join(' ') } : null;
   }
   const nearLock = () => { const rec = recs(), t = today(); return scopeIds({ all: 1 }).filter(id => { const r = rec[id]; return r && !r.lk && (r.v || []).length === LOCK_DAYS - 1 && isDue(r, t); }).length; };

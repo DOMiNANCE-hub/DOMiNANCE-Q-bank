@@ -31,9 +31,9 @@
   const ready4 = ck => S().links[ck].topics.filter(s => hasSum(ck, s)).map(s => ck + '/' + s);
   // The same folding list as the Q Bank and My Courses: a long system shows its subgroups, one open at a time.
   function systems(ck) {
-    const b = S().links[ck], sys = (D.courseRootObj(D.routeFromKey(ck)).systems || []).find(x => x.id === b.system), group = {};
+    const b = S().links[ck], c = D.courseObj(D.routeFromKey(ck)) || {}, group = {}, of = s => (b.sys || {})[s] || b.system;
     Object.keys(b.groups || {}).forEach(g => b.groups[g].forEach(s => { group[s] = g; }));
-    return [{ id: b.system, title: sys ? sys.title : 'Topics', topics: b.topics.map(s => ({ id: ck + '/' + s, s, title: (S().reading[s] || {}).title || s, group: group[s] || '' })) }];
+    return [...new Set(b.topics.map(of))].map(id => ({ id, title: ((c.systems || []).find(x => x.id === id) || { title: 'Topics' }).title, topics: b.topics.filter(s => of(s) === id).map(s => ({ id: ck + '/' + s, s, title: (S().reading[s] || {}).title || s, group: group[s] || '' })) }));
   }
   function sections(ck) {
     const sum = cat() === 'sum', sel = sum && ui().sel, have = ready4(ck), ok = t => have.includes(t.id);

@@ -263,18 +263,18 @@ def reports(b, w):
     def service(r):
         if mode[0] == 'off': r.abort(); return
         body = json.loads(r.request.post_data); got.append(body); r.fulfill(status=200 if mode[0] == 'ok' else 503, content_type='application/json', body=json.dumps({'ok': mode[0] == 'ok', 'stored': mode[0] == 'ok'}))
-    p.route('**/api/report', service); a.start(sel='cardiac-cycle', n=2); a.tap('qmenu'); a.tap('report'); expect(p.locator('.sheet .chip')).to_have_count(7); a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('Choose what is wrong'); a.shot('qb-report'); reasons = p.locator('.sheet .chip').all_inner_texts()
+    p.route('**/api/report', service); a.start(sel='cardiac-cycle', n=2); a.tap('qmenu'); a.tap('report'); expect(p.locator('.sheet .chip')).to_have_count(9); a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('Choose what is wrong'); a.shot('qb-report'); reasons = p.locator('.sheet .chip').all_inner_texts()
     p.locator('.sheet .chip', has_text='Incorrect answer').click(); p.locator('#rnote').fill('The key looks wrong'); a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('Saved, not sent yet'); a.shot('qb-report-offline'); assert a.get('dq.reports')[0]['state'] == 'waiting'
     mode[0] = 'bad'; a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('Not delivered'); mode[0] = 'ok'; a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('Report delivered'); x, = a.get('dq.reports'); assert x['state'] == 'sent'; assert len({g['id'] for g in got}) == 1
     a.tap('closesheet', '.btn'); expect(p.locator('.qcard')).to_be_visible()
-    # the same problem again is not a second report; the other six reasons all go through
+    # the same problem again is not a second report; the other reasons all go through
     for r in reasons: a.tap('qmenu'); a.tap('report'); p.locator('.sheet .chip', has_text=r).first.click(); a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('Report delivered'); a.tap('closesheet', '.btn')
-    assert len(a.get('dq.reports')) == 7 and len({g['id'] for g in got}) == 7 and {g['reason'] for g in got} == set(reasons)
+    assert len(a.get('dq.reports')) == 9 and len({g['id'] for g in got}) == 9 and {g['reason'] for g in got} == set(reasons)
     # what could not go goes when the connection is back
     mode[0] = 'off'; a.tap('next'); a.tap('qmenu'); a.tap('report'); p.locator('.sheet .chip').first.click(); a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('not sent yet'); a.tap('closesheet', '.btn'); mode[0] = 'ok'; p.evaluate("()=>dispatchEvent(new Event('online'))"); p.wait_for_function("()=>JSON.parse(localStorage.getItem('dq.reports')).every(x=>x.state==='sent')")
     a.tap('exit'); 
     if p.locator('.leavesheet').count(): a.tap('leave')
-    a.go('#/profile'); a.tap('sheet', '[data-v="outbox"]'); expect(p.locator('.outbox li')).to_have_count(8); a.shot('qb-outbox'); a.done()
+    a.go('#/settings/help'); a.tap('sheet', '[data-v="outbox"]'); expect(p.locator('.outbox li')).to_have_count(10); a.shot('qb-outbox'); a.done()
 
 @test
 def dmc(b, w):
@@ -296,6 +296,47 @@ def dmc(b, w):
             text = p.locator('.resay .bx').inner_text(); p.reload(); expect(p.locator('.resay .bx')).to_have_text(text) # the same words when the result is opened again
         a.done()
     a = App(b, w); p = a.p; a.start(sel='cardiac-cycle', n=2); a.answer(True, None); assert p.evaluate("()=>{const e=document.querySelector('.bubble');return !e||getComputedStyle(e).animationName==='none'}"); a.tap('exit'); a.tap('leave'); a.go('#/settings'); a.shot('qb-settings'); a.done()
+
+@test
+def eliminate(b, w):
+    """Crossing out options: a note to oneself that never changes a mark, a record, points or time, and says nothing before marking."""
+    a = App(b, w, 'dark' if w in (320, 820) else 'light', seed={'dq.setup': {'markOn': 'tap', 'shuffleOpts': True, 'xpo': False, 'shuffle': False}}); p = a.p; a.go('#/hb2/physiology/past')
+    start = lambda n, more='{}', st='{}': p.evaluate("([n,more,st])=>{const d=DQ.state().cache['hb2/physiology'],ids=d.past.filter(q=>q.type==='sba'&&!q.lock&&q.opts.length>=4&&!(q.alts||[]).length).slice(0,n).map(q=>q.id);DQ.beginAttempt(DQ.buildAttempt(DQ.route(),ids,Object.assign(DQ.getSetup(),JSON.parse(st)),'Crossing out','',JSON.parse(more)))}", [n, more, st])
+    key = lambda: p.evaluate("()=>{const a=DQ.state().attempt,q=DQ.state().cache[a.courseKey].byId[a.qids[a.idx]];return [q.ans,q.opts.map(o=>o.k).filter(k=>k!==q.ans),q.id]}")
+    x = lambda k: a.act('cross', f'[data-k="{k}"]'); opt = lambda k: p.locator(f'.opt[data-k="{k}"]'); state = lambda: json.dumps([a.get('dq.rec.' + PHYS), p.evaluate('DQP.events().length'), p.evaluate('DQP.state().xp')])
+    start(4); right, wrong, first = key(); before = state(); assert a.attempt()['order'], 'the options are mixed'
+    expect(p.locator('.cross')).to_have_count(len(wrong) + 1); expect(a.act('uncross')).to_have_count(0); el = opt(right).bounding_box(); x(right).click(); expect(opt(right)).to_have_class(re.compile('cut')); expect(x(right)).to_have_attribute('aria-pressed', 'true'); assert abs(opt(right).bounding_box()['height'] - el['height']) < 2
+    assert p.evaluate("k=>getComputedStyle(document.querySelector('.opt[data-k=\"'+k+'\"] .ot')).textDecorationLine", right) == 'line-through'
+    x(wrong[0]).click(); a.shot('qb-eliminate'); same = lambda k: p.evaluate("k=>[...document.querySelector('.opt[data-k=\"'+k+'\"]').classList].sort().join()", k); assert same(right) == same(wrong[0])   # the right one looks like any other
+    expect(p.locator('#app')).not_to_contain_text('You eliminated'); expect(opt(right)).to_have_attribute('aria-checked', 'false'); assert state() == before and not a.attempt()['marked'] and not a.attempt()['ans']
+    x(wrong[0]).click(); expect(opt(wrong[0])).not_to_have_class(re.compile('cut')); a.tap('uncross'); expect(p.locator('.opt.cut')).to_have_count(0); expect(a.act('uncross')).to_have_count(0)
+    # moving about, leaving, coming back: the same options, wherever they stand
+    x(right).click(); x(wrong[1]).click(); a.tap('next'); r2, w2, second = key(); expect(p.locator('.opt.cut')).to_have_count(0); x(w2[0]).click(); a.tap('prev'); expect(p.locator('.opt.cut')).to_have_count(2)
+    p.reload(); expect(p.locator('.opt.cut')).to_have_count(2); a.tap('exit'); p.locator('#keep').check(); a.tap('leave'); a.go('#/hb2/physiology/past'); p.locator('.resumerow button, button.resumerow').first.click(); expect(p.locator('.qcard')).to_be_visible(); assert {p.locator('.opt.cut').nth(i).get_attribute('data-k') for i in range(2)} == {right, wrong[1]}
+    # answering stays separate: a crossed-out option can still be chosen, and is marked as usual
+    opt(wrong[1]).click(); expect(p.locator('.cutnote')).to_have_text('You eliminated the correct answer.'); expect(p.locator('.cross')).to_have_count(0); expect(opt(right)).to_have_class(re.compile('ok.*cut|cut.*ok')); a.shot('qb-eliminate-marked')
+    p.locator('.qnav .main').click(); opt(r2).click(); expect(p.locator('.cutnote')).to_have_count(0); p.locator('.qnav .main').click(); r3, w3, _ = key(); x(r3).click(); x(r3).click(); opt(r3).click(); p.locator('.qnav .main').click(); r4, w4, fourth = key(); x(r4).click(); opt(r4).click(); expect(p.locator('.cutnote')).to_be_visible(); p.locator('.qnav .main').click(); a.finish()
+    assert p.evaluate('()=>[DQ.state().last.right,DQ.state().last.bad]') == [3, 1]; expect(a.act('reviewcross')).to_contain_text('You eliminated 2 correct answers'); a.shot('qb-eliminate-result')
+    a.tap('reviewcross'); expect(p.locator('.rv')).to_have_count(2); expect(p.locator('.cutnote')).to_have_count(2); expect(a.act('rfilter', '[data-v="cross"]')).to_have_attribute('aria-pressed', 'true'); a.shot('qb-eliminate-review'); p.reload(); expect(p.locator('.cutnote').first).to_be_visible()
+    a.tap('retrywrong'); expect(p.locator('.qcard')).to_be_visible(); expect(p.locator('.opt.cut')).to_have_count(0); assert not a.attempt().get('el') and a.attempt()['qids'] == [first]; a.answer(True); a.finish(); expect(p.locator('[data-a=reviewcross]')).to_have_count(0); a.tap('reviewall'); expect(p.locator('[data-a=rfilter][data-v=cross]')).to_have_count(0)
+    # a simulation says nothing until it is handed in, whatever is crossed out
+    a.go('#/hb2/physiology/past'); start(3); p.evaluate("()=>{const a=DQ.state().attempt;a.settings.marking='end';a.limit=a.limit0=600;DQ.render()}"); r, wr, _ = key(); x(r).click(); opt(wr[0]).click(); expect(p.locator('.opt.sel')).to_have_count(1); expect(p.locator('.cross')).to_have_count(len(wr) + 1); expect(p.locator('#app')).not_to_contain_text('You eliminated'); assert a.attempt()['limit'] == 600
+    a.tap('next'); r, wr, _ = key(); x(r).click(); a.tap('qmenu'); a.tap('uncrossall'); expect(p.locator('.opt.cut')).to_have_count(0); assert not any(a.attempt()['el'].values()); a.tap('prev'); expect(p.locator('.opt.cut')).to_have_count(0); expect(p.locator('.opt.sel')).to_have_count(1); x(key()[0]).click()
+    a.tap('next'); a.tap('next'); a.tap('finish'); a.finish(); expect(a.act('reviewcross')).to_contain_text('1 correct answer'); got = p.evaluate('()=>DQ.state().last.got'); assert got == 0
+    # with a keyboard: Shift and the letter
+    if w >= 800:
+        a.go('#/hb2/physiology/past'); start(1); p.keyboard.press('Shift+B'); expect(p.locator('.opt').nth(1)).to_have_class(re.compile('cut')); assert not a.attempt()['ans']; p.locator('.cross').nth(1).focus(); p.keyboard.press('Enter'); expect(p.locator('.opt.cut')).to_have_count(0); assert p.evaluate("document.activeElement.dataset.a") == 'cross'
+    a.done()
+    # the same answers with and without crossing out leave the same record and the same points
+    out = []
+    for cut in (False, True):
+        c = App(b, w, seed={'dq.setup': {'markOn': 'tap', 'xpo': False, 'shuffle': False}}); c.go('#/hb2/physiology/past'); a, p = c, c.p; start(5)
+        for i in range(5):
+            r, wr, _ = key()
+            if cut: x(r if i % 2 else wr[0]).click()
+            c.answer(i != 2)
+        c.finish(); rec = c.get('dq.rec.' + PHYS); out.append([{k: [v['n'], v['c'], v['ok']] for k, v in rec.items()}, p.evaluate('DQP.state().xp'), p.evaluate("()=>{const l=DQ.state().last;return [l.pct,l.right,l.bad]}")]); c.done()
+    assert out[0] == out[1], out
 
 @test
 def keyboard(b, w):

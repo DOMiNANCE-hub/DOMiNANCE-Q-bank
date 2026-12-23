@@ -90,7 +90,7 @@
 
   /* ---------- one item at a time: lessons, recall and the sentence exercises ---------- */
   function nextIds(m, g) { return (g ? inGroup(g) : G.signs).filter(s => !m.learnt[s.id]).slice(0, NEW).map(s => s.id); }
-  const setRun = (r, x) => keep(m => { m.run = Object.assign({ id: D.newId(), route: routeOf(r), i: 0, n: x.ids.length, at: Date.now(), res: {} }, x); }), run = () => mem().run, edit = f => keep(m => { if (m.run) { f(m.run); m.run.at = Date.now(); } });
+  const setRun = (r, x) => keep(m => { m.run = Object.assign({ id: D.newId(), route: routeOf(r), i: 0, n: x.ids.length, at: Date.now(), res: {} }, x); }), run = () => mem().run, edit = f => keep(m => { if (m.run) { const n = Date.now(); m.run.act = (m.run.act || 0) + Math.min(6e4, Math.max(0, n - m.run.at)); f(m.run); m.run.at = n; } });
   function lesson(r, g) { const ids = nextIds(mem(), g); if (!ids.length) { D.toast('You have met every sign here'); return; } setRun(r, { kind: 'lesson', page: 'lesson', phase: 'learn', ids, all: ids, label: 'Learn ' + many(ids.length, 'sign') }); D.nav.go(here(r) + '/lesson'); }
   function recall(r, ids, label) { setRun(r, { kind: 'recall', page: 'recall', ids, label: 'Recall: ' + label }); D.nav.go(here(r) + '/recall', { replace: true }); }
   // The three wrong choices: look-alikes first, then the same category, never a sign that could also be right.
@@ -108,11 +108,12 @@
   }
   function doneView(r, x) {
     const n = x.all.length, ok = x.all.filter(id => x.res[id] === 1).length;
-    return frame(x, 'Lesson complete', '<section class="soonbox gsdone">' + D.seal('check', 'green') + '<h1>' + many(n, 'new sign') + ' learned</h1><p>' + ok + ' of ' + n + ' right the first time.' + (x.streak ? ' Today counts towards your streak.' : '') + '</p></section>' + (ok < n ? '<h2>Look at these again</h2><ul class="gsgrid">' + x.all.filter(id => x.res[id] !== 1).map(id => '<li><span class="gsface">' + pic(G.by[id], 'How to sign ' + names(G.by[id])) + '</span><b>' + esc(names(G.by[id])) + '</b></li>').join('') + '</ul>' : ''), '<button class="btn main" data-a="gsclose">Done</button>' + (nextIds(mem()).length ? '<button class="btn primary main" data-a="gslesson">Next lesson</button>' : ''));
+    return frame(x, 'Lesson complete', '<section class="soonbox gsdone">' + D.seal('check', 'green') + '<h1>' + many(n, 'new sign') + ' learned</h1><p>' + ok + ' of ' + n + ' right the first time.' + (x.streak ? ' Today counts towards your streak.' : '') + '</p></section>' + D.xpBox(x.id) + (ok < n ? '<h2>Look at these again</h2><ul class="gsgrid">' + x.all.filter(id => x.res[id] !== 1).map(id => '<li><span class="gsface">' + pic(G.by[id], 'How to sign ' + names(G.by[id])) + '</span><b>' + esc(names(G.by[id])) + '</b></li>').join('') + '</ul>' : ''), '<button class="btn main" data-a="gsclose">Done</button>' + (nextIds(mem()).length ? '<button class="btn primary main" data-a="gslesson">Next lesson</button>' : ''));
   }
   // Meeting the signs is not enough: the lesson counts only when its check is finished, and once a day for the streak.
   function complete(x) {
     const t = today(); let first = false; keep(m => { x.all.forEach(id => { if (!m.learnt[id]) m.learnt[id] = t; }); first = !m.days[t]; m.days[t] = 1; m.run.end = true; m.run.streak = 1; });
+    window.DQP.record([{ k: 'g', ses: x.id, q: window.DQP.seed(x.all), ck: D.courseKeyOf(x.route), t: Date.now(), secs: Math.min(3600, (x.act || 0) / 1000), x: [x.all.length, x.all.filter(id => x.res[id] === 1).length] }]);
     if (first) { const d = store.get('dq.days', {}); d[t] = (d[t] || 0) + Math.max(D.DAY_GOAL, x.all.length); store.set('dq.days', d); }
   }
   function recallView(r) {
@@ -195,7 +196,7 @@
       case 'gsnext': next(); redraw(); break;
       case 'gsprev': edit(y => { y.i = Math.max(0, y.i - 1); }); redraw(); break;
       case 'gsreveal': edit(y => { y.open = 1; }); D.render(); break;
-      case 'gsrate': { const id = x.ids[x.i]; keep(m => { const e = m.recall[id] || { n: 0 }; m.recall[id] = { n: e.n + 1, r: +v, at: Date.now() }; }); const d = store.get('dq.days', {}); d[today()] = (d[today()] || 0) + 1; store.set('dq.days', d); edit(y => { y.res[id] = +v; }); next(); redraw(); break; }
+      case 'gsrate': { const id = x.ids[x.i]; keep(m => { const e = m.recall[id] || { n: 0 }; m.recall[id] = { n: e.n + 1, r: +v, at: Date.now() }; }); const d = store.get('dq.days', {}); d[today()] = (d[today()] || 0) + 1; store.set('dq.days', d); edit(y => { y.res[id] = +v; }); { const y = run(); window.DQP.record([{ k: 'r', ses: y.id, q: id, n: y.i + 1, ck: D.courseKeyOf(y.route), out: +v, secs: Math.min(60, ((y.act || 0) - (y.spent || 0)) / 1000) }]); edit(z => { z.spent = z.act; }); } next(); redraw(); break; }
       case 'gsquit': if (x && x.end) { keep(m => { m.run = null; }); D.nav.back(here(r)); break; } S().sheet = { kind: 'gsquit' }; D.render(); break;
       case 'gsleave': S().sheet = null; D.nav.back(here(r)); break;
       case 'gsdrop': case 'gsclose': S().sheet = null; keep(m => { m.run = null; }); D.nav.back(here(r)); break;

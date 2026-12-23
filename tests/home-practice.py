@@ -75,7 +75,7 @@ def run(browser, width, scheme='light'):
     else: act('resume').click(); act('next').click(); act('exit').click(); act('finishnow').click()
     if p.locator('[data-a="submitnow"]').count(): act('submitnow').click()
     expect(p.locator('h1')).to_have_text('Results'); hist = get('dq.hist.hb2/physiology'); assert len(hist) == 1
-    p.goto(root + '#/progress'); expect(p.locator('.h2row + .tiles .pct')).to_have_text(f"{hist[0]['pct']}%")
+    p.goto(root + '#/qbank/history'); expect(p.locator('#app')).to_contain_text(f"{hist[0]['pct']}%")
     p.goto(root + '#/home'); expect(p.locator('.fy.go')).not_to_contain_text('Get Started')
 
     # tabs and settings
@@ -84,7 +84,7 @@ def run(browser, width, scheme='light'):
         expect(p.locator('#app')).to_contain_text(text)
         expect(p.locator('.tabbar [aria-current]')).to_have_attribute('href', '#/' + tab)
         fits(); shot('t-' + tab)
-    p.goto(root + '#/settings')
+    p.goto(root + '#/settings/appearance')
     act('setmode', '[data-v="dark"]').click()
     assert get('dq.theme') == 'dark' and p.evaluate('document.documentElement.dataset.theme') == 'dark'
     act('setmode', '[data-v="system"]').click()
@@ -117,7 +117,7 @@ def run(browser, width, scheme='light'):
     p.goto(root)
     expect(p.locator('.fy.go')).to_contain_text('Old save')
     expect(p.locator('.fy.go')).to_contain_text('1 of 3 answered')
-    p.goto(root + '#/progress'); expect(p.locator('.tile', has_text='Old score')).to_be_visible(); p.goto(root + '#/home')
+    assert get('dq.hist.hb2/biochemistry.sem1')[0]['label'] == 'Old score'; p.goto(root + '#/progress'); expect(p.locator('h1')).to_have_text('My Progress'); p.goto(root + '#/home')
     assert p.evaluate('document.documentElement.dataset.theme') == 'dark'
     act('resume').click()
     expect(p.locator('.pos')).to_have_text('2 of 3')
@@ -143,11 +143,11 @@ def run(browser, width, scheme='light'):
     act('discard').click(); expect(p.locator('.sheet .unf')).to_have_count(2); assert get(SAVE) is None
     p.locator('.sheet .iconbtn[data-a="closesheet"]').click(); expect(p.locator('.more')).to_have_text('+1')
     # the other class keeps its own work, and it comes back with the class
-    p.goto(root + '#/settings'); act('setyear', '[data-v="hb1"]').click(); expect(p.locator('.hello p')).to_contain_text('HB1'); expect(p.locator('.mc')).to_have_count(9)
+    p.goto(root + '#/settings/account'); act('setyear', '[data-v="hb1"]').click(); expect(p.locator('.hello p')).to_contain_text('HB1'); expect(p.locator('.mc')).to_have_count(9)
     expect(p.locator('.fy.go')).to_contain_text('Quiz 1'); expect(p.locator('.more')).to_have_count(0)
-    p.goto(root + '#/settings'); act('setsem', '[data-v="sem2"]').click(); assert 'Quiz 1' not in p.locator('.foryou').inner_text(); assert get('dq.save.hb1.sem1/medical-genetics~gen-quiz-1')['label'] == 'Quiz 1'
-    p.goto(root + '#/settings'); act('setsem', '[data-v="sem1"]').click(); act('resume').click(); expect(p.locator('.pos')).to_have_text('1 of 3')
-    act('exit').click(); expect(p.locator('.qstem')).to_have_count(0); p.goto(root + '#/settings'); act('setyear', '[data-v="hb2"]').click(); expect(p.locator('.fy.go')).to_contain_text('Circulatory Shock')
+    p.goto(root + '#/settings/account'); act('setsem', '[data-v="sem2"]').click(); assert 'Quiz 1' not in p.locator('.foryou').inner_text(); assert get('dq.save.hb1.sem1/medical-genetics~gen-quiz-1')['label'] == 'Quiz 1'
+    p.goto(root + '#/settings/account'); act('setsem', '[data-v="sem1"]').click(); act('resume').click(); expect(p.locator('.pos')).to_have_text('1 of 3')
+    act('exit').click(); expect(p.locator('.qstem')).to_have_count(0); p.goto(root + '#/settings/account'); act('setyear', '[data-v="hb2"]').click(); expect(p.locator('.fy.go')).to_contain_text('Circulatory Shock')
     ctx.close()
     assert not errors, errors
     print('PASS', width, scheme)

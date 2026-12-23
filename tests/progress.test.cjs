@@ -4,16 +4,16 @@ const app=fs.readFileSync('app.js','utf8'),stop=app.indexOf('  let adminHold =')
 assert.ok(stop>0,'Review the event binding boundary if app.js moved');
 const memory=new Map(),clock={now:Date.UTC(2026,0,10,12)};
 class FakeDate extends Date{constructor(...a){super(...(a.length?a:[clock.now]))}static now(){return clock.now}getTimezoneOffset(){return 0}}
-const context={window:{DQNav:()=>({tab:()=>'home',ui:()=>({}),entry:()=>({h:'#/home'}),go(){},swap(){},back(){},ext:()=>false})},navigator:{},Date:FakeDate,setTimeout(){},clearTimeout(){},location:{},document:{getElementById:()=>null,querySelectorAll:()=>[]},localStorage:{
+const context={window:{addEventListener(){},dispatchEvent(){},DQNav:()=>({tab:()=>'home',ui:()=>({}),entry:()=>({h:'#/home'}),go(){},swap(){},back(){},ext:()=>false})},navigator:{},CustomEvent:class{},Date:FakeDate,setTimeout(){},clearTimeout(){},location:{},document:{getElementById:()=>null,querySelectorAll:()=>[]},localStorage:{
  get length(){return memory.size},key:i=>[...memory.keys()][i],getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}};
-vm.createContext(context);vm.runInContext(fs.readFileSync('fc-core.js','utf8').replace(/window\.DQCore/,'window.DQCore=globalThis.DQCore'),context); // the study-day rule lives there
+vm.createContext(context);vm.runInContext(fs.readFileSync('fc-core.js','utf8').replace(/window\.DQCore/,'window.DQCore=globalThis.DQCore'),context);vm.runInContext(fs.readFileSync('pg-core.js','utf8'),context); // study days and the record of answers live there
 vm.runInContext(app.slice(0,stop)+`
 render=()=>{}; SND.play=()=>{};
-window.t={S,store,buildAttempt,onPick,finish,learn,dueIds,recordedCourses,dayStreak,dayOf,getSetup,viewProgress};
+window.t={S,store,buildAttempt,onPick,finish,learn,dueIds,recordedCourses,dayOf,getSetup};
 })();`,context);
-const {S,store,buildAttempt,onPick,finish,learn,dueIds,recordedCourses,dayStreak,dayOf,getSetup,viewProgress}=context.window.t;
+const {S,store,buildAttempt,onPick,finish,learn,dueIds,recordedCourses,dayOf,getSetup}=context.window.t;
 const r={year:'hb2',course:'physiology',coll:'curated'},ck='hb2/physiology',opts=[{k:'A',t:'a'},{k:'B',t:'b'}];
-const byId={};for(const id of ['x','y','z'])byId[id]={id,type:'sba',opts,ans:'A',stem:'s',notes:{},topic:'t'};
+const byId={};for(const id of ['x','y','z'])byId[id]={id,type:'sba',opts,ans:'A',stem:'s '+id,notes:{},topic:'t',figs:[]};
 S.catalog={years:[{id:'hb2',title:'HB2',status:'live',courses:[{id:'physiology',title:'Physiology',status:'live'},{id:'biochemistry',title:'Biochemistry',status:'live',semesters:[{id:'sem1'}]}]}]};
 S.route=r;S.cache[ck]={byId,topics:[{id:'t',title:'Topic <b>'}],curated:Object.values(byId),past:[]};
 const plain=x=>JSON.parse(JSON.stringify(x)),rec=()=>plain(store.get('dq.rec.'+ck,{})),later=d=>{clock.now+=d*864e5};
@@ -46,7 +46,6 @@ assert.equal(store.keys('dq.miss.').length,0);
 // old mixed Biochemistry sessions are kept but not listed; other years are not mixed in
 store.set('dq.rec.hb2/biochemistry',{q:{n:1,c:1,ok:1}});store.set('dq.rec.hb2/biochemistry.sem1',{});store.set('dq.rec.hb1.sem1/bmc',{});
 assert.deepEqual([...recordedCourses('hb2')].sort(),['hb2/biochemistry.sem1',ck]);
-// study days need five answers; today does not break the run before it is over
-const t=dayOf(clock.now);const was=store.get('dq.days',{}),streak=d=>{store.set('dq.days',d);return dayStreak()};assert.equal(streak({[t-1]:5,[t-2]:9,[t-3]:4}),2);assert.equal(streak({[t]:5,[t-1]:5}),2);assert.equal(streak({[t-2]:5}),0);store.set('dq.days',was);
-assert.match(viewProgress({year:'hb2',view:'progress'}),/Physiology/);assert.doesNotMatch(viewProgress({year:'hb2'}),/<b>Topic <b>/);
-console.log('PASS • one credit per answer, 1-3-7-14 day review, mastery on day 25, repeats and midnight, old sessions, study days');
+// each answer reached the study record once, and finishing or a stale copy added none (study days and streaks: tests/record.test.cjs)
+const P=context.window.DQP;assert.ok(P.state().xp>0);const n0=P.events().length;S.attempt=plain(old);finish();assert.equal(P.events().length,n0);
+console.log('PASS • one credit per answer, 1-3-7-14 day review, mastery on day 25, repeats and midnight, old sessions, one record');

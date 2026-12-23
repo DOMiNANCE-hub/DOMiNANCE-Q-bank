@@ -87,7 +87,7 @@ def run(browser, width, scheme):
     expect(p.locator('a.mc')).to_have_count(len(live))
     shot('1-home')
     p.goto(root + '#/hb1/sem2/anatomy'); expect(p.locator('h2')).to_contain_text('This page is for'); assert get('dq.sem.hb1') == 'sem1'
-    p.goto(root + '#/settings'); act('setsem', '[data-v="sem2"]').click()
+    p.goto(root + '#/settings/account'); act('setsem', '[data-v="sem2"]').click()
     expect(p.locator('.mc', has_text='Entomology')).to_be_visible()
     p.reload(); expect(p.locator('.mc', has_text='Entomology')).to_be_visible()
     p.goto(root + '#/qbank')
@@ -101,7 +101,7 @@ def run(browser, width, scheme):
     expect(p.get_by_text('Bones (osteology)').first).to_be_attached()
     assert not p.get_by_text('Lymphatic system').count()
     p.goto(root + '#/hb1/sem2/anatomy/past'); expect(p.locator('.cseg button', has_text='Originals')).to_contain_text('128')
-    p.goto(root + '#/settings'); act('setsem', '[data-v="sem1"]').click(); expect(p.locator('.mc')).to_have_count(9); p.goto(root + '#/qbank'); expect(p.locator('.cover').first).to_be_visible()
+    p.goto(root + '#/settings/account'); act('setsem', '[data-v="sem1"]').click(); expect(p.locator('.mc')).to_have_count(9); p.goto(root + '#/qbank'); expect(p.locator('.cover').first).to_be_visible()
     shot('2-qbank')
     # closed courses cannot be reached by link
     for cid, c in COURSES.items():
@@ -161,8 +161,7 @@ def run(browser, width, scheme):
             expect(p.locator('.scorecard')).to_be_visible()
             h = get(f'dq.hist.hb1.sem1/{c["id"]}')[0]
             assert h['total'] - h['got'] == 1 and (h['total'] == len(a['qids']) or c['id'] == 'statistical-methods'), h
-    p.goto(root + '#/progress')
-    expect(p.locator('.h2row + .tiles .pct').first).to_have_text(re.compile(r'^9\d%$'))
+    p.goto(root + '#/progress'); expect(p.locator('.pstats').first).to_contain_text(re.compile(r'9\d%'))
     assert typed
     ctx.close()
 

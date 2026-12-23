@@ -105,7 +105,7 @@ def run(browser, width, scheme):
     answer(True); p.locator('.qnav .main').click()
     expect(p.locator('h1')).to_have_text('Results')
     e = next(v for k, v in get('dq.rec.hb2/physiology').items() if v.get('due')); assert e['r'] == 1, e
-    p.goto(root + '#/progress'); expect(p.locator('.metric').first).to_be_visible(); page('progress')
+    p.goto(root + '#/progress'); expect(p.locator('.pstats').first).to_be_visible(); page('progress')
     p.goto(root + '#/home'); expect(p.locator('[data-a="reviewdue"]')).to_have_count(0); expect(p.locator('.fy.go')).to_be_visible()
 
     # direct links, an old topic id, an unknown topic, and a course with weekly quizzes

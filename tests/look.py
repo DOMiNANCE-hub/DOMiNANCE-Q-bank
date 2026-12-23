@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     expect(p.get_by_text('could not load')).to_be_visible(); expect(p.locator('#splash')).to_have_count(0)
 
     # settings are remembered, apply before the first paint and can be undone without touching progress
-    p = new(320); p.goto(root + '#/hb2'); p.evaluate("localStorage.setItem('dq.hist.keep','[1]')"); p.goto(root + '#/settings')
+    p = new(320); p.goto(root + '#/hb2'); p.evaluate("localStorage.setItem('dq.hist.keep','[1]')"); p.goto(root + '#/settings/appearance')
     p.locator('[data-a="setlook"][data-v="eden"]').click(); p.locator('[data-a="setmode"][data-v="dark"]').click()
     p.locator('[data-a="setlook"][data-v="larger"]').click(); p.get_by_label('Reduce motion').check(); p.get_by_label('Sounds').uncheck()
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
@@ -57,7 +57,7 @@ with sync_playwright() as pw:
     p.locator('[data-a="topicgo"][data-v="curated"]').click(); p.locator('[data-a="start"]').click()
     assert p.locator('.qstem').evaluate('e=>getComputedStyle(e).fontSize') == '22.5px'
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-    p.goto(root + '#/settings'); p.locator('[data-a="resetlook"]').click()
+    p.goto(root + '#/settings/appearance'); p.locator('[data-a="resetlook"]').click()
     assert [get(p, 'dq.' + k) for k in ('colour', 'theme', 'text', 'motion', 'sound')] == [None, None, None, None, '1'] and get(p, 'dq.hist.keep') == '[1]'
 
     lows = []
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     for colour in ('', 'amethyst', 'eden', 'aurelia', 'blossom'):
         for mode in ('light', 'dark'):
             p = new(); p.add_init_script(f"localStorage.setItem('dq.theme','\"{mode}\"');localStorage.setItem('dq.colour','\"{colour}\"');localStorage.setItem('dq.year','\"hb2\"');localStorage.setItem('dq.revise.hb2',JSON.stringify({{ids:['hb2/physiology/ecg','hb2/physiology/heart-sounds'],at:null}}))")
-            for name, url in (('home', '#/hb2'), ('course', '#/hb2/physiology'), ('settings', '#/settings'), ('study', '#/study'), ('qbank', '#/hb2/physiology/curated'), ('check', '#/hb2/physiology/check/cardiac-cycle'), ('summary', '#/hb2/physiology/summary/heart-sounds'), ('revise', '#/study/revise'), ('quiz', '#/hb2/physiology/study/grp-cv-cycle')):
+            for name, url in (('home', '#/hb2'), ('course', '#/hb2/physiology'), ('settings', '#/settings'), ('appearance', '#/settings/appearance'), ('progress', '#/progress'), ('charts', '#/progress/charts'), ('goals', '#/progress/goals'), ('profile', '#/profile/edit'), ('arena', '#/profile/arena'), ('rewards', '#/rewards'), ('medals', '#/rewards/achievements'), ('study', '#/study'), ('qbank', '#/hb2/physiology/curated'), ('check', '#/hb2/physiology/check/cardiac-cycle'), ('summary', '#/hb2/physiology/summary/heart-sounds'), ('revise', '#/study/revise'), ('quiz', '#/hb2/physiology/study/grp-cv-cycle')):
                 p.goto(root + url); p.wait_for_timeout(200); expect(p.locator('h1,.revhead h2').first).to_be_visible()
                 if name == 'quiz':
                     p.locator('[data-a="topicgo"][data-v="curated"]').click(); p.locator('[data-a="start"]').click(); p.locator('.opt').first.click()
@@ -79,7 +79,7 @@ with sync_playwright() as pw:
     # System follows the device while the app is open, and a chosen mode does not
     p = new(color_scheme='light'); p.goto(root + '#/hb2'); mode = lambda: p.evaluate('document.documentElement.dataset.theme'); assert mode() == 'light'
     p.emulate_media(color_scheme='dark'); p.wait_for_function("document.documentElement.dataset.theme==='dark'")
-    p.goto(root + '#/settings'); p.locator('[data-a="setmode"][data-v="light"]').click(); p.emulate_media(color_scheme='light'); p.emulate_media(color_scheme='dark'); assert mode() == 'light'
+    p.goto(root + '#/settings/appearance'); p.locator('[data-a="setmode"][data-v="light"]').click(); p.emulate_media(color_scheme='light'); p.emulate_media(color_scheme='dark'); assert mode() == 'light'
     assert p.locator('.themes button').all_inner_texts() == ['Classic', 'Violet', 'Emerald', 'Amber', 'Rose']
     assert not errors, errors
     print('look ok, lowest contrast:', sorted(lows)[:8]); b.close()

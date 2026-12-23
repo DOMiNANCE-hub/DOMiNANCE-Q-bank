@@ -46,13 +46,13 @@ with sync_playwright() as pw:
     SW['cut'] = None; SW['seen'].clear(); assert p.evaluate("Promise.all([DQPacks.get('gsl'),DQPacks.get('gsl')])") == [True, True]; assert SW['seen'] == ['/' + img[0]], SW['seen']
     assert p.evaluate("async h=>(await(await caches.open('dq-pack-gsl')).keys()).filter(r=>r.url.endsWith(h)).length", old) == 0
     # Settings: state, removal, and the choice is respected; study data stays
-    p.goto(root + '#/settings'); row = p.locator('.packs li'); expect(row).to_have_count(1); expect(row).to_contain_text('On this device'); row.scroll_into_view_if_needed(); p.screenshot(path='/tmp/shots/packs.png') if Path('/tmp/shots').exists() else None
+    p.goto(root + '#/settings/storage'); row = p.locator('.packs li'); expect(row).to_have_count(1); expect(row).to_contain_text('On this device'); row.scroll_into_view_if_needed(); p.screenshot(path='/tmp/shots/packs.png') if Path('/tmp/shots').exists() else None
     row.get_by_role('button', name='Remove').click(); expect(row).to_contain_text('Download'); assert not p.evaluate("caches.has('dq-pack-gsl')"); assert p.evaluate("JSON.parse(localStorage['dq.gsl']).learnt.x") == 1
     SW['seen'].clear(); p.goto(root + G); p.reload(); expect(p.locator('.gshero')).to_be_visible(); p.wait_for_timeout(3000); assert not p.evaluate("caches.has('dq-pack-gsl')") and not SW['seen'] # never comes back uninvited
     # a login page or an error is never saved as a pack file
     # specimen packs wait for a tap, can be paused and continued, and show quarantined-free lists only
     p.evaluate("localStorage.setItem('dq.year','\"hb2\"')"); SW['seen'].clear(); p.goto(root + '#/hb2/anatomy/sc'); p.reload(); p.locator('.pxtopics').wait_for(); p.wait_for_timeout(2500); assert not SW['seen']
-    p.goto(root + '#/settings'); row = p.locator('.packs li', has_text='Micrographs'); row.get_by_role('button', name='Download').click(); p.wait_for_timeout(500)
+    p.goto(root + '#/settings/storage'); row = p.locator('.packs li', has_text='Micrographs'); row.get_by_role('button', name='Download').click(); p.wait_for_timeout(500)
     if row.get_by_role('button', name='Pause').count(): row.get_by_role('button', name='Pause').click()
     p.wait_for_timeout(800); p.reload(); row.get_by_role('button').first.wait_for()
     if row.get_by_role('button', name='Continue').count(): row.get_by_role('button', name='Continue').click()

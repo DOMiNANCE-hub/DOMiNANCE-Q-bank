@@ -17,11 +17,10 @@
   const titleOf = slug => ((S().reading || {})[slug] || {}).title || slug;
   const here = (ck, what, slug) => D.baseHash(D.routeFromKey(ck), 'course') + '/' + what + '/' + slug;
   const mins = m => 'about ' + Math.max(1, Math.round(m)) + ' min', exact = (ck, slug) => (info(ck, slug).summary || { words: 0 }).words / 200;
-  const systemOf = ck => { const s = (D.courseRootObj(D.routeFromKey(ck)).systems || []).find(x => x.id === S().links[ck].system); return s ? s.title : ''; };
 
   async function load(ck) {
     if (texts[ck]) return;
-    const files = (D.courseRootObj(D.routeFromKey(ck)).systems || []).map(s => s.summaries).filter(Boolean);
+    const files = ((D.courseObj(D.routeFromKey(ck)) || {}).systems || []).map(s => s.summaries).filter(Boolean);
     texts[ck] = Object.assign({}, ...(await Promise.all(files.map(D.getJSON))).map(j => j.chapters));
   }
   async function ready(r) {
@@ -49,21 +48,26 @@
       D.beginAttempt(a);
     }).catch(() => toast('The check could not load. Check your connection.'));
   }
+  // The reader lists the chapters the student finished, and keeps how far each one was read.
+  function readThrough(slug) { const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, done = get('dom-completed'), p = (get('dom-places') || {})[slug]; return (Array.isArray(done) && done.includes(slug)) || !!(p && (p.end || p.pct >= 95)); }
   // Called once by finish(). The attempt id makes the event unique, so a refresh, a repeated save or a second tab adds nothing.
   function finished(a, got, total) {
     const now = Date.now(), ck = a.courseKey, passed = passes(got, total), was = rec(ck, a.check);
     put(ck, a.check, { done: was.done || now, passed: was.passed || (passed ? now : 0), got, total, later: 0 });
     const events = store.get('dq.events', []); if (events.some(e => e.id === a.id)) return;
     store.set('dq.events', events.concat({ id: a.id, type: 'check.completed', v: 1, course: ck, topic: a.check, got, total, passed, at: now }));
+    // A chapter earns its points for reading and its check together. Read to the end, or otherwise its Summary read to the end.
+    const add = [{ k: 'k', ses: a.id, q: a.check, ck, t: now, x: [got, total, passed ? 1 : 0] }], read = readThrough(a.check), sum = (store.get('dq.sums', {})[keyOf(ck, a.check)] || {}).end;
+    if (read || sum) add.push({ k: 'b', ses: a.id, q: a.check, ck, md: read ? 'read' : 'sum', t: now }); window.DQP.record(add);
     try { window.dispatchEvent(new CustomEvent('dq:event', { detail: events.length })); } catch (e) { }
   }
   const tile = (attr, icon, tint, title, sub) => '<' + attr + ' class="tile">' + seal(icon, tint) + '<span class="txt"><b>' + title + '</b>' + (sub ? '<small>' + esc(sub[0].toUpperCase() + sub.slice(1)) + '</small>' : '') + '</span>' + I.chev + '</' + attr.split(' ')[0] + '>';
   const nextIn = (ck, slug, has) => { const all = chapters(ck); return all.slice(all.indexOf(slug) + 1).find(has); };
   function after(ck, slug, from) { // what to do once a chapter or its summary is behind you
-    const sum = from !== 'summary' && info(ck, slug).summary, next = nextIn(ck, slug, from === 'summary' ? t => info(ck, t).summary : () => true);
+    const sum = from !== 'summary' && info(ck, slug).summary, next = nextIn(ck, slug, from === 'summary' ? t => info(ck, t).summary : () => true), only = D.chapterTopic(ck, slug) === slug ? 'Only ' + titleOf(slug) : 'The whole topic this chapter belongs to';
     return '<div class="tiles">' + (sum ? tile('a href="' + here(ck, 'summary', slug) + '"', 'list', 'green', 'Summary', mins(sum.words / 200)) : '') +
-      tile('button data-a="lnpractise" data-k="' + esc(keyOf(ck, slug)) + '"', 'qbank', 'gold', 'Practise Questions', 'Only ' + titleOf(slug)) +
-      tile('button data-a="lncards" data-k="' + esc(keyOf(ck, slug)) + '"', 'cards', 'violet', from === 'summary' ? 'Review Flashcards' : 'Flashcards', 'Only ' + titleOf(slug)) +
+      tile('button data-a="lnpractise" data-k="' + esc(keyOf(ck, slug)) + '"', 'qbank', 'gold', 'Practise Questions', only) +
+      tile('button data-a="lncards" data-k="' + esc(keyOf(ck, slug)) + '"', 'cards', 'violet', from === 'summary' ? 'Review Flashcards' : 'Flashcards', only) +
       (!next ? '' : from === 'summary' ? tile('a data-a="swapto" href="' + here(ck, 'summary', next) + '"', 'list', 'blue', 'Next Summary', titleOf(next)) : tile('a data-read href="' + esc(readHref(ck, next)) + '"', 'study', 'blue', 'Next Topic', titleOf(next))) + '</div>';
   }
   function viewCheck(r) {
@@ -90,7 +94,7 @@
     const pct = Math.floor(L.got / L.total * 100), need = Math.ceil(L.total * 4 / 5);
     return wrap(D.crumbs([{ label: titleOf(slug), href: here(ck, 'check', slug) }, { label: 'Result' }]) +
       '<section class="chkcard"><div class="ring" style="--p:' + pct + '"><div>' + pct + '%</div></div><h1>' + (pass ? 'Passed' : 'Not there yet') + '</h1><p class="chkn">' + L.got + ' of ' + L.total + ' correct</p><p>' +
-      (pass ? missed.length ? 'You understand most of this chapter. Look again at what you missed.' : 'Every answer was right.' : 'You need ' + need + ' of ' + L.total + ' to pass. Read the parts below, then try again.') + '</p></section>' +
+      (pass ? missed.length ? 'You understand most of this chapter. Look again at what you missed.' : 'Every answer was right.' : 'You need ' + need + ' of ' + L.total + ' to pass. Read the parts below, then try again.') + '</p></section>' + D.crossedBox(a) + D.xpBox(a.id) +
       (missed.length ? '<h2>Look at these again</h2><div class="tiles">' + missed.map(q => tile('a data-read href="' + esc(readHref(ck, q.slug, q.sec)) + '"', 'study', 'blue', esc(q.goal), 'Read this part of the Breakdown')).join('') + '</div>' : '') +
       '<div class="acts-col"><button class="btn' + (pass ? '' : ' primary') + '" data-a="lnagain" data-k="' + esc(keyOf(ck, slug)) + '">Try again</button><button class="btn" data-a="review" data-v="' + (missed.length ? 'wrong' : 'all') + '">Review answers</button></div>' +
       '<h2>What next?</h2>' + after(ck, slug, 'check')) + D.sheetHtml();
@@ -101,7 +105,7 @@
     const out = { ck: split(keys[0])[0], slugs: keys.map(k => split(k)[1]) }; // one course at a time: a session's first course leads
     out.slugs = keys.filter(k => split(k)[0] === out.ck).map(k => split(k)[1]);
     out.d = await D.loadCourseOnce(out.ck, D.courseObj(D.routeFromKey(out.ck)));
-    const mine = q => out.slugs.includes(q.topic0 || q.topic); out.curated = out.d.curated.filter(mine); out.past = out.d.past.filter(mine);
+    const about = out.slugs.map(s => D.chapterTopic(out.ck, s)), mine = q => about.includes(q.topic0 || q.topic); out.curated = out.d.curated.filter(mine); out.past = out.d.past.filter(mine);
     return out;
   }
   let menu = null; // what the open sheet offers
@@ -122,7 +126,7 @@
     const all = (store.get('dq.cards', null) || {}).cards || {}, terms = D.terms(), qids = new Set([...b.d.past, ...b.d.curated, ...b.d.checks].filter(q => b.slugs.includes(q.slug || q.topic0 || q.topic)).map(q => q.id));
     const ids = Object.keys(all).filter(id => { const c = all[id]; return qids.has(c.q) || b.slugs.includes(c.topic) || (c.g && terms[c.g] && b.slugs.includes(terms[c.g].s)); });
     const have = new Set(Object.values(all).map(c => c.g));
-    return { ids, due: window.DQCore.dueCount({ ids }), fresh: window.DQCore.freshCount({ ids }), decks: window.DQCards.decksFor(b.slugs), more: Object.keys(terms).filter(id => b.slugs.includes(terms[id].s) && !have.has(id)) };
+    return { ids, due: window.DQCore.dueCount({ ids }), fresh: window.DQCore.freshCount({ ids }), decks: window.DQCards.decksFor(b.slugs.concat(b.slugs.map(s => D.chapterTopic(b.ck, s)))), more: Object.keys(terms).filter(id => b.slugs.includes(terms[id].s) && !have.has(id)) };
   }
   async function deck(v) {
     const l = menu.cards.decks, off = l.filter(d => !d.on && d.tier !== 'deep'), what = menu.slugs.length === 1 ? titleOf(menu.slugs[0]) : 'Rapid Revision'; if (v === 'go' || v === 'later') { if (!(await window.DQCards.activate(off))) return; if (v === 'later') { toast('Added to My Decks'); D.render(); return; } }

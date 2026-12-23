@@ -101,7 +101,7 @@ def cards(b, w):
 
 def companions(b, w):
     for mode in ('normal', 'duty', 'off'):
-        a = App(b, w); p = a.p; a.go('#/qbank'); a.go('#/settings'); 
+        a = App(b, w); p = a.p; a.go('#/qbank'); a.go('#/settings/study'); 
         if mode == 'off': p.locator('[data-pref=xpo]').evaluate('e=>e.click()')
         else: a.tap('setdmc', f'[data-v="{mode}"]')
         a.go('#/qbank'); expect(p.locator('.ag-landing')).to_have_count(0 if mode == 'off' else 1); a.fits(); assert mode == 'off' or p.locator('.ag-landing').get_attribute('aria-hidden') == 'true'; a.done()

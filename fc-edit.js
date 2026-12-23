@@ -36,7 +36,7 @@
     const k = p === 'edit' ? r.mode : 'new'; if (dr && key === k) return; key = k; const was = drafts()[k];
     restored = !!was; dr = was || (p === 'edit' ? open(k) : blank(nav.ui().deck)); pickd = []; past = []; zoom = 1; if (was && p === 'new' && nav.ui().deck) dr.d = nav.ui().deck;
   }
-  const topicList = ck => { const L = (S().links || {})[ck]; return L ? L.topics.map(s => [s, ((S().reading || {})[s] || {}).title || s]) : []; };
+  const topicList = ck => { const L = (S().links || {})[ck]; const of = L ? L.topics.map(s => [D.chapterTopic(ck, s), ((S().reading || {})[s] || {}).title || s]) : []; return of.filter((x, i) => of.findIndex(y => y[0] === x[0]) === i); };
   const courses = () => { const y = S().route.year; return D.classCourses(y).map(k => [k, F().courseName(k)]).filter(x => x[1]); };
   const sel = (k, l, on, none, label) => '<label class="fcsel">' + label + '<select data-fc="' + k + '">' + (none == null ? '' : '<option value="">' + none + '</option>') + l.map(([v, t]) => '<option value="' + esc(v) + '"' + (on === v ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select></label>';
   const BAR = [['b', '<b>B</b>', 'Bold'], ['i', '<i>I</i>', 'Italic'], ['mark', '<mark>H</mark>', 'Highlight'], ['ul', '•', 'Bullet list'], ['ol', '1.', 'Numbered list'], ['sup', 'x<sup>2</sup>', 'Superscript'], ['sub', 'x<sub>2</sub>', 'Subscript']];

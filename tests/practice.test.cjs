@@ -3,10 +3,10 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const app=fs.readFileSync('app.js','utf8'), stop=app.indexOf('  let adminHold =');
 assert.ok(stop>0,'Review the event binding boundary if app.js moved');
-const memory=new Map(),context={window:{DQNav:()=>({tab:()=>'home',ui:()=>({}),entry:()=>({h:'#/home'}),go(){},swap(){},back(){}})},navigator:{},setTimeout(){},clearTimeout(){},location:{},document:{getElementById:()=>null,querySelector:()=>null},localStorage:{
+const memory=new Map(),context={window:{addEventListener(){},dispatchEvent(){},DQNav:()=>({tab:()=>'home',ui:()=>({}),entry:()=>({h:'#/home'}),go(){},swap(){},back(){}})},navigator:{},CustomEvent:class{},setTimeout(){},clearTimeout(){},location:{},document:{getElementById:()=>null,querySelector:()=>null},localStorage:{
  getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)
 }};
-vm.createContext(context);vm.runInContext(fs.readFileSync('fc-core.js','utf8').replace(/window\.DQCore/,'window.DQCore=globalThis.DQCore'),context); // the study-day rule lives there
+vm.createContext(context);vm.runInContext(fs.readFileSync('fc-core.js','utf8').replace(/window\.DQCore/,'window.DQCore=globalThis.DQCore'),context);vm.runInContext(fs.readFileSync('pg-core.js','utf8'),context); // study days and the record of answers live there
 vm.runInContext(app.slice(0,stop)+`
 render=()=>{}; SND.play=()=>{};
 window.test={getSetup,putSetup:o=>{store.set('dq.setup',o)},S,buildAttempt,onPick,onTF,onCheck,onReveal,marksOnTap,viewQuiz,grade,partOk};
@@ -17,7 +17,7 @@ const opts=[{k:'A',t:'alpha'},{k:'B',t:'beta'}];
 const x={id:'x',type:'sba',opts,ans:'A',stem:'test',notes:{}};
 const y={id:'y',type:'tf',opts,tf:{A:'T',B:'F'},stem:'test',notes:{}};
 S.catalog={years:[{id:r.year,courses:[{id:r.course,title:'Physiology'}]}]};
-S.route=r;S.cache['hb2/physiology']={byId:{x,y},topics:[]};
+S.route=r;S.cache['hb2/physiology']={byId:{x,y},topics:[],past:[],curated:[]};
 function begin(id,setup=getSetup()){return S.attempt=buildAttempt(r,[id],setup,'fixture')}
 assert.equal(getSetup().markOn,'tap');
 let a=begin('x');onPick('A');onPick('B');

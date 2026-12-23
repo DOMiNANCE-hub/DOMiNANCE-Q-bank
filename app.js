@@ -95,6 +95,7 @@
     more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>',
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4M3.5 4v4.4H8M12 7.5V12l3 2"/></svg>',
     bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg>',
+    strike: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M2.5 12h19"/></svg>',
     flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4.5c4-2.500 8 2.500 14 0v9c-6 2.500-10-2.500-14 0"/></svg>',
     cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
   };
@@ -161,9 +162,9 @@
     covers: h => parseHash(h).view === 'topic', base: h => h.replace(/\/study\/[^/]+$/, ''),
     hold: () => holdQuiz() || !!(window.DQCards && window.DQCards.hold()),
     // the tab an address belongs to when it is opened from outside; '' keeps the tab in use
-    tabFor: h => { const v = parseHash(h).view; return TABS.some(t => t.id === v) ? v : ['check', 'summary', 'revise', 'gs'].includes(v) ? 'study' : ['topics', 'bank'].includes(v) ? 'qbank' : ['quiz', 'results', 'review', 'sc', 'px'].includes(v) ? '' : 'home'; },
+    tabFor: h => { const v = parseHash(h).view; if (/^#\/arena\//.test(h)) return 'arena'; return TABS.some(t => t.id === v) ? v : ['check', 'summary', 'revise', 'gs'].includes(v) ? 'study' : ['topics', 'bank'].includes(v) ? 'qbank' : ['quiz', 'results', 'review', 'sc', 'px'].includes(v) ? '' : 'home'; },
     // the tab that owns a page Home can open. Home keeps course browsing, the topic panel, Profile, Settings and My Progress
-    owner: h => { const r = parseHash(h), v = r.view; return TABS.some(t => t.id === v) ? v : ['check', 'summary', 'revise'].includes(v) || (v === 'gs' && r.gs !== 'recall') || (v === 'quiz' && S.attempt && S.attempt.check) ? 'study' : ['topics', 'bank', 'gs', 'quiz', 'results', 'review', 'sc', 'px'].includes(v) ? 'qbank' : 'home'; },
+    owner: h => { const r = parseHash(h), v = r.view; if (/^#\/arena\//.test(h)) return 'arena'; return TABS.some(t => t.id === v) ? v : ['check', 'summary', 'revise'].includes(v) || (v === 'gs' && r.gs !== 'recall') || (v === 'quiz' && S.attempt && S.attempt.check) ? 'study' : ['topics', 'bank', 'gs', 'quiz', 'results', 'review', 'sc', 'px'].includes(v) ? 'qbank' : 'home'; },
     preview: t => snaps[t] || wrap(t === 'home' ? '<div class="topbar"></div>' : '<header class="topbar"><h1 class="tabtitle">' + TABS.find(x => x.id === t).label + '</h1></header>'),
     show: how => route(how)
   });
@@ -176,13 +177,16 @@
     if (seg[0] === 'flashcards') return { view: 'flashcards', deck: seg[1] || '', mode: seg[2] || '' };
     if (seg[0] === 'study' && seg[1] === 'revise') return { view: 'revise' };
     if (seg[0] === 'qbank' && ['search', 'saved', 'history'].includes(seg[1])) return { view: 'bank', page: seg[1] };
+    if (seg[0] === 'arena' && seg[1] === 'friends') return { view: 'profile', page: 'friends' };
     if (TABS.some(t => t.id === seg[0])) return { view: seg[0] };
-    if (['progress', 'profile', 'settings'].includes(seg[0])) return { view: seg[0] };
+    if (['progress', 'profile', 'settings', 'rewards'].includes(seg[0])) return { view: seg[0], page: seg[1] || '', id: seg[2] || '', x: seg[3] ? decodeURIComponent(seg[3]) : '' };
     if (seg[0] === 'quiz') return { view: 'quiz' };
     if (seg[0] === 'results') return { view: 'results', att: seg[1] || '' };
     if (seg[0] === 'review') return { view: 'review', att: seg[1] || '' };
     if (seg[0] === 'sc') return { view: 'sc', scTop: seg[1] || 'run', sc: seg.slice(2) };
     if (seg[0] === 'practical') return { view: 'px', pr: ['results', 'review'].includes(seg[1]) ? seg[1] : 'run', att: seg[2] || '' };
+    // The reader names a course as its records do, hb1.sem1/cell-structure or hb2/biochemistry.sem1; here each part is a step of its own.
+    if (yearById((seg[0] || '').split('.')[0])) seg.splice(0, 2, ...seg.slice(0, 2).flatMap(x => x.split('.')));
     const year = yearById(seg[0]); if (!year) return { view: 'home' };
     const r = { year: year.id, view: 'year' };
     let i = 1;
@@ -242,7 +246,7 @@
     S.shownTab = nav.tab(); S.shownVisit = nav.visiting();
     S.sheet = entry.sheet || null; S.inlineErr = '';
     const mine = myYear();
-    if (['progress', 'profile', 'settings', 'revise', 'bank'].includes(r.view) || TABS.some(t => t.id === r.view)) {
+    if (['progress', 'profile', 'settings', 'rewards', 'revise', 'bank'].includes(r.view) || TABS.some(t => t.id === r.view)) {
       if (mine) r.year = mine;
       else if (r.view !== 'home') { swap('#/home'); return; } // choose a class first
     }
@@ -288,12 +292,12 @@
       if (S.route !== r) return;
     }
     if (r.view === 'flashcards') { let ok = false; try { await loadCards(); if (S.route === r) ok = await window.DQCards.ready(r); } catch (e) { $app.innerHTML = wrap(tabHead('Flashcards') + '<p class="banner">Flashcards could not load. Check your connection and refresh.</p>') + navHtml('flashcards'); nav.lit(); return; } if (!ok || S.route !== r) return; }
-    if (r.view === 'progress') {
-      $app.innerHTML = wrap(progressHead() + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading your progress…</div>');
-      await Promise.all(recordedCourses(r.year).map(ck => loadCourseOnce(ck, courseObj(routeFromKey(ck))).catch(() => null)));
+    if (['progress', 'profile', 'settings', 'rewards'].includes(r.view)) {
+      if (!shown || !window[MODS[r.view][1]]) $app.innerHTML = wrap(progressHead(r) + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading…</div>');
+      try { await loadPage(r.view); await window[MODS[r.view][1]].ready(r); } catch (e) { if (S.route === r) $app.innerHTML = wrap(progressHead(r) + '<p class="banner">This page could not load. Check your connection and try again.</p>'); return; }
       if (S.route !== r) return;
     }
-    if ((r.course && (courseRootObj(r) || {}).module) || (r.view === 'progress' && (store.get('dq.gsl', null) || store.keys('dq.rec.').some(k => /\/gsl-1$/.test(k))))) {
+    if ((r.course && (courseRootObj(r) || {}).module) || (r.view === 'progress' && !r.page && (store.get('dq.gsl', null) || store.keys('dq.rec.').some(k => /\/gsl-1$/.test(k))))) {
       try { await loadGSL(); await window.DQGSL.ready(r); } catch (e) { if (S.route === r && r.view !== 'progress') $app.innerHTML = wrap(crumbs([{ label: 'Study', href: '#/study' }, { label: '' }]) + '<p class="banner">Sign Language could not load. Check your connection and try again.</p>'); if (r.view !== 'progress') return; }
       if (S.route !== r) return;
     }
@@ -317,6 +321,7 @@
     nav.settled(['summary', 'revise'].includes(r.view) ? window.DQLearn.place(r, entry.y, S.still || !!entry.sheet) : entry.y);
     if (S.focusBack) { const el = document.querySelector('[data-topic="' + CSS.escape(S.focusBack) + '"]'); if (el) el.focus({ preventScroll: true }); }
     if (S.afterRoute) S.afterRoute();
+    if (S.cheer) setTimeout(cheer, 700);
     if (r.year && (r.view === 'home' || r.view === 'qbank')) prefetchCourses(r);
     if (r.view === 'quiz') { S.autoResumed = false; try { sessionStorage.setItem('dq.live', slotOf(S.attempt)); } catch (e) { } Promise.all([loadStudyLinks(), loadLearn()]).catch(() => {}); startTimer(); }
   }
@@ -361,7 +366,7 @@
       topics.sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(t => { if (course.onlyTag ? t.tag !== course.onlyTag : t.tag) { if (!course.onlyTag) hidden.add(t.id); return; } data.topics.push({ id: t.id, title: t.title, short: t.short || t.title, subtitle: t.subtitle || '', tag: course.onlyTag ? '' : (t.tag || ''), sys: sys.id, sysTitle: sys.title, group: t.group || '' }); });
       pastFiles.forEach(j => (j.sets || []).forEach(set => (set.questions || []).forEach(q => data.past.push(normPast(set.origin ? Object.assign({ origin: set.origin }, q) : q, sys.id)))));
       curFiles.forEach(j => { if (j.tells) data.tells = j.tells; }); curFiles.forEach(j => (j.questions || []).forEach(q => data.curated.push(normCurated(q, sys.id))));
-      checkFiles.forEach(j => (j.questions || []).forEach(q => data.checks.push(Object.assign(normPast(q, sys.id), { src: 'check', slug: q.topicId, sec: q.section, goal: q.objective }))));
+      checkFiles.forEach(j => (j.questions || []).forEach(q => data.checks.push(Object.assign(normPast(q, sys.id), { src: 'check', slug: q.chapter || q.topicId, sec: q.section, goal: q.objective }))));
     });
     const known = new Set(data.topics.map(t => t.id));
     if (course.onlyTag) { data.past = data.past.filter(q => known.has(q.topic)); data.curated = data.curated.filter(q => known.has(q.topic)); }
@@ -546,11 +551,6 @@
     const r = { year: ys[0], sem: ys[1], course: cs[0], courseSem: cs[1] };
     const root = courseRootObj(r); return root && root.status === 'live' && yearLive(ys[0]) ? { title: courseObj(r).title, href: baseHash(r, 'course') } : null;
   }
-  function recentScores(year, limit) {
-    return store.keys('dq.hist.').map(k => k.slice(8)).filter(ck => ck.split(/[./]/)[0] === year)
-      .flatMap(ck => { const c = courseFromKey(ck); return c ? (store.get('dq.hist.' + ck, []) || []).map(h => Object.assign({ c }, h)) : []; })
-      .sort((a, b) => b.at - a.at).slice(0, limit);
-  }
   /* Everything the student started and has not finished, newest first. Only real records count:
      saved quizzes and checks, a Steeplechase run, Breakdowns left partway and a Rapid Revision session. */
   function unfinished(year, ck) {
@@ -596,7 +596,9 @@
     }).filter(Boolean).sort((a, b) => b.at - a.at);
   }
   const readingNow = year => readingAll(year)[0] || null;
-  const readHref = (ck, slug, sec) => S.links[ck].site.replace('#', '?back=' + encodeURIComponent(location.hash) + '#') + slug + (sec ? '?section=' + encodeURIComponent(sec) : '');
+  // Most chapters carry their topic's id. A large topic can have several: data/study.json then gives each one's topic (of), system (sys) and address (sites).
+  const chapterTopic = (ck, s) => (S.links[ck].of || {})[s] || s, siteOf = (ck, s) => (S.links[ck].sites || {})[s] || S.links[ck].site;
+  const readHref = (ck, slug, sec) => siteOf(ck, slug).replace('#', '?back=' + encodeURIComponent(location.hash) + '#') + slug + (sec ? '?section=' + encodeURIComponent(sec) : '');
   const dueCourses = year => recordedCourses(year).filter(ck => mineOnly(routeFromKey(ck))).map(ck => ({ ck, n: dueIds(ck).length, c: courseFromKey(ck) })).filter(x => x.n).sort((a, b) => b.n - a.n);
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   // Arena is not built. When it is, it can set window.DQArena.home() to { title, sub, href } for a live challenge.
@@ -625,34 +627,28 @@
     return '<a class="progcard" href="#/progress" aria-label="My Progress. ' + qs(all.seen) + ' answered. See details"><span class="pstats">' + stat(all.seen, 'Questions answered') + stat(all.seen ? Math.round(all.ok / all.seen * 100) + '%' : '–', 'Accuracy') + stat(lockedCards(), 'Mastered cards') + '</span>' +
       '<span class="pweek" role="img" aria-label="Last 7 days: ' + week.map(x => day(x.d) + ' ' + x.n).join(', ') + '">' + week.map(x => '<span><i style="height:' + Math.round(x.n / top * 100) + '%"></i><small>' + day(x.d).slice(0, 1) + '</small></span>').join('') + '</span><span class="pmore">' + (all.seen ? 'See details' : 'Answer some questions and your progress will show here') + I.chev + '</span></a>';
   }
-  function bellNow() { const y = myYear(), cards = cardsDue(), due = y ? dueCourses(y) : [], n = cards + due.reduce((k, x) => k + x.n, 0); return { cards, due, n, mark: dayOf(Date.now()) + ':' + n }; }
+  // The bell and the suggestion need files that Home does not wait for, so they are filled in just after it is drawn.
+  const bellDot = () => !!window.DQProfile && (window.DQProfile.newsNew() || window.DQProfile.list(myYear()).some(x => x.fresh));
+  function bellNow() { const b = document.querySelector('.bell'); if (b && bellDot() && !b.querySelector('.dot')) { b.insertAdjacentHTML('beforeend', '<i class="dot" aria-hidden="true"></i>'); b.setAttribute('aria-label', 'Notifications, new'); } }
+  async function homeExtras(r) {
+    try { await Promise.all([loadPage('progress'), loadPage('profile'), loadNews()]); } catch (e) { return; } if (S.route !== r || r.view !== 'home') return;
+    const g = document.getElementById('homegoals'); if (g) g.innerHTML = window.DQProg.homeGoals(); bellNow(); window.DQProg.homeNext(r.year);
+  }
+  // The picture itself is drawn by profile.js; until that file is here the first letter of the name stands in for it.
+  function homeFace() { const m = store.get('dq.me', null), name = store.get('dq.name', ''); if (m && m.av && m.av !== 'i') { if (window.DQProfile) return window.DQProfile.face(); const ph = m.av === 'photo' && store.get('dq.photo', ''); if (ph) return '<img src="' + esc(ph) + '" alt="">'; } return name ? esc([...name][0].toUpperCase()) : I.user; }
   function homeBar(y) {
-    const b = bellNow(), days = dayStreak(), name = store.get('dq.name', ''), unread = b.n && store.get('dq.bell', '') !== b.mark;
+    const days = dayStreak(), unread = bellDot();
     return '<header class="topbar homebar"><a class="brand" href="#/home" style="-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" aria-label="DOMiNANCE home"><span class="word" aria-hidden="true">DOM<i>i</i>NANCE</span></a><span class="hbtns">' +
-      '<a class="dayrun' + (days ? '' : ' off') + '" href="#/progress" aria-label="' + plural(days, 'day') + ' in a row">' + I.flame + '<b>' + days + '</b></a>' +
+      '<a class="dayrun' + (days ? '' : ' off') + '" href="#/rewards" aria-label="' + plural(days, 'day') + ' in a row">' + I.flame + '<b>' + days + '</b></a>' +
       '<button class="iconbtn bell" data-a="sheet" data-v="bell" aria-label="Notifications' + (unread ? ', new' : '') + '">' + I.bell + (unread ? '<i class="dot" aria-hidden="true"></i>' : '') + '</button>' +
-      '<a class="avatar" href="#/profile" aria-label="Profile">' + (name ? esc([...name][0].toUpperCase()) : I.user) + '</a></span></header>';
+      '<a class="avatar" href="#/profile" aria-label="Profile">' + homeFace() + '</a></span></header>';
   }
   function greeting() { const h = new Date().getHours(), name = store.get('dq.name', ''); return (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + (name ? ', ' + name : ''); }
   const classLabel = y => esc(y.title) + (y.semesters ? ' · ' + esc(semOf(y).title) : '');
   function viewHome(r) {
     const y = r.year && yearById(r.year); if (!y) return viewWelcome();
     return wrap(homeBar(y) + '<div class="hello"><h1>' + esc(greeting()) + '</h1><p>' + classLabel(y) + '</p></div>' + recoverStrip(y.id) +
-      '<div class="dash"><div class="dmain"><h2>For You</h2>' + forYou(y) + '<h2>My Courses</h2>' + courseGrid(y) + '</div><div class="dside"><h2>My Progress</h2>' + progressCard(y) + installRow() + adminFoot() + '</div></div>') + sheetHtml();
-  }
-  // One identity: Profile is private and leads to Settings.
-  function viewProfile(r) {
-    const y = yearById(r.year), name = store.get('dq.name', '');
-    const row = (href, icon, t, s) => '<a class="tile" href="' + href + '">' + seal(icon) + '<span class="txt"><b>' + t + '</b><small>' + s + '</small></span>' + I.chev + '</a>';
-    return wrap(crumbs([{ label: 'Home', href: '#/home' }, { label: 'Profile' }]) + '<h1>Profile</h1><section class="idcard"><span class="avatar big" aria-hidden="true">' + (name ? esc([...name][0].toUpperCase()) : I.user) + '</span><div><label class="lbl" for="myname">First name</label><input id="myname" class="tin namein" maxlength="24" autocomplete="given-name" placeholder="Add your name" value="' + esc(name) + '"><p>' + classLabel(y) + '</p></div></section>' +
-      '<div class="tiles">' + row('#/progress', 'pulse', 'My Progress', 'Accuracy, topics to work on, scores and study days') + row('#/settings', 'sliders', 'Settings', 'Class, appearance, practice and Agent DMC') + outboxRow() + '</div>' +
-      '<h2>Privacy</h2><p class="empty">Only you can see this page. Your name, answers and progress are saved on this device. There are no accounts yet, so nothing moves to another phone.</p><h2>Arena card</h2><p class="empty">Your public card will appear here when Arena opens.</p>') + sheetHtml();
-  }
-  function viewSettings(r) {
-    const y = yearById(r.year), pick = (act, v, label, on, off) => '<button data-a="' + act + '" data-v="' + v + '" aria-pressed="' + on + '"' + (off ? ' disabled' : '') + '>' + label + '</button>';
-    return wrap(crumbs([{ label: 'Profile', href: '#/profile' }, { label: 'Settings' }]) + '<h1>Settings</h1>' +
-      '<div class="field"><span class="lbl">Class</span><div class="seg three">' + S.catalog.years.map(x => pick('setyear', x.id, esc(x.title) + (x.status === 'live' ? '' : '<small>Soon</small>'), x.id === y.id, x.status !== 'live')).join('') + '</div></div>' +
-      (y.semesters ? '<div class="field"><span class="lbl">Semester</span><div class="seg">' + y.semesters.map(s => pick('setsem', esc(s.id), esc(s.title), s.id === semOf(y).id)).join('') + '</div><p class="empty backsoon">Work from your other semester is kept and comes back when you switch.</p></div>' : '') + lookFields() + '<h2>Practice</h2>' + prefFields() + '<h2>Flashcards</h2><div class="tiles"><a class="tile" href="#/flashcards/settings">' + seal('cards', 'violet') + '<span class="txt"><b>Agent NOVA and reminders</b><small>Also vibration</small></span>' + I.chev + '</a></div><div id="packbox"></div>') + sheetHtml();
+      '<div class="dash"><div class="dmain"><h2>For You</h2>' + forYou(y) + '<h2>My Courses</h2>' + courseGrid(y) + '<div id="nextstep"></div></div><div class="dside"><h2>My Progress</h2><div id="homegoals">' + (window.DQProg ? window.DQProg.homeGoals() : '') + '</div>' + progressCard(y) + installRow() + adminFoot() + '</div></div>') + sheetHtml();
   }
   // A link to another class or semester. Honest about why it does not open, with the way to change it.
   function viewOther(r) {
@@ -726,7 +722,7 @@
   }
   // Arena is not built yet: it says so plainly and points to what works today.
   function viewArena() {
-    return wrap(tabHead('Arena') + '<section class="stage">' + tabArt('arena') + '<h2>Arena is not open yet</h2><p>Challenges, leagues and friends will live here.</p><a class="btn" href="#/qbank">Practise in the Q Bank</a></section>') + sheetHtml();
+    return wrap(tabHead('Arena') + '<section class="stage">' + tabArt('arena') + '<h2>Arena is not open yet</h2><p>Challenges, leagues and friends will live here.</p><a class="btn" href="#/qbank">Practise in the Q Bank</a></section><div class="tiles after"><a class="tile" href="#/profile/arena">' + seal('user', 'gold') + '<span class="txt"><b>Arena Profile</b><small>Choose what others will see</small></span>' + I.chev + '</a><a class="tile" href="#/arena/friends">' + seal('hand', 'blue') + '<span class="txt"><b>Friends</b><small>' + (window.DQAccount ? 'Find classmates and challenge them' : 'Opens with accounts') + '</small></span>' + I.chev + '</a></div>') + sheetHtml();
   }
 
   /* ---------- one icon set for courses, systems and regions: a line icon on a tinted tile ---------- */
@@ -773,8 +769,19 @@
       }
     });
     days[today] = (days[today] || 0) + fresh.length;
-    store.set('dq.rec.' + a.courseKey, rec); store.set('dq.days', days);
+    // The study record (pg-core.js) gets one event for each answer, written in the same step as the totals above.
+    const d = dataForAttempt(a), P = window.DQP, spent = Math.max(0, (a.active || 0) - (a.spent || 0)), each = Math.min(600, spent / fresh.length); a.spent = a.active || 0;
+    P.record(fresh.map(([id, right]) => { const q = (d && d.byId[id]) || {}, same = canonOf(d, id); return { k: 'a', ses: id0, q: id, cq: same === id ? '' : same, ck: a.courseKey, tp: a.check ? a.check : q.topic || '', md: a.check ? 'check' : sim(a) ? 'sim' : a.sched ? 'review' : 'go', out: right ? 1 : 0, secs: each, fl: a.check ? P.FLAGS.PLAIN : 0, t: now }; }),
+      { ['dq.rec.' + a.courseKey]: rec, 'dq.days': days });
   }
+  // The same question can be in the bank twice, in a past paper and in a collection. Both copies then count as the one with the
+  // first id: the wording, the choices and the answer have to be the same, and a question with a picture is never a copy.
+  function canonOf(d, id) {
+    if (!d) return id; if (!d.canon) { const by = {}; d.canon = {}; [...d.past, ...d.curated].forEach(q => { if (q.sign || q.figs.length) return; const right = q.tf ? JSON.stringify(q.tf) : q.parts ? JSON.stringify(q.parts) : norm((q.opts.find(o => o.k === q.ans) || {}).t), k = [norm(q.stem), q.opts.map(o => norm(o.t)).sort().join('|'), right].join('#'); (by[k] || (by[k] = [])).push(q.id); }); Object.values(by).forEach(l => { if (l.length > 1) { const first = l.slice().sort()[0]; l.forEach(x => { d.canon[x] = first; }); } }); }
+    return d.canon[id] || id;
+  }
+  // The questions a student can be asked in a course, copies once: what mastery and coverage are shares of.
+  const eligible = (d, topic) => d.past.concat(d.curated).filter(q => (!topic || q.topic === topic) && !facultyHolds.has(q.id) && canonOf(d, q.id) === q.id).map(q => q.id);
   function routeFromKey(ck) { const [y, c] = String(ck).split('/').map(x => x.split('.')); return { year: y[0], sem: y[1], course: c[0], courseSem: c[1] }; }
   // Older mixed Biochemistry sessions sit under a key with no semester; they have no course page to return to.
   function recordedCourses(year) {
@@ -782,14 +789,9 @@
   }
   function dueIds(ck) { const rec = recOf(ck), today = dayOf(Date.now()); return Object.keys(rec).filter(id => rec[id].due != null && rec[id].due <= today && !facultyHolds.has(id)).sort((a, b) => rec[a].due - rec[b].due); }
   function tally(rec, ids) { const seen = ids.filter(id => rec[id]), ok = seen.filter(id => rec[id].ok).length; return { seen: seen.length, ok, pct: seen.length ? Math.round(ok / seen.length * 100) : 0 }; }
-  // Five questions or five flashcards make a study day.
-  const dayStreak = () => window.DQCore.streaks(DAY_GOAL).now;
+  // What makes a study day, and the shields that protect a streak, are in pg-core.js.
+  const dayStreak = () => window.DQP.streakNow().now;
   const qs = n => n + ' question' + (n === 1 ? '' : 's');
-  function dueTiles(year) {
-    const list = dueCourses(year);
-    const cards = cardsDue();
-    return list.length || cards ? '<h2>Due for review</h2><div class="tiles">' + (cards ? '<a class="tile" href="#/flashcards/due/review"><span class="seal t-violet">' + I.cards + '</span><span class="txt"><b>Flashcards</b><small>' + plural(cards, 'card') + ' due today</small></span>' + I.chev + '</a>' : '') + dueRows(list) + '</div>' : '';
-  }
   // Due questions open straight away, oldest first. "All mistakes" is extra practice: it does not touch the dates.
   function startReview(ck, all) {
     const slot = ck + (all ? '~mistakes' : '~review'), old = store.get(saveKey(slot), null);
@@ -803,7 +805,9 @@
   }
 
   /* ---------- views: Study (course, then topic, then activity) and My Progress ---------- */
-  function loadStudyLinks() { return Promise.all([loadReading(), S.links ? 0 : getJSON('data/study.json').then(j => { S.links = j.breakdowns || {}; }, () => {}), S.learn ? 0 : getJSON('data/learn.json').then(j => { S.learn = j; }, () => {})]); }
+  function loadStudyLinks() { return Promise.all([loadReading(), S.links ? 0 : getJSON('data/study.json').then(j => { S.links = j.breakdowns || {}; }, () => {}), S.learn ? 0 : getJSON('data/learn.json').then(j => { S.learn = j; }, () => {}), S.shelf ? 0 : getJSON('data/decks/index.json').then(j => { S.shelf = (j.decks || []).filter(d => d.approved && d.approved.by); }, () => {})]); }
+  // Approved decks that go with a topic: one entry for each deck topic, with its card count.
+  function decksOf(ck, ids) { const out = []; (S.shelf || []).filter(d => d.c === ck && [d.topic].concat(d.reads || []).some(x => ids.includes(x))).forEach(d => { const o = out.find(x => x.id === d.topic); if (o) o.n += d.n; else out.push({ id: d.topic, title: d.topicTitle || d.title, n: d.n }); }); return out; }
   const loadTerms = () => S.terms ? Promise.resolve() : getJSON('data/glossary.json').then(j => { S.terms = j.terms; });
   const sawTerm = id => store.set('dq.terms', [id].concat(store.get('dq.terms', []).filter(x => x !== id)).slice(0, 12)); // the last 12 looked up
   const loadReading = () => S.reading ? Promise.resolve() : getJSON('data/reading.json').then(j => { S.reading = j.chapters; }, () => {});
@@ -813,8 +817,8 @@
   const loadStudy = () => script('study.js', () => window.DQStudy), loadLearn = () => script('learn.js', () => window.DQLearn);
   const checkState = (ck, slug) => { const x = store.get('dq.learn', {})[ck + '/' + slug] || {}; return x.passed ? ' · Passed' : x.total ? ' · Last time ' + x.got + ' of ' + x.total : x.later ? ' · Saved for later' : ''; };
   function readingFor(ck, t) {
-    const b = (S.links || {})[ck]; if (!b || t.sys !== b.system) return [];
-    return (t.includes || [t]).filter(x => b.topics.includes(x.id)).map(x => ({ id: x.id, title: ((S.reading || {})[x.id] || x).title, learn: ((S.learn || {})[ck] || {})[x.id] || {} }));
+    const b = (S.links || {})[ck]; if (!b) return [];
+    return (t.includes || [t]).flatMap(x => b.topics.filter(s => chapterTopic(ck, s) === x.id).map(s => ({ id: s, title: ((S.reading || {})[s] || x).title, learn: ((S.learn || {})[ck] || {})[s] || {} })));
   }
   // Every topic of a course that has something to open, grouped by system and numbered. The page remembers what is open.
   function courseSystems(r) {
@@ -870,35 +874,17 @@
       (many ? read.map(x => '<div class="chap"><b>' + esc(x.title) + '</b><span><' + link(x) + '>' + I.study + 'Breakdown</a>' + (x.learn.check ? '<a href="' + at + '/check/' + x.id + '" aria-label="Understanding Check' + checkState(ck, x.id) + '">' + (((store.get('dq.learn', {})[ck + '/' + x.id]) || {}).passed ? I.check : I.pulse) + 'Check</a>' : '') + (x.learn.summary ? '<a href="' + at + '/summary/' + x.id + '">' + I.list + 'Summary</a>' : '') + '</span></div>').join('')
         : read.map(x => row(link(x), seal('study', 'blue'), 'Breakdown', 'Explained step by step') + (x.learn.check ? row('a href="' + at + '/check/' + x.id + '"', seal('check', 'green'), 'Understanding Check', qs(x.learn.check.n) + checkState(ck, x.id)) : '') + (x.learn.summary ? row('a href="' + at + '/summary/' + x.id + '"', seal('list', 'green'), 'Summary', 'About ' + x.learn.summary.min + ' min') : '')).join('')) +
       ['past', 'curated'].filter(has).map(x => row('button data-a="topicgo" data-v="' + x + '"', seal(x === 'past' ? 'archive' : 'spark', x === 'past' ? 'gold' : 'violet'), x === 'past' ? 'Past Questions' : COLL[x], (courseObj(r).collSub || {})[x] || COLL_SUB[x])).join('') +
-      (cards.ids.length ? row('button data-a="topiccards" data-t="' + esc(t.id) + '"', seal('cards', 'red'), 'Flashcards', 'Cards you saved from this topic') : '') +
+      decksOf(ck, [t.id].concat((t.includes || []).map(x => x.id))).map((x, i, l) => row('a href="#/flashcards/explore/' + esc(x.id) + '"', seal('cards', 'red'), l.length > 1 ? esc(x.title) : 'Flashcards', (l.length > 1 ? 'Flashcards, ' : '') + plural(x.n, 'card'))).join('') +
+      (cards.ids.length ? row('button data-a="topiccards" data-t="' + esc(t.id) + '"', seal('cards', 'red'), 'My Flashcards', 'Cards you saved from this topic') : '') +
       (window.DQArena && window.DQArena.challenge ? row('a href="' + esc(window.DQArena.challenge(ck, t.id)) + '"', seal('arena', 'gold'), 'Challenge a friend', '') : '') + '</div></div></div>';
   }
-  function progressHead() { return crumbs([{ label: 'Profile', href: '#/profile' }, { label: 'My Progress' }]) + '<h1>My Progress</h1>'; }
-  function viewProgress(r) {
-    const y = yearById(r.year), days = store.get('dq.days', {}), today = days[dayOf(Date.now())] || 0, cdays = store.get('dq.carddays', {}), ctoday = cdays[dayOf(Date.now())] || 0, streak = dayStreak(), weak = [];
-    const list = recordedCourses(y.id).map(ck => {
-      const d = S.cache[ck], rec = recOf(ck), ids = Object.keys(rec).filter(id => !d || d.byId[id]), k = tally(rec, ids), by = {};
-      if (d) ids.forEach(id => { const t = d.byId[id].topic; (by[t] || (by[t] = [])).push(id); });
-      Object.keys(by).forEach(id => { const x = tally(rec, by[id]), t = d.topics.find(z => z.id === id); if (t && x.seen >= 5 && x.pct < 60) weak.push(Object.assign(x, { t, ck })); });
-      return Object.assign(k, { ck, c: courseFromKey(ck), topics: Object.keys(by).length, quizzes: !!courseRootObj(routeFromKey(ck)).quizzes });
-    }).filter(x => x.seen).sort((a, b) => b.seen - a.seen);
-    const all = list.reduce((s, x) => ({ seen: s.seen + x.seen, ok: s.ok + x.ok, topics: s.topics + x.topics }), { seen: 0, ok: 0, topics: 0 });
-    const metric = (l, v) => '<div class="metric"><span>' + l + '</span><b>' + v + '</b></div>';
-    const link = x => baseHash(routeFromKey(x.ck), 'course');
-    weak.sort((a, b) => a.pct - b.pct || b.seen - a.seen);
-    return wrap(progressHead() + '<p class="lead">' + (all.seen ? 'Only you can see this. It is saved on this device.' : 'Answer some questions and your progress will show here. It is saved on this device.') + '</p>' +
-      (all.seen ? '<div class="metrics">' + metric('Questions answered', all.seen) + metric('Right last time', Math.round(all.ok / all.seen * 100) + '%') + metric('Topics practised', all.topics) + metric('Days in a row', streak) + '</div>' : '') +
-      '<p class="empty backsoon">' + (window.DQCore.studyDay(dayOf(Date.now()), DAY_GOAL) ? 'Today counts as a study day.' : 'Answer ' + (DAY_GOAL - today) + (today ? ' more' : '') + ' question' + (DAY_GOAL - today === 1 ? '' : 's') + ' or review ' + (DAY_GOAL - ctoday) + (ctoday ? ' more' : '') + ' flashcard' + (DAY_GOAL - ctoday === 1 ? '' : 's') + ' today for the day to count.') + '</p>' +
-      dueTiles(y.id) +
-      (weak.length ? '<h2>Work on these</h2><div class="tiles">' + weak.slice(0, 3).map(x => '<a class="tile" href="' + (courseRootObj(routeFromKey(x.ck)).quizzes ? baseHash(routeFromKey(x.ck), 'course') : baseHash(routeFromKey(x.ck), 'course') + '/study/' + esc(x.t.id)) + '"><span class="pct">' + x.pct + '%</span><span class="txt"><b>' + esc(x.t.title) + '</b><small>' + esc(courseFromKey(x.ck).title) + ' · ' + x.ok + ' of ' + x.seen + ' right</small></span><span class="go">Practise</span></a>').join('') + '</div>' : '') +
-      (list.length ? '<h2>By course</h2><div class="tiles">' + list.map(x => '<a class="tile" href="' + link(x) + '"><span class="pct">' + x.pct + '%</span><span class="txt"><b>' + esc(x.c.title) + '</b><small>' + qs(x.seen) + ' answered · ' + x.topics + ' topic' + (x.topics === 1 ? '' : 's') + '</small></span>' + I.chev + '</a>').join('') + '</div>' : '<div class="acts-col"><a class="btn primary" href="#/qbank">Go to Q Bank</a></div>') + (window.DQGSL ? window.DQGSL.progress(y.id) : '') + scoresHtml(y.id)) + sheetHtml();
-  }
-
+  // Pages in files of their own, fetched the first time they are opened.
+  const MODS = { progress: ['progress.js', 'DQProg', 'My Progress'], profile: ['profile.js', 'DQProfile', 'Profile'], settings: ['profile.js', 'DQProfile', 'Settings'], rewards: ['rewards.js', 'DQRewards', 'Rewards'] };
+  const loadPage = v => script(MODS[v][0], () => window[MODS[v][1]]);
+  function progressHead(r) { return crumbs([{ label: r.view === 'profile' || r.view === 'rewards' ? 'Home' : 'Profile', href: r.view === 'profile' || r.view === 'rewards' ? '#/home' : '#/profile' }, { label: MODS[r.view][2] }]) + '<h1>' + MODS[r.view][2] + '</h1>'; }
+  // What's New and announcements. A device that has never been used has nothing old to compare with, so it starts as read.
+  async function loadNews() { if (S.news) return S.news; try { S.news = await getJSON('data/news.json'); } catch (e) { return null; } const n = store.get('dq.notes', {}); if (!n.v && !window.DQP.events().length && !window.DQP.state().n && !Object.keys(window.DQP.state().q).length) store.set('dq.notes', Object.assign(n, { v: S.news.releases[0].v })); return S.news; }
   const scoreText = h => h.v === 3 && !h.sim ? h.total ? h.got + ' of ' + h.total + ' right' : 'No questions attempted' : h.got + '/' + h.total + ' marks';
-  function scoresHtml(year) {
-    const scores = recentScores(year, 10); if (!scores.length) return '';
-    return '<div class="h2row"><h2>Recent scores</h2><a class="linkbtn" href="#/qbank/history">See all</a></div><div class="tiles">' + scores.map(h => '<a class="tile" href="' + (h.id ? '#/results/' + esc(h.id) : h.c.href) + '"><span class="pct">' + (h.pct == null ? '–' : h.pct + '%') + '</span><span class="txt"><b>' + esc(h.label) + '</b><small>' + esc(h.c.title) + ' · ' + scoreText(h) + ' · ' + esc(new Date(h.at).toLocaleDateString('en-GB')) + '</small></span>' + I.chev + '</a>').join('') + '</div>';
-  }
   /* A course made of numbered weekly quizzes: tap one and it starts, or carries on where it stopped. */
   const EXAM = { n: 400, min: 120 };
   function quizMisses(d, ck) { const m = store.get('dq.miss.' + ck, {}); return Object.keys(m).filter(id => d.byId[id] && !facultyHolds.has(id)); }
@@ -1228,6 +1214,21 @@
   // Open after a miss, folded away after a right answer, and the student's own choice wins.
   const expOpen = (a, q, right) => a.exp && a.exp[q.id] != null ? !!a.exp[q.id] : !right;
   const said = t => '<span class="sr"> (' + t + ')</span>';
+  /* Crossing out options, as many students do on paper. a.el = { question id: [option keys] } holds the bank's own keys, so it survives
+     mixed options, moving about, saving and handing in. It is only ever a note to oneself: nothing that marks, counts, times or
+     rewards an answer reads it, and nothing is said about it until the question has been marked. */
+  const crossed = (a, id) => (a.el || {})[id] || [];
+  const crossedAny = a => Object.keys(a.el || {}).some(id => a.el[id].length);
+  const crossedRight = (a, q) => { const l = crossed(a, q.id); return q.type === 'sba' && !!l.length && q.opts.filter(o => accepts(q, o.k)).every(o => l.includes(o.k)); }; // every option that would have been right
+  function onCross(k) {
+    const a = S.attempt, q = qOf(a.qids[a.idx]); if (q.type !== 'sba' || optionsHidden(a, q) || (!sim(a) && a.marked[q.id]) || !q.opts.some(o => o.k === k)) return;
+    const l = crossed(a, q.id); a.el = Object.assign({}, a.el, { [q.id]: l.includes(k) ? l.filter(x => x !== k) : l.concat(k) }); persistAttempt(); render();
+  }
+  // What a marked question shows is part of its answer, so clearing leaves that alone.
+  function uncross(all) { const a = S.attempt, id = a.qids[a.idx], el = {}; Object.keys(a.el || {}).forEach(k => { if (all ? a.marked[k] && !sim(a) : k !== id) el[k] = a.el[k]; }); a.el = el; persistAttempt(); }
+  const crossedList = a => { const d = dataForAttempt(a); return a.qids.filter(id => d.byId[id] && crossedRight(a, d.byId[id])); };
+  // On the results of a session: only when it happened, and one tap from the questions themselves.
+  function crossedBox(a) { const n = crossedList(a).length; return n ? '<button class="tile elimbox" data-a="reviewcross">' + seal('strike', 'gold') + '<span class="txt"><b>You eliminated ' + n + ' correct answer' + (n === 1 ? '' : 's') + '</b><small>See ' + (n === 1 ? 'that question' : 'those questions') + ' again</small></span>' + I.chev + '</button>' : ''; }
   /* The choices of one question, with its explanation. Used by the question screen and, read-only, by the review list.
      o: { show: marking is showing, read: nothing can be tapped, open: explanation open } */
   function answerHtml(a, q, o) {
@@ -1241,11 +1242,12 @@
         (show && (o.open || !o.show) ? '<p class="tfwhy"><b>' + tfWord(q.tf[k]) + '.</b> ' + esc(remapExp(q.notes[k] || '', map)) + '</p>' : '') + '</div>';
     }).join('') + '</div>';
     else if (q.type === 'typed') { body = typedHtml(q, ans, o.show, o.open, a); if (o.read) body = body.replace(/ id="tp-\d+"| for="tp-\d+"/g, ''); }
-    else body = '<div class="opts" role="' + (o.read ? 'list' : 'radiogroup') + '" aria-label="Options">' + order.map(k => {
-      const right = o.show && accepts(q, k), wrong = o.show && k === ans && !right, inner = '<span class="L">' + map[k] + '</span><span class="ot">' + optHtml(byKey[k]) + '</span>' + (right ? '<span class="om">' + I.check + said(k === ans ? 'your answer, correct' : 'correct answer') + '</span>' : wrong ? '<span class="om">' + I.x + said('your answer, incorrect') + '</span>' : '');
-      const cls = 'opt' + (right ? ' ok' : wrong ? ' no' : !o.show && ans === k ? ' sel' : '') + (o.show && k === ans ? ' picked' : '');
-      return o.read ? '<div class="' + cls + '" role="listitem">' + inner + '</div>' : '<button class="' + cls + '" data-a="pick" data-k="' + k + '" role="radio" aria-checked="' + (ans === k) + '"' + (o.show ? ' disabled' : '') + '>' + inner + '</button>';
-    }).join('') + '</div>';
+    else { const cut = crossed(a, q.id), solving = !o.show && !o.read; body = '<div class="opts" role="' + (o.read ? 'list' : 'radiogroup') + '" aria-label="Options">' + order.map(k => {
+      const right = o.show && accepts(q, k), wrong = o.show && k === ans && !right, off = cut.includes(k), inner = '<span class="L">' + map[k] + '</span><span class="ot">' + optHtml(byKey[k]) + (off ? said('eliminated') : '') + '</span>' + (right ? '<span class="om">' + I.check + said(k === ans ? 'your answer, correct' : 'correct answer') + '</span>' : wrong ? '<span class="om">' + I.x + said('your answer, incorrect') + '</span>' : '');
+      const cls = 'opt' + (right ? ' ok' : wrong ? ' no' : !o.show && ans === k ? ' sel' : '') + (o.show && k === ans ? ' picked' : '') + (off ? ' cut' : '');
+      const cell = o.read ? '<div class="' + cls + '" role="listitem">' + inner + '</div>' : '<button class="' + cls + '" data-a="pick" data-k="' + k + '" role="radio" aria-checked="' + (ans === k) + '"' + (o.show ? ' disabled' : '') + '>' + inner + '</button>';
+      return solving ? '<div class="optrow" role="presentation">' + cell + '<button class="cross" data-a="cross" data-k="' + k + '" aria-pressed="' + off + '" aria-label="Eliminate option ' + map[k] + '">' + I.strike + '</button></div>' : cell;
+    }).join('') + '</div>' + (solving && cut.length ? '<button class="linkbtn uncross" data-a="uncross">Reset Eliminations</button>' : o.show && crossedRight(a, q) ? '<p class="cutnote">' + I.strike + 'You eliminated the correct answer.</p>' : ''); }
     return body;
   }
   function explainHtml(a, q, open) {
@@ -1270,14 +1272,14 @@
       '<div class="progress" aria-hidden="true"><div style="width:' + Math.round((a.idx + 1) / n * 100) + '%"></div></div></div>';
     const topic = (dataForAttempt(a).topics.find(t => t.id === q.topic) || {}).short || '';
     const line = a.say && a.say.id === q.id && dmcFor(a) !== 'off' ? bubbleHtml(a.say) : '';
-    const kbd = '<p class="kbd" aria-hidden="true">' + (q.type === 'sba' ? '<kbd>A</kbd>–<kbd>' + LET[Math.max(0, q.opts.length - 1)] + '</kbd> choose · ' : q.type === 'typed' ? '' : '<kbd>T</kbd>/<kbd>F</kbd> mark next statement · ') + '<kbd>Enter</kbd> ' + (sim(a) ? 'next' : 'check / next') + ' · <kbd>←</kbd><kbd>→</kbd> move</p>';
-    return '<div class="wrap" id="main">' + top + (a.timeUp && !sim(a) ? '<p class="banner">Time\'s up. You can keep going at your own pace.</p>' : '') + '<article class="qcard" id="qcard"><p class="qtag"><span>' + esc(dataForAttempt(a).tells ? sim(a) ? q.sign ? 'Section 1 · Signs' : 'Section 2 · Theory' : q.sign && !getPrefs().showCat ? 'Sign' : topic : topic) + (q.type === 'tf' ? ' · True or false' : '') + '</span></p><p class="qstem">' + stemHtml(q) + '</p>' + figHtml(q, false, a) +
+    const kbd = '<p class="kbd" aria-hidden="true">' + (q.type === 'sba' ? '<kbd>A</kbd>–<kbd>' + LET[Math.max(0, q.opts.length - 1)] + '</kbd> choose · <kbd>Shift</kbd> + letter eliminate · ' : q.type === 'typed' ? '' : '<kbd>T</kbd>/<kbd>F</kbd> mark next statement · ') + '<kbd>Enter</kbd> ' + (sim(a) ? 'next' : 'check / next') + ' · <kbd>←</kbd><kbd>→</kbd> move</p>';
+    return '<div class="wrap" id="main">' + top + (a.timeUp && !sim(a) ? '<p class="banner">Time\'s up. You can keep going at your own pace.</p>' : '') + '<article class="qcard" id="qcard"><p class="qtag"><span>' + esc(dataForAttempt(a).tells ? sim(a) ? q.sign ? 'Section 1 · Signs' : 'Section 2 · Theory' : q.sign && !getPrefs().showCat ? 'Sign' : topic : topic) + (q.type === 'tf' ? ' · True or false' : '') + '</span>' + (show ? qXp(a, q.id) : '') + '</p><p class="qstem">' + stemHtml(q) + '</p>' + figHtml(q, false, a) +
       (optionsHidden(a, q) ? '<p class="recall">Recall the answer first, then show the options.</p>' : (q.hint && !sim(a) && !show ? (a.hinted || {})[q.id] ? '<p class="gshint"><b>Hint</b> ' + esc(q.hint) + '</p>' : '<button class="linkbtn gshintb" data-a="hintq">' + I.spark + 'Show a hint</button>' : '') + answerHtml(a, q, { show, open })) + '<div id="say">' + line + '</div>' + (show ? explainHtml(a, q, open) : '') + '</article>' +
       (show ? '<div class="qlinks">' + passageLink(a, q) + cardLink(q) + '</div>' : '') + (S.inlineErr ? '<p class="inline-err" role="alert">' + esc(S.inlineErr) + '</p>' : '') + kbd + '</div><div class="qnav">' + footer(a, q) + '</div>' + sheetHtml();
   }
 
   /* ---------- question reports ---------- */
-  const REPORT_REASONS = ['Incorrect answer', 'Incorrect explanation', 'Ambiguous question', 'Typographical error', 'Missing or incorrect image', 'Duplicate question', 'Other'];
+  const REPORT_REASONS = ['Incorrect answer', 'Incorrect explanation', 'Ambiguous question', 'Typographical error', 'Missing or incorrect image', 'Duplicate question', 'Technical problem', 'Suggestion', 'Other'];
   /* dq.reports = [{ id, qid, reason, body, at, state, tries, sentAt }]   state: 'waiting' (this device could not reach the internet),
      'failed' (the service answered and did not take it), 'sent' (the service confirmed it is in the administrators' queue).
      Only the service's own answer makes a report 'sent'. It is sent again with the same id, so a repeat is never stored twice. */
@@ -1306,8 +1308,9 @@
      settings page says so. One a day at most, never during quiet hours and never once today's goal is reached. */
   async function remind() {
     const C = window.DQCore, p = store.get('dq.remind', null); if (!p || !p.on || !document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return;
-    const t = C.today(), st = { due: C.dueCount(), near: C.nearLock(), streak: C.streaks(DAY_GOAL).now, met: C.studyDay(t, DAY_GOAL) }, x = C.reminder(Object.assign({ due: 1, streak: 1, near: 1, at: '18:00', from: '22:00', to: '07:00' }, p), st, new Date(), store.get('dq.remindday', 0)); if (!x) return;
-    store.set('dq.remindday', t); try { const g = await navigator.serviceWorker.ready; await g.showNotification(x.title, { body: x.body, tag: 'dq-daily', icon: './icons/icon-192.png', data: { to: '#/flashcards' } }); } catch (e) { store.del('dq.remindday'); }
+    const t = C.today(), P = window.DQP, k = P.streakNow(), g = P.goals(), gn = P.goalNow(g, P.state().days[t], t), goal = gn.on && !gn.any ? 'Your goal today: ' + gn.list.map(x => x.need + ' ' + x.unit).join(' or ') + '.' : '';
+    const x = C.reminder(Object.assign({ due: 1, streak: 1, near: 1, at: '18:00', from: '22:00', to: '06:00' }, p, { goal: g.rem }), { due: C.dueCount(), near: C.nearLock(), streak: k.now, met: k.today, goal }, new Date(), store.get('dq.remindday', 0)); if (!x) return;
+    store.set('dq.remindday', t); try { const g = await navigator.serviceWorker.ready; await g.showNotification(x.title, { body: x.body, tag: 'dq-daily', icon: './icons/icon-192.png', data: { to: C.dueCount() ? '#/flashcards' : '#/home' } }); } catch (e) { store.del('dq.remindday'); }
   }
   const passageLink = (a, q) => window.DQLearn && S.links && S.learn ? window.DQLearn.passage(a, q) : '';
   const nowAttempt = () => S.attempt || (S.last && S.last.a);
@@ -1320,7 +1323,11 @@
   const loadBank = () => script('bank.js', () => window.DQBank);
   const loadCards = () => Promise.all([script('cards.js', () => window.DQCards), script('fc-edit.js', () => window.DQEdit)]);
   const cardsDue = () => window.DQCore.dueCount();
+  // An unsent note is kept, also through a reload or with no connection, until it is sent or emptied.
+  const DRAFT = 'dq.reportdraft', keepDraft = sh => { if ((sh.note || '').trim()) store.set(DRAFT, { id: sh.id, reason: sh.reason, note: sh.note }); else if ((store.get(DRAFT, null) || {}).id === sh.id) store.del(DRAFT); };
+  const withDraft = sh => { const d = store.get(DRAFT, null); return d && d.id === sh.id ? Object.assign(sh, { note: d.note, reason: sh.reason || d.reason }) : sh; };
   function reportCtx(id) {
+    if (id === 'app') return { qid: 'app', course: '', topic: 'The app', stem: '', collection: '' };
     if (S.sheet && S.sheet.ctx) return S.sheet.ctx; // a card from a DOMiNANCE deck
     const ck = S.sheet && S.sheet.ck, a = nowAttempt(), d = S.cache[ck || (a && a.courseKey)], q = d && d.byId[id], t = q && d.topics.find(x => x.id === q.topic);
     return { qid: id, course: ck ? courseObj(routeFromKey(ck)).title : a ? a.courseTitle : '', topic: t ? (t.sysTitle ? t.sysTitle + ' › ' : '') + t.title : '', stem: q ? q.stem.slice(0, 400) : '', collection: q ? collName(q.src) : '' };
@@ -1329,8 +1336,9 @@
     const sh = S.sheet; if (!sh || sh.sending) return;
     const box = document.getElementById('rnote'); sh.note = box ? box.value.trim() : (sh.note || '');
     if (!sh.reason) { sh.err = 'Choose what is wrong first.'; render(); return; }
-    const same = outbox().find(x => x.qid === sh.id && x.reason === sh.reason), x = same || { id: newId().replace('at-', 'rp-'), qid: sh.id, reason: sh.reason, at: Date.now(), state: 'waiting', body: Object.assign(reportCtx(sh.id), { reason: sh.reason, note: sh.note, page: location.origin + location.pathname }) };
-    sh.sending = true; sh.err = ''; if (!same) putReport(x); render();
+    if (sh.app && !sh.note) { sh.err = 'Write a few words so that we know what to look for.'; render(); return; }
+    const same = !sh.app && outbox().find(x => x.qid === sh.id && x.reason === sh.reason), x = same || { id: newId().replace('at-', 'rp-'), qid: sh.id, reason: sh.reason, at: Date.now(), state: 'waiting', body: Object.assign(reportCtx(sh.id), { reason: sh.reason, note: sh.note, page: location.origin + location.pathname, route: S.route.view + (S.route.page ? '/' + S.route.page : ''), version: ((S.news || {}).releases || [{ v: '' }])[0].v }) };
+    sh.sending = true; sh.err = ''; if (!same) putReport(x); store.del(DRAFT); await loadNews(); if (!x.body.version && S.news) x.body.version = S.news.releases[0].v; render();
     await deliver(x); sh.sending = false; sh.done = x.state; if (S.sheet === sh) render();
   }
 
@@ -1354,11 +1362,8 @@
     if (sh.kind === 'appearance') return panel('Appearance', lookFields());
     if (sh.kind === 'unfinished') { const list = unfinished(myYear()); return panel('Unfinished', list.length ? unfinishedRows(list) : '<p class="empty">Nothing is waiting for you.</p>'); }
     if (sh.kind === 'due') return panel('Review mistakes', '<div class="tiles">' + dueRows(dueCourses(myYear())) + '</div>');
-    if (sh.kind === 'bell') {
-      const b = bellNow();
-      return panel('Notifications', (b.n ? '<div class="tiles">' + (b.cards ? '<button class="tile" data-a="go" data-k="#/flashcards/due/review">' + seal('cards', 'violet') + '<span class="txt"><b>Flashcards</b><small>' + plural(b.cards, 'card') + ' due today</small></span>' + I.chev + '</button>' : '') + dueRows(b.due) + '</div>' : '<p class="empty">Nothing new. Cards and questions due for review will show here.</p>') +
-        '<p class="empty backsoon">Challenges, friend requests and league updates will come here when Arena opens.</p>');
-    }
+    const own = sh.kind === 'bell' ? ['profile', 'bellSheet'] : /^pf/.test(sh.kind) ? ['profile', 'sheet'] : /^fr/.test(sh.kind) ? ['friends', 'sheet'] : /^rw/.test(sh.kind) ? ['rewards', 'sheet'] : sh.kind === 'pgshare' ? ['recap', 'sheet'] : null;
+    if (own) { const M = own[0] === 'recap' ? window.DQRecap : own[0] === 'friends' ? window.DQFriends : window[MODS[own[0]][1]]; if (M) return M[own[1]](sh, panel); if (MODS[own[0]]) loadPage(own[0]).then(() => { if (S.sheet === sh) render(); }, () => { closeTop(); toast('This could not load. Check your connection.'); }); return panel('', '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading…</div>'); }
     if (sh.kind === 'setup') return setupSheet(sh);
     if (sh.kind === 'sessions') { const l = unfinished(myYear(), sh.ck).filter(x => x.act === 'resume'); return panel('Saved sessions', l.length ? unfinishedRows(l) : '<p class="empty">Nothing is saved for later.</p>'); }
     if (sh.kind === 'outbox') return panel('Question reports', '<ul class="outbox">' + outbox().map(x => '<li><span class="txt"><b>' + esc(x.reason) + '</b><small>' + esc((x.body.topic || x.body.course || '').split(' › ').pop()) + ' · ' + new Date(x.at).toLocaleDateString('en-GB') + '</small></span><span class="st ' + x.state + '">' + REPORTSTATE[x.state] + '</span></li>').join('') + '</ul>' + (outbox().some(x => x.state !== 'sent') ? '<p class="empty">These are kept on this device and sent again when it is online.</p><button class="btn primary" data-a="flushreports">Try again now</button>' : ''));
@@ -1386,7 +1391,7 @@
     if (sh.kind === 'qmenu') {
       const id = a.qids[a.idx], q = qOf(id), row = (act, icon, tint, t, s, more) => '<button class="tile" data-a="' + act + '"' + (more || '') + '>' + seal(icon, tint) + '<span class="txt"><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span>' + I.chev + '</button>', p = getPrefs();
       return panel('Options', '<div class="tiles">' + (sim(a) ? '' : row('qprefs', 'sliders', 'blue', 'Practice preferences', (a.settings.markOn === 'tap' ? 'Instant marking' : 'Check Answer') + ' · Agent DMC ' + ({ normal: 'Normal', duty: 'Off Duty' }[p.xpo ? p.dmc : ''] || 'Off'))) +
-        row('bookmark', 'mark', 'violet', isSaved(id) ? 'Remove from Saved Questions' : 'Save this question', '', ' data-id="' + esc(id) + '"') + row('report', 'flag', 'gold', 'Report question', '', ' data-id="' + esc(id) + '"') + row('endpractice', 'archive', 'red', sim(a) ? 'End simulation' : 'End practice', '') + '</div>' +
+        row('bookmark', 'mark', 'violet', isSaved(id) ? 'Remove from Saved Questions' : 'Save this question', '', ' data-id="' + esc(id) + '"') + (Object.keys(a.el || {}).some(k => a.el[k].length && (sim(a) || !a.marked[k])) ? row('uncrossall', 'strike', 'blue', 'Reset Eliminations', 'In every question not marked yet') : '') + row('report', 'flag', 'gold', 'Report question', '', ' data-id="' + esc(id) + '"') + row('endpractice', 'archive', 'red', sim(a) ? 'End simulation' : 'End practice', '') + '</div>' +
         '<div class="field"><span class="lbl">Question text size</span><div class="seg three">' + [['', 'Standard'], ['large', 'Large'], ['larger', 'Larger']].map(([v, l]) => '<button data-a="setlook" data-k="text" data-v="' + v + '" aria-pressed="' + (look('text') === v) + '">' + l + '</button>').join('') + '</div></div>' + '<div class="swrow"><label><span><b>Sounds</b></span><input type="checkbox" role="switch" data-a="setsound"' + (SND.on() ? ' checked' : '') + '></label></div>');
     }
     if (sh.kind === 'qprefs') return panel('Practice preferences', prefFields(true) + '<p class="empty">These also become your settings for new sessions.</p>');
@@ -1398,9 +1403,9 @@
     if (sh.kind === 'report') {
       const legacy = store.get('dq.reported', {})[sh.id], past = outbox().filter(x => x.qid === sh.id);
       if (sh.done) return panel(({ sent: 'Report delivered', waiting: 'Saved, not sent yet', failed: 'Not delivered' })[sh.done], '<p>' + ({ sent: 'It is in the administrators’ queue now. Thank you for checking.', waiting: 'This device could not connect. The report is kept here and goes by itself when you are back online.', failed: 'The report service did not accept it, so no administrator has seen it. It is kept on this device and will be tried again.' })[sh.done] + '</p><div class="acts">' + (sh.done === 'sent' ? '' : '<button class="btn" data-a="rsend">Try again</button>') + '<button class="btn primary" data-a="closesheet">Done</button></div>', 'report');
-      return panel(sh.ctx ? 'Report card' : 'Report question', '<p>What is wrong with it?</p><div class="chips" role="group" aria-label="Reason">' + REPORT_REASONS.map(l => '<button class="chip" data-a="rreason" data-v="' + l + '" aria-pressed="' + (sh.reason === l) + '">' + l + '</button>').join('') + '</div>' +
-        (past.length ? '<p class="empty">You already reported: ' + past.map(x => esc(x.reason) + ' (' + REPORTSTATE[x.state].toLowerCase() + ')').join(', ') + '.</p>' : legacy ? '<p class="empty">You reported this question before.</p>' : '') +
-        '<label for="rnote" class="sr">Details, optional</label><textarea id="rnote" maxlength="500" rows="3" placeholder="Optional: tell us more">' + esc(sh.note || '') + '</textarea>' +
+      return panel(sh.app ? 'Tell us' : sh.ctx ? 'Report card' : 'Report question', (sh.app ? '<p>We see only what you write here, the page you were on and the app’s version.</p>' : '<p>What is wrong with it?</p>') + '<div class="chips" role="group" aria-label="Reason">' + (sh.app ? ['Technical problem', 'Suggestion'] : REPORT_REASONS).map(l => '<button class="chip" data-a="rreason" data-v="' + l + '" aria-pressed="' + (sh.reason === l) + '">' + l + '</button>').join('') + '</div>' +
+        (past.length && !sh.app ? '<p class="empty">You already reported: ' + past.map(x => esc(x.reason) + ' (' + REPORTSTATE[x.state].toLowerCase() + ')').join(', ') + '.</p>' : legacy ? '<p class="empty">You reported this question before.</p>' : '') +
+        '<label for="rnote" class="sr">Details, optional</label><textarea id="rnote" maxlength="500" rows="3" placeholder="' + (sh.app ? 'What happened, or what would you like?' : 'Optional: tell us more') + '">' + esc(sh.note || '') + '</textarea>' +
         (sh.err ? '<p class="inline-err" role="alert">' + esc(sh.err) + '</p>' : '') +
         '<div class="acts"><button class="btn" data-a="closesheet">Cancel</button><button class="btn primary" data-a="rsend"' + (sh.sending ? ' aria-disabled="true"' : '') + '>' + (sh.sending ? 'Sending…' : 'Send report') + '</button></div>', 'report');
     }
@@ -1567,11 +1572,14 @@
   }
 
   /* ---------- timer ---------- */
+  // Study time stops when the page is hidden, the phone sleeps or nothing is touched for two minutes.
+  const IDLE = 12e4; S.touched = Date.now(); ['pointerdown', 'keydown', 'touchmove', 'wheel'].forEach(n => window.addEventListener(n, () => { S.touched = Date.now(); }, { passive: true, capture: true }));
   function startTimer() {
     stopTimer(); const a = S.attempt; if (!a || a.finished) return;
     let lastTick = Date.now();
     S.timerId = setInterval(() => {
       const now = Date.now(), gap = (now - lastTick) / 1000; lastTick = now;
+      if (!document.hidden && gap <= 5 && now - S.touched < IDLE) a.active = (a.active || 0) + gap; // time really spent, for My Progress
       // ordinary practice waits while the student decides whether to leave, or while the phone sleeps; a simulation does not
       if (!sim(a) && (document.hidden || gap > 5 || (S.sheet && S.sheet.kind === 'exit'))) return;
       a.elapsed += gap;
@@ -1628,8 +1636,9 @@
     const group = !L.tried ? '' : L.pct === 100 && L.tried >= 5 ? 'resultPerfect' : before.length && L.pct > Math.max(...before) && L.pct >= 50 ? 'personalBest' : L.delta >= 10 ? 'improved' : L.pct >= 80 ? 'resultHigh' : L.pct >= 50 ? 'resultMid' : 'resultLow', text = group && dmcLine(a, group, true);
     if (text) L.verdict = { text, face: FACE[group] };
     const order = {}; a.qids.forEach(id => { if (a.order && a.order[id]) order[id] = a.order[id]; });
-    const rec = { v: 3, id: a.id, courseKey: ck, courseTitle: a.courseTitle, route: a.route, coll: a.coll, label: a.label, scope: a.scope || null, sched: !!a.sched, check: a.check, settings: a.settings, limit0: a.settings.timer === 'off' ? null : a.limit0 || a.limit, qids: a.qids, order, ans: a.ans, res, elapsed: Math.round(a.elapsed), started: a.started, ended: now, L };
+    const rec = { v: 3, id: a.id, courseKey: ck, courseTitle: a.courseTitle, route: a.route, coll: a.coll, label: a.label, scope: a.scope || null, sched: !!a.sched, check: a.check, settings: a.settings, limit0: a.settings.timer === 'off' ? null : a.limit0 || a.limit, qids: a.qids, order, ans: a.ans, el: crossedAny(a) ? a.el : undefined, res, elapsed: Math.round(a.elapsed), started: a.started, ended: now, L };
     if (a.check) window.DQLearn.finished(a, L.got, L.total);
+    else if (sim(a)) window.DQP.record([{ k: 'm', ses: a.id, q: window.DQP.seed(a.qids), ck, md: 'qb', t: now, x: [L.got, L.total, L.tried, a.qids.length] }]);
     const s = sim(a) || a.check;
     keepAttempt(rec, { v: 3, id: a.id, at: now, coll: a.coll, label: a.label, pct: L.pct, got: s ? L.got : L.right, total: s ? L.total : L.tried, tried: L.tried, n: a.qids.length, secs: rec.elapsed, sim: s ? 1 : undefined, like: like || undefined, sk: sk || undefined });
     S.last = resultOf(rec); S.last.celebrate = true;
@@ -1648,7 +1657,7 @@
     S.last = L; return true;
   }
   const spent = s => { s = Math.round(s); return s < 60 ? s + ' s' : s < 3600 ? Math.floor(s / 60) + ' min' + (s % 60 ? ' ' + s % 60 + ' s' : '') : Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min'; };
-  const breakdownOf = (ck, topic) => { const b = (S.links || {})[ck]; return b && b.topics.includes(topic) && S.reading && S.reading[topic] ? topic : ''; };
+  const breakdownOf = (ck, topic) => { const b = (S.links || {})[ck]; return (b && S.reading && b.topics.find(s => chapterTopic(ck, s) === topic && S.reading[s])) || ''; };
   function viewResults() {
     const L = S.last, a = L.a, d = dataForAttempt(a), r = a.route, ck = a.courseKey, exam = sim(a);
     if (a.check && window.DQLearn) return window.DQLearn.results(L);
@@ -1667,7 +1676,7 @@
       '<div class="stats3">' + stat(L.right, 'Correct', 'c') + stat(L.bad, 'Incorrect', 'y') + stat(L.blank, 'Unanswered') + '</div></section>' +
       '<div class="resacts">' + go1.map((x, i) => btn(x[0], x[1], !i)).join('') + '</div><div class="resmore">' + rest.map(x => btn(x[0], x[1])).join('') + btn('toqbank', 'Back to Q Bank') + '</div>' +
       '<p class="restime">' + I.timer + spent(a.elapsed) + (L.tried ? ' · ' + spent(a.elapsed / L.tried) + ' per question answered' : '') + '</p>' + (d.tells ? window.DQGSL ? window.DQGSL.results(L, a, d, exam) : '' : '') + (exam ? '<p class="empty">' + L.got + ' of ' + L.total + ' marks. Unanswered questions score zero in a simulation.</p>' : '') +
-      (L.bad && dayOf(a.ended || 0) === dayOf(Date.now()) ? '<p class="empty">The questions you missed come back in Review Mistakes tomorrow.</p>' : '') + (L.tried ? breakdown(L, a, d) : '')) + sheetHtml();
+      (L.bad && dayOf(a.ended || 0) === dayOf(Date.now()) ? '<p class="empty">The questions you missed come back in Review Mistakes tomorrow.</p>' : '') + crossedBox(a) + xpBox(a.id) + (L.tried ? breakdown(L, a, d) : '')) + sheetHtml();
   }
   // Topics with their own counts, and one place to go for the weakest. A link shows only when there is something at the end of it.
   function breakdown(L, a, d) {
@@ -1681,12 +1690,12 @@
     return '<article class="rv ' + (r == null ? 'na' : r ? 'ok' : 'no') + '" id="rv-' + i + '" tabindex="-1"><header><b>' + (i + 1) + '</b><span class="rvst">' + (r == null ? 'Unanswered' : r ? I.check + 'Correct' : I.x + 'Incorrect') + '</span>' + saveBtn(id) + '<button class="iconbtn" data-a="report" data-id="' + esc(id) + '" aria-label="Report question ' + (i + 1) + '">' + I.flag + '</button></header><p class="qstem">' + stemHtml(q) + '</p>' + figHtml(q, true, a) +
       answerHtml(a, q, { show: true, read: true, open }) + explainHtml(a, q, open) + '<div class="qlinks">' + (read ? '<a class="reportlink" data-read href="' + esc(readHref(ck, q.slug || read, q.sec)) + '">' + I.study + 'Read Breakdown</a>' : '') + cardLink(q) + '</div></article>';
   }
-  const REVIEWS = [['all', 'All'], ['wrong', 'Incorrect'], ['right', 'Correct'], ['blank', 'Unanswered'], ['saved', 'Saved']];
+  const REVIEWS = [['all', 'All'], ['cross', 'Eliminated the answer'], ['wrong', 'Incorrect'], ['right', 'Correct'], ['blank', 'Unanswered'], ['saved', 'Saved']];
   function viewReview() {
     const a = S.last.a, d = dataForAttempt(a), ui = nav.ui(), saved = savedAll(); if (!ui.f) { ui.f = S.reviewFirst || 'all'; S.reviewFirst = ''; }
-    const lists = { all: a.qids, wrong: a.qids.filter(id => a.res[id] === 0), right: a.qids.filter(id => a.res[id] === 1), blank: a.qids.filter(id => a.res[id] == null), saved: a.qids.filter(id => saved[id]) }, now = lists[ui.f] || a.qids;
+    const lists = { all: a.qids, cross: crossedList(a), wrong: a.qids.filter(id => a.res[id] === 0), right: a.qids.filter(id => a.res[id] === 1), blank: a.qids.filter(id => a.res[id] == null), saved: a.qids.filter(id => saved[id]) }, now = lists[ui.f] || a.qids;
     return wrap('<div class="reshead"><a class="iconbtn" data-a="back" href="#/results/' + esc(a.id || '') + '" aria-label="Back to results">' + I.back + '</a><div><h1>Review</h1><p>' + esc(a.label) + '</p></div></div>' +
-      '<div class="rvbar"><div class="chips" role="group" aria-label="Show">' + REVIEWS.map(([v, l]) => '<button class="chip" data-a="rfilter" data-v="' + v + '" aria-pressed="' + (ui.f === v) + '">' + l + ' <i>' + lists[v].length + '</i></button>').join('') + '</div><button class="iconbtn" data-a="reviewgrid" aria-label="Jump to a question">' + I.grid + '</button></div>' +
+      '<div class="rvbar"><div class="chips" role="group" aria-label="Show">' + REVIEWS.filter(x => x[0] !== 'cross' || lists.cross.length).map(([v, l]) => '<button class="chip" data-a="rfilter" data-v="' + v + '" aria-pressed="' + (ui.f === v) + '">' + l + ' <i>' + lists[v].length + '</i></button>').join('') + '</div><button class="iconbtn" data-a="reviewgrid" aria-label="Jump to a question">' + I.grid + '</button></div>' +
       (now.length ? '<div class="review">' + now.map(id => reviewCard(a, d, id)).join('') + '</div>' : '<p class="empty">' + ({ wrong: 'No mistakes here. Clean sheet.', right: 'No correct answers in this session.', blank: 'You answered every question.', saved: 'You have not saved any of these questions.' }[ui.f] || 'Nothing here.') + '</p>') +
       (lists.wrong.length && !a.check ? '<div class="acts-col"><button class="btn primary" data-a="retrywrong">Retry Mistakes</button></div>' : '')) + sheetHtml();
   }
@@ -1702,7 +1711,7 @@
   const again = () => { const s = S.last.a.scope || { kind: '' }; repeat(S.last.a.qids, S.last.a.label, s.kind === 'due' ? { kind: 'mistakes' } : s); };
 
   /* ---------- leaving a session ---------- */
-  const touched = a => a.qids.some(id => a.marked[id] || (a.ans[id] && (typeof a.ans[id] !== 'object' || Object.values(a.ans[id]).some(v => String(v).trim()))));
+  const touched = a => crossedAny(a) || a.qids.some(id => a.marked[id] || (a.ans[id] && (typeof a.ans[id] !== 'object' || Object.values(a.ans[id]).some(v => String(v).trim()))));
   function dropSession(keep) { const a = S.attempt; stopTimer(); stopAdvance(); if (keep) { a.keep = true; persistAttempt(); } else abandon(slotOf(a)); S.attempt = null; S.sheet = null; }
   // Nothing answered yet: leave at once. A session that was already saved stays saved.
   const untouched = a => !touched(a) || (a.keep !== false && a.asOpened === answeredIn(a) + ':' + a.idx);
@@ -1725,11 +1734,12 @@
       case 'home': html = viewHome(r); break;
       case 'qbank': html = viewQBank(r); break;
       case 'study': html = window.DQStudy.view(r) + sheetHtml(); break;
-      case 'profile': html = viewProfile(r); break;
-      case 'settings': html = viewSettings(r); break;
+      case 'profile': html = window.DQProfile.view(r); break;
+      case 'settings': html = window.DQProfile.view(r); break;
       case 'other': html = viewOther(r); break;
       case 'topic': html = viewTopic(r); break;
-      case 'progress': html = viewProgress(r); break;
+      case 'progress': html = window.DQProg.view(r); break;
+      case 'rewards': html = window.DQRewards.view(r); break;
       case 'flashcards': html = window.DQCards.view(r); break;
       case 'arena': html = viewArena(); break;
       case 'course': html = viewCourse(r); break;
@@ -1747,7 +1757,7 @@
       default: html = viewHome(r);
     }
     const af = !S.sheet && document.activeElement, was0 = af && af.dataset && af.dataset.a && $app.contains(af) ? Object.assign({}, af.dataset) : null; // keyboard users keep their place through a redraw
-    const tab = navTab(r), old = document.querySelector('.sheet'), title = x => { const h = x && x.querySelector('h3'); return h ? h.textContent : ''; };
+    const tab = r.page === 'rewind' && r.id ? '' : navTab(r) /* a Rewind story fills the screen */, old = document.querySelector('.sheet'), title = x => { const h = x && x.querySelector('h3'); return h ? h.textContent : ''; };
     // redrawing an open sheet keeps its scroll place and the control in use
     const keep = old && { title: title(old), top: old.scrollTop, a: old.contains(document.activeElement) ? document.activeElement.dataset : null };
     if (S.sheet && html.indexOf('class="overlay') < 0) html += sheetHtml(); // settings open from any page
@@ -1772,7 +1782,10 @@
     if (r.view === 'px') window.DQPrac.drawn(r);
     if (window.DQGSL) window.DQGSL.drawn(r);
     window.DQAgents.drawn();
-    if (r.view === 'settings') loadPacks().then(() => { const b = document.getElementById('packbox'); if (b && !b.firstChild) { b.innerHTML = window.DQPacks.panel(r.year); window.DQPacks.fill(); } }, () => {});
+    if (r.view === 'home' && r.year && !S.sheet) homeExtras(r);
+    if ((r.view === 'progress' || S.sheet) && window.DQRecap) window.DQRecap.drawn(r);
+    if (window.DQProfile && (r.view === 'settings' || r.view === 'profile')) window.DQProfile.drawn(r);
+    if (r.view === 'settings' && r.page === 'storage') loadPacks().then(() => { const b = document.getElementById('packbox'); if (b && !b.firstChild) { b.innerHTML = window.DQPacks.panel(r.year); window.DQPacks.fill(); } }, () => {});
     if (r.view === 'summary' || r.view === 'revise') window.DQLearn.drawn(r);
     if (r.view === 'quiz') { runFx(); prefetchFigs(S.attempt); }
     if (r.view === 'results' && S.last && S.last.celebrate) {
@@ -1787,6 +1800,22 @@
       const f = again || sheet.querySelector('h3[tabindex],input,button.primary,button'); if (f) f.focus({ preventScroll: same });
     }
   }
+
+  /* One celebration for a new level and any new achievement, shown once, after the work is finished and never during it. */
+  window.addEventListener('dq:record', () => { S.cheer = true; });
+  async function cheer() {
+    const P = window.DQP, r = S.route; if (!S.cheer || S.sheet || !r || S.attempt && !S.attempt.finished && r.view === 'quiz') return; if (!['home', 'results', 'qbank', 'study', 'progress', 'rewards', 'flashcards', 'px', 'gs'].includes(r.view) || (r.view === 'px' && r.pr === 'run') || (r.view === 'gs' && ['lesson', 'recall'].includes(r.gs)) || (r.view === 'flashcards' && window.DQCards && window.DQCards.full(r) && r.deck !== 'done')) return;
+    S.cheer = false; const l = P.level(P.state().xp), was = store.get('dq.lvl', null) || { level: 1, told: {} }, won = P.achievements().filter(a => a.at && !was.told[a.id]).map(a => a.id), up = l.level > was.level; if (!up && !won.length) return;
+    try { await loadPage('rewards'); } catch (e) { S.cheer = true; return; } if (S.route !== r || S.sheet) { S.cheer = true; return; }
+    const told = Object.assign({}, was.told); won.forEach(id => { told[id] = Date.now(); }); store.set('dq.lvl', { level: Math.max(l.level, was.level), at: up ? Date.now() : was.at || 0, told }); S.sheet = { kind: 'rwup', level: up, ach: won }; render(); if (up && !reduceMotion()) confetti(50);
+  }
+  // What a finished session earned, line by line. An exam simulation shows it only here, after it is handed in.
+  function xpBox(ses) {
+    const P = window.DQP, st = P.state(), b = st.ses[ses]; if (!b) return ''; const l = Object.keys(b).map(k => [k, b[k][0], b[k][1]]), T = P.table(dayOf(Date.now())).awards, ev = P.events(), ts = new Set(ev.filter(e => e.ses === ses).map(e => e.t)); ev.forEach(e => { if (e.k === 'o' && ts.has(e.t)) l.push(['dailyGoal', 1, T.dailyGoal]); if (e.k === 'i' && ts.has(e.t)) l.push(['mission', 1, T.mission]); });
+    const WHY = { correct: 'Right answers', genuineIncorrect: 'Honest attempts', firstMastery: 'Questions mastered', breakdownWithCheck: 'Breakdown and check', summaryWithCheck: 'Summary and check', twentyReviews: '20 flashcards', firstLockedIn: 'Cards Locked In', station: 'Stations', guidedGslLesson: 'Sign lesson', dailyGoal: 'Daily goal reached', mission: 'Study mission done', examSimulation: 'Full simulation' }, sum = l.reduce((n, x) => n + x[2], 0); if (!sum) return '';
+    const lv = P.level(st.xp); return '<details class="perf xpbox"><summary><span><b>+' + sum + ' ' + P.rules().label + '</b> <small>Level ' + lv.level + (lv.top ? '' : ', ' + (lv.need - lv.into) + ' to go') + '</small></span>' + I.chev + '</summary><ul class="pgday xp">' + l.map(x => '<li><span>' + (WHY[x[0]] || x[0]) + ' <small>' + x[1] + '</small></span><b>+' + x[2] + '</b></li>').join('') + '</ul></details>';
+  }
+  const qXp = (a, id) => { const k = 'a:' + a.id + ':' + id + '|', n = window.DQP.state().led.reduce((s, x) => s + (x[0].indexOf(k) === 0 ? x[3] : 0), 0); return n ? '<span class="qxp">+' + n + ' ' + window.DQP.rules().label + '</span>' : ''; };
 
   /* ---------- discreet administrator access ---------- */
   let adminHold = null, adminPointer = null, adminX = 0, adminY = 0;
@@ -1843,7 +1872,7 @@
       case 'go': go(el.dataset.k); break;
       case 'read': location.href = el.dataset.k.replace(/\?back=[^#&]*/, '?back=' + encodeURIComponent(nav.leaving())); break;
       case 'scgo': go('#/sc/run'); break;
-      case 'sheet': if (el.dataset.v === 'bell') store.set('dq.bell', bellNow().mark); nav.sheet({ kind: el.dataset.v, ck: el.dataset.k }); break;
+      case 'sheet': if (el.dataset.v === 'bell') Promise.all([loadPage('profile'), loadNews()]).then(() => { const o = {}; window.DQProfile.list(myYear()).forEach(x => { o[x.id] = Date.now(); }); window.DQProfile.keepNotes({ look: o }); nav.sheet({ kind: 'bell' }); }, () => toast('This could not load. Check your connection.')); else nav.sheet({ kind: el.dataset.v, ck: el.dataset.k }); break;
       case 'appearance': nav.sheet({ kind: 'appearance' }); break;
       case 'pickyear': case 'picksem': {
         const y = act === 'pickyear' ? el.dataset.v : S.pickYear; saveName();
@@ -1922,6 +1951,10 @@
         const ui = nav.ui(), card = el.closest('.rv'); if (r.view !== 'review' || !card) { if (S.sheet) { S.sheet.open = open; render(); } break; }
         ui.x = Object.assign({}, ui.x, { [id]: open }); card.outerHTML = reviewCard(S.last.a, dataForAttempt(S.last.a), id); const t = document.querySelector('.exptoggle[data-id="' + CSS.escape(id) + '"]'); if (t) t.focus({ preventScroll: true }); break;
       }
+      case 'cross': onCross(el.dataset.k); break;
+      case 'uncross': uncross(); render(); { const o = document.querySelector('.cross'); if (o) o.focus({ preventScroll: true }); } break;
+      case 'uncrossall': uncross(true); S.sheet = null; render(); toast('Eliminations cleared'); break;
+      case 'reviewcross': S.reviewFirst = 'cross'; go('#/review/' + (S.last.a.id || '')); break;
       case 'flagq': { const a = S.attempt, id = a.qids[a.idx]; a.fl = Object.assign({}, a.fl); if (a.fl[id]) delete a.fl[id]; else a.fl[id] = 1; persistAttempt(); render(); break; }
       case 'hintq': { const a = S.attempt; a.hinted = Object.assign({}, a.hinted, { [a.qids[a.idx]]: 1 }); persistAttempt(); render(); break; }
       case 'qmenu': case 'qprefs': stopAdvance(); S.sheet = { kind: act }; render(); break;
@@ -1933,8 +1966,8 @@
       case 'exit': S.sheet = null; askLeave(); break;
       case 'endpractice': S.sheet = null; askLeave(true); break; // always offers Finish & view results
       case 'closesheet': closeTop(); break;
-      case 'report': stopAdvance(); if (S.sheet && S.sheet.kind.indexOf('bk') === 0) { S.sheet = { kind: 'report', id: el.dataset.id, ck: el.dataset.ck, reason: '', note: '' }; render(); break; } S.sheet = { kind: 'report', id: el.dataset.id, ck: el.dataset.ck, reason: '', note: '' }; render(); break;
-      case 'rreason': { const b = document.getElementById('rnote'); if (b) S.sheet.note = b.value; S.sheet.reason = el.dataset.v; S.sheet.err = ''; render(); break; }
+      case 'report': stopAdvance(); if (S.sheet && S.sheet.kind.indexOf('bk') === 0) { S.sheet = withDraft({ kind: 'report', id: el.dataset.id, ck: el.dataset.ck, reason: '', note: '' }); render(); break; } S.sheet = withDraft({ kind: 'report', id: el.dataset.id, ck: el.dataset.ck, reason: '', note: '' }); render(); break;
+      case 'rreason': { const b = document.getElementById('rnote'); if (b) S.sheet.note = b.value; S.sheet.reason = el.dataset.v; S.sheet.err = ''; keepDraft(S.sheet); render(); break; }
       case 'rsend': sendReport(); break;
       case 'flushreports': flushReports(); break;
       case 'leave': leaveNow(!!S.sheet.keep); break;
@@ -1946,7 +1979,7 @@
       case 'toqbank': go('#/qbank'); break;
       case 'weaktopic': { const to = S.last.a.route, d = dataForAttempt(S.last.a), id = el.dataset.id, coll = ['past', 'curated'].includes(to.coll) ? to.coll : d.past.some(q => q.topic === id) ? 'past' : 'curated'; openSetup(Object.assign({}, to, { coll }), { sel: [id] }); break; }
       case 'savecard': saveCard(el.dataset.id); break;
-      default: if (act.indexOf('bk') === 0 && window.DQBank) window.DQBank.click(act, el); else if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('pk') === 0) window.DQPacks.click(act, el); else if (act.indexOf('gs') === 0) loadGSL().then(() => window.DQGSL.click(act, el), () => toast('This could not load. Check your connection.')); else if (act.indexOf('px') === 0 && window.DQPrac) window.DQPrac.click(act, el); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el); else if (act.indexOf('ln') === 0 && window.DQLearn) window.DQLearn.click(act, el); else if (act.indexOf('st') === 0 && window.DQStudy) window.DQStudy.click(act, el);
+      default: if (/^p[gf]|^rw|^fr/.test(act)) { const v = act.indexOf('pg') === 0 ? 'progress' : act.indexOf('rw') === 0 ? 'rewards' : 'profile'; if (el.tagName === 'A') e.preventDefault(); loadPage(v).then(() => window[MODS[v][1]].click(act, el), () => toast('This could not load. Check your connection.')); break; } if (act.indexOf('bk') === 0 && window.DQBank) window.DQBank.click(act, el); else if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('pk') === 0) window.DQPacks.click(act, el); else if (act.indexOf('gs') === 0) loadGSL().then(() => window.DQGSL.click(act, el), () => toast('This could not load. Check your connection.')); else if (act.indexOf('px') === 0 && window.DQPrac) window.DQPrac.click(act, el); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el); else if (act.indexOf('ln') === 0 && window.DQLearn) window.DQLearn.click(act, el); else if (act.indexOf('st') === 0 && window.DQStudy) window.DQStudy.click(act, el);
     }
   });
   // Close whatever is on top. Sheets opened over a page are a step in the tab, so closing one is a step back.
@@ -1959,6 +1992,8 @@
     const t = e.target;
     if (t.dataset && t.dataset.fc != null && window.DQCards && (/^(checkbox|radio|file|time)$/.test(t.type) || t.tagName === 'SELECT')) { window.DQCards.input(t); return; }
     if (t.id === 'myname') saveName();
+    if (t.dataset && t.dataset.pg != null && window.DQProg) { window.DQProg.input(t); return; }
+    if (t.dataset && t.dataset.pf != null && window.DQProfile) { window.DQProfile.input(t, true); return; }
     if (t.id === 'keep' && S.sheet) { S.sheet.keep = t.checked; const b = document.querySelector('[data-a="leave"]'); if (b) b.textContent = t.checked ? 'Save & exit' : 'Exit practice'; }
     if (t.dataset && t.dataset.pref) {
       const k = t.dataset.pref, live = S.sheet && S.sheet.kind === 'qprefs' && S.attempt;
@@ -1974,6 +2009,8 @@
     if (t.dataset.st != null && window.DQStudy) { window.DQStudy.input(t); return; }
     if (t.dataset.fc != null && window.DQCards && !/^(checkbox|radio|file|time)$/.test(t.type) && t.tagName !== 'SELECT') { window.DQCards.input(t); return; }
     if (t.dataset.bk != null && window.DQBank) { window.DQBank.input(t); return; }
+    if (t.dataset.pf != null && window.DQProfile) { window.DQProfile.input(t, false); return; }
+    if (t.id === 'rnote' && S.sheet && S.sheet.kind === 'report') { S.sheet.note = t.value; keepDraft(S.sheet); return; }
     if (t.id === 'custom') { const sh = S.sheet, d = S.cache[courseKeyOf(sh.r)]; sh.custom = t.value; S.inlineErr = ''; const er = document.querySelector('.err'); if (er) er.remove(); document.querySelector('[data-a="start"]').textContent = startLabel(sh, filterPool(scopePool(d, sh), sh.filter, courseKeyOf(sh.r)).length); }
     if (t.classList.contains('tin') && S.attempt) {
       const a = S.attempt, id = a.qids[a.idx]; if (a.marked[id]) return;
@@ -2002,7 +2039,7 @@
     }
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
     const a = S.attempt, q = qOf(a.qids[a.idx]), key = e.key.toLowerCase();
-    if (q.type === 'sba' && /^[a-h]$/.test(key)) { const order = a.order[q.id] || q.opts.map(o => o.k); const i = key.charCodeAt(0) - 97; if (order[i]) { onPick(order[i]); e.preventDefault(); } }
+    if (q.type === 'sba' && /^[a-h]$/.test(key)) { const order = a.order[q.id] || q.opts.map(o => o.k); const i = key.charCodeAt(0) - 97; if (order[i]) { if (e.shiftKey) onCross(order[i]); else onPick(order[i]); e.preventDefault(); } }
     else if (q.type === 'tf' && (key === 't' || key === 'f')) { const order = a.order[q.id] || q.opts.map(o => o.k); const cur = a.ans[q.id] || {}; const k = order.find(x => !cur[x]); if (k) { onTF(k, key === 't' ? 'T' : 'F'); e.preventDefault(); } }
     else if (e.key === 'ArrowRight') { move(1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { move(-1); e.preventDefault(); }
@@ -2037,7 +2074,9 @@
   }
   // a Steeplechase run, its results and a repeat of it take each other's place, so Back leaves them together
   const scGo = h => go(h, { replace: /^#\/sc\//.test(h) && /^#\/sc\//.test(nav.entry().h) });
-  window.DQ = { pack: id => loadPacks().then(() => window.DQPacks.auto(id), () => {}), script, courseHead, spread, currentData, choose, tally, loadGSL, DAY_GOAL, newId, isSaved, toggleSaved, saveBtn, openSetup, collName, answerHtml, explainHtml, hasExplain, stemHtml, figHtml, breakdownOf, recOf, mistakeIds, held: id => facultyHolds.has(id), classCourses: y => { const s = semOf(yearById(y)); return coursesFor(yearById(y), s).filter(c => c.status === 'live').flatMap(c => (c.semesters || [null]).map(x => courseKeyOf({ year: y, sem: s ? s.id : '', course: c.id, courseSem: x && x.id }))); }, courseFromKey, startWith: a => beginAttempt(a), scoreText, spent, qs, tree, subgroups, bubbleHtml, courseKeyOf, courseObj, loadCourseOnce, resumeSaved, buildAttempt, beginAttempt, saveKey, getSetup, sheetHtml: () => sheetHtml(), loadTerms, loadLinks: loadStudyLinks, loadBank, sawTerm, terms: () => S.terms || {}, loadTools: () => script('tools.js', () => window.DOMMarks), esc, nl, wrap, topbar, crumbs, trail, baseHash, go: scGo, nav, seal, norm, plural, readHref, readingNow, mineOnly, routeFromKey, courseRootObj, loadCards, state: () => S, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
+  // Does what a button with this action would do, for a screen that has to do something of its own first.
+  function act(a, data) { const b = document.createElement('button'); b.hidden = true; b.dataset.a = a; Object.keys(data || {}).forEach(k => { if (data[k] != null) b.dataset[k] = data[k]; }); $app.appendChild(b); b.click(); b.remove(); }
+  window.DQ = { crossedBox, canonOf, eligible, act, bell: () => bellNow(), xpBox, loadNews, unfinished, dueCourses, semOf, yearById, classLabel, lookFields, prefFields, outboxRow, agentOn: () => dmcMode() !== 'off', pack: id => loadPacks().then(() => window.DQPacks.auto(id), () => {}), script, courseHead, spread, currentData, choose, tally, loadGSL, DAY_GOAL, newId, isSaved, toggleSaved, saveBtn, openSetup, collName, answerHtml, explainHtml, hasExplain, stemHtml, figHtml, breakdownOf, chapterTopic, recOf, mistakeIds, held: id => facultyHolds.has(id), classCourses: y => { const s = semOf(yearById(y)); return coursesFor(yearById(y), s).filter(c => c.status === 'live').flatMap(c => (c.semesters || [null]).map(x => courseKeyOf({ year: y, sem: s ? s.id : '', course: c.id, courseSem: x && x.id }))); }, courseFromKey, startWith: a => beginAttempt(a), scoreText, spent, qs, tree, subgroups, bubbleHtml, courseKeyOf, courseObj, loadCourseOnce, resumeSaved, buildAttempt, beginAttempt, saveKey, getSetup, sheetHtml: () => sheetHtml(), loadTerms, loadLinks: loadStudyLinks, loadBank, sawTerm, terms: () => S.terms || {}, loadTools: () => script('tools.js', () => window.DOMMarks), esc, nl, wrap, topbar, crumbs, trail, baseHash, go: scGo, nav, seal, norm, plural, readHref, readingNow, mineOnly, routeFromKey, courseRootObj, loadCards, state: () => S, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
     dayOf, tabHead, tabArt: id => tabArt(id), wordsMatch: (answer, given) => partOk({ kind: 'text', answer }, given),
     route: () => S.route, render: () => (S.route && S.route.view === 'sc' ? scRefresh(false) : render()) };
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => {
@@ -2133,6 +2172,7 @@
   applyTheme();
   if (osDark && osDark.addEventListener) osDark.addEventListener('change', () => { if (themeMode() === 'system') { applyTheme(); if (S.route && S.route.view !== 'sc') render(); } });
   // Agent DMC's lines are not needed to draw the first screen, so they load alongside without holding it up
+  getJSON('data/rewards.json').then(window.DQP.setRules, () => {}); // the same table is built in, for the first start and offline
   S.comments = {}; getJSON('data/comments.json').then(com => { S.comments = com; }, () => {});
   Promise.all([getJSON('data/catalog.json'), getJSON('data/agents.json').then(window.DQAgents.load, () => {})]).then(([cat]) => {
     S.catalog = cat; nav.start();

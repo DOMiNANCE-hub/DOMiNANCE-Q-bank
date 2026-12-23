@@ -2,7 +2,7 @@
 // Saves one small JSON file per report in Vercel Blob (store must be connected to this project).
 const { put, list } = require('@vercel/blob');
 
-const REASONS = ['Incorrect answer', 'Incorrect explanation', 'Ambiguous question', 'Typographical error', 'Missing or incorrect image', 'Duplicate question', 'Other',
+const REASONS = ['Incorrect answer', 'Incorrect explanation', 'Ambiguous question', 'Typographical error', 'Missing or incorrect image', 'Duplicate question', 'Technical problem', 'Suggestion', 'Other',
   // sent by the Steeplechase and by phones that have not updated yet
   'Wrong answer key', 'Explanation is wrong', 'Typo or wording', 'Unclear or ambiguous', 'Image problem', 'Something else'];
 const clip = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, n);
@@ -32,7 +32,7 @@ module.exports = async (req, res) => {
   const r = {
     qid: clip(b.qid, 80), reason: clip(b.reason, 40), note: clip(b.note, 600),
     course: clip(b.course, 80), topic: clip(b.topic, 160), stem: clip(b.stem, 400),
-    collection: clip(b.collection, 20), page: clip(b.page, 300), at: new Date().toISOString()
+    collection: clip(b.collection, 20), page: clip(b.page, 300), route: clip(b.route, 60), version: clip(b.version, 12), at: new Date().toISOString()
   };
   if (!/^[\w.:-]{1,80}$/.test(r.qid) || !REASONS.includes(r.reason)) return res.status(400).json({ ok: false, error: 'bad fields' });
   // The app gives every report an id and sends it again when it never heard back, so the id is the file name: a report
