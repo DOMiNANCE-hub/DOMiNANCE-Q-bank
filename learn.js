@@ -81,8 +81,9 @@
   // A question's own passage, so a missed idea leads straight back to where it is taught.
   function passage(a, q) {
     const ck = a.courseKey, one = (href, icon, text, read) => '<a class="reportlink" ' + (read ? 'data-read ' : '') + 'href="' + esc(href) + '">' + icon + text + '</a>';
+    const topic = q.topic0 || q.topic, read = !q.sec && D.breakdownOf(ck, topic); // an ordinary question leads to its chapter
     if (q.sec) return one(readHref(ck, q.slug, q.sec), I.study, 'Read this part of the Breakdown', true);
-    const slug = q.topic0 || q.topic; return chapters(ck).includes(slug) && info(ck, slug).summary ? one(here(ck, 'summary', slug), I.list, 'Summary: ' + esc(titleOf(slug))) : '';
+    return read ? one(readHref(ck, read), I.study, 'Read Breakdown', true) : '';
   }
   function results(L) {
     const a = L.a, ck = a.courseKey, slug = a.check, pass = passes(L.got, L.total), d = S().cache[ck], missed = a.qids.map(id => d.byId[id]).filter(q => q && a.ans[q.id] !== q.ans);

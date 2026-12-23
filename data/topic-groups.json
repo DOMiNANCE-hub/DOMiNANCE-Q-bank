@@ -1,83 +1,16 @@
 {
-  "_note": "Display-only grouping of small, related subtopics. Question files are untouched: each question keeps its original topicId. Remove a group here to split it again.",
+  "_note": "Display-only grouping of small, related subtopics. Question files are untouched: each question keeps its original topicId. Remove a group here to split it again. \"was\" lists merged topics that have been split again, so old addresses and saved picks still open.",
+  "was": {
+    "grp-cv-basics": "cv-introduction",
+    "grp-cv-ecg": "cardiac-conduction",
+    "grp-cv-cycle": "cardiac-cycle",
+    "grp-cv-output": "cardiac-output",
+    "grp-cv-flow": "hemodynamics",
+    "grp-cv-bp": "blood-pressure",
+    "grp-cv-cap": "microcirculation",
+    "grp-cv-special": "coronary"
+  },
   "systems": {
-    "cvs": [
-      {
-        "id": "grp-cv-basics",
-        "title": "Heart Basics and Cardiac Muscle",
-        "members": [
-          "cv-introduction",
-          "cardiac-muscle"
-        ]
-      },
-      {
-        "id": "grp-cv-ecg",
-        "title": "Conduction and ECG",
-        "members": [
-          "cardiac-conduction",
-          "ecg"
-        ]
-      },
-      {
-        "id": "grp-cv-cycle",
-        "title": "Cardiac Cycle and Heart Sounds",
-        "members": [
-          "cardiac-cycle",
-          "heart-sounds",
-          "pulses"
-        ]
-      },
-      {
-        "id": "grp-cv-output",
-        "title": "Cardiac Output and Heart Failure",
-        "members": [
-          "cardiac-output",
-          "co-measurement",
-          "venous-return",
-          "heart-failure"
-        ]
-      },
-      {
-        "id": "grp-cv-flow",
-        "title": "Blood Flow and Local Control",
-        "members": [
-          "hemodynamics",
-          "local-regulation"
-        ]
-      },
-      {
-        "id": "grp-cv-bp",
-        "title": "Blood Pressure, Regulation and Shock",
-        "members": [
-          "blood-pressure",
-          "neural-humoral",
-          "reflexes",
-          "gravity",
-          "shock"
-        ]
-      },
-      {
-        "id": "grp-cv-cap",
-        "title": "Capillaries, Oedema and Lymph",
-        "members": [
-          "microcirculation",
-          "edema",
-          "lymphatics"
-        ]
-      },
-      {
-        "id": "grp-cv-special",
-        "title": "Special Circulations",
-        "members": [
-          "coronary",
-          "cerebral",
-          "pulmonary",
-          "splanchnic",
-          "skin",
-          "fetal"
-        ]
-      }
-    ],
     "gi": [
       {
         "id": "grp-gi-upper",

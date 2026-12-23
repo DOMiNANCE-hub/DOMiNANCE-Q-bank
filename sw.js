@@ -1,11 +1,11 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant start, even on slow data), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v194'; // v187 is used by two unmerged branches
+const CACHE = 'dq-v195'; // v187 is used by two unmerged branches
 const TOPICS = CACHE + '-topics';
 const IMAGE_CACHE = CACHE + '-images';
 const IMAGE_LIMIT = 240;
-const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './cards.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json',
+const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './cards.js', './bank.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './img/dmc/wink.webp', './img/dmc/smug.webp',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 const DATA = [
@@ -143,7 +143,7 @@ self.addEventListener('fetch', e => {
   // Keep protected preview behavior unchanged; production can cache visited specimen images.
   if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) {
     if (supportsPhotos() && url.pathname.startsWith('/img/sc/')) e.respondWith(specimenImage(req, url));
-    else if (url.pathname.startsWith('/icons/') || url.pathname.startsWith('/img/hb1/')) e.respondWith(caches.open(CACHE).then(c => savedFirst(req,c)));
+    else if (url.pathname.startsWith('/icons/') || url.pathname.startsWith('/img/hb1/') || url.pathname.startsWith('/img/dmc/')) e.respondWith(caches.open(CACHE).then(c => savedFirst(req,c)));
     return;
   }
     // Everything (page, app code, catalog, questions) opens from the saved copy at once and is refreshed in the

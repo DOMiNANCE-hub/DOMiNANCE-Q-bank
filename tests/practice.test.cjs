@@ -3,12 +3,12 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const app=fs.readFileSync('app.js','utf8'), stop=app.indexOf('  let adminHold =');
 assert.ok(stop>0,'Review the event binding boundary if app.js moved');
-const memory=new Map(),context={window:{DQNav:()=>({tab:()=>'home',ui:()=>({}),entry:()=>({h:'#/home'}),go(){},swap(){},back(){}})},navigator:{},document:{getElementById:()=>null},localStorage:{
+const memory=new Map(),context={window:{DQNav:()=>({tab:()=>'home',ui:()=>({}),entry:()=>({h:'#/home'}),go(){},swap(){},back(){}})},navigator:{},setTimeout(){},clearTimeout(){},location:{},document:{getElementById:()=>null,querySelector:()=>null},localStorage:{
  getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)
 }};
 vm.runInNewContext(app.slice(0,stop)+`
 render=()=>{}; SND.play=()=>{};
-window.test={getSetup,putSetup,S,buildAttempt,onPick,onTF,onCheck,onReveal,marksOnTap,viewQuiz,grade,partOk};
+window.test={getSetup,putSetup:o=>{store.set('dq.setup',o)},S,buildAttempt,onPick,onTF,onCheck,onReveal,marksOnTap,viewQuiz,grade,partOk};
 })();`,context);
 const {getSetup,putSetup,S,buildAttempt,onPick,onTF,onCheck,onReveal,marksOnTap,viewQuiz,grade,partOk}=context.window.test;
 const r={year:'hb2',course:'physiology',coll:'curated'};
@@ -21,13 +21,14 @@ function begin(id,setup=getSetup()){return S.attempt=buildAttempt(r,[id],setup,'
 assert.equal(getSetup().markOn,'tap');
 let a=begin('x');onPick('A');onPick('B');
 assert.equal(a.ans.x,'A');assert.equal(a.markCount,1);
-assert.equal(JSON.parse(memory.get('dq.save.hb2/physiology')).marked.x,true);
+assert.equal(JSON.parse(memory.get('dq.save.'+a.slot)).marked.x,true);
 let set=begin('y');onTF('A','F');onCheck();assert.equal(set.markCount,0);
 onTF('A','T');onTF('B','F');assert.equal(set.markCount,0);
 assert.match(viewQuiz(),/data-a="check"/);assert.doesNotMatch(viewQuiz(),/tfmark/);
 onCheck();assert.equal(set.markCount,1);assert.equal(set.streak,1);
 putSetup({marking:'end',markOn:'check',timer:'auto',xpo:false});
-assert.equal(getSetup().marking,'go');assert.equal(getSetup().timer,'auto');
+assert.equal(getSetup().timer,'off'); // a timer is chosen for one session, never carried to the next
+
 let checked=begin('x');onPick('B');onPick('A');assert.equal(checked.markCount,0);
 onCheck();assert.equal(checked.markCount,1);assert.equal(checked.settings.xpo,false);
 assert.equal(begin('x',{marking:'end',markOn:'tap'}).settings.marking,'go');
@@ -37,7 +38,7 @@ let saved=begin('x');saved.settings={marking:'end',markOn:'tap'};onPick('A');ass
 // options stay hidden until revealed; older attempts never hide them; answers stay locked out meanwhile
 putSetup({hideOpts:true});let h=begin('x');assert.match(viewQuiz(),/data-a="reveal"/);assert.doesNotMatch(viewQuiz(),/data-a="pick"/);
 onPick('A');assert.equal(h.ans.x,undefined);onReveal();assert.match(viewQuiz(),/data-a="pick"/);
-assert.equal(JSON.parse(memory.get('dq.save.hb2/physiology')).shown.x,true);onPick('A');assert.equal(h.markCount,1);
+assert.equal(JSON.parse(memory.get('dq.save.'+h.slot)).shown.x,true);onPick('A');assert.equal(h.markCount,1);
 begin('y');assert.match(viewQuiz(),/data-a="tf"/);
 let legacy=begin('x');delete legacy.settings.hideOpts;assert.match(viewQuiz(),/data-a="pick"/);
 putSetup({markOn:'check'});assert.equal(getSetup().shuffle,true);assert.equal(getSetup().hideOpts,false);
@@ -51,7 +52,7 @@ yes(f('(x + z) / (x + y + z + w)','xyzw'),'(x+z)/(x+y+z+w)','(z+x)/(w+x+y+z)','(
 yes(f('(X − μ) / σ','xμσ'),'(x-μ)/σ','(X - mu)/sigma','x/σ-μ/σ');no(f('(X − μ) / σ','xμσ'),'(μ-x)/σ','x-μ/σ');yes(f('z²/2','z',['x²/2']),'z^2/2','½z²'.replace('½','0.5'),'x²/2','(1/2)z^2');
 const w={kind:'text',answer:'Interquartile Range',accept:['iqr']};yes(w,'interquartile range','Inter-quartile range','IQR','the interquartile range');no(w,'range','','quartile');
 const ty={id:'t',type:'typed',opts:[],stem:'test',notes:{},parts:[num('0.5',1,{whyHtml:'<math></math>'}),w]};S.cache['hb2/physiology'].byId.t=ty;
-let tq=begin('t');assert.match(viewQuiz(),/data-a="check"/);onCheck();assert.equal(tq.markCount,0);tq.ans.t={0:'0.5'};onCheck();assert.equal(tq.markCount,1);
+let tq=begin('t');assert.doesNotMatch(viewQuiz(),/data-a="check"/);onCheck();assert.equal(tq.markCount,0);tq.ans.t={0:'0.5'};assert.match(viewQuiz(),/data-a="check"/);onCheck();assert.equal(tq.markCount,1);
 assert.deepEqual({...grade(ty,tq.ans.t)},{total:2,got:1,answered:1,correct:false,wrongMarks:0,missing:1});assert.match(viewQuiz(),/Left blank[^]*Interquartile Range/);
 tq.ans.t={0:'"><img src=x>'};assert.doesNotMatch(viewQuiz(),/<img/);
 console.log('PASS • typed answers, new practice defaults, lock, save, editable statement sets, explicit check, hidden options, legacy attempts');

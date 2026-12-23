@@ -40,6 +40,7 @@ window.DQNav = host => {
     const st = history.state, h = location.hash;
     if (st && st.i != null) {
       if (st.i === i) { if (h !== top().h) url(top().h); return; }
+      if (st.i < i && host.hold && host.hold()) { history.pushState({ i }, '', top().h); return; } // the page asks first: stay, and put the step back
       const d = i - st.i; i = st.i;
       if (d > 0) { remember(); stepBack(d); return; }
       remember(); push(h); show('new'); return; // Forward
@@ -73,7 +74,7 @@ window.DQNav = host => {
     if (roots.includes(h)) { api.tap(h.slice(2)); return; }
     if (at >= 0 && !(opt && opt.replace)) { remember(); popTo(at); return; }
     const over = host.covers(h), same = over && host.base(h) === top().h; // the course behind a topic, the topics behind the setup
-    if (top().over || (opt && opt.replace)) { swap(h, over ? { over } : null); return; }
+    if (top().over || (opt && opt.replace)) { swap(h, over ? { over } : opt && opt.ui ? { ui: opt.ui } : null); return; }
     remember();
     push(h, same ? { over, same, ui: top().ui, y: top().y } : over ? { over } : null); history.pushState({ i: ++i }, '', h); show('new');
   }

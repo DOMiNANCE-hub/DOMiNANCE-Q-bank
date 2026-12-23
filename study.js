@@ -29,13 +29,17 @@
   // While picking, a row is a tick box and opens nothing, so a tap can never lose the selection.
   const pickRow = (ck, s, n) => { const k = ck + '/' + s; return !hasSum(ck, s) ? '' : '<li><button data-a="stpick" data-v="' + esc(k) + '" role="checkbox" aria-checked="' + ui().sel.includes(k) + '"><span class="tick">' + I.check + '</span><span class="tn">' + n + '</span><span class="txt"><b>' + esc(S().reading[s].title) + '</b><small>' + L.info(ck, s).summary.min + ' min</small></span></button></li>'; };
   const ready4 = ck => S().links[ck].topics.filter(s => hasSum(ck, s)).map(s => ck + '/' + s);
+  // The same folding list as the Q Bank and My Courses: a long system shows its subgroups, one open at a time.
+  function systems(ck) {
+    const b = S().links[ck], sys = (D.courseRootObj(D.routeFromKey(ck)).systems || []).find(x => x.id === b.system), group = {};
+    Object.keys(b.groups || {}).forEach(g => b.groups[g].forEach(s => { group[s] = g; }));
+    return [{ id: b.system, title: sys ? sys.title : 'Topics', topics: b.topics.map(s => ({ id: ck + '/' + s, s, title: (S().reading[s] || {}).title || s, group: group[s] || '' })) }];
+  }
   function sections(ck) {
-    const b = S().links[ck], sys = (D.courseRootObj(D.routeFromKey(ck)).systems || []).find(x => x.id === b.system), open = ui().open || (ui().open = [b.system]), sum = cat() === 'sum', sel = sum && ui().sel;
-    const have = ready4(ck), on = sel ? have.filter(k => sel.includes(k)).length : 0, title = esc(sys ? sys.title : 'Topics');
-    const note = sel ? (on ? on + ' of ' + have.length + ' selected' : plural(have.length, 'summary').replace('summarys', 'summaries')) : sum && have.length < b.topics.length ? 'Summaries ready for ' + have.length + ' of ' + b.topics.length + ' topics' : '';
+    const sum = cat() === 'sum', sel = sum && ui().sel, have = ready4(ck), ok = t => have.includes(t.id);
     if (sum && !have.length) return '<p class="empty">There are no summaries for this course yet. The Breakdowns are ready to read.</p>';
-    return '<div class="sysrow' + (sel ? ' picking' : '') + '">' + (sel ? '<button class="sysall" data-a="stpickall" data-v="' + esc(ck) + '" role="checkbox" aria-checked="' + (on === have.length ? 'true' : on ? 'mixed' : 'false') + '" aria-label="All of ' + title + '"><span class="tick">' + (on && on < have.length ? '<i></i>' : I.check) + '</span></button>' : '') +
-      '<details class="sysbox"' + (open.includes(b.system) ? ' open' : '') + ' data-sysbox="' + esc(b.system) + '"><summary><span class="tn">1</span><span class="txt"><b>' + title + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</span>' + I.chev + '</summary><ol class="tlist">' + b.topics.map((s, i) => (sel ? pickRow : chapter)(ck, s, i + 1)).join('') + '</ol></details></div>';
+    return D.tree({ year: D.route().year }, systems(ck), { heads: true, pick: !!sel, on: sel || [], can: ok, act: 'stpickgroup', row: (t, n) => (sel ? pickRow : chapter)(ck, t.s, n),
+      note: l => { const n = l.filter(ok).length, k = sel ? l.filter(t => sel.includes(t.id)).length : 0; return sel && k ? k + ' of ' + n + ' selected' : sum ? n < l.length ? 'Summaries ready for ' + n + ' of ' + l.length + ' topics' : plural(n, 'summary').replace('summarys', 'summaries') : plural(l.length, 'topic'); } });
   }
   // Summaries: read one, or pick several for Rapid Revision.
   function revision(y) {
@@ -116,7 +120,7 @@
     else if (act === 'stpickoff') { u.sel = null; redraw(); }
     else if (act === 'stpickclear') { u.sel = []; redraw(); }
     else if (act === 'stpick') { u.sel = u.sel.includes(v) ? u.sel.filter(k => k !== v) : u.sel.concat(v); redraw(); }
-    else if (act === 'stpickall') { const all = ready4(v), on = all.every(k => u.sel.includes(k)); u.sel = u.sel.filter(k => !all.includes(k)).concat(on ? [] : all); redraw(); }
+    else if (act === 'stpickgroup') { const have = ready4(chosen(y)), all = systems(chosen(y)).flatMap(g => g.id === v ? g.topics : (D.subgroups(g) || []).filter(x => g.id + '/' + x.title === v).flatMap(x => x.topics)).map(t => t.id).filter(k => have.includes(k)), on = all.every(k => u.sel.includes(k)); u.sel = u.sel.filter(k => !all.includes(k)).concat(on ? [] : all); redraw(); }
     else if (act === 'stpickgo') { nav.save(); L.revise(y, u.sel); }
     else if (act === 'stjump') { const h = document.getElementById('az-' + (v === '#' ? 'n' : v)); if (h) { h.scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true }); } }
     else if (act === 'stcard') { const t = terms[v]; D.loadCards().then(() => { const d = window.DQCards.saveTerm(v, t.t, t.d); D.toast(d ? 'Saved to ' + d : 'Already in your flashcards'); }).catch(() => D.toast('Flashcards could not load. Check your connection.')); }
