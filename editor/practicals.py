@@ -3,6 +3,7 @@
 
   data/practicals/gross.json   Gross anatomy
   data/practicals/micro.json   Microanatomy
+  data/practicals/gross-written.json, micro-written.json   stations set without a photo: the description is the specimen
 
 Step one, editor/sc-hb2.py, gathers the first-semester stations from the checked source collections. This step adds the
 remaining checked stations that have a photo (basic tissues, skin, limbs), letters the pins A to C, moves every
@@ -182,15 +183,16 @@ def station(s, sid, topic, sets, origin, div):
         if q.get('explain'):
             n['e'] = pin_words(q['explain'], L)
         out.append(n)
-    im = s['image']
+    im = s.get('image')
     st = OrderedDict(id=sid, f=s.get('from') or s['id'], t=topic, o=origin, name=s.get('name') or '')
     st['sets'] = sets
-    if div == 'g':
+    if div == 'g' and im:
         st['sp'] = s.get('spec') or 'photo'
     if s.get('lead'):
         st['lead'] = pin_words(s['lead'], L)
-    st['img'] = {k: v for k, v in dict(src=im['src'], w=im['w'], h=im['h'], x2=im.get('src2x')).items() if v}
-    cr = im.get('credit')
+    if im:
+        st['img'] = {k: v for k, v in dict(src=im['src'], w=im['w'], h=im['h'], x2=im.get('src2x')).items() if v}
+    cr = im and im.get('credit')
     if cr:
         st['cr'] = {k: v for k, v in dict(by=cr.get('by'), lic=cr.get('lic'), url=cr.get('url'), note=cr.get('note')).items() if v}
     if pins:
@@ -259,11 +261,24 @@ for c in ('past', 'originals'):
         s = dict(s, questions=[dict(q, role='id' if n == 0 and q['type'] == 'short' and IDT.match(q['text']) else 'fu') for n, q in enumerate(s['questions'])])
         M.append(station(s, 'HM-' + i, MOVE.get(i, s['system']), [s['set']], 'past' if c == 'past' else 'original', 'm'))
 
+# ---- stations without a photo
+def written(coll, i, s, div, origin):
+    s = dict(s, questions=[dict(q, role='fu') for q in s['questions']])
+    s['name'] = re.sub(r'\s*\((theory only|guided concept / atlas practice)\)', '', s.get('name') or s['title'])
+    return station(s, ('HG-' if div == 'g' else 'HM-') + i, s['system'], [s['set']], origin, div)
+
+
+WG = [written('theory', s['id'], s, 'g', 'original') for s in SRC('theory')['stations'] if not s.get('hidden') and not held(s['id'])]
+WM = [written(c, i, s, 'm', 'past' if c == 'past' and s['set'] != 'defs' else 'original') for c in ('past', 'originals') for i, s in src[c].items()
+      if not s.get('image') and not s.get('hidden') and not held(i) and s['questions']]
+topics_of = lambda c: [{'id': x['id'], 'title': x['title']} for x in SRC(c)['systems']]
+
 SETS = {'g': [dict(id=x['id'], title=x['title']) for x in SRC('gross')['sets'] + SRC('grossorig')['sets'] + SRC('mock')['sets'] if x['id'] != 'mock-all'],
-        'm': [dict(id=x['id'], title=x['title']) for x in SRC('past')['sets'] if x['id'] != 'defs'] + [{'id': 'orig', 'title': 'DOMiNANCE Originals'}]}
+        'm': [dict(id=x['id'], title=x['title']) for x in SRC('past')['sets'] ] + [{'id': 'orig', 'title': 'DOMiNANCE Originals'}]}
 os.makedirs(os.path.join(R, 'data/practicals'), exist_ok=True)
 problems = []
-for div, name, pool, topics in (('g', 'gross', G, G_T), ('m', 'micro', M, M_T)):
+past_sys = topics_of('past')
+for div, name, pool, topics in (('g', 'gross', G, G_T), ('m', 'micro', M, M_T), ('g', 'gross-written', WG, topics_of('theory')), ('m', 'micro-written', WM, past_sys + [t for t in topics_of('originals') if t['id'] not in {x['id'] for x in past_sys}])):
     at = {t['id']: n for n, t in enumerate(topics)}
     pool.sort(key=lambda s: at[s['t']])
     for s in pool:
@@ -275,7 +290,7 @@ for div, name, pool, topics in (('g', 'gross', G, G_T), ('m', 'micro', M, M_T)):
                 for a in ids:
                     if a and re.search(r'\b' + re.escape(a) + r'\b', norm(q['x'])):
                         problems.append(('names target', s['id'], q['k'], a, q['x']))
-        if not os.path.exists(os.path.join(R, s['img']['src'])):
+        if s.get('img') and not os.path.exists(os.path.join(R, s['img']['src'])):
             problems.append(('no photo', s['id']))
         if s['f'] in HELD:
             sys.exit('Held station in the build')
