@@ -1,11 +1,11 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant start, even on slow data), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v195'; // v187 is used by two unmerged branches
+const CACHE = 'dq-v196'; // v187 is used by two unmerged branches
 const TOPICS = CACHE + '-topics';
 const IMAGE_CACHE = CACHE + '-images';
 const IMAGE_LIMIT = 240;
-const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './cards.js', './bank.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './img/dmc/wink.webp', './img/dmc/smug.webp',
+const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './fc-core.js', './cards.js', './fc-edit.js', './bank.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './data/nova.json', './data/decks/index.json', './img/nova/nova.webp', './img/nova/wink.webp', './img/dmc/wink.webp', './img/dmc/smug.webp',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 const DATA = [
@@ -137,13 +137,15 @@ async function specimenImage(req, url) {
     return r;
   } catch (err) { return hit || new Response('Specimen image unavailable offline', { status: 503 }); }
 }
+// The daily reminder opens Flashcards, in the app window that is already there when there is one.
+self.addEventListener('notificationclick', e => { e.notification.close(); const to = './' + ((e.notification.data || {}).to || ''); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : self.clients.openWindow(to))); });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/breakdowns/') || url.pathname.endsWith('reports.html') || (url.pathname.startsWith('/data/') && url.searchParams.has('reportReview'))) return;
   // Keep protected preview behavior unchanged; production can cache visited specimen images.
   if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) {
     if (supportsPhotos() && url.pathname.startsWith('/img/sc/')) e.respondWith(specimenImage(req, url));
-    else if (url.pathname.startsWith('/icons/') || url.pathname.startsWith('/img/hb1/') || url.pathname.startsWith('/img/dmc/')) e.respondWith(caches.open(CACHE).then(c => savedFirst(req,c)));
+    else if (url.pathname.startsWith('/icons/') || url.pathname.startsWith('/img/hb1/') || url.pathname.startsWith('/img/dmc/') || url.pathname.startsWith('/img/nova/')) e.respondWith(caches.open(CACHE).then(c => savedFirst(req,c)));
     return;
   }
     // Everything (page, app code, catalog, questions) opens from the saved copy at once and is refreshed in the

@@ -115,14 +115,18 @@
   }
   // Cards of a chapter: saved from its questions, from its glossary terms, or from its text in the reader.
   async function cards(keys) {
-    try { menu = await bankFor(keys); menu.keys = keys; await D.loadCards(); await D.loadTerms(); } catch (e) { toast('Flashcards could not load. Check your connection.'); return; }
+    try { menu = await bankFor(keys); menu.keys = keys; await D.loadCards(); await Promise.all([D.loadTerms(), window.DQCards.loadShelf().catch(() => {})]); } catch (e) { toast('Flashcards could not load. Check your connection.'); return; }
     menu.cards = cardsOf(menu); nav.sheet({ kind: 'lncards', keys });
   }
   function cardsOf(b) {
     const all = (store.get('dq.cards', null) || {}).cards || {}, terms = D.terms(), qids = new Set([...b.d.past, ...b.d.curated, ...b.d.checks].filter(q => b.slugs.includes(q.slug || q.topic0 || q.topic)).map(q => q.id));
     const ids = Object.keys(all).filter(id => { const c = all[id]; return qids.has(c.q) || b.slugs.includes(c.topic) || (c.g && terms[c.g] && b.slugs.includes(terms[c.g].s)); });
-    const recs = store.get('dq.cardrec', {}), t = D.dayOf(Date.now()), have = new Set(Object.values(all).map(c => c.g));
-    return { ids, due: ids.filter(id => !recs[id] || recs[id].due <= t).length, more: Object.keys(terms).filter(id => b.slugs.includes(terms[id].s) && !have.has(id)) };
+    const have = new Set(Object.values(all).map(c => c.g));
+    return { ids, due: window.DQCore.dueCount({ ids }), fresh: window.DQCore.freshCount({ ids }), decks: window.DQCards.decksFor(b.slugs), more: Object.keys(terms).filter(id => b.slugs.includes(terms[id].s) && !have.has(id)) };
+  }
+  async function deck(v) {
+    const l = menu.cards.decks, off = l.filter(d => !d.on && d.tier !== 'deep'), what = menu.slugs.length === 1 ? titleOf(menu.slugs[0]) : 'Rapid Revision'; if (v === 'go' || v === 'later') { if (!(await window.DQCards.activate(off))) return; if (v === 'later') { toast('Added to My Decks'); D.render(); return; } }
+    await window.DQCards.loadActive(); window.DQCards.start({ mode: v === 'review' ? 'review' : 'learn', scope: { decks: (v === 'go' ? off : l.filter(d => d.on)).map(d => d.id) }, label: what });
   }
   function sheet(sh, panel) {
     if (sh.kind === 'lnchapters') return panel('Topics in this session', chapterMenu(), 'revnav');
@@ -135,8 +139,12 @@
       return panel('Practise Questions', '<p>' + esc(what) + '</p>' + (rows ? '<div class="tiles">' + rows + '</div>' : '<p class="empty">There are no practice questions for this yet.</p>'), 'topicsheet');
     }
     const c = menu.cards = cardsOf(menu);
-    return panel('Flashcards', '<p>' + esc(what) + '</p>' + (c.ids.length || c.more.length ? '<div class="tiles">' + (c.ids.length ? tile('button data-a="lnopen"', 'cards', 'violet', 'Review your cards', plural(c.ids.length, 'card') + (c.due ? ', ' + c.due + ' due' : ', none due today')) : '') +
-      (c.more.length ? tile('button data-a="lnterms"', 'spark', 'green', 'Add the key terms', plural(c.more.length, 'glossary term') + ' as cards') : '') + '</div>' : '<p class="empty">There are no cards for this yet. Tap Save as flashcard after any question to add one.</p>'), 'topicsheet');
+    // DOMiNANCE decks for this chapter. The first choice adds the Core deck and opens its first new cards.
+    const off = c.decks.filter(d => !d.on && d.tier !== 'deep'), on = c.decks.filter(d => d.on), C = window.DQCore, sc = { decks: on.map(d => d.id) }, due = on.length ? C.dueCount(sc) : 0, fresh = on.length ? C.freshCount(sc) : 0;
+    const decks = (off.length ? tile('button data-a="lndeck" data-v="go"', 'cards', 'violet', 'Start Learning', plural(off.reduce((n, d) => n + d.n, 0), 'Core card') + ', added to My Decks') + tile('button data-a="lndeck" data-v="later"', 'clock', 'gold', 'Activate for Later', 'Adds the deck without starting') : '') +
+      (due ? tile('button data-a="lndeck" data-v="review"', 'refresh', 'red', 'Review Due Cards', plural(due, 'card') + ' due') : '') + (fresh ? tile('button data-a="lndeck" data-v="learn"', 'play', 'violet', 'Continue Learning', plural(fresh, 'new card') + ' left') : '');
+    return panel('Flashcards', '<p>' + esc(what) + '</p>' + (decks || c.ids.length || c.more.length ? '<div class="tiles">' + decks + (c.ids.length ? tile('button data-a="lnopen"', 'cards', 'violet', 'Your cards', plural(c.ids.length, 'card') + (c.due ? ', ' + c.due + ' due' : c.fresh ? ', ' + c.fresh + ' new' : ', none due today')) : '') +
+      (c.more.length ? tile('button data-a="lnterms"', 'spark', 'green', 'Add the key terms', plural(c.more.length, 'glossary term') + ' as cards') : '') + '</div>' + (off.length ? '<button class="btn wide" data-a="closesheet">Maybe later</button>' : '') : '<p class="empty">There are no cards for this yet. Tap Create Flashcard after any question to add one.</p>'), 'topicsheet');
   }
 
   /* ---------- reading: one summary, or several as one session ---------- */
@@ -238,7 +246,8 @@
     else if (act === 'lnpractise') practise(keys);
     else if (act === 'lncards') cards(keys);
     else if (act === 'lnbegin') begin(el.dataset.v);
-    else if (act === 'lnopen') window.DQCards.openSet(menu.cards.ids, menu.cards.due > 0);
+    else if (act === 'lnopen') window.DQCards.openSet(menu.cards.ids, menu.slugs.length === 1 ? titleOf(menu.slugs[0]) : 'Rapid Revision');
+    else if (act === 'lndeck') deck(el.dataset.v);
     else if (act === 'lnterms') { const t = D.terms(), n = menu.cards.more.length; menu.cards.more.forEach(id => window.DQCards.saveTerm(id, t[id].t, t[id].d)); toast(plural(n, 'card') + ' added to Glossary terms'); D.render(); }
     else if (act === 'lnmark') { const l = store.get('dq.marks', []), on = l.some(m => m.s === slug); store.set('dq.marks', on ? l.filter(m => m.s !== slug) : [{ c: ck, s: slug, at: Date.now() }].concat(l)); el.setAttribute('aria-pressed', !on); toast(on ? 'Bookmark removed' : 'Bookmarked'); }
     else if (act === 'lnjump') { const v = el.dataset.v; const was = S().afterRoute; S().afterRoute = () => { S().afterRoute = was; if (was) was(); const a = [...document.querySelectorAll('.sumtext')].find(x => x.dataset.c === v); if (a) { window.scrollTo(0, a.querySelector('.revhead').getBoundingClientRect().top + window.scrollY - LINE + 4); a.querySelector('h2').focus({ preventScroll: true }); save(); } }; nav.back(); }
