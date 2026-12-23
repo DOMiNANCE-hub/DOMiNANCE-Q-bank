@@ -84,7 +84,7 @@
 
   /* ---------- Agent NOVA: only here, quieter than DMC. NOVA is locked until seven flashcard days in a row or twenty Locked In cards ---------- */
   const novaOn = () => !store.get('dq.novaoff', 0), novaHere = () => !!C.peek(C.K.nova, null);
-  const novaPic = (cls, face) => '<img class="novapic' + (cls ? ' ' + cls : '') + '" src="./img/nova/' + (face === 'wink' ? 'wink' : 'nova') + '.webp" alt="" ' + (face === 'wink' ? 'width="240" height="240"' : 'width="495" height="602"') + '>';
+  const novaPic = (cls, face) => window.DQAgents.art('nova', face ? 'reaction' : 'landing', 'idle', 'novapic' + (cls ? ' ' + cls : ''));
   function novaSay(group, n) { if (!lines || !lines[group]) return ''; const last = store.get('dq.novalast', []), l = lines[group], f = l.filter(x => !last.includes(x)), t = pick(f.length ? f : l); store.set('dq.novalast', [t].concat(last.filter(x => x !== t)).slice(0, 12)); return t.replace('{n}', n == null ? '' : n); }
   const novaBubble = t => t ? '<div class="resay novasay">' + novaPic('face', 'wink') + '<span class="bb"><b class="bn">Agent NOVA</b><span class="bx">' + esc(t) + '</span></span></div>' : '';
   const novaProgress = () => ({ days: Math.min(C.NOVA_DAYS, C.cardStreak()), cards: Math.min(C.NOVA_CARDS, C.peek(C.K.credit, { n: 0 }).n || 0) });

@@ -673,10 +673,12 @@
       const count = k => Object.keys(recOf(k)).length, seen = count(at(c)) + (c.semesters || []).reduce((n, s) => n + count(at(c) + '.' + s.id), 0), sys = c.quizzes ? 'Weekly quizzes and an exam simulation' : c.semesters ? c.semesters.map(s => s.title).join(', ') : (c.systems || []).map(s => s.title).join(', ');
       return '<button class="cover c-' + tintOf(c, all) + '" data-a="bankcourse" data-v="' + esc(c.id) + '">' + artOf(c) + '<span class="at">' + esc(c.title) + '</span><span class="as">' + esc(sys) + '</span><span class="an">' + (seen ? qs(seen) + ' answered' : 'Start') + I.arrowR + '</span></button>';
     };
-    return wrap(tabHead('Q Bank', BANKHEAD) + '<p class="lead">Past questions and DOMiNANCE Originals. Pick a course.</p>' + recoverStrip(y.id) + resumeRow(r) +
+    return wrap(tabHead('Q Bank', BANKHEAD) + recoverStrip(y.id) + withDMC('<p class="lead">Past questions and DOMiNANCE Originals. Pick a course.</p>' + resumeRow(r)) +
       (live.length ? '<div class="covers' + (live.length > 4 ? ' many' : '') + '">' + live.map(card).join('') + '</div>' : '<p class="empty">Courses for this semester are coming soon.</p>') +
       (soon.length ? '<h2>Coming soon</h2><div class="soonrow">' + soon.map(c => '<span>' + seal(I[c.icon] ? c.icon : 'book', tintOf(c, all)) + esc(c.title) + '</span>').join('') + '</div>' : '')) + sheetHtml();
   }
+  // The first card of the Q Bank. Agent DMC has his own column in it; with him off, the same content takes the whole width.
+  const withDMC = html => dmcMode() === 'off' ? html : '<section class="qland"><div class="qlandin">' + html + '</div>' + window.DQAgents.art('dmc', 'landing', 'idle') + '</section>';
   // The newest saved session of this course, and a count of the others.
   function resumeRow(r) {
     const ck = r.course ? courseKeyOf(r) : '', list = unfinished(r.year, ck).filter(x => x.act === 'resume'), x = list[0]; if (!x) return '';
@@ -706,8 +708,8 @@
         return pick ? '<li><button data-a="picktopic" data-id="' + esc(t.id) + '" role="checkbox" aria-checked="' + (ui.sel || []).includes(t.id) + '"' + (k ? '' : ' disabled') + '><span class="tick">' + I.check + '</span>' + tail + '</button></li>' : '<li><button data-a="opentopic" data-id="' + esc(t.id) + '"' + (k ? '' : ' disabled') + '>' + tail + I.chev + '</button></li>';
       } });
     return recoverStrip(r.year, ck) + resumeRow(r) +
-      '<div class="qtiles">' + tile('quickgo', !quick, 'bolt', 'Quick Practice', !quick ? 'No questions yet' : quick < QUICK_N ? qs(quick) : fresh ? QUICK_N + ' questions, new ones first' : QUICK_N + ' questions') +
-      tile('reviewdue', !due, 'refresh', 'Review Mistakes', due ? '<strong>' + due + ' due</strong> of ' + active.length : active.length ? active.length + ' active, next due ' + inDays(next) : 'Nothing to review') + '</div>' +
+      (pick ? x => x : withDMC)('<div class="qtiles">' + tile('quickgo', !quick, 'bolt', 'Quick Practice', !quick ? 'No questions yet' : quick < QUICK_N ? qs(quick) : fresh ? QUICK_N + ' questions, new ones first' : QUICK_N + ' questions') +
+      tile('reviewdue', !due, 'refresh', 'Review Mistakes', due ? '<strong>' + due + ' due</strong> of ' + active.length : active.length ? active.length + ' active, next due ' + inDays(next) : 'Nothing to review') + '</div>') +
       (active.length ? '<button class="linkbtn allmiss" data-a="allmistakes" data-k="' + esc(ck) + '">Practise ' + (active.length > 1 ? 'all ' : '') + plural(active.length, 'mistake') + ' now</button>' : '') +
       (d.past.length && d.curated.length ? '<div class="seg cseg" role="group" aria-label="Collection">' + ['past', 'curated'].map(x => '<button data-a="bankcoll" data-v="' + x + '" aria-pressed="' + (x === coll) + '">' + (x === 'past' ? 'Past Questions' : 'Originals') + '<small>' + d[x].length + '</small></button>').join('') + '</div>' : '<h2>' + collName(coll) + '</h2>') +
       '<div class="bankbar">' + (papers.length ? '<div class="seg mini" role="group" aria-label="View">' + [['topic', 'By Topic'], ['paper', 'By Paper']].map(([v, l]) => '<button data-a="bankview" data-v="' + v + '" aria-pressed="' + ((v === 'paper') === byPaper) + '">' + l + '</button>').join('') + '</div>' : '<h2>Topics</h2>') +
@@ -1505,10 +1507,9 @@
   const dmcMode = () => { const p = getPrefs(); return p.xpo ? p.dmc : 'off'; };
   const dmcFor = a => a.check || sim(a) ? 'off' : dmcMode();
   const FACE = { streak3: 'smug', streak5: 'celebrating', streak10: 'shocked', hardCorrect: 'shocked', easyWrong: 'suspicious', wrongRun: 'encouraging', corrected: 'happy', halfway: 'neutral', lastQuestion: 'neutral', improved: 'happy', personalBest: 'celebrating', resultPerfect: 'celebrating', resultHigh: 'happy', resultMid: 'neutral', resultLow: 'encouraging' };
-  // Two portraits exist so far. Each expression uses the nearer one until its own picture is drawn: add the file and name it here.
-  const PORTRAIT = { happy: 'wink', celebrating: 'wink', encouraging: 'wink', shocked: 'wink', neutral: 'smug', smug: 'smug', suspicious: 'smug', disappointed: 'smug' };
-  const dmcFace = (face, cls) => '<img class="dmcface' + (cls ? ' ' + cls : '') + '" src="./img/dmc/' + (PORTRAIT[face] || 'smug') + '.webp" width="96" height="96" alt="" data-face="' + esc(face) + '">';
-  const bubbleHtml = s => '<div class="bubble">' + dmcFace(s.face) + '<span class="bb"><b class="bn">Agent DMC</b><span class="bx">' + esc(s.text) + '</span></span></div>';
+  // Pictures, their sizes and the name badge that stands in for them are in agents.js and data/agents.json.
+  const AG = window.DQAgents, dmcFace = (face, state) => AG.art('dmc', 'reaction', state || AG.state(face), 'dmcface');
+  const bubbleHtml = s => '<div class="bubble">' + dmcFace(s.face) + '<span class="bb"><b class="bn">Agent DMC</b><span class="bx">' + esc(s.text) + '</span>' + (s.help ? '<span class="bh">' + s.help + '</span>' : '') + '</span></div>';
   function dmcLine(a, group, must) {
     const mode = dmcFor(a), C = S.comments || {}, O = C.offDuty || {}; if (mode === 'off') return '';
     // JayTee teaches gross anatomy only, so his lines (and "gross class") stay in gross anatomy questions
@@ -1518,10 +1519,15 @@
     const from = [Math.random() < .65 ? sharp.filter(fresh) : [], every.filter(fresh), every.filter(ok), must ? every : []].find(l => l.length); if (!from) return '';
     const line = pick(from); a.used.push(line); store.set('dq.dmc', [line].concat(recent.filter(l => l !== line)).slice(0, 60)); return line;
   }
+  // After several misses in a row, one practical next step under the line, without naming a score.
+  function calmHelp(a) {
+    const q = qOf(a.qids[a.idx], a), ck = courseKeyOf(a.route), b = q && breakdownOf(ck, q.topic);
+    return b ? '<a data-read href="' + esc(readHref(ck, b)) + '">Read this topic</a>, then come back. Your place is saved.' : 'Read each explanation before you move on. A shorter round is fine too.';
+  }
   function comment(group, priority, moving) {
     const a = S.attempt, gap = a.markCount - a.lastComment; if (!moving && !(gap >= 5 || (priority && gap >= 3))) return;
     const text = dmcLine(a, group); if (!text) return;
-    a.say = { id: a.qids[a.idx], text, face: FACE[group] }; if (!moving) a.lastComment = a.markCount; SND.play('pop'); setTimeout(showSay, 60);
+    a.say = { id: a.qids[a.idx], text, face: FACE[group], help: group === 'wrongRun' ? calmHelp(a) : '' }; if (!moving) a.lastComment = a.markCount; SND.play('pop'); setTimeout(showSay, 60);
   }
   // On a long question the bubble can land under the footer. Bring it up, but never push the marked answers off the top.
   function showSay() {
@@ -1651,7 +1657,7 @@
     return wrap('<div class="reshead"><a class="iconbtn" data-a="back" href="#/qbank" aria-label="Close results">' + I.x + '</a><div><h1>Results</h1><p>' + esc(a.label) + '</p><small>' + esc(a.courseTitle) + ' · ' + collName(a.coll) + '</small></div></div>' +
       '<section class="scorecard">' + (L.pct == null ? '<h2 class="none">No questions attempted</h2><p>Nothing was scored, and nothing changed in your progress.</p>' : '<div class="ring big' + (L.celebrate && !reduceMotion() ? ' run' : '') + '" style="--p:' + L.pct + '" role="img" aria-label="' + (exam ? 'Score ' : 'Accuracy ') + L.pct + '%"><div><b>' + L.pct + '%</b><small>' + (exam ? 'Score' : 'Accuracy') + '</small></div></div>' +
         (L.delta ? '<p class="delta ' + (L.delta > 0 ? 'up' : '') + '">' + (L.delta > 0 ? '+' : '−') + Math.abs(L.delta) + ' percentage point' + (Math.abs(L.delta) === 1 ? '' : 's') + ' since you last did these questions</p>' : '')) +
-      (say ? '<div class="resay">' + dmcFace(say.face) + '<span class="bb"><b class="bn">Agent DMC</b><span class="bx">' + esc(say.text) + '</span></span></div>' : '') +
+      (say ? '<div class="resay">' + dmcFace(say.face, 'results') + '<span class="bb"><b class="bn">Agent DMC</b><span class="bx">' + esc(say.text) + '</span></span></div>' : '') +
       '<div class="stats3">' + stat(L.right, 'Correct', 'c') + stat(L.bad, 'Incorrect', 'y') + stat(L.blank, 'Unanswered') + '</div></section>' +
       '<div class="resacts">' + go1.map((x, i) => btn(x[0], x[1], !i)).join('') + '</div><div class="resmore">' + rest.map(x => btn(x[0], x[1])).join('') + btn('toqbank', 'Back to Q Bank') + '</div>' +
       '<p class="restime">' + I.timer + spent(a.elapsed) + (L.tried ? ' · ' + spent(a.elapsed / L.tried) + ' per question answered' : '') + '</p>' + (d.tells ? window.DQGSL ? window.DQGSL.results(L, a, d, exam) : '' : '') + (exam ? '<p class="empty">' + L.got + ' of ' + L.total + ' marks. Unanswered questions score zero in a simulation.</p>' : '') +
@@ -1759,6 +1765,7 @@
     if (r.view === 'sc' && window.DQSC) window.DQSC.after(r);
     if (r.view === 'px') window.DQPrac.drawn(r);
     if (window.DQGSL) window.DQGSL.drawn(r);
+    window.DQAgents.drawn();
     if (r.view === 'summary' || r.view === 'revise') window.DQLearn.drawn(r);
     if (r.view === 'quiz') { runFx(); prefetchFigs(S.attempt); }
     if (r.view === 'results' && S.last && S.last.celebrate) {
@@ -2120,7 +2127,7 @@
   if (osDark && osDark.addEventListener) osDark.addEventListener('change', () => { if (themeMode() === 'system') { applyTheme(); if (S.route && S.route.view !== 'sc') render(); } });
   // Agent DMC's lines are not needed to draw the first screen, so they load alongside without holding it up
   S.comments = {}; getJSON('data/comments.json').then(com => { S.comments = com; }, () => {});
-  getJSON('data/catalog.json').then(cat => {
+  Promise.all([getJSON('data/catalog.json'), getJSON('data/agents.json').then(window.DQAgents.load, () => {})]).then(([cat]) => {
     S.catalog = cat; nav.start();
   }).then(splashOut).catch(() => { splashOut(); $app.innerHTML = '<div class="wrap"><p class="banner">The question bank could not load. Check your connection and refresh.</p></div>'; });
 })();
