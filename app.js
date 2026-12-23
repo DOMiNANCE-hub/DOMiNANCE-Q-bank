@@ -682,7 +682,7 @@
     return recoverStrip(r.year, ck) + resumeRow(r) +
       '<div class="qtiles">' + tile('quickgo', !quick, 'bolt', 'Quick Practice', !quick ? 'No questions yet' : quick < QUICK_N ? qs(quick) : fresh ? QUICK_N + ' questions, new ones first' : QUICK_N + ' questions') +
       tile('reviewdue', !due, 'refresh', 'Review Mistakes', due ? '<strong>' + due + ' due</strong> of ' + active.length : active.length ? active.length + ' active, next due ' + inDays(next) : 'Nothing to review') + '</div>' +
-      (active.length ? '<button class="linkbtn allmiss" data-a="allmistakes" data-k="' + esc(ck) + '">Practise all ' + plural(active.length, 'mistake') + ' now</button>' : '') +
+      (active.length ? '<button class="linkbtn allmiss" data-a="allmistakes" data-k="' + esc(ck) + '">Practise ' + (active.length > 1 ? 'all ' : '') + plural(active.length, 'mistake') + ' now</button>' : '') +
       (d.past.length && d.curated.length ? '<div class="seg cseg" role="group" aria-label="Collection">' + ['past', 'curated'].map(x => '<button data-a="bankcoll" data-v="' + x + '" aria-pressed="' + (x === coll) + '">' + (x === 'past' ? 'Past Questions' : 'Originals') + '<small>' + d[x].length + '</small></button>').join('') + '</div>' : '<h2>' + collName(coll) + '</h2>') +
       '<div class="bankbar">' + (papers.length ? '<div class="seg mini" role="group" aria-label="View">' + [['topic', 'By Topic'], ['paper', 'By Paper']].map(([v, l]) => '<button data-a="bankview" data-v="' + v + '" aria-pressed="' + ((v === 'paper') === byPaper) + '">' + l + '</button>').join('') + '</div>' : '<h2>Topics</h2>') +
       (pick ? '<span><button class="linkbtn" data-a="pickclear">Clear</button><button class="linkbtn" data-a="pickoff">Cancel</button></span>' : '<button class="linkbtn" data-a="pickon">Select</button>') + '</div><div id="topics">' + list + '</div>' +
@@ -1309,7 +1309,7 @@
     if (sh.kind === 'qmenu') {
       const id = a.qids[a.idx], q = qOf(id), row = (act, icon, tint, t, s, more) => '<button class="tile" data-a="' + act + '"' + (more || '') + '>' + seal(icon, tint) + '<span class="txt"><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span>' + I.chev + '</button>', p = getPrefs();
       return panel('Options', '<div class="tiles">' + (sim(a) ? '' : row('qprefs', 'sliders', 'blue', 'Practice preferences', (a.settings.markOn === 'tap' ? 'Instant marking' : 'Check Answer') + ' · Agent DMC ' + ({ normal: 'Normal', duty: 'Off Duty' }[p.xpo ? p.dmc : ''] || 'Off'))) +
-        row('bookmark', 'mark', 'violet', isSaved(id) ? 'Remove from Saved Questions' : 'Save this question', '', ' data-id="' + esc(id) + '"') + row('report', 'flag', 'gold', 'Report question', '', ' data-id="' + esc(id) + '"') + row('exit', 'archive', 'red', sim(a) ? 'End simulation' : 'End practice', '') + '</div>' +
+        row('bookmark', 'mark', 'violet', isSaved(id) ? 'Remove from Saved Questions' : 'Save this question', '', ' data-id="' + esc(id) + '"') + row('report', 'flag', 'gold', 'Report question', '', ' data-id="' + esc(id) + '"') + row('endpractice', 'archive', 'red', sim(a) ? 'End simulation' : 'End practice', '') + '</div>' +
         '<div class="field"><span class="lbl">Question text size</span><div class="seg three">' + [['', 'Standard'], ['large', 'Large'], ['larger', 'Larger']].map(([v, l]) => '<button data-a="setlook" data-k="text" data-v="' + v + '" aria-pressed="' + (look('text') === v) + '">' + l + '</button>').join('') + '</div></div>' + '<div class="swrow"><label><span><b>Sounds</b></span><input type="checkbox" role="switch" data-a="setsound"' + (SND.on() ? ' checked' : '') + '></label></div>');
     }
     if (sh.kind === 'qprefs') return panel('Practice preferences', prefFields(true) + '<p class="empty">These also become your settings for new sessions.</p>');
@@ -1425,7 +1425,8 @@
       const card = document.getElementById('qcard'); if (!card) return;
       const no = card.querySelector('.tfsw.no'), t = no ? no.closest('.tfrow') : card.querySelector('.tpart.no .tres') || card.querySelector('.expl'); if (!t) return;
       const r = t.getBoundingClientRect(); if (r.top > 70 && r.top < window.innerHeight - 190) return;
-      t.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+      if (t.matches('.expl')) window.scrollBy({ top: r.top - window.innerHeight * .55, behavior: reduceMotion() ? 'auto' : 'smooth' }); // the marked choices stay in sight above it
+      else t.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
     }, 650);
   }
   /* ---------- Agent DMC ----------
@@ -1451,7 +1452,13 @@
   function comment(group, priority, moving) {
     const a = S.attempt, gap = a.markCount - a.lastComment; if (!moving && !(gap >= 5 || (priority && gap >= 3))) return;
     const text = dmcLine(a, group); if (!text) return;
-    a.say = { id: a.qids[a.idx], text, face: FACE[group] }; if (!moving) a.lastComment = a.markCount; SND.play('pop');
+    a.say = { id: a.qids[a.idx], text, face: FACE[group] }; if (!moving) a.lastComment = a.markCount; SND.play('pop'); setTimeout(showSay, 60);
+  }
+  // On a long question the bubble can land under the footer. Bring it up, but never push the marked answers off the top.
+  function showSay() {
+    const b = document.querySelector('.bubble'), foot = document.querySelector('.qnav'), head = document.querySelector('.qtop'); if (!b || !foot || !head || S.sheet) return;
+    const need = b.getBoundingClientRect().bottom + 12 - foot.getBoundingClientRect().top, tops = [...document.querySelectorAll('.opt.ok,.opt.picked,.tfrow,.tpart')].map(e => e.getBoundingClientRect().top), room = Math.min(...tops) - head.getBoundingClientRect().bottom - 10;
+    if (need > 0 && room > 0) window.scrollBy({ top: Math.min(need, room), behavior: reduceMotion() ? 'auto' : 'smooth' });
   }
   function toast(text) { document.querySelectorAll('.toast').forEach(b => b.remove()); const b = document.createElement('div'); b.className = 'toast'; b.setAttribute('role', 'status'); b.textContent = text; document.body.appendChild(b); setTimeout(() => b.remove(), 2500); }
   function confetti(count, anchor) {
@@ -1618,7 +1625,7 @@
   function dropSession(keep) { const a = S.attempt; stopTimer(); stopAdvance(); if (keep) { a.keep = true; persistAttempt(); } else abandon(slotOf(a)); S.attempt = null; S.sheet = null; }
   // Nothing answered yet: leave at once. A session that was already saved stays saved.
   const untouched = a => !touched(a) || (a.keep !== false && a.asOpened === answeredIn(a) + ':' + a.idx);
-  function askLeave() { const a = S.attempt; stopAdvance(); if (untouched(a)) { leaveNow(a.keep !== false); return; } S.sheet = { kind: 'exit', keep: a.keep !== false }; render(); }
+  function askLeave(always) { const a = S.attempt; stopAdvance(); if (!always && untouched(a)) { leaveNow(a.keep !== false); return; } S.sheet = { kind: 'exit', keep: a.keep !== false }; render(); }
   function leaveNow(keep) { const r = S.attempt.route; dropSession(keep); if (keep) toast('Saved for later'); nav.back(['past', 'curated'].includes(r.coll) ? baseHash(r, 'topics') : '#/qbank'); }
   // The phone's own Back asks the same question as the Exit button.
   function holdQuiz() {
@@ -1665,6 +1672,7 @@
     document.body.dataset.view = r.view;
     const vk = r.view + (r.view === 'quiz' && S.attempt ? ':' + S.attempt.idx : '') + (r.view !== 'quiz' ? location.hash : '');
     $app.innerHTML = html; nav.lit();
+    document.querySelectorAll('.rvbar .chips,.chips.scroll').forEach(c => { const on = c.querySelector('[aria-pressed="true"]'); if (on && on.offsetLeft + on.offsetWidth > c.offsetLeft + c.clientWidth) c.scrollLeft = on.offsetLeft - c.offsetLeft - 24; });
     if (was0) { const el = [...$app.querySelectorAll('[data-a="' + was0.a + '"]')].find(x => x.dataset.id === was0.id && x.dataset.v === was0.v && x.dataset.k === was0.k); if (el) el.focus({ preventScroll: true }); }
     if (vk !== S.lastVk) {
       const was = S.lastVk || '', m = $app.firstElementChild;
@@ -1832,6 +1840,7 @@
       case 'rjump': { const i = el.dataset.i, ui = nav.ui(); S.sheet = null; render(); if (!document.getElementById('rv-' + i)) { ui.f = 'all'; render(); } const t = document.getElementById('rv-' + i); window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 76); t.focus({ preventScroll: true }); break; }
       case 'jump': { stopAdvance(); const a = S.attempt; a.idx = parseInt(el.dataset.i, 10) || 0; delete a.say; S.sheet = null; S.inlineErr = ''; persistAttempt(); render(); window.scrollTo(0, 0); break; }
       case 'exit': S.sheet = null; askLeave(); break;
+      case 'endpractice': S.sheet = null; askLeave(true); break; // always offers Finish & view results
       case 'closesheet': closeTop(); break;
       case 'report': stopAdvance(); if (S.sheet && S.sheet.kind.indexOf('bk') === 0) { S.sheet = { kind: 'report', id: el.dataset.id, ck: el.dataset.ck, reason: '', note: '' }; render(); break; } S.sheet = { kind: 'report', id: el.dataset.id, ck: el.dataset.ck, reason: '', note: '' }; render(); break;
       case 'rreason': { const b = document.getElementById('rnote'); if (b) S.sheet.note = b.value; S.sheet.reason = el.dataset.v; S.sheet.err = ''; render(); break; }
@@ -1898,7 +1907,7 @@
     }
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
     const a = S.attempt, q = qOf(a.qids[a.idx]), key = e.key.toLowerCase();
-    if (q.type === 'sba' && /^[a-h]$/.test(key)) { const order = a.order[q.id]; const i = key.charCodeAt(0) - 97; if (order[i]) { onPick(order[i]); e.preventDefault(); } }
+    if (q.type === 'sba' && /^[a-h]$/.test(key)) { const order = a.order[q.id] || q.opts.map(o => o.k); const i = key.charCodeAt(0) - 97; if (order[i]) { onPick(order[i]); e.preventDefault(); } }
     else if (q.type === 'tf' && (key === 't' || key === 'f')) { const order = a.order[q.id] || q.opts.map(o => o.k); const cur = a.ans[q.id] || {}; const k = order.find(x => !cur[x]); if (k) { onTF(k, key === 't' ? 'T' : 'F'); e.preventDefault(); } }
     else if (e.key === 'ArrowRight') { move(1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { move(-1); e.preventDefault(); }

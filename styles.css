@@ -1111,7 +1111,7 @@ button.pos{display:inline-flex;align-items:center;gap:6px;min-height:44px;paddin
 .recall{margin:14px 0 0;color:var(--muted)}
 .expl{margin-top:12px}.exptoggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:8px 2px;border:0;border-top:1px solid var(--edge);background:none;color:inherit;font:inherit;font-weight:700}.exptoggle svg{width:16px;height:16px;color:var(--muted)}.exptoggle[aria-expanded="true"] svg{transform:rotate(90deg)}.expl .feedback{margin-top:0}
 .bubble,.resay{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 14px 10px 10px;border-radius:18px;background:var(--primary-tint);color:inherit;text-align:left}
-.dmcface{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover}.bb{display:grid;gap:1px;min-width:0}.bn{font-size:12.5px;font-weight:700;color:var(--muted)}.bx{font-size:15.5px;line-height:1.4;font-weight:500}
+.dmcface{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover}.bb{display:grid;gap:1px;min-width:0}.bn{font-size:12.5px;font-weight:700;color:color-mix(in srgb,var(--text) 88%,var(--muted))}.bx{font-size:15.5px;line-height:1.4;font-weight:500}
 @media(prefers-reduced-motion:no-preference){:root:not([data-motion="reduce"]) .bubble{animation:say .22s ease-out both}}@keyframes say{from{opacity:0;transform:translateY(6px)}}
 body[data-view="quiz"] .qnav{position:fixed;left:0;right:0;bottom:0;z-index:14;display:flex;justify-content:center;gap:10px;margin:0;padding:10px max(16px,calc(50vw - 380px)) calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--edge)}
 body[data-view="quiz"] .qnav .btn{flex:0 1 auto;min-height:50px}body[data-view="quiz"] .qnav .main{flex:1 1 0}body[data-view="quiz"] .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
@@ -1150,3 +1150,6 @@ body:has(.overlay) .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
 .btn.small{min-height:44px}
 .feedback summary,.seg button,.linkbtn{min-height:44px}
 .tfsw button{min-height:44px}
+.tlist .seal svg{width:20px;height:20px;color:inherit}
+@media(max-width:359px){.reshead h1{font-size:22px}}
+[data-theme="light"] .opt.ok .L{background:var(--good-ink);border-color:var(--good-ink)}[data-theme="light"] .opt.no .L{background:var(--bad-ink);border-color:var(--bad-ink)}[data-theme="dark"] .opt.ok .L{color:#05301a}[data-theme="dark"] .opt.no .L{color:#3a0610}
