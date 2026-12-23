@@ -386,7 +386,7 @@
       id: q.id, src: 'past', sys, type: tf ? 'tf' : q.type === 'typed' ? 'typed' : 'sba', stem: q.stem, stemHtml: q.stemHtml || '', parts: q.parts || null, whyHtml: q.whyHtml || '',
       opts: (q.options || []).map((o, i) => ({ k: o.label || LET[i], t: o.text != null ? o.text : String(o), html: o.html || '' })),
       ans: q.correctAnswer, tf: q.answerByOption || null, note: answerNote(q.origin),
-      why: q.why || '', remember: q.remember || '', notes: q.notes || {}, topic: q.topicId, sub: q.subtopic || '',
+      why: q.why || '', remember: q.remember || '', checking: !!q.checking, notes: q.notes || {}, topic: q.topicId, sub: q.subtopic || '',
       diff: q.difficulty || 'medium', lock: lockedOrder(q), figs: normFigs(q),
     };
   }
@@ -1200,7 +1200,8 @@
     if (!hasExplain(q)) return '';
     const map = displayMap(a, q), ans = a.ans[q.id];
     const inner = q.type === 'tf' ? (q.why ? '<p>' + nl(remapExp(q.why, map)) + '</p>' : '') + (q.note ? '<p class="origin">' + esc(q.note) + '</p>' : '') : q.type === 'typed' ? (q.note ? '<p class="origin">' + esc(q.note) + '</p>' : '') : explainSBA(a, q, ans, false);
-    return '<div class="expl"><button class="exptoggle" data-a="explain" data-id="' + esc(q.id) + '" aria-expanded="' + open + '">Explanation' + I.chev + '</button>' + (open && inner ? '<div class="feedback" aria-live="polite">' + inner + '</div>' : '') + '</div>';
+    // Shown even while the explanation is folded: the lecturer has still to settle this answer.
+    return (q.checking ? '<p class="origin checking"><b>Answer being checked.</b> It may change once the lecturer confirms it.</p>' : '') + '<div class="expl"><button class="exptoggle" data-a="explain" data-id="' + esc(q.id) + '" aria-expanded="' + open + '">Explanation' + I.chev + '</button>' + (open && inner ? '<div class="feedback" aria-live="polite">' + inner + '</div>' : '') + '</div>';
   }
   // What the footer's main button does now: a question that is not answered can be skipped, never blocked.
   function footer(a, q) {

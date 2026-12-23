@@ -61,7 +61,9 @@ Live: four weekly quizzes from this year's class, 1,229 questions: Quiz 1 heredi
 - The Quiz 2 calculations and ratios were worked out again by script and agree with the answers.
 - An editing note printed inside the right choice of Quiz 1, question 305 was removed, because it gave the answer away.
 
-Live, but the lecturer should confirm:
+Live, but the lecturer should confirm. All except Quiz 3, 74 and 185 and Quiz 4, 160 have `"checking": true`, which shows students "Answer being checked" once the question is marked. Remove the field when an answer is settled.
+
+Quiz 2 as a whole: the source file says its questions are "in short form", and no fuller version has been found. The original wording is still unconfirmed.
 
 | Question | Reason |
 |---|---|

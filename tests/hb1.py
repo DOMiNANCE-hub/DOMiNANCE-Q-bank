@@ -187,6 +187,12 @@ def run(browser, width, scheme):
     q3 = next(q for q in sets[2]['questions'] if q['id'] == wrong)
     expect(p.locator('.feedback .rem')).to_have_text(q3['remember'].replace('*', '')); expect(p.locator('.feedback .ol')).to_have_count(len(q3.get('notes', {}))); assert '*' not in p.locator('.feedback').inner_text(); shot('7-genetics-missed')
     p.reload(); expect(p.locator('.pos')).to_have_text(f'2 of {len(sets[2]["questions"])}')
+    # a doubtful answer says so once marked, even with the explanation folded; other questions do not
+    expect(p.locator('.checking')).to_have_count(0)
+    doubt = next(q['id'] for q in sets[2]['questions'] if q.get('checking'))
+    p.evaluate("id=>{const a=DQ.state().attempt;window.was=a.idx;a.idx=a.qids.indexOf(id)-1}", doubt); act('next').click(); expect(p.locator('.checking')).to_have_count(0)
+    assert answer('gen-quiz-3', True) == doubt; expect(p.locator('.feedback')).to_have_count(0); expect(p.locator('.checking')).to_be_visible(); shot('7-genetics-checking')
+    p.evaluate("id=>{const a=DQ.state().attempt;delete a.ans[id];delete a.marked[id];a.idx=window.was-1}", doubt); act('next').click()
     keep()
     expect(p.locator('.resume')).to_contain_text('Continue: Quiz 3')
     act('qzstart', '[data-v="gen-quiz-1"]').click(); answer('gen-quiz-1', True)
