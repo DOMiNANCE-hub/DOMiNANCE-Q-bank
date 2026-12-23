@@ -6,7 +6,8 @@ assert.ok(stop>0,'Review the event binding boundary if app.js moved');
 const memory=new Map(),context={window:{DQNav:()=>({tab:()=>'home',ui:()=>({}),entry:()=>({h:'#/home'}),go(){},swap(){},back(){}})},navigator:{},setTimeout(){},clearTimeout(){},location:{},document:{getElementById:()=>null,querySelector:()=>null},localStorage:{
  getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)
 }};
-vm.runInNewContext(app.slice(0,stop)+`
+vm.createContext(context);vm.runInContext(fs.readFileSync('fc-core.js','utf8').replace(/window\.DQCore/,'window.DQCore=globalThis.DQCore'),context); // the study-day rule lives there
+vm.runInContext(app.slice(0,stop)+`
 render=()=>{}; SND.play=()=>{};
 window.test={getSetup,putSetup:o=>{store.set('dq.setup',o)},S,buildAttempt,onPick,onTF,onCheck,onReveal,marksOnTap,viewQuiz,grade,partOk};
 })();`,context);

@@ -6,7 +6,8 @@ const memory=new Map(),clock={now:Date.UTC(2026,0,10,12)};
 class FakeDate extends Date{constructor(...a){super(...(a.length?a:[clock.now]))}static now(){return clock.now}getTimezoneOffset(){return 0}}
 const context={window:{DQNav:()=>({tab:()=>'home',ui:()=>({}),entry:()=>({h:'#/home'}),go(){},swap(){},back(){},ext:()=>false})},navigator:{},Date:FakeDate,setTimeout(){},clearTimeout(){},location:{},document:{getElementById:()=>null,querySelectorAll:()=>[]},localStorage:{
  get length(){return memory.size},key:i=>[...memory.keys()][i],getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}};
-vm.runInNewContext(app.slice(0,stop)+`
+vm.createContext(context);vm.runInContext(fs.readFileSync('fc-core.js','utf8').replace(/window\.DQCore/,'window.DQCore=globalThis.DQCore'),context); // the study-day rule lives there
+vm.runInContext(app.slice(0,stop)+`
 render=()=>{}; SND.play=()=>{};
 window.t={S,store,buildAttempt,onPick,finish,learn,dueIds,recordedCourses,dayStreak,dayOf,getSetup,viewProgress};
 })();`,context);
@@ -46,6 +47,6 @@ assert.equal(store.keys('dq.miss.').length,0);
 store.set('dq.rec.hb2/biochemistry',{q:{n:1,c:1,ok:1}});store.set('dq.rec.hb2/biochemistry.sem1',{});store.set('dq.rec.hb1.sem1/bmc',{});
 assert.deepEqual([...recordedCourses('hb2')].sort(),['hb2/biochemistry.sem1',ck]);
 // study days need five answers; today does not break the run before it is over
-const t=dayOf(clock.now);assert.equal(dayStreak({[t-1]:5,[t-2]:9,[t-3]:4}),2);assert.equal(dayStreak({[t]:5,[t-1]:5}),2);assert.equal(dayStreak({[t-2]:5}),0);
+const t=dayOf(clock.now);const was=store.get('dq.days',{}),streak=d=>{store.set('dq.days',d);return dayStreak()};assert.equal(streak({[t-1]:5,[t-2]:9,[t-3]:4}),2);assert.equal(streak({[t]:5,[t-1]:5}),2);assert.equal(streak({[t-2]:5}),0);store.set('dq.days',was);
 assert.match(viewProgress({year:'hb2',view:'progress'}),/Physiology/);assert.doesNotMatch(viewProgress({year:'hb2'}),/<b>Topic <b>/);
 console.log('PASS • one credit per answer, 1-3-7-14 day review, mastery on day 25, repeats and midnight, old sessions, study days');

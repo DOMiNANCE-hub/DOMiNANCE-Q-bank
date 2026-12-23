@@ -1238,8 +1238,6 @@
     const c = (store.get('dq.cards', null) || {}).cards || {}, on = Object.keys(c).some(k => c[k].q === q.id || c[k].src === 'q:' + q.id);
     return '<button class="reportlink" data-a="savecard" data-id="' + esc(q.id) + '"' + (on ? ' aria-pressed="true"' : '') + '>' + I.cards + (on ? 'In your flashcards' : 'Create Flashcard') + '</button>';
   }
-  // Words selected in an explanation, kept for Create Flashcard: the tap on its button clears the selection.
-  document.addEventListener('selectionchange', () => { const x = getSelection(), n = x && !x.isCollapsed && x.anchorNode, e = n && (n.nodeType === 1 ? n : n.parentElement); if (e && $app.contains(e) && S.route && S.route.view !== 'flashcards' && !/^(TEXTAREA|INPUT)$/.test((document.activeElement || {}).tagName)) S.picked = { t: x.toString().slice(0, 1500), at: Date.now() }; });
   /* Reminders. There is no server to wake a closed app, so this only works while the app is open in the background, and the
      settings page says so. One a day at most, never during quiet hours and never once today's goal is reached. */
   async function remind() {
@@ -1247,7 +1245,6 @@
     const t = C.today(), st = { due: C.dueCount(), near: C.nearLock(), streak: C.streaks(DAY_GOAL).now, met: C.studyDay(t, DAY_GOAL) }, x = C.reminder(Object.assign({ due: 1, streak: 1, near: 1, at: '18:00', from: '22:00', to: '07:00' }, p), st, new Date(), store.get('dq.remindday', 0)); if (!x) return;
     store.set('dq.remindday', t); try { const g = await navigator.serviceWorker.ready; await g.showNotification(x.title, { body: x.body, tag: 'dq-daily', icon: './icons/icon-192.png', data: { to: '#/flashcards' } }); } catch (e) { store.del('dq.remindday'); }
   }
-  setInterval(remind, 6e4); document.addEventListener('visibilitychange', remind);
   const passageLink = (a, q) => window.DQLearn && S.links && S.learn ? window.DQLearn.passage(a, q) : '';
   const nowAttempt = () => S.attempt || (S.last && S.last.a);
   function saveCard(id) {
@@ -2043,6 +2040,9 @@
   window.addEventListener('pagehide', persistAttempt); document.addEventListener('visibilitychange', () => { if (document.hidden) persistAttempt(); });
   window.addEventListener('online', flushReports); setTimeout(() => { if (navigator.onLine !== false) flushReports(); }, 5000);
   window.addEventListener('pageshow', cardInbox);
+  // Words selected in an explanation, kept for Create Flashcard: the tap on its button clears the selection.
+  document.addEventListener('selectionchange', () => { const x = getSelection(), n = x && !x.isCollapsed && x.anchorNode, e = n && (n.nodeType === 1 ? n : n.parentElement); if (e && $app.contains(e) && S.route && S.route.view !== 'flashcards' && !/^(TEXTAREA|INPUT)$/.test((document.activeElement || {}).tagName)) S.picked = { t: x.toString().slice(0, 1500), at: Date.now() }; });
+  setInterval(remind, 6e4); document.addEventListener('visibilitychange', remind);
   // back from the reader: the page was kept alive, but what is unfinished has changed
   window.addEventListener('pageshow', e => { if (e.persisted && S.route && ['home', 'study', 'course', 'check', 'qbank', 'flashcards'].includes(S.route.view)) route('stay'); });
 

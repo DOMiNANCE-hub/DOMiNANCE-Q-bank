@@ -144,3 +144,16 @@ for (let turn = 0; turn < 60; turn++) { // miss an early one, half remember a la
   assert.equal(reminder(p, s, at(17, 59)), null); const r = reminder(p, s, at(18)); assert.match(r.body, /4 cards are ready.*1 card needs.*6-day streak/); assert.equal(reminder(p, s, at(18), 20000), null); assert.equal(reminder(p, s, at(22, 5)), null); assert.equal(reminder(p, Object.assign({ met: 1 }, s), at(18)), null); assert.equal(reminder(Object.assign({}, p, { on: 0 }), s, at(18)), null); assert.equal(reminder(p, { due: 0, streak: 0, near: 0 }, at(18)), null); assert.equal(reminder(Object.assign({}, p, { at: '06:00' }), s, at(6, 30)), null);
 }
 console.log('PASS • flashcard records, schedule, rounds, Undo, credit, study days, marking, text, sharing and reminders');
+
+// The deck list that ships: every deck approved, unique, and exactly as many cards as it says.
+{
+  const fs = require('fs'), path = require('path'), assert = require('assert'), root = path.join(__dirname, '..');
+  const list = JSON.parse(fs.readFileSync(path.join(root, 'data/decks/index.json'), 'utf8')).decks, decks = new Set(), cards = new Set();
+  for (const d of list) {
+    assert(d.id && !decks.has(d.id), 'deck id repeated or missing: ' + d.id); decks.add(d.id);
+    assert(d.approved && d.approved.by && d.approved.on, 'not approved: ' + d.id); assert(['core', 'deep'].includes(d.tier), 'tier: ' + d.id);
+    const inside = JSON.parse(fs.readFileSync(path.join(root, d.file), 'utf8')).cards; assert.strictEqual(inside.length, d.n, 'card count: ' + d.id);
+    for (const c of inside) { assert(c.id && !cards.has(c.id), 'card id repeated or missing: ' + c.id); cards.add(c.id); }
+  }
+  console.log('deck list ok, ' + list.length + ' decks');
+}

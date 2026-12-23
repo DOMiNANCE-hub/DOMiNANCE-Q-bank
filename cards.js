@@ -157,7 +157,7 @@
   function viewDecks(r) {
     const u = ui(), all = listDecks(), tab = u.tab || (all.some(d => d.kind === 'course') ? 'course' : 'personal'); const n = u.sel ? C.scopeIds({ decks: u.sel }).length : 0;
     return wrap(top('My Decks', '#/flashcards', '<span class="hbtns">' + (all.length ? '<button class="linkbtn" data-a="fcdselect">' + (u.sel ? 'Cancel' : 'Select') + '</button>' : '') + (u.sel ? '' : '<button class="iconbtn" data-a="fcnew" aria-label="Create">' + PLUS + '</button>') + '</span>') + (all.length ? box('q', 'Search decks and cards') : '') + '<div class="seg three" role="group" aria-label="Decks">' + TABS.map(([v, t]) => '<button data-a="fctab" data-v="' + v + '" aria-pressed="' + (tab === v) + '">' + t + '</button>').join('') + '</div>' +
-      (all.filter(d => d.kind === tab).length > 1 ? '<label class="fcsort">Sort<select data-fc="sort">' + SORTS.map(([v, t]) => '<option value="' + v + '"' + ((u.sort || 'recent') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label>' : '') + '<div id="fcout">' + decksOut(r) + '</div>') +
+      ((tab !== 'course' || u.sel) && all.filter(d => d.kind === tab).length > 1 ? '<label class="fcsort">Sort<select data-fc="sort">' + SORTS.map(([v, t]) => '<option value="' + v + '"' + ((u.sort || 'recent') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label>' : '') + '<div id="fcout">' + decksOut(r) + '</div>') +
       (u.sel ? '<div class="dock"><div class="in"><div class="info" role="status"><b>' + plural(u.sel.length, 'deck') + '</b><br>' + plural(n, 'different card') + '</div>' + btn('fcdmore', 'More', {}, u.sel.length ? '' : 'off') + '<button class="btn primary" data-a="fcdstudy"' + (n ? '' : ' disabled') + '>Study</button></div></div>' : '');
   }
 

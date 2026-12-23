@@ -273,6 +273,22 @@ def nova(b, w=390):
     at = lambda h, m=0: (setattr(a, 'now', a.now.replace(hour=h, minute=m)), a.ctx.clock.set_system_time(a.now)); at(19); assert poke() == 0; p.evaluate('window.__hide=0'); p.locator('[data-fc="set"][data-k="on"]').check(); at(12); assert poke() == 0; at(23); assert poke() == 0; at(19); assert poke() == 1; assert poke() == 1; body = p.evaluate('sent[0]'); assert '3 cards are ready' in body and 'one more check' in body, body
     a.days(1); at(19); a.go('/settings'); a.put('dq.fcdays', {str(t + 1): 1}); assert poke() == 0; a.done() # today's goal is already met
 
+def colours(b, w=390):
+    """Text stays readable on the main screens in all five colour themes, light and dark."""
+    js = re.search(r'CONTRAST = """(.*?)"""', Path('tests/look.py').read_text(encoding='utf8'), re.S).group(1)
+    for scheme in ('light', 'dark'):
+        a = App(b, w, scheme); p = a.p; t = a.core('C.today()'); a.seed({f'c{i}': {'d': 'd1', 'f': f'q{i}', 'b': f'node {i}' if i % 2 else f'A long answer that has to be judged, number {i}', 'x': 'Why'} for i in range(12)}, rec={f'c{i}': {'s': 1, 'due': t if i < 6 else t + 3, 'd': t - 3, 'h': ['nn', 'mm', 'n'][i % 3], 'v': [], 'at': t - 9, 'n': 2, **({'lk': t - 3} if i % 4 == 0 else {})} for i in range(9)}); a.put('dq.nova', {'at': 1, 'by': 'days'})
+        for theme in ('', 'amethyst', 'eden', 'aurelia', 'blossom'):
+            a.put('dq.colour', theme); low = []
+            def look(name): r = p.evaluate(js); low.append(r[0]); assert r[0] >= 4.5, (scheme, theme, name, r)
+            for h in ('', '/decks', '/d1', '/d1/browse', '/explore', '/explore/cardiac-cycle', '/new', '/settings'): a.go(h); look(h)
+            a.go('/d1/browse'); a.act('fcexp').first.click(); look('open card'); a.act('fccmenu').first.click(); look('card menu'); a.act('closesheet', '.iconbtn').click()
+            a.go(); a.act('fcnova').click(); look('nova'); a.act('closesheet', '.iconbtn').click(); a.act('fcstreak').click(); look('calendar'); a.act('closesheet', '.iconbtn').click()
+            a.p.evaluate("localStorage.removeItem('dq.fcrun')"); a.go(); a.act('fcfree').click(); look('front'); a.p.locator('.fccard').click(position={'x': 30, 'y': 30}); look('back'); a.act('fcrate', '[data-v="n"]').click()
+            a.act('fcover').click(); look('overview'); a.act('fcfinish').click(); look('summary'); a.go('/d1'); a.act('fcgo', '[data-v="review"]').click(); look('review'); a.act('fcexit').click()
+            print('  ', scheme, theme or 'classic', 'lowest', min(low), flush=True)
+        a.done()
+
 def keys_and_motion(b):
     """Everything with a keyboard, larger text on a small phone, and the card's turn."""
     a = App(b, 1280); p = a.p; a.seed({f'c{i}': {'d': 'd1', 'f': f'q{i}', 'b': f'A long answer that has to be judged, number {i}', 'x': 'Because of reasons'} for i in range(5)}); a.go(); a.act('fclearn').click(); p.keyboard.press('Space'); expect(p.locator('.fccard.open')).to_be_visible(); p.locator('.face.b summary').first.click(); expect(p.locator('.fccard.open')).to_be_visible(); expect(p.locator('.fcx[open]')).to_be_visible(); p.keyboard.press('4'); expect(p.locator('.pos')).to_contain_text('2 of 5'); p.keyboard.press('u'); expect(p.locator('.pos')).to_contain_text('1 of 5'); p.keyboard.press('1'); p.keyboard.press('Escape'); expect(p.locator('.sheet')).to_contain_text('Leaving'); p.keyboard.press('Escape'); expect(p.locator('.sheet')).to_have_count(0); a.done()
@@ -285,7 +301,7 @@ exe = '/opt/pw-browsers/chromium' if Path('/opt/pw-browsers/chromium').exists() 
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
     only = [x for x in sys.argv[1:] if not x.isdigit()]
-    for f in (rounds, schedule, formats, editors, pictures, sources, nova, keys_and_motion):
+    for f in (rounds, schedule, formats, editors, pictures, sources, nova, colours, keys_and_motion):
         if (only and f.__name__ in only) or (not only and not sys.argv[1:]): f(b); print('cards', f.__name__, 'ok', flush=True)
     if not only or 'journey' in only:
         for w in ([int(x) for x in sys.argv[1:] if x.isdigit()] or [320, 390, 820, 1280]):
