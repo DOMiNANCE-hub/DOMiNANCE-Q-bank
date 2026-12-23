@@ -36,6 +36,10 @@ for c in SEM1:
                 KEYS[q['id']] = [x['answer'] for x in q['parts']]
                 continue
             assert (c.get('quizzes') and q in past) or ((q.get('why') or q.get('whyHtml', '')).strip() and q['origin'].strip()), q['id']
+            if c['id'] == 'medical-genetics':   # memory-first explanations: complete, short, and never naming a choice by its letter
+                texts = [q['remember'], q['why'], *q.get('notes', {}).values()]
+                assert all(t.strip() and t.count('*') % 2 == 0 and not re.search(r'\b(option|choice) [A-E]\b', t, re.I) for t in texts), q['id']
+                assert set(q.get('notes', {})) <= {o['label'] for o in q['options']} - {q['correctAnswer']} and len(q.get('notes', {})) <= 2, q['id']
             assert q['correctAnswer'] in [o['label'] for o in q['options']] and len({o['text'] for o in q['options']}) == len(q["options"]) >= 2, q['id']
             KEYS[q['id']] = q['correctAnswer']
             assert c['id'] == 'computer-appreciation' or not ('$' in q['stem'] or '\\' in q['stem'] or 'zMz' in json.dumps(q)), q['id'] + ' has raw maths markup'
@@ -180,6 +184,8 @@ def run(browser, width, scheme):
     answer('gen-quiz-3', True); act('explain').click(); expect(p.locator('.origin')).to_contain_text('not yet confirmed'); shot('7-genetics-quiz')
     act('next').click(); wrong = answer('gen-quiz-3', False)
     expect(p.locator('.feedback')).to_be_visible()
+    q3 = next(q for q in sets[2]['questions'] if q['id'] == wrong)
+    expect(p.locator('.feedback .rem')).to_have_text(q3['remember'].replace('*', '')); expect(p.locator('.feedback .ol')).to_have_count(len(q3.get('notes', {}))); assert '*' not in p.locator('.feedback').inner_text(); shot('7-genetics-missed')
     p.reload(); expect(p.locator('.pos')).to_have_text(f'2 of {len(sets[2]["questions"])}')
     keep()
     expect(p.locator('.resume')).to_contain_text('Continue: Quiz 3')

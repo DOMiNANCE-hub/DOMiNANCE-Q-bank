@@ -386,7 +386,7 @@
       id: q.id, src: 'past', sys, type: tf ? 'tf' : q.type === 'typed' ? 'typed' : 'sba', stem: q.stem, stemHtml: q.stemHtml || '', parts: q.parts || null, whyHtml: q.whyHtml || '',
       opts: (q.options || []).map((o, i) => ({ k: o.label || LET[i], t: o.text != null ? o.text : String(o), html: o.html || '' })),
       ans: q.correctAnswer, tf: q.answerByOption || null, note: answerNote(q.origin),
-      why: q.why || '', notes: q.notes || {}, topic: q.topicId, sub: q.subtopic || '',
+      why: q.why || '', remember: q.remember || '', notes: q.notes || {}, topic: q.topicId, sub: q.subtopic || '',
       diff: q.difficulty || 'medium', lock: lockedOrder(q), figs: normFigs(q),
     };
   }
@@ -1136,8 +1136,18 @@
     return t;
   }
   function tfWord(v) { return v === 'T' ? 'True' : 'False'; }
+  // Memory-first explanations (Genetics): one line to remember, why, then only the choices that are easy to mix up.
+  // *word* in the data is emphasis. These texts never name a choice by its letter, so nothing is remapped.
+  const rich = t => nl(t).replace(/\*([^*]+)\*/g, '<b>$1</b>');
+  function explainMemory(q, ans, map, order) {
+    const mix = order.filter(k => k !== q.ans && q.notes[k]).sort((x, y) => (y === ans) - (x === ans));
+    return '<span class="k">Remember</span><p class="rem">' + rich(q.remember) + '</p><span class="k">Why ' + map[q.ans] + '</span><p>' + rich(q.why) + '</p>' +
+      (mix.length ? '<span class="k">Don\'t confuse with</span><ul class="oth">' + mix.map(k => '<li><b class="ol">' + map[k] + (k === ans ? ' · your pick' : '') + '</b>' + rich(q.notes[k]) + '</li>').join('') + '</ul>' : '') +
+      (q.note ? '<p class="origin">' + esc(q.note) + '</p>' : '');
+  }
   function explainSBA(a, q, ans, openOthers) {
     const map = displayMap(a, q), order = a.order[q.id] || q.opts.map(o => o.k);
+    if (q.remember) return explainMemory(q, ans, map, order);
     let h = '';
     if (ans && ans !== q.ans && q.notes[ans]) h += '<span class="k">Your pick · ' + map[ans] + '</span><p>' + nl(remapExp(q.notes[ans], map)) + '</p>';
     if (q.whyHtml) h += '<div class="working">' + q.whyHtml + '</div>';

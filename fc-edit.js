@@ -159,7 +159,7 @@
   const PARTS = /\b(all|none|both|neither|two|any) of (the|these|those) (above|options|statements|following|answers)|\babove\b|^(a|b|c|d|e)( and | & |, ?)(a|b|c|d|e)\b/i, LEAN = /\bwhich (one )?of (the )?(following|these)|\bof the following|\bthe following (is|are|statements?)|\bexcept\b|\bnot\b|\bfalse\b|\bincorrect\b|\bleast\b|\btrue (about|of|regarding|concerning)\b|\bcorrect (statement|option|about)|\bstatements?\b|\boptions?\b|\blisted\b|\bpair(ed|ing)?\b/i;
   // Recall works only when the question still makes sense with its choices taken away.
   const alone = q => { const a = q.opts.find(o => o.k === q.ans); return !!a && !LEAN.test(q.stem) && !PARTS.test(a.t) && !q.opts.some(o => PARTS.test(o.t)) && a.t.split(/\s+/).length <= 14; };
-  const whyOf = q => C.plain(String(q.why || (q.notes || {})[q.ans] || '').replace(/</g, '&lt;'));
+  const whyOf = q => q.remember ? (q.remember + '\n' + q.why).replace(/\*/g, '') : C.plain(String(q.why || (q.notes || {})[q.ans] || '').replace(/</g, '&lt;'));
   const savedFrom = id => { const x = C.own().cards; return Object.keys(x).filter(k => x[k].q === id || x[k].src === 'q:' + id); };
   // Words the student had selected in the explanation go straight to that choice. The app remembers them, since the tap on the button clears them.
   function fromQuestion(q, a) { const p = S().picked, one = t => t.replace(/\s+/g, ' ').trim(), picked = p && Date.now() - p.at < 6e4 && one(whyOf(q)).includes(one(p.t)) && one(p.t).length > 2 ? p.t.trim() : ''; S().picked = null; F().openSheet({ kind: 'fcq', q: { id: q.id, stem: q.stem, o: q.opts.map(o => o.t), a: q.opts.findIndex(o => o.k === q.ans), why: whyOf(q), alone: alone(q), topic: q.topic }, c: a.courseKey, ct: a.courseTitle, picked, as: picked ? 'exp' : '' }); }

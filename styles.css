@@ -151,6 +151,9 @@ h2{font-size:18px;margin:22px 0 10px}
 .feedback details[open] summary:after{content:'−'}
 .feedback .oth{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
 .feedback .oth b{color:var(--muted);margin-right:6px}
+.feedback .rem{font-size:16.5px;line-height:1.5}
+.feedback .rem~.oth b:not(.ol){color:inherit;margin:0}
+.feedback .rem~.origin{margin-top:10px}
 .tfwhy{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
 .tfwhy b{color:var(--text)}
 .tfrow{flex-wrap:wrap}.tfrow .tfwhy{flex-basis:100%}
