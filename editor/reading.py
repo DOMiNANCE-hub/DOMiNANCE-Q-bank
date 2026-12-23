@@ -25,7 +25,7 @@ for ck, b in links.items():
 Path('data/reading.json').write_text(json.dumps({'about': 'Chapter titles, and sections [id, words] of each Breakdown. Built by editor/reading.py.',
                                                  'chapters': out}, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 # the reader keeps its definitions as a JavaScript object, so Node reads it
-js = show('glossary.js'); a = js.index('Object.freeze(') + len('Object.freeze('); b = js.index('\n  });', a) + 4
+js = show('glossary.js'); a = js.index('const terms = '); a = js.index('{', a); b = js.index('\n  }', a) + 4
 raw = json.loads(subprocess.run(['node', '-e', 'process.stdin.setEncoding("utf8");let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.stringify(require("vm").runInNewContext("("+s+")"))))'],
                                 input=js[a:b], check=True, capture_output=True, text=True).stdout)
 terms = {}
