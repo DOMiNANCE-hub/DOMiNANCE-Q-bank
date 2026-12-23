@@ -11,6 +11,8 @@
 
 Transparent WebP, up to 60 KB for landing and 15 KB for reaction. All frames of one slot must share size, position and scale, so a blink does not jump.
 
+Agent DMC is shown as the peregrine falcon in `img/agents/dmc/`, approved as a temporary look. It has the `idle` picture only, so every other state uses it. Agent NOX has no art yet and is not shown anywhere.
+
 States: `idle` (required), `blink`, `glasses`, `arrive`, `approve`, `encourage`, `milestone`, `results`. A missing state uses `idle`. With no `idle`, or when a file fails, a name badge stands in the same space.
 
 Rules in code: nothing in simulations, nothing before marking, nothing that moves during a question, all art hidden from screen readers, no movement with reduced motion, at most three blinks after a page opens. Agent DMC turned off removes the landing figure, the comments and the result line. After three misses in a row a practical next step stands under the line.

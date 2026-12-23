@@ -162,6 +162,8 @@
     hold: () => holdQuiz() || !!(window.DQCards && window.DQCards.hold()),
     // the tab an address belongs to when it is opened from outside; '' keeps the tab in use
     tabFor: h => { const v = parseHash(h).view; return TABS.some(t => t.id === v) ? v : ['check', 'summary', 'revise', 'gs'].includes(v) ? 'study' : ['topics', 'bank'].includes(v) ? 'qbank' : ['quiz', 'results', 'review', 'sc', 'px'].includes(v) ? '' : 'home'; },
+    // the tab that owns a page Home can open. Home keeps course browsing, the topic panel, Profile, Settings and My Progress
+    owner: h => { const r = parseHash(h), v = r.view; return TABS.some(t => t.id === v) ? v : ['check', 'summary', 'revise'].includes(v) || (v === 'gs' && r.gs !== 'recall') || (v === 'quiz' && S.attempt && S.attempt.check) ? 'study' : ['topics', 'bank', 'gs', 'quiz', 'results', 'review', 'sc', 'px'].includes(v) ? 'qbank' : 'home'; },
     preview: t => snaps[t] || wrap(t === 'home' ? '<div class="topbar"></div>' : '<header class="topbar"><h1 class="tabtitle">' + TABS.find(x => x.id === t).label + '</h1></header>'),
     show: how => route(how)
   });
@@ -235,9 +237,9 @@
   async function route(how) {
     if (!S.catalog) return; // still loading; boot starts navigation when ready
     stopTimer(); stopAdvance(); if (window.DQSC) window.DQSC.stop(); if (window.DQPrac) window.DQPrac.stop(); if (window.DOMMarks) window.DOMMarks.close();
-    const was = S.route, entry = nav.entry(), r = parseHash(entry.h), shown = $app.querySelector(':scope > .wrap');
-    if (how === 'tab' && was && shown && S.shownTab) snaps[S.shownTab] = shown.outerHTML.replace(/ id="[^"]*"/g, '');
-    S.shownTab = nav.tab();
+    const was = S.route, entry = nav.entry(), r = parseHash(entry.h), shown = $app.querySelector(':scope > .wrap'), under = shown || $app.querySelector(':scope > [inert] > .wrap');
+    if ((how === 'tab' || how === 'visit') && was && under && S.shownTab && !S.shownVisit) snaps[S.shownTab] = under.outerHTML.replace(/ id="[^"]*"/g, '');
+    S.shownTab = nav.tab(); S.shownVisit = nav.visiting();
     S.sheet = entry.sheet || null; S.inlineErr = '';
     const mine = myYear();
     if (['progress', 'profile', 'settings', 'revise', 'bank'].includes(r.view) || TABS.some(t => t.id === r.view)) {
@@ -253,11 +255,11 @@
     if (r.view === 'courseSemesters') { swap(baseHash(Object.assign({}, r, { courseSem: courseSemOf(r) }), 'course')); return; }
     if (r.view === 'qbank') lastBank(r);
     if (r.course && r.courseSem) store.set(semKey(r), r.courseSem);
-    if (r.view === 'topics') putBank(r.year, { c: r.course, coll: r.coll });
+    if (r.view === 'topics' && !nav.visiting()) putBank(r.year, { c: r.course, coll: r.coll, cs: r.courseSem }); // a page Home opened leaves the Q Bank's own filters alone
     // a sheet or panel slides over its page, so the page keeps its place underneath
     const base = v => v === 'course' || v === 'topic';
     S.still = how === 'stay' || (!!was && ((base(was.view) && base(r.view) && courseKeyOf(was) === courseKeyOf(r)) || (S.curHash === entry.h && how !== 'tab')));
-    S.focusBack = was && was.view === 'topic' && r.view === 'course' ? was.topic : '';
+    S.focusBack = r.view !== 'course' ? '' : was && was.view === 'topic' ? was.topic : how === 'back' && entry.from ? parseHash(entry.from).topic || '' : ''; if (r.view === 'course') delete entry.from;
     S.curHash = entry.h;
     S.route = r;
     if (r.course) {
@@ -316,7 +318,7 @@
     if (S.focusBack) { const el = document.querySelector('[data-topic="' + CSS.escape(S.focusBack) + '"]'); if (el) el.focus({ preventScroll: true }); }
     if (S.afterRoute) S.afterRoute();
     if (r.year && (r.view === 'home' || r.view === 'qbank')) prefetchCourses(r);
-    if (r.view === 'quiz') { try { sessionStorage.setItem('dq.live', slotOf(S.attempt)); } catch (e) { } Promise.all([loadStudyLinks(), loadLearn()]).catch(() => {}); startTimer(); }
+    if (r.view === 'quiz') { S.autoResumed = false; try { sessionStorage.setItem('dq.live', slotOf(S.attempt)); } catch (e) { } Promise.all([loadStudyLinks(), loadLearn()]).catch(() => {}); startTimer(); }
   }
 
   /* ---------- data loading + normalisation ---------- */
@@ -444,7 +446,7 @@
   function lastBank(r) {
     const y = yearById(r.year), sem = semOf(y), b = bankOf(r.year), c = coursesFor(y, sem).find(x => x.id === b.c && x.status === 'live'); if (!c) return;
     Object.assign(r, { sem: sem ? sem.id : undefined, course: c.id, coll: c.quizzes ? undefined : b.coll === 'curated' ? 'curated' : 'past' });
-    if (c.semesters) r.courseSem = courseSemOf(r);
+    if (c.semesters) { const own = c.semesters.find(s => s.id === b.cs); r.courseSem = own ? own.id : courseSemOf(r); if (!own) putBank(r.year, { cs: r.courseSem }); }
   }
 
   /* ---------- shared chrome ---------- */
@@ -976,9 +978,13 @@
     return (mix ? shuffle(list) : list).map(q => q.id);
   }
   // Opens the sheet over whatever is showing. The course may not be loaded yet, for example from Home.
+  // From Home it opens in the Q Bank, over that course's questions.
   function openSetup(r, what) {
     const to = { year: r.year, sem: r.sem, course: r.course, courseSem: r.courseSem, coll: r.coll };
-    loadCourseOnce(courseKeyOf(to), courseObj(to)).then(() => nav.sheet(Object.assign({ kind: 'setup', r: to, sel: [], papers: [], count: 'all', custom: '', filter: 'all', timer: 'off', timerMin: 30 }, what))).catch(() => toast('Questions could not load. Check your connection.'));
+    loadCourseOnce(courseKeyOf(to), courseObj(to)).then(() => {
+      const sheet = Object.assign({ kind: 'setup', r: to, sel: [], papers: [], count: 'all', custom: '', filter: 'all', timer: 'off', timerMin: 30 }, what);
+      if (nav.tab() === 'home') nav.visit('qbank', { h: baseHash(to, 'topics'), over: true, sheet }); else nav.sheet(sheet);
+    }).catch(() => toast('Questions could not load. Check your connection.'));
   }
   const setupMix = sh => sh.papers.length ? !!sh.shuffle : getPrefs().shuffle;
   function setupCount(sh, n) { const v = sh.count === 'all' ? n : sh.count === 'custom' ? /^\d+$/.test(String(sh.custom).trim()) ? +sh.custom : NaN : sh.count; return v >= 1 && v <= n ? v : 0; }
@@ -1821,7 +1827,7 @@
   document.addEventListener('click', e => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest('a[href]'); if (!a || a.target) return;
-    if (a.dataset.read != null || a.matches('.gl-learn')) { nav.leaving(); return; }
+    if (a.dataset.read != null || a.matches('.gl-learn')) { const h = nav.leaving(); a.setAttribute('href', a.getAttribute('href').replace(/\?back=[^#&]*/, '?back=' + encodeURIComponent(h))); return; }
     const h = a.getAttribute('href'); if (h[0] !== '#' || h[1] !== '/' || !S.catalog) return;
     if (a.dataset.a && !a.dataset.tab) return; // has its own action below
     e.preventDefault(); if (a.dataset.tab) nav.tap(a.dataset.tab); else go(h);
@@ -1835,7 +1841,7 @@
       case 'back': e.preventDefault(); nav.back(el.getAttribute('href')); break;
       case 'swapto': e.preventDefault(); if (!el.hasAttribute('aria-current')) go(el.getAttribute('href'), { replace: true }); break;
       case 'go': go(el.dataset.k); break;
-      case 'read': nav.leaving(); location.href = el.dataset.k; break;
+      case 'read': location.href = el.dataset.k.replace(/\?back=[^#&]*/, '?back=' + encodeURIComponent(nav.leaving())); break;
       case 'scgo': go('#/sc/run'); break;
       case 'sheet': if (el.dataset.v === 'bell') store.set('dq.bell', bellNow().mark); nav.sheet({ kind: el.dataset.v, ck: el.dataset.k }); break;
       case 'appearance': nav.sheet({ kind: 'appearance' }); break;
@@ -1856,13 +1862,13 @@
       case 'setsound': SND.set(el.checked); if (el.checked) { SND.unlock(); SND.play('ok'); } break;
       case 'resetlook': setTheme('system'); Object.keys(LOOK).forEach(k => setLook(k, '')); SND.set(true); render(); toast('Defaults restored. Your progress is unchanged.'); break;
       case 'quick': { const q = QUICK[r.year]; openSetup({ year: r.year, sem: q.sem, course: q.course, coll: q.coll }, { sel: [q.topic] }); break; } // straight to the setup sheet for the suggested topic
-      case 'bankcourse': putBank(r.year, { c: el.dataset.v }); Object.assign(nav.ui(), { picking: false, sel: [], selp: [], open: null, sub: null }); route('stay'); break;
+      case 'bankcourse': putBank(r.year, { c: el.dataset.v, cs: undefined }); Object.assign(nav.ui(), { picking: false, sel: [], selp: [], open: null, sub: null }); route('stay'); break;
       case 'csem': {
         if (el.getAttribute('aria-pressed') === 'true') break;
-        store.set(semKey(r), el.dataset.v); Object.assign(nav.ui(), { sel: [], selp: [], open: null, sub: null });
+        store.set(semKey(r), el.dataset.v); if (r.view === 'qbank') putBank(r.year, { cs: el.dataset.v }); Object.assign(nav.ui(), { sel: [], selp: [], open: null, sub: null });
         if (r.view === 'qbank') route('stay'); else go(baseHash(Object.assign({}, r, { courseSem: el.dataset.v, sys: undefined }), r.view === 'topics' ? 'topics' : 'course'), { replace: true }); break;
       }
-      case 'bankcoll': putBank(r.year, { coll: el.dataset.v }); if (r.view === 'topics') go(baseHash(Object.assign({}, r, { coll: el.dataset.v, sys: undefined }), 'topics'), { replace: true, ui: nav.ui() }); else { r.coll = el.dataset.v; render(); } break;
+      case 'bankcoll': if (r.view !== 'topics' || !nav.visiting()) putBank(r.year, { coll: el.dataset.v }); if (r.view === 'topics') go(baseHash(Object.assign({}, r, { coll: el.dataset.v, sys: undefined }), 'topics'), { replace: true, ui: nav.ui() }); else { r.coll = el.dataset.v; render(); } break;
       case 'bankview': putBank(r.year, { view: el.dataset.v }); render(); break;
       case 'opentopic': openSetup(r, { sel: [el.dataset.id] }); break;
       case 'openpaper': openSetup(r, { papers: [el.dataset.id] }); break;

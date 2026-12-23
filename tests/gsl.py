@@ -106,7 +106,7 @@ def companions(b, w):
         else: a.tap('setdmc', f'[data-v="{mode}"]')
         a.go('#/qbank'); expect(p.locator('.ag-landing')).to_have_count(0 if mode == 'off' else 1); a.fits(); assert mode == 'off' or p.locator('.ag-landing').get_attribute('aria-hidden') == 'true'; a.done()
     # new art changes the picture and nothing else on the page
-    box = "()=>[...document.querySelectorAll('.qland,.cover,.tabbar')].map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round)})"; a = App(b, w); a.go('#/qbank'); before = a.p.evaluate(box); a.done()
+    box = "()=>[...document.querySelectorAll('.qland,.cover,.tabbar')].map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round)})"; a = App(b, w); a.go('#/qbank'); before = a.p.evaluate(box); im = a.p.locator('.ag-landing img'); expect(im).to_have_attribute('src', './img/agents/dmc/landing.webp'); a.p.wait_for_function("()=>document.querySelector('.ag-landing img').naturalWidth===495"); expect(a.p.locator('.agbadge')).to_have_count(0); a.done()
     m = json.load(open('data/agents.json')); m['agents']['dmc']['art'] = {'landing': {'idle': './img/nova/nova.webp', 'blink': './img/nova/nova.webp?b'}, 'reaction': {'idle': './img/nova/wink.webp'}}
     for body, img in ((m, 1), ({**m, 'agents': {**m['agents'], 'dmc': {**m['agents']['dmc'], 'art': {'landing': {'idle': './img/none.webp'}, 'reaction': {}}}}}, 0)):
         a = App(b, w); a.p.route('**/data/agents.json', lambda r, _q, b=body: r.fulfill(json=b)); a.go('#/qbank'); a.p.wait_for_timeout(400); expect(a.p.locator('.ag-landing img')).to_have_count(img); expect(a.p.locator('.agbadge')).to_have_count(1 - img); assert a.p.evaluate(box) == before; a.done()

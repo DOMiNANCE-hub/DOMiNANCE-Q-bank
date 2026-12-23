@@ -56,9 +56,9 @@ def run(browser, width):
     assert p.evaluate('document.activeElement.dataset.topic') == topic, 'focus returns to the topic'
     p.locator(f'[data-topic="{topic}"]').click(); p.locator('.topicsheet').wait_for(); system(); at(P, 'Home'); y(place)
     p.locator(f'[data-topic="{topic}"]').click(); p.locator('.topicsheet [data-a="topicgo"]').first.click(); p.locator('[data-a="start"]').wait_for()
-    system(); expect(p.locator('.setupsheet')).to_have_count(0); at(f'{P}/study/{topic}'); system(); at(P, 'Home'); y(place); assert opened() == was
+    system(); expect(p.locator('.setupsheet')).to_have_count(0); at(P, 'Home'); y(place); assert opened() == was
     p.locator(f'[data-topic="{topic}"]').click(); p.locator('.topicsheet [data-a="topicgo"]').first.click(); p.locator('[data-a="start"]').click(); p.locator('.qstem').wait_for()
-    p.locator('[data-a="exit"]').click(); at(f'{P}/study/{topic}'); system(); at(P, 'Home'); y(place); assert opened() == was
+    p.locator('[data-a="exit"]').click(); at(P, 'Home'); y(place); assert opened() == was
     # the Home visit did not disturb the Q Bank, and each tab keeps its own place
     tab('Q Bank'); at('#/qbank', 'Q Bank'); p.locator('.cover', has_text='Biochemistry').click(); p.locator('[data-a="csem"][data-v="sem2"]').click(); p.locator('[data-a="bankcoll"][data-v="curated"]').click(); p.locator('.tlist button').nth(1).click(); p.locator('.setupsheet').wait_for(); system(); expect(p.locator('.setupsheet')).to_have_count(0)
     tab('Study'); at('#/study', 'Study'); p.evaluate('scrollTo(0,500)'); p.wait_for_timeout(60); s = p.evaluate('scrollY')
@@ -79,12 +79,12 @@ def run(browser, width):
     p.locator('.tlist a', has_text='The Cardiac Cycle').click(); p.locator('.srcs a').first.click(); p.locator('h1', has_text='reader').wait_for(); p.locator('#up').click(); p.wait_for_timeout(700); at(P + '/summary/cardiac-cycle'); system(); at('#/study', 'Study'); expect(p.locator('.cats [aria-pressed="true"]')).to_have_text('Summaries')
     system(); p.wait_for_timeout(300); assert '/breakdowns/' not in p.url; expect(p.locator('.tabbar')).to_have_count(1) # not back into the reader
     tab('Home') if p.evaluate('location.hash') != '#/home' else None; at('#/home', 'Home')
-    p.goto(root + P + '/study/cardiac-cycle'); p.locator('.topicsheet a[data-read]').first.click(); p.locator('h1', has_text='reader').wait_for(); p.go_back(); at(P + '/study/cardiac-cycle', 'Home'); expect(p.locator('.topicsheet')).to_be_visible(); system(); at(P, 'Home'); expect(p.locator('.topicsheet')).to_have_count(0)
+    p.goto(root + P + '/study/cardiac-cycle'); p.locator('.topicsheet a[data-read]').first.click(); p.locator('h1', has_text='reader').wait_for(); p.go_back(); at(P, 'Home'); expect(p.locator('.topicsheet')).to_have_count(0)
     # sheets are a step too
     tab('Home'); at('#/home'); p.locator('.bell').click(); expect(p.locator('.sheet')).to_have_count(1); system(); expect(p.locator('.sheet')).to_have_count(0); at('#/home', 'Home')
     p.locator('.avatar').click(); at('#/profile', 'Home'); p.locator('.tile', has_text='Settings').click(); at('#/settings', 'Home'); system(); at('#/profile', 'Home'); up(); at('#/home', 'Home')
     # The practicals sit inside Anatomy
-    p.locator('.mc', has_text='Anatomy').click(); p.locator('.tile', has_text='Anatomy practicals').click(); at('#/hb2/anatomy/sc', 'Home'); up(); at('#/hb2/anatomy', 'Home')
+    p.locator('.mc', has_text='Anatomy').click(); p.locator('.tile', has_text='Anatomy practicals').click(); at('#/hb2/anatomy/sc', 'Q Bank'); up(); at('#/hb2/anatomy', 'Home')
     ctx.close()
 
     # a direct link opened cold is honoured and has a way up; a plain opening starts on Home

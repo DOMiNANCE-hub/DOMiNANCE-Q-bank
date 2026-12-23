@@ -3,7 +3,7 @@
   "_about": "Pictures for the study companions. Replace art here only: no code names a picture. See docs/companions.md.",
   "slots": { "landing": { "w": 495, "h": 602 }, "reaction": { "w": 240, "h": 240 } },
   "agents": {
-    "dmc": { "name": "Agent DMC", "badge": "DMC", "place": "qbank", "art": { "landing": {}, "reaction": {} } },
+    "dmc": { "name": "Agent DMC", "badge": "DMC", "place": "qbank", "art": { "landing": { "idle": "./img/agents/dmc/landing.webp" }, "reaction": { "idle": "./img/agents/dmc/reaction.webp" } } },
     "nova": { "name": "Agent NOVA", "badge": "NOVA", "place": "flashcards", "art": { "landing": { "idle": "./img/nova/nova.webp" }, "reaction": { "idle": "./img/nova/wink.webp" } } },
     "nox": { "name": "Agent NOX", "badge": "NOX", "place": "arena", "art": { "landing": {}, "reaction": {} } }
   }

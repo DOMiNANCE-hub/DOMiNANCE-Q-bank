@@ -179,7 +179,7 @@
     const r = D.route(), v = el.dataset.v, redraw = () => { D.render(); window.scrollTo(0, 0); }, x = mem().run, setup = (sel, label) => D.openSetup(Object.assign({}, r, { coll: 'curated' }), { sel, count: 10, label });
     switch (act) {
       case 'gslesson': if (x && x.kind === 'lesson' && !x.end && !v) { D.nav.go(here(r) + '/lesson'); break; } lesson(r, v); if (r.view === 'gs' && r.gs === 'lesson') redraw(); break;
-      case 'gsbank': store.set('dq.qbank.' + r.year, Object.assign(store.get('dq.qbank.' + r.year, {}) || {}, { c: r.course, coll: 'curated' })); D.nav.open('qbank'); break;
+      case 'gsbank': if (D.nav.tab() === 'home') { D.nav.go(here(r) + '/curated'); break; } store.set('dq.qbank.' + r.year, Object.assign(store.get('dq.qbank.' + r.year, {}) || {}, { c: r.course, coll: 'curated', cs: undefined })); D.nav.open('qbank'); break;
       case 'gspractise': setup([v]); break;
       case 'gsident': setup(D.currentData().topics.filter(t => t.sys === 'signs').map(t => t.id), 'All signs'); break;
       case 'gstheory': setup(D.currentData().topics.filter(t => t.sys === 'theory').map(t => t.id), 'All theory'); break;
