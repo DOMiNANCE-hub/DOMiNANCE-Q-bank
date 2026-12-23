@@ -54,6 +54,7 @@
       (o.which === 'new' ? !(r[s.id] || {}).n : o.which === 'missed' ? r[s.id] && (r[s.id].ok === 0 || r[s.id].self === 1) : o.which === 'saved' ? sv[s.id] : true));
   }
   async function ready(r) {
+    if (D.pack && navigator.serviceWorker && navigator.serviceWorker.controller) { D.pack('gross'); D.pack('micro'); }
     await D.script('stage.js', () => window.DQStage);
     if (r.pr === 'run') { P.run = store.get(RUN, null); if (!P.run) return false; await load(P.run.d); P.run.ids = P.run.ids.filter(id => st(P.run.d, id)); if (!P.run.ids.length) { store.del(RUN); return false; } P.at = -1; return true; }
     if (r.pr) { const a = store.get(ATT + r.att, null); if (!a) return false; await load(a.d); a.ids = a.ids.filter(id => st(a.d, id)); P.last = a; return true; }

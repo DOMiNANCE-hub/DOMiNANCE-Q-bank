@@ -650,7 +650,7 @@
     const y = yearById(r.year), pick = (act, v, label, on, off) => '<button data-a="' + act + '" data-v="' + v + '" aria-pressed="' + on + '"' + (off ? ' disabled' : '') + '>' + label + '</button>';
     return wrap(crumbs([{ label: 'Profile', href: '#/profile' }, { label: 'Settings' }]) + '<h1>Settings</h1>' +
       '<div class="field"><span class="lbl">Class</span><div class="seg three">' + S.catalog.years.map(x => pick('setyear', x.id, esc(x.title) + (x.status === 'live' ? '' : '<small>Soon</small>'), x.id === y.id, x.status !== 'live')).join('') + '</div></div>' +
-      (y.semesters ? '<div class="field"><span class="lbl">Semester</span><div class="seg">' + y.semesters.map(s => pick('setsem', esc(s.id), esc(s.title), s.id === semOf(y).id)).join('') + '</div><p class="empty backsoon">Work from your other semester is kept and comes back when you switch.</p></div>' : '') + lookFields() + '<h2>Practice</h2>' + prefFields() + '<h2>Flashcards</h2><div class="tiles"><a class="tile" href="#/flashcards/settings">' + seal('cards', 'violet') + '<span class="txt"><b>Agent NOVA and reminders</b><small>Also vibration</small></span>' + I.chev + '</a></div>') + sheetHtml();
+      (y.semesters ? '<div class="field"><span class="lbl">Semester</span><div class="seg">' + y.semesters.map(s => pick('setsem', esc(s.id), esc(s.title), s.id === semOf(y).id)).join('') + '</div><p class="empty backsoon">Work from your other semester is kept and comes back when you switch.</p></div>' : '') + lookFields() + '<h2>Practice</h2>' + prefFields() + '<h2>Flashcards</h2><div class="tiles"><a class="tile" href="#/flashcards/settings">' + seal('cards', 'violet') + '<span class="txt"><b>Agent NOVA and reminders</b><small>Also vibration</small></span>' + I.chev + '</a></div><div id="packbox"></div>') + sheetHtml();
   }
   // A link to another class or semester. Honest about why it does not open, with the way to change it.
   function viewOther(r) {
@@ -1766,6 +1766,7 @@
     if (r.view === 'px') window.DQPrac.drawn(r);
     if (window.DQGSL) window.DQGSL.drawn(r);
     window.DQAgents.drawn();
+    if (r.view === 'settings') loadPacks().then(() => { const b = document.getElementById('packbox'); if (b && !b.firstChild) { b.innerHTML = window.DQPacks.panel(r.year); window.DQPacks.fill(); } }, () => {});
     if (r.view === 'summary' || r.view === 'revise') window.DQLearn.drawn(r);
     if (r.view === 'quiz') { runFx(); prefetchFigs(S.attempt); }
     if (r.view === 'results' && S.last && S.last.celebrate) {
@@ -1939,7 +1940,7 @@
       case 'toqbank': go('#/qbank'); break;
       case 'weaktopic': { const to = S.last.a.route, d = dataForAttempt(S.last.a), id = el.dataset.id, coll = ['past', 'curated'].includes(to.coll) ? to.coll : d.past.some(q => q.topic === id) ? 'past' : 'curated'; openSetup(Object.assign({}, to, { coll }), { sel: [id] }); break; }
       case 'savecard': saveCard(el.dataset.id); break;
-      default: if (act.indexOf('bk') === 0 && window.DQBank) window.DQBank.click(act, el); else if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('gs') === 0) loadGSL().then(() => window.DQGSL.click(act, el), () => toast('This could not load. Check your connection.')); else if (act.indexOf('px') === 0 && window.DQPrac) window.DQPrac.click(act, el); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el); else if (act.indexOf('ln') === 0 && window.DQLearn) window.DQLearn.click(act, el); else if (act.indexOf('st') === 0 && window.DQStudy) window.DQStudy.click(act, el);
+      default: if (act.indexOf('bk') === 0 && window.DQBank) window.DQBank.click(act, el); else if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('pk') === 0) window.DQPacks.click(act, el); else if (act.indexOf('gs') === 0) loadGSL().then(() => window.DQGSL.click(act, el), () => toast('This could not load. Check your connection.')); else if (act.indexOf('px') === 0 && window.DQPrac) window.DQPrac.click(act, el); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el); else if (act.indexOf('ln') === 0 && window.DQLearn) window.DQLearn.click(act, el); else if (act.indexOf('st') === 0 && window.DQStudy) window.DQStudy.click(act, el);
     }
   });
   // Close whatever is on top. Sheets opened over a page are a step in the tab, so closing one is a step back.
@@ -2020,7 +2021,7 @@
   }, { passive: true });
   document.addEventListener('pointerdown', () => SND.unlock(), { once: true });
   /* ---------- steeplechase module (sc.js, loaded on first use) ---------- */
-  const loadSC = () => script('sc.js', () => window.DQSC), loadPrac = () => script('practical.js', () => window.DQPrac), loadGSL = () => script('gsl.js', () => window.DQGSL);
+  const loadSC = () => script('sc.js', () => window.DQSC), loadPrac = () => script('practical.js', () => window.DQPrac), loadGSL = () => script('gsl.js', () => window.DQGSL), loadPacks = () => script('packs.js', () => window.DQPacks);
   async function scRefresh(first) {
     const r = S.route;
     if (first && !window.DQSC) $app.innerHTML = wrap('<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading Steeplechase…</div>');
@@ -2030,7 +2031,7 @@
   }
   // a Steeplechase run, its results and a repeat of it take each other's place, so Back leaves them together
   const scGo = h => go(h, { replace: /^#\/sc\//.test(h) && /^#\/sc\//.test(nav.entry().h) });
-  window.DQ = { script, courseHead, spread, currentData, choose, tally, loadGSL, DAY_GOAL, newId, isSaved, toggleSaved, saveBtn, openSetup, collName, answerHtml, explainHtml, hasExplain, stemHtml, figHtml, breakdownOf, recOf, mistakeIds, held: id => facultyHolds.has(id), classCourses: y => { const s = semOf(yearById(y)); return coursesFor(yearById(y), s).filter(c => c.status === 'live').flatMap(c => (c.semesters || [null]).map(x => courseKeyOf({ year: y, sem: s ? s.id : '', course: c.id, courseSem: x && x.id }))); }, courseFromKey, startWith: a => beginAttempt(a), scoreText, spent, qs, tree, subgroups, bubbleHtml, courseKeyOf, courseObj, loadCourseOnce, resumeSaved, buildAttempt, beginAttempt, saveKey, getSetup, sheetHtml: () => sheetHtml(), loadTerms, loadLinks: loadStudyLinks, loadBank, sawTerm, terms: () => S.terms || {}, loadTools: () => script('tools.js', () => window.DOMMarks), esc, nl, wrap, topbar, crumbs, trail, baseHash, go: scGo, nav, seal, norm, plural, readHref, readingNow, mineOnly, routeFromKey, courseRootObj, loadCards, state: () => S, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
+  window.DQ = { pack: id => loadPacks().then(() => window.DQPacks.auto(id), () => {}), script, courseHead, spread, currentData, choose, tally, loadGSL, DAY_GOAL, newId, isSaved, toggleSaved, saveBtn, openSetup, collName, answerHtml, explainHtml, hasExplain, stemHtml, figHtml, breakdownOf, recOf, mistakeIds, held: id => facultyHolds.has(id), classCourses: y => { const s = semOf(yearById(y)); return coursesFor(yearById(y), s).filter(c => c.status === 'live').flatMap(c => (c.semesters || [null]).map(x => courseKeyOf({ year: y, sem: s ? s.id : '', course: c.id, courseSem: x && x.id }))); }, courseFromKey, startWith: a => beginAttempt(a), scoreText, spent, qs, tree, subgroups, bubbleHtml, courseKeyOf, courseObj, loadCourseOnce, resumeSaved, buildAttempt, beginAttempt, saveKey, getSetup, sheetHtml: () => sheetHtml(), loadTerms, loadLinks: loadStudyLinks, loadBank, sawTerm, terms: () => S.terms || {}, loadTools: () => script('tools.js', () => window.DOMMarks), esc, nl, wrap, topbar, crumbs, trail, baseHash, go: scGo, nav, seal, norm, plural, readHref, readingNow, mineOnly, routeFromKey, courseRootObj, loadCards, state: () => S, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
     dayOf, tabHead, tabArt: id => tabArt(id), wordsMatch: (answer, given) => partOk({ kind: 'text', answer }, given),
     route: () => S.route, render: () => (S.route && S.route.view === 'sc' ? scRefresh(false) : render()) };
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => {

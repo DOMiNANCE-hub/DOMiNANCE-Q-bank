@@ -1,15 +1,15 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant start, even on slow data), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v197'; // v187 is used by two unmerged branches
+const CACHE = 'dq-v198'; // v187 is used by two unmerged branches
 const TOPICS = CACHE + '-topics';
 const IMAGE_CACHE = CACHE + '-images';
 const IMAGE_LIMIT = 240;
-const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './fc-core.js', './cards.js', './fc-edit.js', './bank.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './data/nova.json', './data/decks/index.json', './img/nova/nova.webp', './img/nova/wink.webp', './img/dmc/wink.webp', './img/dmc/smug.webp',
+const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './fc-core.js', './cards.js', './fc-edit.js', './bank.js', './agents.js', './mark.js', './stage.js', './practical.js', './gsl.js', './packs.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './data/nova.json', './data/decks/index.json', './img/nova/nova.webp', './img/nova/wink.webp', './data/agents.json',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 const DATA = [
-  './data/catalog.json', './data/steeplechase/past.json', './data/steeplechase/learn.json', './data/steeplechase/gross.json', './data/steeplechase/grossorig.json', './data/steeplechase/mcqopts.json', './data/steeplechase/mastery.json', './data/steeplechase/mock.json', './data/steeplechase/theory.json', './data/steeplechase/originals.json', './data/comments.json', './data/topic-groups.json', './data/topics.json',
+  './data/catalog.json', './data/practicals/gross.json', './data/practicals/gross-written.json', './data/practicals/micro.json', './data/practicals/micro-written.json', './data/comments.json', './data/topic-groups.json', './data/topics.json',
   './data/past-questions.json',
   './data/physiology/cvs-curated.json', './data/physiology/cvs-summaries.json', './data/physiology/cvs-checks.json',
   './data/anatomy/embryo-past.json', './data/anatomy/embryo-topics.json',
@@ -40,6 +40,7 @@ const DATA = [
   './data/physiology/resp-curated.json',
   './data/physiology/senses-past.json', './data/physiology/senses-topics.json',
   './data/physiology/senses-curated.json',
+  './data/gsl/signs.json', './data/gsl/sentences.json', './data/gsl/bank-topics.json', './data/gsl/bank-signs.json', './data/gsl/bank-theory-topics.json', './data/gsl/bank-theory.json',
   // first year
   './data/bmc/topics.json', './data/bmc/bmc-past.json', './data/bmc/bmc-curated.json',
   './data/cell-structure/topics.json', './data/cell-structure/cell-past.json', './data/cell-structure/cell-curated.json',
@@ -63,8 +64,17 @@ async function clearOld() {
   const olds = await Promise.all((await earlier()).map(async k => [k, (await (await caches.open(k)).keys()).length]));
   const keep = (olds.sort((a, b) => b[1] - a[1])[0] || [])[0];
   await Promise.all((await caches.keys()).filter(k => k.startsWith('dq-v') && ![CACHE, IMAGE_CACHE, TOPICS, keep].includes(k)).map(k => caches.delete(k)));
+  // Stations are withdrawn when a check finds them unsafe, so an earlier version's stations are never kept as a fallback.
+  if (keep) { const c = await caches.open(keep); await Promise.all((await c.keys()).filter(r => /\/(data\/(steeplechase|practicals)|img\/sc)\//.test(new URL(r.url).pathname)).map(r => c.delete(r))); }
+}
+// Offline packs (packs.js) live in caches of their own that no release clears. The first match is the last complete version,
+// because the files of an unfinished update are always added after it.
+async function packed(req) {
+  const p = new URL(req.url).pathname, ids = /^\/(img|data)\/gsl\//.test(p) ? ['gsl'] : /^\/(img\/sc|data\/practicals)\//.test(p) ? ['gross', 'micro'] : [];
+  for (const id of ids) if (await caches.has('dq-pack-' + id)) { const hit = await (await caches.open('dq-pack-' + id)).match(req, { ignoreSearch: true }); if (hit) return hit; }
 }
 async function lastCopy(req) {
+  const pack = await packed(req); if (pack) return pack;
   if (new URL(req.url).pathname.includes('/data/')) for (const k of await earlier()) { const hit = await (await caches.open(k)).match(req, { ignoreSearch: true }); if (hit) return hit; }
   return new Response('Unavailable offline', { status: 503 });
 }
@@ -123,7 +133,7 @@ async function saveItem(path) {
 async function specimenImage(req, url) {
   const c = await caches.open(IMAGE_CACHE);
   const key = url.origin + url.pathname;
-  const hit = await caches.match(key, {cacheName: TOPICS}) || await c.match(key);
+  const hit = await caches.match(key, {cacheName: TOPICS}) || await packed(req) || await c.match(key);
   if (hit && !url.searchParams.has('r')) return hit;
   try {
     const r = await fetch(req);
@@ -141,11 +151,12 @@ async function specimenImage(req, url) {
 self.addEventListener('notificationclick', e => { e.notification.close(); const to = './' + ((e.notification.data || {}).to || ''); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : self.clients.openWindow(to))); });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/breakdowns/') || url.pathname.endsWith('reports.html') || (url.pathname.startsWith('/data/') && url.searchParams.has('reportReview'))) return;
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/breakdowns/') || url.pathname.endsWith('reports.html') || url.pathname.startsWith('/data/packs/') || url.searchParams.has('h') || (url.pathname.startsWith('/data/') && url.searchParams.has('reportReview'))) return;
   // Keep protected preview behavior unchanged; production can cache visited specimen images.
   if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) {
-    if (supportsPhotos() && url.pathname.startsWith('/img/sc/')) e.respondWith(specimenImage(req, url));
-    else if (url.pathname.startsWith('/icons/') || url.pathname.startsWith('/img/hb1/') || url.pathname.startsWith('/img/dmc/') || url.pathname.startsWith('/img/nova/')) e.respondWith(caches.open(CACHE).then(c => savedFirst(req,c)));
+    if (url.pathname.startsWith('/img/gsl/')) e.respondWith(packed(req).then(hit => hit || fetch(req)));
+    else if (supportsPhotos() && url.pathname.startsWith('/img/sc/')) e.respondWith(specimenImage(req, url));
+    else if (url.pathname.startsWith('/icons/') || url.pathname.startsWith('/img/hb1/') || url.pathname.startsWith('/img/agents/') || url.pathname.startsWith('/img/nova/')) e.respondWith(caches.open(CACHE).then(c => savedFirst(req,c)));
     return;
   }
     // Everything (page, app code, catalog, questions) opens from the saved copy at once and is refreshed in the

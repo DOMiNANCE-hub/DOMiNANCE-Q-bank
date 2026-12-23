@@ -1339,3 +1339,6 @@ body[data-view="gs"] .qnav{position:fixed;left:0;right:0;bottom:0;z-index:13;dis
 @media(max-width:359px){.qland{grid-template-columns:minmax(0,1fr) 84px;gap:8px}.agbadge b{font-size:20px}}
 @media(prefers-reduced-motion:no-preference){:root:not([data-motion="reduce"]) .agent.arrive{animation:ag-arrive .5s cubic-bezier(.2,.8,.3,1)}:root:not([data-motion="reduce"]) .agent:is([data-state="approve"],[data-state="milestone"]){animation:ag-nod .5s ease-out .15s}}
 @keyframes ag-arrive{from{transform:translateY(24%);opacity:0}}@keyframes ag-nod{45%{transform:translateY(4px) rotate(-3deg)}}
+
+/* ---------- Storage & Downloads ---------- */
+.packs{list-style:none;margin:0 0 12px;padding:0;border:1px solid var(--edge);border-radius:18px;background:var(--card);overflow:hidden}.packs li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px}.packs li+li{border-top:1px solid var(--edge)}.packs .txt{flex:1 1 180px;min-width:0;display:grid;gap:2px}.packs small{font-size:13px;color:var(--muted);line-height:1.4}.pkb{display:flex;gap:8px}.pkb .btn{min-height:44px;padding:8px 14px}
