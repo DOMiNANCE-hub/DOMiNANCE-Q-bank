@@ -85,16 +85,19 @@
     const words = order.filter(id => courses(y).includes(terms[id].c) && norm(terms[id].t).includes(q)).slice(0, 12);
     return (texts.length ? '<h2>Breakdowns</h2><ol class="tlist boxed">' + texts.map(x => x.html).join('') + '</ol>' : '') + (words.length ? '<h2>Glossary</h2><ul class="terms">' + words.map(termRow).join('') + '</ul>' : '') || '<p class="empty">Nothing matches “' + esc(ui().q) + '”.</p>';
   }
-  function nothing() {
+  // A course with its own study pages inside the app, such as Sign Language, opens from here even when there is nothing to read.
+  const modules = y => D.classCourses(y).map(D.routeFromKey).filter(r => (D.courseRootObj(r) || {}).module).map(r => '<a class="tile modtile" href="' + D.baseHash(r, 'course') + '">' + seal('hand', 'gold') + '<span class="txt"><b>' + esc(D.courseRootObj(r).title) + '</b><small>Learn signs, sentences and theory</small></span>' + I.chev + '</a>').join('');
+  function nothing(y) {
+    const m = modules(y); if (m) return '<div class="tiles">' + m + '</div><p class="empty">Breakdowns, Summaries and the Glossary for your other courses have not been released yet. Their questions and explanations are in the <a href="#/qbank">Q Bank</a>.</p>';
     return '<section class="soonbox">' + seal('study', 'blue') + '<h2>Nothing to read here yet</h2><p>Breakdowns, Summaries and the Glossary have not reached your class and semester. Your questions and their explanations are ready.</p><a class="btn primary" href="#/qbank">Open the Q Bank</a><a class="btn" href="#/flashcards">Open Flashcards</a></section>';
   }
   function view(r) {
     const y = r.year, all = courses(y), u = ui(), c = cat(), ck = chosen(y);
-    if (!all.length || !S().reading) return wrap(tabHead('Study', '<span></span>') + (all.length ? '<p class="banner">The reading list could not load. Check your connection and refresh.</p>' : nothing()));
+    if (!all.length || !S().reading) return wrap(tabHead('Study', '<span></span>') + (all.length ? '<p class="banner">The reading list could not load. Check your connection and refresh.</p>' : nothing(y)));
     const head = tabHead('Study', '<span class="hbtns"><button class="iconbtn" data-a="stfind" aria-pressed="' + !!u.find + '" aria-label="Search Study">' + I.find + '</button><button class="iconbtn" data-a="stmarks" aria-pressed="' + !!u.marks + '" aria-label="Bookmarks">' + I.mark + '</button></span>');
     if (u.find) return wrap(head + box('stq', 'q', 'Search topics and terms', u.q) + '<div id="stout">' + found(y) + '</div>');
     if (u.marks) return wrap(head + bookmarks(y));
-    return wrap(head + '<div class="seg three cats" role="group" aria-label="Study">' + CATS.map(([v, l]) => '<button data-a="stcat" data-v="' + v + '" aria-pressed="' + (c === v) + '">' + l + '</button>').join('') + '</div>' +
+    return wrap(head + '<div class="seg three cats" role="group" aria-label="Study">' + CATS.map(([v, l]) => '<button data-a="stcat" data-v="' + v + '" aria-pressed="' + (c === v) + '">' + l + '</button>').join('') + '</div>' + (c === 'read' ? modules(y) : '') +
       (c === 'gloss' ? box('stgq', 'gq', 'Search terms', u.gq) + picker(all, u.gc || '', true) + '<div id="stout">' + glossList(y) + '</div>'
         : picker(all, ck) + (c === 'read' ? reading(y) : revision(y)) + sections(ck))) + (c === 'sum' && u.sel ? dock() : '');
   }

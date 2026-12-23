@@ -194,7 +194,29 @@
        "id": "gsl-1",
        "title": "Ghanaian Sign Language I",
        "icon": "hand",
-       "status": "soon"
+       "status": "live",
+       "module": "gsl",
+       "collSub": {
+        "curated": "Drawings and theory from the course book"
+       },
+       "systems": [
+        {
+         "id": "signs",
+         "title": "Sign Identification",
+         "topics": "data/gsl/bank-topics.json",
+         "curated": [
+          "data/gsl/bank-signs.json"
+         ]
+        },
+        {
+         "id": "theory",
+         "title": "Theory",
+         "topics": "data/gsl/bank-theory-topics.json",
+         "curated": [
+          "data/gsl/bank-theory.json"
+         ]
+        }
+       ]
       }
      ]
     },

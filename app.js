@@ -106,7 +106,7 @@
   };
   // Practice preferences. They last until changed, here or in Settings. How many questions, the filter and the timer belong
   // to one session and always start again at All, All questions and Off.
-  const PREFS = { shuffle: true, markOn: 'tap', shuffleOpts: false, hideOpts: false, advance: false, xpo: true, dmc: 'normal' };
+  const PREFS = { shuffle: true, markOn: 'tap', shuffleOpts: false, hideOpts: false, advance: false, xpo: true, dmc: 'normal', showCat: false };
   function getPrefs() { const s = store.get('dq.setup', {}) || {}, o = {}; Object.keys(PREFS).forEach(k => { o[k] = typeof s[k] === typeof PREFS[k] ? s[k] : PREFS[k]; }); return o; }
   const setPref = (k, v) => store.set('dq.setup', Object.assign({}, store.get('dq.setup', {}), { [k]: v }));
   const getSetup = () => Object.assign({ timer: 'off', timerMin: 30 }, getPrefs());
@@ -148,7 +148,7 @@
   function navTab(r) {
     if (r.view === 'home') return r.year ? 'home' : '';
     if (r.view === 'flashcards') return window.DQCards && window.DQCards.full(r) ? '' : 'flashcards';
-    if (['quiz', 'results', 'review', 'check', 'summary', 'revise'].includes(r.view) || (r.view === 'sc' && r.scTop) || (r.view === 'px' && r.pr) || (['topics', 'qbank'].includes(r.view) && nav.ui().picking) || (r.view === 'bank' && nav.ui().sel) || (r.view === 'study' && nav.ui().sel)) return '';
+    if (['quiz', 'results', 'review', 'check', 'summary', 'revise'].includes(r.view) || (r.view === 'sc' && r.scTop) || (r.view === 'px' && r.pr) || (r.view === 'gs' && ['lesson', 'recall'].includes(r.gs)) || (r.view === 'gs' && r.gs === 'sentences' && r.id) || (['topics', 'qbank'].includes(r.view) && nav.ui().picking) || (r.view === 'bank' && nav.ui().sel) || (r.view === 'study' && nav.ui().sel)) return '';
     return nav.tab();
   }
   function navHtml(tab) {
@@ -161,7 +161,7 @@
     covers: h => parseHash(h).view === 'topic', base: h => h.replace(/\/study\/[^/]+$/, ''),
     hold: () => holdQuiz() || !!(window.DQCards && window.DQCards.hold()),
     // the tab an address belongs to when it is opened from outside; '' keeps the tab in use
-    tabFor: h => { const v = parseHash(h).view; return TABS.some(t => t.id === v) ? v : ['check', 'summary', 'revise'].includes(v) ? 'study' : ['topics', 'bank'].includes(v) ? 'qbank' : ['quiz', 'results', 'review', 'sc', 'px'].includes(v) ? '' : 'home'; },
+    tabFor: h => { const v = parseHash(h).view; return TABS.some(t => t.id === v) ? v : ['check', 'summary', 'revise', 'gs'].includes(v) ? 'study' : ['topics', 'bank'].includes(v) ? 'qbank' : ['quiz', 'results', 'review', 'sc', 'px'].includes(v) ? '' : 'home'; },
     preview: t => snaps[t] || wrap(t === 'home' ? '<div class="topbar"></div>' : '<header class="topbar"><h1 class="tabtitle">' + TABS.find(x => x.id === t).label + '</h1></header>'),
     show: how => route(how)
   });
@@ -195,6 +195,7 @@
         r.courseSem = courseSem.id; i++;
       }
     }
+    if (r.course && (courseRootObj(r) || {}).module && ['learn', 'lesson', 'sentences', 'theory', 'recall'].includes(seg[i])) { r.view = 'gs'; r.gs = seg[i]; r.id = seg[i + 1] || ''; return r; }
     if (r.course && (courseRootObj(r) || {}).quizzes) return r; // weekly-quiz courses have one screen, no topic list or setup
     if (seg[i] === 'study') { if (seg[i + 1]) { r.view = 'topic'; r.topic = seg[i + 1]; } return r; } // .../study was the topic list, now the course page itself
     if ((seg[i] === 'check' || seg[i] === 'summary') && seg[i + 1]) { r.view = seg[i]; r.topic = seg[i + 1]; return r; }
@@ -290,6 +291,10 @@
       await Promise.all(recordedCourses(r.year).map(ck => loadCourseOnce(ck, courseObj(routeFromKey(ck))).catch(() => null)));
       if (S.route !== r) return;
     }
+    if ((r.course && (courseRootObj(r) || {}).module) || (r.view === 'progress' && store.get('dq.gsl', null))) {
+      try { await loadGSL(); await window.DQGSL.ready(r); } catch (e) { if (S.route === r && r.view !== 'progress') $app.innerHTML = wrap(crumbs([{ label: 'Study', href: '#/study' }, { label: '' }]) + '<p class="banner">Sign Language could not load. Check your connection and try again.</p>'); if (r.view !== 'progress') return; }
+      if (S.route !== r) return;
+    }
     if (r.view === 'px') {
       let ok = false; if (!window.DQPrac) $app.innerHTML = wrap('<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading practicals…</div>');
       try { await loadPrac(); ok = await window.DQPrac.ready(r); } catch (e) { if (S.route === r) { $app.innerHTML = wrap(crumbs([{ label: 'Q Bank', href: '#/qbank' }, { label: '' }]) + '<p class="banner">Practicals could not load. Check your connection and try again.</p>'); } return; }
@@ -305,7 +310,7 @@
     }
     if ((r.view === 'results' || r.view === 'review') && !(await lastResult(r.att))) { if (S.route === r) nav.back('#/qbank'); return; }
     if (S.route !== r) return;
-    if (r.view === 'results' || r.view === 'review') { await Promise.all([loadStudyLinks(), loadLearn()]).catch(() => {}); if (S.route !== r) return; }
+    if (r.view === 'results' || r.view === 'review') { await Promise.all([loadStudyLinks(), loadLearn(), dataForAttempt(S.last.a).tells ? loadGSL() : 0]).catch(() => {}); if (S.route !== r) return; }
     render();
     nav.settled(['summary', 'revise'].includes(r.view) ? window.DQLearn.place(r, entry.y, S.still || !!entry.sheet) : entry.y);
     if (S.focusBack) { const el = document.querySelector('[data-topic="' + CSS.escape(S.focusBack) + '"]'); if (el) el.focus({ preventScroll: true }); }
@@ -353,7 +358,7 @@
       const [topics, pastFiles, curFiles, checkFiles] = files[si];
       topics.sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(t => { if (course.onlyTag ? t.tag !== course.onlyTag : t.tag) { if (!course.onlyTag) hidden.add(t.id); return; } data.topics.push({ id: t.id, title: t.title, short: t.short || t.title, subtitle: t.subtitle || '', tag: course.onlyTag ? '' : (t.tag || ''), sys: sys.id, sysTitle: sys.title, group: t.group || '' }); });
       pastFiles.forEach(j => (j.sets || []).forEach(set => (set.questions || []).forEach(q => data.past.push(normPast(set.origin ? Object.assign({ origin: set.origin }, q) : q, sys.id)))));
-      curFiles.forEach(j => (j.questions || []).forEach(q => data.curated.push(normCurated(q, sys.id))));
+      curFiles.forEach(j => { if (j.tells) data.tells = j.tells; }); curFiles.forEach(j => (j.questions || []).forEach(q => data.curated.push(normCurated(q, sys.id))));
       checkFiles.forEach(j => (j.questions || []).forEach(q => data.checks.push(Object.assign(normPast(q, sys.id), { src: 'check', slug: q.topicId, sec: q.section, goal: q.objective }))));
     });
     const known = new Set(data.topics.map(t => t.id));
@@ -378,7 +383,7 @@
     });
     data.topics = merged;
     [...data.past, ...data.curated, ...data.checks].forEach(q => { const g = toGroup[q.sys + '|' + q.topic]; if (g) { q.topic0 = q.topic; q.topic = g.id; } });
-    data.byId = {};
+    data.byId = {}; if (course.module) curKnown(data);
     [...data.past, ...data.curated, ...data.checks].forEach(q => { data.byId[q.id] = q; });
     // Keep historical attempts readable in byId while excluding faculty holds from new pools.
     data.past = data.past.filter(q => !facultyHolds.has(q.id));
@@ -388,6 +393,8 @@
     return data;
   }
   const facultyHolds = new Set(['ana-gpq-23', 'ana-gpq-74', 'ana-gpq-156', 'ana-gpq-147', 'bio-025', 'bio-057', 'bio-908', 'ana-ms15-39', 'ana-ms15-56', 'ana-osa-98', 'ana-gpq-169', 'ana-mic-sa-j-39', 'bio-215', 'bio-259', 'bio-029', 'bio-913', 'bio-440', 'bio-365', 'bio-428', 'phy-renal-344', 'phy-senses-496']);
+  // Sign Language: every approved answer with the signs it can stand for, so a wrong answer can be matched to the sign it does mean.
+  function curKnown(data) { const m = new Map(); data.curated.filter(q => q.sign).forEach(q => { q.known = m; q.of = data; q.parts[0].accept.concat(q.parts[0].answer).forEach(a => { const k = window.DQMark.norm(a); if (!m.has(k)) m.set(k, []); if (!m.get(k).includes(q.id)) m.get(k).push(q.id); }); }); }
   function normPast(q, sys) {
     const tf = q.type === 'true-false';
     return {
@@ -395,7 +402,7 @@
       opts: (q.options || []).map((o, i) => ({ k: o.label || LET[i], t: o.text != null ? o.text : String(o), html: o.html || '' })),
       ans: q.correctAnswer, tf: q.answerByOption || null, note: answerNote(q.origin),
       why: q.why || '', remember: q.remember || '', checking: !!q.checking, also: q.alsoCorrect || [], notes: q.notes || {}, topic: q.topicId, sub: q.subtopic || '',
-      diff: q.difficulty || 'medium', lock: lockedOrder(q), figs: normFigs(q),
+      diff: q.difficulty || 'medium', lock: lockedOrder(q), figs: normFigs(q), sign: !!q.sign, hint: q.hint || '', look: q.look || null,
     };
   }
   // "None of the above" only makes sense last, so those choices never move, whatever the question file says.
@@ -406,13 +413,15 @@
   function stemHtml(q) { return q.stemHtml || esc(q.stem); }
   function optHtml(o) { return o.html || esc(o.t); }
   function normFigs(q) { return [].concat(q.images || q.image || []).map(x => typeof x === 'string' ? { src: x } : x).filter(x => x && x.src); }
-  function figHtml(q, small) {
+  // Some signs are drawn more than once in the book. A session shows one drawing, and always the same one.
+  const figsOf = (q, a) => !q.sign || q.figs.length < 2 ? q.figs : [q.figs[[...((a && a.id) || '') + q.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % q.figs.length]];
+  function figHtml(q, small, a) {
     if (!q.figs || !q.figs.length) return '';
-    return q.figs.map(f => '<figure class="qfig' + (small ? ' sm' : '') + '"><button class="figbtn" data-a="zoom" data-src="' + esc(f.src) + '" aria-label="Enlarge image"><img src="' + esc(f.src) + '" alt="' + esc(f.alt || 'Question image') + '" decoding="async"' + (f.w ? ' width="' + f.w + '" height="' + f.h + '"' : '') + '></button>' + (f.caption ? '<figcaption>' + esc(f.caption) + '</figcaption>' : '') + '</figure>').join('');
+    return figsOf(q, a).map(f => '<figure class="qfig' + (small ? ' sm' : '') + (q.sign ? ' sign' : '') + '"><button class="figbtn" data-a="zoom" data-src="' + esc(f.src) + '" aria-label="Enlarge image"><img src="' + esc(f.src) + '" alt="' + esc(f.alt || 'Question image') + '" decoding="async"' + (f.w ? ' width="' + f.w + '" height="' + f.h + '"' : '') + '></button>' + (f.caption ? '<figcaption>' + esc(f.caption) + '</figcaption>' : '') + '</figure>').join('');
   }
   function prefetchFigs(a) {
     if (!a) return;
-    for (let j = 1; j <= 2; j++) { const id = a.qids[a.idx + j]; if (!id) break; const q = qOf(id); (q && q.figs || []).forEach(f => { const im = new Image(); im.decoding = 'async'; im.src = f.src; }); }
+    for (let j = 1; j <= 2; j++) { const id = a.qids[a.idx + j]; if (!id) break; const q = qOf(id); (q && figsOf(q, a) || []).forEach(f => { const im = new Image(); im.decoding = 'async'; im.src = f.src; }); }
   }
   function normCurated(q, sys) {
     if (q.type === 'true-false' || q.type === 'single-best' || q.type === 'typed') return Object.assign(normPast(q, sys), { src: 'curated' });
@@ -557,6 +566,8 @@
       const total = X.ids.length, at = X.mode === 'exam' ? Math.min(total, Math.floor((Date.now() - X.t0) / (X.secs * 1000))) : X.idx;
       out.push({ icon: 'microscope', title: X.label, sub: X.mode === 'exam' ? 'Practical simulation' : 'Practical', done: at, total, text: at >= total ? 'Time is up. See your result' : 'Station ' + (at + 1) + ' of ' + total + (X.mode === 'exam' ? ', clock running' : ''), at: X.started || 0, act: 'go', k: '#/practical/run' });
     }
+    const G = (store.get('dq.gsl', null) || {}).run; // a sign lesson, a recall round or the sentence exercises
+    if (G && G.route && mineOnly(G.route) && G.route.year === year && (!ck || courseKeyOf(G.route) === ck)) out.push({ icon: 'hand', title: G.label, sub: 'Sign Language', done: G.i, total: G.n, text: (G.phase === 'check' ? 'Check ' : '') + (G.i + 1) + ' of ' + G.n, at: G.at || 0, act: 'go', k: baseHash(G.route, 'course') + '/' + G.page });
     const F = window.DQCore.pending(); // a flashcard session, kept card by card
     if (F && !ck) { const free = F.mode === 'free', total = free ? F.list.length : F.rn || 1, done = free ? F.pos : F.rd || 0; out.push({ icon: 'cards', title: F.label || (F.mode === 'learn' ? 'New cards' : 'Smart Review'), sub: 'Flashcards', done, total, text: F.stage === 'round' ? 'Round ' + F.round + ' done' : 'Card ' + Math.min(total, done + 1) + ' of ' + total, at: F.tick || F.at, act: 'go', k: '#/flashcards/run' }); }
     readingAll(year).filter(b => !ck || b.ck === ck).forEach(b => out.push({ icon: 'study', title: b.title, sub: 'Breakdown', done: b.pct, total: 100, text: b.left, at: b.at, act: 'read', k: b.href }));
@@ -657,7 +668,7 @@
   function viewQBank(r) {
     const y = yearById(r.year), sem = semOf(y), all = coursesFor(y, sem), live = all.filter(c => c.status === 'live'), soon = all.filter(c => c.status !== 'live'), at = c => courseKeyOf({ year: y.id, sem: sem ? sem.id : '', course: c.id });
     if (r.course) return wrap(tabHead('Q Bank', BANKHEAD) + (live.length > 1 ? '<div class="cpick" role="group" aria-label="Course">' + live.map(c => '<button class="cp c-' + tintOf(c, all) + '" data-a="bankcourse" data-v="' + esc(c.id) + '" aria-pressed="' + (c.id === r.course) + '">' + artOf(c) + '<span>' + esc(c.title) + '</span></button>').join('') + '</div>' : '<h2>' + esc(live[0].title) + '</h2>') + semPick(r) +
-      (courseObj(r).quizzes ? quizCourse(r, currentData(), courseKeyOf(r)) : bankBody(r))) + bankDock(r) + sheetHtml();
+      (courseObj(r).quizzes ? quizCourse(r, currentData(), courseKeyOf(r)) : (courseObj(r).module && !nav.ui().picking ? window.DQGSL.bank(r) : '') + bankBody(r))) + bankDock(r) + sheetHtml();
     const card = c => {
       const count = k => Object.keys(recOf(k)).length, seen = count(at(c)) + (c.semesters || []).reduce((n, s) => n + count(at(c) + '.' + s.id), 0), sys = c.quizzes ? 'Weekly quizzes and an exam simulation' : c.semesters ? c.semesters.map(s => s.title).join(', ') : (c.systems || []).map(s => s.title).join(', ');
       return '<button class="cover c-' + tintOf(c, all) + '" data-a="bankcourse" data-v="' + esc(c.id) + '">' + artOf(c) + '<span class="at">' + esc(c.title) + '</span><span class="as">' + esc(sys) + '</span><span class="an">' + (seen ? qs(seen) + ' answered' : 'Start') + I.arrowR + '</span></button>';
@@ -722,7 +733,7 @@
     [/endocrin|hormon/, 'gland'], [/lymph|immun/, 'shield'], [/blood|haem/, 'drop'], [/metabolism|energy/, 'flame'], [/muscle/, 'muscle'], [/bone|osteo/, 'bone'],
     [/heart|cardi|circul|vessel/, 'heart'], [/chem|acid/, 'flask'], [/statistic|data/, 'chart'], [/algebra|equation/, 'math'], [/introduction|overview/, 'book']
   ];
-  const SYSICO = { gross: 'body', micro: 'microscope', embryo: 'embryo', cvs: 'heart', gi: 'stomach', renal: 'kidney', resp: 'lungs', endocrine: 'gland', senses: 'eye', cns: 'brain', biochem: 'dna' };
+  const SYSICO = { signs: 'hand', theory: 'book', gross: 'body', micro: 'microscope', embryo: 'embryo', cvs: 'heart', gi: 'stomach', renal: 'kidney', resp: 'lungs', endocrine: 'gland', senses: 'eye', cns: 'brain', biochem: 'dna' };
   // Steeplechase data names its regions with an emoji; each one stands for an icon here.
   const EMOICO = { '🦴': 'bone', '🔬': 'microscope', '🫀': 'heart', '🍔': 'stomach', '🍽️': 'stomach', '🫘': 'kidney', '🫁': 'lungs', '🧪': 'gland', '👁️': 'eye', '🧠': 'brain', '🧬': 'dna', '🧵': 'fibres', '🧱': 'cells', '🧫': 'cells',
     '♀️': 'female', '♂️': 'male', '🟤': 'liver', '🛡️': 'shield', '💪': 'muscle', '👅': 'mouth', '✋': 'hand', '🫃': 'torso', '🦵': 'leg', '🧣': 'neck' };
@@ -876,7 +887,7 @@
       '<p class="empty backsoon">' + (window.DQCore.studyDay(dayOf(Date.now()), DAY_GOAL) ? 'Today counts as a study day.' : 'Answer ' + (DAY_GOAL - today) + (today ? ' more' : '') + ' question' + (DAY_GOAL - today === 1 ? '' : 's') + ' or review ' + (DAY_GOAL - ctoday) + (ctoday ? ' more' : '') + ' flashcard' + (DAY_GOAL - ctoday === 1 ? '' : 's') + ' today for the day to count.') + '</p>' +
       dueTiles(y.id) +
       (weak.length ? '<h2>Work on these</h2><div class="tiles">' + weak.slice(0, 3).map(x => '<a class="tile" href="' + (courseRootObj(routeFromKey(x.ck)).quizzes ? baseHash(routeFromKey(x.ck), 'course') : baseHash(routeFromKey(x.ck), 'course') + '/study/' + esc(x.t.id)) + '"><span class="pct">' + x.pct + '%</span><span class="txt"><b>' + esc(x.t.title) + '</b><small>' + esc(courseFromKey(x.ck).title) + ' · ' + x.ok + ' of ' + x.seen + ' right</small></span><span class="go">Practise</span></a>').join('') + '</div>' : '') +
-      (list.length ? '<h2>By course</h2><div class="tiles">' + list.map(x => '<a class="tile" href="' + link(x) + '"><span class="pct">' + x.pct + '%</span><span class="txt"><b>' + esc(x.c.title) + '</b><small>' + qs(x.seen) + ' answered · ' + x.topics + ' topic' + (x.topics === 1 ? '' : 's') + '</small></span>' + I.chev + '</a>').join('') + '</div>' : '<div class="acts-col"><a class="btn primary" href="#/qbank">Go to Q Bank</a></div>') + scoresHtml(y.id)) + sheetHtml();
+      (list.length ? '<h2>By course</h2><div class="tiles">' + list.map(x => '<a class="tile" href="' + link(x) + '"><span class="pct">' + x.pct + '%</span><span class="txt"><b>' + esc(x.c.title) + '</b><small>' + qs(x.seen) + ' answered · ' + x.topics + ' topic' + (x.topics === 1 ? '' : 's') + '</small></span>' + I.chev + '</a>').join('') + '</div>' : '<div class="acts-col"><a class="btn primary" href="#/qbank">Go to Q Bank</a></div>') + (window.DQGSL ? window.DQGSL.progress(y.id) : '') + scoresHtml(y.id)) + sheetHtml();
   }
 
   const scoreText = h => h.v === 3 && !h.sim ? h.total ? h.got + ' of ' + h.total + ' right' : 'No questions attempted' : h.got + '/' + h.total + ' marks';
@@ -924,6 +935,7 @@
   function viewCourse(r) {
     const d = currentData(), c = courseObj(r), ck = courseKeyOf(r);
     if (c.quizzes) return wrap(crumbs(trail(r, 'course')) + courseHead(r) + quizCourse(r, d, ck)) + sheetHtml();
+    if (c.module) return wrap(crumbs(trail(r, 'course')) + courseHead(r) + recoverStrip(r.year, ck) + window.DQGSL.study(r)) + (r.view === 'course' ? sheetHtml() : '');
     return wrap(crumbs(trail(r, 'course')) + courseHead(r) + '<label class="searchbox">' + I.find + '<input type="search" id="cq" placeholder="Search topics" aria-label="Search topics in ' + esc(c.title) + '" autocomplete="off" value="' + esc(nav.ui().q || '') + '"></label>' +
       recoverStrip(r.year, ck) + continueRow(ck, r.year) + '<h2 class="sr">Topics</h2><div id="topics">' + topicList(r) + '</div>' + steepleTile(r)) + (r.view === 'course' ? sheetHtml() : '');
   }
@@ -940,8 +952,14 @@
     if (ids) return uniq(ids).map(id => d.byId[id]).filter(q => q && !facultyHolds.has(q.id));
     const set = new Set(sh.sel); return d[sh.r.coll].filter(q => set.has(q.topic));
   }
-  const FILTERS = [['all', 'All questions'], ['unseen', 'Unseen'], ['wrong', 'Previously incorrect'], ['saved', 'Saved']];
-  function filterPool(list, f, ck) { const rec = f === 'unseen' || f === 'wrong' ? recOf(ck) : null; return f === 'unseen' ? list.filter(q => !rec[q.id]) : f === 'wrong' ? list.filter(q => rec[q.id] && rec[q.id].n > rec[q.id].c) : f === 'saved' ? list.filter(q => isSaved(q.id)) : list; }
+  const FILTERS = [['all', 'All questions'], ['unseen', 'Unseen'], ['wrong', 'Previously incorrect'], ['saved', 'Saved'], ['alike', 'Easily confused']], filtersFor = l => FILTERS.filter(x => x[0] !== 'alike' || l.some(q => q.look));
+  function filterPool(list, f, ck) { const rec = f === 'unseen' || f === 'wrong' ? recOf(ck) : null; return f === 'unseen' ? list.filter(q => !rec[q.id]) : f === 'wrong' ? list.filter(q => rec[q.id] && rec[q.id].n > rec[q.id].c) : f === 'saved' ? list.filter(q => isSaved(q.id)) : f === 'alike' ? list.filter(q => q.look) : list; }
+  // Signs that look alike are kept apart in a session wherever there is another sign to put between them.
+  function spread(ids, d) {
+    const at = id => (d.byId[id] || {}).look, near = (a, b) => { const x = at(a), y = at(b); return x && y && x.some(n => y.includes(n)); }, left = ids.slice(), out = [];
+    while (left.length) { let k = left.findIndex(id => !out.slice(-2).some(o => near(o, id))); if (k < 0) k = left.findIndex(id => !near(out[out.length - 1], id)); out.push(left.splice(Math.max(0, k), 1)[0]); }
+    return out;
+  }
   /* Fewer questions than there are: take them evenly from the topics, so a short session over four topics is not all from one.
      mix: random picks in random order. Without it the first ones are taken and the bank's order is kept. */
   function choose(list, want, mix, even) {
@@ -963,7 +981,7 @@
   const setupMix = sh => sh.papers.length ? !!sh.shuffle : getPrefs().shuffle;
   function setupCount(sh, n) { const v = sh.count === 'all' ? n : sh.count === 'custom' ? /^\d+$/.test(String(sh.custom).trim()) ? +sh.custom : NaN : sh.count; return v >= 1 && v <= n ? v : 0; }
   const startLabel = (sh, n) => { const k = setupCount(sh, n); return 'Start practice' + (k ? ' · ' + k : ''); };
-  const countOptions = n => [10, 20, 30].filter(v => v < n);
+  const countOptions = (n, sign) => (sign ? [10, 20, 50] : [10, 20, 30]).filter(v => v < n);
   const sw = (key, on, label, note) => '<div class="swrow"><label><span><b>' + label + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</span><input type="checkbox" role="switch" data-pref="' + key + '"' + (on ? ' checked' : '') + '></label></div>';
   // Off keeps the style in mind, so turning him on again brings back the one used last.
   const dmcPick = () => { const p = getPrefs(); return sw('xpo', p.xpo, 'Agent DMC', p.xpo ? '' : 'No comments at all, results included') + (p.xpo ? '<div class="seg dmcseg" role="group" aria-label="Agent DMC style">' + [['normal', 'Normal', 'Warm and witty'], ['duty', 'Off Duty', 'Sharper, more pidgin']].map(([v, l, s]) => '<button data-a="setdmc" data-v="' + v + '" aria-pressed="' + (v === p.dmc) + '">' + l + '<small>' + s + '</small></button>').join('') + '</div>' : ''); };
@@ -977,20 +995,21 @@
   function setupSheet(sh) {
     const ck = courseKeyOf(sh.r), d = S.cache[ck], frame = (head, body, foot) => '<div class="overlay flush" data-a="closesheet"><div class="sheet setupsheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1">' + head + body + (foot ? '<div class="ssgo">' + foot + '</div>' : '') + '</div></div>';
     if (!d) { loadCourseOnce(ck, courseObj(sh.r)).then(() => { if (S.sheet === sh) render(); }, () => {}); return frame('<div class="sshead"><h3 id="sh-t" tabindex="-1">Practice</h3><button class="iconbtn" data-a="closesheet" aria-label="Close">' + I.x + '</button></div>', '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading…</div>'); }
-    const pool = scopePool(d, sh), list = filterPool(pool, sh.filter, ck), n = list.length; if (typeof sh.count === 'number' && sh.count >= n) sh.count = 'all';
+    const pool = scopePool(d, sh), list = filterPool(pool, sh.filter, ck), n = list.length, sign = pool.length > 0 && pool.every(q => q.sign); if (typeof sh.count === 'number' && sh.count >= n) sh.count = 'all';
     const chip = (act, v, l, on, off) => '<button class="chip" data-a="' + act + '" data-v="' + v + '" aria-pressed="' + on + '"' + (off ? ' disabled' : '') + '>' + l + '</button>', p = getPrefs();
     const go = '<button class="btn primary" data-a="start"' + (n ? '' : ' disabled') + '>' + startLabel(sh, n) + '</button>', t = sh.sel.length === 1 && d.topics.find(x => x.id === sh.sel[0]);
     if (sh.prefs) return frame('<div class="sshead"><button class="iconbtn" data-a="setupprefs" aria-label="Back to practice setup">' + I.back + '</button><h3 id="sh-t" tabindex="-1">Practice preferences</h3><button class="iconbtn" data-a="closesheet" aria-label="Close">' + I.x + '</button></div>',
-      '<div class="field"><span class="lbl">Questions</span><div class="chips" role="group" aria-label="Questions">' + FILTERS.map(([v, l]) => { const k = filterPool(pool, v, ck).length; return chip('setupfilter', v, l + ' <i>' + k + '</i>', sh.filter === v, !k); }).join('') + '</div></div>' +
+      '<div class="field"><span class="lbl">Questions</span><div class="chips" role="group" aria-label="Questions">' + filtersFor(pool).map(([v, l]) => { const k = filterPool(pool, v, ck).length; return chip('setupfilter', v, l + ' <i>' + k + '</i>', sh.filter === v, !k); }).join('') + '</div></div>' +
       '<div class="field"><span class="lbl">Timer</span><div class="chips" role="group" aria-label="Timer">' + chip('setuptimer', 'off', 'Off', sh.timer === 'off') + chip('setuptimer', 'auto', '1 min per question', sh.timer === 'auto') + chip('setuptimer', 'custom', 'Custom', sh.timer === 'custom') + '</div>' +
       (sh.timer === 'custom' ? '<div class="inline"><label for="tmin" class="sr">Minutes</label><input id="tmin" class="num" type="number" inputmode="numeric" min="1" max="300" step="1" value="' + esc(sh.timerMin) + '"><span class="empty">minutes</span></div>' : '') + '</div>' + prefFields(false, sh.papers.length ? sh : null), go);
     const bits = [sh.filter === 'all' ? 'All questions' : FILTERS.find(x => x[0] === sh.filter)[1], sh.timer === 'off' ? 'No timer' : sh.timer === 'auto' ? '1 min per question' : 'Custom timer', p.markOn === 'tap' ? 'Instant marking' : 'Check Answer', setupMix(sh) ? 'Shuffled' : 'In order'].concat(p.hideOpts ? 'Options hidden' : []);
     return frame('<div class="sshead"><div><h3 id="sh-t" tabindex="-1">' + esc(sh.label || setupLabel(d, sh)) + '</h3><p>' + esc(courseObj(sh.r).title) + ' · ' + collName(sh.r.coll) + '</p></div><button class="iconbtn" data-a="closesheet" aria-label="Close">' + I.x + '</button></div>',
       (t && t.includes ? '<p class="incl">Includes ' + esc(t.includes.map(x => x.title).join(', ')) + '</p>' : '') +
       '<p class="avail"><b>' + n + '</b> question' + (n === 1 ? '' : 's') + ' available</p>' +
-      '<div class="field"><span class="lbl" id="ss-n">How many?</span><div class="chips" role="group" aria-labelledby="ss-n">' + chip('setupcount', 'all', 'All', sh.count === 'all') + countOptions(n).map(v => chip('setupcount', v, v, sh.count === v)).join('') + (n > 1 ? chip('setupcount', 'custom', 'Custom', sh.count === 'custom') : '') + '</div>' +
+      '<div class="field"><span class="lbl" id="ss-n">How many?</span><div class="chips" role="group" aria-labelledby="ss-n">' + chip('setupcount', 'all', 'All', sh.count === 'all') + countOptions(n, sign).map(v => chip('setupcount', v, v, sh.count === v)).join('') + (n > 1 ? chip('setupcount', 'custom', 'Custom', sh.count === 'custom') : '') + '</div>' +
       (sh.count === 'custom' ? '<div class="inline"><label for="custom" class="sr">Number of questions</label><input id="custom" class="num" type="number" inputmode="numeric" min="1" max="' + n + '" step="1" value="' + esc(sh.custom) + '" placeholder="' + Math.min(15, n) + '"><span class="empty">of ' + n + '</span></div>' : '') +
       (S.inlineErr ? '<p class="err" role="alert">' + esc(S.inlineErr) + '</p>' : '') + '</div>' +
+      (sign ? '<div class="field"><span class="lbl">Which signs?</span><div class="chips" role="group" aria-label="Which signs">' + [['all', 'Any'], ['unseen', 'Unseen'], ['wrong', 'Missed before'], ['alike', 'Easily confused']].map(([v, l]) => { const k = filterPool(pool, v, ck).length; return chip('setupfilter', v, l + ' <i>' + k + '</i>', sh.filter === v, !k); }).join('') + '</div></div><div class="field"><span class="lbl">How?</span><div class="chips" role="group" aria-label="How">' + chip('setuphow', 'type', 'Type Answer', sh.how !== 'recall') + chip('setuphow', 'recall', 'Active Recall', sh.how === 'recall') + '</div><p class="empty">' + (sh.how === 'recall' ? 'Tap to see the meaning, then rate yourself. Ratings are never exam marks.' : 'Spelling must be exact. Capital letters do not matter.') + '</p></div>' + sw('showCat', p.showCat, 'Show the category', 'A small clue above the drawing') : '') +
       '<button class="moreopts" data-a="setupprefs"><span><b>Practice preferences</b><small>' + bits.join(' · ') + '</small></span>' + I.chev + '</button>', go);
   }
   /* ---------- building an attempt ---------- */
@@ -1013,9 +1032,10 @@
     const sh = S.sheet, d = S.cache[courseKeyOf(sh.r)], list = filterPool(scopePool(d, sh), sh.filter, courseKeyOf(sh.r)), n = list.length, want = setupCount(sh, n);
     if (!want) { S.inlineErr = 'Enter a number from 1 to ' + n + '.'; sh.prefs = false; render(); const el = document.getElementById('custom'); if (el) el.focus(); return; }
     if (sh.timer === 'custom' && !(+sh.timerMin >= 1 && +sh.timerMin <= 300)) { sh.prefs = true; render(); toast('Enter timer minutes from 1 to 300'); return; }
-    const qids = choose(list, want, setupMix(sh), !sh.papers.length), label = sh.label || setupLabel(d, sh);
+    let qids = choose(list, want, setupMix(sh), !sh.papers.length); if (d.tells && setupMix(sh)) qids = spread(qids, d); const label = sh.label || setupLabel(d, sh);
     if (sh.sel.length === 1 && !sh.ids) store.set('dq.last.' + sh.r.year, { ck: courseKeyOf(sh.r), t: sh.sel[0], title: label });
     Object.assign(nav.ui(), { picking: false, sel: [], selp: [] });
+    if (sh.how === 'recall') { loadGSL().then(() => window.DQGSL.recall(sh.r, qids, label)); return; }
     beginAttempt(buildAttempt(sh.r, qids, Object.assign(getSetup(), { timer: sh.timer, timerMin: sh.timerMin }), label, '', { scope: { kind: sh.ids ? 'saved' : sh.papers.length ? 'paper' : 'topics', sel: sh.papers.length ? sh.papers : sh.sel, filter: sh.filter } }));
   }
   /* Quick Practice: ten questions at once. New questions first; then those met longest ago. dq.quick remembers the last 120
@@ -1114,7 +1134,9 @@
     try { const v = sum(); return i === t.length ? v : NaN; } catch (e) { return NaN; }
   }
   const plainWords = s => String(s).toLowerCase().replace(/^\s*(the|an?)\s+/, '').replace(/[^\p{L}\p{N}]+/gu, '');
+  const strictMark = (p, given, known) => window.DQMark.mark({ a: p.answer, ac: p.accept }, given, known);
   function partOk(p, given) {
+    if (p.kind === 'strict') return strictMark(p, given).ok;
     if (p.kind === 'number') {
       const n = typedNumber(given); if (!n) return false;
       const ans = +p.answer, v = p.pct ? (n.pct || n.v > 1 ? n.v : n.v * 100) : n.pct ? n.v / 100 : n.v;
@@ -1130,13 +1152,19 @@
     return [p.answer].concat(p.accept || []).some(x => plainWords(x) && plainWords(x) === plainWords(given));
   }
   const dpHint = p => p.kind === 'number' && p.dp ? 'to ' + p.dp + ' decimal place' + (p.dp > 1 ? 's' : '') : p.kind === 'number' ? 'whole number' : p.kind === 'expr' ? 'formula' : '';
+  // Why a strict answer earned nothing. When it names one other checked sign, both drawings are shown side by side.
+  function strictNote(q, p, v, a) {
+    const m = strictMark(p, v, q.known); if (m.ok || m.code === 'blank') return ''; const o = m.other && m.other.length === 1 && q.of.byId[m.other[0]]; if (!o) return m.text ? '<p class="pxwhy">' + esc(m.text) + '</p>' : '';
+    const pic = (x, l, f) => '<figure><img src="' + esc(f.src) + '" alt="' + esc(l) + '" width="' + f.w + '" height="' + f.h + '" loading="lazy"><figcaption>' + esc(l) + '</figcaption></figure>', k = (q.look || []).find(n => (o.look || []).includes(n));
+    return '<div class="gscmp">' + pic(q, 'This sign: ' + p.answer, figsOf(q, a)[0]) + pic(o, 'You wrote: ' + o.parts[0].answer, o.figs[0]) + '</div>' + (k != null ? '<p class="pxwhy">' + esc(q.of.tells[k]) + '</p>' : '');
+  }
   // One box per part. After checking, each part shows the right answer and its working.
-  function typedHtml(q, ans, marked, open) {
+  function typedHtml(q, ans, marked, open, a) {
     return '<div class="typed">' + q.parts.map((p, i) => {
       const v = (ans && ans[i]) || '', ok = marked && partOk(p, v), id = 'tp-' + i, hint = dpHint(p);
       return '<div class="tpart' + (marked ? ok ? ' ok' : ' no' : '') + '"><label for="' + id + '">' + esc(p.label || 'Your answer') + (hint ? ' <small>' + hint + '</small>' : '') + '</label>' +
         '<input id="' + id + '" class="tin" data-part="' + i + '" type="text"' + (p.kind === 'number' ? ' inputmode="decimal"' : '') + ' enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80" value="' + esc(v) + '"' + (marked ? ' disabled' : '') + '>' +
-        (marked ? '<p class="tres">' + (ok ? 'Correct' : v ? 'Not quite' : 'Left blank') + '. Answer: <b>' + esc(p.answer) + (p.pct ? '%' : '') + '</b></p>' + (p.whyHtml && open !== false ? '<div class="working">' + p.whyHtml + '</div>' : '') : '') + '</div>';
+        (marked ? '<p class="tres">' + (ok ? 'Correct' : v ? 'Not quite' : 'Left blank') + '. Answer: <b>' + esc(p.kind === 'strict' ? [p.answer].concat(p.accept).join(' or ') : p.answer) + (p.pct ? '%' : '') + '</b></p>' + (p.kind === 'strict' ? strictNote(q, p, v, a) : '') + (p.whyHtml && open !== false ? '<div class="working">' + p.whyHtml + '</div>' : '') : '') + '</div>';
     }).join('') + '</div>';
   }
   function displayMap(a, q) { const map = {}; (a.order[q.id] || q.opts.map(o => o.k)).forEach((k, i) => { map[k] = LET[i]; }); return map; }
@@ -1204,7 +1232,7 @@
         '<span class="tfsw' + (show ? ok ? ' ok' : ' no' : '') + '" role="group" aria-label="Statement ' + map[k] + '">' + ['T', 'F'].map(w => '<button' + hint(w) + ' data-a="tf" data-k="' + k + '" data-v="' + w + '" aria-pressed="' + (v === w) + '"' + dis + '>' + tfWord(w) + '</button>').join('') + '</span>' +
         (show && (o.open || !o.show) ? '<p class="tfwhy"><b>' + tfWord(q.tf[k]) + '.</b> ' + esc(remapExp(q.notes[k] || '', map)) + '</p>' : '') + '</div>';
     }).join('') + '</div>';
-    else if (q.type === 'typed') { body = typedHtml(q, ans, o.show, o.open); if (o.read) body = body.replace(/ id="tp-\d+"| for="tp-\d+"/g, ''); }
+    else if (q.type === 'typed') { body = typedHtml(q, ans, o.show, o.open, a); if (o.read) body = body.replace(/ id="tp-\d+"| for="tp-\d+"/g, ''); }
     else body = '<div class="opts" role="' + (o.read ? 'list' : 'radiogroup') + '" aria-label="Options">' + order.map(k => {
       const right = o.show && accepts(q, k), wrong = o.show && k === ans && !right, inner = '<span class="L">' + map[k] + '</span><span class="ot">' + optHtml(byKey[k]) + '</span>' + (right ? '<span class="om">' + I.check + said(k === ans ? 'your answer, correct' : 'correct answer') + '</span>' : wrong ? '<span class="om">' + I.x + said('your answer, incorrect') + '</span>' : '');
       const cls = 'opt' + (right ? ' ok' : wrong ? ' no' : !o.show && ans === k ? ' sel' : '') + (o.show && k === ans ? ' picked' : '');
@@ -1230,13 +1258,13 @@
   function viewQuiz() {
     const a = S.attempt, q = qOf(a.qids[a.idx]), n = a.qids.length, show = !sim(a) && !!a.marked[q.id], right = show && isRight(a, q), open = show && expOpen(a, q, right);
     const top = '<div class="qtop"><div class="qbar"><button class="iconbtn" data-a="exit" aria-label="Exit practice">' + I.x + '</button><button class="pos" data-a="navigator" aria-label="Question ' + (a.idx + 1) + ' of ' + n + '. Show all questions">' + (a.idx + 1) + ' of ' + n + I.chev + '</button>' +
-      (a.limit ? '<span class="timer' + (a.limit - a.elapsed <= 60 ? ' low' : '') + '" id="timer" role="timer" aria-live="off">' + fmtTime(a.limit - a.elapsed) + '</span>' : '') + saveBtn(q.id) + '<button class="iconbtn" data-a="qmenu" aria-label="More">' + I.more + '</button></div>' +
+      (a.limit ? '<span class="timer' + (a.limit - a.elapsed <= 60 ? ' low' : '') + '" id="timer" role="timer" aria-live="off">' + fmtTime(a.limit - a.elapsed) + '</span>' : '') + (sim(a) ? '<button class="iconbtn bmk" data-a="flagq" aria-pressed="' + !!(a.fl || {})[q.id] + '" aria-label="' + ((a.fl || {})[q.id] ? 'Remove the flag' : 'Flag to come back to') + '">' + I.flag + '</button>' : saveBtn(q.id)) + '<button class="iconbtn" data-a="qmenu" aria-label="More">' + I.more + '</button></div>' +
       '<div class="progress" aria-hidden="true"><div style="width:' + Math.round((a.idx + 1) / n * 100) + '%"></div></div></div>';
     const topic = (dataForAttempt(a).topics.find(t => t.id === q.topic) || {}).short || '';
     const line = a.say && a.say.id === q.id && dmcFor(a) !== 'off' ? bubbleHtml(a.say) : '';
     const kbd = '<p class="kbd" aria-hidden="true">' + (q.type === 'sba' ? '<kbd>A</kbd>–<kbd>' + LET[Math.max(0, q.opts.length - 1)] + '</kbd> choose · ' : q.type === 'typed' ? '' : '<kbd>T</kbd>/<kbd>F</kbd> mark next statement · ') + '<kbd>Enter</kbd> ' + (sim(a) ? 'next' : 'check / next') + ' · <kbd>←</kbd><kbd>→</kbd> move</p>';
-    return '<div class="wrap" id="main">' + top + (a.timeUp && !sim(a) ? '<p class="banner">Time\'s up. You can keep going at your own pace.</p>' : '') + '<article class="qcard" id="qcard"><p class="qtag"><span>' + esc(topic) + (q.type === 'tf' ? ' · True or false' : '') + '</span></p><p class="qstem">' + stemHtml(q) + '</p>' + figHtml(q) +
-      (optionsHidden(a, q) ? '<p class="recall">Recall the answer first, then show the options.</p>' : answerHtml(a, q, { show, open })) + '<div id="say">' + line + '</div>' + (show ? explainHtml(a, q, open) : '') + '</article>' +
+    return '<div class="wrap" id="main">' + top + (a.timeUp && !sim(a) ? '<p class="banner">Time\'s up. You can keep going at your own pace.</p>' : '') + '<article class="qcard" id="qcard"><p class="qtag"><span>' + esc(dataForAttempt(a).tells ? sim(a) ? q.sign ? 'Section 1 · Signs' : 'Section 2 · Theory' : q.sign && !getPrefs().showCat ? 'Sign' : topic : topic) + (q.type === 'tf' ? ' · True or false' : '') + '</span></p><p class="qstem">' + stemHtml(q) + '</p>' + figHtml(q, false, a) +
+      (optionsHidden(a, q) ? '<p class="recall">Recall the answer first, then show the options.</p>' : (q.hint && !sim(a) && !show ? (a.hinted || {})[q.id] ? '<p class="gshint"><b>Hint</b> ' + esc(q.hint) + '</p>' : '<button class="linkbtn gshintb" data-a="hintq">' + I.spark + 'Show a hint</button>' : '') + answerHtml(a, q, { show, open })) + '<div id="say">' + line + '</div>' + (show ? explainHtml(a, q, open) : '') + '</article>' +
       (show ? '<div class="qlinks">' + passageLink(a, q) + cardLink(q) + '</div>' : '') + (S.inlineErr ? '<p class="inline-err" role="alert">' + esc(S.inlineErr) + '</p>' : '') + kbd + '</div><div class="qnav">' + footer(a, q) + '</div>' + sheetHtml();
   }
 
@@ -1261,6 +1289,7 @@
   function outboxRow() { const l = outbox(); if (!l.length) return ''; const open = l.filter(x => x.state !== 'sent').length; return '<button class="tile" data-a="sheet" data-v="outbox">' + seal('flag', open ? 'gold' : 'green') + '<span class="txt"><b>Question reports</b><small>' + (open ? open + ' not delivered yet' : plural(l.length, 'report') + ' delivered') + '</small></span>' + I.chev + '</button>'; }
   // Single-answer questions in plain text can become flashcards. Pictures and maths would not survive as text.
   function cardLink(q) {
+    if (q.sign) { const c = (store.get('dq.cards', null) || {}).cards || {}, on = Object.keys(c).some(k => c[k].src === 'sign:' + q.id + ':r'); return '<button class="reportlink" data-a="gscard" data-id="' + esc(q.id) + '"' + (on ? ' aria-pressed="true"' : '') + '>' + I.cards + (on ? 'In your flashcards' : 'Add to Flashcards') + '</button>'; }
     if (q.type !== 'sba' || q.stemHtml || q.opts.some(o => o.html) || figHtml(q)) return '';
     const c = (store.get('dq.cards', null) || {}).cards || {}, on = Object.keys(c).some(k => c[k].q === q.id || c[k].src === 'q:' + q.id);
     return '<button class="reportlink" data-a="savecard" data-id="' + esc(q.id) + '"' + (on ? ' aria-pressed="true"' : '') + '>' + I.cards + (on ? 'In your flashcards' : 'Create Flashcard') + '</button>';
@@ -1329,6 +1358,7 @@
     if (sh.kind.indexOf('bk') === 0) return window.DQBank ? window.DQBank.sheet(sh, panel) : '';
     if (sh.kind.indexOf('ln') === 0) return window.DQLearn ? window.DQLearn.sheet(sh, panel) : '';
     if (sh.kind.indexOf('st') === 0) return window.DQStudy ? window.DQStudy.sheet(sh, panel) : '';
+    if (sh.kind.indexOf('gs') === 0) return window.DQGSL ? window.DQGSL.sheet(sh, panel) : '';
     if (sh.kind.indexOf('px') === 0) return window.DQPrac ? window.DQPrac.sheet(sh, panel) : '';
     if (sh.kind === 'exit') {
       const n = a.qids.length, done = answeredIn(a), marked = a.qids.filter(id => a.marked[id]), ok = marked.filter(id => isRight(a, qOf(id))).length, stat = (v, l, c) => '<span class="' + c + '"><b>' + v + '</b><small>' + l + '</small></span>';
@@ -1339,11 +1369,11 @@
     }
     if (sh.kind === 'nav' || sh.kind === 'rnav') {
       const rv = sh.kind === 'rnav', A = rv ? S.last.a : a, hide = !rv && sim(A), f = sh.f || 'all', saved = savedAll();
-      const st = A.qids.map((id, i) => { const q = qOf(id, A), m = rv ? A.res[id] != null : !hide && A.marked[id]; return { id, i, ok: m && isRight(A, q), bad: m && !isRight(A, q), done: rv ? m : isAnswered(id, A), cur: !rv && i === A.idx, sv: !!saved[id] }; });
-      const FL = [['all', 'All', st], ['none', 'Unanswered', st.filter(x => !x.done)]].concat(hide ? [] : [['bad', 'Incorrect', st.filter(x => x.bad)]], [['saved', 'Saved', st.filter(x => x.sv)]]), now = (FL.find(x => x[0] === f) || FL[0])[2];
+      const st = A.qids.map((id, i) => { const q = qOf(id, A), m = rv ? A.res[id] != null : !hide && A.marked[id]; return { id, i, ok: m && isRight(A, q), bad: m && !isRight(A, q), done: rv ? m : isAnswered(id, A), cur: !rv && i === A.idx, sv: !!saved[id], fl: !!(A.fl || {})[id], sign: q.sign }; });
+      const FL = [['all', 'All', st], ['none', 'Unanswered', st.filter(x => !x.done)]].concat(hide ? [] : [['bad', 'Incorrect', st.filter(x => x.bad)]], rv || !sim(A) ? [['saved', 'Saved', st.filter(x => x.sv)]] : [['flag', 'Flagged', st.filter(x => x.fl)]], dataForAttempt(A).tells && st.some(x => x.sign) && st.some(x => !x.sign) ? [['s1', 'Signs', st.filter(x => x.sign)], ['s2', 'Theory', st.filter(x => !x.sign)]] : []), now = (FL.find(x => x[0] === f) || FL[0])[2];
       return panel('Questions', '<div class="chips gfilter" role="group" aria-label="Show">' + FL.map(([v, l, x]) => '<button class="chip" data-a="gridfilter" data-v="' + v + '" aria-pressed="' + (f === v) + '">' + l + ' <i>' + x.length + '</i></button>').join('') + '</div>' +
-        (now.length ? '<div class="grid">' + now.map(x => '<button class="dot' + (x.ok ? ' okd' : x.bad ? ' nod' : x.done ? ' done' : '') + (x.cur ? ' cur' : '') + '" data-a="' + (rv ? 'rjump' : 'jump') + '" data-i="' + x.i + '"' + (x.cur ? ' aria-current="true"' : '') + ' aria-label="Question ' + (x.i + 1) + ', ' + (x.ok ? 'correct' : x.bad ? 'incorrect' : x.done ? 'answered' : 'unanswered') + (x.sv ? ', saved' : '') + '">' + (x.i + 1) + (x.ok ? '<i class="ds">' + I.check + '</i>' : x.bad ? '<i class="ds">' + I.x + '</i>' : '') + (x.sv ? '<span class="fl" aria-hidden="true"></span>' : '') + '</button>').join('') + '</div>' : '<p class="empty">Nothing here.</p>') +
-        '<p class="legend">' + (hide ? '<span><i class="done"></i>Answered</span>' : '<span><i class="ok"></i>Correct</span><span><i class="no"></i>Incorrect</span>') + '<span><i></i>Unanswered</span><span><i class="fl"></i>Saved</span></p>', 'gridsheet');
+        (now.length ? '<div class="grid">' + now.map(x => '<button class="dot' + (x.ok ? ' okd' : x.bad ? ' nod' : x.done ? ' done' : '') + (x.cur ? ' cur' : '') + '" data-a="' + (rv ? 'rjump' : 'jump') + '" data-i="' + x.i + '"' + (x.cur ? ' aria-current="true"' : '') + ' aria-label="Question ' + (x.i + 1) + ', ' + (x.ok ? 'correct' : x.bad ? 'incorrect' : x.done ? 'answered' : 'unanswered') + (hide ? x.fl ? ', flagged' : '' : x.sv ? ', saved' : '') + '">' + (x.i + 1) + (x.ok ? '<i class="ds">' + I.check + '</i>' : x.bad ? '<i class="ds">' + I.x + '</i>' : '') + ((hide ? x.fl : x.sv) ? '<span class="fl" aria-hidden="true"></span>' : '') + '</button>').join('') + '</div>' : '<p class="empty">Nothing here.</p>') +
+        '<p class="legend">' + (hide ? '<span><i class="done"></i>Answered</span>' : '<span><i class="ok"></i>Correct</span><span><i class="no"></i>Incorrect</span>') + '<span><i></i>Unanswered</span><span><i class="fl"></i>' + (hide ? 'Flagged' : 'Saved') + '</span></p>', 'gridsheet');
     }
     if (sh.kind === 'qmenu') {
       const id = a.qids[a.idx], q = qOf(id), row = (act, icon, tint, t, s, more) => '<button class="tile" data-a="' + act + '"' + (more || '') + '>' + seal(icon, tint) + '<span class="txt"><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span>' + I.chev + '</button>', p = getPrefs();
@@ -1624,7 +1654,7 @@
       (say ? '<div class="resay">' + dmcFace(say.face) + '<span class="bb"><b class="bn">Agent DMC</b><span class="bx">' + esc(say.text) + '</span></span></div>' : '') +
       '<div class="stats3">' + stat(L.right, 'Correct', 'c') + stat(L.bad, 'Incorrect', 'y') + stat(L.blank, 'Unanswered') + '</div></section>' +
       '<div class="resacts">' + go1.map((x, i) => btn(x[0], x[1], !i)).join('') + '</div><div class="resmore">' + rest.map(x => btn(x[0], x[1])).join('') + btn('toqbank', 'Back to Q Bank') + '</div>' +
-      '<p class="restime">' + I.timer + spent(a.elapsed) + (L.tried ? ' · ' + spent(a.elapsed / L.tried) + ' per question answered' : '') + '</p>' + (exam ? '<p class="empty">' + L.got + ' of ' + L.total + ' marks. Unanswered questions score zero in a simulation.</p>' : '') +
+      '<p class="restime">' + I.timer + spent(a.elapsed) + (L.tried ? ' · ' + spent(a.elapsed / L.tried) + ' per question answered' : '') + '</p>' + (d.tells ? window.DQGSL ? window.DQGSL.results(L, a, d, exam) : '' : '') + (exam ? '<p class="empty">' + L.got + ' of ' + L.total + ' marks. Unanswered questions score zero in a simulation.</p>' : '') +
       (L.bad && dayOf(a.ended || 0) === dayOf(Date.now()) ? '<p class="empty">The questions you missed come back in Review Mistakes tomorrow.</p>' : '') + (L.tried ? breakdown(L, a, d) : '')) + sheetHtml();
   }
   // Topics with their own counts, and one place to go for the weakest. A link shows only when there is something at the end of it.
@@ -1636,7 +1666,7 @@
   }
   function reviewCard(a, d, id) {
     const q = d.byId[id], i = a.qids.indexOf(id), r = a.res[id], x = nav.ui().x || {}, open = x[id] != null ? !!x[id] : r !== 1, read = breakdownOf(a.courseKey, q.topic0 || q.topic), ck = a.courseKey;
-    return '<article class="rv ' + (r == null ? 'na' : r ? 'ok' : 'no') + '" id="rv-' + i + '" tabindex="-1"><header><b>' + (i + 1) + '</b><span class="rvst">' + (r == null ? 'Unanswered' : r ? I.check + 'Correct' : I.x + 'Incorrect') + '</span>' + saveBtn(id) + '<button class="iconbtn" data-a="report" data-id="' + esc(id) + '" aria-label="Report question ' + (i + 1) + '">' + I.flag + '</button></header><p class="qstem">' + stemHtml(q) + '</p>' + figHtml(q, true) +
+    return '<article class="rv ' + (r == null ? 'na' : r ? 'ok' : 'no') + '" id="rv-' + i + '" tabindex="-1"><header><b>' + (i + 1) + '</b><span class="rvst">' + (r == null ? 'Unanswered' : r ? I.check + 'Correct' : I.x + 'Incorrect') + '</span>' + saveBtn(id) + '<button class="iconbtn" data-a="report" data-id="' + esc(id) + '" aria-label="Report question ' + (i + 1) + '">' + I.flag + '</button></header><p class="qstem">' + stemHtml(q) + '</p>' + figHtml(q, true, a) +
       answerHtml(a, q, { show: true, read: true, open }) + explainHtml(a, q, open) + '<div class="qlinks">' + (read ? '<a class="reportlink" data-read href="' + esc(readHref(ck, q.slug || read, q.sec)) + '">' + I.study + 'Read Breakdown</a>' : '') + cardLink(q) + '</div></article>';
   }
   const REVIEWS = [['all', 'All'], ['wrong', 'Incorrect'], ['right', 'Correct'], ['blank', 'Unanswered'], ['saved', 'Saved']];
@@ -1699,6 +1729,7 @@
       case 'quiz': html = viewQuiz(); break;
       case 'results': html = viewResults(); break;
       case 'review': html = viewReview(); break;
+      case 'gs': html = window.DQGSL.view(r) + sheetHtml(); break;
       case 'px': html = window.DQPrac.view(r) + sheetHtml(); break;
       case 'sc': html = S.scHtml || ''; break;
       default: html = viewHome(r);
@@ -1727,6 +1758,7 @@
     if (r.view === 'flashcards') window.DQCards.drawn(r); else if (S.sheet && window.DQCards) window.DQCards.hydrate($app);
     if (r.view === 'sc' && window.DQSC) window.DQSC.after(r);
     if (r.view === 'px') window.DQPrac.drawn(r);
+    if (window.DQGSL) window.DQGSL.drawn(r);
     if (r.view === 'summary' || r.view === 'revise') window.DQLearn.drawn(r);
     if (r.view === 'quiz') { runFx(); prefetchFigs(S.attempt); }
     if (r.view === 'results' && S.last && S.last.celebrate) {
@@ -1843,6 +1875,7 @@
       case 'setupcount': { const v = el.dataset.v; S.sheet.count = v === 'all' || v === 'custom' ? v : +v; S.inlineErr = ''; render(); if (v === 'custom') { const c = document.getElementById('custom'); if (c) c.focus(); } break; }
       case 'setupfilter': S.sheet.filter = el.dataset.v; S.sheet.count = 'all'; render(); break;
       case 'setuptimer': S.sheet.timer = el.dataset.v; render(); break;
+      case 'setuphow': S.sheet.how = el.dataset.v; render(); break;
       case 'setupprefs': S.sheet.prefs = !S.sheet.prefs; render(); break;
       case 'setdmc': setPref('dmc', el.dataset.v); render(); break;
       case 'reveal': onReveal(); break;
@@ -1875,6 +1908,8 @@
         const ui = nav.ui(), card = el.closest('.rv'); if (r.view !== 'review' || !card) { if (S.sheet) { S.sheet.open = open; render(); } break; }
         ui.x = Object.assign({}, ui.x, { [id]: open }); card.outerHTML = reviewCard(S.last.a, dataForAttempt(S.last.a), id); const t = document.querySelector('.exptoggle[data-id="' + CSS.escape(id) + '"]'); if (t) t.focus({ preventScroll: true }); break;
       }
+      case 'flagq': { const a = S.attempt, id = a.qids[a.idx]; a.fl = Object.assign({}, a.fl); if (a.fl[id]) delete a.fl[id]; else a.fl[id] = 1; persistAttempt(); render(); break; }
+      case 'hintq': { const a = S.attempt; a.hinted = Object.assign({}, a.hinted, { [a.qids[a.idx]]: 1 }); persistAttempt(); render(); break; }
       case 'qmenu': case 'qprefs': stopAdvance(); S.sheet = { kind: act }; render(); break;
       case 'navigator': stopAdvance(); S.sheet = { kind: 'nav' }; render(); break;
       case 'reviewgrid': S.sheet = { kind: 'rnav' }; render(); break;
@@ -1897,7 +1932,7 @@
       case 'toqbank': go('#/qbank'); break;
       case 'weaktopic': { const to = S.last.a.route, d = dataForAttempt(S.last.a), id = el.dataset.id, coll = ['past', 'curated'].includes(to.coll) ? to.coll : d.past.some(q => q.topic === id) ? 'past' : 'curated'; openSetup(Object.assign({}, to, { coll }), { sel: [id] }); break; }
       case 'savecard': saveCard(el.dataset.id); break;
-      default: if (act.indexOf('bk') === 0 && window.DQBank) window.DQBank.click(act, el); else if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('px') === 0 && window.DQPrac) window.DQPrac.click(act, el); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el); else if (act.indexOf('ln') === 0 && window.DQLearn) window.DQLearn.click(act, el); else if (act.indexOf('st') === 0 && window.DQStudy) window.DQStudy.click(act, el);
+      default: if (act.indexOf('bk') === 0 && window.DQBank) window.DQBank.click(act, el); else if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('gs') === 0) loadGSL().then(() => window.DQGSL.click(act, el), () => toast('This could not load. Check your connection.')); else if (act.indexOf('px') === 0 && window.DQPrac) window.DQPrac.click(act, el); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el); else if (act.indexOf('ln') === 0 && window.DQLearn) window.DQLearn.click(act, el); else if (act.indexOf('st') === 0 && window.DQStudy) window.DQStudy.click(act, el);
     }
   });
   // Close whatever is on top. Sheets opened over a page are a step in the tab, so closing one is a step back.
@@ -1920,6 +1955,7 @@
   document.addEventListener('input', e => {
     const t = e.target;
     if (t.id === 'cq') { nav.ui().q = t.value; document.getElementById('topics').innerHTML = topicList(S.route); return; }
+    if (t.dataset.gs != null && window.DQGSL) { window.DQGSL.input(t); return; }
     if (t.dataset.px != null && window.DQPrac) { window.DQPrac.input(t); return; }
     if (t.dataset.st != null && window.DQStudy) { window.DQStudy.input(t); return; }
     if (t.dataset.fc != null && window.DQCards && !/^(checkbox|radio|file|time)$/.test(t.type) && t.tagName !== 'SELECT') { window.DQCards.input(t); return; }
@@ -1977,7 +2013,7 @@
   }, { passive: true });
   document.addEventListener('pointerdown', () => SND.unlock(), { once: true });
   /* ---------- steeplechase module (sc.js, loaded on first use) ---------- */
-  const loadSC = () => script('sc.js', () => window.DQSC), loadPrac = () => script('practical.js', () => window.DQPrac);
+  const loadSC = () => script('sc.js', () => window.DQSC), loadPrac = () => script('practical.js', () => window.DQPrac), loadGSL = () => script('gsl.js', () => window.DQGSL);
   async function scRefresh(first) {
     const r = S.route;
     if (first && !window.DQSC) $app.innerHTML = wrap('<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading Steeplechase…</div>');
@@ -1987,7 +2023,7 @@
   }
   // a Steeplechase run, its results and a repeat of it take each other's place, so Back leaves them together
   const scGo = h => go(h, { replace: /^#\/sc\//.test(h) && /^#\/sc\//.test(nav.entry().h) });
-  window.DQ = { script, newId, isSaved, toggleSaved, saveBtn, openSetup, collName, answerHtml, explainHtml, hasExplain, stemHtml, figHtml, breakdownOf, recOf, mistakeIds, held: id => facultyHolds.has(id), classCourses: y => { const s = semOf(yearById(y)); return coursesFor(yearById(y), s).filter(c => c.status === 'live').flatMap(c => (c.semesters || [null]).map(x => courseKeyOf({ year: y, sem: s ? s.id : '', course: c.id, courseSem: x && x.id }))); }, courseFromKey, startWith: a => beginAttempt(a), scoreText, spent, qs, tree, subgroups, bubbleHtml, courseKeyOf, courseObj, loadCourseOnce, resumeSaved, buildAttempt, beginAttempt, saveKey, getSetup, sheetHtml: () => sheetHtml(), loadTerms, loadLinks: loadStudyLinks, loadBank, sawTerm, terms: () => S.terms || {}, loadTools: () => script('tools.js', () => window.DOMMarks), esc, nl, wrap, topbar, crumbs, trail, baseHash, go: scGo, nav, seal, norm, plural, readHref, readingNow, mineOnly, routeFromKey, courseRootObj, loadCards, state: () => S, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
+  window.DQ = { script, courseHead, spread, currentData, choose, tally, loadGSL, DAY_GOAL, newId, isSaved, toggleSaved, saveBtn, openSetup, collName, answerHtml, explainHtml, hasExplain, stemHtml, figHtml, breakdownOf, recOf, mistakeIds, held: id => facultyHolds.has(id), classCourses: y => { const s = semOf(yearById(y)); return coursesFor(yearById(y), s).filter(c => c.status === 'live').flatMap(c => (c.semesters || [null]).map(x => courseKeyOf({ year: y, sem: s ? s.id : '', course: c.id, courseSem: x && x.id }))); }, courseFromKey, startWith: a => beginAttempt(a), scoreText, spent, qs, tree, subgroups, bubbleHtml, courseKeyOf, courseObj, loadCourseOnce, resumeSaved, buildAttempt, beginAttempt, saveKey, getSetup, sheetHtml: () => sheetHtml(), loadTerms, loadLinks: loadStudyLinks, loadBank, sawTerm, terms: () => S.terms || {}, loadTools: () => script('tools.js', () => window.DOMMarks), esc, nl, wrap, topbar, crumbs, trail, baseHash, go: scGo, nav, seal, norm, plural, readHref, readingNow, mineOnly, routeFromKey, courseRootObj, loadCards, state: () => S, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
     dayOf, tabHead, tabArt: id => tabArt(id), wordsMatch: (answer, given) => partOk({ kind: 'text', answer }, given),
     route: () => S.route, render: () => (S.route && S.route.view === 'sc' ? scRefresh(false) : render()) };
   if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => {

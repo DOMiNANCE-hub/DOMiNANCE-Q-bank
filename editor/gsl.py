@@ -2,7 +2,8 @@
 """Build Ghanaian Sign Language I (DRS 159) for the app from the audited inventory in editor/gsl-source.
 
   data/gsl/signs.json      one entry per sign, with every drawing the book gives of it
-  data/gsl/theory.json     theory questions by topic
+  data/gsl/bank-topics.json, bank-signs.json, bank-theory-topics.json, bank-theory.json   the same signs and the theory
+                           questions as an ordinary Q Bank course, so practice, saving, results and review are the shared ones
   data/gsl/sentences.json  gloss reading exercises (text, not video)
   img/gsl/<name>.webp      the drawings, under names that do not give the meaning away
 
@@ -78,8 +79,7 @@ for g in src['lookalikes']:
 groups = [dict(id=g['id'], title=g['title'], sub=g['sub']) for g in src['groups'] if any(s['g'] == g['id'] for s in signs)]
 
 topics = [dict(id=t['id'], title=t['title'], short=t['short']) for t in sorted(S('gsl1-topics.json'), key=lambda t: t['order'])]
-qs = [dict(id=q['id'], t=q['topicId'], x=q['stem'], o=[[o['label'], o['text']] for o in q['options']], a=q['correctAnswer'], why=q['why'], n=q.get('notes') or {})
-      for q in S('gsl1-curated.json')['questions'] if q['id'] not in HOLD_THEORY]
+qs = [q for q in S('gsl1-curated.json')['questions'] if q['id'] not in HOLD_THEORY]
 sent = [i for i in S('drs159-sentences.json')['items'] if not any(h[8:] in str(i.get('src')) for h in HOLD_THEORY)]
 
 
@@ -89,7 +89,29 @@ def write(f, d):
 
 
 write('signs.json', dict(v=1, groups=groups, looks=looks, signs=signs))
-write('theory.json', dict(v=1, topics=[t for t in topics if any(q['t'] == t['id'] for q in qs)], questions=qs))
+tell = {}
+for n, g in enumerate(looks):
+    for i in g['ids']:
+        tell.setdefault(i, []).append(n)
+bank = []
+for s in signs:
+    if s.get('learn'):
+        continue
+    q = OrderedDict(id=s['id'], type='typed', topicId=s['g'], stem='What does this sign mean?', sign=1,
+                    parts=[dict(kind='strict', label='Meaning', answer=s['ac'][0], accept=s['ac'][1:])],
+                    images=[dict(src='img/gsl/' + f, w=w, h=h, alt='Drawing of the sign') for f, w, h in s['im']])
+    if s.get('how'):
+        q['why'] = 'How to sign it: ' + s['how']
+    if s.get('clue'):
+        q['hint'] = s['clue']
+    if tell.get(s['id']):
+        q['look'] = tell[s['id']]
+    bank.append(q)
+write('bank-topics.json', [dict(id=g['id'], title=g['title'] + (': ' + g['sub'][0].lower() + g['sub'][1:] if g['sub'] else ''), short=g['title'], order=n) for n, g in enumerate(groups)])
+write('bank-signs.json', dict(v=1, tells=[g['tell'] for g in looks], questions=bank))
+write('bank-theory-topics.json', [dict(t, order=n) for n, t in enumerate(t for t in topics if any(q['topicId'] == t['id'] for q in qs))])
+KEEP = ('id', 'topicId', 'stem', 'options', 'correctAnswer', 'why', 'notes')
+write('bank-theory.json', dict(v=1, questions=[dict({k: q[k] for k in KEEP if q.get(k)}, type='single-best') for q in qs]))
 write('sentences.json', dict(v=1, items=[{k: v for k, v in i.items() if k != 'src'} for i in sent]))
 D = os.path.join(R, 'img/gsl')
 if len(sys.argv) > 1:

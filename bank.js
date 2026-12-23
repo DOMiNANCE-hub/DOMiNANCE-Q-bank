@@ -22,7 +22,7 @@
   const box = (key, hint, v) => '<label class="searchbox">' + I.find + '<input type="search" id="bk-' + key + '" data-bk="' + key + '" placeholder="' + hint + '" aria-label="' + hint + '" autocomplete="off" value="' + esc(v || '') + '"></label>';
   const chips = (act, list, on, label) => '<div class="chips scroll" role="group" aria-label="' + label + '">' + list.map(([v, l]) => '<button class="chip" data-a="' + act + '" data-v="' + esc(v) + '" aria-pressed="' + (v === on) + '">' + esc(l) + '</button>').join('') + '</div>';
   const missing = () => broken.length ? '<p class="banner">' + esc(broken.map(courseOf).join(', ')) + ' could not load, so those questions are not shown.</p>' : '';
-  const stem = q => esc(q.stem.length > 150 ? q.stem.slice(0, 147) + '…' : q.stem);
+  const stem = q => q.sign ? 'Sign: ' + esc(q.parts[0].answer) : esc(q.stem.length > 150 ? q.stem.slice(0, 147) + '…' : q.stem);
   const row = (ck, q, sub) => '<li><button data-a="bkopen" data-id="' + esc(q.id) + '" data-k="' + esc(ck) + '"><span class="txt"><b class="stem">' + stem(q) + '</b><small>' + esc(sub) + '</small></span>' + I.chev + '</button></li>';
 
   /* ---------- search: topics and papers first, then questions ---------- */
