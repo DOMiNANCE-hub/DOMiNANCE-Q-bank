@@ -100,7 +100,8 @@ def courses(b, w):
     a = App(b, w); p = a.p; a.go('#/qbank'); a.tap('bankcourse', '[data-v="biochemistry"]'); expect(p.locator('.semseg button')).to_have_count(2)
     a.tap('csem', '[data-v="sem2"]'); expect(a.act('csem', '[data-v="sem2"]')).to_have_attribute('aria-pressed', 'true'); two = p.locator('#topics').inner_text()
     a.go('#/home'); p.locator('.mycourses a', has_text='Biochemistry').click(); expect(a.act('csem', '[data-v="sem2"]')).to_have_attribute('aria-pressed', 'true'); a.shot('qb-biochem')
-    a.tap('csem', '[data-v="sem1"]'); expect(a.act('csem', '[data-v="sem1"]')).to_have_attribute('aria-pressed', 'true'); p.locator('.tabbar [data-tab="qbank"]').click(); expect(a.act('csem', '[data-v="sem1"]')).to_have_attribute('aria-pressed', 'true'); assert p.locator('#topics').inner_text() != two
+    a.tap('csem', '[data-v="sem1"]'); expect(a.act('csem', '[data-v="sem1"]')).to_have_attribute('aria-pressed', 'true'); p.locator('.tabbar [data-tab="qbank"]').click(); expect(a.act('csem', '[data-v="sem2"]')).to_have_attribute('aria-pressed', 'true'); assert p.locator('#topics').inner_text() == two # each tab keeps its own semester (05D)
+    a.tap('csem', '[data-v="sem1"]'); expect(a.act('csem', '[data-v="sem1"]')).to_have_attribute('aria-pressed', 'true'); assert p.locator('#topics').inner_text() != two
     a.go('#/hb2/anatomy'); p.locator('a.tile', has_text='Anatomy practicals').click(); p.wait_for_function("location.hash.endsWith('/sc')"); a.done()
     a = App(b, w, year='hb1', seed={'dq.sem.hb1': 'sem1'}); p = a.p; a.go('#/hb1/sem1/medical-genetics'); expect(p.locator('.qz .row').first).to_be_visible(); assert not p.locator('[data-a="quickgo"]').count()
     p.locator('[data-a="qzstart"]').first.click(); expect(p.locator('.qcard')).to_be_visible(); a.answer(); assert a.attempt()['order']; a.tap('exit'); a.tap('leave')

@@ -198,6 +198,10 @@ def edges(b, w):
     p.evaluate(f"DQ.nav.go('{P}/past')"); a.at(P + '/past', 'qbank'); a.tab('qbank'); a.at('#/qbank', 'qbank'); a.back(); a.home(False)
     # Forward after Back opens the same page in the same tab
     p.evaluate(f"DQ.nav.go('{P}/curated')"); a.at(P + '/curated', 'qbank'); a.back(); a.home(False); p.evaluate('history.forward()'); a.at(P + '/curated', 'qbank'); a.back(); a.home(False); a.done()
+    # the same address opened twice from outside leaves a step with nothing new in it; a quiz from Home must still be left by one Back
+    a = Phone(b, w, year='hb1', **{'dq.sem.hb1': 'sem1'}).open('#/home'); p = a.p; Q = '#/hb1/sem1/medical-genetics'
+    for h in (Q, '#/home', Q, Q): p.goto(root + h); p.wait_for_timeout(120)
+    a.act('qzstart').click(); p.locator('.qstem').wait_for(); a.at('#/quiz', 'qbank', False); a.act('exit').click(); a.at(Q, 'home'); a.done()
     # opened from outside: the tab it belongs to, and no Home page made up behind it
     a = Phone(b, w).open(P + '/past'); p = a.p; a.at(P + '/past', 'qbank'); assert not p.evaluate('DQ.nav.visiting()'); a.p.locator('.crumbs .back').click(); a.at('#/qbank', 'qbank'); a.done()
     a = Phone(b, w).open(P + '/study/cardiac-cycle'); p = a.p; a.act('topicgo', '[data-v="past"]').click(); a.at(P + '/past', 'qbank'); a.back(); a.at(P, 'home'); expect(p.locator('.overlay')).to_have_count(0); a.done()

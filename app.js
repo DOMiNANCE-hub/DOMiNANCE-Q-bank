@@ -945,7 +945,7 @@
   }
 
   /* ---------- a course's questions at one address (#/hb2/physiology/past), for links from outside ---------- */
-  function viewTopics(r) { return wrap(crumbs(trail(r, 'topics')) + courseHead(r) + bankBody(r)) + bankDock(r) + sheetHtml(); }
+  function viewTopics(r) { return wrap(crumbs(trail(r, 'topics')) + courseHead(r) + (courseObj(r).module && !nav.ui().picking ? window.DQGSL.bank(r) : '') + bankBody(r)) + bankDock(r) + sheetHtml(); }
 
   /* ---------- practice setup: a short sheet over the page it was opened from ----------
      { kind: 'setup', r: course and collection, sel: topics, papers, ids: a list picked by hand, label, count, custom, filter, timer, timerMin,

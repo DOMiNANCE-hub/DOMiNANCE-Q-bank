@@ -26,11 +26,11 @@ window.DQNav = host => {
   function toHome() { Object.keys(visits).forEach(unvisit); tab = 'home'; }
   // Home opens a page that belongs to tab t. The panel it was chosen from closes, and its place in the browser history is reused.
   function visit(t, e, drop) {
-    remember(); let from = '';
-    while (top().over && stack().length > 1) { if (host.covers(top().h)) from = top().h; pop(); }
+    remember(); let from = '', shut = false;
+    while (top().over && stack().length > 1) { if (host.covers(top().h)) from = top().h; pop(); shut = true; }
     if (drop) { if (stack().length > 1) stack().pop(); else stacks.home = [fresh('home')]; }
     if (from) top().from = from;
-    const spare = i >= stack().length; if (!spare) url(top().h);
+    const spare = shut && i >= stack().length; if (!spare) url(top().h); // only a closed panel's entry may be reused
     if (!(t in visits)) visits[t] = stacks[t] || null;
     stacks[t] = [Object.assign({ y: 0, ui: {} }, e)]; tab = t;
     if (spare) { url(e.h); if (ahead && ahead.i >= i) ahead = null; } else add(e.h);
