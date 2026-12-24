@@ -1,6 +1,6 @@
 """Accounts and Arena in the real app: real browsers, real accounts, the real sign-in service and database on this machine.
 Start backend/dev/stack.sh and fill dq.bank first (backend/README.md). SHOTS=<folder> keeps pictures. Phone sizes are emulated in Chromium.
-  python3 tests/online.py [part ...]        parts: guest account sync arena rooms sets look"""
+  python3 tests/online.py [part ...]        parts: guest account sync arena rooms ranked sets"""
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from pathlib import Path
@@ -130,6 +130,16 @@ with sync_playwright() as pw:
         a.see('Export results', timeout=15000); a.shot('33-room-results')
         with a.p.expect_download() as d: a.act('ar-export')
         t = Path(d.value.path()).read_text('utf-8-sig'); assert t.splitlines()[0] == 'place,name,username,points,right,questions' and len(t.splitlines()) == 4; [x.close() for x in (a, c, w)]; print('ok rooms')
+    if want('ranked'): # approved questions that are not in the app exist only in this database, and only for this test
+        sql("insert into dq.bank select 'ui-ranked-' || i, 'hb2', 'hb2/test', 't1', 'Test course', 'Topic', 'recall', 1, 'Ranked test question ' || i, '[{\"k\":\"A\",\"t\":\"one\"},{\"k\":\"B\",\"t\":\"two\"},{\"k\":\"C\",\"t\":\"three\"}]', 'B', 'Because', false, false, true, false from generate_series(1, 24) i on conflict do nothing")
+        try:
+            a = Phone(b, 320, h=640).open(); a.guest(); a.register('rana'); c = Phone(b).open(); c.guest(); c.register('rob'); a.go('arena'); a.see('5 placement matches'); a.go('arena/quick'); a.p.select_option('#arcourse', 'hb2/test'); a.act('ar-set', '1'); a.see('costs 25 points'); a.fits(); a.shot('27-ranked'); a.act('ar-find'); c.go('arena/quick'); c.p.select_option('#arcourse', 'hb2/test'); c.act('ar-set', '1'); c.act('ar-find'); a.p.locator('.opt').first.wait_for(timeout=20000)
+            for i in range(1, 11):
+                m = a.p.url.split('/')[-1]; good = key(m, i)
+                for x, k in ((a, good), (c, 'B' if good == 'A' else 'A')): expect(x.p.locator('.arqh')).to_contain_text(f'Question {i} of 10', timeout=15000); x.p.locator(f'[data-a="ar-pick"][data-v="{k}"]').click()
+                if i == 1: expect(c.p.locator('.arres')).to_contain_text('−25'); a.fits(); a.shot('28-small-phone')
+            a.see('Your rank shows after five', timeout=15000); a.see('Flawless'); a.shot('29-placement'); a.go('arena'); a.see('4 placement matches'); a.close(); c.close(); print('ok ranked')
+        finally: sql("delete from dq.bank where id like 'ui-ranked-%'")
     if want('sets'):
         a = Phone(b).open(); a.guest(); a.register('writer'); a.go('arena/sets'); a.fits(); f = Path('/tmp/dq-set.csv'); H = 'question,option_a,option_b,option_c,option_d,correct_letter,explanation,type\n'
         def give(t, raw=False): f.write_bytes(t if raw else t.encode()); a.go('arena/sets'); a.p.set_input_files('#arcsv', str(f)); a.p.wait_for_timeout(300)
