@@ -230,7 +230,7 @@ end $$;
 
 -- ---------- Quick Match ----------
 create function public.dq_quick(p_op text, p_level text default null, p_course text default null, p_topic text default null, p_ranked boolean default false) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare u uuid := dq.me(); me dq.queue; o dq.queue; id uuid; waited integer;
+declare u uuid := dq.me(); me dq.queue; o dq.queue; nid uuid; waited integer;
 begin
   if p_op = 'leave' then delete from dq.queue where who = u and match is null; return '{"ok":true}'; end if;
   if not dq.named(u) then return '{"err":"Choose your username first","need":"name"}'; end if;
@@ -248,10 +248,10 @@ begin
     and abs(q.rating - me.rating) <= 100 + 15 * greatest(waited, extract(epoch from now() - q.since))
     and (greatest(waited, extract(epoch from now() - q.since)) > 10 or not exists (select 1 from dq.players a join dq.players b on b.match = a.match and b.who = q.who where a.who = u and a.at > now() - interval '3 hours')) order by abs(q.rating - me.rating), q.since limit 1;
   if o.who is null then return jsonb_build_object('waited', waited, 'offer', waited >= dq.cfg('live', 'quick_wait'), 'searching', (select count(*) from dq.queue where level = me.level and beat > now() - interval '6 seconds')); end if;
-  insert into dq.matches (mode, ranked, level, conf) values ('quick', me.ranked, me.level, jsonb_build_object('course', me.course, 'topics', case when me.topic is null then '[]'::jsonb else jsonb_build_array(me.topic) end, 'n', 10, 'penalty', me.ranked)) returning matches.id into id;
-  insert into dq.players (match, who, seen) values (id, u, now()), (id, o.who, now()); if not dq.begin_match(id) then return '{"err":"There are too few questions for this choice. Pick a wider one"}'; end if;
-  update dq.matches set ends = ends + interval '2 seconds' where matches.id = id; -- the other phone hears of it at its next question to us
-  update dq.queue set match = id where who = o.who; delete from dq.queue where who = u; return jsonb_build_object('match', id);
+  insert into dq.matches (mode, ranked, level, conf) values ('quick', me.ranked, me.level, jsonb_build_object('course', me.course, 'topics', case when me.topic is null then '[]'::jsonb else jsonb_build_array(me.topic) end, 'n', 10, 'penalty', me.ranked)) returning id into nid;
+  insert into dq.players (match, who, seen) values (nid, u, now()), (nid, o.who, now()); if not dq.begin_match(nid) then return '{"err":"There are too few questions for this choice. Pick a wider one"}'; end if;
+  update dq.matches set ends = ends + interval '2 seconds' where id = nid; -- the other phone hears of it at its next question to us
+  update dq.queue set match = nid where who = o.who; delete from dq.queue where who = u; return jsonb_build_object('match', nid);
 end $$;
 
 -- ---------- everything inside a match ----------
@@ -266,7 +266,7 @@ begin
 end $$;
 
 create function public.dq_match(p_op text, p_id uuid default null, p jsonb default '{}') returns jsonb language plpgsql security definer set search_path = '' as $$
-declare u uuid := dq.me(); m dq.matches; me dq.players; q dq.items; c jsonb; w uuid; id uuid; code text; pts integer; ok boolean; left_ numeric; mode text; f dq.fixtures; i integer;
+declare u uuid := dq.me(); m dq.matches; me dq.players; q dq.items; c jsonb; w uuid; nid uuid; ncode text; pts integer; ok boolean; left_ numeric; md text; f dq.fixtures; i integer;
 begin
   -- the cheap answer to "anything new?": nothing is locked or written
   if p_op = 'state' and p ? 'rev' then select * into m from dq.matches where matches.id = p_id; select * into me from dq.players where match = p_id and who = u;
@@ -274,16 +274,16 @@ begin
   if p_op in ('new','join','enter') and not dq.named(u) then return '{"err":"Choose your username first","need":"name"}'; end if;
 
   if p_op = 'new' then -- { mode: room | friend | async, level, n, course, topics, hard, secs, penalty, set, who: [friends], after }
-    mode := p ->> 'mode'; if mode not in ('room','friend','async') or p ->> 'level' not in ('hb1','hb2') then return '{"err":"Choose your class first"}'; end if; if dq.busy(u, 'new', 30, 3600) then return '{"err":"You have opened many matches. Wait a while"}'; end if;
-    c := dq.conf(u, p); if c ? 'err' then return c; end if; if mode <> 'room' and coalesce(jsonb_array_length(p -> 'who'), 0) <> 1 then return '{"err":"Choose a friend to challenge"}'; end if;
+    md := p ->> 'mode'; if md not in ('room','friend','async') or p ->> 'level' not in ('hb1','hb2') then return '{"err":"Choose your class first"}'; end if; if dq.busy(u, 'new', 30, 3600) then return '{"err":"You have opened many matches. Wait a while"}'; end if;
+    c := dq.conf(u, p); if c ? 'err' then return c; end if; if md <> 'room' and coalesce(jsonb_array_length(p -> 'who'), 0) <> 1 then return '{"err":"Choose a friend to challenge"}'; end if;
     for w in select x::uuid from jsonb_array_elements_text(coalesce(p -> 'who', '[]')) x loop if not dq.friends(u, w) and p ->> 'after' is null then return '{"err":"You can challenge friends only"}'; end if; end loop;
-    if mode = 'async' and exists (select 1 from dq.matches z join dq.players a on a.match = z.id and a.who = u join dq.players b on b.match = z.id and b.who = (p -> 'who' ->> 0)::uuid where z.mode = 'async' and z.phase = 'async' and z.ends > now()) then return '{"err":"You already have an open challenge with them"}'; end if;
-    if mode <> 'async' then update dq.matches z set phase = 'void', why = 'The host opened another match', ended = now(), rev = rev + 1 where z.host = u and z.phase = 'lobby' and z.fixture is null; end if;
-    if mode = 'room' then for i in 1..20 loop code := lpad(floor(random() * 1000000)::integer::text, 6, '0'); exit when not exists (select 1 from dq.matches z where z.code = dq_match.code and z.phase = 'lobby'); end loop; end if;
-    insert into dq.matches (mode, level, host, conf, code, ends, custom) values (mode, p ->> 'level', u, c || case when p ->> 'after' is null then '{}'::jsonb else jsonb_build_object('after', p ->> 'after') end, code, now() + case mode when 'room' then interval '45 minutes' when 'async' then interval '24 hours' else interval '5 minutes' end, c ? 'set') returning matches.id into id;
-    insert into dq.players (match, who) values (id, u); insert into dq.players (match, who, state) select id, x::uuid, 'invited' from jsonb_array_elements_text(coalesce(p -> 'who', '[]')) x where x::uuid <> u and not dq.blocked(u, x::uuid) on conflict do nothing;
-    if mode = 'async' then if dq.deal(id) < 1 then perform dq.void(id, 'No questions fit these choices'); end if; update dq.matches set phase = 'async', starts = now() where matches.id = id; end if;
-    return dq.view(id, u);
+    if md = 'async' and exists (select 1 from dq.matches z join dq.players a on a.match = z.id and a.who = u join dq.players b on b.match = z.id and b.who = (p -> 'who' ->> 0)::uuid where z.mode = 'async' and z.phase = 'async' and z.ends > now()) then return '{"err":"You already have an open challenge with them"}'; end if;
+    if md <> 'async' then update dq.matches z set phase = 'void', why = 'The host opened another match', ended = now(), rev = rev + 1 where z.host = u and z.phase = 'lobby' and z.fixture is null; end if;
+    if md = 'room' then for i in 1..20 loop ncode := lpad(floor(random() * 1000000)::integer::text, 6, '0'); exit when not exists (select 1 from dq.matches z where z.code = ncode and z.phase = 'lobby'); end loop; end if;
+    insert into dq.matches (mode, level, host, conf, code, ends, custom) values (md, p ->> 'level', u, c || case when p ->> 'after' is null then '{}'::jsonb else jsonb_build_object('after', p ->> 'after') end, ncode, now() + case md when 'room' then interval '45 minutes' when 'async' then interval '24 hours' else interval '5 minutes' end, c ? 'set') returning id into nid;
+    insert into dq.players (match, who) values (nid, u); insert into dq.players (match, who, state) select nid, x::uuid, 'invited' from jsonb_array_elements_text(coalesce(p -> 'who', '[]')) x where x::uuid <> u and not dq.blocked(u, x::uuid) on conflict do nothing;
+    if md = 'async' then if dq.deal(nid) < 1 then perform dq.void(nid, 'No questions fit these choices'); end if; update dq.matches set phase = 'async', starts = now() where id = nid; end if;
+    return dq.view(nid, u);
   end if;
   if p_op = 'join' then
     if dq.busy(u, 'code', 12, 300) then return '{"err":"Too many codes. Wait five minutes"}'; end if;
@@ -322,8 +322,8 @@ begin
   when 'review' then if m.phase <> 'done' then return '{"err":"Answers open when the match is over"}'; end if;
     return jsonb_build_object('items', (select jsonb_agg(jsonb_build_object('n', t.n, 'ref', t.ref, 'ck', t.ck, 'topic', t.topic, 'stem', t.stem, 'opts', t.opts, 'key', t.ans, 'expl', t.why, 'k', a.k, 'said', a.who is not null, 'good', coalesce(a.good, false), 'pts', coalesce(a.pts, 0)) order by t.n) from dq.items t left join dq.answers a on a.match = t.match and a.n = t.n and a.who = u where t.match = p_id and t.n <= case when m.mode = 'async' then m.n else m.idx end), 'level', m.level, 'custom', m.custom);
   when 'rematch' then if m.phase <> 'done' then return '{"err":"The match is not over"}'; end if;
-    select z.id into id from dq.matches z where z.conf ->> 'after' = p_id::text and z.phase = 'lobby' and z.ends > now() order by made desc limit 1;
-    if id is not null then if exists (select 1 from dq.players where match = id and who = u and state = 'invited') then return public.dq_match('accept', id); end if; return dq.view(id, u); end if;
+    select z.id into nid from dq.matches z where z.conf ->> 'after' = p_id::text and z.phase = 'lobby' and z.ends > now() order by made desc limit 1;
+    if nid is not null then if exists (select 1 from dq.players where match = nid and who = u and state = 'invited') then return public.dq_match('accept', nid); end if; return dq.view(nid, u); end if;
     if m.custom and m.host is distinct from u then return '{"err":"Only the host can start this one again"}'; end if;
     return public.dq_match('new', null, m.conf || jsonb_build_object('mode', case when m.mode in ('room','event') then 'room' else 'friend' end, 'level', m.level, 'after', p_id, 'penalty', coalesce((m.conf ->> 'penalty')::boolean, false) and not m.ranked, 'who', (select jsonb_agg(who) from dq.players where match = p_id and who <> u and state in ('in','left') and not dq.blocked(who, u))));
   else -- the host's own buttons
