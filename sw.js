@@ -5,52 +5,11 @@ const CACHE = 'dq-v201'; // v187 is used by two unmerged branches
 const TOPICS = CACHE + '-topics';
 const IMAGE_CACHE = CACHE + '-images';
 const IMAGE_LIMIT = 240;
-const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './pilot.js', './pub.js', './acct-core.js', './account.js', './csv.js', './notify-core.js', './alerts.js', './arena.js', './arena.css', './qr.js', './data/academic.json', './fc-core.js', './pg-core.js', './progress.js', './recap.js', './profile.js', './rewards.js', './friends.js', './cards.js', './fc-edit.js', './bank.js', './agents.js', './mark.js', './stage.js', './practical.js', './gsl.js', './packs.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './data/nova.json', './data/rewards.json', './data/news.json', './data/decks/index.json', './img/agents/dmc/landing.webp', './img/agents/dmc/reaction.webp', './img/nova/nova.webp', './img/nova/wink.webp', './data/agents.json',
+const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './pilot.js', './pub.js', './acct-core.js', './account.js', './csv.js', './notify-core.js', './alerts.js', './arena.js', './arena.css', './qr.js', './data/academic.json', './fc-core.js', './pg-core.js', './progress.js', './recap.js', './profile.js', './rewards.js', './friends.js', './cards.js', './fc-edit.js', './bank.js', './agents.js', './mark.js', './stage.js', './practical.js', './gsl.js', './packs.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/topic-groups.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './data/nova.json', './data/rewards.json', './data/news.json', './data/decks/index.json', './img/agents/dmc/landing.webp', './img/agents/dmc/reaction.webp', './img/nova/nova.webp', './img/nova/wink.webp', './data/agents.json',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
-const DATA = [
-  './data/catalog.json', './data/practicals/gross.json', './data/practicals/gross-written.json', './data/practicals/micro.json', './data/practicals/micro-written.json', './data/comments.json', './data/topic-groups.json', './data/topics.json',
-  './data/past-questions.json',
-  './data/physiology/cvs-curated.json', './data/physiology/cvs-summaries.json', './data/physiology/cvs-checks.json',
-  './data/anatomy/embryo-past.json', './data/anatomy/embryo-topics.json',
-  './data/anatomy/embryo-curated.json',
-  './data/anatomy/gross-curated.json', './data/anatomy/gross-past.json', './data/anatomy/gross-topics.json',
-  './data/anatomy/micro-curated.json', './data/anatomy/micro-histology-mcqs.json', './data/anatomy/micro-past.json', './data/anatomy/micro-topics.json',
-  './data/biochem/biochem-curated.json', './data/biochem/past-questions.json', './data/biochem/topics.json',
-  './data/biochem/sem1-topics.json', './data/biochem/sem1-past.json', './data/biochem/sem1-curated.json',
-  './data/biochem/sem2-topics.json', './data/biochem/sem2-past.json', './data/biochem/sem2-curated.json',
-  './data/biochem/visual-curated.json',
-  './data/biochem/collagen-curated.json',
-  './data/biochem/endocrine-curated.json',
-  './data/biochem/immunology-core-curated.json',
-  './data/biochem/immunology-advanced-curated.json',
-  './data/biochem/nucleic-structure-curated.json',
-  './data/biochem/nucleic-expression-curated.json',
-  './data/biochem/recombinant-curated.json',
-  './data/biochem/coag-mixed-curated.json', './data/biochem/sem2-mixed-curated.json',
-  './data/physiology/cns-past.json', './data/physiology/cns-topics.json',
-  './data/physiology/cns-curated.json',
-  './data/physiology/endocrine-curated.json', './data/physiology/endocrine-past.json', './data/physiology/endocrine-topics.json',
-  './data/physiology/repro-curated.json', './data/physiology/repro-past.json', './data/physiology/repro-topics.json',
-  './data/physiology/gi-past.json', './data/physiology/gi-topics.json',
-  './data/physiology/gi-curated.json',
-  './data/physiology/renal-past.json', './data/physiology/renal-topics.json',
-  './data/physiology/renal-curated.json',
-  './data/physiology/resp-past.json', './data/physiology/resp-topics.json',
-  './data/physiology/resp-curated.json',
-  './data/physiology/senses-past.json', './data/physiology/senses-topics.json',
-  './data/physiology/senses-curated.json',
-  './data/gsl/signs.json', './data/gsl/sentences.json', './data/gsl/bank-topics.json', './data/gsl/bank-signs.json', './data/gsl/bank-theory-topics.json', './data/gsl/bank-theory.json',
-  // first year
-  './data/bmc/topics.json', './data/bmc/bmc-past.json', './data/bmc/bmc-curated.json',
-  './data/cell-structure/topics.json', './data/cell-structure/cell-past.json', './data/cell-structure/cell-curated.json',
-  './data/genetics/topics.json', './data/genetics/quizzes.json', './data/biological-chemistry/topics.json',
-  './data/biological-chemistry/bch-past.json', './data/biological-chemistry/bch-curated.json', './data/statistics/topics.json',
-  './data/statistics/stat-past.json', './data/statistics/stat-curated.json', './data/algebra/topics.json',
-  './data/algebra/algebra-past.json', './data/algebra/algebra-curated.json', './data/eng157/topics.json',
-  './data/eng157/eng-past.json', './data/eng157/eng-curated.json', './data/computer-appreciation/topics.json',
-  './data/computer-appreciation/csm-past.json', './data/computer-appreciation/csm-curated.json', './img/hb1/cyto.svg',
-  './img/hb1/fluoro.svg', './img/hb1/tlc.svg', './fonts/stix-two-math.woff2'];
+// The question files of a course come with its pack (packs.js). These small ones are fetched once those are in place.
+const DATA = ['./data/practicals/gross-written.json', './data/practicals/micro-written.json', './data/gsl/bank-topics.json', './data/gsl/bank-theory-topics.json', './data/gsl/bank-theory.json', './data/gsl/bank-signs.json', './fonts/stix-two-math.woff2'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -70,6 +29,7 @@ async function clearOld() {
 // Offline packs (packs.js) live in caches of their own that no release clears. The first match is the last complete version,
 // because the files of an unfinished update are always added after it.
 async function packed(req) {
+  if (/^\/data\/(?!practicals|gsl|packs)/.test(new URL(req.url).pathname) || /^\/img\/hb1\//.test(new URL(req.url).pathname)) { for (const k of await caches.keys()) if (k.startsWith('dq-pack-q-')) { const hit = await (await caches.open(k)).match(req, { ignoreSearch: true }); if (hit) return hit; } return; }
   const p = new URL(req.url).pathname, ids = /^\/(img|data)\/gsl\//.test(p) ? ['gsl'] : /^\/(img\/sc|data\/practicals)\//.test(p) ? ['gross', 'micro'] : [];
   for (const id of ids) if (await caches.has('dq-pack-' + id)) { const hit = await (await caches.open('dq-pack-' + id)).match(req, { ignoreSearch: true }); if (hit) return hit; }
 }
@@ -168,5 +128,6 @@ self.addEventListener('fetch', e => {
   }
     // Everything (page, app code, catalog, questions) opens from the saved copy at once and is refreshed in the
     // background. A new release installs a new worker with fresh files; the page reloads onto it (see app.js).
-  e.respondWith(caches.open(CACHE).then(c => savedFirst(req, c)));
+  // A question file that is in a downloaded course is read from there: checked, and changed only by a complete update.
+  e.respondWith((/^\/data\/.+\/.+\.json$|^\/data\/(past-questions|topics)\.json$/.test(url.pathname) ? packed(req) : Promise.resolve()).then(hit => hit || caches.open(CACHE).then(c => savedFirst(req, c))));
 });

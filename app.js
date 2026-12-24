@@ -123,7 +123,7 @@
   const look = k => { const v = store.get(LOOK[k][0], ''); return LOOK[k][1].includes(v) ? v : ''; };
   function setLook(k, v) { if (LOOK[k][1].includes(v)) store.set(LOOK[k][0], v); else store.del(LOOK[k][0]); applyTheme(); }
   const BAR = { '': ['#f8fafd', '#1b3678'], amethyst: ['#faf8fe', '#35206e'], eden: ['#f6fcf9', '#13432f'], aurelia: ['#fdfaf3', '#402a17'], blossom: ['#fef8f9', '#52183a'] };
-  function applyTheme() { const t = themeNow(), root = document.documentElement; root.dataset.theme = t; Object.keys(LOOK).forEach(k => { const v = look(k); if (v) root.dataset[k] = v; else delete root.dataset[k]; }); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = BAR[look('colour')][t === 'dark' ? 1 : 0]; }
+  function applyTheme() { const t = themeNow(), root = document.documentElement; root.dataset.theme = t; Object.keys(LOOK).forEach(k => { const v = look(k) || (k === 'motion' && (store.get('dq.packs', {}) || {}).saver ? 'reduce' : ''); if (v) root.dataset[k] = v; else delete root.dataset[k]; }); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = BAR[look('colour')][t === 'dark' ? 1 : 0]; }
 
   /* ---------- catalog lookups ---------- */
   function yearById(id) { return S.catalog.years.find(y => y.id === id); }
@@ -346,7 +346,7 @@
   }
   function conserveData() {
     const c = navigator.connection;
-    return c && (c.saveData || /^(slow-)?2g$/.test(c.effectiveType));
+    return (store.get('dq.packs', {}) || {}).saver || c && (c.saveData || /^(slow-)?2g$/.test(c.effectiveType));
   }
   function prefetchCourses(r) {
     if (conserveData()) return;
@@ -357,7 +357,7 @@
     sems.forEach(sem => coursesFor(year, sem).filter(c => c.status === 'live' && !c.semesters).forEach(c => todo.push([courseKeyOf(Object.assign({}, r, { sem: sem ? sem.id : undefined, course: c.id })), c])));
     const tok = S.prefetchTok = new AbortController();
     const next = () => { if (S.prefetchTok !== tok || tok.signal.aborted || !todo.length) return; const [k, c] = todo.shift(); loadCourseOnce(k, c, tok.signal).catch(() => {}).then(next); };
-    setTimeout(next, 600);
+    setTimeout(() => ('caches' in window && navigator.serviceWorker && navigator.serviceWorker.controller ? loadPacks().then(() => window.DQPacks.prepare()).catch(() => {}) : Promise.resolve()).then(next), 600); // saved for offline use first (packs.js), then read from there
   }
   async function loadCourse(key, course, low) {
     const get = u => getJSON(u, low);
@@ -671,7 +671,7 @@
   const classLabel = y => esc(y.title) + (y.semesters ? ' · ' + esc(semOf(y).title) : '');
   /* One question at a time, and at most one new kind of question a day: keep your work in an account, a new term, install, reminders. */
   function mayAsk(kind) { const t = dayOf(Date.now()), x = store.get('dq.askday', {}); if (x.day === t && x.kind !== kind) return false; if (x.day !== t) store.set('dq.askday', { day: t, kind }); return true; }
-  const asks = y => { const a = account() ? window.DQAccount.card() : '', t = termCard(y); if (/class="goalask/.test(a)) mayAsk('account'); return a + t || (window.DQAlerts ? window.DQAlerts.card() : ''); };
+  const asks = y => { const a = account() ? window.DQAccount.card() : '', t = termCard(y); if (/class="goalask/.test(a)) mayAsk('account'); return a + t || (window.DQPacks && window.DQPacks.card(y.id) && mayAsk('pictures') ? window.DQPacks.card(y.id) : '') || (window.DQAlerts ? window.DQAlerts.card() : ''); };
   // Five questions from what was missed, or from the course studied last. Where a reminder after some days away leads.
   function five() {
     const y = myYear(); if (!y) return; const due = dueCourses(y)[0], cks = window.DQ.classCourses(y), last = window.DQP.events().slice().reverse().find(e => e.k === 'a' && cks.includes(e.ck)), ck = due ? due.ck : last ? last.ck : cks[0]; if (!ck) return;
@@ -2140,7 +2140,7 @@
   const scGo = h => go(h, { replace: /^#\/sc\//.test(h) && /^#\/sc\//.test(nav.entry().h) });
   // Does what a button with this action would do, for a screen that has to do something of its own first.
   function act(a, data) { const b = document.createElement('button'); b.hidden = true; b.dataset.a = a; Object.keys(data || {}).forEach(k => { if (data[k] != null) b.dataset[k] = data[k]; }); $app.appendChild(b); b.click(); b.remove(); }
-  window.DQ = { mayAsk, five, openFrom, mistakeIds, allCourses, staffPreview, crossedBox, canonOf, eligible, act, bell: () => bellNow(), xpBox, loadNews, unfinished, dueCourses, semOf, yearById, classLabel, lookFields, prefFields, outboxRow, agentOn: () => dmcMode() !== 'off', pack: id => loadPacks().then(() => window.DQPacks.auto(id), () => {}), script, courseHead, spread, currentData, choose, tally, loadGSL, DAY_GOAL, newId, isSaved, toggleSaved, saveBtn, openSetup, collName, answerHtml, explainHtml, hasExplain, stemHtml, figHtml, breakdownOf, chapterTopic, recOf, mistakeIds, held: id => isHeld(id), classCourses: y => { const s = semOf(yearById(y)); return coursesFor(yearById(y), s).filter(c => c.status === 'live').flatMap(c => (c.semesters || [null]).map(x => courseKeyOf({ year: y, sem: s ? s.id : '', course: c.id, courseSem: x && x.id }))); }, courseFromKey, startWith: a => beginAttempt(a), scoreText, spent, qs, tree, subgroups, bubbleHtml, courseKeyOf, courseObj, loadCourseOnce, resumeSaved, buildAttempt, beginAttempt, saveKey, getSetup, sheetHtml: () => sheetHtml(), loadTerms, loadLinks: loadStudyLinks, loadBank, sawTerm, terms: () => S.terms || {}, loadTools: () => script('tools.js', () => window.DOMMarks), esc, nl, wrap, topbar, crumbs, trail, baseHash, go: scGo, nav, seal, norm, plural, readHref, readingNow, mineOnly, routeFromKey, courseRootObj, loadCards, state: () => S, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
+  window.DQ = { applyTheme, mayAsk, five, openFrom, mistakeIds, allCourses, staffPreview, crossedBox, canonOf, eligible, act, bell: () => bellNow(), xpBox, loadNews, unfinished, dueCourses, semOf, yearById, classLabel, lookFields, prefFields, outboxRow, agentOn: () => dmcMode() !== 'off', pack: id => loadPacks().then(() => window.DQPacks.auto(id), () => {}), script, courseHead, spread, currentData, choose, tally, loadGSL, DAY_GOAL, newId, isSaved, toggleSaved, saveBtn, openSetup, collName, answerHtml, explainHtml, hasExplain, stemHtml, figHtml, breakdownOf, chapterTopic, recOf, mistakeIds, held: id => isHeld(id), classCourses: y => { const s = semOf(yearById(y)); return coursesFor(yearById(y), s).filter(c => c.status === 'live').flatMap(c => (c.semesters || [null]).map(x => courseKeyOf({ year: y, sem: s ? s.id : '', course: c.id, courseSem: x && x.id }))); }, courseFromKey, startWith: a => beginAttempt(a), scoreText, spent, qs, tree, subgroups, bubbleHtml, courseKeyOf, courseObj, loadCourseOnce, resumeSaved, buildAttempt, beginAttempt, saveKey, getSetup, sheetHtml: () => sheetHtml(), loadTerms, loadLinks: loadStudyLinks, loadBank, sawTerm, terms: () => S.terms || {}, loadTools: () => script('tools.js', () => window.DOMMarks), esc, nl, wrap, topbar, crumbs, trail, baseHash, go: scGo, nav, seal, norm, plural, readHref, readingNow, mineOnly, routeFromKey, courseRootObj, loadCards, state: () => S, toast, store, I, emo, fmtTime, shuffle, snd: SND, confetti: (n, el) => confetti(n, el), getJSON: u => getJSON(u),
     dayOf, tabHead, tabArt: id => tabArt(id), wordsMatch: (answer, given) => partOk({ kind: 'text', answer }, given),
     route: () => S.route, render: () => (S.route && S.route.view === 'sc' ? scRefresh(false) : render()) };
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { const m = e.data || {}; if (m.type === 'OPEN') openFrom(m.to); if (m.type === 'TOLD') { toast(m.text); bellNow(); } });
@@ -2157,7 +2157,7 @@
       reg.update().catch(() => {});
       setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
       // once the page has settled, let the worker fetch the rest of the bank for offline use
-      const warm = () => !conserveData() && navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ type: 'WARM' })).catch(() => {});
+      const warm = () => { if (!conserveData()) loadPacks().then(() => window.DQPacks.prepare()).then(ok => ok && navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ type: 'WARM' }))).catch(() => {}); };
       setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 8000 }) : warm()), 6000);
     }).catch(() => {});
   });

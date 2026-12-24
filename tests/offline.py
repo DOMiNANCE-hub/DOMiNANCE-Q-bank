@@ -28,8 +28,15 @@ with sync_playwright() as pw:
         p.wait_for_timeout(500)
     else: raise AssertionError('offline files were not all saved')
     assert 'dq-v186' not in p.evaluate('caches.keys()'); assert p.evaluate("localStorage.getItem('dq.hist.keep')") == '[1]'
-    server.shutdown(); server.server_close(); ctx.set_offline(True)
     courses = p.evaluate("""async()=>{const c=await(await fetch('data/catalog.json')).json();const o=[];c.years.find(y=>y.id==='hb1').semesters.forEach(s=>s.courses.forEach(x=>{if(x.status==='live')o.push(s.id+'/'+x.id)}));return o}""")
+    # each class and semester prepares its own courses when it is chosen
+    for y, s in [('hb1', 'sem1'), ('hb1', 'sem2'), ('hb2', '')]:
+        p.evaluate("([y,s])=>{localStorage.setItem('dq.year',JSON.stringify(y));if(s)localStorage.setItem('dq.sem.'+y,JSON.stringify(s))}", [y, s]); p.goto(root + '#/home'); p.reload(); p.wait_for_function('window.DQPacks', timeout=20000)
+        for _ in range(240):
+            if p.evaluate("async()=>{const l=DQ.classCourses(JSON.parse(localStorage.getItem('dq.year')));for(const k of l)if((await DQPacks.status(/gsl/.test(k)?'gsl':DQPacks.qpack(k))).state!=='ready')return false;return l.length>0}"): break
+            p.wait_for_timeout(250)
+        else: raise AssertionError('courses were not saved: ' + y + s)
+    server.shutdown(); server.server_close(); ctx.set_offline(True)
     for c in courses:
         p.evaluate("s=>{localStorage.setItem('dq.year','\"hb1\"');localStorage.setItem('dq.sem.hb1',JSON.stringify(s))}", c.split('/')[0])
         p.goto(root + '#/home'); p.goto(root + '#/hb1/' + c); p.locator('.tlist a,button.row,.gshero').first.wait_for(); p.reload()
