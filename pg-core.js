@@ -12,7 +12,7 @@
 
   /* ---------- the reward table (data/rewards.json; this copy is used until the file has loaded) ---------- */
   let R = { label: 'XP', levelTitles: ['Scholar', 'Explorer', 'Analyst', 'Strategist', 'Specialist', 'Expert', 'Elite', 'Vanguard', 'Luminary', 'Legend'], levels: { base: 100, step: 25, max: 50, perTitle: 5 },
-    tables: [{ from: '2000-01-01', awards: { correct: 3, genuineIncorrect: 1, firstMastery: 5, breakdownWithCheck: 10, summaryWithCheck: 5, twentyReviews: 15, firstLockedIn: 3, station: 3, guidedGslLesson: 10, dailyGoal: 10, mission: 20, rankedWin: 15, examSimulation: 20 },
+    tables: [{ from: '2000-01-01', awards: { correct: 3, genuineIncorrect: 1, firstMastery: 5, breakdownWithCheck: 10, summaryWithCheck: 5, twentyReviews: 15, firstLockedIn: 3, station: 3, guidedGslLesson: 10, dailyGoal: 10, mission: 20, examSimulation: 20 },
       qualify: { questions: 10, cards: 5, breakdowns: 1, gslLessons: 1, stations: 5 }, shields: { every: 7, capacity: 2 }, reviewBlock: 20, simulation: { questions: 20, stations: 10, answered: .5 } }], nova: { days: 7, cards: 20 }, nox: { matches: 5, victories: 3 } };
   const dayNo = s => Math.floor(Date.parse(s + 'T00:00:00Z') / DAY);
   let tables = null; const table = day => { if (!tables) tables = R.tables.map(t => Object.assign({ d: dayNo(t.from) }, t)).sort((a, b) => b.d - a.d); return tables.find(t => t.d <= day) || tables[tables.length - 1]; };
@@ -51,12 +51,12 @@
   const months = () => { const l = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(K.ev) === 0) l.push(k); } } catch (e) { } return l.sort(); };
   const seen = {}; // month -> { r: the text it was read from, l: its events }
   const month = k => { const r = raw(k), m = seen[k]; if (m && m.r === r) return m.l; let l = []; try { l = r ? unpack(JSON.parse(r)) : []; } catch (e) { } seen[k] = { r, l }; return l; };
-  const byTime = (a, b) => a.t - b.t;
+  const byTime = (a, b) => a.t - b.t || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); // the same order on every device and on the server, also within one second
   let logged = null; // { sig, list, ids }
   function log() {
     const ks = months(), parts = ks.map(month), sig = [raw(K.base)].concat(parts);
     if (logged && logged.sig.length === sig.length && logged.sig.every((x, i) => x === sig[i])) return logged;
-    const list = [].concat(...parts); for (let i = 1; i < list.length; i++) if (list[i].t < list[i - 1].t) { list.sort(byTime); break; }
+    const list = [].concat(...parts); for (let i = 1; i < list.length; i++) if (byTime(list[i - 1], list[i]) > 0) { list.sort(byTime); break; }
     return logged = { sig, list, ids: new Set(list.map(e => e.id)) };
   }
   const events = () => log().list, has = id => log().ids.has(id);
@@ -80,10 +80,16 @@
     if (C.commit(ch)) { waiting = []; settle(add); return add; }
     next = {}; waiting = waiting.concat(list).slice(-2000); return changes && C.commit(changes) ? [] : false;
   }
-  function drop(ids, ch) { // Undo in Flashcards. A goal or mission that this answer completed goes with it.
+  function drop(ids, ch, exact) { // Undo in Flashcards. A goal or mission that this answer completed goes with it.
     const gone = new Set(ids), t = Math.min(...events().filter(e => gone.has(e.id)).map(e => e.t)); next = {};
-    months().forEach(k => { const l = month(k), left = l.filter(e => !gone.has(e.id) && !(('oi').includes(e.k) && e.t >= t && e.day === dayOf(t))); if (left.length === l.length) return; ch[k] = pack(left); next[k] = left; if (l.some(e => e.k === 'i' && !left.includes(e))) { const m = read(K.mission, null); if (m) { delete m.done; ch[K.mission] = m; } } });
+    months().forEach(k => { const l = month(k), left = l.filter(e => !gone.has(e.id) && !(!exact && ('oi').includes(e.k) && e.t >= t && e.day === dayOf(t))); if (left.length === l.length) return; ch[k] = pack(left); next[k] = left; if (window.DQPilot && !exact) window.DQPilot.dropped(l.filter(e => !left.includes(e)).map(e => e.id)); if (l.some(e => e.k === 'i' && !left.includes(e))) { const m = read(K.mission, null); if (m) { delete m.done; ch[K.mission] = m; } } });
   }
+  // Events from the student's other devices. false: they are older than what is already folded, and the record must be built again.
+  function absorb(list) {
+    const base = read(K.base, null); if (base && list.some(e => e.t < base.to)) return false;
+    const ch = {}; next = {}; const add = plan(list, ch); if (!add.length) return []; if (!C.commit(ch)) { next = {}; throw Error('No room on this device'); } settle(add); return add;
+  }
+  function rebuild(list) { const ch = { [K.base]: null }, by = {}, seen1 = new Set(); months().forEach(k => { ch[k] = null; }); list.map(make).sort(byTime).forEach(e => { if (seen1.has(e.id)) return; seen1.add(e.id); const k = K.ev + monthOf(e); (by[k] || (by[k] = [])).push(e); }); Object.keys(by).forEach(k => { ch[k] = pack(by[k]); }); const ok = C.commit(ch); memo = logged = firsts = null; Object.keys(seen).forEach(k => delete seen[k]); if (ok) tell(list); return ok; }
   const tell = add => { try { window.dispatchEvent(new CustomEvent('dq:record', { detail: { n: add.length } })); } catch (e) { } };
 
   /* ---------- question bank states ----------
@@ -134,7 +140,7 @@
     else if (e.k === 'm') { D.m++; const x = e.x || [0, 0, 0, 0], need = e.md === 'px' ? T.simulation.stations : T.simulation.questions; if (x[3] >= need && x[2] >= x[3] * T.simulation.answered && !st.seeds[e.q]) { if (!old) st.seeds[e.q] = 1; give('examSimulation', W.examSimulation); if (x[1] && x[0] / x[1] >= .8) hit('exam-ready'); } }
     else if (e.k === 'o') { if (!D.goal) { D.goal = 1; give('dailyGoal', W.dailyGoal); st.goals = (st.goals || 0) + 1; } }
     else if (e.k === 'i') { if (once('i', e.q)) give('mission', W.mission); }
-    else if (e.k === 'v' && e.fl & VALID) { D.v++; st.m++; if (e.out) { st.w++; if (e.md === 'ranked') give('rankedWin', W.rankedWin); } if (st.m === 1) hit('first-match'); }
+    else if (e.k === 'v' && e.fl & VALID) { D.v++; st.m++; if (e.out) st.w++; give('arenaMatch', e.n); /* how much is decided by the server, once for each match */ if (st.m === 1) hit('first-match'); }
     if ((D.q ? 1 : 0) + (D.c ? 1 : 0) + (D.s ? 1 : 0) + (D.b ? 1 : 0) + (D.g ? 1 : 0) >= 3) hit('all-rounder');
     st.last = Math.max(st.last, e.t); return st;
   }
@@ -294,7 +300,8 @@
 
   /* The list would fill the phone in a year. Past FOLD_AT events, the oldest whole months become one starting state and daily totals. */
   function fold(limit, keep) {
-    const L = events(); if (L.length <= (limit || FOLD_AT)) return false; const ks = months(), cut = []; let left = L.length;
+    const L = events(); if (L.length <= (limit || FOLD_AT)) return false; const X = window.DQPilot; if (X && (X.guest ? L.length < 30000 && !limit : X.unsent())) return false; // study the server has not got yet is kept answer by answer
+    const ks = months(), cut = []; let left = L.length;
     for (const k of ks.slice(0, -1)) { if (left - month(k).length < (keep || KEEP) && cut.length) break; cut.push(k); left -= month(k).length; if (left <= (keep || KEEP)) break; }
     if (!cut.length) return false; const gone = [].concat(...cut.map(month)).sort(byTime), b = read(K.base, null) || { st: fresh(), agg: [] }, st = clone(b.st), F = firstSet(), box = {}; gone.forEach(e => apply(st, e)); st.ses = {}; st.led = [];
     gone.forEach(e => { if (e.k !== 'a' || e.fl & PLAIN) return; const tp = topicOf(e), k = [e.day, e.ck, tp].join('|'), f = F.has(e.id) ? 1 : 0, o = box[k] || (box[k] = [e.day, e.ck, tp, 0, 0, 0, 0, 0, 0]); [1, e.out, f, f && e.out, e.secs, e.secs ? 1 : 0].forEach((v, i) => { o[i + 3] += v; }); });
@@ -310,5 +317,5 @@
   }
 
   if (!read(K.meta, null)) begin(); else fold();
-  window.DQP = { K, FLAGS, LEVELS, RARITY, ACH, SPANS, REINFORCE, rules: () => R, setRules, table, eventId, make, pack, unpack, events, has, plan, join, settle, record, drop, setTopics: f => { topic = f; }, topicOf, tell, state, replay, step, blank, tired, qualifies, streak, streakNow, level, stepFrom, achievements, agents, stats, span, pct, cover, smart, goals, goalNow, GOALS, weekday, missionNow, seed, begin, forget, fold, records, months, meta: () => read(K.meta, {}), waiting: () => waiting.length, DAY };
+  window.DQP = { K, FLAGS, LEVELS, RARITY, ACH, SPANS, REINFORCE, rules: () => R, setRules, table, eventId, make, pack, unpack, events, has, plan, join, settle, record, drop, absorb, rebuild, setTopics: f => { topic = f; }, topicOf, tell, state, replay, step, blank, tired, qualifies, streak, streakNow, level, stepFrom, achievements, agents, stats, span, pct, cover, smart, goals, goalNow, GOALS, weekday, missionNow, seed, begin, forget, fold, records, months, meta: () => read(K.meta, {}), waiting: () => waiting.length, DAY };
 })();
