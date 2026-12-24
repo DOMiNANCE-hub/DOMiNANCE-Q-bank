@@ -274,7 +274,7 @@
       case 'pxsave': { const s = saved(), on = !s[id]; if (on) s[id] = Date.now(); else delete s[id]; store.set(SAVED, s); document.querySelectorAll('[data-a="pxsave"][data-id="' + CSS.escape(id) + '"]').forEach(b => { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Remove from saved stations' : 'Save this station'); }); D.toast(on ? 'Station saved' : 'Removed from saved stations'); break; }
       case 'pxfilter': ui.f = v; redraw(); window.scrollTo(0, 0); break;
       case 'pxretry': { const a = P.last, ids = wrongIds(a); begin(a.route, { d: a.d, mode: a.mode === 'recall' ? 'recall' : 'practice', fu: a.fu }, ids, 'Missed stations: ' + a.label.replace(/^(Missed stations: )+/, '')); D.nav.go('#/practical/run', { replace: true }); break; }
-      case 'pxreport': { const s = st(P.last.d, id); D.state().sheet = { kind: 'report', id, reason: '', note: '', ctx: { qid: id, course: 'Anatomy practicals', topic: (data[s.d].topics.find(t => t.id === s.t) || {}).title || '', stem: s.name, collection: full(s.d) } }; D.render(); break; }
+      case 'pxreport': { const s = st(P.last.d, id); D.state().sheet = { kind: 'report', id, reason: '', note: '', ctx: { qid: id, kind: 'station', ck: 'hb2/anatomy', v: s.v || 0, course: 'Anatomy practicals', topic: (data[s.d].topics.find(t => t.id === s.t) || {}).title || '', stem: s.name, collection: full(s.d) } }; D.render(); break; }
     }
   }
   function input(t) {

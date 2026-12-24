@@ -110,6 +110,7 @@
     const lv = store.get('dq.lvl', null); if (lv && lv.level > 1 && lv.at && now - lv.at < 14 * DAY) add('mile', 'lvl:' + lv.level, 'spark', 'gold', 'You reached level ' + lv.level, P.level(P.state().xp).title, { a: 'go', k: '#/rewards' });
     const a = account(); if (a && a.notes) try { a.notes().forEach(x => add(x.kind === 'friend' ? 'friends' : 'arena', 'srv:' + x.id, x.kind === 'friend' ? 'user' : 'arena', 'blue', x.title, x.sub, { a: 'go', k: x.href || '#/arena' })); } catch (e) { }
     ((S().news || {}).notices || []).forEach(x => add('news', 'say:' + x.id, 'bell', 'blue', x.title, x.text, x.href ? { a: 'go', k: x.href } : {}));
+    if (window.DQPub) window.DQPub.news(y, D.classCourses(y)).forEach(x => add('news', 'pub:' + x.id, { service: 'timer', event: 'star', content: 'study' }[x.kind] || 'bell', x.kind === 'service' ? 'gold' : 'blue', x.title, x.text || '', Object.assign({ at: x.starts }, x.href ? { a: 'go', k: x.href } : {})));
     if (noteset().cheer) add('study', 'cheer:' + t, 'flame', 'red', 'One good session is enough', 'Ten questions or five flashcards make a study day.', { a: 'go', k: '#/qbank' });
     const n = notes(); return l.filter(x => !n.gone[x.id]).map(x => Object.assign(x, { unread: !n.read[x.id], fresh: !n.look[x.id] }));
   }

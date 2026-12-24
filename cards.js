@@ -433,7 +433,7 @@
       case 'fcadd2': openSheet({ kind: 'fcmove', ids: id ? [id] : sh.ids }); break;
       case 'fcmovego': { const x = C.load(); let d = id; if (!d) { const t = document.getElementById('fcnd').value.trim(); if (!t) { toast('Give the deck a name'); return; } d = C.uid('d'); x.decks.push({ id: d, title: t, at: Date.now() }); } const to = x.decks.find(y => y.id === d); sh.ids.forEach(c => { if (x.cards[c]) x.cards[c].d = d; else to.refs = [...new Set((to.refs || []).concat(c))]; }); C.commit({ [C.K.cards]: x }); u.sel = null; shut(); toast('Added to ' + to.title); break; }
       case 'fcsource': { const c = C.card(id); if (page(r) === 'run') S().sheet = null; try { await D.loadBank(); await D.loadCourseOnce(c.c, D.courseObj(D.routeFromKey(c.c))); } catch (x) { toast('The question could not load. Check your connection.'); return; } if (!S().cache[c.c].byId[c.q]) { toast('This question is no longer in the Q Bank. Your card still works.'); return; } openSheet({ kind: 'bkq', ck: c.c, id: c.q }); break; }
-      case 'fcreport': { const c = C.card(id), d = deckOf(C.deckOf(id)) || {}; openSheet({ kind: 'report', id, ctx: { qid: id, course: courseName(d.c), topic: d.topicTitle || d.title || '', stem: (c.f + ' / ' + c.b).slice(0, 400), collection: 'Flashcard' } }); break; }
+      case 'fcreport': { const c = C.card(id), d = deckOf(C.deckOf(id)) || {}; openSheet({ kind: 'report', id, ctx: { qid: id, kind: 'card', ck: d.c || '', v: window.DQPub ? window.DQPub.v('c:' + id) : 0, course: courseName(d.c), topic: d.topicTitle || d.title || '', stem: (c.f + ' / ' + c.b).slice(0, 400), collection: 'Flashcard' } }); break; }
       case 'fczoom': zoom(el); break;
     }
   }

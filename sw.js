@@ -5,7 +5,7 @@ const CACHE = 'dq-v201'; // v187 is used by two unmerged branches
 const TOPICS = CACHE + '-topics';
 const IMAGE_CACHE = CACHE + '-images';
 const IMAGE_LIMIT = 240;
-const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './pilot.js', './acct-core.js', './account.js', './arena.js', './arena.css', './qr.js', './data/academic.json', './fc-core.js', './pg-core.js', './progress.js', './recap.js', './profile.js', './rewards.js', './friends.js', './cards.js', './fc-edit.js', './bank.js', './agents.js', './mark.js', './stage.js', './practical.js', './gsl.js', './packs.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './data/nova.json', './data/rewards.json', './data/news.json', './data/decks/index.json', './img/agents/dmc/landing.webp', './img/agents/dmc/reaction.webp', './img/nova/nova.webp', './img/nova/wink.webp', './data/agents.json',
+const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './pilot.js', './pub.js', './acct-core.js', './account.js', './csv.js', './arena.js', './arena.css', './qr.js', './data/academic.json', './fc-core.js', './pg-core.js', './progress.js', './recap.js', './profile.js', './rewards.js', './friends.js', './cards.js', './fc-edit.js', './bank.js', './agents.js', './mark.js', './stage.js', './practical.js', './gsl.js', './packs.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './data/nova.json', './data/rewards.json', './data/news.json', './data/decks/index.json', './img/agents/dmc/landing.webp', './img/agents/dmc/reaction.webp', './img/nova/nova.webp', './img/nova/wink.webp', './data/agents.json',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 const DATA = [
@@ -151,7 +151,7 @@ async function specimenImage(req, url) {
 self.addEventListener('notificationclick', e => { e.notification.close(); const to = './' + ((e.notification.data || {}).to || ''); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : self.clients.openWindow(to))); });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/breakdowns/') || url.pathname.endsWith('reports.html') || url.pathname.startsWith('/data/packs/') || url.searchParams.has('h') || (url.pathname.startsWith('/data/') && url.searchParams.has('reportReview'))) return;
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/breakdowns/') || url.pathname.endsWith('reports.html') || /\/admin\.(html|js|css)$/.test(url.pathname) || url.searchParams.has('staff') || url.pathname.startsWith('/data/packs/') || url.searchParams.has('h') || (url.pathname.startsWith('/data/') && url.searchParams.has('reportReview'))) return;
   // Keep protected preview behavior unchanged; production can cache visited specimen images.
   if (/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)) {
     if (url.pathname.startsWith('/img/gsl/')) e.respondWith(packed(req).then(hit => hit || fetch(req)));
