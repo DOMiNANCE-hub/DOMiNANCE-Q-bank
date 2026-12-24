@@ -167,3 +167,7 @@ The opening screen (`#splash` in `index.html`) shows once per visit, lets taps t
 Review previews come from `preview/breakdowns-in-app`, a throwaway branch that also holds a built copy of the reader. It is never merged. Pushing `feature/student-practice` makes no deployment (`git.deploymentEnabled` in `vercel.json`), which saves storage.
 
 `vercel.json` serves the Breakdowns project at `/breakdowns/`, so both share one address and the same `dq.theme`, `dq.colour`, `dq.text` and `dq.motion` settings. A topic opens `/breakdowns/?back=<this page>#/...` in the same window and the reader's back arrow returns to `back`. The service worker leaves `/breakdowns/` alone. Release the matching Breakdowns version first: until then this address shows its earlier design.
+
+## Questions held back
+
+`facultyHolds` in `app.js` lists past questions whose answer waits for an academic check. A held question is left out of every pool, paper, count, search, review date, mistake list, mastery share and saved set, out of a session saved before the hold, and a card made from it earns no credit. Its text stays in the data and in `byId`, so old results still open, and no stored record is changed. Lifting a hold is taking the id off the list. `tests/qbank.py held` and `tests/bank_audit.py` check it.

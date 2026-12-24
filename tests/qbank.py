@@ -298,6 +298,30 @@ def dmc(b, w):
     a = App(b, w); p = a.p; a.start(sel='cardiac-cycle', n=2); a.answer(True, None); assert p.evaluate("()=>{const e=document.querySelector('.bubble');return !e||getComputedStyle(e).animationName==='none'}"); a.tap('exit'); a.tap('leave'); a.go('#/settings'); a.shot('qb-settings'); a.done()
 
 @test
+def held(b, w):
+    """Three haem questions wait for an academic check: never asked, counted or scheduled, while everything a student did with them stays."""
+    ck = 'hb2/biochemistry.sem1'; H = ['bio-327', 'bio-408', 'bio-420']; day = 86400000
+    rec = {q: {'n': 2, 'c': 1, 'ok': 0, 'at': 1766000000000, 'due': 1, 'r': 0} for q in H}
+    old = {'id': 'old1', 'courseKey': ck, 'route': {'year': 'hb2', 'course': 'biochemistry', 'courseSem': 'sem1', 'coll': 'past'}, 'label': 'Haem', 'qids': H, 'ans': {'bio-327': 'B'}, 'marked': {'bio-327': 1}, 'res': {'bio-327': 1, 'bio-408': 0, 'bio-420': 0}, 'finished': True, 'settings': {'marking': 'tap'}, 'submittedAt': 1766000000000, 'got': 1, 'total': 3}
+    a = App(b, w, 'light', seed={'dq.rec.' + ck: rec, 'dq.miss.' + ck: {q: 1 for q in H}, 'dq.saved': {q: {'c': ck, 'k': 'past', 't': 'haem', 'at': 1} for q in H}, 'dq.att.old1': old}); p = a.p
+    a.go('#/hb2/biochemistry/sem1/past'); p.wait_for_function("ck=>DQ.state().cache[ck]", arg=ck)
+    got = p.evaluate("""([ck,H])=>{const d=DQ.state().cache[ck],n=l=>l.filter(x=>H.includes(x.id||x)).length;
+        return {open:H.every(q=>d.byId[q]&&d.byId[q].stem),held:H.every(DQ.held),zero:[n(d.past),n(d.curated),n(d.checks),n(DQ.eligible(d)),n(DQ.mistakeIds(ck)),n(d.papers.flatMap(x=>x.q))],left:d.past.length}}""", [ck, H])
+    assert got['open'] and got['held'] and not any(got['zero']) and got['left'] > 100, got
+    assert not p.evaluate("ck=>DQ.dueCourses('hb2').some(x=>(x.ck||x[0]||x)===ck)", ck), 'nothing is due'
+    # a session saved before the hold: the rest goes on, the held ones are not asked or marked
+    ids = p.evaluate("ck=>DQ.state().cache[ck].past.filter(q=>q.type==='sba').slice(0,2).map(q=>q.id)", ck)
+    mix = [ids[0], *H, ids[1]]; p.evaluate("ids=>{const r=DQ.route();DQ.beginAttempt(DQ.buildAttempt(r,ids.slice(0,1),DQ.getSetup(),'Mixed',null,{}))}", ids); expect(p.locator('.qcard')).to_be_visible()
+    slot = a.keys('dq.save.') or a.keys('dq.attempt'); assert slot, a.keys('dq.')
+    p.evaluate("([k,mix,H])=>{const s=JSON.parse(localStorage.getItem(k));s.qids=mix;s.idx=2;s.ans={[H[0]]:'B'};localStorage.setItem(k,JSON.stringify(s));Object.assign(DQ.state().attempt,{qids:mix,idx:2,ans:s.ans})}", [slot[0], mix, H])
+    p.goto('about:blank'); a.go('#/hb2/biochemistry/sem1/past'); a.act('resume').click(); expect(p.locator('.qcard')).to_be_visible(); assert a.attempt()['qids'] == ids, a.attempt()['qids']
+    # search and saved sets
+    assert p.evaluate("H=>H.filter(q=>!DQ.isSaved(q)).length", H) == 0
+    a.go('#/history'); assert a.get('dq.rec.' + ck) == rec and a.get('dq.att.old1') == old, 'the record and the old result are untouched'
+    a.done()
+
+
+@test
 def eliminate(b, w):
     """Crossing out options: a note to oneself that never changes a mark, a record, points or time, and says nothing before marking."""
     a = App(b, w, 'dark' if w in (320, 820) else 'light', seed={'dq.setup': {'markOn': 'tap', 'shuffleOpts': True, 'xpo': False, 'shuffle': False}}); p = a.p; a.go('#/hb2/physiology/past')

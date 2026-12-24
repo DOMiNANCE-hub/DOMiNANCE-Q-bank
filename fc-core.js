@@ -149,6 +149,8 @@
   const curated = {}, own = () => { const x = peek(K.cards, {}); return { decks: x.decks || [], cards: x.cards || {}, notes: x.notes || {} }; };
   const load = () => { const x = read(K.cards, {}); return Object.assign(x, { decks: x.decks || [], cards: x.cards || {}, notes: x.notes || {} }); };
   const recs = () => peek(K.rec, {}), metas = () => peek(K.meta, {}), active = () => peek(K.on, {});
+  // A card made from a Q Bank question earns credit only while that question is not held back for checking.
+  const sound = q => !!q && !(window.DQ && window.DQ.held && window.DQ.held(q));
   const card = id => own().cards[id] || curated[id] || null, isCurated = id => !own().cards[id];
   function setCurated(deck, list) { list.forEach(c => { curated[c.id] = Object.assign({}, c, { d: deck }); }); }
   const live = id => { const m = metas()[id], c = own().cards[id]; return !(m && m.s) && !(c && c.off); };
@@ -257,7 +259,7 @@
     const led = read(K.credit, { n: 0, k: {} }), keys = creditKeys(id, c), had = keys.some(k => led.k[k]); keys.forEach(k => { led.k[k] = 1; }); ch[K.credit] = led; if (had) return led;
     led.n++; const ev = read(K.events, []), eid = 'lock-' + hash(keys[keys.length - 1]) + '-' + id;
     // approved: checked DOMiNANCE material. A rewards system should give points for these only, once per id.
-    if (!ev.some(e => e.id === eid)) ch[K.events] = ev.concat({ id: eid, type: 'card.mastered', v: 1, card: id, approved: !c.edited && (isCurated(id) || !!c.q), at: now() });
+    if (!ev.some(e => e.id === eid)) ch[K.events] = ev.concat({ id: eid, type: 'card.mastered', v: 1, card: id, approved: !c.edited && (isCurated(id) || sound(c.q)), at: now() });
     return led;
   }
   function nova(ch, act, led) { if (peek(K.nova, null)) return null; const n = (led || peek(K.credit, { n: 0 })).n || 0, s = act ? cardStreak(act.days, act.met) : cardStreak(), by = s >= NOVA_DAYS ? 'days' : n >= NOVA_CARDS ? 'cards' : ''; if (!by) return null; const x = { at: now(), by }; if (ch) ch[K.nova] = x; return x; }
@@ -283,7 +285,7 @@
     // Undo puts back exactly what was there: the session, this card's record, the day and anything the day unlocked.
     ch[K.undo] = checked ? null : { run: before, n: run.n, id, rec: r0, days: days0, today: day0, met: met0, hist: hist0, nova: nova0 };
     // One event for the study record, in the same step. Undo takes it out again.
-    const P = window.DQP, F = P && P.FLAGS, c = card(id) || {}, credited = led && led.n > had, add = P ? P.join([{ k: 'c', ses: run.id, n: run.n, q: id, ck: c.c || deckInfo(id).c || '', tp: deckInfo(id).topic || '', md: run.mode, out: 'mpsn'.indexOf(m), secs: run.secs - secs0, t: now(), fl: (checked ? F.CHECKED : 0) | (sched ? F.SCHED : 0) | (credited ? F.LOCK : 0) | (credited && !c.edited && (isCurated(id) || c.q) ? F.APPROVED : 0) | (act.met[t] && (act.days[t] || 0) < DAY_CARDS ? F.SMALL : 0) }], ch) : [];
+    const P = window.DQP, F = P && P.FLAGS, c = card(id) || {}, credited = led && led.n > had, add = P ? P.join([{ k: 'c', ses: run.id, n: run.n, q: id, ck: c.c || deckInfo(id).c || '', tp: deckInfo(id).topic || '', md: run.mode, out: 'mpsn'.indexOf(m), secs: run.secs - secs0, t: now(), fl: (checked ? F.CHECKED : 0) | (sched ? F.SCHED : 0) | (credited ? F.LOCK : 0) | (credited && !c.edited && (isCurated(id) || sound(c.q)) ? F.APPROVED : 0) | (act.met[t] && (act.days[t] || 0) < DAY_CARDS ? F.SMALL : 0) }], ch) : [];
     if (!commit(ch)) return { error: 'full' }; if (P) P.settle(add);
     return { run, locked, nova: nv };
   }

@@ -399,7 +399,7 @@
     S.cache[key] = data;
     return data;
   }
-  const facultyHolds = new Set(['ana-gpq-23', 'ana-gpq-74', 'ana-gpq-156', 'ana-gpq-147', 'bio-025', 'bio-057', 'bio-908', 'ana-ms15-39', 'ana-ms15-56', 'ana-osa-98', 'ana-gpq-169', 'ana-mic-sa-j-39', 'bio-215', 'bio-259', 'bio-029', 'bio-913', 'bio-440', 'bio-365', 'bio-428', 'phy-renal-344', 'phy-senses-496']);
+  const facultyHolds = new Set(['ana-gpq-23', 'ana-gpq-74', 'ana-gpq-156', 'ana-gpq-147', 'bio-025', 'bio-057', 'bio-908', 'ana-ms15-39', 'ana-ms15-56', 'ana-osa-98', 'ana-gpq-169', 'ana-mic-sa-j-39', 'bio-215', 'bio-259', 'bio-029', 'bio-913', 'bio-440', 'bio-365', 'bio-428', 'bio-327', 'bio-408', 'bio-420', 'phy-renal-344', 'phy-senses-496']);
   // Sign Language: every approved answer with the signs it can stand for, so a wrong answer can be matched to the sign it does mean.
   function curKnown(data) { const m = new Map(); data.curated.filter(q => q.sign).forEach(q => { q.known = m; q.of = data; q.parts[0].accept.concat(q.parts[0].answer).forEach(a => { const k = window.DQMark.norm(a); if (!m.has(k)) m.set(k, []); if (!m.get(k).includes(q.id)) m.get(k).push(q.id); }); }); }
   function normPast(q, sys) {
@@ -1057,7 +1057,9 @@
       curated: ['data/biochem/biochem-curated.json']
     }] } : courseObj(a.route);
     loadCourse(a.courseKey, course).then(() => {
-      a.qids = a.qids.filter(id => S.cache[a.courseKey].byId[id]); a.idx = Math.min(a.idx, a.qids.length - 1);
+      // A question held back since the session was saved is neither asked nor marked in it. The answers stay in the saved copy.
+      const at = a.qids[a.idx], kept = a.qids.filter(id => S.cache[a.courseKey].byId[id] && !facultyHolds.has(id)); if (!kept.length) { toast('These questions are being checked. Your saved session is kept.'); if (S.route.view === 'quiz') go('#/home', { replace: true }); return; }
+      a.idx = kept.includes(at) ? kept.indexOf(at) : Math.min(a.idx, kept.length - 1); a.qids = kept;
       if (!a.id) a.id = 'old-' + a.started; // sessions from an older version
       if (!a.exp) a.exp = {};
       if (a.flags) { Object.keys(a.flags).filter(id => a.flags[id]).forEach(id => { if (!isSaved(id)) toggleSaved(id, a); }); delete a.flags; } // stars are bookmarks now

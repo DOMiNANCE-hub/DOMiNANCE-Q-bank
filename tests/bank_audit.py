@@ -90,7 +90,7 @@ assert sem1['bio-908']['stem'].startswith('Acetyl CoAs are covalently linked to 
 assert sem1['bio-393']['stem'].startswith('Inhibition of HMG-CoA reductase may not be the most desirable method')
 assert sem1['bio-092']['stem'].startswith('The following groups of amino acids are purely glycogenic:')
 app = Path('app.js').read_text(encoding='utf8')
-for qid in ('bio-025', 'bio-057', 'bio-908', 'ana-ms15-39', 'ana-ms15-56', 'ana-osa-98', 'ana-gpq-169', 'ana-mic-sa-j-39', 'bio-215', 'bio-259', 'bio-029', 'bio-913', 'bio-440', 'bio-365', 'bio-428', 'phy-renal-344', 'phy-senses-496'):
+for qid in ('bio-025', 'bio-057', 'bio-908', 'ana-ms15-39', 'ana-ms15-56', 'ana-osa-98', 'ana-gpq-169', 'ana-mic-sa-j-39', 'bio-215', 'bio-259', 'bio-029', 'bio-913', 'bio-440', 'bio-365', 'bio-428', 'bio-327', 'bio-408', 'bio-420', 'phy-renal-344', 'phy-senses-496'):
     assert f"'{qid}'" in app.split('const facultyHolds')[1].split(';')[0], qid
 print('past-question wording checks passed')
 
