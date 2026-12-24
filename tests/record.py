@@ -126,11 +126,11 @@ def settings(t):
     p = t.p; t.go('settings', 'Settings'); t.names(); p.locator('input[type=search]').fill('quiet'); expect(p.locator('#app')).to_contain_text('Notifications'); p.locator('input[type=search]').fill('zzzz'); p.wait_for_timeout(100); t.fits('settings nothing found')
     for h in ('account', 'appearance', 'study', 'goals', 'notifications', 'storage', 'privacy', 'help', 'new'): t.go('settings/' + h); t.names()
     # refusing permission leaves the reminder off and says why
-    p.evaluate("()=>{Object.defineProperty(Notification,'permission',{get:()=>'denied',configurable:true})}"); p.evaluate("()=>{location.hash='#/settings/notifications'}"); p.locator('[data-pf=rem][data-k=on]').click(); p.wait_for_timeout(300); assert not (t.get('dq.remind') or {}).get('on'); expect(p.locator('#app')).to_contain_text('blocked')
+    p.evaluate("()=>{Object.defineProperty(Notification,'permission',{get:()=>'denied',configurable:true})}"); p.evaluate("()=>{location.hash='#/settings/notifications'}"); p.wait_for_timeout(500); expect(p.locator('[data-al=on]')).to_be_disabled(); assert not (t.get('dq.remind') or {}).get('on'); expect(p.locator('#app')).to_contain_text('blocked')
 
 def bell(t):
-    p = t.p; t.go('progress/rewind'); t.go('home'); ids = lambda: p.evaluate("()=>DQ.script('profile.js',()=>window.DQProfile).then(()=>DQProfile.list(DQ.yearById('hb2')).map(x=>[x.id,!!x.unread]))"); a = ids(); assert a and len({x[0] for x in a}) == len(a), a
-    p.locator('[data-a=bell], [data-v=bell], .bell').first.click(); p.locator('.notes').wait_for(); t.fits('bell'); t.names('.sheet'); first = p.locator('[data-a=pfgone]').first.get_attribute('data-id'); p.locator('[data-a=pfgone]').first.click(); p.wait_for_timeout(200); assert first not in [x[0] for x in ids()]
+    p = t.p; t.go('progress/rewind'); t.go('home'); ids = lambda: p.evaluate("()=>DQ.script('profile.js',()=>window.DQProfile).then(()=>DQProfile.list('hb2').map(x=>[x.id,!!x.unread]))"); a = ids(); assert a and len({x[0] for x in a}) == len(a), a
+    p.locator('[data-a=bell], [data-v=bell], .bell').first.click(); p.locator('.notes').first.wait_for(); t.fits('bell'); t.names('.sheet'); first = p.locator('[data-a=pfgone]').first.get_attribute('data-id'); p.locator('[data-a=pfgone]').first.click(); p.wait_for_timeout(200); assert first not in [x[0] for x in ids()]
     p.locator('[data-a=pfread]').click(); p.wait_for_timeout(200); assert not any(x[1] for x in ids()); p.reload(); p.locator('.mc').first.wait_for(); b = ids(); assert first not in [x[0] for x in b] and not any(x[1] for x in b) and len(b) == len(a) - 1, (a, b)
     # a group turned off is silent, and comes back as it was
     p.evaluate("()=>localStorage.setItem('dq.noteset',JSON.stringify({off:{mile:1}}))"); assert not any(x[0][:3] in ('ach', 'lvl') for x in ids())

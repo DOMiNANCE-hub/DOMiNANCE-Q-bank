@@ -2,6 +2,7 @@
    The rules of time and wording are in notify-core.js. docs/notifications.md */
 (() => {
   'use strict';
+  if (!window.DQ) return; // app.js did not arrive
   const D = window.DQ, N = window.DQNotify, P = window.DQP, CC = window.DQCore, X = window.DQPilot, C = window.DQCONF || {}, { store, esc, I, toast, dayOf, plural } = D, DAY = 864e5;
   const prefs = () => Object.assign({}, N.PREFS, store.get('dq.remind', {}), { goal: P.goals().rem }), put = x => { const o = store.get('dq.remind', {}); store.set('dq.remind', Object.assign(o, x)); later(); };
   const can = () => 'Notification' in window && 'serviceWorker' in navigator, allowed = () => can() && Notification.permission === 'granted', signed = () => !!(window.DQAccount && window.DQAccount.signed()), far = () => !!(C.vapid && C.push && signed() && can() && 'PushManager' in window), rpc = (op, p) => window.DQAcct.rpc('dq_push', { p_op: op, p: p || {} });

@@ -48,7 +48,8 @@ test('switching accounts on one phone: no reading, writing or sending across', a
   // a delayed request with another owner, and every table and function without a sign-in
   await p.A.token(); const tok = p.A.session().access_token, call = (path, body, t) => fetch(URL0 + '/rest/v1' + path, { method: body ? 'POST' : 'GET', headers: { apikey: KEY, 'content-type': 'application/json', ...(t ? { authorization: 'Bearer ' + t } : {}) }, body: body && JSON.stringify(body) });
   assert.equal((await call('/rpc/dq_sync', { p_owner: two.id }, tok)).status, 403); for (const t of ['events', 'docs', 'people', 'links', 'grants', 'dq_sync']) assert.equal((await call('/' + t, null, tok)).status, 404, t);
-  for (const f of sql(`select string_agg(proname, ',') from pg_proc where pronamespace = 'public'::regnamespace and proname like 'dq%'`).split(',')) assert.ok([401, 403, 404].includes((await call('/rpc/' + f, {})).status), f + ' without signing in');
+  for (const f of sql(`select string_agg(proname, ',') from pg_proc where pronamespace = 'public'::regnamespace and proname like 'dq%'`).split(',').filter(f => !['dq_feed', 'dq_report', 'dq_report_state'].includes(f))) // corrections and reports are open to guests
+    assert.ok([401, 403, 404].includes((await call('/rpc/' + f, {})).status), f + ' without signing in');
   const forged = tok.split('.'); forged[1] = Buffer.from(JSON.stringify({ ...JSON.parse(Buffer.from(forged[1], 'base64url')), sub: two.id })).toString('base64url'); assert.equal((await call('/rpc/dq_me', {}, forged.join('.'))).status, 401);
 });
 test('a phone cannot give itself Arena results, a role, a badge or XP', async () => {

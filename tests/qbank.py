@@ -263,18 +263,18 @@ def reports(b, w):
     def service(r):
         if mode[0] == 'off': r.abort(); return
         body = json.loads(r.request.post_data); got.append(body); r.fulfill(status=200 if mode[0] == 'ok' else 503, content_type='application/json', body=json.dumps({'ok': mode[0] == 'ok', 'stored': mode[0] == 'ok'}))
-    p.route('**/api/report', service); a.start(sel='cardiac-cycle', n=2); a.tap('qmenu'); a.tap('report'); expect(p.locator('.sheet .chip')).to_have_count(9); a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('Choose what is wrong'); a.shot('qb-report'); reasons = p.locator('.sheet .chip').all_inner_texts()
+    p.route('**/api/report', service); a.start(sel='cardiac-cycle', n=2); a.tap('qmenu'); a.tap('report'); expect(p.locator('.sheet .chip')).to_have_count(10); a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('Choose what is wrong'); a.shot('qb-report'); reasons = p.locator('.sheet .chip').all_inner_texts()
     p.locator('.sheet .chip', has_text='Incorrect answer').click(); p.locator('#rnote').fill('The key looks wrong'); a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('Saved, not sent yet'); a.shot('qb-report-offline'); assert a.get('dq.reports')[0]['state'] == 'waiting'
     mode[0] = 'bad'; a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('Not delivered'); mode[0] = 'ok'; a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('Report delivered'); x, = a.get('dq.reports'); assert x['state'] == 'sent'; assert len({g['id'] for g in got}) == 1
     a.tap('closesheet', '.btn'); expect(p.locator('.qcard')).to_be_visible()
     # the same problem again is not a second report; the other reasons all go through
     for r in reasons: a.tap('qmenu'); a.tap('report'); p.locator('.sheet .chip', has_text=r).first.click(); a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('Report delivered'); a.tap('closesheet', '.btn')
-    assert len(a.get('dq.reports')) == 9 and len({g['id'] for g in got}) == 9 and {g['reason'] for g in got} == set(reasons)
+    assert len(a.get('dq.reports')) == 10 and len({g['id'] for g in got}) == 10 and {g['reason'] for g in got} == set(reasons)
     # what could not go goes when the connection is back
     mode[0] = 'off'; a.tap('next'); a.tap('qmenu'); a.tap('report'); p.locator('.sheet .chip').first.click(); a.tap('rsend'); expect(p.locator('.sheet')).to_contain_text('not sent yet'); a.tap('closesheet', '.btn'); mode[0] = 'ok'; p.evaluate("()=>dispatchEvent(new Event('online'))"); p.wait_for_function("()=>JSON.parse(localStorage.getItem('dq.reports')).every(x=>x.state==='sent')")
     a.tap('exit'); 
     if p.locator('.leavesheet').count(): a.tap('leave')
-    a.go('#/settings/help'); a.tap('sheet', '[data-v="outbox"]'); expect(p.locator('.outbox li')).to_have_count(10); a.shot('qb-outbox'); a.done()
+    a.go('#/settings/help'); a.tap('sheet', '[data-v="outbox"]'); expect(p.locator('.outbox li')).to_have_count(11); a.shot('qb-outbox'); a.done()
 
 @test
 def dmc(b, w):

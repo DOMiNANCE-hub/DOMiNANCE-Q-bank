@@ -69,9 +69,9 @@ with sync_playwright() as pw:
     assert p.evaluate("n=>caches.open(n).then(c=>c.match('./data/physiology/cvs-curated.json')).then(r=>!!r)", name(old))
     ctx.set_offline(True); p.evaluate("n=>caches.open(n).then(c=>c.delete('./data/physiology/cvs-curated.json'))", name(new))
     p.reload(); p.locator('.fy.go').click(); expect(p.locator('.qstem')).to_be_visible(); ctx.set_offline(False); p.goto(root + '#/home'); p.reload()
-    until('n=>caches.keys().then(k=>k.includes(n)&&k.length===1)', name(new)) # the earlier copy goes once everything is saved
+    until('n=>caches.keys().then(k=>k.includes(n)&&k.filter(x=>/^dq-v\\d+$/.test(x)).length===1)', name(new)) # the earlier copy goes once everything is saved
     # and with no connection at all, once the app has fetched the question files again (it starts about 6 s after opening)
-    until('u=>caches.match(u).then(r=>!!r)', './img/hb1/tlc.svg')
+    until("i=>caches.open('dq-pack-'+i).then(c=>c.match('./manifest')).then(r=>!!r)", 'q-hb2-physiology')
     ctx.set_offline(True); p.reload(); expect(p.locator('.fy.go')).to_contain_text('Before the update')
     p.locator('.fy.go').click(); expect(p.locator('.qstem')).to_be_visible()
     # flashcards with no connection: the due card is marked, its old explanation is behind it, and the answer is kept

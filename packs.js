@@ -11,7 +11,7 @@
    Study data (answers, cards, attempts) is in localStorage and IndexedDB. Nothing here can touch it.           docs/offline.md */
 (function () {
   'use strict';
-  const D = window.DQ, { store, esc, I } = D, OK = 'caches' in window && 'serviceWorker' in navigator, MAN = 'manifest';
+  const D = window.DQ, { store, esc, I } = D, OK = !!window.caches && 'serviceWorker' in navigator, MAN = 'manifest';
   const PACKS = window.DQPACKS = { gsl: { t: 'Ghanaian Sign Language', s: 'All drawings, signs and theory', year: 'hb1', auto: true, icon: 'hand', tint: 'gold' }, gross: { t: 'Gross anatomy specimens', s: 'Photos for every gross station', year: 'hb2', icon: 'body', tint: 'red' }, micro: { t: 'Micrographs', s: 'Photos for every microscopic station', year: 'hb2', icon: 'microscope', tint: 'violet' } };
   const busy = {}, tried = new Set(), prefs = () => Object.assign({ off: {} }, store.get('dq.packs', {})), name = id => 'dq-pack-' + id, key = f => './' + f[0] + '?h=' + f[1];
   const sha = async r => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', await r.arrayBuffer()))).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 12);

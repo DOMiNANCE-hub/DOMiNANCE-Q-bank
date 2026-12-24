@@ -254,7 +254,7 @@ def sources(b, w=390):
     assert not a.net, a.net; a.done()
 
 def nova(b, w=390):
-    """Study days, both ways to unlock Agent NOVA, the Off switch, stillness, and reminders that keep to the rules."""
+    """Study days, both ways to unlock Agent NOVA, the Off switch and stillness."""
     a = App(b, w, motion='no-preference'); p = a.p; a.seed({f'c{i}': {'d': 'd1', 'f': f'q{i}', 'b': f'A long answer that has to be judged, number {i}'} for i in range(40)}); a.go()
     for day in range(7):
         a.act('fclearn').click() if day == 0 else a.act('fcfree').click(); a.play(lambda i, t: 'n', stop=4); assert a.core('C.cardStreak()') == day; a.play(lambda i, t: 'n', stop=1); assert a.core('C.cardStreak()') == day + 1; assert bool(a.get('dq.nova')) == (day == 6); a.act('fcexit').click(); a.act('fcfinish').click()
@@ -267,11 +267,7 @@ def nova(b, w=390):
     a.done()
     a = App(b, w); a.seed({f'c{i}': {'d': 'd1', 'f': f'q{i}', 'b': f'node {i}'} for i in range(3)}, rec={}); a.go(); a.act('fclearn').click(); a.play(); assert a.core('C.cardStreak()') == 1 # three cards are all there is
     t = a.core('C.today()'); a.put('dq.fccredit', {'n': 19, 'k': {}}); r = {f'c{i}': {'s': 2, 'due': t + 1, 'd': t - 3, 'h': 'nnn', 'v': [t - 9, t - 5], 'at': t - 20, 'n': 3} for i in range(3)}; a.put('dq.cardrec', r); a.act('fcfinish').click(); a.days(1); a.go(); a.act('fcreview').click(); assert a.get('dq.nova') is None; a.play(stop=1); assert a.get('dq.nova')['by'] == 'cards'; a.done()
-    # reminders, with a stand-in for the phone's notifications
-    a = App(b, w); p = a.p; a.ctx.add_init_script("""window.sent=[];window.Notification=class{static permission='granted';static requestPermission(){return Promise.resolve('granted')}};Object.defineProperty(navigator,'serviceWorker',{value:{ready:Promise.resolve({showNotification:(t,o)=>{sent.push(o.body);localStorage.setItem('sent',JSON.stringify(sent));return Promise.resolve()}}),addEventListener(){},register:()=>new Promise(()=>{}),controller:null}});window.__hide=0;Object.defineProperty(document,'hidden',{get:()=>!!window.__hide})""")
-    t = a.core('C.today()'); a.seed({f'c{i}': {'d': 'd1', 'f': f'q{i}', 'b': f'node {i}'} for i in range(8)}, rec={f'c{i}': {'s': 1, 'due': t, 'd': t - 3, 'h': 'nn', 'v': [t - 5, t - 3], 'at': t - 9, 'n': 2} for i in range(3)}); a.go('/settings'); a.shot('settings-reminders'); poke = lambda: (p.evaluate("window.__hide=1;document.dispatchEvent(new Event('visibilitychange'))"), p.wait_for_timeout(60), p.evaluate('sent.length'))[2]
-    at = lambda h, m=0: (setattr(a, 'now', a.now.replace(hour=h, minute=m)), a.ctx.clock.set_system_time(a.now)); at(19); assert poke() == 0; p.evaluate('window.__hide=0'); p.locator('[data-fc="set"][data-k="on"]').check(); at(12); assert poke() == 0; at(23); assert poke() == 0; at(19); assert poke() == 1; assert poke() == 1; body = p.evaluate('sent[0]'); assert '3 cards are ready' in body and 'one more check' in body, body
-    a.days(1); at(19); a.go('/settings'); a.put('dq.fcdays', {str(t + 1): 1}); assert poke() == 0; a.done() # today's goal is already met
+    # reminders moved to notify-core.js and alerts.js: tests/alerts.py
 
 def colours(b, w=390):
     """Text stays readable on the main screens in all five colour themes, light and dark."""

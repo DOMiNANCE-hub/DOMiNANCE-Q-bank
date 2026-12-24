@@ -9,7 +9,7 @@ const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './s
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 // The question files of a course come with its pack (packs.js). These small ones are fetched once those are in place.
-const DATA = ['./data/practicals/gross-written.json', './data/practicals/micro-written.json', './data/gsl/bank-topics.json', './data/gsl/bank-theory-topics.json', './data/gsl/bank-theory.json', './data/gsl/bank-signs.json', './fonts/stix-two-math.woff2'];
+const DATA = ['./data/practicals/gross.json', './data/practicals/micro.json', './data/practicals/gross-written.json', './data/practicals/micro-written.json', './data/gsl/bank-topics.json', './data/gsl/bank-theory-topics.json', './data/gsl/bank-theory.json', './data/gsl/bank-signs.json', './fonts/stix-two-math.woff2'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
