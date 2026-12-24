@@ -8,6 +8,8 @@ from playwright.sync_api import sync_playwright, expect
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *_): pass
+    def translate_path(self, path): # READER: a built copy of the Breakdowns repository, shown where the app expects it
+        r = os.environ.get('READER'); return str(Path(r) / super().translate_path(path[11:] or '/')[len(os.getcwd()):].lstrip('/')) if r and path.startswith('/breakdowns/') else super().translate_path(path)
 try: server = ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('PORT', 0))), Quiet)
 except OSError: server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
 Thread(target=server.serve_forever, daemon=True).start()

@@ -1,11 +1,11 @@
 /* DOMiNANCE Q Bank service worker.
    Files: saved copy first (instant start, even on slow data), refreshed in the background. Each release bumps CACHE,
    which clears old copies. The rest of the bank is fetched for offline use once the page is idle. */
-const CACHE = 'dq-v201'; // v187 is used by two unmerged branches
+const CACHE = 'dq-v202'; // v187 is used by two unmerged branches
 const TOPICS = CACHE + '-topics';
 const IMAGE_CACHE = CACHE + '-images';
 const IMAGE_LIMIT = 240;
-const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './pilot.js', './pub.js', './acct-core.js', './account.js', './csv.js', './notify-core.js', './alerts.js', './arena.js', './arena.css', './qr.js', './data/academic.json', './fc-core.js', './pg-core.js', './progress.js', './recap.js', './profile.js', './rewards.js', './friends.js', './cards.js', './fc-edit.js', './bank.js', './agents.js', './mark.js', './stage.js', './practical.js', './gsl.js', './packs.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/topic-groups.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './data/nova.json', './data/rewards.json', './data/news.json', './data/decks/index.json', './img/agents/dmc/landing.webp', './img/agents/dmc/reaction.webp', './img/nova/nova.webp', './img/nova/wink.webp', './data/agents.json',
+const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './pilot.js', './pub.js', './acct-core.js', './account.js', './csv.js', './notify-core.js', './alerts.js', './arena.js', './arena.css', './qr.js', './data/academic.json', './fc-core.js', './pg-core.js', './progress.js', './recap.js', './profile.js', './rewards.js', './friends.js', './cards.js', './fc-edit.js', './bank.js', './agents.js', './mark.js', './stage.js', './practical.js', './gsl.js', './packs.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/topic-groups.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './data/nova.json', './data/rewards.json', './data/news.json', './data/legal.json', './data/decks/index.json', './img/agents/dmc/landing.webp', './img/agents/dmc/reaction.webp', './img/nova/nova.webp', './img/nova/wink.webp', './data/agents.json',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 // The question files of a course come with its pack (packs.js). These small ones are fetched once those are in place.

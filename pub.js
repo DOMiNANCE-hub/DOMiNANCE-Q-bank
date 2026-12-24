@@ -43,7 +43,7 @@
   }
   /* ---------- chapters, in the reader: the present words are replaced where they stand, as text ---------- */
   function chapter(el, id) {
-    const k = 'b:' + id, b = body(k); if (gone(k)) { el.innerHTML = '<h1>This Breakdown is being corrected</h1><p>It will be back when the check is finished. Your progress is kept.</p>'; return 'gone'; } if (!b) return ''; let n = 0;
+    const k = 'b:' + id, b = body(k); if (gone(k)) { const t = el.querySelector('.article-text') || el, f = el.querySelector('.article-end'); t.innerHTML = '<p><strong>This Breakdown is being corrected.</strong> It will be back when the check is finished. Your progress is kept.</p>'; if (f) f.hidden = true; return 'gone'; } if (!b) return ''; let n = 0;
     b.edits.forEach(e => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) { const i = t.data.indexOf(e.find); if (i >= 0) { t.data = t.data.slice(0, i) + e.put + t.data.slice(i + e.find.length); n++; break; } } }); return n === b.edits.length ? 'done' : 'part';
   }
   const mine = (n, level, courses) => (!n.level || n.level === level) && (!n.course || (courses || []).includes(n.course)) && n.starts <= Date.now() && n.ends > Date.now();

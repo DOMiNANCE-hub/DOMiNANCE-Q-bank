@@ -55,7 +55,7 @@
       alike(s).map(l => { const o = l.ids.filter(id => id !== s.id).map(id => G.by[id]); return '<div class="mix"><b>Do not confuse with</b> ' + esc(o.map(names).join(', ')) + '. ' + esc(l.tell) + '</div>'; }).join('');
   }
   const cardOf = (s, dir) => 'cgsl' + (dir === 'p' ? 'p' : '') + '-' + s.id, cards = () => (store.get('dq.cards', null) || {}).cards || {}, hasCard = (s, dir) => { const c = cards(), k = 'sign:' + s.id + ':' + (dir || 'r'); return Object.keys(c).some(id => c[id].src === k); };
-  const addBtns = s => '<div class="acts-col">' + ['r', 'p'].map(d => s.learn && d === 'r' ? '' : '<button class="btn" data-a="gsadd" data-id="' + s.id + '" data-v="' + d + '"' + (hasCard(s, d) ? ' disabled' : '') + '>' + I.cards + (hasCard(s, d) ? 'In your flashcards: ' : 'Add to Flashcards: ') + (d === 'r' ? 'read the sign' : 'make the sign') + '</button>').join('') + '</div>';
+  const addBtns = s => '<div class="acts-col">' + ['r', 'p'].map(d => s.learn && d === 'r' ? '' : '<button class="btn" data-a="gsadd" data-id="' + s.id + '" data-v="' + d + '"' + (hasCard(s, d) ? ' disabled' : '') + '>' + I.cards + (hasCard(s, d) ? 'In your flashcards: ' : 'Add to Flashcards: ') + (d === 'r' ? 'read the sign' : 'make the sign') + '</button>').join('') + '</div><button class="reportlink" data-a="gsreport" data-id="' + s.id + '">' + I.flag + 'Report this sign</button>';
   function sheet(sh, panel) {
     if (sh.kind === 'gssign') {
       const l = inGroup(sh.g); return panel(esc(names(l[sh.i])), '<div class="gsswipe" data-noswipe tabindex="0" aria-label="Signs in this category. Swipe or use the arrow buttons">' + l.map((s, i) => '<section data-i="' + i + '"' + (i === sh.i ? '' : ' aria-hidden="true"') + '>' + s.im.map((x, k) => pic(s, 'How to sign ' + names(s) + (s.im.length > 1 ? ', drawing ' + (k + 1) : ''), k, s.im.length > 1 ? 'two' : '')).join('') + '</section>').join('') + '</div>' +
@@ -186,6 +186,7 @@
       case 'gstheory': setup(D.currentData().topics.filter(t => t.sys === 'theory').map(t => t.id), 'All theory'); break;
       case 'gsexam': D.nav.sheet({ kind: 'gsexam' }); break;
       case 'gssim': simulate(r, v); break;
+      case 'gsreport': { const s = G.by[el.dataset.id]; S().sheet = { kind: 'report', id: s.id, reason: '', note: '', ctx: { qid: s.id, kind: 'sign', ck: 'hb1.sem1/gsl-1', v: s.v || 0, course: 'Ghanaian Sign Language', topic: s.g || '', stem: names(s), collection: 'Signs' } }; D.render(); break; }
       case 'gsopen': D.nav.sheet({ kind: 'gssign', g: el.dataset.g, i: +v }); break;
       case 'gsstep': step(+v); break;
       case 'gsadd': addCards([G.by[el.dataset.id]], v).then(() => { document.querySelectorAll('[data-a="gsadd"][data-id="' + CSS.escape(el.dataset.id) + '"]').forEach(b => { const s = G.by[b.dataset.id], d = b.dataset.v; if (hasCard(s, d)) { b.disabled = true; b.innerHTML = I.cards + 'In your flashcards: ' + (d === 'r' ? 'read the sign' : 'make the sign'); } }); }); break;

@@ -18,9 +18,10 @@ backend/dev/stop.sh
 3. Optional Google sign-in: a Google OAuth client with the callback address Supabase shows. Then set `google: true`.
 4. Load the questions with `bank.py`. Load a private, approved pool with `--private` to open ranked play.
 5. Put the address and the publishable key in `pilot.js`.
-6. Staff roles are given in the database: `insert into dq.staff ...` (see the newest migration).
+6. The first founder is made in the database, once: `insert into dq.staff (who, role, course) select id, 'founder', '*' from auth.users where email = '...'`. Everyone else is invited in the Admin Portal (`docs/admin.md`).
+7. Messages to closed phones (optional): make a VAPID key pair, put the public half in `pilot.js` (`vapid`), and run `node backend/push/sender.mjs` every 30 minutes on a trusted machine. Without `live` it only prints what it would send (`docs/notifications.md`).
 
-Names of settings, values never in this repository: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_DB_URL` (migrations only), `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SENDER`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`. The service-role key is not used by anything here.
+Names of settings, values never in this repository: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_DB_URL` (migrations only), `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SENDER`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`. Only the message sender also needs `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `VAPID_PUBLIC`, `VAPID_PRIVATE` and `VAPID_CONTACT`; keep them on the machine that runs it. Nothing else uses the service-role key.
 
 ## Going back
 Empty `api` in `pilot.js`: the app is a guest app again and signed-in study stays on the phone. Database: `supabase/rollback/` undoes the migrations, newest first. It deletes the tables, so export first.

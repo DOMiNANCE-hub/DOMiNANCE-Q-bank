@@ -1341,6 +1341,8 @@ body[data-view="gs"] .qnav{position:fixed;left:0;right:0;bottom:0;z-index:13;dis
 @keyframes ag-arrive{from{transform:translateY(24%);opacity:0}}@keyframes ag-nod{45%{transform:translateY(4px) rotate(-3deg)}}
 
 /* ---------- Storage & Downloads ---------- */
+.svcnote{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border:1px solid var(--edge);border-left:4px solid var(--gold,#f6c453);border-radius:14px;background:var(--card);font-size:14.5px}.svcnote svg{width:20px;height:20px;flex:none}
+.legal h2{margin-top:22px}.legal li{margin:6px 0}
 .packs{list-style:none;margin:0 0 12px;padding:0;border:1px solid var(--edge);border-radius:18px;background:var(--card);overflow:hidden}.packs li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px}.packs li+li{border-top:1px solid var(--edge)}.packs .txt{flex:1 1 120px;min-width:0;display:grid;gap:2px}.packs small{font-size:13px;color:var(--muted);line-height:1.4}.pkb{display:flex;gap:8px}.pkb .btn{min-height:44px;padding:8px 14px}
 
 /* ---------- My Progress, profile, rewards (Batches 06 to 08) ---------- */

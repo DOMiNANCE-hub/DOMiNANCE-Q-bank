@@ -908,12 +908,9 @@
     const reverse = SC.run?.drill === 'locate' ? mqCur(SC.run).q : null;
     const body = { qid: rid(s, q), reason: REASONS[+pick.dataset.i], note: (z.querySelector('#scrnote').value || '').trim() + (t && t.mcq ? ' [picked: ' + t.text + ']' : ''),
       course: 'Steeplechase · ' + (COLL[s.coll] || s.coll), topic: (dsys ? dsys.title + ' › ' : '') + s.id + ' part ' + q.k, stem: (reverse ? reverse.text + ' → ' + reverse.answer + ' ' + reverse.explain : q.text + ' → ' + (q.answer || (q.points || []).join('; '))).slice(0, 400), collection: ('sc-' + s.coll).slice(0, 20), page: location.href, website: '' };
-    try {
-      const r = await fetch('/api/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      if (!r.ok || !(await r.json()).ok) throw new Error(r.status === 503 ? 'Reporting isn\'t switched on yet. Please try again later.' : 'Couldn\'t send. Please try again.');
-      const m = reported(); m[body.qid] = Date.now(); store.set('dq.reported', m);
-      z.remove(); D.toast('🕶️ Agent DMC: Report received. We\'re on it.');
-    } catch (e) { btn.removeAttribute('aria-disabled'); btn.textContent = 'Send report'; err.hidden = false; err.textContent = e && e.message && !/fetch/i.test(e.message) ? e.message : 'Couldn\'t send. Check your connection and try again.'; }
+    delete body.website; delete body.page; delete body.reason; const note = body.note; delete body.note;
+    const state = await D.report(Object.assign(body, { kind: 'station', ck: 'hb2/anatomy' }), REASONS[+pick.dataset.i], note), m = reported(); m[body.qid] = Date.now(); store.set('dq.reported', m); z.remove();
+    D.toast(state === 'sent' ? 'Report delivered. Thank you.' : 'Saved on this device. It is sent when the service can be reached.');
   }
   function exitSheet() {
     const R = SC.run, done = Object.keys(R.rating).length, mc = mcqMode(R) && R.flat, ans = mc ? R.flat.filter((x, i) => mqT(R, i)).length : 0;
