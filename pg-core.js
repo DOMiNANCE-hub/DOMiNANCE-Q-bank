@@ -252,11 +252,12 @@
   }
 
   /* ---------- daily goals and the mission ----------
-     dq.goals = { on, q, c, m: targets (0 is off), days: [weekdays], rem }. The first target reached on a chosen day earns the bonus, once. */
-  const GOALS = { on: 0, q: 20, c: 20, m: 30, days: [0, 1, 2, 3, 4, 5, 6], rem: 1 };
-  const goals = () => { const g = Object.assign({}, GOALS, read(K.goals, null)); g.set = !!read(K.goals, null); return g; };
+     dq.goals = { on, x, q, c, m: targets for XP, questions, cards and minutes (0 is off), days: [weekdays], rem }. The first target reached on a chosen day earns the bonus, once. */
+  const SUGGEST = { x: 50, q: 20, c: 20, m: 30 }; // where each target starts when it is turned on
+  const GOALS = { on: 0, x: 50, q: 0, c: 0, m: 0, days: [0, 1, 2, 3, 4, 5, 6], rem: 1 };
+  const goals = () => { const own = read(K.goals, null), g = Object.assign({}, GOALS, own && { x: 0 }, own); g.set = !!own; return g; };
   const weekday = d => (d + 4) % 7; // day 0 was a Thursday
-  function goalNow(g, D, d) { g = g || goals(); D = D || newDay(); const l = [['q', 'questions', D.uq], ['c', 'cards', D.c], ['m', 'minutes', Math.floor(D.secs / 60)]].filter(x => g[x[0]] > 0).map(([k, unit, have]) => ({ k, unit, have, need: g[k], ok: have >= g[k] })); return { on: !!g.on && l.length > 0 && g.days.includes(weekday(d)), list: l, any: l.some(x => x.ok), all: l.length > 0 && l.every(x => x.ok) }; }
+  function goalNow(g, D, d) { g = g || goals(); D = D || newDay(); const l = [['x', R.label, D.xp], ['q', 'questions', D.uq], ['c', 'cards', D.c], ['m', 'minutes', Math.floor(D.secs / 60)]].filter(x => g[x[0]] > 0).map(([k, unit, have]) => ({ k, unit, have, need: g[k], ok: have >= g[k] })); return { on: !!g.on && l.length > 0 && g.days.includes(weekday(d)), list: l, any: l.some(x => x.ok), all: l.length > 0 && l.every(x => x.ok) }; }
   /* dq.mission = { id, kind: 'q' answer | 'fix' put right | 'c' review, need, ck, tp, title, at } One at a time; done when the events say so. */
   function missionNow(m, list) {
     m = m === undefined ? read(K.mission, null) : m; if (!m || !m.id) return null; const had = new Set(); let n = 0;
@@ -317,5 +318,5 @@
   }
 
   if (!read(K.meta, null)) begin(); else fold();
-  window.DQP = { K, FLAGS, LEVELS, RARITY, ACH, SPANS, REINFORCE, rules: () => R, setRules, table, eventId, make, pack, unpack, events, has, plan, join, settle, record, drop, absorb, rebuild, setTopics: f => { topic = f; }, topicOf, tell, state, replay, step, blank, tired, qualifies, streak, streakNow, level, stepFrom, achievements, agents, stats, span, pct, cover, smart, goals, goalNow, GOALS, weekday, missionNow, seed, begin, forget, fold, records, months, meta: () => read(K.meta, {}), waiting: () => waiting.length, DAY };
+  window.DQP = { K, FLAGS, LEVELS, RARITY, ACH, SPANS, REINFORCE, rules: () => R, setRules, table, eventId, make, pack, unpack, events, has, plan, join, settle, record, drop, absorb, rebuild, setTopics: f => { topic = f; }, topicOf, tell, state, replay, step, blank, tired, qualifies, streak, streakNow, level, stepFrom, achievements, agents, stats, span, pct, cover, smart, goals, goalNow, GOALS, SUGGEST, weekday, missionNow, seed, begin, forget, fold, records, months, meta: () => read(K.meta, {}), waiting: () => waiting.length, DAY };
 })();

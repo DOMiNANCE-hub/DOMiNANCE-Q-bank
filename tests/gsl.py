@@ -13,7 +13,7 @@ server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet); Thread(target=server.serv
 SIGNS = {s['id']: s for s in json.load(open('data/gsl/signs.json'))['signs']}; Q = {q['id']: q for f in ('signs', 'theory') for q in json.load(open(f'data/gsl/bank-{f}.json'))['questions']}
 class App:
     def __init__(self, b, w, scheme='light', time=None, seed=None, motion='reduce'):
-        self.ctx = b.new_context(viewport={'width': w, 'height': 780}, is_mobile=w < 500, has_touch=w < 500, color_scheme=scheme, reduced_motion=motion, service_workers='block', timezone_id='Africa/Accra'); self.w = w
+        self.ctx = b.new_context(viewport={'width': w, 'height': 780}, is_mobile=w < 500, has_touch=w < 500, color_scheme=scheme, reduced_motion=motion, service_workers='block', timezone_id='Africa/Accra'); self.ctx.add_init_script(path='pilot.js'); self.w = w
         self.p = p = self.ctx.new_page(); p.set_default_timeout(8000); self.errors = []; p.on('pageerror', lambda e: self.errors.append(str(e)))
         if time: p.clock.install(time=time)
         p.goto(root + 'manifest.webmanifest'); p.evaluate('o=>Object.keys(o).forEach(k=>localStorage.setItem(k,JSON.stringify(o[k])))', {'dq.year': 'hb1', 'dq.sem.hb1': 'sem1', 'dq.intro': True, **(seed or {})})

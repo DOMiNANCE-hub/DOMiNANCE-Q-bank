@@ -25,7 +25,7 @@ SPY = """()=>{window.seen=[];const note=()=>{const r=window.DQ&&DQ.route();if(!r
 
 class Phone:
     def __init__(self, b, width, year='hb2', motion='reduce', **seed):
-        self.w = width; self.moves = motion != 'reduce'; self.errors = []; self.ctx = b.new_context(viewport={'width': width, 'height': 800}, is_mobile=width < 700, has_touch=width < 700, reduced_motion=motion, service_workers='block')
+        self.w = width; self.moves = motion != 'reduce'; self.errors = []; self.ctx = b.new_context(viewport={'width': width, 'height': 800}, is_mobile=width < 700, has_touch=width < 700, reduced_motion=motion, service_workers='block'); self.ctx.add_init_script(path='pilot.js')  # the app keeps its records in a space of its own (pilot.js); so do these tests
         s = {'dq.year': year, 'dq.intro': True, **seed}
         self.ctx.add_init_script('if(!localStorage.seeded){localStorage.seeded=1;const s=' + json.dumps(s) + ';for(const k in s)localStorage.setItem(k,JSON.stringify(s[k]))}')
         self.p = self.ctx.new_page(); self.p.set_default_timeout(8000); self.p.on('pageerror', lambda e: self.errors.append(str(e)))
@@ -44,7 +44,7 @@ class Phone:
     def spy(self): self.p.evaluate(SPY)
     def seen(self): self.p.wait_for_timeout(120); return self.p.evaluate('seen')
     def get(self, k): return self.p.evaluate('k=>JSON.parse(localStorage.getItem(k))', k)
-    def saves(self): return self.p.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('dq.save.')).length")
+    def saves(self): return self.p.evaluate("[...Array(localStorage.length)].map((_,i)=>localStorage.key(i)).filter(k=>k.startsWith('dq.save.')).length")
     def sections(self): return [x for x in self.p.locator('.sysbox[open]>summary b,.subbox[open]>summary b').all_inner_texts() if x]
     def shot(self, n):
         assert self.p.evaluate('document.documentElement.scrollWidth-innerWidth') <= 0, (n, self.w)

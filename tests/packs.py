@@ -22,7 +22,7 @@ class Site(SimpleHTTPRequestHandler):
 server = ThreadingHTTPServer(('127.0.0.1', 0), Site); Thread(target=server.serve_forever, daemon=True).start(); root = f'http://127.0.0.1:{server.server_port}/'
 exe = '/opt/pw-browsers/chromium' if Path('/opt/pw-browsers/chromium').exists() else which('google-chrome'); G = '#/hb1/sem1/gsl-1'
 with sync_playwright() as pw:
-    b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch(); ctx = b.new_context(viewport={'width': 390, 'height': 780}); p = ctx.new_page(); p.set_default_timeout(20000); errors = []; p.on('pageerror', lambda e: errors.append(str(e)))
+    b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch(); ctx = b.new_context(viewport={'width': 390, 'height': 780}); ctx.add_init_script(path='pilot.js'); p = ctx.new_page(); p.set_default_timeout(20000); errors = []; p.on('pageerror', lambda e: errors.append(str(e)))
     state = lambda i='gsl': p.evaluate('i=>DQPacks.status(i)', i)
     p.goto(root + 'manifest.webmanifest'); p.evaluate("""async()=>{localStorage.setItem('dq.year','"hb1"');localStorage.setItem('dq.sem.hb1','"sem1"');localStorage.setItem('dq.intro','true');localStorage.setItem('dq.gsl',JSON.stringify({learnt:{x:1}}));
       const c=await caches.open('dq-v190');await c.put('/data/catalog.json',new Response('{}'));await c.put('/data/steeplechase/past.json',new Response('{"stations":[]}'));await c.put('/img/sc/old.webp',new Response('x'))}""")
@@ -47,7 +47,7 @@ with sync_playwright() as pw:
     assert p.evaluate("async h=>(await(await caches.open('dq-pack-gsl')).keys()).filter(r=>r.url.endsWith(h)).length", old) == 0
     # Settings: state, removal, and the choice is respected; study data stays
     p.goto(root + '#/settings/storage'); row = p.locator('.packs li'); expect(row).to_have_count(1); expect(row).to_contain_text('On this device'); row.scroll_into_view_if_needed(); p.screenshot(path='/tmp/shots/packs.png') if Path('/tmp/shots').exists() else None
-    row.get_by_role('button', name='Remove').click(); expect(row).to_contain_text('Download'); assert not p.evaluate("caches.has('dq-pack-gsl')"); assert p.evaluate("JSON.parse(localStorage['dq.gsl']).learnt.x") == 1
+    row.get_by_role('button', name='Remove').click(); expect(row).to_contain_text('Download'); assert not p.evaluate("caches.has('dq-pack-gsl')"); assert p.evaluate("JSON.parse(localStorage.getItem('dq.gsl')).learnt.x") == 1
     SW['seen'].clear(); p.goto(root + G); p.reload(); expect(p.locator('.gshero')).to_be_visible(); p.wait_for_timeout(3000); assert not p.evaluate("caches.has('dq-pack-gsl')") and not SW['seen'] # never comes back uninvited
     # a login page or an error is never saved as a pack file
     # specimen packs wait for a tap, can be paused and continued, and show quarantined-free lists only

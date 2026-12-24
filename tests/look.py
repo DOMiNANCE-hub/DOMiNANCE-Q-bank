@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
     errors = []
     def new(width=390, motion='reduce', **kw):
-        p = b.new_context(viewport={'width': width, 'height': 780}, device_scale_factor=2, service_workers='block', reduced_motion=motion, **kw).new_page()
+        cx = b.new_context(viewport={'width': width, 'height': 780}, device_scale_factor=2, service_workers='block', reduced_motion=motion, **kw); cx.add_init_script(path='pilot.js'); p = cx.new_page()
         p.set_default_timeout(8000); p.on('pageerror', lambda e: errors.append(str(e))); return p
     get = lambda p, k: p.evaluate('k=>localStorage.getItem(k)', k)
 

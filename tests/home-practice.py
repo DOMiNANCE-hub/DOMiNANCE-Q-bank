@@ -19,7 +19,7 @@ SAVE = 'dq.save.hb2/physiology'
 def run(browser, width, scheme='light'):
     def fresh(storage=None):
         ctx = browser.new_context(viewport={'width': width, 'height': 780}, is_mobile=width < 500, has_touch=width < 500,
-                                  device_scale_factor=2, color_scheme=scheme, reduced_motion='reduce', service_workers='block')
+                                  device_scale_factor=2, color_scheme=scheme, reduced_motion='reduce', service_workers='block'); ctx.add_init_script(path='pilot.js')  # the app keeps its records in a space of its own (pilot.js); so do these tests
         if storage:
             ctx.add_init_script('if(!sessionStorage.seeded){sessionStorage.seeded=1;const s=' + json.dumps(storage) + ';for(const k in s)localStorage.setItem(k,JSON.stringify(s[k]))}')
         p = ctx.new_page()

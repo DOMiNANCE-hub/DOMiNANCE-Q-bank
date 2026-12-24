@@ -44,7 +44,7 @@ for slug, v in LEARN.items(): assert (v.get('check') or {'n': 0})['n'] == sum(q[
 def run(browser, width):
     phone, errors = width < 700, []
     def open_(**seed):
-        ctx = browser.new_context(viewport={'width': width, 'height': 800}, is_mobile=phone, has_touch=phone, reduced_motion='reduce', service_workers='block')
+        ctx = browser.new_context(viewport={'width': width, 'height': 800}, is_mobile=phone, has_touch=phone, reduced_motion='reduce', service_workers='block'); ctx.add_init_script(path='pilot.js')  # the app keeps its records in a space of its own (pilot.js); so do these tests
         s = dict({'dq.year': 'hb2'}, **seed)
         ctx.add_init_script('if(!sessionStorage.sd){sessionStorage.sd=1;const s=' + json.dumps(s) + ';for(const k in s)localStorage.setItem(k,JSON.stringify(s[k]))}')
         p = ctx.new_page(); p.set_default_timeout(8000); p.on('pageerror', lambda e: errors.append(str(e))); return ctx, p
@@ -57,7 +57,7 @@ def run(browser, width):
         if name and SHOTS: p.wait_for_timeout(80); p.screenshot(path=f'{SHOTS}/{name}-{width}.png')
     def answer(wrong=0, stop=99):
         for n in range(stop):
-            q = KEY[p.evaluate("()=>{const a=JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('dq.save.')&&k.includes('~check.'))));return a.qids[a.idx]}")]
+            q = KEY[p.evaluate("()=>{const a=JSON.parse(localStorage.getItem([...Array(localStorage.length)].map((_,i)=>localStorage.key(i)).find(k=>k.startsWith('dq.save.')&&k.includes('~check.'))));return a.qids[a.idx]}")]
             k = q['correctAnswer']; k = next(o['label'] for o in q['options'] if o['label'] != k) if n < wrong else k
             p.locator(f'.opt[data-k="{k}"]').click(); expect(p.locator('.expl')).to_be_visible()
             last = p.locator('.qfoot, .dock, .foot').count(); b = p.get_by_role('button', name=re.compile(r'^(Next|Finish|See result|Submit)')).last
@@ -103,7 +103,7 @@ def run(browser, width):
     p.evaluate("window.DQLearn.revise('hb2',['hb2/physiology/heart-sounds','hb2/physiology/cardiac-cycle'])"); at('#/study/revise'); expect(p.locator('#cardiac-cycle .dm-mark')).to_have_count(1); expect(p.locator('.dm-mark')).to_have_count(1) # the same highlight in a session
     p.go_back(); p.locator('.rdend').wait_for(); p.wait_for_timeout(300)
     p.locator('[data-a="lnpractise"]').click(); fits('practise'); p.locator('[data-a="lnbegin"]').first.click(); p.locator('.opt, .tfrow').first.wait_for()
-    topics = p.evaluate("()=>{const k=Object.keys(localStorage).find(k=>k.startsWith('dq.save.')&&!k.includes('check.'));return JSON.parse(localStorage.getItem(k)).qids.length}"); assert topics > 0
+    topics = p.evaluate("()=>{const k=[...Array(localStorage.length)].map((_,i)=>localStorage.key(i)).find(k=>k.startsWith('dq.save.')&&!k.includes('check.'));return JSON.parse(localStorage.getItem(k)).qids.length}"); assert topics > 0
     p.goto(root + P + '/summary/cardiac-cycle'); p.locator('.ssec').first.wait_for(); p.locator('[data-a="lncards"]').click(); p.locator('[data-a="lnterms"]').click(); expect(p.locator('[data-a="lnterms"]')).to_have_count(0); expect(p.locator('[data-a="lnopen"]')).to_be_visible(); p.locator('[data-a="lnopen"]').click(); p.wait_for_timeout(300); assert '/flashcards' in p.url or p.locator('.fcard,.flip,[class*=card]').count(); fits()
     ctx.close()
 

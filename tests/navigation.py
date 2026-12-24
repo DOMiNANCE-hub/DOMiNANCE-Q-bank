@@ -29,7 +29,7 @@ def run(browser, width):
     phone = width < 700
     errors = []
     def open_(year='hb2', motion='reduce', **seed):
-        ctx = browser.new_context(viewport={'width': width, 'height': 800}, is_mobile=phone, has_touch=phone, reduced_motion=motion, service_workers='block')
+        ctx = browser.new_context(viewport={'width': width, 'height': 800}, is_mobile=phone, has_touch=phone, reduced_motion=motion, service_workers='block'); ctx.add_init_script(path='pilot.js')  # the app keeps its records in a space of its own (pilot.js); so do these tests
         s = dict({'dq.year': year}, **seed) if year else seed
         ctx.add_init_script('if(!sessionStorage.sd){sessionStorage.sd=1;const s=' + json.dumps(s) + ';for(const k in s)localStorage.setItem(k,JSON.stringify(s[k]))}')
         p = ctx.new_page(); p.set_default_timeout(8000); p.on('pageerror', lambda e: errors.append(str(e))); return ctx, p
@@ -94,7 +94,7 @@ def run(browser, width):
     for year, sem, link, words in (('hb1', 'sem1', 'hb2/physiology', 'This page is for HB2'), ('hb1', 'sem1', 'hb1/sem2/anatomy', 'This page is for'), ('hb2', None, 'hb1/sem1/bmc', 'This page is for HB1')):
         ctx, p = open_(year, **({'dq.sem.hb1': sem} if sem else {})); asked = []; p.on('request', lambda r: asked.append(r.url)); p.goto(root + '#/' + link); expect(p.locator('h2')).to_contain_text(words)
         assert not [u for u in asked if 'physiology' in u or 'anatomy' in u or '/bmc' in u], asked
-        assert p.evaluate("JSON.parse(localStorage['dq.year'])") == year; p.locator('.btn.primary').click(); at('#/home', 'Home'); ctx.close()
+        assert p.evaluate("JSON.parse(localStorage.getItem('dq.year'))") == year; p.locator('.btn.primary').click(); at('#/home', 'Home'); ctx.close()
 
     # nothing on a course page is drawn over the row above it, with normal and larger text
     for year, sem, path in (('hb2', '', 'hb2/anatomy'), ('hb2', '', 'hb2/physiology'), ('hb1', 'sem1', 'hb1/sem1/bmc'), ('hb1', 'sem2', 'hb1/sem2/anatomy')):

@@ -21,13 +21,13 @@ class App:
     """One student on one device."""
     def __init__(self, browser, width, scheme='dark', year='hb2', seed=None, sw=False, motion='reduce', time=None):
         self.width = width; self.ctx = browser.new_context(viewport={'width': width, 'height': 780}, is_mobile=width < 500, has_touch=width < 500, device_scale_factor=2,
-            color_scheme=scheme, reduced_motion=motion, service_workers='allow' if sw else 'block', timezone_id='Africa/Accra')
+            color_scheme=scheme, reduced_motion=motion, service_workers='allow' if sw else 'block', timezone_id='Africa/Accra'); self.ctx.add_init_script(path='pilot.js')  # the app keeps its records in a space of its own (pilot.js); so do these tests
         self.p = p = self.ctx.new_page(); p.set_default_timeout(8000); self.errors = []
         p.on('pageerror', lambda e: self.errors.append(str(e)))
         if time: p.clock.install(time=time)
         p.goto(root + 'manifest.webmanifest'); p.evaluate('o=>Object.keys(o).forEach(k=>localStorage.setItem(k,JSON.stringify(o[k])))', {'dq.year': year, 'dq.intro': True, **(seed or {})})
     def get(self, k): return self.p.evaluate('k=>JSON.parse(localStorage.getItem(k))', k)
-    def keys(self, pre): return self.p.evaluate('q=>Object.keys(localStorage).filter(k=>k.startsWith(q))', pre)
+    def keys(self, pre): return self.p.evaluate('q=>[...Array(localStorage.length)].map((_,i)=>localStorage.key(i)).filter(k=>k.startsWith(q))', pre)
     def go(self, h): self.p.goto(root + h); self.p.wait_for_function("h=>window.DQ&&DQ.route()&&!document.querySelector('.loading')", arg=h); return self
     def act(self, a, extra=''): return self.p.locator(f'[data-a="{a}"]{extra}:visible').first
     def tap(self, a, extra=''): self.act(a, extra).click()

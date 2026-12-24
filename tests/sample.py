@@ -24,7 +24,7 @@ drafts = [(ck, s, study['breakdowns'][ck]) for ck in learn for s in learn[ck] if
 
 # the page that starts sample mode loads the same scripts as the app
 scripts = re.findall(r'src="(\./[\w-]+\.js)"', Path('index.html').read_text())
-assert json.loads(re.search(r'DQSAMPLE\((\[.*?\])\)', Path('sample.html').read_text())[1]) == [s for s in scripts if s != './sample.js'], 'sample.html and index.html load different scripts'
+assert json.loads(re.search(r'DQSAMPLE\((\[.*?\])\)', Path('sample.html').read_text())[1]) == [s for s in scripts if s not in ('./sample.js', './pilot.js')], 'sample.html and index.html load different scripts'
 ignored = Path('.vercelignore').read_text().split('\n'); assert all(x in ignored for x in ('sample.html', 'sample.js', 'sample/')), 'a release must leave sample mode out'
 
 with sync_playwright() as pw:

@@ -30,7 +30,7 @@ def text_of_pdf(b):
 
 class T:
     def __init__(self, b, w, **o):
-        self.w, self.ctx = w, b.new_context(viewport={'width': w, 'height': 844}, is_mobile=w < 700, has_touch=w < 900, reduced_motion='reduce', locale='en-GB', timezone_id='Africa/Accra', accept_downloads=True, **o)
+        self.w, self.ctx = w, b.new_context(viewport={'width': w, 'height': 844}, is_mobile=w < 700, has_touch=w < 900, reduced_motion='reduce', locale='en-GB', timezone_id='Africa/Accra', accept_downloads=True, **o); self.ctx.add_init_script(path='pilot.js')  # the app keeps its records in a space of its own (pilot.js); so do these tests
         p = self.p = self.ctx.new_page(); p.set_default_timeout(9000); self.errors, self.sent = [], []
         p.on('pageerror', lambda e: self.errors.append(str(e))); p.on('request', lambda r: self.sent.append(r.url) if r.method not in ('GET', 'HEAD') or '/api/' in r.url else None)
         p.goto(ROOT + 'credits.html'); p.evaluate("()=>localStorage.setItem('dq.year','\"hb2\"')"); p.goto(ROOT); p.locator('.mc').first.wait_for(); self.topics = p.evaluate(SEED, SECRET); p.reload(); p.locator('.mc').first.wait_for()

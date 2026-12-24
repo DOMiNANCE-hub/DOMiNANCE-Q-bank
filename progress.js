@@ -163,13 +163,13 @@
   }
 
   /* ---------- goals and the mission ---------- */
-  const UNIT = { q: ['questions', 'Questions', 5, 200], c: ['cards', 'Flashcards', 5, 200], m: ['minutes', 'Study minutes', 5, 480] };
+  const UNIT = { x: [P.rules().label, 'Study XP', 10, 1000], q: ['questions', 'Questions', 5, 200], c: ['cards', 'Flashcards', 5, 200], m: ['minutes', 'Study minutes', 5, 480] };
   const goalLine = () => { const g = P.goals(), x = P.goalNow(g, P.state().days[dayOf(Date.now())], dayOf(Date.now())); return !g.on ? 'Not set' : !x.on ? 'A day off today' : x.list.map(l => Math.min(l.have, l.need) + ' of ' + l.need + ' ' + l.unit).join(', '); };
   function goalsPage(r) {
     const g = P.goals(), sem = store.get(semKey(r.year), {}) || {}, sm = D.semOf(D.yearById(r.year)), m = P.missionNow(), names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], x = P.goalNow(g, P.state().days[dayOf(Date.now())], dayOf(Date.now()));
-    const line = k => { const [unit, l] = UNIT[k], on = g[k] > 0, v = g[k] || P.GOALS[k]; return '<div class="goalrow"><label class="check"><input type="checkbox" data-pg="gon" data-k="' + k + '"' + (on ? ' checked' : '') + '> ' + l + '</label><span class="stepper"><button class="iconbtn" data-a="pggoal" data-k="' + k + '" data-v="-1" aria-label="Fewer ' + unit + '"' + (on ? '' : ' disabled') + '>−</button><input class="tin" type="number" inputmode="numeric" min="1" max="' + UNIT[k][3] + '" data-pg="gn" data-k="' + k + '" aria-label="' + l + ' a day" value="' + v + '"' + (on ? '' : ' disabled') + '><button class="iconbtn" data-a="pggoal" data-k="' + k + '" data-v="1" aria-label="More ' + unit + '"' + (on ? '' : ' disabled') + '>+</button></span></div>'; };
+    const line = k => { const [unit, l] = UNIT[k], on = g[k] > 0, v = g[k] || P.SUGGEST[k]; return '<div class="goalrow"><label class="check"><input type="checkbox" data-pg="gon" data-k="' + k + '"' + (on ? ' checked' : '') + '> ' + l + '</label><span class="stepper"><button class="iconbtn" data-a="pggoal" data-k="' + k + '" data-v="-1" aria-label="Fewer ' + unit + '"' + (on ? '' : ' disabled') + '>−</button><input class="tin" type="number" inputmode="numeric" min="1" max="' + UNIT[k][3] + '" data-pg="gn" data-k="' + k + '" aria-label="' + l + ' a day" value="' + v + '"' + (on ? '' : ' disabled') + '><button class="iconbtn" data-a="pggoal" data-k="' + k + '" data-v="1" aria-label="More ' + unit + '"' + (on ? '' : ' disabled') + '>+</button></span></div>'; };
     const hint = adjust(g);
-    return wrap(back('Daily goals', 'Pick what a good day looks like. Missing one costs nothing and never touches your streak.') + '<div class="swrow"><label><span><b>Daily goals</b><small>' + (g.on ? 'The first one you reach each day earns ' + P.table(dayOf(Date.now())).awards.dailyGoal + ' ' + P.rules().label : 'Off') + '</small></span><input type="checkbox" role="switch" data-pg="goals"' + (g.on ? ' checked' : '') + '></label></div>' +
+    return wrap(back('Daily goals', 'Optional. An XP goal counts everything you study. Change it or turn it off at any time: missing a goal costs nothing and never touches your streak.') + '<div class="swrow"><label><span><b>Daily goals</b><small>' + (g.on ? 'The first one you reach each day earns ' + P.table(dayOf(Date.now())).awards.dailyGoal + ' ' + P.rules().label : 'Off') + '</small></span><input type="checkbox" role="switch" data-pg="goals"' + (g.on ? ' checked' : '') + '></label></div>' +
       (g.on ? (x.on ? '<div class="goalbars">' + goalBars(x) + '</div>' : '') + '<div class="goalset">' + Object.keys(UNIT).map(line).join('') + '</div>' + (hint ? '<div class="banner soft">' + hint.text + ' <button class="linkbtn" data-a="pgadjust" data-k="' + hint.k + '" data-v="' + hint.to + '">Change to ' + hint.to + '</button></div>' : '') + '<div class="field"><span class="lbl">Days</span><div class="chips daypick" role="group" aria-label="Goal days">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<button class="chip" data-a="pgday" data-v="' + d + '" aria-pressed="' + g.days.includes(d) + '">' + names[d] + '</button>').join('') + '</div></div>' + '<div class="swrow"><label><span><b>Include goals in my daily reminder</b><small>Part of the one message a day you can turn on in Settings</small></span><input type="checkbox" role="switch" data-pg="grem"' + (g.rem ? ' checked' : '') + '></label></div>' : '') +
       '<h2>Study mission</h2>' + missionHtml(m, r.year) +
       '<h2>Semester dates</h2><p class="empty">' + (sm ? esc(D.yearById(r.year).title + ', ' + sm.title) + '. ' : '') + 'With these you can see a whole semester in My Progress and get a semester Rewind.</p><div class="twodates"><label><span class="lbl">Starts</span><input class="tin" type="date" data-pg="sem" data-k="from" value="' + esc(sem.from || '') + '"></label><label><span class="lbl">Ends</span><input class="tin" type="date" data-pg="sem" data-k="to" value="' + esc(sem.to || '') + '"></label></div>' + (sem.from && sem.to && !semDates(r.year) ? '<p class="inline-err" role="alert">The end has to be after the start.</p>' : '')) + D.sheetHtml();
@@ -178,7 +178,7 @@
   // A change is only ever offered, after two weeks with a goal that was nearly always missed or passed by far.
   function adjust(g) {
     if (!g.on || !g.at || Date.now() - g.at < 14 * DAY) return null; const t = dayOf(Date.now()), days = P.state().days, use = []; for (let d = t - 14; d < t; d++) if (g.days.includes(P.weekday(d)) && days[d]) use.push(days[d]); if (use.length < 8) return null;
-    for (const [k, f] of [['q', D0 => D0.uq], ['c', D0 => D0.c], ['m', D0 => D0.secs / 60]]) { if (!g[k]) continue; const v = use.map(f).sort((a, b) => a - b), mid = v[Math.floor(v.length / 2)], to = Math.max(5, Math.round(mid / 5) * 5); if (mid && mid < g[k] * .5 && to < g[k]) return { k, to, text: 'On most days you did about ' + Math.round(mid) + ' ' + UNIT[k][0] + '. A smaller goal may suit you better.' }; if (mid > g[k] * 1.75) return { k, to, text: 'You usually pass this goal: about ' + Math.round(mid) + ' ' + UNIT[k][0] + ' a day.' }; } return null;
+    for (const [k, f] of [['x', D0 => D0.xp], ['q', D0 => D0.uq], ['c', D0 => D0.c], ['m', D0 => D0.secs / 60]]) { if (!g[k]) continue; const v = use.map(f).sort((a, b) => a - b), mid = v[Math.floor(v.length / 2)], to = Math.max(5, Math.round(mid / 5) * 5); if (mid && mid < g[k] * .5 && to < g[k]) return { k, to, text: 'On most days you did about ' + Math.round(mid) + ' ' + UNIT[k][0] + '. A smaller goal may suit you better.' }; if (mid > g[k] * 1.75) return { k, to, text: 'You usually pass this goal: about ' + Math.round(mid) + ' ' + UNIT[k][0] + ' a day.' }; } return null;
   }
   // Offers only what can be finished with the questions and cards that are really there.
   function offers(y) {
@@ -191,12 +191,11 @@
     const o = offers(y)[0], was = m && m.done && Date.now() - m.done < 2 * DAY ? '<p class="novahas">' + I.check + 'Done: ' + esc(m.title) + '</p>' : '';
     return was + (o ? '<section class="mission"><b>' + esc(o.title) + '</b><p>Optional. Worth ' + xp + ' when it is done.</p><div class="acts"><button class="btn primary" data-a="pgmtake">Take it on</button><button class="btn" data-a="pgmno">Not this one</button></div></section>' : '<p class="empty">A mission appears here when there is something worth doing and enough questions for it.</p>');
   }
-  // The compact line on Home, and the one offer to set goals after the first real session.
+  // The compact line on Home for a student who chose a goal. Nobody is asked to set one.
   function homeGoals() {
     const g = P.goals(), t = dayOf(Date.now()), D0 = P.state().days[t], x = P.goalNow(g, D0, t), m = P.missionNow();
     if (g.on) return (x.on ? '<a class="goalstrip" href="#/progress/goals" aria-label="Today’s goals: ' + x.list.map(l => l.have + ' of ' + l.need + ' ' + l.unit).join(', ') + '">' + goalBars(x) + '</a>' : '') + (m && !m.done ? '<a class="goalstrip mis" href="#/progress/goals"><span class="gb"><small>' + esc(m.title) + '</small><b>' + m.have + ' of ' + m.need + '</b><i class="fbar" aria-hidden="true"><i style="width:' + Math.round(m.have / m.need * 100) + '%"></i></i></span></a>' : '');
-    if (g.set || store.get('dq.goalskip', 0) || !P.events().some(e => !(e.fl & P.FLAGS.OLD)) || !(D0 && (D0.q >= 5 || D0.c >= 5 || D0.s >= 3 || D0.g))) return '';
-    return '<section class="goalask"><b>Set a daily goal?</b><p>For example 20 questions, 20 cards or 30 minutes. You can change or stop it at any time.</p><div class="acts"><a class="btn primary" data-a="pgsetgoal" href="#/progress/goals">Choose goals</a><button class="btn" data-a="pgskip">Not now</button></div></section>';
+    return '';
   }
 
   /* ---------- opening pages and taps ---------- */
@@ -223,11 +222,9 @@
       case 'pgmore': ui().more = (ui().more || 30) + 30; D.render(); break;
       case 'pgsmart': startSmart(k, v); break;
       case 'pgtopic': load(k).then(d => { const has = c => d[c].some(q => q.topic === v); D.openSetup(Object.assign(D.routeFromKey(k), { coll: has('past') ? 'past' : 'curated' }), { sel: [v] }); }, () => toast('Questions could not load. Check your connection.')); break;
-      case 'pggoal': { const g = P.goals(); putGoals({ [k]: Math.max(k === 'm' ? 5 : 1, Math.min(UNIT[k][3], Math.round((g[k] + +v * 5) / 5) * 5 || 1)) }); break; }
+      case 'pggoal': { const g = P.goals(); putGoals({ [k]: Math.max(k === 'm' ? 5 : 1, Math.min(UNIT[k][3], Math.round((g[k] + +v * UNIT[k][2]) / UNIT[k][2]) * UNIT[k][2] || 1)) }); break; }
       case 'pgadjust': putGoals({ [k]: +v }); toast('Goal changed'); break;
       case 'pgday': { const g = P.goals(), d = +v, l = g.days.includes(d) ? g.days.filter(x => x !== d) : g.days.concat(d).sort(); if (!l.length) { toast('Keep at least one day'); break; } putGoals({ days: l }); break; }
-      case 'pgsetgoal': if (!P.goals().set) store.set('dq.goals', Object.assign({}, P.GOALS, { on: 1, at: Date.now() })); D.nav.go('#/progress/goals'); break;
-      case 'pgskip': store.set('dq.goalskip', Date.now()); D.render(); break;
       case 'pgmtake': { const o = offers(y)[0]; if (o) { delete o.w; store.set('dq.mission', Object.assign(o, { id: C.uid('m'), at: Date.now() })); } D.render(); break; }
       case 'pgmno': { const o = offers(y)[0], n = store.get('dq.mission.no', {}), t = '@' + dayOf(Date.now()); if (o) store.set('dq.mission.no', Object.assign(Object.keys(n).filter(x => x.endsWith(t)).reduce((a, x) => Object.assign(a, { [x]: 1 }), {}), { [o.title + t]: 1 })); D.render(); break; }
       case 'pgmdrop': store.del('dq.mission'); D.render(); break;
@@ -237,7 +234,7 @@
   }
   function input(t) {
     const w = t.dataset.pg, k = t.dataset.k, y = S().route.year;
-    if (w === 'goals') { putGoals({ on: t.checked ? 1 : 0 }); } else if (w === 'gon') putGoals({ [k]: t.checked ? P.GOALS[k] : 0 }); else if (w === 'grem') putGoals({ rem: t.checked ? 1 : 0 });
+    if (w === 'goals') { putGoals({ on: t.checked ? 1 : 0 }); } else if (w === 'gon') putGoals({ [k]: t.checked ? P.SUGGEST[k] : 0 }); else if (w === 'grem') putGoals({ rem: t.checked ? 1 : 0 });
     else if (w === 'gn') putGoals({ [k]: Math.max(1, Math.min(UNIT[k][3], Math.round(+t.value) || P.GOALS[k])) });
     else if (w === 'sem') { store.set(semKey(y), Object.assign({}, store.get(semKey(y), {}), { [k]: t.value })); D.render(); }
     else if (window.DQRecap) window.DQRecap.input(t);

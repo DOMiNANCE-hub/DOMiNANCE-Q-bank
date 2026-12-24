@@ -45,7 +45,7 @@ class App:
     """One student on one device, with a clock the test moves."""
     def __init__(self, browser, width=390, scheme='light', motion='reduce', shelf=True, sw=False, text=None):
         self.b, self.w, self.scheme = browser, width, scheme
-        self.ctx = browser.new_context(viewport={'width': width, 'height': 800}, is_mobile=width < 500, has_touch=width < 900, device_scale_factor=2 if SHOTS else 1, color_scheme=scheme, reduced_motion=motion, service_workers='allow' if sw else 'block', timezone_id='Africa/Accra', locale='en-GB')
+        self.ctx = browser.new_context(viewport={'width': width, 'height': 800}, is_mobile=width < 500, has_touch=width < 900, device_scale_factor=2 if SHOTS else 1, color_scheme=scheme, reduced_motion=motion, service_workers='allow' if sw else 'block', timezone_id='Africa/Accra', locale='en-GB'); self.ctx.add_init_script(path='pilot.js')  # the app keeps its records in a space of its own (pilot.js); so do these tests
         self.now = START; self.ctx.clock.install(time=START); self.shelf = list(SHELF) if shelf else []; self.files = dict(FILES); self.net = []
         self.ctx.route('**/data/decks/*.json', self.decks); self.p = self.page()
         self.p.goto(root); self.p.evaluate("t=>{localStorage.setItem('dq.year','\"hb2\"');localStorage.setItem('dq.installDismissed','true');if(t)localStorage.setItem('dq.text',JSON.stringify(t))}", text)

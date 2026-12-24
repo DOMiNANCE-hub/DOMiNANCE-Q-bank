@@ -148,6 +148,7 @@
   // The lit tab, or '' where the bar stays out of the way (quiz, results, Steeplechase stations, while picking topics).
   function navTab(r) {
     if (r.view === 'home') return r.year ? 'home' : '';
+    if (r.view === 'account' && !myYear() || r.view === 'arena' && r.page === 'm') return '';
     if (r.view === 'flashcards') return window.DQCards && window.DQCards.full(r) ? '' : 'flashcards';
     if (['quiz', 'results', 'review', 'check', 'summary', 'revise'].includes(r.view) || (r.view === 'sc' && r.scTop) || (r.view === 'px' && r.pr) || (r.view === 'gs' && ['lesson', 'recall'].includes(r.gs)) || (r.view === 'gs' && r.gs === 'sentences' && r.id) || (['topics', 'qbank'].includes(r.view) && nav.ui().picking) || (r.view === 'bank' && nav.ui().sel) || (r.view === 'study' && nav.ui().sel)) return '';
     return nav.tab();
@@ -160,7 +161,7 @@
   const nav = window.DQNav({
     tabs: TABS.map(t => t.id), still: () => reduceMotion(),
     covers: h => parseHash(h).view === 'topic', base: h => h.replace(/\/study\/[^/]+$/, ''),
-    hold: () => holdQuiz() || !!(window.DQCards && window.DQCards.hold()),
+    hold: () => holdQuiz() || !!(window.DQArenaUI && window.DQArenaUI.hold()) || !!(window.DQCards && window.DQCards.hold()),
     // the tab an address belongs to when it is opened from outside; '' keeps the tab in use
     tabFor: h => { const v = parseHash(h).view; if (/^#\/arena\//.test(h)) return 'arena'; return TABS.some(t => t.id === v) ? v : ['check', 'summary', 'revise', 'gs'].includes(v) ? 'study' : ['topics', 'bank'].includes(v) ? 'qbank' : ['quiz', 'results', 'review', 'sc', 'px'].includes(v) ? '' : 'home'; },
     // the tab that owns a page Home can open. Home keeps course browsing, the topic panel, Profile, Settings and My Progress
@@ -177,7 +178,9 @@
     if (seg[0] === 'flashcards') return { view: 'flashcards', deck: seg[1] || '', mode: seg[2] || '' };
     if (seg[0] === 'study' && seg[1] === 'revise') return { view: 'revise' };
     if (seg[0] === 'qbank' && ['search', 'saved', 'history'].includes(seg[1])) return { view: 'bank', page: seg[1] };
+    if (seg[0] === 'account') return { view: 'account', page: seg[1] || '' };
     if (seg[0] === 'arena' && seg[1] === 'friends') return { view: 'profile', page: 'friends' };
+    if (seg[0] === 'arena' && seg[1]) return { view: 'arena', page: seg[1], id: seg[2] || '', x: seg[3] || '', y: seg[4] || '' };
     if (TABS.some(t => t.id === seg[0])) return { view: seg[0] };
     if (['progress', 'profile', 'settings', 'rewards'].includes(seg[0])) return { view: seg[0], page: seg[1] || '', id: seg[2] || '', x: seg[3] ? decodeURIComponent(seg[3]) : '' };
     if (seg[0] === 'quiz') return { view: 'quiz' };
@@ -240,7 +243,7 @@
   })();
   async function route(how) {
     if (!S.catalog) return; // still loading; boot starts navigation when ready
-    stopTimer(); stopAdvance(); if (window.DQSC) window.DQSC.stop(); if (window.DQPrac) window.DQPrac.stop(); if (window.DOMMarks) window.DOMMarks.close();
+    stopTimer(); stopAdvance(); if (window.DQArenaUI) window.DQArenaUI.stop(); if (window.DQSC) window.DQSC.stop(); if (window.DQPrac) window.DQPrac.stop(); if (window.DOMMarks) window.DOMMarks.close();
     const was = S.route, entry = nav.entry(), r = parseHash(entry.h), shown = $app.querySelector(':scope > .wrap'), under = shown || $app.querySelector(':scope > [inert] > .wrap');
     if ((how === 'tab' || how === 'visit') && was && under && S.shownTab && !S.shownVisit) snaps[S.shownTab] = under.outerHTML.replace(/ id="[^"]*"/g, '');
     S.shownTab = nav.tab(); S.shownVisit = nav.visiting();
@@ -299,6 +302,12 @@
     }
     if ((r.course && (courseRootObj(r) || {}).module) || (r.view === 'progress' && !r.page && (store.get('dq.gsl', null) || store.keys('dq.rec.').some(k => /\/gsl-1$/.test(k))))) {
       try { await loadGSL(); await window.DQGSL.ready(r); } catch (e) { if (S.route === r && r.view !== 'progress') $app.innerHTML = wrap(crumbs([{ label: 'Study', href: '#/study' }, { label: '' }]) + '<p class="banner">Sign Language could not load. Check your connection and try again.</p>'); if (r.view !== 'progress') return; }
+      if (S.route !== r) return;
+    }
+    if (r.view === 'account' && !account()) { swap('#/home'); return; }
+    if (r.view === 'arena' && arenaOn()) {
+      if (!window.DQArenaUI) $app.innerHTML = wrap(tabHead('Arena') + '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading…</div>') + navHtml(navTab(r));
+      try { await loadArena(); await window.DQArenaUI.ready(r); } catch (e) { if (S.route === r) { $app.innerHTML = wrap(tabHead('Arena') + '<p class="banner">Arena could not load. Check your connection and try again.</p>') + navHtml('arena'); nav.lit(); } return; }
       if (S.route !== r) return;
     }
     if (r.view === 'px') {
@@ -525,6 +534,7 @@
   function adminFoot() { return '<p class="foot" id="adminShortcut"' + (adminUnlocked() ? '' : ' hidden style="display:none"') + '><a href="./reports.html" style="color:inherit">Reports centre · Admin</a></p>'; }
   // First visit: class, then semester where the class has two. The name is optional.
   function viewWelcome() {
+    if (account() && !window.DQAccount.signed() && !S.acctGuest && !S.pickYear) return wrap(topbar() + '<section class="hero"><h1>Study, Practise, <span>Excel.</span></h1><p class="lead">Past questions and DOMiNANCE Originals, sorted by topic, with every answer explained.</p></section>' + window.DQAccount.card() + window.DQAccount.ways(true) + installRow() + adminFoot(), true);
     const y = S.pickYear && yearById(S.pickYear), name = store.get('dq.name', '');
     const choices = y ? y.semesters.map(s => '<button class="year" data-a="picksem" data-v="' + esc(s.id) + '"><b>' + esc(s.title.replace(/ semester/i, '')) + '</b><span>semester</span></button>').join('')
       : S.catalog.years.map(x => x.status === 'live'
@@ -601,8 +611,8 @@
   const readHref = (ck, slug, sec) => siteOf(ck, slug).replace('#', '?back=' + encodeURIComponent(location.hash) + '#') + slug + (sec ? '?section=' + encodeURIComponent(sec) : '');
   const dueCourses = year => recordedCourses(year).filter(ck => mineOnly(routeFromKey(ck))).map(ck => ({ ck, n: dueIds(ck).length, c: courseFromKey(ck) })).filter(x => x.n).sort((a, b) => b.n - a.n);
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
-  // Arena is not built. When it is, it can set window.DQArena.home() to { title, sub, href } for a live challenge.
-  function arenaNow() { try { const a = window.DQArena && window.DQArena.home && window.DQArena.home(); if (a && a.title && a.href) return a; } catch (e) { } return { title: 'Challenge a friend', sub: 'Opening later', href: '#/arena' }; }
+  // arena.js sets window.DQArena.home() to { title, sub, href } while a challenge or a match is waiting.
+  function arenaNow() { try { const a = window.DQArena && window.DQArena.home && window.DQArena.home(); if (a && a.title && a.href) return a; } catch (e) { } return { title: 'Challenge a friend', sub: arenaOn() ? 'Live or in your own time' : 'Opening later', href: '#/arena' }; }
   function forYou(y) {
     const open = unfinished(y.id), now = open[0], due = dueCourses(y.id), n = due.reduce((k, x) => k + x.n, 0), cards = cardsDue(), any = recordedCourses(y.id).length, arena = arenaNow();
     const card = (cls, attr, icon, label, title, sub, bar) => '<button class="fy ' + cls + '" ' + attr + '><span class="fi">' + icon + '</span><span class="fl">' + label + '</span><b>' + esc(title) + '</b><small>' + esc(sub) + '</small>' + (bar == null ? '' : '<i class="fbar" aria-hidden="true"><i style="width:' + Math.max(3, bar) + '%"></i></i>') + '</button>';
@@ -631,8 +641,18 @@
   const bellDot = () => !!window.DQProfile && (window.DQProfile.newsNew() || window.DQProfile.list(myYear()).some(x => x.fresh));
   function bellNow() { const b = document.querySelector('.bell'); if (b && bellDot() && !b.querySelector('.dot')) { b.insertAdjacentHTML('beforeend', '<i class="dot" aria-hidden="true"></i>'); b.setAttribute('aria-label', 'Notifications, new'); } }
   async function homeExtras(r) {
+    if (!S.terms0) { S.terms0 = await getJSON('data/academic.json').catch(() => ({ terms: [] })); if (S.route === r && r.view === 'home' && !S.sheet && termCard(yearById(r.year))) { render(); return; } }
     try { await Promise.all([loadPage('progress'), loadPage('profile'), loadNews()]); } catch (e) { return; } if (S.route !== r || r.view !== 'home') return;
     const g = document.getElementById('homegoals'); if (g) g.innerHTML = window.DQProg.homeGoals(); bellNow(); window.DQProg.homeNext(r.year);
+  }
+  /* Asked once when a semester or an academic year starts (data/academic.json), for a class that may have changed. Whatever the
+     student answers, earlier work and lifetime progress stay, and Settings can change the class at any time. */
+  function termCard(y) {
+    const now = new Date().toISOString().slice(0, 10), t = ((S.terms0 || {}).terms || []).filter(t => t.starts <= now && (!t.years || t.years.includes(y.id))).sort((a, b) => a.starts < b.starts ? 1 : -1)[0]; if (!t || (store.get('dq.termsaid', {}))[t.id]) return '';
+    const since = window.DQP.events()[0]; if (!since || new Date(since.t).toISOString().slice(0, 10) >= t.starts) return ''; // they chose their class after it began
+    if (t.kind === 'year') return '<section class="goalask term"><b>' + esc(t.title) + ' has started</b><p>Which class are you in now? Your earlier work and progress stay.</p><div class="acts">' + S.catalog.years.filter(x => x.status === 'live').map(x => '<button class="btn' + (x.id === y.id ? '' : ' primary') + '" data-a="termyear" data-id="' + esc(t.id) + '" data-v="' + esc(x.id) + '">' + (x.id === y.id ? 'Still ' : '') + esc(x.title) + '</button>').join('') + '</div></section>';
+    const s = (y.semesters || []).find(x => x.id === t.semester); if (!s || semOf(y).id === s.id) return '';
+    return '<section class="goalask term"><b>' + esc(s.title) + ' has started</b><p>Show ' + esc(s.title.toLowerCase()) + ' courses? Your earlier work and progress stay, and you can switch back in Settings.</p><div class="acts"><button class="btn primary" data-a="termsem" data-id="' + esc(t.id) + '" data-v="' + esc(s.id) + '">Switch</button><button class="btn" data-a="termno" data-id="' + esc(t.id) + '">Not now</button></div></section>';
   }
   // The picture itself is drawn by profile.js; until that file is here the first letter of the name stands in for it.
   function homeFace() { const m = store.get('dq.me', null), name = store.get('dq.name', ''); if (m && m.av && m.av !== 'i') { if (window.DQProfile) return window.DQProfile.face(); const ph = m.av === 'photo' && store.get('dq.photo', ''); if (ph) return '<img src="' + esc(ph) + '" alt="">'; } return name ? esc([...name][0].toUpperCase()) : I.user; }
@@ -647,7 +667,7 @@
   const classLabel = y => esc(y.title) + (y.semesters ? ' · ' + esc(semOf(y).title) : '');
   function viewHome(r) {
     const y = r.year && yearById(r.year); if (!y) return viewWelcome();
-    return wrap(homeBar(y) + '<div class="hello"><h1>' + esc(greeting()) + '</h1><p>' + classLabel(y) + '</p></div>' + recoverStrip(y.id) +
+    return wrap(homeBar(y) + '<div class="hello"><h1>' + esc(greeting()) + '</h1><p>' + classLabel(y) + '</p></div>' + recoverStrip(y.id) + (account() ? window.DQAccount.card() : '') + termCard(y) +
       '<div class="dash"><div class="dmain"><h2>For You</h2>' + forYou(y) + '<h2>My Courses</h2>' + courseGrid(y) + '<div id="nextstep"></div></div><div class="dside"><h2>My Progress</h2><div id="homegoals">' + (window.DQProg ? window.DQProg.homeGoals() : '') + '</div>' + progressCard(y) + installRow() + adminFoot() + '</div></div>') + sheetHtml();
   }
   // A link to another class or semester. Honest about why it does not open, with the way to change it.
@@ -720,7 +740,7 @@
     const p = picked(d, r), n = scopePool(d, Object.assign({ r }, p)).length, has = new Set(d[r.coll].map(q => q.topic)), k = p.papers.length || p.sel.filter(id => has.has(id)).length;
     return '<div class="dock"><div class="in"><div class="info" role="status"><b>' + plural(k, p.papers.length ? 'paper' : 'topic') + '</b> · ' + qs(n) + '</div><button class="btn primary" data-a="continue"' + (n ? '' : ' disabled') + '>Continue</button></div></div>';
   }
-  // Arena is not built yet: it says so plainly and points to what works today.
+  // Without a service in pilot.js there is no Arena: it says so plainly and points to what works today.
   function viewArena() {
     return wrap(tabHead('Arena') + '<section class="stage">' + tabArt('arena') + '<h2>Arena is not open yet</h2><p>Challenges, leagues and friends will live here.</p><a class="btn" href="#/qbank">Practise in the Q Bank</a></section><div class="tiles after"><a class="tile" href="#/profile/arena">' + seal('user', 'gold') + '<span class="txt"><b>Arena Profile</b><small>Choose what others will see</small></span>' + I.chev + '</a><a class="tile" href="#/arena/friends">' + seal('hand', 'blue') + '<span class="txt"><b>Friends</b><small>' + (window.DQAccount ? 'Find classmates and challenge them' : 'Opens with accounts') + '</small></span>' + I.chev + '</a></div>') + sheetHtml();
   }
@@ -814,6 +834,7 @@
   // A page's own code loads the first time it is opened.
   const loading = {};
   function script(name, there) { return there() ? Promise.resolve() : loading[name] || (loading[name] = new Promise((ok, no) => { const t = document.createElement('script'); t.src = './' + name; t.onload = ok; t.onerror = () => { delete loading[name]; no(); }; document.head.appendChild(t); })); }
+  const loadArena = () => { if (!document.getElementById('arcss')) { const l = document.createElement('link'); l.id = 'arcss'; l.rel = 'stylesheet'; l.href = './arena.css'; document.head.appendChild(l); } return Promise.all([script('arena.js', () => window.DQArenaUI), loadPage('profile')]); };
   const loadStudy = () => script('study.js', () => window.DQStudy), loadLearn = () => script('learn.js', () => window.DQLearn);
   const checkState = (ck, slug) => { const x = store.get('dq.learn', {})[ck + '/' + slug] || {}; return x.passed ? ' · Passed' : x.total ? ' · Last time ' + x.got + ' of ' + x.total : x.later ? ' · Saved for later' : ''; };
   function readingFor(ck, t) {
@@ -880,6 +901,8 @@
   }
   // Pages in files of their own, fetched the first time they are opened.
   const MODS = { progress: ['progress.js', 'DQProg', 'My Progress'], profile: ['profile.js', 'DQProfile', 'Profile'], settings: ['profile.js', 'DQProfile', 'Settings'], rewards: ['rewards.js', 'DQRewards', 'Rewards'] };
+  const online = () => { const c = window.DQCONF; return !!(c && c.api && c.key && window.DQPilot); }, account = () => online() && window.DQAccount || null; // a service is named in pilot.js and its files are here
+  const arenaOn = () => !!account() && !!window.DQCONF.arena;
   const loadPage = v => script(MODS[v][0], () => window[MODS[v][1]]);
   function progressHead(r) { return crumbs([{ label: r.view === 'profile' || r.view === 'rewards' ? 'Home' : 'Profile', href: r.view === 'profile' || r.view === 'rewards' ? '#/home' : '#/profile' }, { label: MODS[r.view][2] }]) + '<h1>' + MODS[r.view][2] + '</h1>'; }
   // What's New and announcements. A device that has never been used has nothing old to compare with, so it starts as read.
@@ -1366,6 +1389,8 @@
     if (sh.kind === 'due') return panel('Review mistakes', '<div class="tiles">' + dueRows(dueCourses(myYear())) + '</div>');
     const own = sh.kind === 'bell' ? ['profile', 'bellSheet'] : /^pf/.test(sh.kind) ? ['profile', 'sheet'] : /^fr/.test(sh.kind) ? ['friends', 'sheet'] : /^rw/.test(sh.kind) ? ['rewards', 'sheet'] : sh.kind === 'pgshare' ? ['recap', 'sheet'] : null;
     if (own) { const M = own[0] === 'recap' ? window.DQRecap : own[0] === 'friends' ? window.DQFriends : window[MODS[own[0]][1]]; if (M) return M[own[1]](sh, panel); if (MODS[own[0]]) loadPage(own[0]).then(() => { if (S.sheet === sh) render(); }, () => { closeTop(); toast('This could not load. Check your connection.'); }); return panel('', '<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading…</div>'); }
+    if (sh.kind === 'acout') return window.DQAccount.sheet(sh, panel);
+    if (/^ar-/.test(sh.kind)) return window.DQArenaUI ? window.DQArenaUI.sheet(sh, panel) : '';
     if (sh.kind === 'setup') return setupSheet(sh);
     if (sh.kind === 'sessions') { const l = unfinished(myYear(), sh.ck).filter(x => x.act === 'resume'); return panel('Saved sessions', l.length ? unfinishedRows(l) : '<p class="empty">Nothing is saved for later.</p>'); }
     if (sh.kind === 'outbox') return panel('Question reports', '<ul class="outbox">' + outbox().map(x => '<li><span class="txt"><b>' + esc(x.reason) + '</b><small>' + esc((x.body.topic || x.body.course || '').split(' › ').pop()) + ' · ' + new Date(x.at).toLocaleDateString('en-GB') + '</small></span><span class="st ' + x.state + '">' + REPORTSTATE[x.state] + '</span></li>').join('') + '</ul>' + (outbox().some(x => x.state !== 'sent') ? '<p class="empty">These are kept on this device and sent again when it is online.</p><button class="btn primary" data-a="flushreports">Try again now</button>' : ''));
@@ -1677,7 +1702,7 @@
       (say ? '<div class="resay">' + dmcFace(say.face, 'results') + '<span class="bb"><b class="bn">Agent DMC</b><span class="bx">' + esc(say.text) + '</span></span></div>' : '') +
       '<div class="stats3">' + stat(L.right, 'Correct', 'c') + stat(L.bad, 'Incorrect', 'y') + stat(L.blank, 'Unanswered') + '</div></section>' +
       '<div class="resacts">' + go1.map((x, i) => btn(x[0], x[1], !i)).join('') + '</div><div class="resmore">' + rest.map(x => btn(x[0], x[1])).join('') + btn('toqbank', 'Back to Q Bank') + '</div>' +
-      '<p class="restime">' + I.timer + spent(a.elapsed) + (L.tried ? ' · ' + spent(a.elapsed / L.tried) + ' per question answered' : '') + '</p>' + (d.tells ? window.DQGSL ? window.DQGSL.results(L, a, d, exam) : '' : '') + (exam ? '<p class="empty">' + L.got + ' of ' + L.total + ' marks. Unanswered questions score zero in a simulation.</p>' : '') +
+      (account() ? window.DQAccount.card() : '') + '<p class="restime">' + I.timer + spent(a.elapsed) + (L.tried ? ' · ' + spent(a.elapsed / L.tried) + ' per question answered' : '') + '</p>' + (d.tells ? window.DQGSL ? window.DQGSL.results(L, a, d, exam) : '' : '') + (exam ? '<p class="empty">' + L.got + ' of ' + L.total + ' marks. Unanswered questions score zero in a simulation.</p>' : '') +
       (L.bad && dayOf(a.ended || 0) === dayOf(Date.now()) ? '<p class="empty">The questions you missed come back in Review Mistakes tomorrow.</p>' : '') + crossedBox(a) + xpBox(a.id) + (L.tried ? breakdown(L, a, d) : '')) + sheetHtml();
   }
   // Topics with their own counts, and one place to go for the weakest. A link shows only when there is something at the end of it.
@@ -1743,7 +1768,8 @@
       case 'progress': html = window.DQProg.view(r); break;
       case 'rewards': html = window.DQRewards.view(r); break;
       case 'flashcards': html = window.DQCards.view(r); break;
-      case 'arena': html = viewArena(); break;
+      case 'arena': html = arenaOn() ? window.DQArenaUI.view(r) : viewArena(); break;
+      case 'account': html = window.DQAccount.view(r); break;
       case 'course': html = viewCourse(r); break;
       case 'topics': html = viewTopics(r); break;
       case 'bank': html = window.DQBank.view(r) + sheetHtml(); break;
@@ -1783,6 +1809,7 @@
     if (r.view === 'sc' && window.DQSC) window.DQSC.after(r);
     if (r.view === 'px') window.DQPrac.drawn(r);
     if (window.DQGSL) window.DQGSL.drawn(r);
+    if (r.view === 'arena' && arenaOn()) window.DQArenaUI.drawn(r);
     window.DQAgents.drawn();
     if (r.view === 'home' && r.year && !S.sheet) homeExtras(r);
     if ((r.view === 'progress' || S.sheet) && window.DQRecap) window.DQRecap.drawn(r);
@@ -1887,6 +1914,12 @@
         Object.keys(snaps).forEach(k => delete snaps[k]); if (S.prefetchTok) S.prefetchTok.abort();
         nav.reset(); toast('Now showing ' + classLabel(yearById(myYear())) + '. Your progress is kept.'); break;
       }
+      case 'termno': case 'termsem': case 'termyear': {
+        store.set('dq.termsaid', Object.assign(store.get('dq.termsaid', {}), { [el.dataset.id]: 1 })); const was = myYear();
+        if (act === 'termsem') store.set('dq.sem.' + r.year, el.dataset.v); else if (act === 'termyear') store.set('dq.year', el.dataset.v);
+        if (act === 'termno' || (act === 'termyear' && was === el.dataset.v)) { render(); break; }
+        Object.keys(snaps).forEach(k => delete snaps[k]); if (S.prefetchTok) S.prefetchTok.abort(); nav.reset(); toast('Now showing ' + classLabel(yearById(myYear())) + '. Your progress is kept.'); break;
+      }
       case 'setmode': setTheme(el.dataset.v); render(); break;
       case 'setlook': setLook(el.dataset.k, el.dataset.v); render(); break;
       case 'setmotion': setLook('motion', el.checked ? 'reduce' : ''); break;
@@ -1981,7 +2014,7 @@
       case 'toqbank': go('#/qbank'); break;
       case 'weaktopic': { const to = S.last.a.route, d = dataForAttempt(S.last.a), id = el.dataset.id, coll = ['past', 'curated'].includes(to.coll) ? to.coll : d.past.some(q => q.topic === id) ? 'past' : 'curated'; openSetup(Object.assign({}, to, { coll }), { sel: [id] }); break; }
       case 'savecard': saveCard(el.dataset.id); break;
-      default: if (/^p[gf]|^rw|^fr/.test(act)) { const v = act.indexOf('pg') === 0 ? 'progress' : act.indexOf('rw') === 0 ? 'rewards' : 'profile'; if (el.tagName === 'A') e.preventDefault(); loadPage(v).then(() => window[MODS[v][1]].click(act, el), () => toast('This could not load. Check your connection.')); break; } if (act.indexOf('bk') === 0 && window.DQBank) window.DQBank.click(act, el); else if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('pk') === 0) window.DQPacks.click(act, el); else if (act.indexOf('gs') === 0) loadGSL().then(() => window.DQGSL.click(act, el), () => toast('This could not load. Check your connection.')); else if (act.indexOf('px') === 0 && window.DQPrac) window.DQPrac.click(act, el); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el); else if (act.indexOf('ln') === 0 && window.DQLearn) window.DQLearn.click(act, el); else if (act.indexOf('st') === 0 && window.DQStudy) window.DQStudy.click(act, el);
+      default: if (/^acc-/.test(act)) { if (account()) window.DQAccount.click(act, el); break; } if (/^ar-/.test(act)) { if (window.DQArenaUI) window.DQArenaUI.click(act, el, e); break; } if (/^p[gf]|^rw|^fr/.test(act)) { const v = act.indexOf('pg') === 0 ? 'progress' : act.indexOf('rw') === 0 ? 'rewards' : 'profile'; if (el.tagName === 'A') e.preventDefault(); loadPage(v).then(() => window[MODS[v][1]].click(act, el), () => toast('This could not load. Check your connection.')); break; } if (act.indexOf('bk') === 0 && window.DQBank) window.DQBank.click(act, el); else if (act.indexOf('fc') === 0 && window.DQCards) window.DQCards.click(act, el, e); else if (act.indexOf('pk') === 0) window.DQPacks.click(act, el); else if (act.indexOf('gs') === 0) loadGSL().then(() => window.DQGSL.click(act, el), () => toast('This could not load. Check your connection.')); else if (act.indexOf('px') === 0 && window.DQPrac) window.DQPrac.click(act, el); else if (act.indexOf('sc') === 0 && window.DQSC) window.DQSC.click(act, el); else if (act.indexOf('ln') === 0 && window.DQLearn) window.DQLearn.click(act, el); else if (act.indexOf('st') === 0 && window.DQStudy) window.DQStudy.click(act, el);
     }
   });
   // Close whatever is on top. Sheets opened over a page are a step in the tab, so closing one is a step back.
@@ -1995,6 +2028,7 @@
     if (t.dataset && t.dataset.fc != null && window.DQCards && (/^(checkbox|radio|file|time)$/.test(t.type) || t.tagName === 'SELECT')) { window.DQCards.input(t); return; }
     if (t.id === 'myname') saveName();
     if (t.dataset && t.dataset.pg != null && window.DQProg) { window.DQProg.input(t); return; }
+    if (t.dataset && t.dataset.ar != null && window.DQArenaUI) { window.DQArenaUI.input(t, true); return; }
     if (t.dataset && t.dataset.pf != null && window.DQProfile) { window.DQProfile.input(t, true); return; }
     if (t.id === 'keep' && S.sheet) { S.sheet.keep = t.checked; const b = document.querySelector('[data-a="leave"]'); if (b) b.textContent = t.checked ? 'Save & exit' : 'Exit practice'; }
     if (t.dataset && t.dataset.pref) {
@@ -2011,6 +2045,7 @@
     if (t.dataset.st != null && window.DQStudy) { window.DQStudy.input(t); return; }
     if (t.dataset.fc != null && window.DQCards && !/^(checkbox|radio|file|time)$/.test(t.type) && t.tagName !== 'SELECT') { window.DQCards.input(t); return; }
     if (t.dataset.bk != null && window.DQBank) { window.DQBank.input(t); return; }
+    if (t.dataset.ar != null && window.DQArenaUI) { window.DQArenaUI.input(t, false); return; }
     if (t.dataset.pf != null && window.DQProfile) { window.DQProfile.input(t, false); return; }
     if (t.id === 'rnote' && S.sheet && S.sheet.kind === 'report') { S.sheet.note = t.value; keepDraft(S.sheet); return; }
     if (t.id === 'custom') { const sh = S.sheet, d = S.cache[courseKeyOf(sh.r)]; sh.custom = t.value; S.inlineErr = ''; const er = document.querySelector('.err'); if (er) er.remove(); document.querySelector('[data-a="start"]').textContent = startLabel(sh, filterPool(scopePool(d, sh), sh.filter, courseKeyOf(sh.r)).length); }
@@ -2176,7 +2211,10 @@
   // Agent DMC's lines are not needed to draw the first screen, so they load alongside without holding it up
   getJSON('data/rewards.json').then(window.DQP.setRules, () => {}); // the same table is built in, for the first start and offline
   S.comments = {}; getJSON('data/comments.json').then(com => { S.comments = com; }, () => {});
-  Promise.all([getJSON('data/catalog.json'), getJSON('data/agents.json').then(window.DQAgents.load, () => {})]).then(([cat]) => {
-    S.catalog = cat; nav.start();
+  // Accounts are asked first, because a link from an email or from Google is in the address. Without them, or if they are slow, study starts all the same.
+  const accounts = online() ? Promise.race([script('acct-core.js', () => window.DQAcct).then(() => script('account.js', () => window.DQAccount)).then(() => S.catalogP).then(() => window.DQAccount.start()), new Promise(ok => setTimeout(ok, 9000))]).catch(() => {}) : null;
+  let gotCat; S.catalogP = new Promise(ok => { gotCat = ok; });
+  Promise.all([getJSON('data/catalog.json').then(c => { gotCat(); return c; }), getJSON('data/agents.json').then(window.DQAgents.load, () => {})]).then(async ([cat]) => {
+    S.catalog = cat; if (accounts) await accounts; if (S.acctTo) { history.replaceState(null, '', S.acctTo); S.acctTo = ''; } nav.start();
   }).then(splashOut).catch(() => { splashOut(); $app.innerHTML = '<div class="wrap"><p class="banner">The question bank could not load. Check your connection and refresh.</p></div>'; });
 })();

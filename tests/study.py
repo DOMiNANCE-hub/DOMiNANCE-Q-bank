@@ -28,7 +28,7 @@ SHOWN = links['hb2/physiology']['topics']
 
 def run(browser, width, scheme):
     ctx = browser.new_context(viewport={'width': width, 'height': 780}, is_mobile=width < 500, has_touch=width < 500,
-                              device_scale_factor=2, color_scheme=scheme, reduced_motion='reduce', service_workers='block')
+                              device_scale_factor=2, color_scheme=scheme, reduced_motion='reduce', service_workers='block'); ctx.add_init_script(path='pilot.js')  # the app keeps its records in a space of its own (pilot.js); so do these tests
     p = ctx.new_page(); p.set_default_timeout(8000); errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     get = lambda k: p.evaluate('k=>JSON.parse(localStorage.getItem(k))', k)
@@ -37,7 +37,7 @@ def run(browser, width, scheme):
         if SHOTS:
             p.wait_for_timeout(80); p.screenshot(path=f'{SHOTS}/{name}-{width}-{scheme}.png', full_page=True)
     def answer(right):
-        d = p.evaluate("()=>{const a=Object.keys(localStorage).filter(k=>k.startsWith('dq.save.')).map(k=>JSON.parse(localStorage.getItem(k))).sort((x,y)=>y.savedAt-x.savedAt)[0];return a.qids[a.idx]}")
+        d = p.evaluate("()=>{const a=[...Array(localStorage.length)].map((_,i)=>localStorage.key(i)).filter(k=>k.startsWith('dq.save.')).map(k=>JSON.parse(localStorage.getItem(k))).sort((x,y)=>y.savedAt-x.savedAt)[0];return a.qids[a.idx]}")
         k = KEYS[d]
         opt = p.locator(f'.opt[data-k="{k}"]') if right else p.locator(f'.opt:not([data-k="{k}"])').first
         opt.click()
@@ -101,7 +101,7 @@ def run(browser, width, scheme):
     p.locator('[data-a="topicgo"][data-v="curated"]').click(); p.locator('[data-a="start"]').click(); answer(True)
     p.evaluate("()=>{const k='dq.rec.hb2/physiology',r=JSON.parse(localStorage.getItem(k));for(const i in r)if(r[i].due)r[i].due-=1;localStorage.setItem(k,JSON.stringify(r))}")
     p.goto(root + '#/progress'); tile = p.locator('[data-a="reviewdue"]'); expect(tile).to_contain_text('1 question'); page('home-due')
-    tile.click(); expect(p.locator('.qstem')).to_be_visible(); assert p.evaluate("()=>Object.keys(localStorage).filter(k=>k.startsWith('dq.save.')).length") == 2
+    tile.click(); expect(p.locator('.qstem')).to_be_visible(); assert p.evaluate("()=>[...Array(localStorage.length)].map((_,i)=>localStorage.key(i)).filter(k=>k.startsWith('dq.save.')).length") == 2
     answer(True); p.locator('.qnav .main').click()
     expect(p.locator('h1')).to_have_text('Results')
     e = next(v for k, v in get('dq.rec.hb2/physiology').items() if v.get('due')); assert e['r'] == 1, e

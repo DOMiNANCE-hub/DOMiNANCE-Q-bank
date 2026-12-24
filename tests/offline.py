@@ -15,7 +15,7 @@ root = f'http://127.0.0.1:{server.server_port}/'
 exe = '/opt/pw-browsers/chromium' if Path('/opt/pw-browsers/chromium').exists() else which('google-chrome')
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
-    ctx = b.new_context(viewport={'width': 390, 'height': 780}); p = ctx.new_page(); p.set_default_timeout(8000); errors = []
+    ctx = b.new_context(viewport={'width': 390, 'height': 780}); ctx.add_init_script(path='pilot.js'); p = ctx.new_page(); p.set_default_timeout(8000); errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     # an earlier version left a saved copy and a study record behind
     p.goto(root + 'manifest.webmanifest')
