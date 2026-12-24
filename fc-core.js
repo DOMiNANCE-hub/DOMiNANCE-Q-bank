@@ -173,6 +173,7 @@
     ids.forEach(id => { const r = rec[id]; o.by[statusOf(r)]++; if (r) o.seen++; if (live(id)) { if (!r) o.fresh++; else if (isDue(r, t)) o.due++; } }); return o;
   }
   const dueCount = scope => { const t = today(), rec = recs(); return scopeIds(scope).filter(id => isDue(rec[id], t)).length; };
+  const dueByDay = n => { const t = today(), rec = recs(), l = Array(n).fill(0); scopeIds({ all: 1 }).forEach(id => { const r = rec[id]; if (!r || r.due == null) return; const i = Math.max(isDue(r, t) ? 0 : 1, r.due - t); if (i < n) l[i]++; }); return l; }; // how many cards fall due today, tomorrow, and so on
   const freshCount = scope => { const rec = recs(); return scopeIds(scope).filter(id => !rec[id]).length; };
   const lockedCount = () => { const rec = recs(); return scopeIds({ all: 1 }, true).filter(id => rec[id] && rec[id].lk).length; };
   const siblings = (a, b) => { const x = card(a), y = card(b); return !!(x && y && x.n && x.n === y.n); };
@@ -373,7 +374,7 @@
   const nearLock = () => { const rec = recs(), t = today(); return scopeIds({ all: 1 }).filter(id => { const r = rec[id]; return r && !r.lk && (r.v || []).length === LOCK_DAYS - 1 && isDue(r, t); }).length; };
 
   recover(); migrate();
-  window.DQCore = { GAPS, LEARN_N, REVIEW_N, CATCHUP_N, CATCHUP_OVER, DAY_CARDS, LOCK_DAYS, NOVA_DAYS, NOVA_CARDS, STATUS, K, read, peek, commit, recover, migrate, dayOf, today, uid, shuffle, esc, clean, plain, isRich, flat, hash,
+  window.DQCore = { dueByDay, GAPS, LEARN_N, REVIEW_N, CATCHUP_N, CATCHUP_OVER, DAY_CARDS, LOCK_DAYS, NOVA_DAYS, NOVA_CARDS, STATUS, K, read, peek, commit, recover, migrate, dayOf, today, uid, shuffle, esc, clean, plain, isRich, flat, hash,
     grade, statusOf, isDue, counts, upgrade, matches, checkOf, markCheck, blanksOf, clozeHtml, clozeFace, own, load, card, isCurated, setCurated, live, metas, recs, active, deckIds, deckOf, scopeIds, tallyOf, dueCount, freshCount, lockedCount, available,
     begin, nextRound, drill, answer, carryOn, canUndo, undo, flip, jump, again, skip, save, current, pending, mine, hardOf, summary, finish, setMeta, reset, bringForward, remove, activate, deactivate, toShare, fromShare, saveShared, cardStreak, studyDay, streaks, nova, reminder, nearLock, poolFor };
 })();

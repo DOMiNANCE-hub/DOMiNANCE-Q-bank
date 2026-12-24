@@ -9,7 +9,7 @@
   'use strict';
   if (window.DQPilot || window.DQSAMPLE) return; // sample mode has a store of its own
   // The service address and the publishable key are public by design. Empty: no accounts, no Arena, guests study as usual.
-  const CONF = window.DQCONF = Object.assign({ api: '', key: '', google: false, email: true, arena: true, ranked: true, seasons: true, custom: true, events: true, share: true, push: true }, window.DQCONF);
+  const CONF = window.DQCONF = Object.assign({ api: '', key: '', vapid: '', google: false, email: true, arena: true, ranked: true, seasons: true, custom: true, events: true, share: true, push: true }, window.DQCONF);
   if (/[?&]staff=1\b/.test(location.search)) CONF.api = '';
   const SP = Storage.prototype, real = { get: SP.getItem, set: SP.setItem, del: SP.removeItem, key: SP.key, len: Object.getOwnPropertyDescriptor(SP, 'length').get, clear: SP.clear };
   let ls, ss; try { ls = window.localStorage; ss = window.sessionStorage; } catch (e) { return; }

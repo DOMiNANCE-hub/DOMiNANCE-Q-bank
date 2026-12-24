@@ -5,7 +5,7 @@ const CACHE = 'dq-v201'; // v187 is used by two unmerged branches
 const TOPICS = CACHE + '-topics';
 const IMAGE_CACHE = CACHE + '-images';
 const IMAGE_LIMIT = 240;
-const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './pilot.js', './pub.js', './acct-core.js', './account.js', './csv.js', './arena.js', './arena.css', './qr.js', './data/academic.json', './fc-core.js', './pg-core.js', './progress.js', './recap.js', './profile.js', './rewards.js', './friends.js', './cards.js', './fc-edit.js', './bank.js', './agents.js', './mark.js', './stage.js', './practical.js', './gsl.js', './packs.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './data/nova.json', './data/rewards.json', './data/news.json', './data/decks/index.json', './img/agents/dmc/landing.webp', './img/agents/dmc/reaction.webp', './img/nova/nova.webp', './img/nova/wink.webp', './data/agents.json',
+const CORE = ['./', './index.html', './styles.css', './app.js', './nav.js', './study.js', './learn.js', './tools.js', './art.js', './sc.js', './pilot.js', './pub.js', './acct-core.js', './account.js', './csv.js', './notify-core.js', './alerts.js', './arena.js', './arena.css', './qr.js', './data/academic.json', './fc-core.js', './pg-core.js', './progress.js', './recap.js', './profile.js', './rewards.js', './friends.js', './cards.js', './fc-edit.js', './bank.js', './agents.js', './mark.js', './stage.js', './practical.js', './gsl.js', './packs.js', './manifest.webmanifest', './data/catalog.json', './data/comments.json', './data/study.json', './data/reading.json', './data/glossary.json', './data/learn.json', './data/papers.json', './data/nova.json', './data/rewards.json', './data/news.json', './data/decks/index.json', './img/agents/dmc/landing.webp', './img/agents/dmc/reaction.webp', './img/nova/nova.webp', './img/nova/wink.webp', './data/agents.json',
   './fonts/inter.woff2', './fonts/anton.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 const DATA = [
@@ -147,8 +147,15 @@ async function specimenImage(req, url) {
     return r;
   } catch (err) { return hit || new Response('Specimen image unavailable offline', { status: 503 }); }
 }
-// The daily reminder opens Flashcards, in the app window that is already there when there is one.
-self.addEventListener('notificationclick', e => { e.notification.close(); const to = './' + ((e.notification.data || {}).to || ''); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : self.clients.openWindow(to))); });
+// A message from the sender (backend/push), or from the app itself while it is open in the background. While someone is looking at the
+// app it is shown inside the app instead. A live challenge that has ended says so and opens nothing dead.
+self.addEventListener('push', e => {
+  let m = {}; try { m = e.data.json(); } catch (err) { } const late = m.until && Date.now() > m.until, to = /^#\/[A-Za-z0-9_.\/~%-]{0,160}$/.test(m.to || '') ? m.to : '#/home';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => { const seen = l.find(c => c.visibilityState === 'visible'); if (seen) { if (!late) seen.postMessage({ type: 'TOLD', text: (m.title === 'DOMiNANCE' ? '' : m.title + '. ') + (m.body || '') }); if (!late) return; }
+    return self.registration.showNotification(late && m.live ? 'That challenge has ended' : m.title || 'DOMiNANCE', { body: late && m.live ? 'Open Arena to send one back.' : m.body || 'Something new is waiting.', tag: m.tag || 'dq-daily', icon: './icons/icon-192.png', data: { to: late && m.live ? '#/arena' : to } }); }));
+});
+// It opens the page it is about, in the app window that is already there when there is one.
+self.addEventListener('notificationclick', e => { e.notification.close(); const to = (e.notification.data || {}).to || '#/home'; e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => { const c = l.find(x => !/\/(breakdowns\/|admin\.html)|[?&]staff=/.test(x.url)); if (!c) return self.clients.openWindow('./' + to); return c.focus().then(w => (w || c).postMessage({ type: 'OPEN', to })); })); });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/breakdowns/') || url.pathname.endsWith('reports.html') || /\/admin\.(html|js|css)$/.test(url.pathname) || url.searchParams.has('staff') || url.pathname.startsWith('/data/packs/') || url.searchParams.has('h') || (url.pathname.startsWith('/data/') && url.searchParams.has('reportReview'))) return;
