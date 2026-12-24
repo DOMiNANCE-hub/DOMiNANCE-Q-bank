@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     for w in ([int(x) for x in sys.argv[1:]] or [390, 1280]):
         ctx = b.new_context(viewport={'width': w, 'height': 844}, is_mobile=w < 700, has_touch=w < 900, reduced_motion='reduce', locale='en-GB', timezone_id='Africa/Accra')
         p = ctx.new_page(); p.set_default_timeout(9000); errors, sent = [], []
-        p.on('pageerror', lambda e: errors.append(str(e))); p.on('request', lambda r: sent.append(r.url) if r.method not in ('GET', 'HEAD') or '/api/' in r.url or r.url.startswith('http') and not r.url.startswith((root, 'https://upload.wikimedia.org/', 'https://commons.wikimedia.org/wiki/Special:FilePath/')) else None)   # published chapters load their credited pictures from Wikimedia
+        p.on('pageerror', lambda e: errors.append(str(e))); p.on('request', lambda r: sent.append(r.url) if r.method not in ('GET', 'HEAD') or '/api/' in r.url or r.url.startswith('http') and not r.url.startswith((root, 'https://upload.wikimedia.org/', 'https://thumb.wikimedia.org/', 'https://commons.wikimedia.org/w')) else None)   # published chapters load their credited pictures from Wikimedia, which passes them between its own addresses
         def shot(name):
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), (w, name)
             if SHOTS: p.wait_for_timeout(350); p.screenshot(path=f'{SHOTS}/{name}-{w}.png')

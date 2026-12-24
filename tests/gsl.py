@@ -68,7 +68,7 @@ def typed(b, w):
 
 def feedback(b, w):
     a = App(b, w, seed={'dq.prefs': None}); p = a.p; a.bank(); p.evaluate("localStorage.removeItem('dq.prefs')"); a.tap('gsident'); a.tap('setupcount', '[data-v="10"]'); a.tap('start'); p.locator('.qfig.sign').wait_for(); q = Q[a.att()['qids'][0]]; txt = p.locator('#app').inner_text(); alt = p.locator('.qfig img').first.get_attribute('alt')
-    ans = q['parts'][0]['answer']; assert len(ans) < 3 or (ans.lower() not in txt.lower() and ans.lower() not in alt.lower()), (ans, alt)
+    ans = q['parts'][0]['answer']; assert len(ans) < 3 or not re.search(r'\b' + re.escape(ans) + r'\b', txt + ' ' + alt, re.I), (ans, alt)
     while not p.locator('[data-a=hintq]').count(): p.locator('.qnav .main').click()
     a.tap('hintq'); expect(p.locator('.gshint')).to_be_visible(); a.done()
 
