@@ -188,7 +188,7 @@ begin
   end if;
   if m.phase in ('lobby','show','paused','done') then o := o || jsonb_build_object('says', coalesce((select jsonb_agg(jsonb_build_object('who', who, 'r', r, 'at', dq.ms(at)) order by at) from (select * from dq.says where match = p order by at desc limit 8) s where at > now() - interval '20 seconds'), '[]')); end if;
   if over then o := o || jsonb_build_object('result', jsonb_build_object('score', me.score, 'good', me.good, 'place', me.place, 'won', me.won, 'before', me.before, 'delta', me.delta, 'xp', me.xp, 'placing', (select played < dq.cfg('rating', 'placements') from dq.ratings where who = u and level = m.level), 'honours', coalesce((select jsonb_agg(badge) from dq.grants where owner = u and src = p::text), '[]'),
-    'best', m.phase = 'done' and me.score > 0 and me.score >= coalesce((select max(y.score) from dq.players y join dq.matches z on z.id = y.match where y.who = u and z.phase = 'done' and z.n = m.n and z.id <> p), 0)),
+    'best', m.phase = 'done' and me.score > 0 and me.score > coalesce((select max(y.score) from dq.players y join dq.matches z on z.id = y.match where y.who = u and z.phase = 'done' and z.n = m.n and z.id <> p), 2147483647)),
     'again', (select id from dq.matches where conf ->> 'after' = p::text and phase = 'lobby' order by made desc limit 1)); end if;
   return o;
 end $$;

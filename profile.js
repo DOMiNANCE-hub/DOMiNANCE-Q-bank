@@ -172,7 +172,7 @@
   async function input(t, done) {
     const w = t.dataset.pf, k = t.dataset.k;
     if (w === 'q') { ui().q = t.value; document.getElementById('pfout').innerHTML = rows(hits(t.value)); return; }
-    if (w === 'fq') { window.DQFriends.input(t); return; }
+    if (w === 'fq') { if (!done) window.DQFriends.input(t); return; } // leaving the box must not redraw the button being tapped
     if (w === 'me') { if (!done) return; const v = t.value.trim().replace(/\s+/g, ' ').slice(0, 60); if (k === 'user') { const u = v.replace(/^@/, ''); if (u && !USER.test(u)) { ui().uerr = 'Use 3 to 20 letters, numbers or underscores.'; D.render(); return; } delete ui().uerr; put({ user: u }); } else put({ [k]: v }); D.render(); return; }
     if (!done) return;
     if (w === 'photo') { const err = await photo(t.files && t.files[0]); if (err) ui().perr = err; else delete ui().perr; D.render(); return; }
